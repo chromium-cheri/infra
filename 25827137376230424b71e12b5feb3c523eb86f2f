@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c35b0b6_831a0e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-06-18T17:35:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e92eac0f_c26b3697",
+      "revId": "25827137376230424b71e12b5feb3c523eb86f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbedcf16_7dad0014",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "i think both of these are same. as attached host is the same as drac-name. we can drop i later if needed. i just try to address need for today.",
       "parentUuid": "dbedcf16_7dad0014",
+      "range": {
+        "startLine": 58,
+        "startChar": 92,
+        "endLine": 58,
+        "endChar": 107
+      },
+      "revId": "25827137376230424b71e12b5feb3c523eb86f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2a7b42_74860f5c",
+        "filename": "go/src/infra/cmd/shivas/utils/output.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-06-18T17:35:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c4d0dc5f_52ae9699",
       "range": {
         "startLine": 58,
         "startChar": 92,
