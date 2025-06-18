@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3edd3fe4_a4c08fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-18T21:00:21Z",
+      "side": 1,
+      "message": "Merging. The only difference after gregorynisbet@ gave a +1 is the test file, so it should be fine.",
+      "revId": "065062898c9a48c7ec6f3b2e33d2f524c1d7a753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f529a40_e183e287",
         "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
         "patchSetId": 2
@@ -14,6 +31,30 @@
       "writtenOn": "2025-06-18T17:38:37Z",
       "side": 1,
       "message": "I wish it was FullName in protoreflect. That would allow us to automatically apply the field masks for the proto....\n\nOne can only dream :(",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 59
+      },
+      "revId": "065062898c9a48c7ec6f3b2e33d2f524c1d7a753",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1e199c_fd1b2392",
+        "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-18T21:00:21Z",
+      "side": 1,
+      "message": "I think that may be doable ([Descriptor.FullName](https://pkg.go.dev/google.golang.org/protobuf/reflect/protoreflect#Descriptor)) but we would be better off constructing a whole library to support it. And we may face performance issues depending on the cost of reflection.",
+      "parentUuid": "5f529a40_e183e287",
       "range": {
         "startLine": 10,
         "startChar": 0,
