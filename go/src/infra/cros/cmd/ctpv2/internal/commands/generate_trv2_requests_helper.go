@@ -17,6 +17,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -97,8 +98,6 @@ type TrV2ReqHelper struct {
 	isAlRun          bool
 	isPartnerRun     bool
 	is3DRun          bool
-
-	testRunnerHours int64
 }
 
 type HwTarget struct {
@@ -121,7 +120,7 @@ func FakeHwTarget(board, model, variant string) *HwTarget {
 }
 
 // GenerateTrv2Req generates ScheduleBuildRequest.
-func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2ReqHelper, isLED bool) (*buildbucketpb.ScheduleBuildRequest, error) {
+func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2ReqHelper, isLED bool, tags []string) (*buildbucketpb.ScheduleBuildRequest, error) {
 	err := populateHelper(ctx, trHelper)
 	if err != nil {
 		return nil, errors.Annotate(err, "unable to build up context: ").Err()
@@ -163,9 +162,21 @@ func GenerateTrv2Req(ctx context.Context, canOutliveParent bool, trHelper *TrV2R
 		}
 	}
 
-	// If there is a passed in value then extend the execution timeout.
-	if false {
-		req.ExecutionTimeout = durationpb.New(24 * time.Hour)
+	for _, tag := range tags {
+
+		// If "tr-hours:" is found then set execution timeout of the TestRunner
+		// to its value.
+		//
+		// NOTE: This feature only works in private pools. It'll be ignored
+		// otherwise.
+		if after, found := strings.CutPrefix(tag, "tr-hours:"); found && trHelper.pool != DutPoolQuota {
+			hours, err := strconv.ParseInt(after, 10, 64)
+			if err != nil {
+				return nil, err
+			}
+			req.ExecutionTimeout = durationpb.New(time.Hour * time.Duration(hours))
+		}
+
 	}
 
 	return req, nil
