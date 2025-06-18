@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81a863b5_f3536d70",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T14:18:53Z",
+      "side": 1,
+      "message": "`maxDevicesAllocated` sounds like the upper limit of how many devices can be allocated, but it seems it\u0027s the highest number of allocated devices for the last 24 hours? If so maybe we could rename it to `maxDevicesAllocatedIn24Hours`",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bad8427_1d19e682",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T14:18:53Z",
+      "side": 1,
+      "message": "can these first 2 blocks be merged into one, where we do `max(allocated, maxDevicesAllocatedIn24Hours)/total` instead?",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6044cab4_842569f8",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T14:18:53Z",
+      "side": 1,
+      "message": "In the doc the priority is 1 for the first block and 2 for the second. Here we assign the same priority. Is that expected",
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b98df4_9ab87206",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T14:18:53Z",
+      "side": 1,
+      "message": "The condition here is `\u003e` while previous blocks have `\u003e\u003d`. Is that a typo? If it\u0027s by design then there must be some context about it so it would be nice to add it as a comment as well",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba4985f_46360ce3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-18T14:18:53Z",
+      "side": 1,
+      "message": "this part would be nice in a separate function, with some comment giving a context why minimum repairs is calculated this way",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
