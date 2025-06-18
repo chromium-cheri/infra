@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02738e8a_6c72246a",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-18T05:41:31Z",
+      "side": 1,
+      "message": "I feel it\u0027s better to have own method on StringValue, and caller uses type assertion.",
+      "parentUuid": "5c7d41e2_a87fc2a7",
+      "revId": "cd4e5ce669b928deb2a2aeac2c52532ef1e42848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b69db_a4c00acd",
