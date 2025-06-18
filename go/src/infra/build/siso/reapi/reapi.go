@@ -95,12 +95,13 @@ func (o *Option) UpdateProjectID(projID string) string {
 	if projID != "" && !strings.HasPrefix(o.Instance, "projects/") {
 		o.Instance = path.Join("projects", projID, "instances", o.Instance)
 	}
-	if projID == "" && strings.HasPrefix(o.Instance, "projects/") {
-		projID = strings.Split(o.Instance, "/")[1]
-	}
-	if projID == "" && !strings.HasPrefix(o.Instance, "projects/") {
-		// make Option invalid.
-		o.Instance = ""
+	if projID == "" {
+		if strings.HasPrefix(o.Instance, "projects/") {
+			// Assume this is Google RBE.
+			projID = strings.Split(o.Instance, "/")[1]
+		} else {
+			// Assume this is an alternative RBE backend.
+		}
 	}
 	return projID
 }
