@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed8077b0_c4cc09ad",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-18T06:04:02Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "52e38a46_b9a0f546",
+      "revId": "cd4e5ce669b928deb2a2aeac2c52532ef1e42848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b69db_a4c00acd",
