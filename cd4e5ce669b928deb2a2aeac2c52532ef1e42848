@@ -108,6 +108,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e38a46_b9a0f546",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-18T05:46:27Z",
+      "side": 1,
+      "message": "Then maybe follow https://pkg.go.dev/go.starlark.net/syntax#Quote?\n\nAlways RawGNString, provide `syntax.QuoteIfString(value)`?\n\nWDYT?",
+      "parentUuid": "d83204e0_099b193d",
+      "revId": "cd4e5ce669b928deb2a2aeac2c52532ef1e42848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa3b69db_a4c00acd",
