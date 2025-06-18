@@ -25,7 +25,7 @@ type Runner interface {
 var (
 	ServiceName     = "bols"
 	defaultLogDir   = fmt.Sprintf("/tmp/%s/", ServiceName)
-	defaultPort     = 80
+	defaultPort     = 9100
 	helpDescription = `bols_satlab tool
 The tool is allow to communicate with labstation tools and services on the host.
 Commands:
