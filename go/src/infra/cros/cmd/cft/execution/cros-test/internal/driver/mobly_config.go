@@ -171,7 +171,8 @@ type ConfigParams struct {
 	StarfishParams paramMap
 }
 
-func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg, devices []*labapi.Dut) *MoblyTestConfig {
+func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg,
+	devices []*labapi.Dut, lsnexues map[string]*labapi.IpEndpoint) *MoblyTestConfig {
 	logger.Println("Generating Mobly Test Config")
 	for _, arg := range metadata {
 		logger.Println(arg.Flag, arg.Value)

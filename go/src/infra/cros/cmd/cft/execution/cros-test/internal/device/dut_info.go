@@ -578,3 +578,33 @@ func deviceSerial(dut *labapi.Dut) (string, error) {
 	// Currently, we assume chromeos device serial is always <ip>:5555.
 	return fmt.Sprintf("%s:5555", crosSSH.Address), nil
 }
+
+// Returns a list of all lsnexus endpoints in a request, both companion and primary.
+func LSNexus(req *api.CrosTestRequest) map[string]*labapi.IpEndpoint {
+	addresses := make(map[string]*labapi.IpEndpoint)
+	if req.GetPrimary().GetLsnexusServer() != nil &&
+		req.GetPrimary().GetDut().GetChromeos().GetServo() != nil &&
+		req.GetPrimary().GetDut().GetChromeos().GetServo().GetState() != labapi.PeripheralState_BROKEN {
+		a := lsnexusKey(req.GetPrimary().GetDut().GetChromeos().GetSsh())
+		if a != "" {
+			addresses[a] = req.GetPrimary().GetLsnexusServer()
+		}
+	}
+	for _, c := range req.GetCompanions() {
+		if c.GetLsnexusServer() == nil ||
+			c.GetDut().GetChromeos().GetServo() == nil ||
+			c.GetDut().GetChromeos().GetServo().GetState() == labapi.PeripheralState_BROKEN {
+			continue
+		}
+		a := lsnexusKey(c.GetDut().GetChromeos().GetSsh())
+		if a != "" {
+			addresses[a] = c.GetLsnexusServer()
+		}
+	}
+	return addresses
+}
+
+func lsnexusKey(endPoint *labapi.IpEndpoint) string {
+	a := fmt.Sprintf("lsnexus_%s", endPoint.GetAddress())
+	return a
+}

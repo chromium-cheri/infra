@@ -380,6 +380,7 @@ func TestGenerateConfigs(t *testing.T) {
 		serials  []string
 		devices  []*labapi.Dut
 		metadata []*api.Arg
+		lsnexues map[string]*labapi.IpEndpoint
 	}{
 		{
 			name:    "full_config",
@@ -570,13 +571,23 @@ func TestGenerateConfigs(t *testing.T) {
 					},
 				},
 			},
+			lsnexues: map[string]*labapi.IpEndpoint{
+				"lsnexus_device1": {
+					Address: "lsnexus_primary",
+					Port:    1234,
+				},
+				"lsnexus_companiondevice": {
+					Address: "lsnexus_companion_1",
+					Port:    2345,
+				},
+			},
 			expected: fullConfig,
 		},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			config := NewMoblyConfig(log.Default(), test.serials, test.metadata, test.devices)
+			config := NewMoblyConfig(log.Default(), test.serials, test.metadata, test.devices, test.lsnexues)
 			// Convert to yaml to make it easier to compare.
 			yamlWant, err := yaml.Marshal(&test.expected)
 			if err != nil {
