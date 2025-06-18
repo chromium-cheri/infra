@@ -123,6 +123,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c42c838_211beada",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-18T05:28:52Z",
+      "side": 1,
+      "message": "better to remove all outputs?",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92096612_6e2a1ea6",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
         "patchSetId": 19
