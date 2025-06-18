@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1c4045c_efa0d47a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-18T18:31:50Z",
+      "side": 1,
+      "message": "This CL plumbs the LSNexus addresses to tradefed and Mobly tests. Please review. Thanks.",
+      "revId": "1dddcf7180f570306c97dcb66f80c8adbf0345be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
