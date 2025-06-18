@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7412da4_f2991c5a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-18T22:03:57Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"incorect\" is a possible misspelling of \"incorrect\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"incorect\" is a possible misspelling of \"incorrect\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 20
+      },
+      "revId": "5272aaa2c4bf2cef54ac5a63f83c4d1619e67dd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
