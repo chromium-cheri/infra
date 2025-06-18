@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9b92bc5_60e772d8",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-18T05:34:12Z",
+      "side": 1,
+      "message": "It seems it is only used when it is string value?\n\nthen it can be method on StringValue type only to get raw string value?",
+      "parentUuid": "a72fa204_e5e106fc",
+      "revId": "cd4e5ce669b928deb2a2aeac2c52532ef1e42848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa3b69db_a4c00acd",
         "filename": "go/src/infra/build/gong/gn/resolve/value.go",
         "patchSetId": 3

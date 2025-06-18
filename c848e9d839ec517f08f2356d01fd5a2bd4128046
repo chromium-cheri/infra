@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "499a3dbd_6ccd95be",
+        "filename": "go/src/infra/build/gong/gn/parse/parse_node.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-18T05:34:12Z",
+      "side": 1,
+      "message": "better to return error?\n\n(and syntax.MakeErrorAt too?)",
+      "revId": "c848e9d839ec517f08f2356d01fd5a2bd4128046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
