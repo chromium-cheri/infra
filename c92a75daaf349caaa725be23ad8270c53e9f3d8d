@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7c05716_df872b1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200abf96_2e6881f6",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a96f048_59971fbd",
@@ -66,6 +84,24 @@
       "writtenOn": "2025-06-18T05:27:41Z",
       "side": 1,
       "message": "Warningf ?",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca6eb65_ad8ed0f3",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a96f048_59971fbd",
       "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff15cf06_bc45453e",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8338bda0_4037a387",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "811a6a88_af328db0",
@@ -104,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6dcfb75_1f37c1b9",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811a6a88_af328db0",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae3ca0e_3e1b17d4",
@@ -117,6 +189,24 @@
       "writtenOn": "2025-06-18T05:27:41Z",
       "side": 1,
       "message": "better to match with condition above?",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0fb68e_272c547f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae3ca0e_3e1b17d4",
       "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "edd8ef96_d0efddb5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "I added removing the outputs before the build but it\u0027s now failing to flush on second build after cache hit. Is there something obvious that I\u0027m missing here? The digests and paths seem fine and I didn\u0027t make much progress while debugging. \n\n@ukai@google.com would appreciate any advice thanks",
+      "parentUuid": "2c42c838_211beada",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92096612_6e2a1ea6",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
         "patchSetId": 19
@@ -151,6 +259,24 @@
       "writtenOn": "2025-06-18T05:27:41Z",
       "side": 1,
       "message": "better to match with condition above?",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a940a880_a33c6a47",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92096612_6e2a1ea6",
       "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abceefc5_1f82dea8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "specified name explicitly similar to other tests",
+      "parentUuid": "96c2821b_1066a095",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d74d2765_9d728fd6",
@@ -185,6 +329,24 @@
       "writtenOn": "2025-06-18T05:27:41Z",
       "side": 1,
       "message": "use type\u003dargparse.FileType() ?",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53c220a_4a46a221",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/tools/action.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d74d2765_9d728fd6",
       "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6801726_6708aa8e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/tools/action.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95bb8013_96916a63",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "968d8190_6faf959b",
@@ -219,6 +399,24 @@
       "writtenOn": "2025-06-18T05:27:41Z",
       "side": 1,
       "message": "options.output.write(options.input.read())\n?",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4b018c_658315d8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/tools/action.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T07:08:29Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "968d8190_6faf959b",
       "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
