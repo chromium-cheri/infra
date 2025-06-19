@@ -16,6 +16,24 @@
       "message": "filepath.Join ?",
       "revId": "251c720bfd615ef62a626122888b9451d08c7ac1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e878de54_893372f2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T20:02:48Z",
+      "side": 1,
+      "message": "updated thanks",
+      "parentUuid": "5ec945cf_2c5c0538",
+      "revId": "251c720bfd615ef62a626122888b9451d08c7ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
