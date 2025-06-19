@@ -50,6 +50,23 @@
       "message": "@ukai@google.com could you please explain a bit about updateDeps() feature? Can I move trustedLocalUpload() before it? \n\nI have found that in an actual chromium build the updateDeps() seems to mutate the inputRootDigest which prevents cache hits. Specifically, the repro workflow is: \n\n1) autogn\n2) build local + upload enabled\n3) delete output \n4) autogn again\n5) build local with remote cache enabled \n\nwhen comparing the inputRoot digests the difference in a sample action I inspected is an empty `out/x/gen` folder. \n\nthank you again",
       "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773cc58d_682d329e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
+        "patchSetId": 25
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-19T23:56:42Z",
+      "side": 1,
+      "message": "nit: will fix tab formatting consistency",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
