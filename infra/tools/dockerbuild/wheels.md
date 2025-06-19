@@ -2148,6 +2148,20 @@ wheel: <
 
 * *universal*
 
+## **crossbench-py3**
+
+### 1.0.5
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/crossbench-py3"
+  version: "version:1.0.5"
+>
+```
+
+
+* *universal*
+
 ## **cryptography**
 
 ### 3.3.2.chromium.1
