@@ -128,13 +128,15 @@ func (b *Builder) runStep(ctx context.Context, step *Step) (err error) {
 			return context.Cause(ctx)
 		default:
 		}
-		fmt.Printf("%s\n", step.def.Binding("command"))
+		ui.Default.Infof("%s\n", step.def.Binding("command"))
 		b.plan.done(ctx, step)
 		return nil
 	}
 
 	b.progressStepStarted(ctx, step)
+	b.statusReporter.BuildStepStarted(step)
 	defer b.progressStepFinished(ctx, step)
+	defer b.statusReporter.BuildStepFinished(step)
 
 	step.setPhase(stepHandler)
 	exited, err := b.handleStep(ctx, step)

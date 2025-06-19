@@ -146,7 +146,8 @@ type Builder struct {
 	projectID string
 	metadata  metadata.Metadata
 
-	progress progress
+	statusReporter StatusReporter
+	progress       progress
 
 	// path system used in the build.
 	path   *Path
@@ -244,6 +245,10 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 	if start.IsZero() {
 		start = time.Now()
 	}
+	var statusReporter StatusReporter = noopStatusReporter{}
+	if sr, ok := ui.Default.(StatusReporter); ok {
+		statusReporter = sr
+	}
 	ew := opts.ExplainWriter
 	if ew == nil {
 		ew = io.Discard
@@ -317,6 +322,8 @@ func New(ctx context.Context, graph Graph, opts Options) (*Builder, error) {
 		id:        opts.ID,
 		projectID: opts.ProjectID,
 		metadata:  opts.Metadata,
+
+		statusReporter: statusReporter,
 
 		path:              opts.Path,
 		hashFS:            opts.HashFS,
@@ -434,6 +441,9 @@ func (b numBytes) String() string {
 // Build builds args with the name.
 func (b *Builder) Build(ctx context.Context, name string, args ...string) (err error) {
 	started := time.Now()
+	b.statusReporter.BuildStarted()
+	defer b.statusReporter.BuildFinished()
+
 	// pctx is parent context, that is used to check
 	// original context is canceled or not.
 	pctx := ctx
@@ -484,6 +494,7 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	}
 	b.plan = sched.plan
 	b.stats = newStats(sched.total)
+	b.statusReporter.PlanHasTotalSteps(sched.total)
 
 	stat := b.Stats()
 	if stat.Total == 0 {
@@ -793,17 +804,17 @@ loop:
 		go func() {
 			time.Sleep(10 * time.Minute)
 			// expect siso process finishes before it runs
-			fmt.Fprintf(os.Stderr, "\nBUG: http://b/360961799 - siso didn't finish in %s after build finished \ndump all goroutines:\n", time.Since(finished))
+			ui.Default.Errorf("\nBUG: http://b/360961799 - siso didn't finish in %s after build finished \ndump all goroutines:\n", time.Since(finished))
 			err := pprof.Lookup("goroutine").WriteTo(os.Stderr, 1)
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "failed to WriteTo: %v\n", err)
+				ui.Default.Errorf("failed to WriteTo: %v\n", err)
 			}
-			fmt.Fprintf(os.Stderr, "\nwait more 10 minutes.\n")
+			ui.Default.Warningf("\nwait more 10 minutes.\n")
 			time.Sleep(10 * time.Minute)
-			fmt.Fprintf(os.Stderr, "siso still didn't finish in %s after build finished \ndump all goroutines:\n", time.Since(finished))
+			ui.Default.Errorf("siso still didn't finish in %s after build finished \ndump all goroutines:\n", time.Since(finished))
 			err = pprof.Lookup("goroutine").WriteTo(os.Stderr, 1)
 			if err != nil {
-				fmt.Fprintf(os.Stderr, "failed to WriteTo: %v\n", err)
+				ui.Default.Errorf("failed to WriteTo: %v\n", err)
 			}
 			os.Exit(1)
 		}()
