@@ -16,6 +16,24 @@
       "message": "`kvm_interface` in the field path may be unnecessary. Let me know what you think.",
       "revId": "be69e2d52845ea7470e0b455fe47f3a63dc96c22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b878bcf_9fdcdfbe",
+        "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-19T00:14:46Z",
+      "side": 1,
+      "message": "More specifically, `kvm_interface.kvm` is up to spec, but it\u0027s verbose and we have other fields which skip the message field name.",
+      "parentUuid": "6b3b5055_aa12a098",
+      "revId": "be69e2d52845ea7470e0b455fe47f3a63dc96c22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
