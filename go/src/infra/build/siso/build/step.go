@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/infra/build/siso/execute/reproxyexec"
 	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/infra/build/siso/o11y/trace"
+	"go.chromium.org/infra/build/siso/toolsupport/shutil"
 )
 
 // StepDef is a build step definition.
@@ -123,6 +124,7 @@ type Edge struct {
 
 // Step is a build step.
 type Step struct {
+	idnum   int
 	def     StepDef
 	nwaits  int
 	outputs []Target
@@ -146,6 +148,35 @@ type Step struct {
 	metrics StepMetric
 
 	state *stepState
+}
+
+// IDNum is a step identification number.
+func (s *Step) IDNum() int { return s.idnum }
+
+// Desc returns step's description.
+func (s *Step) Desc() string {
+	return s.cmd.Desc
+}
+
+// Command returns step's command line.
+func (s *Step) Command() string {
+	// TODO: cmd for windows?
+	return shutil.Join(s.cmd.Args)
+}
+
+// IsConole reports whether it uses console pool.
+func (s *Step) IsConsole() bool {
+	return s.cmd.Console
+}
+
+// ExitCode returns exit code of the step.
+func (s *Step) ExitCode() int32 {
+	return s.cmd.ExitCode()
+}
+
+// OutputResult returns output result of the step.
+func (s *Step) OutputResult() string {
+	return s.cmd.OutputResult()
 }
 
 type stepState struct {
