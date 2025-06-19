@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e092c26_35cacc88",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-19T12:22:58Z",
+      "side": 1,
+      "message": "Can you split the changes on the UI changes to make this CL a bit smaller?",
+      "revId": "dff7132d132f07f39879c98f6b9ef97721aa0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
