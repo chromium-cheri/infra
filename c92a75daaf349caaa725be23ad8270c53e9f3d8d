@@ -248,6 +248,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad3de6fa_10ce1931",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-19T08:03:03Z",
+      "side": 1,
+      "message": "ah.\n\ncached result\u0027s have \"out/siso/asserts.out\" etc as output, but action result\u0027s output path should be dir relative, not exec root relative.\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/6651685",
+      "parentUuid": "edd8ef96_d0efddb5",
+      "revId": "c92a75daaf349caaa725be23ad8270c53e9f3d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92096612_6e2a1ea6",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
         "patchSetId": 19
