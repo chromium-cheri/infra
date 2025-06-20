@@ -46,6 +46,30 @@
       },
       "revId": "ff80400a0ffe3217950e686ca88652e2831d042e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deef8b3f_f2e97ad8",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-20T02:34:00Z",
+      "side": 1,
+      "message": "ah, just use \"command\"\u0027s value is better?",
+      "parentUuid": "c06def86_62463d50",
+      "range": {
+        "startLine": 163,
+        "startChar": 10,
+        "endLine": 163,
+        "endChar": 26
+      },
+      "revId": "ff80400a0ffe3217950e686ca88652e2831d042e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
