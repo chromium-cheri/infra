@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50867671_09f2eb4f",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-06-20T14:13:47Z",
+      "side": 1,
+      "message": "Done (I think)",
+      "parentUuid": "ff06a73b_7fbb7f0e",
+      "revId": "f82de5d780c87b689ba130ea84939c6989a94526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a77091c_e907e4fd",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 1
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-18T23:59:57Z",
       "side": 1,
       "message": "we\u0027ll need auth even if reopt is not valid, but want to use cloud logging etc?\n\nso \n\nif projectID !\u003d \"\" || c.reopt.IsValid() \n\nor check c.enableCloudLogging || c.enableResultstore || c.enableCloudProfiler || c.enableCloudTrace || c.enableCloudMonitoring too?",
+      "revId": "f82de5d780c87b689ba130ea84939c6989a94526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e788d779_dfff96e5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-06-20T14:13:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a77091c_e907e4fd",
       "revId": "f82de5d780c87b689ba130ea84939c6989a94526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
