@@ -17,7 +17,8 @@ package util
 const (
 	// Common
 	CapacityPath                string = "capacity"
-	DeploymentTicketPath        string = "deploymentTicket"
+	CapacityPortPath            string = "capacity_port"
+	ymentTicketPath             string = "deploymentTicket"
 	DescriptionPath             string = "description"
 	LogicalZonePath             string = "logicalZone"
 	MacAddressPath              string = "mac_address"
