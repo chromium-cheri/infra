@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "baaaab57_e24414a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-20T02:18:03Z",
+      "side": 1,
+      "message": "yep I will do so tomorrow with notes (It\u0027s evening for me now)",
+      "parentUuid": "c2fea703_cf97dc7b",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3aeffde3_91d8fcdf",
@@ -131,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7645063_95743209",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-20T02:18:03Z",
+      "side": 1,
+      "message": "I agree to merge now and follow-up due to complexity. Feel free to approve and resolve comments to land it (I am mostly using them as personal notes). CC @ukai@google.com for second approval",
+      "parentUuid": "40441ed6_aee4a87e",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "773cc58d_682d329e",
         "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
         "patchSetId": 25
@@ -142,6 +184,24 @@
       "writtenOn": "2025-06-19T23:56:42Z",
       "side": 1,
       "message": "nit: will fix tab formatting consistency",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0165c9a_739593df",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
+        "patchSetId": 25
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-20T02:18:03Z",
+      "side": 1,
+      "message": "away from work so won\u0027t block on this if you want to merge",
+      "parentUuid": "773cc58d_682d329e",
       "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
