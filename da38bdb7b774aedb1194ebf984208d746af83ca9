@@ -22,6 +22,30 @@
       },
       "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a115af8d_51921389",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-06-20T23:27:40Z",
+      "side": 1,
+      "message": "hmm.. then, how does the command in line 139 work?",
+      "parentUuid": "8c117a41_4a445160",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 80
+      },
+      "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
