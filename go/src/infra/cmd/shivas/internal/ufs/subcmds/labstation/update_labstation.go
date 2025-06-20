@@ -198,7 +198,11 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 			// Check if deploy task is required or force deploy is set.
 			if c.forceDeploy || c.isDeployTaskRequired(req) {
 				unitName := req.MachineLSE.GetHostname()
-				deployBuilderHive := ufsUtil.GetHiveForDut(unitName, utils.GetHive(ctx, ic, unitName))
+				hiveName, err := utils.GetHive(ctx, ic, unitName)
+				if err != nil {
+					return err
+				}
+				deployBuilderHive := ufsUtil.GetHiveForDut(unitName, hiveName)
 				if c.hive != "" {
 					deployBuilderHive = c.hive
 				}

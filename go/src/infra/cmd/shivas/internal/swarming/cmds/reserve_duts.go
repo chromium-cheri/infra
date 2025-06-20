@@ -105,7 +105,11 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	}
 	c.session = fmt.Sprintf("admin-session:%s", c.session)
 	for _, unitName := range args {
-		hive := ufsUtil.GetHiveForDut(unitName, utils.GetHive(ctx, ic, unitName))
+		hiveName, err := utils.GetHive(ctx, ic, unitName)
+		if err != nil {
+			return err
+		}
+		hive := ufsUtil.GetHiveForDut(unitName, hiveName)
 		realBuilderName := buildbucket.BuilderNamePerHive(utils.ReserveBuilderName, hive)
 		adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {

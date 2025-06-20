@@ -95,7 +95,11 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, dutName := range args {
-		hive := ufsUtil.GetHiveForDut(dutName, utils.GetHive(ctx, ic, dutName))
+		hiveName, err := utils.GetHive(ctx, ic, dutName)
+		if err != nil {
+			return err
+		}
+		hive := ufsUtil.GetHiveForDut(dutName, hiveName)
 		builderName, taskName := c.getBuilderAndTaskName()
 		realBuilderName := buildbucket.BuilderNamePerHive(builderName, hive)
 		adminParams, err := utils.PrepareAdminParams(ctx, dutName, realBuilderName, e.AdminService, ic, authOpts)

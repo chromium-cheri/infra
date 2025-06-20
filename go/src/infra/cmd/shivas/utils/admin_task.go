@@ -9,6 +9,9 @@ import (
 	"fmt"
 	"io"
 
+	"google.golang.org/grpc/codes"
+	status "google.golang.org/grpc/status"
+
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
 
@@ -60,15 +63,19 @@ func PrepareAdminParams(ctx context.Context, unitName, realBuilderName, adminSer
 }
 
 // GetHive returns hive for a host in UFS
-func GetHive(ctx context.Context, ic ufsAPI.FleetClient, hostname string) string {
+func GetHive(ctx context.Context, ic ufsAPI.FleetClient, hostname string) (string, error) {
 	dut, err := ic.GetMachineLSE(ctx, &ufsAPI.GetMachineLSERequest{
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, hostname),
 	})
-	// If DUT doesn't exist, just return empty hive as the job won't be triggered anyway
-	if err != nil {
-		return ""
+	if err == nil {
+		// Found the dut; we're good.
+		return ufsUtil.GetHiveForDut(hostname, dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive()), nil
 	}
-	return ufsUtil.GetHiveForDut(hostname, dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetHive())
+	if stat, _ := status.FromError(err); stat.Code() == codes.NotFound {
+		// Successfully contacted UFS and we *know* there's no hive associated to this DUT.
+		return "", nil
+	}
+	return "", fmt.Errorf("getting hive: %w", err)
 }
 
 // PrintTasksBatchLink prints batch link for scheduled tasks.

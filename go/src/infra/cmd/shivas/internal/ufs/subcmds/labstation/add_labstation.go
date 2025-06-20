@@ -196,7 +196,11 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 
 		// Trigger Deployment Job
 		labstationName := params.Labstation.GetHostname()
-		deployBuilderHive := ufsUtil.GetHiveForDut(labstationName, utils.GetHive(ctx, ic, labstationName))
+		hiveName, err := utils.GetHive(ctx, ic, labstationName)
+		if err != nil {
+			return err
+		}
+		deployBuilderHive := ufsUtil.GetHiveForDut(labstationName, hiveName)
 		realBuilderName := buildbucket.BuilderNamePerHive(utils.DeploymentBuilderName, deployBuilderHive)
 		adminParams, err := utils.PrepareAdminParams(ctx, labstationName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
