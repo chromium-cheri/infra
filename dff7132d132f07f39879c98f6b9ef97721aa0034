@@ -16,6 +16,24 @@
       "message": "Can you split the changes on the UI changes to make this CL a bit smaller?",
       "revId": "dff7132d132f07f39879c98f6b9ef97721aa0034",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1649ea_f439577d",
+        "filename": "go/src/infra/build/siso/ui/ui.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-20T01:55:07Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/6656802",
+      "parentUuid": "9e092c26_35cacc88",
+      "revId": "dff7132d132f07f39879c98f6b9ef97721aa0034",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
