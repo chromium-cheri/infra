@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9a37b9_b25e6534",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-20T20:17:08Z",
+      "side": 1,
+      "message": "example of repro: \n\n```\n2025/06/20 13:15:55 🚨 UpdateActionResult(hash:\"7501e95c87e1fe6fa91c2975bce20906c71daaafeba4ff1da1f99b7659879d4b\" size_bytes:397) \u003d\u003e Error: rpc error: code \u003d InvalidArgument desc \u003d client should not populate stdout_raw during upload\n```",
+      "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
