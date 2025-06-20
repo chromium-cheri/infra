@@ -20,7 +20,7 @@ const (
 	DeploymentTicketPath  string = "deploymentTicket"
 	DescriptionPath       string = "description"
 	LogicalZonePath       string = "logicalZone"
-	MacAddressPath        string = "macAddress"
+	MacAddressPath        string = "mac_address"
 	MachinePath           string = "machine"
 	MachinesPath          string = "machines"
 	ManufacturerPath      string = "manufacturer"
@@ -42,8 +42,9 @@ const (
 	ZonePath              string = "zone"
 	ZonesPath             string = "zones"
 	ZonesRemovePath       string = "zones.remove"
-	// Non-standard
+	// Non-standard paths for backwards compatibility.
 	ResourceStateCamelPath string = "resourceState"
+	MacAddressCamelPath    string = "macAddress"
 
 	// Location
 	LocationAislePath       string = "location.aisle"
@@ -178,7 +179,11 @@ const (
 	BbnumPath string = "bbnum"
 
 	// Drac
-	DisplayNamePath string = "displayName"
+	DisplayNamePath             string = "display_name"
+	SwitchInterfaceSwitchPath   string = "switch_interface.switch"
+	SwitchInterfacePortNamePath string = "switch_interface.port_name"
+	// Non-standard paths for backwards compatibility.
+	DisplayNameCamelPath string = "displayName"
 
 	// Vlan
 	VlanAddressPath string = "vlan_address"
