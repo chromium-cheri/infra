@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c117a41_4a445160",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-20T16:26:35Z",
+      "side": 1,
+      "message": "Just a heads up this won\u0027t work as you expect. This uses os/exec under the hood which doesn\u0027t support redirects.\n\n```\nUnlike the \"system\" library call from C and other languages, the os/exec package intentionally does not invoke the system shell and does not expand any glob patterns or handle other expansions, pipelines, or redirections typically done by shells.\n```\nhttps://pkg.go.dev/os/exec#pkg-overview\n\nYou likely want to make a new logger using io.Multiwriter to send the logs to two separate streams.\n\nhttps://pkg.go.dev/io#MultiWriter",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 80
+      },
+      "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
