@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23f370c8_79f3da21",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-20T00:26:15Z",
+      "side": 1,
+      "message": "hmm, don\u0027t we create such directory at the beginning of the build?\n@jwata ?",
+      "parentUuid": "35a1ff1d_468e88f8",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "773cc58d_682d329e",
         "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
         "patchSetId": 25
