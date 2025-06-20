@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9954fbbe_cb988751",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T01:40:54Z",
+      "side": 1,
+      "message": "Yeah, the output dirs should be created here.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/builder.go;l\u003d638-646;drc\u003dfb5f6cdf4d477a553cf0ffc608357a31cdcc5ec3",
+      "parentUuid": "23f370c8_79f3da21",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "773cc58d_682d329e",
         "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
         "patchSetId": 25
