@@ -33,6 +33,24 @@
       "message": "I believe we need `defer conn.Close()` here",
       "revId": "fbdbef472b17ce3e545639764ccf34045b8a73b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743e0bdd_a45745c8",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/verify.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-20T21:35:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eecfacb2_be724a48",
+      "revId": "fbdbef472b17ce3e545639764ccf34045b8a73b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
