@@ -764,6 +764,34 @@ func (c *Cmd) SetRemoteFallbackResult(result *rpb.ActionResult, err error) {
 	c.remoteFallbackError = err
 }
 
+// GetRawStdoutAsDigest returns rawStdout as digest.Data from result if it exists
+func (c *Cmd) GetRawStdoutAsDigest(ctx context.Context) *digest.Data {
+	result, _ := c.ActionResult()
+	if result == nil {
+		return nil
+	}
+	rawStdout := result.GetStdoutRaw()
+	if rawStdout == nil {
+		return nil
+	}
+	stdoutData := digest.FromBytes("stdout", result.StdoutRaw)
+	return &stdoutData
+}
+
+// GetRawStderrAsDigest returns rawStdout as digest.Data from result if it exists
+func (c *Cmd) GetRawStderrAsDigest(ctx context.Context) *digest.Data {
+	result, _ := c.ActionResult()
+	if result == nil {
+		return nil
+	}
+	rawStderr := result.GetStderrRaw()
+	if rawStderr == nil {
+		return nil
+	}
+	stderrData := digest.FromBytes("stderr", result.StderrRaw)
+	return &stderrData
+}
+
 // RemoteFallbackResult returns the remote action failed result and remote error of the cmd, which ended up with local fallback.
 func (c *Cmd) RemoteFallbackResult() (*rpb.ActionResult, error) {
 	return c.remoteFallbackResult, c.remoteFallbackError
