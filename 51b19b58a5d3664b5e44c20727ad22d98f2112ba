@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "98328645_d5518f4e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T06:51:41Z",
+      "side": 1,
+      "message": "just filed https://crbug.com/426405322\nPlease add the bug number here.",
+      "parentUuid": "baaaab57_e24414a7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3aeffde3_91d8fcdf",
@@ -184,6 +208,24 @@
       "writtenOn": "2025-06-20T06:51:05Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "e7645063_95743209",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f3f93c_1473a6db",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T06:51:41Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "e7645063_95743209",
       "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
