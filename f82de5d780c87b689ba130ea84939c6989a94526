@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d2070e9_455fb018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-20T06:04:32Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/6657620 address the issue?",
+      "revId": "f82de5d780c87b689ba130ea84939c6989a94526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff06a73b_7fbb7f0e",
