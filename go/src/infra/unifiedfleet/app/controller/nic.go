@@ -209,11 +209,15 @@ func processNicUpdateMask(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic
 	// update the fields in the existing/old nic
 	for _, path := range mask.Paths {
 		switch path {
-		case "machine":
+		case ufsUtil.MachinePath:
 			oldNic.Machine = nic.GetMachine()
-		case "macAddress":
+		case ufsUtil.MacAddressCamelPath:
+			fallthrough
+		case ufsUtil.MacAddressPath:
 			oldNic.MacAddress = nic.GetMacAddress()
-		case "switch":
+		case ufsUtil.SwitchCamelPath:
+			fallthrough
+		case ufsUtil.SwitchInterfaceSwitchPath:
 			if oldNic.GetSwitchInterface() == nil {
 				oldNic.SwitchInterface = &ufspb.SwitchInterface{
 					Switch: nic.GetSwitchInterface().GetSwitch(),
@@ -221,7 +225,9 @@ func processNicUpdateMask(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic
 			} else {
 				oldNic.GetSwitchInterface().Switch = nic.GetSwitchInterface().GetSwitch()
 			}
-		case "portName":
+		case ufsUtil.PortNameCamelPath:
+			fallthrough
+		case ufsUtil.SwitchInterfacePortNamePath:
 			if oldNic.GetSwitchInterface() == nil {
 				oldNic.SwitchInterface = &ufspb.SwitchInterface{
 					PortName: nic.GetSwitchInterface().GetPortName(),
@@ -229,9 +235,11 @@ func processNicUpdateMask(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic
 			} else {
 				oldNic.GetSwitchInterface().PortName = nic.GetSwitchInterface().GetPortName()
 			}
-		case "tags":
+		case ufsUtil.TagsPath:
 			oldNic.Tags = mergeTags(oldNic.GetTags(), nic.GetTags())
-		case "resourceState":
+		case ufsUtil.ResourceStateCamelPath:
+			fallthrough
+		case ufsUtil.ResourceStatePath:
 			oldNic.ResourceState = nic.GetResourceState()
 		}
 	}
@@ -415,28 +423,36 @@ func validateNicUpdateMask(ctx context.Context, nic *ufspb.Nic, mask *field_mask
 		// validate the give field mask
 		for _, path := range mask.Paths {
 			switch path {
-			case "name":
+			case ufsUtil.NamePath:
 				return status.Error(codes.InvalidArgument, "validateNicUpdateMask - name cannot be updated, delete and create a new nic instead")
-			case "update_time":
+			case ufsUtil.UpdateTimePath:
 				return status.Error(codes.InvalidArgument, "validateNicUpdateMask - update_time cannot be updated, it is a Output only field")
-			case "switch":
+			case ufsUtil.SwitchCamelPath:
 				fallthrough
-			case "portName":
+			case ufsUtil.PortNameCamelPath:
+				fallthrough
+			case ufsUtil.SwitchInterfaceSwitchPath:
+				fallthrough
+			case ufsUtil.SwitchInterfacePortNamePath:
 				// Check switch interface validity in processNicUpdateMask later.
 				if nic.GetSwitchInterface() == nil {
 					return status.Error(codes.InvalidArgument, "validateNicUpdateMask - switch interface cannot be empty/nil.")
 				}
-			case "machine":
+			case ufsUtil.MachinePath:
 				if nic.GetMachine() == "" {
 					status.Error(codes.InvalidArgument, "validateNicUpdateMask - machine cannot be empty")
 				}
-			case "macAddress":
+			case ufsUtil.MacAddressCamelPath:
+				fallthrough
+			case ufsUtil.MacAddressPath:
 				if err := validateMacAddress(ctx, nic.GetName(), nic.GetMacAddress()); err != nil {
 					return err
 				}
-			case "tags":
+			case ufsUtil.TagsPath:
 				// valid fields, nothing to validate.
-			case "resourceState":
+			case ufsUtil.ResourceStateCamelPath:
+				fallthrough
+			case ufsUtil.ResourceStatePath:
 				// valid fields, nothing to validate.
 			default:
 				return status.Errorf(codes.InvalidArgument, "validateNicUpdateMask - unsupported update mask path %q", path)
