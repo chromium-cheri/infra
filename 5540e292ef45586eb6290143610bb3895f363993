@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8ca584_32f806ec",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a863b5_f3536d70",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b917546e_3cb1c6d6",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bad8427_1d19e682",
+      "range": {
+        "startLine": 95,
+        "startChar": 49,
+        "endLine": 95,
+        "endChar": 68
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6044cab4_842569f8",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-06-18T14:18:53Z",
       "side": 1,
       "message": "In the doc the priority is 1 for the first block and 2 for the second. Here we assign the same priority. Is that expected",
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b318af_c0378dae",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "6044cab4_842569f8",
       "revId": "5540e292ef45586eb6290143610bb3895f363993",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e6dfbe_6f5dac52",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "No but the `0.1` is",
+      "parentUuid": "98b98df4_9ab87206",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba4985f_46360ce3",
@@ -100,6 +190,30 @@
       "writtenOn": "2025-06-18T14:18:53Z",
       "side": 1,
       "message": "this part would be nice in a separate function, with some comment giving a context why minimum repairs is calculated this way",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87cb9e43_fa893cdd",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "I didnt split it into a different function but I added a comment, what do you think?",
+      "parentUuid": "7ba4985f_46360ce3",
       "range": {
         "startLine": 105,
         "startChar": 0,

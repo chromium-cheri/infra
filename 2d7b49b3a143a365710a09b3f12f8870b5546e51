@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86b18ddb_718c6239",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5909d9b8_7f6af211",
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2abbb2b5_a67a472e",
@@ -372,6 +390,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c6dc87_3d759200",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "Now I am using queryutils, I had to add a new `.IN`, I am still not sure that it was worth all the new code but we have it now :^)",
+      "parentUuid": "6dc536dd_3188b1bb",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94425846_ab385b41",
@@ -528,6 +570,30 @@
       "side": 1,
       "message": "thanks for access!\n\nMy thoughts about it here are that the logic here I think is quite confusing by nature. I spend a good half an hour on reading the doc and this logic here and I still don\u0027t really understand what it really does. I would try to make it as little confusing as possible. My ideas are:\n1. Separate the priority calculation to a separate function, with a meaningful name (I\u0027m honestly a bit confused about what this priority actually means)\n2. Add a comment about what it really does, who is in charge of these numbers etc. Potentially adding a link to the doc you shared, although the doc is as confusing to me as the code XD\n3. Give some meaningful context in comments around why something is defined as one priority or another. E.g. I\u0027m not really sure why exactly `offline/total + allocated/local \u003e\u003d 0.8` is defined as `BREACHED`. There must be some logic behind it, but I don\u0027t really understand it\n4. I believe the logic behind what is considered `BREACH` and what not is probably coming from the omnilab team?? I guess there must be some external source for these numbers with some context on them as they seem to be SLOs for some clients, would be cool to link it\n5. Overall it would be nice to split this whole function into smaller chunks so that the basic flow is more readable",
       "parentUuid": "06ab29f4_66853cb1",
+      "range": {
+        "startLine": 93,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 64
+      },
+      "revId": "2d7b49b3a143a365710a09b3f12f8870b5546e51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43cc3a2f_75cac6e0",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-20T16:45:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed87de66_43b31cd3",
       "range": {
         "startLine": 93,
         "startChar": 61,
