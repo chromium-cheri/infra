@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "10608e89_cb582488",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-20T03:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2a24da_d1b9d9db",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "4056cd03ce77de5fa3c7d855d63dbab62b9ceea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "563c0b9d_75be45ae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-20T03:49:37Z",
       "side": 1,
       "message": "Typo",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 11
+      },
+      "revId": "4056cd03ce77de5fa3c7d855d63dbab62b9ceea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "859849b3_44173442",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-20T03:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08c4ed7e_47d95a36",
       "range": {
         "startLine": 165,
         "startChar": 3,
