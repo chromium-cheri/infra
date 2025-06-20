@@ -18,6 +18,7 @@ const (
 	// Common
 <<<<<<< PATCH SET (843d9a [UFS] Modify update_drac field masks to follow google's guid)
 	CapacityPath                string = "capacity"
+	CapacityPortPath            string = "capacity_port"
 	DeploymentTicketPath        string = "deploymentTicket"
 	DescriptionPath             string = "description"
 	LogicalZonePath             string = "logicalZone"
