@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/server/sqldb"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
-	"go.chromium.org/infra/fleetconsole/internal/database/android_repair_metrics_db"
+	androidrepairmetricsdb "go.chromium.org/infra/fleetconsole/internal/database/android_repair_metrics_db"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
