@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2a24da_d1b9d9db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-20T03:49:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"Repoter\" is a possible misspelling of \"Reporter\", \"Repeater\", or \"Remoter\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"Repoter\" is a possible misspelling of \"Reporter\", \"Repeater\", or \"Remoter\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "4056cd03ce77de5fa3c7d855d63dbab62b9ceea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "563c0b9d_75be45ae",
@@ -14,6 +37,29 @@
       "writtenOn": "2025-06-20T02:34:00Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "4056cd03ce77de5fa3c7d855d63dbab62b9ceea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c4ed7e_47d95a36",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-20T03:49:37Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 11
+      },
       "revId": "4056cd03ce77de5fa3c7d855d63dbab62b9ceea8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
