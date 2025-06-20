@@ -34,6 +34,24 @@
       "parentUuid": "432ea69e_16bfddbe",
       "revId": "f9a52302164dd50f9864c28d80115fce06220f13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17eb5137_011965df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-06-20T15:29:32Z",
+      "side": 1,
+      "message": "Just tested at head and it seems to send actions to remote with 6657898",
+      "parentUuid": "d38a5426_9fbebe91",
+      "revId": "f9a52302164dd50f9864c28d80115fce06220f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
