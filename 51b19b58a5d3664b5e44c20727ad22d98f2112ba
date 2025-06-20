@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fea703_cf97dc7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T01:51:49Z",
+      "side": 1,
+      "message": "Can you file a bug about \"support uploading action cache\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3aeffde3_91d8fcdf",
@@ -84,6 +107,24 @@
       "side": 1,
       "message": "Yeah, the output dirs should be created here.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/builder.go;l\u003d638-646;drc\u003dfb5f6cdf4d477a553cf0ffc608357a31cdcc5ec3",
       "parentUuid": "23f370c8_79f3da21",
+      "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40441ed6_aee4a87e",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-20T01:51:49Z",
+      "side": 1,
+      "message": "I would merge this CL first, and discuss on a bug.",
+      "parentUuid": "9954fbbe_cb988751",
       "revId": "51b19b58a5d3664b5e44c20727ad22d98f2112ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
