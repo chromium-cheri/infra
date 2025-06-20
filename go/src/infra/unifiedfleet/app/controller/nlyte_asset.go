@@ -111,6 +111,36 @@ func GetNlyteAsset(ctx context.Context, name string) (*ufspb.Asset, error) {
 	return asset, nil
 }
 
+// DeleteNlyteAsset deletes an Nlyte asset from UFS
+func DeleteNlyteAsset(ctx context.Context, name string) error {
+	hc := &HistoryClient{}
+	f := func(ctx context.Context) error {
+		asset, err := registration.GetNlyteAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset - cannot find asset %s", name).Err()
+		}
+		if err := validateDeleteAsset(ctx, asset); err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
+		}
+		// delete associated machine
+		if err := deleteMachineHelper(ctx, asset.GetName()); err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete associated machine %s", asset.GetName()).Err()
+		}
+		// delete the asset
+		err = registration.DeleteNlyteAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
+		}
+		hc.LogAssetChanges(asset, nil)
+		err = hc.SaveChangeEvents(ctx)
+		if err != nil {
+			return errors.Annotate(err, "DeleteAsset- unable to record delete history").Err()
+		}
+		return nil
+	}
+	return datastore.RunInTransaction(ctx, f, nil)
+}
+
 func validateNlyteUpdateAsset(ctx context.Context, oldAsset *ufspb.Asset, asset *ufspb.Asset, mask *field_mask.FieldMask) error {
 	if err := util.CheckPermission(ctx, util.RegistrationsUpdate, oldAsset.GetRealm()); err != nil {
 		return err
