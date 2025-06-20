@@ -17,7 +17,12 @@ package util
 const (
 	// Common
 	CapacityPath                string = "capacity"
+<<<<<<< PATCH SET (7fc61b [UFS] Replace Switch Field mask path to common util const)
+	CapacityPortPath            string = "capacity_port"
+||||||| BASE
+=======
 	ChromePlatformPath          string = "chrome_platform"
+>>>>>>> BASE      (3be3a9 [UFS] Modify the constants used for updating KVM to use the )
 	DeploymentTicketPath        string = "deploymentTicket"
 	DescriptionPath             string = "description"
 	LogicalZonePath             string = "logicalZone"
