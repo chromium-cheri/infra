@@ -99,8 +99,12 @@ func (o *Option) UpdateProjectID(projID string) string {
 		projID = strings.Split(o.Instance, "/")[1]
 	}
 	if projID == "" && !strings.HasPrefix(o.Instance, "projects/") {
-		// make Option invalid.
-		o.Instance = ""
+		if strings.HasPrefix(o.Address, "remotebuildexecution.googleapis.com") {
+			// Google RBE requires instance to be of format `projects/.../instances/...`.
+			//
+			// Make options invalid.
+			o.Instance = ""
+		}
 	}
 	return projID
 }
