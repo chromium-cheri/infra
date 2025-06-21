@@ -16,6 +16,62 @@
       "message": "Can we rename this variable `criticalActions`?",
       "revId": "4039014f5bdbc3bb5b4105f59d6a1878991efada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e124ce49_9621f9f5",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-21T02:12:52Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "f304dc2e_41b0790b",
+      "fixSuggestions": [
+        {
+          "fixId": "8cc97b31_eb268ac2",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 24,
+                "endChar": 0
+              },
+              "replacement": "\tcriticalActions :\u003d []string{\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 32,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": "\tcriticalActions \u003d append(criticalActions, commonAndroidCriticalActions(false)...)\n\tcriticalActions \u003d append(criticalActions,\n"
+            },
+            {
+              "path": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+              "range": {
+                "startLine": 42,
+                "startChar": 0,
+                "endLine": 43,
+                "endChar": 0
+              },
+              "replacement": "\t\tCriticalActions: criticalActions,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4039014f5bdbc3bb5b4105f59d6a1878991efada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
