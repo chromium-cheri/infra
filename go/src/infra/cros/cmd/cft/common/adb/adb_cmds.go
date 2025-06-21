@@ -19,10 +19,12 @@ const (
 	retryInterval         = 1 * time.Second
 	DefaultCommandSeconds = 15
 	DefaultRetryAttempts  = 1
+	WithOutBash           = false
+	WithBash              = true
 )
 
 func TeardownAdb(logger *log.Logger, addr string) error {
-	if out, err := AdbCmd([]string{"-s", FmtAddr(addr), "disconnect"}, logger, DefaultRetryAttempts, DefaultCommandSeconds); err != nil {
+	if out, err := AdbCmd([]string{"-s", FmtAddr(addr), "disconnect"}, logger, DefaultRetryAttempts, DefaultCommandSeconds, WithOutBash); err != nil {
 		return fmt.Errorf("ADB disconnect failed. %w: %s", err, string(out))
 	}
 	return nil
@@ -30,7 +32,7 @@ func TeardownAdb(logger *log.Logger, addr string) error {
 
 func AdbConnect(logger *log.Logger, addr string) (err error) {
 	// Assumes the ADB port on the CrOS device is visible directly.
-	outStr, err := AdbCmd([]string{"connect", FmtAddr(addr)}, logger, DefaultRetryAttempts, DefaultCommandSeconds)
+	outStr, err := AdbCmd([]string{"connect", FmtAddr(addr)}, logger, DefaultRetryAttempts, DefaultCommandSeconds, WithOutBash)
 	if err != nil {
 		return fmt.Errorf("ADB Start failed. %w: %s", err, outStr)
 	}
@@ -44,13 +46,21 @@ func AdbConnect(logger *log.Logger, addr string) (err error) {
 	return err
 }
 
-func AdbCmd(args []string, log *log.Logger, retryCount, deadlineSeconds int) (string, error) {
+func AdbCmd(args []string, log *log.Logger, retryCount, deadlineSeconds int, withBash bool) (string, error) {
 	// Define a function to run in the retry loop below.
 	f := func(deadlineSeconds int, args []string) (string, string, error) {
 		// Add a ctx timeout to prevent cmds from hanging.
 		ctx, cancel := context.WithTimeout(context.Background(), time.Duration(deadlineSeconds)*time.Second)
 		defer cancel()
-		cmd := exec.CommandContext(ctx, "adb", args...)
+
+		var cmd *exec.Cmd
+		if withBash {
+			args = append([]string{"-c", "adb"}, args...)
+			cmd = exec.CommandContext(ctx, "bash", args...)
+		} else {
+
+			cmd = exec.CommandContext(ctx, "adb", args...)
+		}
 		log.Println("Running ADB SHELL CMD: ", cmd.String())
 
 		out, err := cmd.CombinedOutput()
@@ -178,7 +188,7 @@ func KeepAdbAlive(logger *log.Logger, addrs []string, exit chan struct{}) {
 }
 
 func AdbDeviceFound(addr string, logger *log.Logger) (bool, error) {
-	outStr, err := AdbCmd([]string{"devices"}, logger, DefaultRetryAttempts, DefaultCommandSeconds)
+	outStr, err := AdbCmd([]string{"devices"}, logger, DefaultRetryAttempts, DefaultCommandSeconds, WithOutBash)
 	deviceRegex := regexp.MustCompile(fmt.Sprintf(`%s\sdevice`, FmtAddr(addr)))
 	if !deviceRegex.MatchString(outStr) {
 
@@ -195,12 +205,12 @@ func FmtAddr(addr string) string {
 	return fmt.Sprintf("%s:5555", addr)
 }
 
-func AdbShellCmd(cmdStr []string, addr string, log *log.Logger, retryCount, deadlineSeconds int) (string, error) {
-	return AdbCmd(append([]string{"-s", FmtAddr(addr), "shell"}, cmdStr...), log, retryCount, deadlineSeconds)
+func AdbShellCmd(cmdStr []string, addr string, log *log.Logger, retryCount, deadlineSeconds int, withBash bool) (string, error) {
+	return AdbCmd(append([]string{"-s", FmtAddr(addr), "shell"}, cmdStr...), log, retryCount, deadlineSeconds, withBash)
 }
 
 func GetBuildVersion(addr string, log *log.Logger) (string, error) {
-	s, err := AdbShellCmd([]string{"getprop", "ro.system.build.version.incremental"}, addr, log, DefaultRetryAttempts, DefaultCommandSeconds)
+	s, err := AdbShellCmd([]string{"getprop", "ro.system.build.version.incremental"}, addr, log, DefaultRetryAttempts, DefaultCommandSeconds, WithOutBash)
 	s = strings.ReplaceAll(s, "\n", "")
 	return s, err
 
