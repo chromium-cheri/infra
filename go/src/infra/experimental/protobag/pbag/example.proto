@@ -1,0 +1,44 @@
+syntax = "proto2";
+
+package protobag.pbag;
+
+option go_package = "go.chromium.org/infra/experimental/protobag/pbag;main";
+
+import "google/protobuf/struct.proto";
+import "google/protobuf/empty.proto";
+
+import "go.chromium.org/infra/experimental/protobag/protobag.proto";
+
+message Options {
+  optional google.protobuf.Struct some_field = 1;
+  optional google.protobuf.Struct another = 17;
+  optional string s_val = 3;
+  repeated int32 i_vals = 10;
+  map<string, google.protobuf.Struct> mapval = 11;
+}
+
+message Container {
+  optional Options opts = 1;
+}
+
+// LaggingOptions is structurally the same as `Options` at the top-most level,
+// but is missing all details under this first level.
+//
+// This represents a service which has `Options` at a version older than the one
+// the client has.
+message LaggingOptions {
+  optional google.protobuf.Empty some_field = 1;
+  optional google.protobuf.Empty another = 17;
+  // s_val is unknown in this version
+  optional int32 i_vals = 10;
+  map<string, google.protobuf.Empty> mapval = 11;
+}
+
+// LaggingContainer is a way to ensure that `opts` is always completely unparsed
+// prior to decomposition into a parsed ProtoBag.
+//
+// This prevents the server from having to parse and then re-serialize
+// partially parsed `opts` content.
+message LaggingContainer {
+  optional protobag.ProtoBag opts = 1;
+}
