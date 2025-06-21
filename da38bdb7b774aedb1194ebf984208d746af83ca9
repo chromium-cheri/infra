@@ -70,6 +70,30 @@
       },
       "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe211b1_bde82b93",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-21T02:20:01Z",
+      "side": 1,
+      "message": "I sent up this CL that I think should solve your issues. https://crrev.com/c/6659418\n\nIf you are able to wait then we can submit my CL to ensure there\u0027s no breaking changes then you can submit this one with the new bash support.",
+      "parentUuid": "8c4e62a7_a1164bfe",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 80
+      },
+      "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
