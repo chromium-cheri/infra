@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f304dc2e_41b0790b",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-06-21T01:37:03Z",
+      "side": 1,
+      "message": "Can we rename this variable `criticalActions`?",
+      "revId": "4039014f5bdbc3bb5b4105f59d6a1878991efada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
