@@ -1,0 +1,9 @@
+syntax = "proto2";
+
+package protobag;
+
+option go_package = "go.chromium.org/infra/experimental/protobag";
+
+message ProtoBag {
+  // This space indentially left blank.
+}
