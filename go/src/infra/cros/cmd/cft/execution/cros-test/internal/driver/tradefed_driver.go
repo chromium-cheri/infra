@@ -136,9 +136,6 @@ func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestC
 		if err != nil {
 			logger.Println("Failed to recoonec to ADB post test")
 		}
-		_, _ = adb.AdbShellCmd([]string{"echo", "demo", ">", "/sys/power/wake_lock"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
-
-		_, _ = adb.AdbShellCmd([]string{"cat", "/sys/power/wake_lock"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
 	}
 
 	exit := make(chan struct{})
