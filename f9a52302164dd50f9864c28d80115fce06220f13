@@ -52,6 +52,24 @@
       "parentUuid": "d38a5426_9fbebe91",
       "revId": "f9a52302164dd50f9864c28d80115fce06220f13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a88fa4d_b8dd280f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-23T00:40:29Z",
+      "side": 1,
+      "message": "Glad to hear that it works! The next Siso rollout will include the fix. https://crrev.com/c/6657303",
+      "parentUuid": "17eb5137_011965df",
+      "revId": "f9a52302164dd50f9864c28d80115fce06220f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
