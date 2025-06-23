@@ -218,7 +218,6 @@ func buildResultReportingArgs(logger *log.Logger, metadata *api.ExecutionMetadat
 				cmd = append(cmd, "--invocation-data", fmt.Sprintf("invocation-property=run_target:%s_%s", board, model))
 			}
 		}
-
 		// Also allow the flag to be passed in directly through the args.
 		for k, vals := range args {
 			if k == "invocation-data" {
