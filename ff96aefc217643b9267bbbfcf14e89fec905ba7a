@@ -87,6 +87,30 @@
       },
       "revId": "ff96aefc217643b9267bbbfcf14e89fec905ba7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5ebb38_088e1c6a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-23T22:18:41Z",
+      "side": 1,
+      "message": "Yep, basically (New specifically is when you need an error without any formatting at all - Fmt without an error will work just fine, too)\n\n```\nerrors.WrapIf(err, \"this could be nil\")\nerrors.WrapIf(err, \"this could be nil (formatting input: %s)\", thing)\nerrors.Fmt(\"context: %w\", err)\nerrors.Fmt(\"context (two things went wrong!): %w %w\", err1, err2)\nerrors.Fmt(\"context (formatting input: %s): %w\", err, thing)\nerrors.New(\"error text without formatting\")\n```\n\nNotably, `errors.New` behaves the same as stdlib `errors.New` and `errors.Fmt` behaves the same as `fmt.Errorf`. Both of them will also capture a stack trace for the error (which stdlib stuff will not do). `errors.WrapIf` is literally ()https://chromium.googlesource.com/infra/luci/luci-go/+/2b116cbfa8b7/common/errors/annotate.go#220 just:\n\n```\nfunc WrapIf(err error, format string, args ...any) error {\n\tif err \u003d\u003d nil {\n\t\treturn nil\n\t}\n\t// The 1 is because this is a helper function we don\u0027t want to see in the\n\t// captured trace.\n\t//\n\t// Clip is necessary to avoid mutating a passed-in `args`.\n\treturn stacktag.Capture(fmt.Errorf(format+\": %w\", append(slices.Clip(args), err)...), 1)\n}\n```",
+      "parentUuid": "3d00ad07_19ffb2d3",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 17
+      },
+      "revId": "ff96aefc217643b9267bbbfcf14e89fec905ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
