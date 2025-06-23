@@ -63,19 +63,19 @@ func (ex *GenericPostProcessExecutor) GenericPostProcessHandler(
 
 	client, err := ex.ConnectToService(ctx, postProcessReq.GetServiceAddress())
 	if err != nil {
-		return errors.Annotate(err, "connecting to post process service").Err()
+		return errors.Fmt("connecting to post process service: %w", err)
 	}
 
 	startUpResp, err := ex.StartUp(ctx, client, postProcessReq.GetStartUpRequest())
 	if err != nil {
-		return errors.Annotate(err, "StartUp cmd").Err()
+		return errors.Fmt("StartUp cmd: %w", err)
 	}
 	cmd.StartUpResp = startUpResp
 	common.WriteProtoToStepLog(ctx, step, startUpResp, "StartUp cmd response")
 
 	runActivitiesResp, err := ex.RunActivities(ctx, client, postProcessReq.GetRunActivitiesRequest())
 	if err != nil {
-		return errors.Annotate(err, "RunActivities cmd").Err()
+		return errors.Fmt("RunActivities cmd: %w", err)
 	}
 	cmd.RunActivitiesResp = runActivitiesResp
 	common.WriteProtoToStepLog(ctx, step, runActivitiesResp, "RunActivities cmd response")
@@ -137,7 +137,7 @@ func (ex *GenericPostProcessExecutor) StartUp(
 	common.WriteProtoToStepLog(ctx, step, req, "Start up request")
 	resp, err = client.StartUp(ctx, req, grpc.EmptyCallOption{})
 	if err != nil {
-		err = errors.Annotate(err, "Start up failure: ").Err()
+		err = errors.Fmt("Start up failure: : %w", err)
 		return
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "Start up response")
@@ -175,7 +175,7 @@ func (ex *GenericPostProcessExecutor) RunActivities(
 	common.WriteProtoToStepLog(ctx, step, req, "RunActivities request")
 	resp, err = client.RunActivities(ctx, req, grpc.EmptyCallOption{})
 	if err != nil {
-		err = errors.Annotate(err, "RunActivities failure: ").Err()
+		err = errors.Fmt("RunActivities failure: : %w", err)
 		return
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "RunActivities response")

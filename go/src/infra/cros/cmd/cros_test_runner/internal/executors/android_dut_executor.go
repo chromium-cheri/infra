@@ -59,7 +59,7 @@ func (ex *AndroidDutExecutor) androidDutStartCommandExecution(
 	err = ex.Start(ctx, cmd.CacheServerAddress, cmd.AndroidDutSshAddress)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "android-dut log")
 	if err != nil {
-		return errors.Annotate(err, "Start android dut cmd err: ").Err()
+		return errors.Fmt("Start android dut cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing android-dut log contents: %s", err)
@@ -96,7 +96,7 @@ func (ex *AndroidDutExecutor) Start(
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 	ex.ServerAddress = serverAddress
 
@@ -111,7 +111,7 @@ func (ex *AndroidDutExecutor) Start(
 	// Process dut server address.
 	ex.AndroidDutServerAddress, err = common.GetIPEndpoint(serverAddress)
 	if err != nil {
-		return errors.Annotate(err, "error while creating ip endpoint from server address: ").Err()
+		return errors.Fmt("error while creating ip endpoint from server address: : %w", err)
 	}
 
 	// Create new client.

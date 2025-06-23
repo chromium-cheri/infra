@@ -56,7 +56,7 @@ func (ex *CacheServerExecutor) cacheServerStartCommandExecution(
 
 	err = ex.Start(ctx)
 	if err != nil {
-		return errors.Annotate(err, "Start cache server cmd err: ").Err()
+		return errors.Fmt("Start cache server cmd err: : %w", err)
 	}
 
 	cmd.CacheServerAddress, err = common.GetIPEndpoint(ex.ServerAddress)
@@ -76,7 +76,7 @@ func (ex *CacheServerExecutor) Start(
 	}
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 	ex.ServerAddress = serverAddress
 
@@ -107,20 +107,20 @@ func (ex *CacheServerExecutor) vmCacheServerStartCommandExecution(
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 
 	// Process dut server address.
 	cacheServerAddress, err := common.GetIPEndpoint(serverAddress)
 	if err != nil {
-		return errors.Annotate(err, "error while creating ip endpoint from server address: ").Err()
+		return errors.Fmt("error while creating ip endpoint from server address: : %w", err)
 	}
 
 	// Cacheserver need to be called from the DUT, therefore we need the host IP
 	if cacheServerAddress.Address == "localhost" {
 		hostIp, err := common.GetHostIP()
 		if err != nil {
-			return errors.Annotate(err, "error while getting host ip address: ").Err()
+			return errors.Fmt("error while getting host ip address: : %w", err)
 		}
 		cacheServerAddress.Address = hostIp
 	}

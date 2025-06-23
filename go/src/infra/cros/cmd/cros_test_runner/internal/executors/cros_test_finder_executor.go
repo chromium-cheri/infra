@@ -63,7 +63,7 @@ func (ex *CrosTestFinderExecutor) testFinderStartCommandExecution(
 	err = ex.Start(ctx)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "cros-test-finder log")
 	if err != nil {
-		return errors.Annotate(err, "Start test finder service cmd err: ").Err()
+		return errors.Fmt("Start test finder service cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing cros-test-finder log contents: %s", err)
@@ -129,7 +129,7 @@ func (ex *CrosTestFinderExecutor) testFinderExecutionCommandExecution(
 	testResp, err := ex.FindTests(ctx, testReq)
 
 	if err != nil {
-		return errors.Annotate(err, "Tests execution cmd err: ").Err()
+		return errors.Fmt("Tests execution cmd err: : %w", err)
 	}
 	cmd.TestSuites = testResp.TestSuites
 
@@ -149,7 +149,7 @@ func (ex *CrosTestFinderExecutor) Start(ctx context.Context) error {
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 
 	ex.ServerAddress = serverAddress
@@ -189,7 +189,7 @@ func (ex *CrosTestFinderExecutor) FindTests(
 	}
 	findTestResp, err := ex.CrosTestFinderServiceClient.FindTests(ctx, testReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "test execution failure: ").Err()
+		return nil, errors.Fmt("test execution failure: : %w", err)
 	}
 
 	return findTestResp, nil

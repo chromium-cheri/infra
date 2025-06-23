@@ -65,7 +65,7 @@ func (ex *CrosTestExecutor) testStartCommandExecution(
 	err = ex.Start(ctx)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "cros-test log")
 	if err != nil {
-		return errors.Annotate(err, "Start test service cmd err: ").Err()
+		return errors.Fmt("Start test service cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing cros-test log contents: %s", err)
@@ -117,7 +117,7 @@ func (ex *CrosTestExecutor) testExecutionCommandExecution(
 	wg.Wait() // wait for the logging to complete
 
 	if err != nil {
-		err = errors.Annotate(err, "Tests execution cmd err: ").Err()
+		err = errors.Fmt("Tests execution cmd err: : %w", err)
 	}
 	cmd.TestResponses = testResp
 	cmd.TkoPublishSrcDir = filepath.Join(logsLoc, "cros-test")
@@ -137,7 +137,7 @@ func (ex *CrosTestExecutor) Start(ctx context.Context) error {
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 
 	ex.ServerAddress = serverAddress
@@ -177,20 +177,20 @@ func (ex *CrosTestExecutor) ExecuteTests(
 	}
 	testExecOp, err := ex.CrosTestServiceClient.RunTests(ctx, testReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "test execution failure: ").Err()
+		return nil, errors.Fmt("test execution failure: : %w", err)
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, testExecOp)
 	if err != nil {
-		return nil, errors.Annotate(err, "test execution lro failure: ").Err()
+		return nil, errors.Fmt("test execution lro failure: : %w", err)
 	}
 
 	testResp := &testapi.CrosTestResponse{}
 
 	if err := opResp.UnmarshalTo(testResp); err != nil {
 		logging.Infof(ctx, "test execution lro response unmarshalling failed: %s", err.Error())
-		return nil, errors.Annotate(err, "test execution lro response unmarshalling failed: ").Err()
+		return nil, errors.Fmt("test execution lro response unmarshalling failed: : %w", err)
 	}
 
 	return testResp, nil

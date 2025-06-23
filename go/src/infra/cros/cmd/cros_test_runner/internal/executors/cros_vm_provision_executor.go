@@ -73,7 +73,7 @@ func (ex *CrosVMProvisionExecutor) vmProvisionStartCommandExecution(
 	err = ex.Start(ctx)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "vm-provision log")
 	if err != nil {
-		return errors.Annotate(err, "Start vm provision service cmd err: ").Err()
+		return errors.Fmt("Start vm provision service cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing vm-provision log contents: %s", err)
@@ -94,7 +94,7 @@ func (ex *CrosVMProvisionExecutor) Start(ctx context.Context) error {
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 
 	ex.ServerAddress = serverAddress
@@ -175,7 +175,7 @@ func (ex *CrosVMProvisionExecutor) vmProvisionLeaseCommandExecution(
 	}
 	wg.Wait() // Wait for the logging to complete
 	if err != nil {
-		return errors.Annotate(err, "VM Provision lease cmd err: ").Err()
+		return errors.Fmt("VM Provision lease cmd err: : %w", err)
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "vm provision lease response")
 	leaseVMResponse := &testapi.LeaseVMResponse{}
@@ -215,19 +215,19 @@ func (ex *CrosVMProvisionExecutor) LeaseDutVM(
 		if purgeErr != nil {
 			logging.Infof(ctx, "auth token file purge error after lease failed: %s", purgeErr)
 		}
-		return nil, errors.Annotate(err, "vm-provision lease failure: ").Err()
+		return nil, errors.Fmt("vm-provision lease failure: : %w", err)
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, vmProvisionOp)
 	if err != nil {
-		return nil, errors.Annotate(err, "vm-provision lro failure: ").Err()
+		return nil, errors.Fmt("vm-provision lro failure: : %w", err)
 	}
 
 	vmProvisionResp := &testapi.InstallResponse{}
 	if err := opResp.UnmarshalTo(vmProvisionResp); err != nil {
 		logging.Infof(ctx, "vm-provision lro response unmarshalling failed: %s", err.Error())
-		return nil, errors.Annotate(err, "vm-provision lro response unmarshalling failed: ").Err()
+		return nil, errors.Fmt("vm-provision lro response unmarshalling failed: : %w", err)
 	}
 
 	return vmProvisionResp, nil
@@ -281,7 +281,7 @@ func (ex *CrosVMProvisionExecutor) vmProvisionReleaseCommandExecution(
 	}
 	wg.Wait() // Wait for the logging to complete
 	if err != nil {
-		return errors.Annotate(err, "VM Provision release cmd err: ").Err()
+		return errors.Fmt("VM Provision release cmd err: : %w", err)
 	}
 	common.WriteProtoToStepLog(ctx, step, resp, "vm provision release response")
 
@@ -307,7 +307,7 @@ func (ex *CrosVMProvisionExecutor) ReleaseDutVM(
 		if purgeErr != nil {
 			logging.Infof(ctx, "auth token file purge error after release failed: %s", purgeErr)
 		}
-		return nil, errors.Annotate(err, "vm-provision release failure: ").Err()
+		return nil, errors.Fmt("vm-provision release failure: : %w", err)
 	}
 	logging.Infof(ctx, "purgeAuthToken called after release succeeded")
 	purgeErr := ex.purgeAuthToken(ctx)
@@ -318,13 +318,13 @@ func (ex *CrosVMProvisionExecutor) ReleaseDutVM(
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, vmProvisionOp)
 	if err != nil {
-		return nil, errors.Annotate(err, "vm-provision lro failure: ").Err()
+		return nil, errors.Fmt("vm-provision lro failure: : %w", err)
 	}
 
 	vmProvisionResp := &testapi.InstallResponse{}
 	if err := opResp.UnmarshalTo(vmProvisionResp); err != nil {
 		logging.Infof(ctx, "vm-provision lro response unmarshalling failed: %s", err.Error())
-		return nil, errors.Annotate(err, "vm-provision lro response unmarshalling failed: ").Err()
+		return nil, errors.Fmt("vm-provision lro response unmarshalling failed: : %w", err)
 	}
 
 	return vmProvisionResp, nil

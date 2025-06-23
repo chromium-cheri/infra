@@ -111,7 +111,7 @@ func (ex *SshTunnelExecutor) sshStartTunnelExecution(
 	}()
 
 	if err = waitForConnection(cmd.SshTunnelPort); err != nil {
-		err = errors.Annotate(err, "Failed to connect to SSH Tunnel: ").Err()
+		err = errors.Fmt("Failed to connect to SSH Tunnel: : %w", err)
 		logging.Infof(ctx, "%s", err.Error())
 	}
 

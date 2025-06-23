@@ -120,7 +120,7 @@ func (ex *InvServiceExecutor) invServiceStartCommandExecution(
 
 	err = ex.Start(ctx, ex.InventoryServiceAddress)
 	if err != nil {
-		return errors.Annotate(err, "Start inventory service cmd err: ").Err()
+		return errors.Fmt("Start inventory service cmd err: : %w", err)
 	}
 
 	return nil
@@ -151,12 +151,12 @@ func (ex *InvServiceExecutor) loadDutTopologyCommandExecution(
 
 	ctx, hostname, err := getDUTHostnameAndContextForInventory(ctx, cmd.HostName)
 	if err != nil {
-		err = errors.Annotate(err, "Get dut hostname for lookup err: ").Err()
+		err = errors.Fmt("Get dut hostname for lookup err: : %w", err)
 	}
 
 	dutTopology, err := ex.GetDUTTopology(ctx, hostname)
 	if err != nil {
-		err = errors.Annotate(err, "Load dut topology cmd err: ").Err()
+		err = errors.Fmt("Load dut topology cmd err: : %w", err)
 	}
 	common.WriteProtoToStepLog(ctx, step, dutTopology, "Dut Topology")
 	cmd.DutTopology = dutTopology
@@ -173,7 +173,7 @@ func (ex *InvServiceExecutor) invServiceStopCommandExecution(
 
 	err = ex.Stop(ctx)
 	if err != nil {
-		return errors.Annotate(err, "Stop inventory service cmd err: ").Err()
+		return errors.Fmt("Stop inventory service cmd err: : %w", err)
 	}
 
 	return nil
@@ -253,12 +253,12 @@ func (ex *InvServiceExecutor) GetDUTTopology(
 		},
 	)
 	if err != nil {
-		return nil, errors.Annotate(err, "error during GetDutTopology: ").Err()
+		return nil, errors.Fmt("error during GetDutTopology: : %w", err)
 	}
 	response := &labapi.GetDutTopologyResponse{}
 	err = stream.RecvMsg(response)
 	if err != nil {
-		return nil, errors.Annotate(err, "inventoryServer get response: ").Err()
+		return nil, errors.Fmt("inventoryServer get response: : %w", err)
 	}
 
 	ex.DutTopology = response.GetSuccess().GetDutTopology()

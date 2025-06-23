@@ -81,7 +81,7 @@ func (ex *GenericTestsExecutor) genericTestsHandler(
 
 	resp, err := ex.RunTests(ctx, client, cmd.TestRequest.TestRequest)
 	if err != nil {
-		err = errors.Annotate(err, "Tests execution cmd err: ").Err()
+		err = errors.Fmt("Tests execution cmd err: : %w", err)
 		logging.Infof(ctx, "%s", err)
 	}
 
@@ -145,20 +145,20 @@ func (ex *GenericTestsExecutor) RunTests(
 	common.WriteProtoToStepLog(ctx, step, req, "cros test request")
 	runTestsOp, err := client.RunTests(ctx, req, grpc.MaxCallRecvMsgSize(common.MaxPublishMsgSize), grpc.MaxCallSendMsgSize(common.MaxPublishMsgSize))
 	if err != nil {
-		err = errors.Annotate(err, "run tests failure: ").Err()
+		err = errors.Fmt("run tests failure: : %w", err)
 		return
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, runTestsOp)
 	if err != nil {
-		err = errors.Annotate(err, "run tests lro failure: ").Err()
+		err = errors.Fmt("run tests lro failure: : %w", err)
 		return
 	}
 
 	resp = &testapi.CrosTestResponse{}
 	if err = opResp.UnmarshalTo(resp); err != nil {
-		err = errors.Annotate(err, "run tests lro response unmarshalling failed: ").Err()
+		err = errors.Fmt("run tests lro response unmarshalling failed: : %w", err)
 		return
 	}
 

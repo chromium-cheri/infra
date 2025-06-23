@@ -80,76 +80,76 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 	case executors.CrosDutExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosDutTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosDutExecutor(container)
 
 	case executors.CrosDutVmExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosDutTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosDutVmExecutor(container)
 
 	case executors.CrosProvisionExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosProvisionTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosProvisionExecutor(container)
 
 	case executors.CrosVMProvisionExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosVMProvisionTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosVMProvisionExecutor(container)
 
 	case executors.AndroidDutExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.AndroidDutTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewAndroidDutExecutor(container)
 	case executors.AndroidProvisionExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.AndroidProvisionTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewAndroidProvisionExecutor(container)
 
 	case executors.CrosTestExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosTestTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosTestExecutor(container)
 
 	case executors.CrosGcsPublishExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosGcsPublishTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosPublishExecutor(container, execType)
 
 	case executors.CrosTkoPublishExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosTkoPublishTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosPublishExecutor(container, execType)
 
 	case executors.CrosRdbPublishExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosRdbPublishTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosPublishExecutor(container, execType)
 
 	case executors.CrosPublishExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosPublishTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosPublishExecutor(container, execType)
 
@@ -159,14 +159,14 @@ func (cfg *ExecutorConfig) GetExecutor(execType interfaces.ExecutorType) (interf
 	case executors.CacheServerExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CacheServerTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCacheServerExecutor(container)
 
 	case executors.CrosTestFinderExecutorType:
 		container, err := cfg.ContainerConfig.GetContainer(containers.CrosTestFinderTemplatedContainerType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container for executor type %s", execType).Err()
+			return nil, errors.Fmt("error during getting container for executor type %s: %w", execType, err)
 		}
 		exec = executors.NewCrosTestFinderExecutor(container)
 
