@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f2908344_c9f62401",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_remote_workdir_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-23T06:32:37Z",
+      "side": 1,
+      "message": "fake RBE uses ExecuteFunc for execution, rather than actual execution.",
+      "parentUuid": "4d526cf3_b2a9fb57",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "67281c4cbc3cd07eb6659bbe6777f59212bef508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8e90616_9588d33f",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_remote_workdir_test.go",
         "patchSetId": 1
