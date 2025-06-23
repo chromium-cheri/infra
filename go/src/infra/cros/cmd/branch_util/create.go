@@ -138,24 +138,24 @@ func (c *createBranch) Run(a subcommands.Application, args []string,
 	ctx := context.Background()
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to configure auth").Err().Error())
+		bc.LogErr(errors.Fmt("failed to configure auth: %w", err).Error())
 		return 2
 	}
 
 	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "Please run `%s auth-login` and sign in with your @google.com account", os.Args[0]).Err().Error())
+		bc.LogErr(errors.Fmt("Please run `%s auth-login` and sign in with your @google.com account: %w", os.Args[0], err).Error())
 		return 3
 	}
 
 	gitilesClient, err := gerrit.NewClient(authedClient)
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to create gitiles client").Err().Error())
+		bc.LogErr(errors.Fmt("failed to create gitiles client: %w", err).Error())
 		return 4
 	}
 	gsClient, err := gs.NewProdClient(ctx, authedClient)
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to create gs client").Err().Error())
+		bc.LogErr(errors.Fmt("failed to create gs client: %w", err).Error())
 		return 5
 	}
 
@@ -171,7 +171,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 	if c.Push && !c.SkipGroupCheck {
 		inGroup, err := branch.CheckSelfGroupMembership(authedClient, "https://chromium-review.googlesource.com", branchCreatorGroup)
 		if err != nil {
-			bc.LogErr(errors.Annotate(err, "failed to confirm that the running user is in %v", branchCreatorGroup).Err().Error())
+			bc.LogErr(errors.Fmt("failed to confirm that the running user is in %v: %w", branchCreatorGroup, err).Error())
 			return 1
 		}
 		if !inGroup {
@@ -185,7 +185,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 		// Branch from file.
 		file, err := manifestutil.LoadManifestFromFileWithIncludes(c.file)
 		if err != nil {
-			bc.LogErr(errors.Annotate(err, "Error: Failed to load manifest from file ").Err().Error())
+			bc.LogErr(errors.Fmt("Error: Failed to load manifest from file : %w", err).Error())
 			return 1
 		}
 		bc.LogOut("Got manifest from filepath %v", c.file)
@@ -195,7 +195,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 		gsPath := lgs.MakePath(manifestVersionsGSBucket, "buildspecs/"+c.buildSpecManifest)
 		manifest, err := manifestutil.LoadManifestFromGS(ctx, gsClient, gsPath)
 		if err != nil {
-			err = errors.Annotate(err, "failed to fetch manifest %v", gsPath).Err()
+			err = errors.Fmt("failed to fetch manifest %v: %w", gsPath, err)
 			bc.LogErr("%s\n", err.Error())
 			return 1
 		}
@@ -209,7 +209,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 	// main or the name of the Chrome OS branch.
 	manifestInternal, err := bc.WorkingManifest.GetProjectByPath("manifest-internal")
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "Could not get manifest-internal project.").Err().Error())
+		bc.LogErr(errors.Fmt("Could not get manifest-internal project.: %w", err).Error())
 		return 1
 	}
 	sourceRevision := manifestInternal.Revision
@@ -229,7 +229,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 	// Double check that the checkout has a zero patch number. Otherwise we cannot branch from it.
 	versionProject, err := bc.WorkingManifest.GetProjectByPath(branch.VersionFileProjectPath)
 	if err != nil {
-		err = errors.Annotate(err, "could not get project %s from manifest", branch.VersionFileProjectPath).Err()
+		err = errors.Fmt("could not get project %s from manifest: %w", branch.VersionFileProjectPath, err)
 		bc.LogErr("%s\n", err)
 		return 1
 	}
@@ -239,13 +239,13 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 		externalGerritURL, versionProject.Name, versionProject.Revision, mv.VersionFileProjectPath, shared.LongerOpts)
 
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to fetch versionFile").Err().Error())
+		bc.LogErr(errors.Fmt("failed to fetch versionFile: %w", err).Error())
 		return 1
 	}
 
 	vinfo, err := mv.ParseVersionInfo([]byte(versionFile))
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "error reading version").Err().Error())
+		bc.LogErr(errors.Fmt("error reading version: %w", err).Error())
 		return 1
 	}
 

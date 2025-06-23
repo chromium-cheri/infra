@@ -62,12 +62,12 @@ func (c *releaseDutsRun) innerRun(a subcommands.Application, args []string, env 
 	ctx := cli.GetContext(a, c, env)
 	h, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "failed to create http client").Err()
+		return errors.Fmt("failed to create http client: %w", err)
 	}
 	e := c.envFlags.Env()
 	client, err := swarming.NewClient(h, e.SwarmingService)
 	if err != nil {
-		return errors.Annotate(err, "failed to create Swarming client").Err()
+		return errors.Fmt("failed to create Swarming client: %w", err)
 	}
 
 	return c.cancelLeaseTasks(ctx, a.GetOut(), client)

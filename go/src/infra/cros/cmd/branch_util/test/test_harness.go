@@ -193,7 +193,7 @@ func (r *CrosRepoHarness) SetVersion(branch string, version mv.VersionInfo) erro
 	}
 	_, err := r.Harness.AddFile(rh.GetRemoteProject(*r.versionProject), branch, versionFile)
 	if err != nil {
-		return errors.Annotate(err, "failed to add version file").Err()
+		return errors.Fmt("failed to add version file: %w", err)
 	}
 	return nil
 }
@@ -351,16 +351,16 @@ func (r *CrosRepoHarness) AssertCrosVersion(branch string, version mv.VersionInf
 	manifest := r.Harness.Manifest()
 	project, err := manifest.GetProjectByName(r.versionProject.Name)
 	if err != nil {
-		return errors.Annotate(err, "error getting chromeos version project %s", project.Name).Err()
+		return errors.Fmt("error getting chromeos version project %s: %w", project.Name, err)
 	}
 	versionFileContents, err := r.Harness.ReadFile(rh.GetRemoteProject(*project), branch, version.VersionFile)
 	if err != nil {
-		return errors.Annotate(err, "could not read version file %s", version.VersionFile).Err()
+		return errors.Fmt("could not read version file %s: %w", version.VersionFile, err)
 	}
 
 	versionInfo, err := mv.ParseVersionInfo(versionFileContents)
 	if err != nil {
-		return errors.Annotate(err, "could not parse version file %s", version.VersionFile).Err()
+		return errors.Fmt("could not parse version file %s: %w", version.VersionFile, err)
 	}
 
 	if !mv.VersionsEqual(versionInfo, version) {
@@ -412,18 +412,18 @@ func (r *CrosRepoHarness) AssertProjectRevisionsMatchBranch(manifest repo.Manife
 	for _, project := range manifest.Projects {
 		if projectInList(project, singleProjects) {
 			if err := assertEqual(git.NormalizeRef(branch), project.Revision); err != nil {
-				return errors.Annotate(err, "mismatch for project %s", project.Path).Err()
+				return errors.Fmt("mismatch for project %s: %w", project.Path, err)
 			}
 		}
 		if projectInList(project, multiProjects) {
 			originalManifest := r.Harness.Manifest()
 			originalProject, err := originalManifest.GetProjectByPath(project.Path)
 			if err != nil {
-				return errors.Annotate(err, "could not get project %s from harness manifest", project.Path).Err()
+				return errors.Fmt("could not get project %s from harness manifest: %w", project.Path, err)
 			}
 			expected := git.NormalizeRef(multicheckoutBranchName(originalProject, branch, sourceBranch))
 			if err := assertEqual(expected, project.Revision); err != nil {
-				return errors.Annotate(err, "mismatch for project %s", project.Path).Err()
+				return errors.Fmt("mismatch for project %s: %w", project.Path, err)
 			}
 		}
 		if projectInList(project, pinnedProjects) {
@@ -431,17 +431,17 @@ func (r *CrosRepoHarness) AssertProjectRevisionsMatchBranch(manifest repo.Manife
 			// are the same ref.
 			originalProject, err := originalManifest.GetProjectByPath(project.Path)
 			if err != nil {
-				return errors.Annotate(err, "could not get project %s from harness manifest", project.Path).Err()
+				return errors.Fmt("could not get project %s from harness manifest: %w", project.Path, err)
 			}
 			pinnedBranch := git.StripRefs(originalProject.Revision)
 
 			projectPath := r.Harness.GetRemotePath(rh.GetRemoteProject(project))
 			expected, err := git.GetGitRepoRevision(projectPath, pinnedBranch)
 			if err != nil {
-				return errors.Annotate(err, "failed to fetch git revision for %s:%s", project.Path, pinnedBranch).Err()
+				return errors.Fmt("failed to fetch git revision for %s:%s: %w", project.Path, pinnedBranch, err)
 			}
 			if err := assertEqual(expected, project.Revision); err != nil {
-				return errors.Annotate(err, "mismatch for project %s", project.Path).Err()
+				return errors.Fmt("mismatch for project %s: %w", project.Path, err)
 			}
 		}
 		if projectInList(project, totProjects) {
@@ -474,7 +474,7 @@ func getLocalCheckout(r *CrosRepoHarness, project rh.RemoteProject, branch strin
 	}
 	for _, err := range errs {
 		if err != nil {
-			return "", errors.Annotate(err, "failed to checkout branch %s in project %s", branch, project.ProjectName).Err()
+			return "", errors.Fmt("failed to checkout branch %s in project %s: %w", branch, project.ProjectName, err)
 		}
 	}
 	return tmpDir, nil
@@ -503,16 +503,16 @@ func (r *CrosRepoHarness) AssertManifestProjectRepaired(
 		filePath := filepath.Join(tmpDir, file)
 		manifest, err := manifestutil.LoadManifestFromFile(filePath)
 		if err != nil {
-			return errors.Annotate(err, "failed to load manifest file %s", file).Err()
+			return errors.Fmt("failed to load manifest file %s: %w", file, err)
 		}
 		// Have to resolve implicit links to set the appropriate remote for each
 		// project so that the asserts work.
 		manifest.ResolveImplicitLinks()
 		if err = AssertNoDefaultRevisions(*manifest); err != nil {
-			return errors.Annotate(err, "manifest %s has error", file).Err()
+			return errors.Fmt("manifest %s has error: %w", file, err)
 		}
 		if err = r.AssertProjectRevisionsMatchBranch(*manifest, branch, ""); err != nil {
-			return errors.Annotate(err, "manifest %s has error", file).Err()
+			return errors.Fmt("manifest %s has error: %w", file, err)
 		}
 	}
 	return nil
@@ -540,7 +540,7 @@ func (r *CrosRepoHarness) AssertCommentsPersist(
 		filepath := filepath.Join(tmpDir, file)
 		contents, err := ioutil.ReadFile(filepath)
 		if err != nil {
-			return errors.Annotate(err, "failed to load manifest file %s", file).Err()
+			return errors.Fmt("failed to load manifest file %s: %w", file, err)
 		}
 
 		expectedComments := getComments(expectedContents)
@@ -586,7 +586,7 @@ func (r *CrosRepoHarness) AssertMinimalManifestChanges(
 		filepath := filepath.Join(tmpDir, file)
 		contents, err := ioutil.ReadFile(filepath)
 		if err != nil {
-			return errors.Annotate(err, "failed to load manifest file %s", file).Err()
+			return errors.Fmt("failed to load manifest file %s: %w", file, err)
 		}
 
 		expectedContents = string(removeAttrs([]byte(expectedContents)))

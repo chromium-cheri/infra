@@ -50,7 +50,7 @@ func SetupLogging(ctx context.Context) context.Context {
 func NewAuthenticatedTransport(ctx context.Context, f *authcli.Flags) (http.RoundTripper, error) {
 	o, err := f.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "create authenticated transport").Err()
+		return nil, errors.Fmt("create authenticated transport: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, o)
 	return a.Transport()
@@ -60,12 +60,12 @@ func NewAuthenticatedTransport(ctx context.Context, f *authcli.Flags) (http.Roun
 func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
 	o, err := f.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get auth options").Err()
+		return nil, errors.Fmt("failed to get auth options: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.OptionalLogin, o)
 	c, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create HTTP client").Err()
+		return nil, errors.Fmt("failed to create HTTP client: %w", err)
 	}
 	return c, nil
 }

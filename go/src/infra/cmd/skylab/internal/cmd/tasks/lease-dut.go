@@ -197,10 +197,10 @@ func (c *leaseDutRun) leaseDutByHostname(ctx context.Context, a subcommands.Appl
 func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Application, sc *swarming.Client, bc *bb.Client, leaseDuration time.Duration) (taskID int64, err error) {
 	tasks, err := sc.GetActiveLeaseTasksForModel(ctx, c.model)
 	if err != nil {
-		return 0, errors.Annotate(err, "computing existing leases").Err()
+		return 0, errors.Fmt("computing existing leases: %w", err)
 	}
 	if maxTasksPerModel <= 0 {
-		return 0, errors.Reason("Leases by model are disabled").Err()
+		return 0, errors.New("Leases by model are disabled")
 	}
 	if !c.evilLease && len(tasks) > maxTasksPerModel {
 		return 0, fmt.Errorf("number of active tasks %d for model %q exceeds global limit for all users %d", len(tasks), c.model, maxTasksPerModel)
@@ -208,7 +208,7 @@ func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Applica
 
 	dims, tags, err := c.fullBBDimensionsAndTags(ctx, sc, modelLease, c.model)
 	if err != nil {
-		return 0, errors.Annotate(err, "generating dimensions and tags for board").Err()
+		return 0, errors.Fmt("generating dimensions and tags for board: %w", err)
 	}
 
 	id, err := bc.ScheduleDUTLeaserBuild(ctx, dims, tags, int32(leaseDuration.Minutes()))
@@ -223,19 +223,19 @@ func (c *leaseDutRun) leaseDUTByModel(ctx context.Context, a subcommands.Applica
 func (c *leaseDutRun) leaseDUTByBoard(ctx context.Context, a subcommands.Application, sc *swarming.Client, bc *bb.Client, leaseDuration time.Duration) (taskID int64, err error) {
 	tasks, err := sc.GetActiveLeaseTasksForBoard(ctx, c.board)
 	if err != nil {
-		return 0, errors.Annotate(err, "computing existing lease for board").Err()
+		return 0, errors.Fmt("computing existing lease for board: %w", err)
 	}
 
 	if maxTasksPerBoard <= 0 {
-		return 0, errors.Reason("Leases by board are disabled").Err()
+		return 0, errors.New("Leases by board are disabled")
 	}
 	if len(tasks) > maxTasksPerBoard {
-		return 0, errors.Reason("number of active tasks %d for board %q exceeds global limit for all users %d", len(tasks), c.board, maxTasksPerBoard).Err()
+		return 0, errors.Fmt("number of active tasks %d for board %q exceeds global limit for all users %d", len(tasks), c.board, maxTasksPerBoard)
 	}
 
 	dims, tags, err := c.fullBBDimensionsAndTags(ctx, sc, boardLease, c.board)
 	if err != nil {
-		return 0, errors.Annotate(err, "generating dimensions and tags for board").Err()
+		return 0, errors.Fmt("generating dimensions and tags for board: %w", err)
 	}
 
 	id, err := bc.ScheduleDUTLeaserBuild(ctx, dims, tags, int32(leaseDuration.Minutes()))
@@ -308,11 +308,11 @@ func (c *leaseDutRun) waitForBuildStart(ctx context.Context, client *bb.Client, 
 		case buildbucket_pb.Status_STARTED:
 			dutName := build.DUTName
 			if dutName == "" {
-				return "", errors.Reason("No dut_name for build %d", id).Err()
+				return "", errors.Fmt("No dut_name for build %d", id)
 			}
 			return dutName, nil
 		default:
-			return "", errors.Reason("Got unexpected build status %s", buildbucket_pb.Status_name[int32(s)]).Err()
+			return "", errors.Fmt("Got unexpected build status %s", buildbucket_pb.Status_name[int32(s)])
 		}
 	}
 }

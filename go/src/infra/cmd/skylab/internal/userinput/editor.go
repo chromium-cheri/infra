@@ -24,13 +24,13 @@ import (
 func textEditorInput(initial []byte, name string) ([]byte, error) {
 	p, err := writeTempFile(initial, name)
 	if err != nil {
-		return nil, errors.Annotate(err, "text editor").Err()
+		return nil, errors.Fmt("text editor: %w", err)
 	}
 	defer os.Remove(p)
 
 	c := editorCmd(p)
 	if err := c.Run(); err != nil {
-		return nil, errors.Annotate(err, "text editor").Err()
+		return nil, errors.Fmt("text editor: %w", err)
 	}
 	return ioutil.ReadFile(p)
 }
@@ -42,13 +42,13 @@ func textEditorInput(initial []byte, name string) ([]byte, error) {
 func writeTempFile(data []byte, name string) (string, error) {
 	f, err := ioutil.TempFile("", name)
 	if err != nil {
-		return "", errors.Annotate(err, "write temp file").Err()
+		return "", errors.Fmt("write temp file: %w", err)
 	}
 	defer f.Close()
 
 	if _, err := f.Write(data); err != nil {
 		os.Remove(f.Name())
-		return "", errors.Annotate(err, "write temp file").Err()
+		return "", errors.Fmt("write temp file: %w", err)
 	}
 	return f.Name(), nil
 }
