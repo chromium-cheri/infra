@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f755aa_fa9f5450",
+        "filename": "go/src/infra/unifiedfleet/app/util/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-23T23:18:54Z",
+      "side": 1,
+      "message": "@otabek@google.com note that I improved the logic here a bit to accumulate to an actual multi-error. The previous logic would actually just always return `nil` :(",
+      "revId": "aa97af5df6752418c1d88460f8b016d511f043db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
