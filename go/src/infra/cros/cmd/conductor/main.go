@@ -156,7 +156,7 @@ func (c *collectRun) Run(a subcommands.Application, args []string, env subcomman
 		c.LogErr(err.Error())
 		c.LogOut("Working set of builds: %s", strings.Join(output.BBIDs, ","))
 		if err := c.writeOutput(output); err != nil {
-			c.LogErr(errors.Annotate(err, "error writing BBIDs to output").Err().Error())
+			c.LogErr(errors.Fmt("error writing BBIDs to output: %w", err).Error())
 		}
 		return 4
 	}
@@ -164,7 +164,7 @@ func (c *collectRun) Run(a subcommands.Application, args []string, env subcomman
 	// TODO: move BBIDs under a field in the output, add e2e test.
 	c.LogOut("Final set of builds (including only most recent retries): %s", strings.Join(output.BBIDs, ","))
 	if err := c.writeOutput(output); err != nil {
-		c.LogErr(errors.Annotate(err, "error writing BBIDs to output").Err().Error())
+		c.LogErr(errors.Fmt("error writing BBIDs to output: %w", err).Error())
 		return 5
 	}
 
