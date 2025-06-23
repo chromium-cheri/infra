@@ -98,7 +98,9 @@ func provision(ctx context.Context, tlw tlw_server.Server, run *runner, req *tlw
 	// Provision the OS.
 	select {
 	case <-ctx.Done():
-		return errors.Annotate(err, "provision: timed out before provisioning OS").Err()
+		// TODO: `err` may not be populated - context.Cause would be a better way to
+		// indicate a nuanced cancelation reason here.
+		return errors.Fmt("provision: timed out before provisioning OS: %w", err)
 	default:
 	}
 
