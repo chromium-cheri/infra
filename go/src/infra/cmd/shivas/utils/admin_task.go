@@ -50,7 +50,7 @@ func PrepareAdminParams(ctx context.Context, unitName, realBuilderName, adminSer
 	}
 	sc, err := SchedukeClient(ctx, ufsC, authOpts, unitName)
 	if err != nil {
-		return nil, errors.Annotate(err, "creating Scheduke client").Err()
+		return nil, errors.Fmt("creating Scheduke client: %w", err)
 	}
 	return &AdminParams{
 		SchedukeClient:   sc,

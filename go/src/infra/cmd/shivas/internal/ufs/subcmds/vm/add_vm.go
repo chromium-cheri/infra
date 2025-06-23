@@ -137,7 +137,7 @@ func (c *addVM) innerRun(a subcommands.Application, args []string, env subcomman
 		NetworkOption: c.parseNetworkOpt(),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Unable to add the VM to the host").Err()
+		return errors.Fmt("Unable to add the VM to the host: %w", err)
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	c.printRes(ctx, ic, res)

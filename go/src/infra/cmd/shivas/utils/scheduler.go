@@ -22,14 +22,14 @@ func SchedukeClient(ctx context.Context, gpc device.GetPoolsClient, authOpts aut
 	host = heuristics.NormalizeBotNameToDeviceName(host)
 	pools, err := device.GetPools(ctx, gpc, host)
 	if err != nil {
-		return nil, errors.Annotate(err, "getting pools for device %s", host).Err()
+		return nil, errors.Fmt("getting pools for device %s: %w", host, err)
 	}
 	if len(pools) == 0 {
-		return nil, errors.Reason("found no pool for device %s", host).Err()
+		return nil, errors.Fmt("found no pool for device %s", host)
 	}
 	sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "initializing Scheduke client").Err()
+		return nil, errors.Fmt("initializing Scheduke client: %w", err)
 	}
 	return sc, nil
 }

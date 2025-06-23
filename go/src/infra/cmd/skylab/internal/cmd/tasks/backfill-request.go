@@ -92,7 +92,7 @@ func (c *backfillRequestRun) innerRun(a subcommands.Application, args []string, 
 
 	switch {
 	case len(originalBuilds) == 0:
-		return errors.Reason("no matching build found").Err()
+		return errors.New("no matching build found")
 	case len(originalBuilds) > 1:
 		if !c.confirmMultipleBuildsOK(a, originalBuilds) {
 			return nil
@@ -183,7 +183,7 @@ func (c *backfillRequestRun) getOriginalBuildByID(ctx context.Context) (*bb.Buil
 		return nil, err
 	}
 	if isBackfillBuild(b) {
-		return nil, errors.Reason("build ID %d is a backfill build", c.buildID).Err()
+		return nil, errors.Fmt("build ID %d is a backfill build", c.buildID)
 	}
 	return b, nil
 }
@@ -229,7 +229,7 @@ func isOriginalBuild(b *bb.Build) bool {
 func (c *backfillRequestRun) getSortedBackfillBuildsFor(ctx context.Context, b *bb.Build) ([]*bb.Build, error) {
 	builds, err := c.bbClient.SearchBuildsByTags(ctx, bbBuildSearchLimit, backfillTags(b.Tags, b.ID)...)
 	if err != nil {
-		return nil, errors.Annotate(err, "get sorted backfill builds for %d", b.ID).Err()
+		return nil, errors.Fmt("get sorted backfill builds for %d: %w", b.ID, err)
 	}
 	if len(builds) == 0 {
 		return nil, nil
@@ -272,7 +272,7 @@ func (c *backfillRequestRun) scheduleBackfillBuild(ctx context.Context, original
 		logging.Debugf(ctx, "Original build %d has no backfill requests. Using original request instead.", original.ID)
 		reqs = map[string]*test_platform.Request{"default": original.Request}
 	default:
-		return -1, errors.Reason("schedule backfill: build %d has no request to clone", original.ID).Err()
+		return -1, errors.Fmt("schedule backfill: build %d has no request to clone", original.ID)
 	}
 
 	if c.highestPriority {
@@ -281,7 +281,7 @@ func (c *backfillRequestRun) scheduleBackfillBuild(ctx context.Context, original
 
 	ID, err := c.bbClient.ScheduleCTPBuild(ctx, reqs, backfillTags(original.Tags, original.ID))
 	if err != nil {
-		return -1, errors.Annotate(err, "schedule backfill").Err()
+		return -1, errors.Fmt("schedule backfill: %w", err)
 	}
 	return ID, nil
 }

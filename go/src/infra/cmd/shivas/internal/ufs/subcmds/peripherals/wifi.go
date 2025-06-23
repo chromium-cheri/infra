@@ -113,7 +113,7 @@ func (c *manageWifiCmd) run(a subcommands.Application, args []string, env subcom
 		for dutName := range c.routersMap {
 			err = c.runSingleDut(ctx, client, dutName)
 			if err != nil {
-				return errors.Annotate(err, "update csv error %s", dutName).Err()
+				return errors.Fmt("update csv error %s: %w", dutName, err)
 			}
 		}
 	} else {
@@ -131,7 +131,7 @@ func (c *manageWifiCmd) runSingleDut(ctx context.Context, client rpc.FleetClient
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Annotate(err, "not a dut").Err()
+		return errors.Fmt("not a dut: %w", err)
 	}
 
 	var (
@@ -167,7 +167,7 @@ func (c *manageWifiCmd) runWifiAction(current *lab.Wifi, dutName string) (*lab.W
 	case actionDelete:
 		return c.deleteWifiRouters(current, dutName)
 	default:
-		return nil, errors.Reason("unknown action %d", c.mode).Err()
+		return nil, errors.Fmt("unknown action %d", c.mode)
 	}
 }
 
@@ -187,7 +187,7 @@ func (c *manageWifiCmd) replaceWifiRouters(current *lab.Wifi, dutName string) (*
 func (c *manageWifiCmd) addWifiRouters(current *lab.Wifi, dutName string) (*lab.Wifi, error) {
 	for _, router := range current.GetWifiRouters() {
 		if _, ok := c.routersMap[dutName][router.GetHostname()]; ok {
-			return nil, errors.Reason("wifi router %s already exists", router.GetHostname()).Err()
+			return nil, errors.Fmt("wifi router %s already exists", router.GetHostname())
 		}
 	}
 	for hostname := range c.routersMap[dutName] {
@@ -205,7 +205,7 @@ func (c *manageWifiCmd) deleteWifiRouters(current *lab.Wifi, dutName string) (*l
 	}
 	for hostname := range c.routersMap[dutName] {
 		if _, ok := currentRoutersMap[hostname]; !ok {
-			return nil, errors.Reason("wifi router %s does not exist", hostname).Err()
+			return nil, errors.Fmt("wifi router %s does not exist", hostname)
 		}
 		delete(currentRoutersMap, hostname)
 	}
@@ -236,7 +236,7 @@ func (c *manageWifiCmd) cleanAndValidateFlags() error {
 			c.isCSVUpdate = true
 			records, err := utils.ParseMCSVFile(c.wifiFile)
 			if err != nil {
-				return errors.Annotate(err, "parsing CSV file error").Err()
+				return errors.Fmt("parsing CSV file error: %w", err)
 			}
 			for i, rec := range records {
 				if i == 0 {
@@ -245,14 +245,14 @@ func (c *manageWifiCmd) cleanAndValidateFlags() error {
 					}
 					for _, key := range rec {
 						if !csvHeaderMap[key] {
-							return errors.Reason("invalid header %q", key).Err()
+							return errors.Fmt("invalid header %q", key)
 						}
 					}
 					continue
 				}
 				dut, routers := parseWifiCSVRow(records[0], rec)
 				if err := c.validateSingleDut(dut, routers); err != nil {
-					return errors.Annotate(err, "invalid input row number %d", i).Err()
+					return errors.Fmt("invalid input row number %d: %w", i, err)
 				}
 			}
 			return nil
@@ -267,11 +267,11 @@ func (c *manageWifiCmd) cleanAndValidateFlags() error {
 			}
 			c.routersMap[c.dutName] = map[string]*lab.WifiRouter{}
 			if err := utils.ParseJSONFile(c.wifiFile, c.wifiJsonFileWifiObj); err != nil {
-				return errors.Annotate(err, "json parse error").Err()
+				return errors.Fmt("json parse error: %w", err)
 			}
 			for _, router := range c.wifiJsonFileWifiObj.WifiRouters {
 				if hostname := strings.TrimSpace(router.Hostname); hostname == "" {
-					return errors.Reason("invalid router hostname. %s", router).Err()
+					return errors.Fmt("invalid router hostname. %s", router)
 				} else {
 					c.routersMap[c.dutName][hostname] = router
 				}
@@ -313,7 +313,7 @@ func (c *manageWifiCmd) validateSingleDut(dutName string, routersInput [][]strin
 		errStrs = append(errStrs, errDUTMissing)
 	}
 	if _, ok := c.routersMap[dutName]; ok {
-		return errors.Reason("%s: %s", errDuplicateDut, dutName).Err()
+		return errors.Fmt("%s: %s", errDuplicateDut, dutName)
 	}
 
 	c.routersMap[dutName] = map[string]*lab.WifiRouter{}

@@ -96,11 +96,11 @@ func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcomm
 
 func parseBBTaskID(arg string) (int64, error) {
 	if arg == "" {
-		return -1, errors.Reason("missing buildbucket task id").Err()
+		return -1, errors.New("missing buildbucket task id")
 	}
 	ID, err := strconv.ParseInt(arg, 10, 64)
 	if err != nil {
-		return -1, errors.Reason("malformed buildbucket id: %s", err).Err()
+		return -1, errors.Fmt("malformed buildbucket id: %s", err)
 	}
 	return ID, nil
 }
@@ -122,13 +122,13 @@ func responseToTaskResult(bClient *bb.Client, build *bb.Build) (*skylab_tool.Wai
 	}
 	rs := build.Responses.GetTaggedResponses()
 	if rs == nil {
-		return nil, errors.Reason("missing tagged_responses").Err()
+		return nil, errors.New("missing tagged_responses")
 	}
 
 	// CTP runs created using the Skylab tool have a single response tagged "default".
 	r, ok := rs["default"]
 	if !ok {
-		return nil, errors.Reason("missing 'default' response in %+v", rs).Err()
+		return nil, errors.Fmt("missing 'default' response in %+v", rs)
 	}
 
 	var childResults []*skylab_tool.WaitTaskResult_Task

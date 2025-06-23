@@ -117,13 +117,13 @@ func (c *createTestPlanRun) innerRun(a subcommands.Application, args []string, e
 func (c *createTestPlanRun) readTestPlan(path string) (*test_platform.Request_TestPlan, error) {
 	file, err := os.Open(path)
 	if err != nil {
-		return nil, errors.Annotate(err, "read test plan").Err()
+		return nil, errors.Fmt("read test plan: %w", err)
 	}
 	defer file.Close()
 
 	testPlan := test_platform.Request_TestPlan{}
 	if err := jsonutil.JSONPBUnmarshaller.Unmarshal(file, &testPlan); err != nil {
-		return nil, errors.Annotate(err, "read test plan").Err()
+		return nil, errors.Fmt("read test plan: %w", err)
 	}
 
 	return &testPlan, nil

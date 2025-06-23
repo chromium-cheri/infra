@@ -86,12 +86,12 @@ type Client struct {
 func newHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
 	o, err := f.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get auth options").Err()
+		return nil, errors.Fmt("failed to get auth options: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.OptionalLogin, o)
 	c, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create HTTP client").Err()
+		return nil, errors.Fmt("failed to create HTTP client: %w", err)
 	}
 	return c, nil
 }
@@ -219,7 +219,7 @@ func (c *Client) GetBuild(ctx context.Context, ID int64) (*Build, error) {
 	}
 	build, err := c.client.GetBuild(ctx, req)
 	if err != nil {
-		return nil, errors.Annotate(err, "get build").Err()
+		return nil, errors.Fmt("get build: %w", err)
 	}
 	return extractBuildData(build)
 }
@@ -229,18 +229,18 @@ func (c *Client) GetBuild(ctx context.Context, ID int64) (*Build, error) {
 // SearchBuildsByTags returns at most limit results.
 func (c *Client) SearchBuildsByTags(ctx context.Context, limit int, tags ...string) ([]*Build, error) {
 	if len(tags) == 0 {
-		return nil, errors.Reason("must provide at least one tag").Err()
+		return nil, errors.New("must provide at least one tag")
 	}
 	tps, err := splitTagPairs(tags)
 	if err != nil {
-		return nil, errors.Annotate(err, "search builds by tags").Err()
+		return nil, errors.Fmt("search builds by tags: %w", err)
 	}
 	rawBuilds, err := c.searchRawBuilds(ctx, limit, &buildbucket_pb.BuildPredicate{
 		Builder: c.builderID,
 		Tags:    tps,
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "search builds by tags").Err()
+		return nil, errors.Fmt("search builds by tags: %w", err)
 	}
 	return extractBuildDataAll(rawBuilds)
 }
@@ -267,7 +267,7 @@ func (c *Client) searchRawBuilds(ctx context.Context, limit int, predicate *buil
 		}
 		resp, err := c.client.SearchBuilds(ctx, &req)
 		if err != nil {
-			return nil, errors.Annotate(err, "search raw builds").Err()
+			return nil, errors.Fmt("search raw builds: %w", err)
 		}
 		rawBuilds = append(rawBuilds, resp.GetBuilds()...)
 		pageToken := resp.GetNextPageToken()
@@ -294,7 +294,7 @@ func splitTagPairs(tags []string) ([]*buildbucket_pb.StringPair, error) {
 	for _, t := range tags {
 		p := strings.SplitN(t, ":", 2)
 		if len(p) != 2 {
-			return nil, errors.Reason("malformed tag %s", t).Err()
+			return nil, errors.Fmt("malformed tag %s", t)
 		}
 		ret = append(ret, &buildbucket_pb.StringPair{
 			Key:   strings.Trim(p[0], " "),
@@ -351,7 +351,7 @@ func extractBuildData(from *buildbucket_pb.Build) (*Build, error) {
 
 	botDims, err := protoutil.BotDimensions(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "extractBuildData").Err()
+		return nil, errors.Fmt("extractBuildData: %w", err)
 	}
 	for _, d := range botDims {
 		if d.GetKey() == "dut_name" {
@@ -369,14 +369,14 @@ func extractBuildData(from *buildbucket_pb.Build) (*Build, error) {
 		if reqValue, ok := op["request"]; ok {
 			request, err := structPBToRequest(reqValue)
 			if err != nil {
-				return nil, errors.Annotate(err, "extractBuildData").Err()
+				return nil, errors.Fmt("extractBuildData: %w", err)
 			}
 			build.Request = request
 		}
 		if raw, ok := op["requests"]; ok {
 			r, err := structPBToRequests(raw)
 			if err != nil {
-				return nil, errors.Annotate(err, "extractBuildData").Err()
+				return nil, errors.Fmt("extractBuildData: %w", err)
 			}
 			build.Requests = r
 		}
@@ -386,12 +386,12 @@ func extractBuildData(from *buildbucket_pb.Build) (*Build, error) {
 		var err error
 		build.Response, build.Responses, err = getBuildResponses(op)
 		if err != nil {
-			return nil, errors.Annotate(err, "extractBuildData").Err()
+			return nil, errors.Fmt("extractBuildData: %w", err)
 		}
 		if raw, ok := op["backfills"]; ok {
 			r, err := structPBToRequests(raw)
 			if err != nil {
-				return nil, errors.Annotate(err, "extractBuildData").Err()
+				return nil, errors.Fmt("extractBuildData: %w", err)
 			}
 			build.BackfillRequests = r
 		}
@@ -404,7 +404,7 @@ func getBuildResponses(op map[string]*structpb.Value) (*steps.ExecuteResponse, *
 	if raw, ok := op["response"]; ok {
 		resp, err := structPBToExecuteResponse(raw)
 		if err != nil {
-			return nil, nil, errors.Annotate(err, "extractBuildData").Err()
+			return nil, nil, errors.Fmt("extractBuildData: %w", err)
 		}
 		response = resp
 	}
@@ -413,7 +413,7 @@ func getBuildResponses(op map[string]*structpb.Value) (*steps.ExecuteResponse, *
 		if b64 := rs.GetStringValue(); b64 != "" {
 			responses, err := compressedPBToExecuteResponses(b64)
 			if err != nil {
-				return nil, nil, errors.Annotate(err, "extractBuildData").Err()
+				return nil, nil, errors.Fmt("extractBuildData: %w", err)
 			}
 			return response, responses, nil
 		}
@@ -421,7 +421,7 @@ func getBuildResponses(op map[string]*structpb.Value) (*steps.ExecuteResponse, *
 	if raw, ok := op["responses"]; ok {
 		responses, err := structPBToResponses(raw)
 		if err != nil {
-			return nil, nil, errors.Annotate(err, "extractBuildData").Err()
+			return nil, nil, errors.Fmt("extractBuildData: %w", err)
 		}
 		return response, responses, nil
 	}
@@ -433,7 +433,7 @@ func extractBuildDataAll(from []*buildbucket_pb.Build) ([]*Build, error) {
 	for i, rb := range from {
 		b, err := extractBuildData(rb)
 		if err != nil {
-			return nil, errors.Annotate(err, "search builds by tags").Err()
+			return nil, errors.Fmt("search builds by tags: %w", err)
 		}
 		builds[i] = b
 	}
@@ -444,11 +444,11 @@ func structPBToResponses(from *structpb.Value) (*steps.ExecuteResponses, error) 
 	m := jsonpb.Marshaler{}
 	json, err := m.MarshalToString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "structPBToResponses").Err()
+		return nil, errors.Fmt("structPBToResponses: %w", err)
 	}
 	responses := &steps.ExecuteResponses{}
 	if err := unmarshalString(json, responses); err != nil {
-		return nil, errors.Annotate(err, "structPBToResponses").Err()
+		return nil, errors.Fmt("structPBToResponses: %w", err)
 	}
 	return responses, nil
 }
@@ -457,11 +457,11 @@ func structPBStructToMap(from *structpb.Value) (map[string]*structpb.Value, erro
 	switch m := from.Kind.(type) {
 	case *structpb.Value_StructValue:
 		if m.StructValue == nil {
-			return nil, errors.Reason("struct has no fields").Err()
+			return nil, errors.New("struct has no fields")
 		}
 		return m.StructValue.Fields, nil
 	default:
-		return nil, errors.Reason("not a Struct type").Err()
+		return nil, errors.New("not a Struct type")
 	}
 }
 
@@ -469,11 +469,11 @@ func structPBToExecuteResponse(from *structpb.Value) (*steps.ExecuteResponse, er
 	m := jsonpb.Marshaler{}
 	json, err := m.MarshalToString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "structPBToExecuteResponse").Err()
+		return nil, errors.Fmt("structPBToExecuteResponse: %w", err)
 	}
 	response := &steps.ExecuteResponse{}
 	if err := unmarshalString(json, response); err != nil {
-		return nil, errors.Annotate(err, "structPBToExecuteResponse").Err()
+		return nil, errors.Fmt("structPBToExecuteResponse: %w", err)
 	}
 	return response, nil
 }
@@ -481,7 +481,7 @@ func structPBToExecuteResponse(from *structpb.Value) (*steps.ExecuteResponse, er
 func binPBToExecuteResponse(from []byte) (*steps.ExecuteResponse, error) {
 	response := &steps.ExecuteResponse{}
 	if err := proto.Unmarshal(from, response); err != nil {
-		return nil, errors.Annotate(err, "binPBToExecuteResponse").Err()
+		return nil, errors.Fmt("binPBToExecuteResponse: %w", err)
 	}
 	return response, nil
 }
@@ -489,7 +489,7 @@ func binPBToExecuteResponse(from []byte) (*steps.ExecuteResponse, error) {
 func binPBToExecuteResponses(from []byte) (*steps.ExecuteResponses, error) {
 	response := &steps.ExecuteResponses{}
 	if err := proto.Unmarshal(from, response); err != nil {
-		return nil, errors.Annotate(err, "binPBToExecuteResponses").Err()
+		return nil, errors.Fmt("binPBToExecuteResponses: %w", err)
 	}
 	return response, nil
 }
@@ -500,19 +500,19 @@ func compressedPBToExecuteResponses(from string) (*steps.ExecuteResponses, error
 	}
 	bs, err := base64.StdEncoding.DecodeString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Fmt("compressedPBToExecuteResponses: %w", err)
 	}
 	reader, err := zlib.NewReader(bytes.NewReader(bs))
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Fmt("compressedPBToExecuteResponses: %w", err)
 	}
 	bs, err = ioutil.ReadAll(reader)
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Fmt("compressedPBToExecuteResponses: %w", err)
 	}
 	resp, err := binPBToExecuteResponses(bs)
 	if err != nil {
-		return nil, errors.Annotate(err, "compressedPBToExecuteResponses").Err()
+		return nil, errors.Fmt("compressedPBToExecuteResponses: %w", err)
 	}
 	return resp, nil
 }
@@ -521,12 +521,12 @@ func structPBToRequests(from *structpb.Value) (map[string]*test_platform.Request
 	requests := make(map[string]*test_platform.Request)
 	m, err := structPBStructToMap(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "struct PB to requests").Err()
+		return nil, errors.Fmt("struct PB to requests: %w", err)
 	}
 	for k, v := range m {
 		r, err := structPBToRequest(v)
 		if err != nil {
-			return nil, errors.Annotate(err, "struct PB to requests").Err()
+			return nil, errors.Fmt("struct PB to requests: %w", err)
 		}
 		requests[k] = r
 	}
@@ -537,11 +537,11 @@ func structPBToRequest(from *structpb.Value) (*test_platform.Request, error) {
 	m := jsonpb.Marshaler{}
 	json, err := m.MarshalToString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "structPBToExecuteRequest").Err()
+		return nil, errors.Fmt("structPBToExecuteRequest: %w", err)
 	}
 	request := &test_platform.Request{}
 	if err := unmarshalString(json, request); err != nil {
-		return nil, errors.Annotate(err, "structPBToExecuteRequest").Err()
+		return nil, errors.Fmt("structPBToExecuteRequest: %w", err)
 	}
 	return request, nil
 }
@@ -566,7 +566,7 @@ func requestsToStructPB(from map[string]*test_platform.Request) (*structpb.Value
 	for k, r := range from {
 		v, err := protoToStructPB(r)
 		if err != nil {
-			return nil, errors.Annotate(err, "requests to struct pb (%s)", k).Err()
+			return nil, errors.Fmt("requests to struct pb (%s): %w", k, err)
 		}
 		fs[k] = v
 	}

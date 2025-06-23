@@ -78,7 +78,7 @@ func IsRack(iput string) bool {
 // GetLocation returns Location proto from barcode name
 func GetLocation(input string) (*ufspb.Location, error) {
 	if input == "" {
-		return nil, errors.Reason("Invalid input").Err()
+		return nil, errors.New("Invalid input")
 	}
 	loc := &ufspb.Location{}
 	// Extract lab if it exists
