@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d80f795f_86ef28db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T21:06:00Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "fc972bb18088da5ea2357b7dc0197b69ad4641c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6705f2_f257c066",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ui_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T21:06:00Z",
+      "side": 1,
+      "message": "why not `WrapIf`? why Fmt is better here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "fc972bb18088da5ea2357b7dc0197b69ad4641c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
