@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "77d336a0_d86436ed",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_remote_workdir_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-23T06:40:01Z",
+      "side": 1,
+      "message": "Ack, thanks.",
+      "parentUuid": "6835ad48_b2da2ce1",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "67281c4cbc3cd07eb6659bbe6777f59212bef508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8e90616_9588d33f",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_remote_workdir_test.go",
         "patchSetId": 1
