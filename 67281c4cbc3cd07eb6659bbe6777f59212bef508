@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6835ad48_b2da2ce1",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_remote_workdir_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-23T06:38:01Z",
+      "side": 1,
+      "message": "yeah, \nkajiya\u0027s local executor needs docker, nsjail etc.",
+      "parentUuid": "c8a7025e_f0f3df7c",
+      "range": {
+        "startLine": 46,
+        "startChar": 12,
+        "endLine": 46,
+        "endChar": 26
+      },
+      "revId": "67281c4cbc3cd07eb6659bbe6777f59212bef508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d8e90616_9588d33f",
         "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_remote_workdir_test.go",
         "patchSetId": 1
