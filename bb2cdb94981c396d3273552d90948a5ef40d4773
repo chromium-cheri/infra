@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a74dfce_9eb29ca3",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/cmds/bot/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T16:15:11Z",
+      "side": 1,
+      "message": "i think swarming accepts only dims and state, is it something new for swarming or just for user only?",
+      "range": {
+        "startLine": 117,
+        "startChar": 1,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "bb2cdb94981c396d3273552d90948a5ef40d4773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243e327b_a0b5971a",
+        "filename": "go/src/infra/unifiedfleet/e2e/local_ufs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T16:15:11Z",
+      "side": 1,
+      "message": "what is the reason to increase time? please add notes for future reference",
+      "range": {
+        "startLine": 163,
+        "startChar": 58,
+        "endLine": 163,
+        "endChar": 72
+      },
+      "revId": "bb2cdb94981c396d3273552d90948a5ef40d4773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
