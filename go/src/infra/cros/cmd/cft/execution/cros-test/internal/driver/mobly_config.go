@@ -227,7 +227,7 @@ func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg,
 func (c *MoblyTestConfig) Write(logger *log.Logger, dir string) (err error) {
 	yamlData, err := yaml.Marshal(c)
 	if err != nil {
-		err = errors.Annotate(err, "failed to marshal yaml config").Err()
+		err = errors.Fmt("failed to marshal yaml config: %w", err)
 		return
 	}
 
@@ -237,7 +237,7 @@ func (c *MoblyTestConfig) Write(logger *log.Logger, dir string) (err error) {
 	yamlPath := filepath.Join(dir, fileName)
 	err = os.WriteFile(yamlPath, yamlData, 0644)
 	if err != nil {
-		err = errors.Annotate(err, "failed to write yaml config").Err()
+		err = errors.Fmt("failed to write yaml config: %w", err)
 		return
 	}
 

@@ -41,7 +41,7 @@ type adbService struct {
 // New creates new server to perform.
 func New(ctx context.Context, logPath string, port int, deviceName string) (Server, error) {
 	if deviceName == "" {
-		return nil, errors.Reason("device name is not specified").Err()
+		return nil, errors.New("device name is not specified")
 	}
 	a := &adbService{
 		logPath:    logPath,
@@ -69,7 +69,7 @@ func (s *adbService) Run(ctx context.Context) error {
 	logger.Println("Starting base-adb on port ", s.port)
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", s.port))
 	if err != nil {
-		return errors.Annotate(err, "start server: create listener at %d", s.port).Err()
+		return errors.Fmt("start server: create listener at %d: %w", s.port, err)
 	}
 	// Log the port _after_ the conn is established server.
 	logger.Println("Started server on address ", l.Addr().String())

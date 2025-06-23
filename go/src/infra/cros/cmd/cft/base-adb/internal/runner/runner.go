@@ -22,7 +22,7 @@ type runner struct {
 // New creates new Execer.
 func New(logger *log.Logger) (*runner, error) {
 	if logger == nil {
-		return nil, errors.Reason("logger is not provided").Err()
+		return nil, errors.New("logger is not provided")
 	}
 	return &runner{
 		logger: logger,
@@ -39,7 +39,7 @@ type result struct {
 // Do not use for non-blocking commands (like: logcat).
 func (e *runner) Run(ctx context.Context, args ...string) (*result, error) {
 	if len(args) == 0 {
-		return nil, errors.Reason("exec: command is not provided").Err()
+		return nil, errors.New("exec: command is not provided")
 	}
 	fullCommand := fmt.Sprintf("adb %s", strings.Join(args, " "))
 	e.print("Running command", fullCommand)
