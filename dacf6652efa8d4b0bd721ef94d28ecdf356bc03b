@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d579203_3ddd914b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-23T16:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "256d7c25_b21657ac",
+      "range": {
+        "startLine": 434,
+        "startChar": 1,
+        "endLine": 435,
+        "endChar": 16
+      },
+      "revId": "dacf6652efa8d4b0bd721ef94d28ecdf356bc03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "160d34ad_d436d006",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-23T16:04:41Z",
       "side": 1,
       "message": "make it inline to reduce shadow code.\n```\t\n\tif _, err :\u003d xmlrpc.HWInitServod(ctx, req); err !\u003d nil {\n```",
+      "range": {
+        "startLine": 443,
+        "startChar": 1,
+        "endLine": 444,
+        "endChar": 16
+      },
+      "revId": "dacf6652efa8d4b0bd721ef94d28ecdf356bc03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5d474e_646cbf14",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-23T16:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "160d34ad_d436d006",
       "range": {
         "startLine": 443,
         "startChar": 1,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61b4eb8_c7c711b5",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-23T16:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b353341_0c78493e",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 107
+      },
+      "revId": "dacf6652efa8d4b0bd721ef94d28ecdf356bc03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7459a4c_a3b4d618",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-06-23T16:04:41Z",
       "side": 1,
       "message": "i think i made mistake and that should not be here. let remove it in next cl as it should be provided by caller. here we can only have check if it is not provided.\n\nso the function need to be",
+      "range": {
+        "startLine": 91,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 2
+      },
+      "revId": "dacf6652efa8d4b0bd721ef94d28ecdf356bc03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0dcdd6_b565924b",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-23T16:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7459a4c_a3b4d618",
       "range": {
         "startLine": 91,
         "startChar": 1,
