@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6639c03_e26835ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-06-23T18:33:31Z",
+      "side": 1,
+      "message": "PTAL\n\nThis should fix https://ci.chromium.org/ui/p/chromium/builders/ci/metadata-exporter",
+      "revId": "83d55c0f54b3fb11e9e7f0e5e95f8c933ddbfd66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
