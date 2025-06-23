@@ -16,6 +16,24 @@
       "message": "hm... this looks like a rebase error",
       "revId": "e1bf8548f059f9127379604d9f6b51f702ef02b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1c20ca_1388d08e",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-23T15:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0817668_2aac6c71",
+      "revId": "e1bf8548f059f9127379604d9f6b51f702ef02b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
