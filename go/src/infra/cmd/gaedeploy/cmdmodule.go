@@ -123,7 +123,7 @@ func (c *cmdModuleRun) exec(ctx context.Context) error {
 		logging.Infof(ctx, "Checking if such version already exists...")
 		mods, err := gcloud.List(ctx, c.appID, c.moduleName)
 		if err != nil {
-			return errors.Annotate(err, "failed to check whether such version already exists").Err()
+			return errors.Fmt("failed to check whether such version already exists: %w", err)
 		}
 		if _, yes := mods[c.moduleName][c.moduleVersion]; yes {
 			logging.Infof(ctx, "Version %q of %q already exists, skipping the deployment!", c.moduleVersion, c.moduleName)
@@ -137,22 +137,22 @@ func (c *cmdModuleRun) exec(ctx context.Context) error {
 		logging.Infof(ctx, "Loading %s...", filepath.Join(root, c.moduleYAML))
 		mod, err := module.ReadYAML(filepath.Join(root, c.moduleYAML))
 		if err != nil {
-			return errors.Annotate(err, "failed to read module YAML").Err()
+			return errors.Fmt("failed to read module YAML: %w", err)
 		}
 		if mod.Name != c.moduleName {
-			return errors.Reason("module name in the yaml %q doesn't match -module-name flag %q", mod.Name, c.moduleName).Err()
+			return errors.Fmt("module name in the yaml %q doesn't match -module-name flag %q", mod.Name, c.moduleName)
 		}
 
 		// Convert it to something that gcloud actually understands.
 		consumedVars, err := mod.Process(c.appID, map[string]string(c.vars))
 		if err != nil {
-			return errors.Annotate(err, "failed to process module's config").Err()
+			return errors.Fmt("failed to process module's config: %w", err)
 		}
 
 		// Pretty print the final YAML to the console.
 		blob, err := mod.DumpYAML()
 		if err != nil {
-			return errors.Annotate(err, "failed to serialize processed module config").Err()
+			return errors.Fmt("failed to serialize processed module config: %w", err)
 		}
 		logging.Infof(ctx, "Processed module YAML:\n\n%s\n", blob)
 
@@ -179,7 +179,7 @@ func (c *cmdModuleRun) exec(ctx context.Context) error {
 		// files.
 		yamlTmp, err := os.CreateTemp(filepath.Join(root, modDir), ".gaedeploy_"+yamlBaseName+".*.yaml")
 		if err != nil {
-			return errors.Annotate(err, "failed to create a temp file").Err()
+			return errors.Fmt("failed to create a temp file: %w", err)
 		}
 		defer func() {
 			_ = yamlTmp.Close()
@@ -188,10 +188,10 @@ func (c *cmdModuleRun) exec(ctx context.Context) error {
 			}
 		}()
 		if _, err := yamlTmp.Write(blob); err != nil {
-			return errors.Annotate(err, "failed to write the processed module config").Err()
+			return errors.Fmt("failed to write the processed module config: %w", err)
 		}
 		if err := yamlTmp.Close(); err != nil {
-			return errors.Annotate(err, "failed to flush the processed module config").Err()
+			return errors.Fmt("failed to flush the processed module config: %w", err)
 		}
 
 		// If this is a tarball with Go code, need to setup Go environment and
@@ -200,7 +200,7 @@ func (c *cmdModuleRun) exec(ctx context.Context) error {
 		var env environ.Env
 		if strings.HasPrefix(mod.Runtime, "go") {
 			if modDir, env, err = prepareForGoDeploy(ctx, root, modDir); err != nil {
-				return errors.Annotate(err, "failed to prepare for Go deployment").Err()
+				return errors.Fmt("failed to prepare for Go deployment: %w", err)
 			}
 		}
 
@@ -273,11 +273,11 @@ func prepareForGoDeploy(ctx context.Context, root, modDir string) (newModDir str
 	// Pick env vars depending on the presence of "_gopath" or "_gomod".
 	haveGoPath, goPathAbs, err := checkExists("_gopath")
 	if err != nil {
-		return "", environ.Env{}, errors.Annotate(err, "checking _gopath").Err()
+		return "", environ.Env{}, errors.Fmt("checking _gopath: %w", err)
 	}
 	haveGoMod, _, err := checkExists("_gomod")
 	if err != nil {
-		return "", environ.Env{}, errors.Annotate(err, "checking _gomod").Err()
+		return "", environ.Env{}, errors.Fmt("checking _gomod: %w", err)
 	}
 	switch {
 	case haveGoPath:
@@ -299,11 +299,11 @@ func prepareForGoDeploy(ctx context.Context, root, modDir string) (newModDir str
 	// the input path as is if it is not a symlink.
 	dest, err := filepath.EvalSymlinks(filepath.Join(root, modDir))
 	if err != nil {
-		return "", environ.Env{}, errors.Annotate(err, "failed to evaluate %q as a symlink", modDir).Err()
+		return "", environ.Env{}, errors.Fmt("failed to evaluate %q as a symlink: %w", modDir, err)
 	}
 	rel, err := filepath.Rel(root, dest)
 	if err != nil {
-		return "", environ.Env{}, errors.Annotate(err, "failed to calculate rel(%q, %q)", root, dest).Err()
+		return "", environ.Env{}, errors.Fmt("failed to calculate rel(%q, %q): %w", root, dest, err)
 	}
 	if !filepath.IsLocal(rel) {
 		return "", environ.Env{}, errors.Fmt("refusing to step outside of the tarball: %q", rel)

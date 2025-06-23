@@ -116,7 +116,7 @@ func TestExec(t *testing.T) {
 		})
 
 		t.Run("RunCommand works for failing command", func(t *ftt.Test) {
-			s.ReturnError = []error{errors.Reason("test error").Err()}
+			s.ReturnError = []error{errors.New("test error")}
 			err := RunCommand(ctx, "bad-cmd")
 			assert.Loosely(t, err, should.NotBeNil)
 		})
@@ -147,7 +147,7 @@ func TestExec(t *testing.T) {
 		})
 
 		t.Run("RunOutput works for failing command", func(t *ftt.Test) {
-			s.ReturnError = []error{errors.Reason("test error").Err()}
+			s.ReturnError = []error{errors.New("test error")}
 			s.ReturnOutput = []string{"test output"}
 			_, err := RunOutput(ctx, "output-cmd", "b1", "b2")
 			assert.Loosely(t, err, should.NotBeNil)
