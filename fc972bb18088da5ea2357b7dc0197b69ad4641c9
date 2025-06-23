@@ -39,6 +39,30 @@
       },
       "revId": "fc972bb18088da5ea2357b7dc0197b69ad4641c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01954126_7d7b9cc1",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_ui_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-23T22:20:02Z",
+      "side": 1,
+      "message": "This is trickier, but it\u0027s because `execs.SSHErrorLinuxTimeout.In(err)` implies that `err` must not be nil. Specificially, `nil` NEVER contains any tags - so since this `err` has a `SSHErrorLinuxTimeout` tag, it must not be nil.",
+      "parentUuid": "5d6705f2_f257c066",
+      "range": {
+        "startLine": 28,
+        "startChar": 16,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "fc972bb18088da5ea2357b7dc0197b69ad4641c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
