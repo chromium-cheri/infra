@@ -109,4 +109,4 @@ export LIBS
 # Look to Debian packaging definitions and git's INSTALL file for examples/info.
 make configure
 ./configure --host="$CROSS_TRIPLE" --prefix="$PREFIX" --with-libpcre2
-make install "-j$(nproc)"
+make install "-j$(nproc)" CSPRNG_METHOD=""
