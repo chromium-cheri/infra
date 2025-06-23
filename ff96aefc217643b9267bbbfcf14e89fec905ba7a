@@ -39,6 +39,30 @@
       },
       "revId": "ff96aefc217643b9267bbbfcf14e89fec905ba7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd653af_a1d9d9cc",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-06-23T21:31:19Z",
+      "side": 1,
+      "message": "Because on line 508 we already handled the `err \u003d\u003d nil` case - so err must not be nil here (unless I misread this?)",
+      "parentUuid": "d8b8922e_c649e84c",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 17
+      },
+      "revId": "ff96aefc217643b9267bbbfcf14e89fec905ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
