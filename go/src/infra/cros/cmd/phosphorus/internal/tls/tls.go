@@ -46,13 +46,13 @@ func StartBackground(tlwAddress, dutSSHKeyPath string) (*Server, error) {
 func (s *Server) start(tlwAddress, dutSSHKeyPath string) error {
 	conn, err := grpc.Dial(tlwAddress, grpc.WithInsecure())
 	if err != nil {
-		return errors.Annotate(err, "start background tls").Err()
+		return errors.Fmt("start background tls: %w", err)
 	}
 	s.tlwConn = conn
 
 	el, err := net.Listen("tcp", "0.0.0.0:0")
 	if err != nil {
-		return errors.Annotate(err, "start background tls").Err()
+		return errors.Fmt("start background tls: %w", err)
 	}
 	closeEl := true
 	defer func() {
@@ -65,7 +65,7 @@ func (s *Server) start(tlwAddress, dutSSHKeyPath string) error {
 
 	ts, err := tlslib.NewServer(context.TODO(), s.tlwConn, tlslib.DUTSSHKeyOption(dutSSHKeyPath))
 	if err != nil {
-		return errors.Annotate(err, "start background tls").Err()
+		return errors.Fmt("start background tls: %w", err)
 	}
 	s.tlsServer = ts
 

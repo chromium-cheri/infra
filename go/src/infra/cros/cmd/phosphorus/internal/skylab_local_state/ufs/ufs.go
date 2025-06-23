@@ -25,16 +25,16 @@ var prpcOptions = prpcOptionWithUserAgent("skylab_local_state/6.0.0")
 // NewClient initialize and return new client to work with UFS service.
 func NewClient(ctx context.Context, ufsService string, authFlags *authcli.Flags) (ufsAPI.FleetClient, error) {
 	if ufsService == "" {
-		return nil, errors.Reason("UFS service path not provided.").Err()
+		return nil, errors.New("UFS service path not provided.")
 	}
 	authOpts, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "create UFS client").Err()
+		return nil, errors.Fmt("create UFS client: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	httpClient, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "create UFS client").Err()
+		return nil, errors.Fmt("create UFS client: %w", err)
 	}
 	ufsClient := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       httpClient,

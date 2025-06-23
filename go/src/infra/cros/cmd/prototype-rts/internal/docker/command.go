@@ -45,7 +45,7 @@ func (d *Docker) createVolume(ctx context.Context, hostDir string) error {
 	var stdoutBuf, stderrBuf bytes.Buffer
 	if err := runAndLog(ctx, &stdoutBuf, &stderrBuf, "volume", "create", "--driver", "local", "--opt", "type=none", "--opt", "device="+hostDir, "--opt", "o=bind"); err != nil {
 		logging.Errorf(ctx, "error while creating volume:\n%v", stderrBuf)
-		return errors.Annotate(err, "docker volume create").Err()
+		return errors.Fmt("docker volume create: %w", err)
 	}
 	d.volumeName = strings.TrimSpace(stdoutBuf.String())
 	return nil
@@ -56,7 +56,7 @@ func (d *Docker) PullImage(ctx context.Context, imageURI string) error {
 	var stdoutBuf, stderrBuf bytes.Buffer
 	if err := runAndLog(ctx, &stdoutBuf, &stderrBuf, "pull", imageURI); err != nil {
 		logging.Errorf(ctx, "error in docker pull:\n%v", stderrBuf)
-		return errors.Annotate(err, "docker pull").Err()
+		return errors.Fmt("docker pull: %w", err)
 	}
 	logging.Infof(ctx, "successfully pulled docker image")
 	return nil
@@ -67,7 +67,7 @@ func (d *Docker) PullImage(ctx context.Context, imageURI string) error {
 // volume in the container, e.g. host:/tmp/dir may be bound as container:/vol
 func (d *Docker) RunContainer(ctx context.Context, imageURI, volumeHostDir string) error {
 	if d.IsRunning() {
-		return errors.Reason("expected no container to be running").Err()
+		return errors.New("expected no container to be running")
 	}
 	if err := d.createVolume(ctx, volumeHostDir); err != nil {
 		return err
@@ -75,7 +75,7 @@ func (d *Docker) RunContainer(ctx context.Context, imageURI, volumeHostDir strin
 	var stdoutBuf, stderrBuf bytes.Buffer
 	if err := runAndLog(ctx, &stdoutBuf, &stderrBuf, "run", "--network", "host", "-t", "--mount", "source="+d.volumeName+",target="+VolumeContainerDir, "-d", imageURI); err != nil {
 		logging.Errorf(ctx, "error in docker run:\n%v", stderrBuf)
-		return errors.Annotate(err, "docker run").Err()
+		return errors.Fmt("docker run: %w", err)
 	}
 	d.containerHash = strings.TrimSpace(stdoutBuf.String())
 	logging.Infof(ctx, "RTD container started with hash %v", d.containerHash)
@@ -86,14 +86,14 @@ func (d *Docker) RunContainer(ctx context.Context, imageURI, volumeHostDir strin
 // have already been started with StartContainer().
 func (d *Docker) ExecCommand(ctx context.Context, cmd []string) error {
 	if !d.IsRunning() {
-		return errors.Reason("expected container to be running").Err()
+		return errors.New("expected container to be running")
 	}
 	var stdoutBuf, stderrBuf bytes.Buffer
 	args := []string{"exec", d.containerHash}
 	args = append(args, cmd...)
 	if err := runCommand(ctx, &stdoutBuf, &stderrBuf, args...); err != nil {
 		logging.Errorf(ctx, "error in docker exec:\n%v", stderrBuf)
-		return errors.Annotate(err, "docker exec").Err()
+		return errors.Fmt("docker exec: %w", err)
 	}
 	// Here for debugging purposes for prototyping.
 	logging.Infof(ctx, "docker exec output:\n%s", stdoutBuf.String())
@@ -103,12 +103,12 @@ func (d *Docker) ExecCommand(ctx context.Context, cmd []string) error {
 // StopContainer stops a running container.
 func (d *Docker) StopContainer(ctx context.Context) error {
 	if !d.IsRunning() {
-		return errors.Reason("expected container to be running").Err()
+		return errors.New("expected container to be running")
 	}
 	var stdoutBuf, stderrBuf bytes.Buffer
 	if err := runAndLog(ctx, &stdoutBuf, &stderrBuf, "stop", d.containerHash); err != nil {
 		logging.Errorf(ctx, "error in docker stop:\n%v", stderrBuf)
-		return errors.Annotate(err, "docker stop").Err()
+		return errors.Fmt("docker stop: %w", err)
 	}
 	logging.Infof(ctx, "Stopped the RTD container")
 	d.containerHash = ""

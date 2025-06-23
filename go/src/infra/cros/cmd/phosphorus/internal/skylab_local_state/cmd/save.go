@@ -180,7 +180,7 @@ func getHostInfo(resultsDir string, dutName string) (*skylab_local_state.Autotes
 	i := skylab_local_state.AutotestHostInfo{}
 
 	if err := readJSONPb(p, &i); err != nil {
-		return nil, errors.Annotate(err, "get host info for %s", dutName).Err()
+		return nil, errors.Fmt("get host info for %s: %w", dutName, err)
 	}
 
 	return &i, nil
@@ -233,7 +233,7 @@ func sealResultsDir(dir string) error {
 		return fmt.Errorf("seal results dir %s: encountered corrupted file %s", dir, tsFile)
 	}
 	if err := ioutil.WriteFile(tsFile, ts, 0666); err != nil {
-		return errors.Annotate(err, "seal results dir %s", dir).Err()
+		return errors.Fmt("seal results dir %s: %w", dir, err)
 	}
 	return nil
 }
