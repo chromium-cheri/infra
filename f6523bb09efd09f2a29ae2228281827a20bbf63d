@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11354bf_f24b27ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T22:06:39Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "f6523bb09efd09f2a29ae2228281827a20bbf63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0f296a_4d5a947e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T22:06:39Z",
+      "side": 1,
+      "message": "nits: just wonder if `case ufsUtil.DisplayNamePath, ufsUtil.DisplayNameCamelPath:` can be easy to read. here and other places.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 31
+      },
+      "revId": "f6523bb09efd09f2a29ae2228281827a20bbf63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
