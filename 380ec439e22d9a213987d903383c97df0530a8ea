@@ -22,6 +22,30 @@
       },
       "revId": "380ec439e22d9a213987d903383c97df0530a8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e167f0f7_c35c47b8",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-23T16:31:04Z",
+      "side": 1,
+      "message": "sorry, my mistake",
+      "parentUuid": "fb6f5aff_b8a4af05",
+      "range": {
+        "startLine": 445,
+        "startChar": 36,
+        "endLine": 445,
+        "endChar": 72
+      },
+      "revId": "380ec439e22d9a213987d903383c97df0530a8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
