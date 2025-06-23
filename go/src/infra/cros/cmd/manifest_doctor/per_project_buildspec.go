@@ -213,7 +213,7 @@ func getProjects(ctx context.Context, gerritClient gerrit.Client, projectPattern
 
 	allProjects, err := gerritClient.Projects(ctx, chromeInternalHost)
 	if err != nil {
-		return nil, hasWildcard, errors.Annotate(err, "failed to fetch all projects").Err()
+		return nil, hasWildcard, errors.Fmt("failed to fetch all projects: %w", err)
 	}
 
 	patterns := []*regexp.Regexp{}
@@ -221,7 +221,7 @@ func getProjects(ctx context.Context, gerritClient gerrit.Client, projectPattern
 		pattern = strings.ReplaceAll(pattern, "*", ".*") + "$"
 		re, err := regexp.Compile(pattern)
 		if err != nil {
-			return nil, hasWildcard, errors.Annotate(err, "invalid pattern specified in --projects").Err()
+			return nil, hasWildcard, errors.Fmt("invalid pattern specified in --projects: %w", err)
 		}
 		patterns = append(patterns, re)
 	}
@@ -250,7 +250,7 @@ func (b *projectBuildspec) findBuildspecs(ctx context.Context, gsClient gs.Clien
 		if err != nil {
 			fullPath := fmt.Sprintf("gs://%s/%s", b.externalBuildspecsGSBucket, watchPath)
 			LogErr("failed to list %s, skipping...", fullPath)
-			errs = append(errs, errors.Annotate(err, "failed to list %s", fullPath).Err())
+			errs = append(errs, errors.Fmt("failed to list %s: %w", fullPath, err))
 			continue
 		}
 		for _, file := range files {
@@ -284,7 +284,7 @@ func (b *projectBuildspec) CreateBuildspecs(gsClient gs.Client, gerritClient ger
 	// Resolve projects.
 	projects, hasWildcard, err := getProjects(ctx, gerritClient, b.projects)
 	if err != nil {
-		return errors.Annotate(err, "failed to resolve projects").Err()
+		return errors.Fmt("failed to resolve projects: %w", err)
 	}
 	var errs []error
 	if len(b.projects) > 0 && len(projects) == 0 {
@@ -296,7 +296,7 @@ func (b *projectBuildspec) CreateBuildspecs(gsClient gs.Client, gerritClient ger
 	for _, proj := range projects {
 		program, project, err := parseProject(proj)
 		if err != nil {
-			return errors.Annotate(err, "invalid project %s", proj).Err()
+			return errors.Fmt("invalid project %s: %w", proj, err)
 		}
 
 		programProject := chromeosProgramPrefix + program
@@ -338,7 +338,7 @@ func (b *projectBuildspec) CreateBuildspecs(gsClient gs.Client, gerritClient ger
 		// projects were selected with a wildcard) we shouldn't fail if
 		// some project does not have a local manifest.
 		if errors.Contains(err, &MissingLocalManifestError{}) && hasWildcard {
-			LogErr(errors.Annotate(err, "Project was specified using a wildcard so error is non-fatal").Err().Error())
+			LogErr(errors.Fmt("Project was specified using a wildcard so error is non-fatal: %w", err).Error())
 		} else {
 			errs = append(errs, err)
 		}
@@ -444,7 +444,7 @@ func (b *projectBuildspec) CreateProjectBuildspecs(projects map[string]projectBu
 					project: project,
 					err:     err,
 				}
-				errs = append(errs, errors.Annotate(err, "%serror loading tip-of-branch manifest", config.logPrefix).Err())
+				errs = append(errs, errors.Fmt("%serror loading tip-of-branch manifest: %w", config.logPrefix, err))
 			} else {
 				localManifests[project] = localManifest
 			}
@@ -467,7 +467,7 @@ func (b *projectBuildspec) CreateProjectBuildspecs(projects map[string]projectBu
 			privateBuildspecPath := lgs.MakePath(b.internalBuildspecsGSBucket, buildspec)
 			buildspecManifest, err := manifestutil.LoadManifestFromGS(ctx, gsClient, privateBuildspecPath)
 			if err != nil {
-				return errors.Annotate(err, "error loading buildspec manifest").Err()
+				return errors.Fmt("error loading buildspec manifest: %w", err)
 			}
 
 			for project, localManifest := range localManifests {
@@ -506,7 +506,7 @@ func (b *projectBuildspec) CreateProjectBuildspecs(projects map[string]projectBu
 					// Set TTL if appropriate.
 					if ttl > 0 {
 						if err := gsClient.SetTTL(ctx, uploadPath, time.Duration(ttl*24*int(time.Hour))); err != nil {
-							return errors.Annotate(err, "error setting ttl").Err()
+							return errors.Fmt("error setting ttl: %w", err)
 						}
 					}
 				} else {

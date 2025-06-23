@@ -160,7 +160,7 @@ func runTLSFetchCrashes(ctx context.Context, r *phosphorus.FetchCrashesRequest) 
 		if status.Code(err) == codes.Unimplemented {
 			return fetchResp, nil
 		}
-		return nil, errors.Annotate(err, "run TLS FetchCrashes").Err()
+		return nil, errors.Fmt("run TLS FetchCrashes: %w", err)
 	}
 
 	logging.Infof(ctx, "Finding existing crashes")
@@ -232,7 +232,7 @@ readStream:
 			if status.Code(err) == codes.Unimplemented {
 				return fetchResp, nil
 			}
-			return nil, errors.Annotate(err, "read TLS FetchCrashes response").Err()
+			return nil, errors.Fmt("read TLS FetchCrashes response: %w", err)
 		}
 	}
 
@@ -302,7 +302,7 @@ func removeCrashes(ctx context.Context, r *phosphorus.FetchCrashesRequest, cl tl
 
 	stream, err := cl.ExecDutCommand(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "remove crash files").Err()
+		return errors.Fmt("remove crash files: %w", err)
 	}
 
 	// Ensure command finishes, but don't check exit code -- the find may fail if some directories don't exist, and that's okay.
@@ -315,7 +315,7 @@ readStream:
 		case io.EOF:
 			break readStream
 		default:
-			return errors.Annotate(err, "running ExecDutCommand").Err()
+			return errors.Fmt("running ExecDutCommand: %w", err)
 		}
 	}
 	return nil
@@ -325,7 +325,7 @@ readStream:
 func writeIndividualCrash(ctx context.Context, info *tlsapi.CrashInfo, crashBlobs map[string]*tlsapi.CrashBlob, dir string) (string, error) {
 	crashDir := filepath.Join(dir, "crashes")
 	if err := os.MkdirAll(crashDir, 0755); err != nil {
-		return "", errors.Annotate(err, "create output directory").Err()
+		return "", errors.Fmt("create output directory: %w", err)
 	}
 	// The metadata file name is not present in the CrashInfo file, so compute
 	// it from the name of a crash blob.
@@ -335,7 +335,7 @@ func writeIndividualCrash(ctx context.Context, info *tlsapi.CrashInfo, crashBlob
 	for _, b := range crashBlobs {
 		path := filepath.Join(crashDir, b.Filename)
 		if err := ioutil.WriteFile(path, b.Blob, 0644); err != nil {
-			return "", errors.Annotate(err, "write blob %s", b.Filename).Err()
+			return "", errors.Fmt("write blob %s: %w", b.Filename, err)
 		}
 		if base == "" {
 			base = baseCrashNamePat.FindString(b.Filename)
@@ -358,7 +358,7 @@ func writeIndividualCrash(ctx context.Context, info *tlsapi.CrashInfo, crashBlob
 		metaContents += fmt.Sprintf("%s=%s\n", meta.Key, meta.Text)
 	}
 	if err := ioutil.WriteFile(filepath.Join(crashDir, metaName), []byte(metaContents), 0644); err != nil {
-		return "", errors.Annotate(err, "write metadata %s", metaName).Err()
+		return "", errors.Fmt("write metadata %s: %w", metaName, err)
 	}
 	return base, nil
 }
@@ -367,14 +367,14 @@ func writeIndividualCrash(ctx context.Context, info *tlsapi.CrashInfo, crashBlob
 // (e.g. for browsing in stainless).
 func writeProcessedCrashDetails(ctx context.Context, dir string, crashes []*phosphorus.CrashSummary) error {
 	if err := os.MkdirAll(dir, 0755); err != nil {
-		return errors.Annotate(err, "create output directory").Err()
+		return errors.Fmt("create output directory: %w", err)
 	}
 	outFile := filepath.Join(dir, uploadedFile)
 
 	// If the file doesn't exist, create it. Append if it exists.
 	f, err := os.OpenFile(outFile, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 	if err != nil {
-		return errors.Annotate(err, "open output file").Err()
+		return errors.Fmt("open output file: %w", err)
 	}
 	defer f.Close()
 
@@ -429,7 +429,7 @@ func processCrash(ctx context.Context, info *tlsapi.CrashInfo, crashBlobs map[st
 		var err error
 		url, err = uploadCrash(ctx, r.GetConfig().GetFetchCrashesStep(), fullCrash{info: info, blobs: blobs})
 		if err != nil {
-			return nil, errors.Annotate(err, "uploading crash for %s", info.ExecName).Err()
+			return nil, errors.Fmt("uploading crash for %s: %w", info.ExecName, err)
 		}
 	}
 
@@ -468,7 +468,7 @@ func findRTDCrashes(ctx context.Context, rootDir string) (map[string]bool, error
 		dirs, err := filepath.Glob(filepath.Join(rootDir, g))
 		// Per go docs, "The only possible returned error is ErrBadPattern, when pattern is malformed."
 		if err != nil {
-			return nil, errors.Annotate(err, "invalid glob").Err()
+			return nil, errors.Fmt("invalid glob: %w", err)
 		}
 		for _, d := range dirs {
 			if err := addCrashesInDir(ctx, d, &crashes); err != nil {
@@ -483,7 +483,7 @@ func findRTDCrashes(ctx context.Context, rootDir string) (map[string]bool, error
 func addCrashesInDir(ctx context.Context, d string, crashes *map[string]bool) error {
 	files, err := ioutil.ReadDir(d)
 	if err != nil {
-		return errors.Annotate(err, "reading directory %s", d).Err()
+		return errors.Fmt("reading directory %s: %w", d, err)
 	}
 	for _, f := range files {
 		if !f.IsDir() {
@@ -501,7 +501,7 @@ func addCrashesInDir(ctx context.Context, d string, crashes *map[string]bool) er
 func uploadCrash(ctx context.Context, config *phosphorus.FetchCrashesStep, crash fullCrash) (string, error) {
 	buf, contentType, err := formatCrashForUpload(ctx, crash)
 	if err != nil {
-		return "", errors.Annotate(err, "build POST form").Err()
+		return "", errors.Fmt("build POST form: %w", err)
 	}
 
 	// Attempt to compress the data, falling back to sending uncompressed
@@ -526,7 +526,7 @@ func uploadCrash(ctx context.Context, config *phosphorus.FetchCrashesStep, crash
 	// specify the Content-Encoding header.
 	req, err := http.NewRequest(http.MethodPost, config.CrashServerReportUrl, &toUpload)
 	if err != nil {
-		return "", errors.Annotate(err, "creating upload request").Err()
+		return "", errors.Fmt("creating upload request: %w", err)
 	}
 	req.Header.Set("Content-Type", contentType)
 	if didCompress {
@@ -534,14 +534,14 @@ func uploadCrash(ctx context.Context, config *phosphorus.FetchCrashesStep, crash
 	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return "", errors.Annotate(err, "uploading crash").Err()
+		return "", errors.Fmt("uploading crash: %w", err)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return "", errors.Fmt("server returned %s", resp.Status)
 	}
 	var id strings.Builder
 	if _, err := io.Copy(&id, resp.Body); err != nil {
-		return "", errors.Annotate(err, "server succeeded but could not read response body").Err()
+		return "", errors.Fmt("server succeeded but could not read response body: %w", err)
 	}
 	resp.Body.Close()
 
@@ -573,11 +573,11 @@ func formatCrashForUpload(ctx context.Context, crash fullCrash) (buf bytes.Buffe
 	for _, meta := range fieldsToUpload {
 		var fw io.Writer
 		if fw, err = w.CreateFormField(meta.Key); err != nil {
-			err = errors.Annotate(err, "add %s field", meta.Key).Err()
+			err = errors.Fmt("add %s field: %w", meta.Key, err)
 			return
 		}
 		if _, err = io.WriteString(fw, meta.Text); err != nil {
-			err = errors.Annotate(err, "write %s field", meta.Text).Err()
+			err = errors.Fmt("write %s field: %w", meta.Text, err)
 			return
 		}
 	}
@@ -585,11 +585,11 @@ func formatCrashForUpload(ctx context.Context, crash fullCrash) (buf bytes.Buffe
 	var fw io.Writer
 	for _, b := range crash.blobs {
 		if fw, err = w.CreateFormFile(b.Key, b.Filename); err != nil {
-			err = errors.Annotate(err, "add %s blob", b.Filename).Err()
+			err = errors.Fmt("add %s blob: %w", b.Filename, err)
 			return
 		}
 		if _, err = io.Copy(fw, bytes.NewReader(b.Blob)); err != nil {
-			err = errors.Annotate(err, "write %s field", b.Filename).Err()
+			err = errors.Fmt("write %s field: %w", b.Filename, err)
 			return
 		}
 	}

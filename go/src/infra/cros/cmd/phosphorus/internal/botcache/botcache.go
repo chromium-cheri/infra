@@ -38,7 +38,7 @@ func (s *Store) Load() (*lab_platform.DutState, error) {
 		return &ds, nil
 	}
 	if err := readJSONPb(s.path(), &ds); err != nil {
-		return nil, errors.Annotate(err, "load botcache for %s", s.Name).Err()
+		return nil, errors.Fmt("load botcache for %s: %w", s.Name, err)
 	}
 	return &ds, nil
 }
@@ -46,7 +46,7 @@ func (s *Store) Load() (*lab_platform.DutState, error) {
 // Save overwrites the contents of the bot cache with provided DutState.
 func (s *Store) Save(ds *lab_platform.DutState) error {
 	if err := writeJSONPb(s.path(), ds); err != nil {
-		return errors.Annotate(err, "save botcache for %s", s.Name).Err()
+		return errors.Fmt("save botcache for %s: %w", s.Name, err)
 	}
 	return nil
 }
@@ -112,13 +112,13 @@ func (s *Store) path() string {
 func readJSONPb(inFile string, payload proto.Message) error {
 	r, err := os.Open(inFile)
 	if err != nil {
-		return errors.Annotate(err, "read JSON pb").Err()
+		return errors.Fmt("read JSON pb: %w", err)
 	}
 	defer r.Close()
 
 	unmarshaler := jsonpb.Unmarshaler{AllowUnknownFields: true}
 	if err := unmarshaler.Unmarshal(r, payload); err != nil {
-		return errors.Annotate(err, "read JSON pb").Err()
+		return errors.Fmt("read JSON pb: %w", err)
 	}
 	return nil
 }
@@ -127,18 +127,18 @@ func writeJSONPb(outFile string, payload proto.Message) error {
 	dir := filepath.Dir(outFile)
 	// Create the directory if it doesn't exist.
 	if err := os.MkdirAll(dir, 0777); err != nil {
-		return errors.Annotate(err, "write JSON pb").Err()
+		return errors.Fmt("write JSON pb: %w", err)
 	}
 
 	w, err := os.Create(outFile)
 	if err != nil {
-		return errors.Annotate(err, "write JSON pb").Err()
+		return errors.Fmt("write JSON pb: %w", err)
 	}
 	defer w.Close()
 
 	marshaler := jsonpb.Marshaler{}
 	if err := marshaler.Marshal(w, payload); err != nil {
-		return errors.Annotate(err, "write JSON pb").Err()
+		return errors.Fmt("write JSON pb: %w", err)
 	}
 	return nil
 }

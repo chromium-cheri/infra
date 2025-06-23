@@ -46,14 +46,14 @@ var CmdSubscribe = &subcommands.Command{
 
 func (c *subscribeRun) validateArgs(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if c.messageCount < 1 {
-		return errors.Reason("message-count must be >0").Err()
+		return errors.New("message-count must be >0")
 	}
 	if c.subName == "" {
-		return errors.Reason("subscription name is required").Err()
+		return errors.New("subscription name is required")
 	}
 	minTimeout := 10 * time.Second
 	if c.timeout < minTimeout {
-		return errors.Reason("timeout must be >= 10s").Err()
+		return errors.New("timeout must be >= 10s")
 	}
 	return nil
 }

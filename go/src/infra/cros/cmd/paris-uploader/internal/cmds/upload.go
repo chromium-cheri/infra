@@ -62,16 +62,16 @@ func (c *uploadCmdRun) Run(a subcommands.Application, args []string, env subcomm
 func (c *uploadCmdRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "upload").Err()
+		return errors.Fmt("upload: %w", err)
 	}
 	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	roundTripper, err := authenticator.Transport()
 	if err != nil {
-		return errors.Annotate(err, "upload").Err()
+		return errors.Fmt("upload: %w", err)
 	}
 	gsClient, err := lucigs.NewProdClient(ctx, roundTripper)
 	if err != nil {
-		return errors.Annotate(err, "upload").Err()
+		return errors.Fmt("upload: %w", err)
 	}
 
 	ctx, cancel := context.WithTimeout(ctx, time.Hour)
@@ -81,7 +81,7 @@ func (c *uploadCmdRun) innerRun(ctx context.Context, a subcommands.Application, 
 		GSURL:             c.gs,
 		MaxConcurrentJobs: c.workers,
 	}); err != nil {
-		return errors.Annotate(err, "upload").Err()
+		return errors.Fmt("upload: %w", err)
 	}
 	return nil
 }

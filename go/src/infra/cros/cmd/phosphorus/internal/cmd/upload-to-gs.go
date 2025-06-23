@@ -99,7 +99,7 @@ func validateUploadToGSRequest(r *phosphorus.UploadToGSRequest) error {
 	}
 
 	if len(missingArgs) > 0 {
-		return errors.Reason("missing arguments: %s", strings.Join(missingArgs, ", ")).Err()
+		return errors.Fmt("missing arguments: %s", strings.Join(missingArgs, ", "))
 	}
 	return nil
 }
@@ -146,7 +146,7 @@ func runGSUploadStep(ctx context.Context, authFlags authcli.Flags, r *phosphorus
 func useSystemAuth(ctx context.Context, authFlags *authcli.Flags) (context.Context, error) {
 	authOpts, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "switching to system auth").Err()
+		return nil, errors.Fmt("switching to system auth: %w", err)
 	}
 
 	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
@@ -192,16 +192,16 @@ func dirList(absPath string) string {
 func newGSClient(ctx context.Context, f *authcli.Flags) (gcgs.Client, error) {
 	o, err := f.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "new Google Storage client").Err()
+		return nil, errors.Fmt("new Google Storage client: %w", err)
 	}
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, o)
 	rt, err := a.Transport()
 	if err != nil {
-		return nil, errors.Annotate(err, "new Google Storage client").Err()
+		return nil, errors.Fmt("new Google Storage client: %w", err)
 	}
 	cli, err := gcgs.NewProdClient(ctx, rt)
 	if err != nil {
-		return nil, errors.Annotate(err, "new Google Storage client").Err()
+		return nil, errors.Fmt("new Google Storage client: %w", err)
 	}
 	return cli, nil
 }

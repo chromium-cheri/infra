@@ -185,7 +185,7 @@ func (p *prodFirestoreClient) readFirestoreData(ctx context.Context, branch stri
 			docExists = false
 			LogErr("no history for branch %s, not skipping", branch)
 		} else {
-			LogErr(errors.Annotate(err, "failed to get history, attempting all branch/project combos").Err().Error())
+			LogErr(errors.Fmt("failed to get history, attempting all branch/project combos: %w", err).Error())
 		}
 	} else {
 		// If sucessful, parse the data.
@@ -198,11 +198,11 @@ func (p *prodFirestoreClient) writeFirestoreData(ctx context.Context, branch str
 	bmDoc := p.dsClient.Doc(fmt.Sprintf("%s/%s", firestoreCollection, branch))
 	if docExists {
 		if _, err := bmDoc.Set(ctx, bm); err != nil {
-			LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
+			LogErr(errors.Fmt("failed to store optimization data for branch %s: %w", branch, err).Error())
 		}
 	} else {
 		if _, err := bmDoc.Create(ctx, bm); err != nil {
-			LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
+			LogErr(errors.Fmt("failed to store optimization data for branch %s: %w", branch, err).Error())
 		}
 	}
 }
@@ -228,16 +228,16 @@ func pinLocalManifest(ctx context.Context,
 		hasBranch, err = git.RemoteHasBranch(projectPath, "cros-internal", branch)
 		return err
 	}); err != nil {
-		return false, errors.Annotate(err, "%s: failed to ls-remote branch from remote", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to ls-remote branch from remote: %w", logPrefix, err)
 	} else if !hasBranch {
 		LogOut("%s: branch does not exist for project, skipping...", logPrefix)
 		return false, nil
 	}
 	if err := git.Fetch(projectPath, "cros-internal", branch); err != nil {
-		return false, errors.Annotate(err, "%s: failed to fetch branch from remote", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to fetch branch from remote: %w", logPrefix, err)
 	}
 	if err := git.Checkout(projectPath, branch); err != nil {
-		return false, errors.Annotate(err, "%s: failed to checkout branch", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to checkout branch: %w", logPrefix, err)
 	}
 
 	// Repair local manifest.
@@ -249,19 +249,20 @@ func pinLocalManifest(ctx context.Context,
 
 	localManifest, err := manifestutil.LoadManifestFromFile(localManifestPath)
 	if err != nil {
-		return false, errors.Annotate(err, "%s: failed to load local_manifest.xml", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to load local_manifest.xml: %w", logPrefix, err)
 	}
 
 	if err := manifestutil.PinManifestFromManifest(localManifest, referenceManifest); err != nil {
 		if ferr, ok := err.(manifestutil.MissingProjectsError); ok {
-			return false, errors.Annotate(err, "%s: failed to pin local_manifest.xml from reference manifest (missing projects %s)",
-				logPrefix, ferr.MissingProjects).Err()
+			return false, errors.Fmt("%s: failed to pin local_manifest.xml from reference manifest (missing projects %s): %w",
+				logPrefix, ferr.MissingProjects, err)
+
 		}
-		return false, errors.Annotate(err, "%s: failed to pin local_manifest.xml from reference manifest", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to pin local_manifest.xml from reference manifest: %w", logPrefix, err)
 	}
 	hasChanges, err := manifestutil.UpdateManifestElementsInFile(localManifestPath, localManifest)
 	if err != nil {
-		return false, errors.Annotate(err, "%s: failed to write changes to local_manifest.xml", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to write changes to local_manifest.xml: %w", logPrefix, err)
 	}
 
 	// If the manifest actually changed, commit and push those changes.
@@ -279,12 +280,12 @@ func pinLocalManifest(ctx context.Context,
 	// Need to acquire lock to make sure ChangeId is unique.
 	commitHash, commitErr := git.CommitAll(projectPath, commitMsg)
 	if commitErr != nil {
-		return false, errors.Annotate(commitErr, "%s: failed to commit changes", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to commit changes: %w", logPrefix, commitErr)
 	}
 
 	remotes, err := git.GetRemotes(projectPath)
 	if err != nil {
-		return false, errors.Annotate(err, "%s: failed to get remotes for checkout of project", path).Err()
+		return false, errors.Fmt("%s: failed to get remotes for checkout of project: %w", path, err)
 	}
 	if len(remotes) > 1 {
 		return false, fmt.Errorf("%s: project has more than one remote, don't know which to push to", path)
@@ -301,7 +302,7 @@ func pinLocalManifest(ctx context.Context,
 		return git.PushRef(projectPath, "HEAD", remoteRef, git.DryRunIf(dryRun))
 	}
 	if err := shared.DoWithRetry(ctx, shared.LongerOpts, pushFunc); err != nil {
-		return false, errors.Annotate(err, "%s: failed to push/upload changes", logPrefix).Err()
+		return false, errors.Fmt("%s: failed to push/upload changes: %w", logPrefix, err)
 	}
 	if !dryRun {
 		LogOut("%s: committed changes\n", logPrefix)
@@ -312,7 +313,7 @@ func pinLocalManifest(ctx context.Context,
 		}
 		change, err := gerritClient.QueryChanges(ctx, internalHost, query)
 		if err != nil {
-			return false, errors.Annotate(err, "failed to get change-id for commit %s", commitHash).Err()
+			return false, errors.Fmt("failed to get change-id for commit %s: %w", commitHash, err)
 		}
 		changeID := fmt.Sprintf("%d", change[0].ChangeNumber)
 		LogOut("%s: committed changes\n", logPrefix)
@@ -326,11 +327,11 @@ func pinLocalManifest(ctx context.Context,
 		}
 		_, err = gerritClient.SetReview(ctx, internalHost, changeID, reviewInput)
 		if err != nil {
-			return false, errors.Annotate(err, "%s: failed to apply labels to change", logPrefix).Err()
+			return false, errors.Fmt("%s: failed to apply labels to change: %w", logPrefix, err)
 		}
 		LogOut("%s: submitting changelist %s/q/%s", logPrefix, internalHost, changeID)
 		if err := gerritClient.SubmitChange(ctx, internalHost, changeID); err != nil {
-			return false, errors.Annotate(err, "%s: failed to submit changes", logPrefix).Err()
+			return false, errors.Fmt("%s: failed to submit changes: %w", logPrefix, err)
 		}
 	} else {
 		LogOut("%s: would have committed changes (dry run)\n", logPrefix)
@@ -357,7 +358,7 @@ func (b *localManifestBrancher) BranchLocalManifests(ctx context.Context, fsClie
 		var err error
 		branches, err = branch.BranchesFromMilestone(checkout, minMilestone)
 		if err != nil {
-			return errors.Annotate(err, "BranchesFromMilestone failure").Err()
+			return errors.Fmt("BranchesFromMilestone failure: %w", err)
 		}
 	}
 
@@ -370,7 +371,7 @@ func (b *localManifestBrancher) BranchLocalManifests(ctx context.Context, fsClie
 	for _, branch := range branches {
 		// Checkout appropriate branch in sentinel project.
 		if err := git.Checkout(manifestInternalPath, branch); err != nil {
-			err = errors.Annotate(err, "%s: failed to checkout branch in %s", branch, manifestInternalProjectPath).Err()
+			err = errors.Fmt("%s: failed to checkout branch in %s: %w", branch, manifestInternalProjectPath, err)
 			LogErr("%s", err.Error())
 			errs = append(errs, err)
 			continue
@@ -380,7 +381,7 @@ func (b *localManifestBrancher) BranchLocalManifests(ctx context.Context, fsClie
 		referencePath := filepath.Join(manifestInternalPath, "default.xml")
 		referenceManifest, err := manifestutil.LoadManifestFromFileWithIncludes(referencePath)
 		if err != nil {
-			err = errors.Annotate(err, "failed to load reference manifest for branch %s", branch).Err()
+			err = errors.Fmt("failed to load reference manifest for branch %s: %w", branch, err)
 			LogErr("%s", err.Error())
 			errs = append(errs, err)
 			continue
@@ -389,7 +390,7 @@ func (b *localManifestBrancher) BranchLocalManifests(ctx context.Context, fsClie
 		// Get SHA of reference manifest.
 		output, err := git.RunGit(manifestInternalPath, []string{"rev-parse", "HEAD"})
 		if err != nil {
-			err = errors.Annotate(err, "failed to rev-parse branch %s in %s", branch, manifestInternalProjectPath).Err()
+			err = errors.Fmt("failed to rev-parse branch %s in %s: %w", branch, manifestInternalProjectPath, err)
 			LogErr("%s", err.Error())
 			errs = append(errs, err)
 			continue

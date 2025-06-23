@@ -155,7 +155,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	}
 	tn, err := buildbucket.NormalizeTaskName(c.taskName)
 	if err != nil {
-		return errors.Annotate(err, "local recovery").Err()
+		return errors.Fmt("local recovery: %w", err)
 	}
 	if c.adbPort != "" {
 		os.Setenv("ADB_CONNECTION_PORT", c.adbPort)
@@ -182,12 +182,12 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	}()
 	logRoot, err := c.getLogRoot()
 	if err != nil {
-		return errors.Annotate(err, "local recovery").Err()
+		return errors.Fmt("local recovery: %w", err)
 	}
 	// Created logger and log files.
 	logger, err := c.createLogger(ctx, logRoot)
 	if err != nil {
-		return errors.Annotate(err, "local recovery: create logger").Err()
+		return errors.Fmt("local recovery: create logger: %w", err)
 	}
 	defer func() {
 		logger.Close()
@@ -202,7 +202,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	ctx = namespace.Set(ctx, c.namespace)
 	hc, err := cmdlib.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "local recovery: create http client").Err()
+		return errors.Fmt("local recovery: create http client: %w", err)
 	}
 	e := c.envFlags.Env()
 	logger.Debugf("Init DEV options!")
@@ -216,7 +216,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		var err error
 		authOptions, err := c.authFlags.Options()
 		if err != nil {
-			return errors.Annotate(err, "create action").Err()
+			return errors.Fmt("create action: %w", err)
 		}
 		if c.karteServer == "dev" {
 			metrics, err = karte.NewMetrics(ctx, kclient.DevConfig(authOptions))
@@ -233,7 +233,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		if err == nil {
 			logger.Infof("internal run: metrics client successfully created.")
 		} else {
-			return errors.Annotate(err, "inner run: failed to instantiate karte client of server: %q", c.karteServer).Err()
+			return errors.Fmt("inner run: failed to instantiate karte client of server: %q: %w", c.karteServer, err)
 		}
 	}
 	logger.Debugf("Init TLW with inventory: %s and csa: %s sources", e.UFSService, e.AdminService)
@@ -271,7 +271,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 			BBID:           c.bbID,
 		}
 		if ctr, cftCloser, err := cft.Prepare(ctx, cftInfo, metrics, logger); err != nil {
-			return errors.Annotate(err, "local recovery: start cft").Err()
+			return errors.Fmt("local recovery: start cft: %w", err)
 		} else {
 			params[scopes.ParamKeyCTRClient] = ctr
 			defer func() {
@@ -284,7 +284,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 	ctx = scopes.WithParams(ctx, params)
 	access, err := recovery.NewLocalTLWAccess(ic)
 	if err != nil {
-		return errors.Annotate(err, "local recovery: create tlw access").Err()
+		return errors.Fmt("local recovery: create tlw access: %w", err)
 	}
 	defer access.Close(ctx)
 
@@ -307,7 +307,7 @@ func (c *localRecoveryRun) innerRun(a subcommands.Application, args []string, en
 		return errors.Fmt("local recovery: %w", uErr)
 	}
 	if err = recovery.Run(ctx, in); err != nil {
-		return errors.Annotate(err, "local recovery").Err()
+		return errors.Fmt("local recovery: %w", err)
 	}
 	logger.Infof("Task on %q has completed successfully", unit)
 	return nil
@@ -322,7 +322,7 @@ func (c *localRecoveryRun) getLogRoot() (string, error) {
 	}
 	logRoot, err := filepath.Abs(logRoot)
 	if err != nil {
-		return logRoot, errors.Annotate(err, "get log root").Err()
+		return logRoot, errors.Fmt("get log root: %w", err)
 	}
 	err = os.MkdirAll(logRoot, 0755)
 	return logRoot, errors.WrapIf(err, "get log root")
@@ -422,7 +422,7 @@ func (c *localRecoveryRun) uploadLogs(ctx context.Context, logDir string, lg log
 	defer func() {
 		if r := recover(); r != nil {
 			lg.Debugf("Received panic: %v\n", r)
-			rErr = errors.Reason("panic: %v", r).Err()
+			rErr = errors.Fmt("panic: %v", r)
 		}
 		lg.Infof("Finished uploading logs: ok=%t.", rErr == nil)
 	}()
@@ -440,17 +440,17 @@ func (c *localRecoveryRun) uploadLogs(ctx context.Context, logDir string, lg log
 	if authenticator != nil {
 		lg.Infof("NewAuthenticator(...): successfully authed!")
 	} else {
-		return errors.Reason("NewAuthenticator(...): did not successfully auth!").Err()
+		return errors.New("NewAuthenticator(...): did not successfully auth!")
 	}
 	email, err := authenticator.GetEmail()
 	if err != nil {
-		return errors.Annotate(err, "upload logs").Err()
+		return errors.Fmt("upload logs: %w", err)
 	}
 	lg.Infof("Auth email is %q", email)
 
 	rt, err := authenticator.Transport()
 	if err != nil {
-		return errors.Annotate(err, "authenticator.Transport(...): error").Err()
+		return errors.Fmt("authenticator.Transport(...): error: %w", err)
 	}
 	// The ProdClient will cache the context, which will be used later to upload files.
 	uploadTimeout := 5 * time.Minute
@@ -459,13 +459,13 @@ func (c *localRecoveryRun) uploadLogs(ctx context.Context, logDir string, lg log
 	defer cancel()
 	client, err := lucigs.NewProdClient(timeoutCtx, rt)
 	if err != nil {
-		return errors.Annotate(err, "failed to create client(...)").Err()
+		return errors.Fmt("failed to create client(...): %w", err)
 	}
 	lg.Infof("Persist the swarming logs")
 	// Actually persist the logs.
 	gsURL, err := c.parallelUpload(timeoutCtx, logDir, lg, client)
 	if err != nil {
-		return errors.Annotate(err, "upload logs").Err()
+		return errors.Fmt("upload logs: %w", err)
 	}
 	u := strings.TrimPrefix(gsURL, "gs://")
 	u = fmt.Sprintf("https://%s/%s", "stainless.corp.google.com/browse", u)
@@ -481,10 +481,10 @@ func (c *localRecoveryRun) uploadLogs(ctx context.Context, logDir string, lg log
 // TODO(401301368): converge paris and labpack uploadLogs code
 func (c *localRecoveryRun) parallelUpload(ctx context.Context, logDir string, lg logger.Logger, client lucigs.Client) (string, error) {
 	if lg == nil {
-		return "", errors.Reason("parallel-upload: logger cannot be nil").Err()
+		return "", errors.New("parallel-upload: logger cannot be nil")
 	}
 	if client == nil {
-		return "", errors.Reason("paralel-upload: client cannot be nil").Err()
+		return "", errors.New("paralel-upload: client cannot be nil")
 	}
 	if c.swarmingID == "" {
 		timestamp := fmt.Sprintf("%d", time.Now().Unix())

@@ -43,7 +43,7 @@ func printInputs(ctx context.Context, input *lab.LabpackInput) (err error) {
 	}
 	msg, err := marshalOptions.Marshal(input)
 	if err != nil {
-		return errors.Annotate(err, "failed to marshal proto").Err()
+		return errors.Fmt("failed to marshal proto: %w", err)
 	}
 	_, err = req.Write(msg)
 	return errors.WrapIf(err, "failed to write message")
@@ -70,7 +70,7 @@ func getTaskDir() (string, error) {
 	wDir, err := os.Getwd()
 	if err != nil {
 		log.Printf("Cannot get task dir: %q", wDir)
-		return wDir, errors.Annotate(err, "get task dir").Err()
+		return wDir, errors.Fmt("get task dir: %w", err)
 	}
 	absPath, err := filepath.Abs(wDir)
 	return absPath, errors.WrapIf(err, "get task dir")

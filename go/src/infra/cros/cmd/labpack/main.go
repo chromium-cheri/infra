@@ -79,12 +79,12 @@ func main() {
 			// Set up logger.
 			logRoot, err := getTaskDir()
 			if err != nil {
-				return errors.Annotate(err, "main run").Err()
+				return errors.Fmt("main run: %w", err)
 			}
 			// TODO: Change level to Info when all logging files will be upload to GC.
 			ctx, lg, err := createLogger(ctx, logRoot, logging.Debug)
 			if err != nil {
-				return errors.Annotate(err, "main run").Err()
+				return errors.Fmt("main run: %w", err)
 			}
 			defer func() { lg.Close() }()
 
@@ -102,7 +102,7 @@ func main() {
 			leaseID := getLeaseID(state)
 			if leaseID != "" {
 				if err := checkLeaseAlreadyExpired(ctx, lg, leaseID, pool, nil); err != nil {
-					return errors.Annotate(err, "main run").Err()
+					return errors.Fmt("main run: %w", err)
 				}
 			}
 
@@ -262,7 +262,7 @@ func checkLeaseAlreadyExpired(
 	default:
 		dmc, err := dm.NewClient(ctx, pool)
 		if err != nil {
-			err = errors.Annotate(err, "early check: connecting to Device Manager").Err()
+			err = errors.Fmt("early check: connecting to Device Manager: %w", err)
 			lg.Infof(err.Error())
 			return err
 		}
@@ -288,7 +288,7 @@ func watchDMLease(ctx context.Context, lg logger.Logger, leaseID string, pool st
 	// Only watch the DM lease if one has been created for this build.
 	dmc, err := dm.NewClient(ctx, pool)
 	if err != nil {
-		err = errors.Annotate(err, "watching DM lease: connecting to Device Manager").Err()
+		err = errors.Fmt("watching DM lease: connecting to Device Manager: %w", err)
 		lg.Infof(err.Error())
 		return err
 	}
@@ -298,7 +298,7 @@ func watchDMLease(ctx context.Context, lg logger.Logger, leaseID string, pool st
 	defer func() {
 		err := releaseDMLease(context.Background(), lg, leaseID, pool)
 		if err != nil {
-			err = errors.Annotate(err, "attempting to release DM lease").Err()
+			err = errors.Fmt("attempting to release DM lease: %w", err)
 			lg.Errorf(err.Error())
 		}
 	}()
@@ -314,7 +314,7 @@ func watchDMLease(ctx context.Context, lg logger.Logger, leaseID string, pool st
 		if time.Since(lastLeaseExtensionTime) >= dm.LeaseExtensionInterval {
 			_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount)
 			if err != nil {
-				err = errors.Annotate(err, "watching DM lease: sending lease extension request to DM").Err()
+				err = errors.Fmt("watching DM lease: sending lease extension request to DM: %w", err)
 				lg.Infof(err.Error())
 
 				// See b:396467394 for details. Control must leave watchDMLease if we make it here,
@@ -338,13 +338,13 @@ func watchDMLease(ctx context.Context, lg logger.Logger, leaseID string, pool st
 func releaseDMLease(ctx context.Context, lg logger.Logger, leaseID, pool string) error {
 	dmc, err := dm.NewClient(ctx, pool)
 	if err != nil {
-		err = errors.Annotate(err, "releasing DM lease: connecting to Device Manager").Err()
+		err = errors.Fmt("releasing DM lease: connecting to Device Manager: %w", err)
 		lg.Infof(err.Error())
 		return err
 	}
 	err = dmc.Release(ctx, leaseID)
 	if err != nil {
-		err = errors.Annotate(err, "releasing DM lease: sending lease cancellation request to DM").Err()
+		err = errors.Fmt("releasing DM lease: sending lease cancellation request to DM: %w", err)
 		lg.Infof(err.Error())
 		return err
 	}
@@ -377,7 +377,7 @@ func uploadLogs(ctx context.Context, input *lab.LabpackInput, lg logger.Logger) 
 	defer func() {
 		if r := recover(); r != nil {
 			lg.Debugf("Received panic: %v\n", r)
-			rErr = errors.Reason("panic: %v", r).Err()
+			rErr = errors.Fmt("panic: %v", r)
 		}
 		lg.Infof("Finished uploading logs: ok=%t.", rErr == nil)
 		step.End(rErr)
@@ -396,17 +396,17 @@ func uploadLogs(ctx context.Context, input *lab.LabpackInput, lg logger.Logger) 
 	if authenticator != nil {
 		lg.Infof("NewAuthenticator(...): successfully authed!")
 	} else {
-		return errors.Reason("NewAuthenticator(...): did not successfully auth!").Err()
+		return errors.New("NewAuthenticator(...): did not successfully auth!")
 	}
 	email, err := authenticator.GetEmail()
 	if err != nil {
-		return errors.Annotate(err, "upload logs").Err()
+		return errors.Fmt("upload logs: %w", err)
 	}
 	lg.Infof("Auth email is %q", email)
 
 	rt, err := authenticator.Transport()
 	if err != nil {
-		return errors.Annotate(err, "authenticator.Transport(...): error").Err()
+		return errors.Fmt("authenticator.Transport(...): error: %w", err)
 	}
 	// The ProdClient will cache the context, which will be used later to upload files.
 	uploadTimeout := 5 * time.Minute
@@ -415,14 +415,14 @@ func uploadLogs(ctx context.Context, input *lab.LabpackInput, lg logger.Logger) 
 	defer cancel()
 	client, err := lucigs.NewProdClient(timeoutCtx, rt)
 	if err != nil {
-		return errors.Annotate(err, "failed to create client(...)").Err()
+		return errors.Fmt("failed to create client(...): %w", err)
 	}
 
 	lg.Infof("Persist the swarming logs")
 	// Actually persist the logs.
 	gsURL, err := parallelUpload(timeoutCtx, lg, client, input.GetSwarmingTaskId())
 	if err != nil {
-		return errors.Annotate(err, "upload logs").Err()
+		return errors.Fmt("upload logs: %w", err)
 	}
 	// Set the summary markdown to something noticeable.
 	// In the future, change this to be a link to the logs.
@@ -440,10 +440,10 @@ func uploadLogs(ctx context.Context, input *lab.LabpackInput, lg logger.Logger) 
 // simply because the upload attempt was unsuccessful.
 func parallelUpload(ctx context.Context, lg logger.Logger, client lucigs.Client, swarmingTaskID string) (string, error) {
 	if lg == nil {
-		return "", errors.Reason("parallel-upload: logger cannot be nil").Err()
+		return "", errors.New("parallel-upload: logger cannot be nil")
 	}
 	if client == nil {
-		return "", errors.Reason("paralel-upload: client cannot be nil").Err()
+		return "", errors.New("paralel-upload: client cannot be nil")
 	}
 	if swarmingTaskID == "" {
 		timestamp := fmt.Sprintf("%d", time.Now().Unix())
@@ -483,12 +483,12 @@ func internalRun(ctx context.Context, in *lab.LabpackInput, metrics metrics.Metr
 		lg.Debugf("Checking if there is a panic!")
 		if r := recover(); r != nil {
 			lg.Debugf("Received panic: %v\n", r)
-			err = errors.Reason("panic: %v", r).Err()
+			err = errors.Fmt("panic: %v", r)
 		}
 	}()
 	ctx, access, cftCloser, err := tlw.NewAccess(ctx, in, ad, logRoot, metrics, lg)
 	if err != nil {
-		return errors.Annotate(err, "internal run").Err()
+		return errors.Fmt("internal run: %w", err)
 	}
 	defer func() {
 		lg.Debugf("Stopping CTR service...")
@@ -511,7 +511,7 @@ func internalRun(ctx context.Context, in *lab.LabpackInput, metrics metrics.Metr
 	task, ok := supportedTasks[in.TaskName]
 	if !ok {
 		lg.Errorf("Unsupported task-name %q!", in.TaskName)
-		return errors.Reason("task name %q is invalid", in.TaskName).Err()
+		return errors.Fmt("task name %q is invalid", in.TaskName)
 	}
 	runArgs := &recovery.RunArgs{
 		UnitName:              in.GetUnitName(),
@@ -533,7 +533,7 @@ func internalRun(ctx context.Context, in *lab.LabpackInput, metrics metrics.Metr
 	lg.Debugf("Labpack: starting the task...")
 	if err := recovery.Run(ctx, runArgs); err != nil {
 		lg.Debugf("Labpack: finished task run with error: %v", err)
-		return errors.Annotate(err, "internal run").Err()
+		return errors.Fmt("internal run: %w", err)
 	}
 	lg.Debugf("Labpack: finished task successful!")
 	return nil

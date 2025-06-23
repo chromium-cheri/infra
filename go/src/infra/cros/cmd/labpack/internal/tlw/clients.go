@@ -35,7 +35,7 @@ type AccessData struct {
 func NewAccess(ctx context.Context, in *lab.LabpackInput, ad *AccessData, logRoot string, metrics metrics.Metrics, lg logger.Logger) (context.Context, tlw.Access, cft.CftCloser, error) {
 	hc, err := httpClient(ctx)
 	if err != nil {
-		return ctx, nil, nil, errors.Annotate(err, "create tlw access: create http client").Err()
+		return ctx, nil, nil, errors.Fmt("create tlw access: create http client: %w", err)
 	}
 	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
@@ -78,14 +78,14 @@ func NewAccess(ctx context.Context, in *lab.LabpackInput, ad *AccessData, logRoo
 		cftService, cftCloser, err = cft.Prepare(ctx, cftInfor, metrics, lg)
 		if err != nil {
 			lg.Infof("Fail to prepare CTR service to manager CFT containers!")
-			return nil, nil, nil, errors.Annotate(err, "create tlw access: fail to prepare cft").Err()
+			return nil, nil, nil, errors.Fmt("create tlw access: fail to prepare cft: %w", err)
 		}
 		params[scopes.ParamKeyCTRClient] = cftService
 	}
 	ctx = scopes.WithParams(ctx, params)
 	access, err := recovery.NewLocalTLWAccess(ic)
 	if err != nil {
-		return nil, nil, nil, errors.Annotate(err, "create tlw access").Err()
+		return nil, nil, nil, errors.Fmt("create tlw access: %w", err)
 	}
 	return ctx, access, cftCloser, nil
 }
