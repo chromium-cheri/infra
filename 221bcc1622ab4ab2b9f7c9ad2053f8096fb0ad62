@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252a1bd3_0bfedc90",
+        "filename": "infra/config/generated/project.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-23T21:23:34Z",
+      "side": 1,
+      "message": "Shouldn\u0027t be getting downgraded (make sure your depot_tools is up to date)",
+      "revId": "221bcc1622ab4ab2b9f7c9ad2053f8096fb0ad62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc61766_ddbb1fda",
+        "filename": "infra/config/subprojects/build.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-06-23T21:23:34Z",
+      "side": 1,
+      "message": "What effect will this have on CQ cycle times? Will either of these new bots be the long pole in non-trivial chromium recipe CLs?",
+      "revId": "221bcc1622ab4ab2b9f7c9ad2053f8096fb0ad62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
