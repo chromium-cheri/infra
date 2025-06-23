@@ -448,10 +448,14 @@ func (c *CCDOpenRun) prepareTerminal(port string) error {
 		return err
 	}
 	if err := tryConsole(checkTerminalReady); err == nil {
-		return errors.Annotate(err, "wait for terminal ready").Err()
+		// TODO/BUG: This is likely incorrect but was refactored according to the
+		// behavior of the existing code.
+		return nil
 	}
 	if err := tryConsole(checkGSCPrompt); err == nil {
-		return errors.Annotate(err, "wait for gsc serial prompt").Err()
+		// TODO/BUG: This is likely incorrect but was refactored according to the
+		// behavior of the existing code.
+		return nil
 	}
 	return nil
 }
