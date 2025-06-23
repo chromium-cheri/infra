@@ -49,7 +49,7 @@ func (cmd *ProvisionInstallCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -69,7 +69,7 @@ func (cmd *ProvisionInstallCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -99,7 +99,7 @@ func (cmd *ProvisionInstallCmd) extractDepsFromHwTestStateKeeper(
 			UpdateFirmware: updateFirmware,
 		})
 		if err != nil {
-			return errors.Annotate(err, "error during creating provision metadata: ").Err()
+			return errors.Fmt("error during creating provision metadata: : %w", err)
 		}
 	} else {
 		cmd.InstallMetadata = sk.InstallMetadata
@@ -128,7 +128,7 @@ func (cmd *ProvisionInstallCmd) extractDepsFromLocalTestStateKeeper(
 	if sk.InstallMetadata == nil {
 		cmd.InstallMetadata, err = anypb.New(&testapi.CrOSProvisionMetadata{})
 		if err != nil {
-			return errors.Annotate(err, "error during creating provision metadata: ").Err()
+			return errors.Fmt("error during creating provision metadata: : %w", err)
 		}
 	} else {
 		cmd.InstallMetadata = sk.InstallMetadata

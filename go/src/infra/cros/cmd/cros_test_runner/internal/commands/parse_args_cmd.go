@@ -47,7 +47,7 @@ func (cmd *ParseArgsCmd) ExtractDependencies(ctx context.Context, ski interfaces
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -68,7 +68,7 @@ func (cmd *ParseArgsCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -95,19 +95,19 @@ func (cmd *ParseArgsCmd) Execute(ctx context.Context) error {
 	if cmd.Args.DutAddress != "" {
 		cmd.DutAddress, err = common.GetIPEndpoint(cmd.Args.DutAddress)
 		if err != nil {
-			return errors.Annotate(err, "error while parsing DutAddress: ").Err()
+			return errors.Fmt("error while parsing DutAddress: : %w", err)
 		}
 	}
 	if cmd.Args.DutCacheAddress != "" {
 		cmd.DutCacheAddress, err = common.GetIPEndpoint(cmd.Args.DutCacheAddress)
 		if err != nil {
-			return errors.Annotate(err, "error while parsing DutCacheAddress: ").Err()
+			return errors.Fmt("error while parsing DutCacheAddress: : %w", err)
 		}
 	}
 	if cmd.Args.CacheAddress != "" {
 		cmd.CacheAddress, err = common.GetIPEndpoint(cmd.Args.CacheAddress)
 		if err != nil {
-			return errors.Annotate(err, "error while parsing CacheAddress: ").Err()
+			return errors.Fmt("error while parsing CacheAddress: : %w", err)
 		}
 	}
 

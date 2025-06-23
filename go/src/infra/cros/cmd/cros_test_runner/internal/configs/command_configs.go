@@ -41,188 +41,188 @@ func (cfg *CommandConfig) GetCommand(
 	case commands.InvServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewInvServiceStartCmd(exec)
 
 	case commands.InvServiceStopCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewInvServiceStopCmd(exec)
 
 	case commands.LoadDutTopologyCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewLoadDutTopologyCmd(exec)
 
 	case commoncommands.CtrServiceStartAsyncCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewCtrServiceStartAsyncCmd(exec)
 
 	case commoncommands.CtrServiceStopCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewCtrServiceStopCmd(exec)
 
 	case commoncommands.GcloudAuthCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewGcloudAuthCmd(exec)
 
 	case commands.DutServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewDutServiceStartCmd(exec)
 
 	case commands.AndroidCompanionDutServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewAndroidCompanionDutServiceStartCmd(exec)
 	case commands.AndroidProvisionServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewAndroidProvisionServiceStartCmd(exec)
 
 	case commands.AndroidProvisionInstallCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewAndroidProvisionInstallCmd(exec)
 
 	case commands.DutVmGetImageCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewDutVmGetImageCmd(exec)
 
 	case commands.DutVmCacheServerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewDutVmCacheServerStartCmd(exec)
 
 	case commands.ProvisionServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewProvisionServiceStartCmd(exec)
 
 	case commands.ProvisonInstallCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewProvisionInstallCmd(exec)
 
 	case commands.VMProvisionServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewVMProvisionServiceStartCmd(exec)
 
 	case commands.VMProvisionLeaseCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewVMProvisionLeaseCmd(exec)
 
 	case commands.VMProvisionReleaseCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewVMProvisionReleaseCmd(exec)
 
 	case commands.TestServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewTestServiceStartCmd(exec)
 
 	case commands.TestsExecutionCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewTestsExecutionCmd(exec)
 
 	case commands.GcsPublishStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGcsPublishServiceStartCmd(exec)
 
 	case commands.GcsPublishUploadCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGcsPublishUploadCmd(exec)
 
 	case commands.RdbPublishStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewRdbPublishServiceStartCmd(exec)
 
 	case commands.RdbPublishUploadCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewRdbPublishUploadCmd(exec)
 
 	case commands.TkoPublishStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewTkoPublishServiceStartCmd(exec)
 
 	case commands.TkoPublishUploadCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewTkoPublishUploadCmd(exec)
 
 	case commands.CpconPublishStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewCpconPublishServiceStartCmd(exec)
 
 	case commands.CpconPublishUploadCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewCpconPublishUploadCmd(exec)
 
@@ -238,49 +238,49 @@ func (cfg *CommandConfig) GetCommand(
 	case commands.SshStartTunnelCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewSshStartTunnelCmd(exec)
 
 	case commands.SshStartReverseTunnelCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewSshStartReverseTunnelCmd(exec)
 
 	case commands.SshStopTunnelsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewSshStopTunnelsCmd(exec)
 
 	case commands.CacheServerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewCacheServerStartCmd(exec)
 
 	case commands.BuildDutTopologyCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewBuildDutTopologyCmd(exec)
 
 	case commands.TestFinderServiceStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewTestFinderServiceStartCmd(exec)
 
 	case commands.TestFinderExecutionCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewTestFinderExecutionCmd(exec)
 
@@ -296,56 +296,56 @@ func (cfg *CommandConfig) GetCommand(
 	case commoncommands.ContainerStartCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerStartCmd(exec)
 
 	case commoncommands.ContainerCloseLogsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerCloseLogsCmd(exec)
 
 	case commoncommands.ContainerReadLogsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commoncommands.NewContainerReadLogsCmd(exec)
 
 	case commands.GenericProvisionCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGenericProvisionCmd(exec)
 
 	case commands.GenericTestsCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGenericTestsCmd(exec)
 
 	case commands.GenericPostProcessCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type: %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type: %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGenericPostProcessCmd(exec)
 
 	case commands.GenericPublishCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGenericPublishCmd(exec)
 
 	case commands.GenericServiceCmdType:
 		exec, err := cfg.ExecutorConfig.GetExecutor(execType)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting executor for command type %s: ", cmdType).Err()
+			return nil, errors.Fmt("error during getting executor for command type %s: : %w", cmdType, err)
 		}
 		cmd = commands.NewGenericServiceCmd(exec)
 
