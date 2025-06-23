@@ -118,6 +118,30 @@
       },
       "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87df0517_d87e11c8",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-06-23T15:58:44Z",
+      "side": 1,
+      "message": "hmm ok, yeah looking over the code again that must be it. I didn\u0027t see that we were wrapping these commands fully.\n\n```\n[]string{\"-s\", FmtAddr(addr), \"shell\"}, cmdStr...\n```\n\nSo yeah this should be fine after all.",
+      "parentUuid": "a1d4bd70_6bdaec93",
+      "range": {
+        "startLine": 162,
+        "startChar": 51,
+        "endLine": 162,
+        "endChar": 80
+      },
+      "revId": "da38bdb7b774aedb1194ebf984208d746af83ca9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
