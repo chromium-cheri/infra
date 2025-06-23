@@ -166,10 +166,7 @@ func TestInstallXcode(t *testing.T) {
 		})
 
 		t.Run("for already installed package with Developer mode enabled and -runFirstLaunch needs to run", func(t *ftt.Test) {
-			s.ReturnError = []error{
-				errors.Reason("check OS version error").Err(),
-				errors.Reason("CIPD package already installed").Err(),
-			}
+			s.ReturnError = []error{errors.New("check OS version error"), errors.New("CIPD package already installed")}
 			s.ReturnOutput = []string{
 				"12.2.1", // MacOS Version
 				"cipd dry run",
@@ -237,10 +234,7 @@ func TestInstallXcode(t *testing.T) {
 		})
 
 		t.Run("for already installed package with Developer mode disabled", func(t *ftt.Test) {
-			s.ReturnError = []error{
-				errors.Reason("check OS version error").Err(),
-				errors.Reason("already installed").Err(),
-			}
+			s.ReturnError = []error{errors.New("check OS version error"), errors.New("already installed")}
 			s.ReturnOutput = []string{
 				"12.2.1", // MacOS Version
 				"",
@@ -385,11 +379,7 @@ func TestInstallXcode(t *testing.T) {
 		})
 
 		t.Run("for new license, ios", func(t *ftt.Test) {
-			s.ReturnError = []error{
-				errors.Reason("check OS version error").Err(),
-				errors.Reason("check OS version error").Err(),
-				errors.Reason("already installed").Err(),
-			}
+			s.ReturnError = []error{errors.New("check OS version error"), errors.New("check OS version error"), errors.New("already installed")}
 			s.ReturnOutput = []string{
 				"12.2.1", // MacOS Version
 				"12.2.1", // MacOS Version
@@ -1205,7 +1195,7 @@ func TestInstallXcode(t *testing.T) {
 			}))
 		})
 		t.Run("ref doesn't exist", func(t *ftt.Test) {
-			s.ReturnError = []error{errors.Reason("no such ref").Err()}
+			s.ReturnError = []error{errors.New("no such ref")}
 			output, err := describeRef(ctx, "test/prefix/mac", "testNonExistRef")
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
@@ -1251,7 +1241,7 @@ func TestInstallXcode(t *testing.T) {
 			}))
 		})
 		t.Run("ref doesn't exist", func(t *ftt.Test) {
-			s.ReturnError = []error{errors.Reason("input ref doesn't exist").Err()}
+			s.ReturnError = []error{errors.New("input ref doesn't exist")}
 			err := resolveRef(ctx, "test/prefix/ios_runtime", "testNonExistRef", "")
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
@@ -1310,7 +1300,7 @@ func TestInstallXcode(t *testing.T) {
 			assert.Loosely(t, ver, should.Equal("testSimVersion_testXcodeVersion"))
 		})
 		t.Run("input both Xcode and sim version: fallback to uploaded runtime", func(t *ftt.Test) {
-			s.ReturnError = []error{errors.Reason("default runtime doesn't exist").Err()}
+			s.ReturnError = []error{errors.New("default runtime doesn't exist")}
 			resolveRuntimeRefArgs := ResolveRuntimeRefArgs{
 				runtimeVersion:     "testSimVersion",
 				xcodeVersion:       "testXcodeVersion",
@@ -1329,10 +1319,7 @@ func TestInstallXcode(t *testing.T) {
 			assert.Loosely(t, ver, should.Equal("testSimVersion"))
 		})
 		t.Run("input both Xcode and sim version: fallback to any latest runtime", func(t *ftt.Test) {
-			s.ReturnError = []error{
-				errors.Reason("default runtime doesn't exist").Err(),
-				errors.Reason("uploaded runtime doesn't exist").Err(),
-			}
+			s.ReturnError = []error{errors.New("default runtime doesn't exist"), errors.New("uploaded runtime doesn't exist")}
 			resolveRuntimeRefArgs := ResolveRuntimeRefArgs{
 				runtimeVersion:     "testSimVersion",
 				xcodeVersion:       "testXcodeVersion",
@@ -1354,11 +1341,7 @@ func TestInstallXcode(t *testing.T) {
 			assert.Loosely(t, ver, should.Equal("testSimVersion_latest"))
 		})
 		t.Run("input both Xcode and sim version: raise when all fallbacks fail", func(t *ftt.Test) {
-			s.ReturnError = []error{
-				errors.Reason("default runtime doesn't exist").Err(),
-				errors.Reason("uploaded runtime doesn't exist").Err(),
-				errors.Reason("any latest runtime doesn't exist").Err(),
-			}
+			s.ReturnError = []error{errors.New("default runtime doesn't exist"), errors.New("uploaded runtime doesn't exist"), errors.New("any latest runtime doesn't exist")}
 			resolveRuntimeRefArgs := ResolveRuntimeRefArgs{
 				runtimeVersion:     "testSimVersion",
 				xcodeVersion:       "testXcodeVersion",

@@ -65,11 +65,11 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 	ctx := cli.GetContext(a, c, env)
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "custom provision run").Err()
+		return errors.Fmt("custom provision run: %w", err)
 	}
 	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions)
 	if err != nil {
-		return errors.Annotate(err, "custom provision run").Err()
+		return errors.Fmt("custom provision run: %w", err)
 	}
 	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
@@ -80,10 +80,10 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 	ctx = metadata.NewOutgoingContext(ctx, md)
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	if len(args) == 0 {
-		return errors.Reason("create recovery task: unit is not specified").Err()
+		return errors.New("create recovery task: unit is not specified")
 	}
 	v := buildbucket.CIPDLatest
 	for _, unit := range args {
@@ -92,7 +92,7 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 		configuration := b64.StdEncoding.EncodeToString(c.createPlan())
 		deviceInfo, err := device.GetDeviceInfo(ctx, uc, unit)
 		if err != nil {
-			return errors.Annotate(err, "getting device info for hostname %s", unit).Err()
+			return errors.Fmt("getting device info for hostname %s: %w", unit, err)
 		}
 		pools := deviceInfo.Pools
 		if len(pools) == 0 {
@@ -100,7 +100,7 @@ func (c *downloadToUsbDriveRun) innerRun(a subcommands.Application, args []strin
 		}
 		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
 		if err != nil {
-			return errors.Annotate(err, "initializing Scheduke client").Err()
+			return errors.Fmt("initializing Scheduke client: %w", err)
 		}
 		// TODO(b:347729967): plumb sc through here.
 		url, _, err := buildbucket.CreateTask(

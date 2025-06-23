@@ -50,10 +50,10 @@ var patterns = patternMap{
 func NewSingleTaskDownloader(bucket string, prefix string) (*singleTaskDownloader, error) {
 	var out singleTaskDownloader
 	if bucket == "" {
-		return nil, errors.Reason("new single task downloader: bucket cannot be empty").Err()
+		return nil, errors.New("new single task downloader: bucket cannot be empty")
 	}
 	if prefix == "" {
-		return nil, errors.Reason("new single task downloader: prefix cannot be empty").Err()
+		return nil, errors.New("new single task downloader: prefix cannot be empty")
 	}
 	out.bucket = bucket
 	out.prefix = prefix
@@ -62,7 +62,7 @@ func NewSingleTaskDownloader(bucket string, prefix string) (*singleTaskDownloade
 	}
 	d, err := NewRegexDownloader(bucket, query, patterns)
 	if err != nil {
-		return nil, errors.Annotate(err, "new single task downloader").Err()
+		return nil, errors.Fmt("new single task downloader: %w", err)
 	}
 	out.downloader = d
 	return &out, nil
@@ -93,19 +93,19 @@ type singleTaskDownloader struct {
 // ProcessTask reads the contents of the task and populates the output map.
 func (s *singleTaskDownloader) ProcessTask(ctx context.Context, e *extendedGSClient) error {
 	if err := s.downloader.FindPaths(ctx, e); err != nil {
-		return errors.Annotate(err, "process task").Err()
+		return errors.Fmt("process task: %w", err)
 	}
 	if _, err := s.FindResultsSummary(ctx, e); err != nil {
-		return errors.Annotate(err, "process task").Err()
+		return errors.Fmt("process task: %w", err)
 	}
 	if err := s.FindRecoverLog(ctx, e); err != nil {
-		return errors.Annotate(err, "process task").Err()
+		return errors.Fmt("process task: %w", err)
 	}
 	if _, err := s.FindDmesg(ctx, e); err != nil {
-		return errors.Annotate(err, "process task").Err()
+		return errors.Fmt("process task: %w", err)
 	}
 	if _, err := s.FindMessages(ctx, e); err != nil {
-		return errors.Annotate(err, "process task").Err()
+		return errors.Fmt("process task: %w", err)
 	}
 	return nil
 }
@@ -121,7 +121,7 @@ func (s *singleTaskDownloader) Len() int {
 func (s *singleTaskDownloader) FindResultsSummary(ctx context.Context, e *extendedGSClient) ([]Entry, error) {
 	var out []Entry
 	if ok := s.Len() > 0; !ok {
-		return nil, errors.Reason("find results summary: no results were read").Err()
+		return nil, errors.New("find results summary: no results were read")
 	}
 	for _, attrs := range s.downloader.Attrs {
 		name := e.ExpandName(s.bucket, attrs)
@@ -135,29 +135,29 @@ func (s *singleTaskDownloader) FindResultsSummary(ctx context.Context, e *extend
 		if err != nil {
 			// If we didn't abandon the loop earlier, then this error really is unrecoverable.
 			// We have to know what's in the file.
-			return nil, errors.Reason("find results summary: failed to instantiate reader for %q", name).Err()
+			return nil, errors.Fmt("find results summary: failed to instantiate reader for %q", name)
 		}
 		buf := new(strings.Builder)
 		if _, err := io.Copy(buf, reader); err != nil {
-			return nil, errors.Reason("find results summary: failed to read contents of %q", name).Err()
+			return nil, errors.Fmt("find results summary: failed to read contents of %q", name)
 		}
 		entry.Content = buf.String()
 		s.OutputArr = append(s.OutputArr, entry)
 		swarmingTaskID, err := findSwarmingTaskID(strings.Split(entry.Content, "\n"))
 		if err != nil {
-			return nil, errors.Annotate(err, "find results summary").Err()
+			return nil, errors.Fmt("find results summary: %w", err)
 		}
 		switch s.SwarmingTaskID {
 		case "":
 			s.SwarmingTaskID = swarmingTaskID
 		case swarmingTaskID: // Nothing to do.
 		default:
-			return nil, errors.Reason("found two swarming task IDs %q and %q", s.SwarmingTaskID, swarmingTaskID).Err()
+			return nil, errors.Fmt("found two swarming task IDs %q and %q", s.SwarmingTaskID, swarmingTaskID)
 		}
 		out = append(out, entry)
 	}
 	if len(out) == 0 {
-		return nil, errors.Reason("find results summary: no result found").Err()
+		return nil, errors.New("find results summary: no result found")
 	}
 	s.OutputArr = append(s.OutputArr, out...)
 	return out, nil
@@ -178,18 +178,18 @@ func findSwarmingTaskID(contents []string) (string, error) {
 			case 1:
 				return strings.TrimPrefix(patterns[0], "swarming-"), nil
 			default:
-				return "", errors.Reason("find swarming task ID: invalid data with %d patterns %q on line #%d %q", len(patterns), strings.Join(patterns, ","), linum, line).Err()
+				return "", errors.Fmt("find swarming task ID: invalid data with %d patterns %q on line #%d %q", len(patterns), strings.Join(patterns, ","), linum, line)
 			}
 		}
 	}
-	return "", errors.Reason("find swarming task ID: no swarming task ID found").Err()
+	return "", errors.New("find swarming task ID: no swarming task ID found")
 }
 
 // FindRecoverLog finds and attaches the recovery log.
 func (s *singleTaskDownloader) FindRecoverLog(ctx context.Context, e *extendedGSClient) error {
 	var entry Entry
 	if ok := s.Len() > 0; !ok {
-		return errors.Reason("find results summary: no results were read").Err()
+		return errors.New("find results summary: no results were read")
 	}
 	for _, attrs := range s.downloader.Attrs {
 		name := e.ExpandName(s.bucket, attrs)
@@ -201,24 +201,24 @@ func (s *singleTaskDownloader) FindRecoverLog(ctx context.Context, e *extendedGS
 		if err != nil {
 			// If we didn't abandon the loop earlier, then this error really is unrecoverable.
 			// We have to know what's in the file.
-			return errors.Reason("find results summary: failed to instantiate reader for %q", name).Err()
+			return errors.Fmt("find results summary: failed to instantiate reader for %q", name)
 		}
 		buf := new(strings.Builder)
 		if _, err := io.Copy(buf, reader); err != nil {
-			return errors.Reason("find results summary: failed to read contents of %q", name).Err()
+			return errors.Fmt("find results summary: failed to read contents of %q", name)
 		}
 		entry.Content = buf.String()
 		s.OutputArr = append(s.OutputArr, entry)
 		return nil
 	}
-	return errors.Reason("find results summary: no result found").Err()
+	return errors.New("find results summary: no result found")
 }
 
 // FindDmesg finds and attaches all the dmesg logs.
 func (s *singleTaskDownloader) FindDmesg(ctx context.Context, e *extendedGSClient) ([]Entry, error) {
 	var out []Entry
 	if ok := s.Len() > 0; !ok {
-		return nil, errors.Reason("find dmesg: no results were read").Err()
+		return nil, errors.New("find dmesg: no results were read")
 	}
 	for _, attrs := range s.downloader.Attrs {
 		var entry Entry
@@ -231,15 +231,15 @@ func (s *singleTaskDownloader) FindDmesg(ctx context.Context, e *extendedGSClien
 		if err != nil {
 			// If we didn't abandon the loop earlier, then this error really is unrecoverable.
 			// We have to know what's in the file.
-			return nil, errors.Reason("find dmesg: failed to instantiate reader for %q", name).Err()
+			return nil, errors.Fmt("find dmesg: failed to instantiate reader for %q", name)
 		}
 		buf := new(strings.Builder)
 		if _, err := io.Copy(buf, reader); err != nil {
-			return nil, errors.Annotate(err, "find dmesg: failed to read contents of %q", name).Err()
+			return nil, errors.Fmt("find dmesg: failed to read contents of %q: %w", name, err)
 		}
 		decompressedString, err := gzipDecodeString(buf.String())
 		if err != nil {
-			return nil, errors.Annotate(err, "find dmesg").Err()
+			return nil, errors.Fmt("find dmesg: %w", err)
 		}
 		if decompressedString == "" {
 			continue
@@ -257,11 +257,11 @@ func gzipDecodeString(input string) (string, error) {
 	reader := bytes.NewReader([]byte(input))
 	gzipReader, err := gzip.NewReader(reader)
 	if err != nil {
-		return "", errors.Annotate(err, "gzip decode string: ungzipping string").Err()
+		return "", errors.Fmt("gzip decode string: ungzipping string: %w", err)
 	}
 	output, err := io.ReadAll(gzipReader)
 	if err != nil {
-		return "", errors.Annotate(err, "gzip decode string: reading string").Err()
+		return "", errors.Fmt("gzip decode string: reading string: %w", err)
 	}
 	return string(output), err
 }
@@ -270,7 +270,7 @@ func gzipDecodeString(input string) (string, error) {
 func (s *singleTaskDownloader) FindMessages(ctx context.Context, e *extendedGSClient) ([]Entry, error) {
 	var out []Entry
 	if ok := s.Len() > 0; !ok {
-		return nil, errors.Reason("find messages: no results were read").Err()
+		return nil, errors.New("find messages: no results were read")
 	}
 	for _, attrs := range s.downloader.Attrs {
 		var entry Entry
@@ -283,11 +283,11 @@ func (s *singleTaskDownloader) FindMessages(ctx context.Context, e *extendedGSCl
 		if err != nil {
 			// If we didn't abandon the loop earlier, then this error really is unrecoverable.
 			// We have to know what's in the file.
-			return nil, errors.Reason("find messages: failed to instantiate reader for %q", name).Err()
+			return nil, errors.Fmt("find messages: failed to instantiate reader for %q", name)
 		}
 		buf := new(strings.Builder)
 		if _, err := io.Copy(buf, reader); err != nil {
-			return nil, errors.Annotate(err, "find messages: failed to read contents of %q", name).Err()
+			return nil, errors.Fmt("find messages: failed to read contents of %q: %w", name, err)
 		}
 		entry.Content = buf.String()
 		entry.Name = "messages"

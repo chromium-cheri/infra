@@ -73,7 +73,7 @@ type MakePackageArgs struct {
 func makePackage(args MakePackageArgs) (packageDef cipd.PackageDef, err error) {
 	absRootPath, err := filepath.Abs(args.rootPath)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create an absolute root path from %s", args.rootPath).Err()
+		err = errors.Fmt("failed to create an absolute root path from %s: %w", args.rootPath, err)
 		return
 	}
 	packageDef = cipd.PackageDef{
@@ -93,7 +93,7 @@ func makePackage(args MakePackageArgs) (packageDef cipd.PackageDef, err error) {
 		}
 		if !info.Mode().IsDir() {
 			if !strings.HasPrefix(path, absRootPath+string(os.PathSeparator)) {
-				return errors.Reason("file is not in the source folder: %s", path).Err()
+				return errors.Fmt("file is not in the source folder: %s", path)
 			}
 			relPath := path[len(absRootPath)+1:]
 
@@ -119,7 +119,7 @@ func makePackage(args MakePackageArgs) (packageDef cipd.PackageDef, err error) {
 func makeXcodePackages(xcodeAppPath string, cipdPackagePrefix string, legacyIOSPackage bool) (p Packages, err error) {
 	absXcodeAppPath, err := filepath.Abs(xcodeAppPath)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create an absolute path from %s", xcodeAppPath).Err()
+		err = errors.Fmt("failed to create an absolute path from %s: %w", xcodeAppPath, err)
 		return
 	}
 
@@ -134,7 +134,7 @@ func makeXcodePackages(xcodeAppPath string, cipdPackagePrefix string, legacyIOSP
 	}
 	mac, err := makePackage(macMakePackageArgs)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create mac cipd pakcage").Err()
+		err = errors.Fmt("failed to create mac cipd pakcage: %w", err)
 	}
 
 	// TODO(crbug/1420480): in MacOS13+, Xcode is being uploaded as a whole in
@@ -156,7 +156,7 @@ func makeXcodePackages(xcodeAppPath string, cipdPackagePrefix string, legacyIOSP
 	}
 	ios, err := makePackage(iosMakePackageArgs)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create ios cipd pakcage").Err()
+		err = errors.Fmt("failed to create ios cipd pakcage: %w", err)
 	}
 
 	p = Packages{"mac": mac, "ios": ios}
@@ -169,7 +169,7 @@ func makeXcodePackages(xcodeAppPath string, cipdPackagePrefix string, legacyIOSP
 func buildCipdPackages(packages Packages, buildFn func(PackageSpec) error) error {
 	tmpDir, err := ioutil.TempDir("", "mac_toolchain_")
 	if err != nil {
-		return errors.Annotate(err, "cannot create a temporary folder for CIPD package configuration files in %s", os.TempDir()).Err()
+		return errors.Fmt("cannot create a temporary folder for CIPD package configuration files in %s: %w", os.TempDir(), err)
 	}
 	defer os.RemoveAll(tmpDir)
 
@@ -184,11 +184,11 @@ func buildCipdPackages(packages Packages, buildFn func(PackageSpec) error) error
 		p := packages[name]
 		yamlBytes, err := yaml.Marshal(p)
 		if err != nil {
-			return errors.Annotate(err, "failed to serialize %s.yaml", name).Err()
+			return errors.Fmt("failed to serialize %s.yaml: %w", name, err)
 		}
 		yamlPath := filepath.Join(tmpDir, name+".yaml")
 		if err = ioutil.WriteFile(yamlPath, yamlBytes, 0600); err != nil {
-			return errors.Annotate(err, "failed to write package definition file %s", yamlPath).Err()
+			return errors.Fmt("failed to write package definition file %s: %w", yamlPath, err)
 		}
 		if err = buildFn(PackageSpec{Name: p.Package, YamlPath: yamlPath}); err != nil {
 			return err
@@ -208,7 +208,7 @@ func createBuilder(ctx context.Context, tags []string, refs []string, serviceAcc
 			)
 			// Ensure outputDir exists. MkdirAll returns nil if path already exists.
 			if err := os.MkdirAll(outputDir, 0777); err != nil {
-				return errors.Annotate(err, "failed to create output directory %s", outputDir).Err()
+				return errors.Fmt("failed to create output directory %s: %w", outputDir, err)
 			}
 		} else {
 			args = append(args,
@@ -229,7 +229,7 @@ func createBuilder(ctx context.Context, tags []string, refs []string, serviceAcc
 		logging.Infof(ctx, "Creating a CIPD package %s", p.Name)
 		logging.Debugf(ctx, "Running cipd %s", strings.Join(args, " "))
 		if err := RunCommand(ctx, "cipd", args...); err != nil {
-			return errors.Annotate(err, "creating a CIPD package failed.").Err()
+			return errors.Fmt("creating a CIPD package failed.: %w", err)
 		}
 		return nil
 	}
@@ -250,7 +250,7 @@ type PackageXcodeArgs struct {
 func packageXcode(ctx context.Context, args PackageXcodeArgs) error {
 	cfBundleVersion, xcodeVersion, buildVersion, err := getXcodeVersion(filepath.Join(args.xcodeAppPath, "Contents", "version.plist"))
 	if err != nil {
-		return errors.Annotate(err, "this doesn't look like a valid Xcode.app folder: %s", args.xcodeAppPath).Err()
+		return errors.Fmt("this doesn't look like a valid Xcode.app folder: %s: %w", args.xcodeAppPath, err)
 	}
 
 	packages, err := makeXcodePackages(args.xcodeAppPath, args.cipdPackagePrefix, args.legacyIOSPackage)
@@ -310,13 +310,13 @@ func packageRuntimeAndXcode(ctx context.Context, args PackageRuntimeAndXcodeArgs
 			skipRefTag:         args.skipRefTag,
 		}
 		if err := packageRuntime(ctx, packageRuntimeArgs); err != nil {
-			return errors.Annotate(err, "Error when packaging runtime.").Err()
+			return errors.Fmt("Error when packaging runtime.: %w", err)
 		}
 	}
 
 	packageXcodeArgs := PackageXcodeArgs(args)
 	if err := packageXcode(ctx, packageXcodeArgs); err != nil {
-		return errors.Annotate(err, "Error when packaging rest of Xcode.").Err()
+		return errors.Fmt("Error when packaging rest of Xcode.: %w", err)
 	}
 	return nil
 }
@@ -345,7 +345,7 @@ func packageRuntime(ctx context.Context, args PackageRuntimeArgs) error {
 		var err error
 		_, _, xcodeBuildVersion, err = getXcodeVersion(filepath.Join(args.xcodeAppPath, "Contents", "version.plist"))
 		if err != nil {
-			return errors.Annotate(err, "this doesn't look like a valid Xcode.app folder: %s", args.xcodeAppPath).Err()
+			return errors.Fmt("this doesn't look like a valid Xcode.app folder: %s: %w", args.xcodeAppPath, err)
 		}
 	}
 
@@ -358,12 +358,12 @@ func packageRuntime(ctx context.Context, args PackageRuntimeArgs) error {
 	}
 	pkg, err := makePackage(runtimeMakePackageArgs)
 	if err != nil {
-		return errors.Annotate(err, "failed to create cipd package definition for %s/%s", runtimeDir, runtimeFileName).Err()
+		return errors.Fmt("failed to create cipd package definition for %s/%s: %w", runtimeDir, runtimeFileName, err)
 	}
 
 	runtimeName, runtimeID, err := getSimulatorVersion(filepath.Join(runtimeDir, runtimeFileName, "Contents", "Info.plist"))
 	if err != nil {
-		return errors.Annotate(err, "failed to get simulator info from %s/%s/Contents/Info.plist", runtimeDir, runtimeFileName).Err()
+		return errors.Fmt("failed to get simulator info from %s/%s/Contents/Info.plist: %w", runtimeDir, runtimeFileName, err)
 	}
 
 	tags := []string{
@@ -426,21 +426,21 @@ type PackageRuntimeDMGArgs struct {
 func packageRuntimeDMG(ctx context.Context, args PackageRuntimeDMGArgs) error {
 	runtimeDir, err := filepath.Abs(args.runtimePath)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create an absolute path from %s", runtimeDir).Err()
+		err = errors.Fmt("failed to create an absolute path from %s: %w", runtimeDir, err)
 		return err
 	}
 
 	runtimeType := strings.Trim(strings.ToLower(args.runtimeType), " ")
 	installConstants, ok := RuntimeTypeToInstallConstants[runtimeType]
 	if !ok {
-		return errors.Reason("runtime type could be %s, but got %s", strings.Join(maps.Keys(RuntimeTypeToInstallConstants), ","), runtimeType).Err()
+		return errors.Fmt("runtime type could be %s, but got %s", strings.Join(maps.Keys(RuntimeTypeToInstallConstants), ","), runtimeType)
 	}
 	runtimeRuntimePackageName := installConstants.dmgPackageName
 
 	// validate files in the runtime dir
 	entries, err := ioutil.ReadDir(runtimeDir)
 	if err != nil {
-		err = errors.Annotate(err, "unable to list files from %s", runtimeDir).Err()
+		err = errors.Fmt("unable to list files from %s: %w", runtimeDir, err)
 		return err
 	}
 	dmgFileCount := 0
@@ -450,7 +450,7 @@ func packageRuntimeDMG(ctx context.Context, args PackageRuntimeDMGArgs) error {
 		}
 	}
 	if dmgFileCount != 1 {
-		return errors.Reason("the runtime-path should only contain exactly one runtime DMG file. Currently it contains %d", dmgFileCount).Err()
+		return errors.Fmt("the runtime-path should only contain exactly one runtime DMG file. Currently it contains %d", dmgFileCount)
 	}
 
 	runtimeMakePackageArgs := MakePackageArgs{
@@ -462,7 +462,7 @@ func packageRuntimeDMG(ctx context.Context, args PackageRuntimeDMGArgs) error {
 	}
 	pkg, err := makePackage(runtimeMakePackageArgs)
 	if err != nil {
-		return errors.Annotate(err, "failed to create cipd package definition for %s/%s", runtimeDir, args.runtimeVersion).Err()
+		return errors.Fmt("failed to create cipd package definition for %s/%s: %w", runtimeDir, args.runtimeVersion, err)
 	}
 
 	tagPrefix := runtimeType
@@ -506,14 +506,14 @@ type PackageXcodeArchiveArgs struct {
 func packageXcodeArchive(ctx context.Context, args PackageXcodeArchiveArgs) error {
 	xcodeDir, err := filepath.Abs(args.xcodePath)
 	if err != nil {
-		err = errors.Annotate(err, "failed to create an absolute path from %s", xcodeDir).Err()
+		err = errors.Fmt("failed to create an absolute path from %s: %w", xcodeDir, err)
 		return err
 	}
 
 	// validate files in the runtime dir
 	entries, err := ioutil.ReadDir(xcodeDir)
 	if err != nil {
-		err = errors.Annotate(err, "unable to list files from %s", xcodeDir).Err()
+		err = errors.Fmt("unable to list files from %s: %w", xcodeDir, err)
 		return err
 	}
 	archiveFileCount := 0
@@ -523,7 +523,7 @@ func packageXcodeArchive(ctx context.Context, args PackageXcodeArchiveArgs) erro
 		}
 	}
 	if archiveFileCount != 1 {
-		return errors.Reason("the xcode-path should only contain exactly one archive file. Currently it contains %d", archiveFileCount).Err()
+		return errors.Fmt("the xcode-path should only contain exactly one archive file. Currently it contains %d", archiveFileCount)
 	}
 
 	xcodeMakePackageArgs := MakePackageArgs{
@@ -535,7 +535,7 @@ func packageXcodeArchive(ctx context.Context, args PackageXcodeArchiveArgs) erro
 	}
 	pkg, err := makePackage(xcodeMakePackageArgs)
 	if err != nil {
-		return errors.Annotate(err, "failed to create cipd package definition for %s/%s", xcodeDir, args.xcodeVersion).Err()
+		return errors.Fmt("failed to create cipd package definition for %s/%s: %w", xcodeDir, args.xcodeVersion, err)
 	}
 
 	xcodeBuildVersion := strings.ToLower(args.xcodeVersion)

@@ -91,7 +91,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "recovery run").Err()
+		return errors.Fmt("recovery run: %w", err)
 	}
 	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions)
 	if err != nil {
@@ -104,10 +104,10 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 	})
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	if len(args) == 0 {
-		return errors.Reason("create recovery task: unit is not specified").Err()
+		return errors.New("create recovery task: unit is not specified")
 	}
 	// Admin session used to created common tag across created tasks.
 	if c.adminSession == "" {
@@ -121,18 +121,18 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		if c.configFile != "" {
 			b, err := os.ReadFile(c.configFile)
 			if err != nil {
-				return errors.Annotate(err, "create recovery task: open configuration file").Err()
+				return errors.Fmt("create recovery task: open configuration file: %w", err)
 			}
 			configuration = b64.StdEncoding.EncodeToString(b)
 		}
 		taskName := c.getTaskName()
 		if taskName == "" {
-			return errors.Reason("Wrong task name %s for host %s", c.taskName, unitName).Err()
+			return errors.Fmt("Wrong task name %s for host %s", c.taskName, unitName)
 		}
 
 		deviceInfo, err := device.GetDeviceInfo(ctx, ic, unitName)
 		if err != nil {
-			return errors.Annotate(err, "getting device info for hostname %s", unitName).Err()
+			return errors.Fmt("getting device info for hostname %s: %w", unitName, err)
 		}
 		pools := deviceInfo.Pools
 		if len(pools) == 0 {
@@ -143,7 +143,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 		realBuilderName := buildbucket.BuilderNamePerHive(c.bbBuilder, hive)
 		adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
-			return errors.Annotate(err, "creating Scheduling client").Err()
+			return errors.Fmt("creating Scheduling client: %w", err)
 		}
 		if !c.useCsa {
 			adminParams.AdminService = ""
@@ -183,7 +183,7 @@ func (c *recoveryRun) innerRun(a subcommands.Application, args []string, env sub
 			"mallet",
 		)
 		if err != nil {
-			return errors.Annotate(err, "create recovery task").Err()
+			return errors.Fmt("create recovery task: %w", err)
 		}
 		fmt.Fprintf(a.GetOut(), "Created recovery task for %s: %s\n", unitName, url)
 	}

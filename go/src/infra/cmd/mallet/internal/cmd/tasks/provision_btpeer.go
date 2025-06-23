@@ -66,7 +66,7 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 
 	plan, err := json.MarshalIndent(config.ProvisionBtpeerConfig(command.imagePath), "", "\t")
 	if err != nil {
-		return errors.Reason("provision btpeer: failed to create JSON config: %v", err).Err()
+		return errors.Fmt("provision btpeer: failed to create JSON config: %v", err)
 	}
 	configuration := b64.StdEncoding.EncodeToString(plan)
 
@@ -76,16 +76,16 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 	}
 
 	if len(args) == 0 {
-		return errors.Reason("provision btpeer: no host name specified").Err()
+		return errors.New("provision btpeer: no host name specified")
 	}
 	ctx := cli.GetContext(app, command, env)
 	httpClient, err := buildbucket.NewHTTPClient(ctx, &command.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "provision btpeer").Err()
+		return errors.Fmt("provision btpeer: %w", err)
 	}
 	buildBucketClient, err := buildbucket.NewClient(ctx, httpClient, site.DefaultPRPCOptions)
 	if err != nil {
-		return errors.Annotate(err, "provision btpeer").Err()
+		return errors.Fmt("provision btpeer: %w", err)
 	}
 	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       httpClient,
@@ -96,7 +96,7 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 	ctx = metadata.NewOutgoingContext(ctx, md)
 	authOpts, err := command.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 
 	for _, hostName := range args {
@@ -104,7 +104,7 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 		commandEnv := command.envFlags.Env()
 		deviceInfo, err := device.GetDeviceInfo(ctx, uc, hostName)
 		if err != nil {
-			return errors.Annotate(err, "getting device info for hostname %s", hostName).Err()
+			return errors.Fmt("getting device info for hostname %s: %w", hostName, err)
 		}
 		pools := deviceInfo.Pools
 		if len(pools) == 0 {
@@ -112,7 +112,7 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 		}
 		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
 		if err != nil {
-			return errors.Annotate(err, "initializing Scheduke client").Err()
+			return errors.Fmt("initializing Scheduke client: %w", err)
 		}
 		url, _, err := buildbucket.CreateTask(
 			ctx,
@@ -146,14 +146,14 @@ func (command *provisionBtpeerCommand) innerRun(app subcommands.Application, arg
 
 func (command *provisionBtpeerCommand) verifyArgs(args []string) error {
 	if command.imagePath == "" {
-		return errors.Reason("required argument image-path is missing").Err()
+		return errors.New("required argument image-path is missing")
 	}
 	if command.printOnly {
 		// hostname is not required since we are only printing the config to stdout.
 		return nil
 	}
 	if len(args) == 0 {
-		return errors.Reason("no hostname provided").Err()
+		return errors.New("no hostname provided")
 	}
 	return nil
 }

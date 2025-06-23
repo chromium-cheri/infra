@@ -18,10 +18,10 @@ import (
 // and a query. For example, grabbing both `dmesg.gz` and `status.log` out.
 func NewRegexDownloader(bucket string, query *storage.Query, inputPatterns patternMap) (*regexDownloader, error) {
 	if bucket == "" {
-		return nil, errors.Reason("new regex downloader: bucket cannot be empty").Err()
+		return nil, errors.New("new regex downloader: bucket cannot be empty")
 	}
 	if query == nil {
-		return nil, errors.Reason("new regex downloader: query cannot be empty").Err()
+		return nil, errors.New("new regex downloader: query cannot be empty")
 	}
 	var out regexDownloader
 	out.bucket = bucket
@@ -75,7 +75,7 @@ func (d *regexDownloader) FindPaths(ctx context.Context, e *extendedGSClient) er
 	tally := 0
 	for it(&state) {
 		if tally > d.ScanLimit() {
-			return errors.Reason("scan limit %d exceeded", d.ScanLimit()).Err()
+			return errors.Fmt("scan limit %d exceeded", d.ScanLimit())
 		}
 		tally++
 		name := e.ExpandName(d.bucket, state.Attrs)

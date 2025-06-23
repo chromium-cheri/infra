@@ -70,11 +70,11 @@ func (c *SetFwTargetRun) innerRun(a subcommands.Application, args []string, env 
 	ctx := cli.GetContext(a, c, env)
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "internal run").Err()
+		return errors.Fmt("internal run: %w", err)
 	}
 	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions)
 	if err != nil {
-		return errors.Annotate(err, "internal run").Err()
+		return errors.Fmt("internal run: %w", err)
 	}
 	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
@@ -85,10 +85,10 @@ func (c *SetFwTargetRun) innerRun(a subcommands.Application, args []string, env 
 	ctx = metadata.NewOutgoingContext(ctx, md)
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	if len(args) == 0 {
-		return errors.Reason("internal run: unit is not specified").Err()
+		return errors.New("internal run: unit is not specified")
 	}
 	v := buildbucket.CIPDProd
 	if c.latest {
@@ -105,7 +105,7 @@ func (c *SetFwTargetRun) innerRun(a subcommands.Application, args []string, env 
 		configuration := b64.StdEncoding.EncodeToString(c.createPlan())
 		deviceInfo, err := device.GetDeviceInfo(ctx, uc, unit)
 		if err != nil {
-			return errors.Annotate(err, "getting device info for hostname %s", unit).Err()
+			return errors.Fmt("getting device info for hostname %s: %w", unit, err)
 		}
 		pools := deviceInfo.Pools
 		if len(pools) == 0 {
@@ -113,7 +113,7 @@ func (c *SetFwTargetRun) innerRun(a subcommands.Application, args []string, env 
 		}
 		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
 		if err != nil {
-			return errors.Annotate(err, "initializing Scheduke client").Err()
+			return errors.Fmt("initializing Scheduke client: %w", err)
 		}
 		url, _, err := buildbucket.CreateTask(
 			ctx,

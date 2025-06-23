@@ -75,20 +75,20 @@ func (c *ethernetHookRun) Run(a subcommands.Application, args []string, env subc
 func (c *ethernetHookRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	options, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "failed to get auth options").Err()
+		return errors.Fmt("failed to get auth options: %w", err)
 	}
 	authenticator := auth.NewAuthenticator(ctx, auth.InteractiveLogin, options)
 	httpClient, err := authenticator.Client()
 	if err != nil {
-		return errors.Annotate(err, "failed to set up http client").Err()
+		return errors.Fmt("failed to set up http client: %w", err)
 	}
 	email, err := authenticator.GetEmail()
 	if err != nil {
-		return errors.Annotate(err, "failed to get email").Err()
+		return errors.Fmt("failed to get email: %w", err)
 	}
 	tokenSource, err := authenticator.TokenSource()
 	if err != nil {
-		return errors.Annotate(err, "failed to get token source").Err()
+		return errors.Fmt("failed to get token source: %w", err)
 	}
 	rawStorageClient, err := storage.NewClient(
 		ctx,
@@ -97,24 +97,24 @@ func (c *ethernetHookRun) innerRun(ctx context.Context, a subcommands.Applicatio
 		option.WithScopes(options.Scopes...),
 	)
 	if err != nil {
-		return errors.Annotate(err, "failed to set up storage client as %q", email).Err()
+		return errors.Fmt("failed to set up storage client as %q: %w", email, err)
 	}
 	storageClient, err := ethernethook.NewExtendedGSClient(rawStorageClient)
 	if err != nil {
-		return errors.Annotate(err, "failed to wrap storage client").Err()
+		return errors.Fmt("failed to wrap storage client: %w", err)
 	}
 
 	gsURL := fmt.Sprintf("gs://%s/%s", c.bucket, c.prefix)
 	sections := storageClient.CountSections(gsURL)
 	switch sections {
 	case 0:
-		return errors.Reason("query %q is not even close to right", gsURL).Err()
+		return errors.Fmt("query %q is not even close to right", gsURL)
 	case 1:
-		return errors.Reason("query %q has a bucket but no builder, channel, or date", gsURL).Err()
+		return errors.Fmt("query %q has a bucket but no builder, channel, or date", gsURL)
 	case 2:
-		return errors.Reason("query %q has a bucket and a builder but no channel or date", gsURL).Err()
+		return errors.Fmt("query %q has a bucket and a builder but no channel or date", gsURL)
 	case 3:
-		return errors.Reason("query %q has a bucket, a builder, and a channel, but no date", gsURL).Err()
+		return errors.Fmt("query %q has a bucket, a builder, and a channel, but no date", gsURL)
 	case 4:
 		// Scan a day, list the buckets in there up to a limit of 40.
 		const scanLimit = 40
@@ -135,11 +135,11 @@ func (c *ethernetHookRun) innerRun(ctx context.Context, a subcommands.Applicatio
 
 	d, err := ethernethook.NewSingleTaskDownloader(c.bucket, c.prefix)
 	if err != nil {
-		return errors.Annotate(err, "initializing").Err()
+		return errors.Fmt("initializing: %w", err)
 	}
 
 	if err := d.ProcessTask(ctx, storageClient); err != nil {
-		return errors.Annotate(err, "finding paths").Err()
+		return errors.Fmt("finding paths: %w", err)
 	}
 
 	for _, value := range d.OutputArr {

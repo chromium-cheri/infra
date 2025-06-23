@@ -58,7 +58,7 @@ func TestParseOSVersion(t *testing.T) {
 		})
 
 		t.Run("error output should return false", func(t *ftt.Test) {
-			s.ReturnError = []error{errors.Reason("random Error").Err()}
+			s.ReturnError = []error{errors.New("random Error")}
 			os13OrLater, err := isMacOSVersionOrLater(ctx, "13")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, os13OrLater, should.Equal(false))

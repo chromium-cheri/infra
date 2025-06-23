@@ -58,25 +58,25 @@ func (c *parseStableVersionRun) Run(a subcommands.Application, args []string, en
 // innerRun executes internal logic of control.
 func (c *parseStableVersionRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	if c.targetFile == "" {
-		return errors.Reason("target file is not provided").Err()
+		return errors.New("target file is not provided")
 	}
 	target, err := readFile(c.targetFile)
 	if err != nil {
-		return errors.Annotate(err, "load target file").Err()
+		return errors.Fmt("load target file: %w", err)
 	}
 	targetData := generateMethods(target)
 	if c.compareFile != "" {
 		cmp, err := readFile(c.compareFile)
 		if err != nil {
-			return errors.Annotate(err, "load compare file").Err()
+			return errors.Fmt("load compare file: %w", err)
 		}
 		cmpData := generateMethods(cmp)
 		if len(cmpData) != len(targetData) {
-			return errors.Reason("protos has diff length").Err()
+			return errors.New("protos has diff length")
 		}
 		for i, v := range cmpData {
 			if v != targetData[i] {
-				return errors.Reason("record diff: %q!=%q", v, targetData[i]).Err()
+				return errors.Fmt("record diff: %q!=%q", v, targetData[i])
 			}
 		}
 		log.Println("Files are equal!")
@@ -90,12 +90,12 @@ func (c *parseStableVersionRun) innerRun(a subcommands.Application, args []strin
 func readFile(file string) (*lab_platform.StableVersions, error) {
 	jsonFile, err := os.Open(file)
 	if err != nil {
-		return nil, errors.Annotate(err, "read file").Err()
+		return nil, errors.Fmt("read file: %w", err)
 	}
 	defer jsonFile.Close()
 	scv := &lab_platform.StableVersions{}
 	if err := jsonpb.Unmarshal(jsonFile, scv); err != nil {
-		return nil, errors.Annotate(err, "read file").Err()
+		return nil, errors.Fmt("read file: %w", err)
 	}
 	log.Printf("Finished parsing %q!\n", file)
 	return scv, nil

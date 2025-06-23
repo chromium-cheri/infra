@@ -71,10 +71,10 @@ func (c *customProvisionRun) Run(a subcommands.Application, args []string, env s
 
 func (c *customProvisionRun) validateInput(args []string) error {
 	if len(args) == 0 {
-		return errors.Reason("Validate input: No target unit(s) specified").Err()
+		return errors.New("Validate input: No target unit(s) specified")
 	}
 	if c.osName != "" && c.osPath != "" {
-		return errors.Reason("Validate input: Both os name and os path are specified, you must specify only one of them at a time.").Err()
+		return errors.New("Validate input: Both os name and os path are specified, you must specify only one of them at a time.")
 	}
 	return nil
 }
@@ -83,11 +83,11 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 	ctx := cli.GetContext(a, c, env)
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "custom provision run").Err()
+		return errors.Fmt("custom provision run: %w", err)
 	}
 	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions)
 	if err != nil {
-		return errors.Annotate(err, "custom provision run").Err()
+		return errors.Fmt("custom provision run: %w", err)
 	}
 	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
@@ -98,10 +98,10 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 	ctx = metadata.NewOutgoingContext(ctx, md)
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	if err := c.validateInput(args); err != nil {
-		return errors.Annotate(err, "custom provision run").Err()
+		return errors.Fmt("custom provision run: %w", err)
 	}
 	// Admin session used to created common tag across created tasks.
 	if c.adminSession == "" {
@@ -118,7 +118,7 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 		unit = heuristics.NormalizeBotNameToDeviceName(unit)
 		deviceInfo, err := device.GetDeviceInfo(ctx, uc, unit)
 		if err != nil {
-			return errors.Annotate(err, "getting device info for hostname %s", unit).Err()
+			return errors.Fmt("getting device info for hostname %s: %w", unit, err)
 		}
 		pools := deviceInfo.Pools
 		if len(pools) == 0 {
@@ -126,7 +126,7 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 		}
 		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
 		if err != nil {
-			return errors.Annotate(err, "initializing Scheduke client").Err()
+			return errors.Fmt("initializing Scheduke client: %w", err)
 		}
 		url, _, err := buildbucket.CreateTask(
 			ctx,
@@ -153,7 +153,7 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 			"mallet",
 		)
 		if err != nil {
-			return errors.Annotate(err, "create provision task").Err()
+			return errors.Fmt("create provision task: %w", err)
 		}
 		fmt.Fprintf(a.GetOut(), "Created provision task for %s: %s\n", unit, url)
 	}
