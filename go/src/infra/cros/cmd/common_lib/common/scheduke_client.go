@@ -56,15 +56,15 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 	// Set up Gerrit client.
 	gc, err := SilentLoginHTTPClient(ctx, authOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: setting up Gerrit client").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: setting up Gerrit client: %w", err)
 	}
 	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: failed to fetch dm pools: %w", err)
 	}
 	blockedPools, err := GetPoolsFromURL(ctx, gc, BlockedPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch blocked pools").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: failed to fetch blocked pools: %w", err)
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -78,7 +78,7 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 	schedukeAuthOpts := withIDTokenAudience(baseURL, authOpts)
 	sc, err = SilentLoginHTTPClient(ctx, schedukeAuthOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: setting up Scheduke HTTP client").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: setting up Scheduke HTTP client: %w", err)
 	}
 
 	s := SchedukeClient{
@@ -93,7 +93,7 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 	// Ping Scheduke base URL to confirm IAM works; don't use exponential backoff
 	// here so that we return errors quickly to the end-user.
 	if _, err = s.makeRequest(http.MethodGet, s.baseURL, nil, false); err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: confirming Scheduke auth").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: confirming Scheduke auth: %w", err)
 	}
 
 	return &s, err
@@ -108,15 +108,15 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 	})
 	gc, err := SilentLoginHTTPClient(ctx, gerritAuthOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForLUCIExe: setting up Gerrit client").Err()
+		return nil, errors.Fmt("NewSchedukeClientForLUCIExe: setting up Gerrit client: %w", err)
 	}
 	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: failed to fetch dm pools: %w", err)
 	}
 	blockedPools, err := GetPoolsFromURL(ctx, gc, BlockedPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch blocked pools").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: failed to fetch blocked pools: %w", err)
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -132,7 +132,7 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 	})
 	sc, err := SilentLoginHTTPClient(ctx, schedukeAuthOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForLUCIExe: setting up Scheduke HTTP client").Err()
+		return nil, errors.Fmt("NewSchedukeClientForLUCIExe: setting up Scheduke HTTP client: %w", err)
 	}
 
 	return &SchedukeClient{
@@ -152,15 +152,15 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	gerritRPCOpts := luciauth.WithScopes(GerritAuthScopes...)
 	gc, err := GCPHTTPClient(ctx, gerritRPCOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: seeting up Gerrit client").Err()
+		return nil, errors.Fmt("NewSchedukeClientForGCP: seeting up Gerrit client: %w", err)
 	}
 	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: failed to fetch dm pools: %w", err)
 	}
 	blockedPools, err := GetPoolsFromURL(ctx, gc, BlockedPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch blocked pools").Err()
+		return nil, errors.Fmt("NewSchedukeClientForCLI: failed to fetch blocked pools: %w", err)
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -173,7 +173,7 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	schedukeRPCOpts := luciauth.WithIDTokenAudience(baseURL)
 	sc, err := GCPHTTPClient(ctx, schedukeRPCOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: setting up Scheduke HTTP client").Err()
+		return nil, errors.Fmt("NewSchedukeClientForGCP: setting up Scheduke HTTP client: %w", err)
 	}
 
 	return &SchedukeClient{
@@ -189,15 +189,15 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 func (s *SchedukeClient) parseSchedukeRequestResponse(response *http.Response) (*schedukeapi.CreateTaskStatesResponse, error) {
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
-		return nil, errors.Annotate(err, "parsing response").Err()
+		return nil, errors.Fmt("parsing response: %w", err)
 	}
 	if response.StatusCode != http.StatusOK {
-		return nil, errors.Reason("Scheduke server responsonse was not OK: %s", body).Err()
+		return nil, errors.Fmt("Scheduke server responsonse was not OK: %s", body)
 	}
 
 	result := &schedukeapi.CreateTaskStatesResponse{}
 	if err := proto.Unmarshal(body, result); err != nil {
-		return nil, errors.Annotate(err, "unmarshal response").Err()
+		return nil, errors.Fmt("unmarshal response: %w", err)
 	}
 	return result, nil
 
@@ -208,15 +208,15 @@ func (s *SchedukeClient) parseReadResponse(response *http.Response) (*schedukeap
 
 	body, err := io.ReadAll(response.Body)
 	if err != nil {
-		return nil, errors.Annotate(err, "parsing response").Err()
+		return nil, errors.Fmt("parsing response: %w", err)
 	}
 
 	if response.StatusCode != http.StatusOK {
-		return nil, errors.Reason("Scheduke server responsonse was not OK: %s", body).Err()
+		return nil, errors.Fmt("Scheduke server responsonse was not OK: %s", body)
 	}
 	result := &schedukeapi.ReadTaskStatesResponse{}
 	if err := proto.Unmarshal(body, result); err != nil {
-		return nil, errors.Annotate(err, "unmarshal response").Err()
+		return nil, errors.Fmt("unmarshal response: %w", err)
 	}
 	return result, nil
 }
@@ -238,16 +238,16 @@ func (s *SchedukeClient) ScheduleExecution(req *schedukeapi.KeyedTaskRequestEven
 
 	endpoint, err := url.JoinPath(s.baseURL, schedukeExecutionEndpoint)
 	if err != nil {
-		return nil, errors.Annotate(err, "url.joinpath").Err()
+		return nil, errors.Fmt("url.joinpath: %w", err)
 	}
 
 	data, err := protojson.Marshal(req)
 	if err != nil {
-		return nil, errors.Annotate(err, "marshal request").Err()
+		return nil, errors.Fmt("marshal request: %w", err)
 	}
 	response, err := s.makeRequest(http.MethodPost, endpoint, bytes.NewReader(data), true)
 	if err != nil {
-		return nil, errors.Annotate(err, "HttpPost").Err()
+		return nil, errors.Fmt("HttpPost: %w", err)
 	}
 	return s.parseSchedukeRequestResponse(response)
 }
@@ -257,7 +257,7 @@ func (s *SchedukeClient) ScheduleExecution(req *schedukeapi.KeyedTaskRequestEven
 func (s *SchedukeClient) makeRequest(method string, url string, body io.Reader, useBackoff bool) (*http.Response, error) {
 	req, err := http.NewRequest(method, url, body)
 	if err != nil {
-		return nil, errors.Annotate(err, "creating new HTTP request").Err()
+		return nil, errors.Fmt("creating new HTTP request: %w", err)
 	}
 
 	if method == http.MethodPost {
@@ -266,7 +266,7 @@ func (s *SchedukeClient) makeRequest(method string, url string, body io.Reader, 
 
 	r, err := sendHTTPRequestWithRetries(s.schedukeHTTPClient, req, useBackoff)
 	if err != nil {
-		return nil, errors.Annotate(err, "executing HTTP request").Err()
+		return nil, errors.Fmt("executing HTTP request: %w", err)
 	}
 	if r.StatusCode != 200 {
 		if r.StatusCode == 400 || r.StatusCode == 401 || r.StatusCode == 403 {
@@ -440,13 +440,13 @@ func (s *SchedukeClient) LeaseRequest(schedukeDims *schedukeapi.SwarmingDimensio
 func (s *SchedukeClient) ReadTaskStates(taskStateIDs []int64, users, deviceNames []string) (*schedukeapi.ReadTaskStatesResponse, error) {
 	readEndpoint, err := url.JoinPath(s.baseURL, schedukeGetExecutionEndpoint)
 	if err != nil {
-		return nil, errors.Annotate(err, "url.joinpath").Err()
+		return nil, errors.Fmt("url.joinpath: %w", err)
 	}
 
 	fullReadURL := fmt.Sprintf("%s?%s", readEndpoint, schedukeParams(taskStateIDs, users, deviceNames))
 	r, err := s.makeRequest(http.MethodGet, fullReadURL, nil, true)
 	if err != nil {
-		return nil, errors.Annotate(err, "executing HTTP request").Err()
+		return nil, errors.Fmt("executing HTTP request: %w", err)
 	}
 	return s.parseReadResponse(r)
 }
@@ -456,13 +456,13 @@ func (s *SchedukeClient) ReadTaskStates(taskStateIDs []int64, users, deviceNames
 func (s *SchedukeClient) CancelTasks(taskStateIDs []int64, users, deviceNames []string) error {
 	cancelEndpoint, err := url.JoinPath(s.baseURL, schedukeCancelExecutionEndpoint)
 	if err != nil {
-		return errors.Annotate(err, "url.joinpath").Err()
+		return errors.Fmt("url.joinpath: %w", err)
 	}
 
 	fullCancelURL := fmt.Sprintf("%s?%s", cancelEndpoint, schedukeParams(taskStateIDs, users, deviceNames))
 	_, err = s.makeRequest(http.MethodPost, fullCancelURL, nil, true)
 	if err != nil {
-		return errors.Annotate(err, "executing HTTP request").Err()
+		return errors.Fmt("executing HTTP request: %w", err)
 	}
 	return nil
 }
