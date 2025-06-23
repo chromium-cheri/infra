@@ -218,7 +218,7 @@ func buildResultReportingArgs(logger *log.Logger, metadata *api.ExecutionMetadat
 				cmd = append(cmd, "--invocation-data", fmt.Sprintf("invocation-property=run_target:%s_%s", board, model))
 			}
 		}
-
+		logger.Printf("******ARGS *******: %v", args)
 		// Also allow the flag to be passed in directly through the args.
 		for k, vals := range args {
 			if k == "invocation-data" {
@@ -250,6 +250,7 @@ func buildResultReportingArgs(logger *log.Logger, metadata *api.ExecutionMetadat
 		cmd = append(cmd, "--invocation-data", "android-build-environment=prod")
 	}
 
+	logger.Printf("******COMMAND ARGS *******: %v", cmd)
 	return cmd
 }
 
