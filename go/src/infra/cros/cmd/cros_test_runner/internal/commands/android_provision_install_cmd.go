@@ -92,7 +92,7 @@ func (cmd *AndroidProvisionInstallCmd) UpdateStateKeeper(
 		return fmt.Errorf("stateKeeper '%T' is not supported by cmd type %s", sk, cmd.GetCommandType())
 	}
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil

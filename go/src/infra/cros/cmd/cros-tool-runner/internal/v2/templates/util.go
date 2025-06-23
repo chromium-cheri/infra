@@ -122,11 +122,11 @@ func (*templateUtils) endpointToAddress(endpoint *labApi.IpEndpoint) string {
 func (*templateUtils) writeToFile(file string, content proto.Message) error {
 	f, err := os.Create(file)
 	if err != nil {
-		return errors.Annotate(err, "fail to create file %v", file).Err()
+		return errors.Fmt("fail to create file %v: %w", file, err)
 	}
 	m := jsonpb.Marshaler{}
 	if err := m.Marshal(f, content); err != nil {
-		return errors.Annotate(err, "fail to marshal request to file %v", file).Err()
+		return errors.Fmt("fail to marshal request to file %v: %w", file, err)
 	}
 	return nil
 }

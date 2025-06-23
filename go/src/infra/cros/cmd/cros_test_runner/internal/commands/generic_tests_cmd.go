@@ -48,7 +48,7 @@ func (cmd *GenericTestsCmd) Instantiate(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error while instantiating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error while instantiating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -81,7 +81,7 @@ func (cmd *GenericTestsCmd) ExtractDependencies(ctx context.Context,
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -101,7 +101,7 @@ func (cmd *GenericTestsCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -140,7 +140,7 @@ func (cmd *GenericTestsCmd) updateHwTestStateKeeper(
 		sk.TestResponses = cmd.TestResponses
 		rdbTestResult, err := constructTestResultFromStateKeeper(ctx, sk)
 		if err != nil {
-			return errors.Annotate(err, "Cmd %q failed to construct update: TestResultForRdb", cmd.GetCommandType()).Err()
+			return errors.Fmt("Cmd %q failed to construct update: TestResultForRdb: %w", cmd.GetCommandType(), err)
 		}
 		sk.TestResultForRdb = rdbTestResult
 		if err := sk.Injectables.Set(taskIdentifier.GetRPCResponse("rdbTestResult"), sk.TestResultForRdb); err != nil {

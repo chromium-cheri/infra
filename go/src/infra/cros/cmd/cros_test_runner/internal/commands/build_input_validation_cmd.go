@@ -42,7 +42,7 @@ func (cmd *BuildInputValidationCmd) ExtractDependencies(ctx context.Context, ski
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -76,19 +76,19 @@ func (cmd *BuildInputValidationCmd) unwrappedExecute(ctx context.Context) error 
 			cftReq := step.Log("CftTestRequest")
 			marsh := jsonpb.Marshaler{Indent: "  "}
 			if err = marsh.Marshal(cftReq, cmd.CftTestRequest); err != nil {
-				err = errors.Annotate(err, "failed to marshal proto").Err()
+				err = errors.Fmt("failed to marshal proto: %w", err)
 				return err
 			}
 			translatedReq := step.Log("Translated CrosTestRunnerRequest")
 			if err = marsh.Marshal(translatedReq, cmd.CrosTestRunnerRequest); err != nil {
-				err = errors.Annotate(err, "failed to marshal proto").Err()
+				err = errors.Fmt("failed to marshal proto: %w", err)
 				return err
 			}
 		} else {
 			req := step.Log("request")
 			marsh := jsonpb.Marshaler{Indent: "  "}
 			if err = marsh.Marshal(req, cmd.CrosTestRunnerRequest); err != nil {
-				err = errors.Annotate(err, "failed to marshal proto").Err()
+				err = errors.Fmt("failed to marshal proto: %w", err)
 			}
 		}
 
@@ -98,7 +98,7 @@ func (cmd *BuildInputValidationCmd) unwrappedExecute(ctx context.Context) error 
 	req := step.Log("request")
 	marsh := jsonpb.Marshaler{Indent: "  "}
 	if err = marsh.Marshal(req, cmd.CftTestRequest); err != nil {
-		err = errors.Annotate(err, "failed to marshal proto").Err()
+		err = errors.Fmt("failed to marshal proto: %w", err)
 	}
 
 	// TODO (azrahman): add inputs validations steps here.

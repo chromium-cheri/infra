@@ -50,7 +50,7 @@ func (cmd *GenericProvisionCmd) Instantiate(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error while instantiating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error while instantiating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -78,7 +78,7 @@ func (cmd *GenericProvisionCmd) instantiateWithHwTestStateKeeper(
 		}
 		anyMetadata, err := anypb.New(metadata)
 		if err != nil {
-			return errors.Annotate(err, "error during creating generic provision metadata: ").Err()
+			return errors.Fmt("error during creating generic provision metadata: : %w", err)
 		}
 		cmd.ProvisionRequest.InstallRequest.Metadata = anyMetadata
 	}
@@ -99,7 +99,7 @@ func (cmd *GenericProvisionCmd) ExtractDependencies(ctx context.Context,
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -119,7 +119,7 @@ func (cmd *GenericProvisionCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
