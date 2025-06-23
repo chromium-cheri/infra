@@ -184,7 +184,7 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 
 	// Check and start deploy tasks for required Labstations.
@@ -205,7 +205,7 @@ func (c *updateLabstation) innerRun(a subcommands.Application, args []string, en
 				realBuilderName := buildbucket.BuilderNamePerHive(utils.DeploymentBuilderName, deployBuilderHive)
 				adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
 				if err != nil {
-					return errors.Annotate(err, "creating Scheduke client").Err()
+					return errors.Fmt("creating Scheduke client: %w", err)
 				}
 
 				_, _, err = buildbucket.CreateTask(

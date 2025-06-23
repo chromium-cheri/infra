@@ -126,7 +126,7 @@ func (c *managePasitHostCmd) run(a subcommands.Application, args []string, env s
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Annotate(err, "not a dut").Err()
+		return errors.Fmt("not a dut: %w", err)
 	}
 	if c.commonFlags.Verbose() {
 		fmt.Println("New PASIT host: ", c.hostObj)
@@ -161,7 +161,7 @@ func (c *managePasitHostCmd) getNamespace() (string, error) {
 func (c *managePasitHostCmd) cleanAndValidateFlags() error {
 	c.dutName = strings.TrimSpace(c.dutName)
 	if len(c.dutName) == 0 {
-		return errors.Reason(errDUTMissing).Err()
+		return errors.New(errDUTMissing)
 	}
 
 	// If deleting, set host to nil and return.
@@ -178,20 +178,20 @@ func (c *managePasitHostCmd) cleanAndValidateFlags() error {
 	// If no hostObj defined, then we need to load from file.
 	if c.hostObj == nil {
 		if c.hostFile == "" {
-			return errors.Reason(errFileMissing).Err()
+			return errors.New(errFileMissing)
 		}
 
 		c.hostObj = &labapi.PasitHost{}
 		if strings.HasSuffix(c.hostFile, ".json") {
 			if err := utils.ParseJSONFile(c.hostFile, c.hostObj); err != nil {
-				return errors.Annotate(err, "json parse error").Err()
+				return errors.Fmt("json parse error: %w", err)
 			}
 		} else if strings.HasSuffix(c.hostFile, ".textproto") {
 			if err := utils.ParseTextprotoFile(c.hostFile, c.hostObj); err != nil {
-				return errors.Annotate(err, "textproto parse error").Err()
+				return errors.Fmt("textproto parse error: %w", err)
 			}
 		} else {
-			return errors.Reason("unknown topology file format: %q", c.hostFile).Err()
+			return errors.Fmt("unknown topology file format: %q", c.hostFile)
 		}
 	}
 	return c.validateNewHost()
@@ -210,10 +210,10 @@ func (c *managePasitHostCmd) validateNewHost() error {
 	}
 
 	if len(c.hostObj.GetDevices()) < 2 {
-		return errors.Reason(errNoDevices).Err()
+		return errors.New(errNoDevices)
 	}
 	if len(c.hostObj.GetConnections()) < 1 {
-		return errors.Reason(errNoConnections).Err()
+		return errors.New(errNoConnections)
 	}
 
 	// Verify that all devices have IDs.
@@ -231,7 +231,7 @@ func (c *managePasitHostCmd) validateNewHost() error {
 func (c *managePasitHostCmd) validateHostID() error {
 	for _, h := range c.hostObj.GetDevices() {
 		if h.GetId() == c.dutName && h.Type != labapi.PasitHost_Device_DUT {
-			return errors.Reason(errInvalidHost).Err()
+			return errors.New(errInvalidHost)
 		}
 	}
 	for _, h := range c.hostObj.GetDevices() {
@@ -239,7 +239,7 @@ func (c *managePasitHostCmd) validateHostID() error {
 			return nil
 		}
 	}
-	return errors.Reason(errDUTNotInHost).Err()
+	return errors.New(errDUTNotInHost)
 }
 
 // getIDs gets all device IDs in the host topology and ensures there are no empty entries or duplicates.
@@ -249,11 +249,11 @@ func (c *managePasitHostCmd) getIDs() (map[string]bool, error) {
 		id := d.GetId()
 		if id == "" {
 			fmt.Println("Missing ID: ", d)
-			return nil, errors.Reason(errIDMissing).Err()
+			return nil, errors.New(errIDMissing)
 		}
 		if ids[id] {
 			fmt.Println("Duplicate ID: ", id)
-			return nil, errors.Reason(errDuplicateID).Err()
+			return nil, errors.New(errDuplicateID)
 		}
 		ids[id] = true
 	}
@@ -265,23 +265,23 @@ func (c *managePasitHostCmd) checkIDsExists(ids map[string]bool) error {
 	for _, c := range c.hostObj.GetConnections() {
 		if c.GetParentId() == "" {
 			fmt.Println("Missing parent ID: ", c)
-			return errors.Reason(errMissingParent).Err()
+			return errors.New(errMissingParent)
 		}
 		if c.GetChildId() == "" {
 			fmt.Println("Missing child ID: ", c)
-			return errors.Reason(errMissingChild).Err()
+			return errors.New(errMissingChild)
 		}
 		if strings.EqualFold(c.GetParentId(), c.GetChildId()) {
 			fmt.Println("Child and parent IDs equal: ", c)
-			return errors.Reason(errChildEqualsParent).Err()
+			return errors.New(errChildEqualsParent)
 		}
 		if !ids[c.GetParentId()] {
 			fmt.Println("Unknown ID: ", c.GetParentId())
-			return errors.Reason(errMissingDevice).Err()
+			return errors.New(errMissingDevice)
 		}
 		if !ids[c.GetChildId()] {
 			fmt.Println("Unknown ID: ", c.GetChildId())
-			return errors.Reason(errMissingDevice).Err()
+			return errors.New(errMissingDevice)
 		}
 	}
 	return nil

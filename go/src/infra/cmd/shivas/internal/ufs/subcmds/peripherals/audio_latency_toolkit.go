@@ -108,7 +108,7 @@ func (c *manageAudioLatencyToolkitCmd) run(a subcommands.Application, args []str
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Annotate(err, "not a dut").Err()
+		return errors.Fmt("not a dut: %w", err)
 	}
 
 	newAudioLatencyToolkit, err := c.runAudioLatencyToolkitAction()
@@ -134,7 +134,7 @@ func (c *manageAudioLatencyToolkitCmd) runAudioLatencyToolkitAction() (*lab.Audi
 	case actionDelete:
 		return nil, nil
 	default:
-		return nil, errors.Reason("unknown action: %d", c.mode).Err()
+		return nil, errors.Fmt("unknown action: %d", c.mode)
 	}
 }
 

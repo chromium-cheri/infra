@@ -111,7 +111,7 @@ func (c *verifyBotStatusRun) innerRun(a subcommands.Application, args []string, 
 		fmt.Println("\nQuerying ", swarmingService)
 		swarmingClient, err := sw.NewClient(hc, fmt.Sprintf("https://%s/", swarmingService))
 		if err != nil {
-			return errors.Annotate(err, "failed to create swarming client").Err()
+			return errors.Fmt("failed to create swarming client: %w", err)
 		}
 		// Only query golo bots
 		dims := []*swarmingAPI.SwarmingRpcsStringPair{

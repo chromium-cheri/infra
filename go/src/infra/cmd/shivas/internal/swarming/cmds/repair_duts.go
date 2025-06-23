@@ -67,7 +67,7 @@ func (c *repairDuts) Run(a subcommands.Application, args []string, env subcomman
 
 func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
 	if len(args) == 0 {
-		return errors.Reason("at least one hostname has to be provided").Err()
+		return errors.New("at least one hostname has to be provided")
 	}
 	ctx := cli.GetContext(a, c, env)
 	ns, err := getNamespace(&c.envFlags)
@@ -91,7 +91,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	})
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, dutName := range args {

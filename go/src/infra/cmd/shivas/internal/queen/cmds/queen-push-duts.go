@@ -53,7 +53,7 @@ type pushDutsRun struct {
 
 func (c *pushDutsRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		cmdlib.PrintError(a, errors.Annotate(err, "queen-push-duts").Err())
+		cmdlib.PrintError(a, errors.Fmt("queen-push-duts: %w", err))
 		return 1
 	}
 	return 0
