@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb06d94_b2a5efe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T21:01:01Z",
+      "side": 1,
+      "message": "LGTM % question",
+      "revId": "ff96aefc217643b9267bbbfcf14e89fec905ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b8922e_c649e84c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cellular_execs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-23T21:01:01Z",
+      "side": 1,
+      "message": "why not `WrapIf` here? do we use `Fmt` when error is not nil and `WrapIf` when it can be a nil?",
+      "range": {
+        "startLine": 521,
+        "startChar": 14,
+        "endLine": 521,
+        "endChar": 17
+      },
+      "revId": "ff96aefc217643b9267bbbfcf14e89fec905ba7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
