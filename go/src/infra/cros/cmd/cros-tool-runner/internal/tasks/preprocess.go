@@ -72,22 +72,22 @@ func (c *preProcessCmd) Run(a subcommands.Application, args []string, env subcom
 func (c *preProcessCmd) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) (*api.CrosToolRunnerPreTestResponse, error) {
 	ctx, err := useSystemAuth(ctx, &c.authFlags)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read system auth").Err()
+		return nil, errors.Fmt("inner run: read system auth: %w", err)
 	}
 	req, err := readPreProcessRequest(c.inputPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read pre-process request").Err()
+		return nil, errors.Fmt("inner run: failed to read pre-process request: %w", err)
 	}
 
 	cm, err := readContainersMetadata(c.imagesPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read containter metadata").Err()
+		return nil, errors.Fmt("inner run: failed to read containter metadata: %w", err)
 	}
 	lookupKey := req.ContainerMetadataKey
 
 	preProcessContainer, err := findContainer(cm, lookupKey, preprocess.PreProcessName)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to find container").Err()
+		return nil, errors.Fmt("inner run: failed to find container: %w", err)
 	}
 	result, err := preprocess.Run(ctx, req, preProcessContainer, c.dockerKeyFile)
 	return result, errors.WrapIf(err, "inner run: failed to find tests")
@@ -98,7 +98,7 @@ func readPreProcessRequest(p string) (*api.CrosToolRunnerPreTestRequest, error) 
 	in := &api.CrosToolRunnerPreTestRequest{}
 	r, err := os.Open(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read pre-process request %q", p).Err()
+		return nil, errors.Fmt("inner run: read pre-process request %q: %w", p, err)
 	}
 
 	umrsh := common.JsonPbUnmarshaler()
@@ -112,19 +112,19 @@ func savePreProcessOutput(out *api.CrosToolRunnerPreTestResponse, outputPath str
 		dir := filepath.Dir(outputPath)
 		// Create the directory if it doesn't exist.
 		if err := os.MkdirAll(dir, 0777); err != nil {
-			return errors.Annotate(err, "save pre-process output: failed to create directory while saving output").Err()
+			return errors.Fmt("save pre-process output: failed to create directory while saving output: %w", err)
 		}
 		f, err := os.Create(outputPath)
 		if err != nil {
-			return errors.Annotate(err, "save pre-process output: failed to create file while saving output").Err()
+			return errors.Fmt("save pre-process output: failed to create file while saving output: %w", err)
 		}
 		defer f.Close()
 		marshaler := jsonpb.Marshaler{}
 		if err := marshaler.Marshal(f, out); err != nil {
-			return errors.Annotate(err, "save pre-process output: failed to marshal result while saving output").Err()
+			return errors.Fmt("save pre-process output: failed to marshal result while saving output: %w", err)
 		}
 		if err := f.Close(); err != nil {
-			return errors.Annotate(err, "save pre-process output: failed to close file while saving output").Err()
+			return errors.Fmt("save pre-process output: failed to close file while saving output: %w", err)
 		}
 	}
 	return nil

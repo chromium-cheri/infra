@@ -27,7 +27,7 @@ func CreateNetwork(ctx context.Context, name string) error {
 	common.PrintToLog(fmt.Sprintf("Create network %q", name), stdout, stderr)
 	if err != nil {
 		log.Printf("create network %q failed with error: %s", name, err)
-		return errors.Annotate(err, "Create network %q", name).Err()
+		return errors.Fmt("Create network %q: %w", name, err)
 	}
 	log.Printf("create network %q: done.", name)
 	return nil
@@ -39,7 +39,7 @@ func RemoveNetwork(ctx context.Context, name string) error {
 	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, time.Minute, true)
 	common.PrintToLog(fmt.Sprintf("remove network %q", name), stdout, stderr)
 	if err != nil {
-		return errors.Annotate(err, "remove network %q", name).Err()
+		return errors.Fmt("remove network %q: %w", name, err)
 	}
 	log.Printf("remove network %q: done.", name)
 	return nil

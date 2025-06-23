@@ -85,22 +85,22 @@ func (c *runTestFinderCmd) Run(a subcommands.Application, args []string, env sub
 func (c *runTestFinderCmd) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) (*api.CrosToolRunnerTestFinderResponse, error) {
 	ctx, err := useSystemAuth(ctx, &c.authFlags)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read system auth").Err()
+		return nil, errors.Fmt("inner run: read system auth: %w", err)
 	}
 	req, err := readTestFinderRequest(c.inputPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read test finder request").Err()
+		return nil, errors.Fmt("inner run: failed to read test finder request: %w", err)
 	}
 
 	cm, err := readContainersMetadata(c.imagesPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read containter metadata").Err()
+		return nil, errors.Fmt("inner run: failed to read containter metadata: %w", err)
 	}
 	lookupKey := req.ContainerMetadataKey
 
 	crosTestFinderContainer, err := findContainer(cm, lookupKey, testfinder.CrosTestFinderName)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to find container").Err()
+		return nil, errors.Fmt("inner run: failed to find container: %w", err)
 	}
 	result, err := testfinder.Run(ctx, req, crosTestFinderContainer, c.dockerKeyFile)
 	return result, errors.WrapIf(err, "inner run: failed to find tests")
@@ -111,7 +111,7 @@ func readTestFinderRequest(p string) (*api.CrosToolRunnerTestFinderRequest, erro
 	in := &api.CrosToolRunnerTestFinderRequest{}
 	r, err := os.Open(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read test finder request %q", p).Err()
+		return nil, errors.Fmt("inner run: read test finder request %q: %w", p, err)
 	}
 
 	umrsh := common.JsonPbUnmarshaler()
@@ -125,19 +125,19 @@ func saveTestFinderOutput(out *api.CrosToolRunnerTestFinderResponse, outputPath 
 		dir := filepath.Dir(outputPath)
 		// Create the directory if it doesn't exist.
 		if err := os.MkdirAll(dir, 0777); err != nil {
-			return errors.Annotate(err, "save test finder output: failed to create directory while saving output").Err()
+			return errors.Fmt("save test finder output: failed to create directory while saving output: %w", err)
 		}
 		f, err := os.Create(outputPath)
 		if err != nil {
-			return errors.Annotate(err, "save test finder output: failed to create file while saving output").Err()
+			return errors.Fmt("save test finder output: failed to create file while saving output: %w", err)
 		}
 		defer f.Close()
 		marshaler := jsonpb.Marshaler{}
 		if err := marshaler.Marshal(f, out); err != nil {
-			return errors.Annotate(err, "save test finder output: failed to marshal result while saving output").Err()
+			return errors.Fmt("save test finder output: failed to marshal result while saving output: %w", err)
 		}
 		if err := f.Close(); err != nil {
-			return errors.Annotate(err, "save test finder output: failed to close file while saving output").Err()
+			return errors.Fmt("save test finder output: failed to close file while saving output: %w", err)
 		}
 	}
 	return nil

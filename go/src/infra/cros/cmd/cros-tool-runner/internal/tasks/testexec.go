@@ -94,11 +94,11 @@ func (c *runTestCmd) Run(a subcommands.Application, args []string, env subcomman
 func (c *runTestCmd) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) (*api.CrosToolRunnerTestResponse, error) {
 	ctx, err := useSystemAuth(ctx, &c.authFlags)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read system auth").Err()
+		return nil, errors.Fmt("inner run: read system auth: %w", err)
 	}
 	req, err := readTestRequest(c.inputPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read test request").Err()
+		return nil, errors.Fmt("inner run: failed to read test request: %w", err)
 	}
 
 	device := req.GetPrimaryDut()
@@ -108,17 +108,17 @@ func (c *runTestCmd) innerRun(ctx context.Context, a subcommands.Application, ar
 
 	cm, err := readContainersMetadata(c.imagesPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read containter metadata").Err()
+		return nil, errors.Fmt("inner run: failed to read containter metadata: %w", err)
 	}
 	lookupKey := device.ContainerMetadataKey
 
 	crosTestContainer, err := findContainer(cm, lookupKey, "cros-test")
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to find container").Err()
+		return nil, errors.Fmt("inner run: failed to find container: %w", err)
 	}
 	crosDUTContainer, err := findContainer(cm, lookupKey, "cros-dut")
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to find container").Err()
+		return nil, errors.Fmt("inner run: failed to find container: %w", err)
 	}
 	result, err := testexec.Run(ctx, req, crosTestContainer, crosDUTContainer, c.dockerKeyFile)
 	return result, errors.WrapIf(err, "inner run: failed to run tests")
@@ -129,7 +129,7 @@ func readTestRequest(p string) (*api.CrosToolRunnerTestRequest, error) {
 	in := &api.CrosToolRunnerTestRequest{}
 	r, err := os.Open(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read test request %q", p).Err()
+		return nil, errors.Fmt("inner run: read test request %q: %w", p, err)
 	}
 
 	umrsh := common.JsonPbUnmarshaler()
@@ -143,19 +143,19 @@ func saveTestOutput(out *api.CrosToolRunnerTestResponse, outputPath string) erro
 		dir := filepath.Dir(outputPath)
 		// Create the directory if it doesn't exist.
 		if err := os.MkdirAll(dir, 0777); err != nil {
-			return errors.Annotate(err, "save test output: failed to create directory while saving output").Err()
+			return errors.Fmt("save test output: failed to create directory while saving output: %w", err)
 		}
 		f, err := os.Create(outputPath)
 		if err != nil {
-			return errors.Annotate(err, "save test output: failed to create file while saving output").Err()
+			return errors.Fmt("save test output: failed to create file while saving output: %w", err)
 		}
 		defer f.Close()
 		marshaler := jsonpb.Marshaler{}
 		if err := marshaler.Marshal(f, out); err != nil {
-			return errors.Annotate(err, "save test output: failed to marshal result while saving output").Err()
+			return errors.Fmt("save test output: failed to marshal result while saving output: %w", err)
 		}
 		if err := f.Close(); err != nil {
-			return errors.Annotate(err, "save test output: failed to close file while saving output").Err()
+			return errors.Fmt("save test output: failed to close file while saving output: %w", err)
 		}
 	}
 	return nil

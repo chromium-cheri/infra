@@ -69,7 +69,7 @@ func Poll(ctx context.Context, f func(context.Context) error, opts *PollOptions)
 
 		if e, ok := err.(*pollBreak); ok {
 			if ctx.Err() != nil && lastErr != nil {
-				return errors.Annotate(lastErr, "%s; last error follows", e.err).Err()
+				return errors.Fmt("%s; last error follows: %w", e.err, lastErr)
 			}
 			return e.err
 		}
@@ -86,7 +86,7 @@ func Poll(ctx context.Context, f func(context.Context) error, opts *PollOptions)
 		case <-time.After(interval):
 		case <-ctx.Done():
 			if lastErr != nil {
-				return errors.Annotate(lastErr, "%s; last error follows", ctx.Err()).Err()
+				return errors.Fmt("%s; last error follows: %w", ctx.Err(), lastErr)
 			}
 			return ctx.Err()
 		}

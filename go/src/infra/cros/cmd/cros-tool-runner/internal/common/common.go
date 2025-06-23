@@ -137,7 +137,7 @@ func FindFile(fileName string, rootDir string) (string, error) {
 		return filePath, nil
 	}
 
-	return "", errors.Reason(fmt.Sprintf("file '%s' not found!", fileName)).Err()
+	return "", errors.New(fmt.Sprintf("file '%s' not found!", fileName))
 }
 
 // JsonPbUnMarshaler returns the unmarshaler which should be used across CTR.

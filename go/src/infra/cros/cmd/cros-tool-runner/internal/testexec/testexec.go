@@ -33,12 +33,12 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 	const networkName = "host"
 
 	if req.PrimaryDut == nil {
-		return nil, errors.Reason("run test: primary DUT is not specified").Err()
+		return nil, errors.New("run test: primary DUT is not specified")
 	}
 
 	artifactDir, err := filepath.Abs(req.ArtifactDir)
 	if err != nil {
-		return nil, errors.Annotate(err, "run test: failed to resolve artifact directory %v", req.ArtifactDir).Err()
+		return nil, errors.Fmt("run test: failed to resolve artifact directory %v: %w", req.ArtifactDir, err)
 	}
 	// All non-test harness artifacts will be in <artifact_dir>/cros-test/cros-test.
 	crosTestDir := path.Join(artifactDir, "cros-test", "cros-test")
@@ -53,11 +53,11 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 
 	// Setting up directories.
 	if err := os.MkdirAll(crosTestDir, 0755); err != nil {
-		return nil, errors.Annotate(err, "run test: failed to create directory %s", crosTestDir).Err()
+		return nil, errors.Fmt("run test: failed to create directory %s: %w", crosTestDir, err)
 	}
 	log.Printf("Run test: created the cros-test directory %s", crosTestDir)
 	if err := os.MkdirAll(resultDir, 0755); err != nil {
-		return nil, errors.Annotate(err, "run test: failed to create directory %s", resultDir).Err()
+		return nil, errors.Fmt("run test: failed to create directory %s: %w", resultDir, err)
 	}
 	log.Printf("Run test: created the test artifact directory %s", resultDir)
 
@@ -83,7 +83,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 
 	dutServices, err := services.CreateDutServicesForHostNetwork(ctx, crosDUTContainer, duts, crosDUTDir, tokenFile)
 	if err != nil {
-		return nil, errors.Annotate(err, "run test: failed to start DUT servers").Err()
+		return nil, errors.Fmt("run test: failed to start DUT servers: %w", err)
 	}
 	defer func() {
 		for _, d := range dutServices {
@@ -97,7 +97,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 	// Create and run LibsServer.
 	libsServer, err := libsserver.New(log.Default(), crosLibsDir, tokenFile, req)
 	if err != nil {
-		return nil, errors.Annotate(err, "could not start libsserver").Err()
+		return nil, errors.Fmt("could not start libsserver: %w", err)
 	}
 	wg := new(sync.WaitGroup)
 	wg.Add(1)
@@ -121,7 +121,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 		Metadata:   req.GetMetadata(),
 	}
 	if err := writeTestInput(inputFileName, testReq); err != nil {
-		return nil, errors.Annotate(err, "run test: failed to create input file %s", inputFileName).Err()
+		return nil, errors.Fmt("run test: failed to create input file %s: %w", inputFileName, err)
 	}
 	if err = services.RunTestCLI(ctx, crosTestContainer, networkName, inputFileName, crosTestDir, resultDir, tokenFile); err != nil {
 		// Do not raise the err, as we want to still check for a results.json
@@ -131,11 +131,11 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 	common.AddContentsToLog(services.InputFileName, crosTestDir, "Reading cros-test input file.")
 	resultFileName := path.Join(crosTestDir, "result.json")
 	if _, err := os.Stat(resultFileName); os.IsNotExist(err) {
-		return nil, errors.Reason("run test: result not found").Err()
+		return nil, errors.New("run test: result not found")
 	}
 	out, err := readTestOutput(resultFileName)
 	if err != nil {
-		return nil, errors.Annotate(err, "run test: failed to read test output").Err()
+		return nil, errors.Fmt("run test: failed to read test output: %w", err)
 	}
 
 	return prepareTestResponse(resultDir, out.TestCaseResults)
@@ -145,11 +145,11 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestRequest, crosTestContai
 func writeTestInput(file string, req *api.CrosTestRequest) error {
 	f, err := os.Create(file)
 	if err != nil {
-		return errors.Annotate(err, "fail to create file %v", file).Err()
+		return errors.Fmt("fail to create file %v: %w", file, err)
 	}
 	m := jsonpb.Marshaler{}
 	if err := m.Marshal(f, req); err != nil {
-		return errors.Annotate(err, "fail to marshal request to file %v", file).Err()
+		return errors.Fmt("fail to marshal request to file %v: %w", file, err)
 	}
 	return nil
 }
@@ -158,7 +158,7 @@ func writeTestInput(file string, req *api.CrosTestRequest) error {
 func readTestOutput(filePath string) (*api.CrosTestResponse, error) {
 	r, err := os.Open(filePath)
 	if err != nil {
-		return nil, errors.Annotate(err, "read output").Err()
+		return nil, errors.Fmt("read output: %w", err)
 	}
 	out := &api.CrosTestResponse{}
 

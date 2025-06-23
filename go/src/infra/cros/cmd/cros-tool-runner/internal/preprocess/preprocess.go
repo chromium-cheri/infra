@@ -33,7 +33,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPreTestRequest, preProcessC
 
 	artifactDir, err := filepath.Abs(req.ArtifactDir)
 	if err != nil {
-		return nil, errors.Annotate(err, "prepare to run preprocess: failed to resolve artifact directory %v", req.ArtifactDir).Err()
+		return nil, errors.Fmt("prepare to run preprocess: failed to resolve artifact directory %v: %w", req.ArtifactDir, err)
 	}
 	// All artifacts will be in <artifact_dir>/pre-process.
 	preProcessDir := path.Join(artifactDir, PreProcessName)
@@ -42,25 +42,25 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPreTestRequest, preProcessC
 
 	// Setting up directories.
 	if err := os.MkdirAll(preProcessDir, 0755); err != nil {
-		return nil, errors.Annotate(err, "prepare to run preprocess: failed to create directory %s", preProcessDir).Err()
+		return nil, errors.Fmt("prepare to run preprocess: failed to create directory %s: %w", preProcessDir, err)
 	}
 	log.Printf("Run test: created the %s directory %s", PreProcessName, preProcessDir)
 
 	testReq := req.GetRequest()
 	if err := writePreProcessInput(inputFileName, testReq); err != nil {
-		return nil, errors.Annotate(err, "prepare to run preprocess: failed to create input file %s", inputFileName).Err()
+		return nil, errors.Fmt("prepare to run preprocess: failed to create input file %s: %w", inputFileName, err)
 	}
 	if err = services.RunPreProcessCLI(ctx, preProcessContainer, networkName, preProcessDir, tokenFile); err != nil {
-		return nil, errors.Annotate(err, "run preprocess: failed to run %s CLI", PreProcessName).Err()
+		return nil, errors.Fmt("run preprocess: failed to run %s CLI: %w", PreProcessName, err)
 	}
 
 	resultFileName := path.Join(preProcessDir, "result.json")
 	if _, err := os.Stat(resultFileName); os.IsNotExist(err) {
-		return nil, errors.Reason("process preprocess result: result not found").Err()
+		return nil, errors.New("process preprocess result: result not found")
 	}
 	outp, err := readPreProcessInput(resultFileName)
 	if err != nil {
-		return nil, errors.Annotate(err, "process preprocess result: failed to read preprocess output").Err()
+		return nil, errors.Fmt("process preprocess result: failed to read preprocess output: %w", err)
 	}
 
 	return &api.CrosToolRunnerPreTestResponse{
@@ -72,11 +72,11 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPreTestRequest, preProcessC
 func writePreProcessInput(file string, req *api.FilterFlakyRequest) error {
 	f, err := os.Create(file)
 	if err != nil {
-		return errors.Annotate(err, "fail to create file %v", file).Err()
+		return errors.Fmt("fail to create file %v: %w", file, err)
 	}
 	m := jsonpb.Marshaler{}
 	if err := m.Marshal(f, req); err != nil {
-		return errors.Annotate(err, "fail to marshal request to file %v", file).Err()
+		return errors.Fmt("fail to marshal request to file %v: %w", file, err)
 	}
 	return nil
 }
@@ -85,7 +85,7 @@ func writePreProcessInput(file string, req *api.FilterFlakyRequest) error {
 func readPreProcessInput(filePath string) (*api.FilterFlakyResponse, error) {
 	r, err := os.Open(filePath)
 	if err != nil {
-		return nil, errors.Annotate(err, "read output").Err()
+		return nil, errors.Fmt("read output: %w", err)
 	}
 	out := &api.FilterFlakyResponse{}
 

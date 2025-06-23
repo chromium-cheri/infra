@@ -34,7 +34,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestFinderRequest, crosTest
 
 	artifactDir, err := filepath.Abs(req.ArtifactDir)
 	if err != nil {
-		return nil, errors.Annotate(err, "prepare to run test finder: failed to resolve artifact directory %v", req.ArtifactDir).Err()
+		return nil, errors.Fmt("prepare to run test finder: failed to resolve artifact directory %v: %w", req.ArtifactDir, err)
 	}
 	// All artifacts will be in <artifact_dir>/cros-test-finder.
 	crosTestFinderDir := path.Join(artifactDir, CrosTestFinderName)
@@ -43,28 +43,28 @@ func Run(ctx context.Context, req *api.CrosToolRunnerTestFinderRequest, crosTest
 
 	// Setting up directories.
 	if err := os.MkdirAll(crosTestFinderDir, 0755); err != nil {
-		return nil, errors.Annotate(err, "prepare to run test finder: failed to create directory %s", crosTestFinderDir).Err()
+		return nil, errors.Fmt("prepare to run test finder: failed to create directory %s: %w", crosTestFinderDir, err)
 	}
 	log.Printf("Run test: created the %s directory %s", CrosTestFinderName, crosTestFinderDir)
 
 	testReq, err := newTestFinderRequest(req)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to parse test finder request").Err()
+		return nil, errors.Fmt("failed to parse test finder request: %w", err)
 	}
 	if err := writeTestFinderInput(inputFileName, testReq); err != nil {
-		return nil, errors.Annotate(err, "prepare to run test finder: failed to create input file %s", inputFileName).Err()
+		return nil, errors.Fmt("prepare to run test finder: failed to create input file %s: %w", inputFileName, err)
 	}
 	if err = services.RunTestFinderCLI(ctx, crosTestFinderContainer, networkName, crosTestFinderDir, tokenFile); err != nil {
-		return nil, errors.Annotate(err, "run test finder: failed to run %s CLI", CrosTestFinderName).Err()
+		return nil, errors.Fmt("run test finder: failed to run %s CLI: %w", CrosTestFinderName, err)
 	}
 
 	resultFileName := path.Join(crosTestFinderDir, "result.json")
 	if _, err := os.Stat(resultFileName); os.IsNotExist(err) {
-		return nil, errors.Reason("process test finder result: result not found").Err()
+		return nil, errors.New("process test finder result: result not found")
 	}
 	out, err := readTestFinderOutput(resultFileName)
 	if err != nil {
-		return nil, errors.Annotate(err, "process test finder result: failed to read test finder output").Err()
+		return nil, errors.Fmt("process test finder result: failed to read test finder output: %w", err)
 	}
 
 	return &api.CrosToolRunnerTestFinderResponse{
@@ -88,11 +88,11 @@ func newTestFinderRequest(req *api.CrosToolRunnerTestFinderRequest) (*api.CrosTe
 func writeTestFinderInput(file string, req *api.CrosTestFinderRequest) error {
 	f, err := os.Create(file)
 	if err != nil {
-		return errors.Annotate(err, "fail to create file %v", file).Err()
+		return errors.Fmt("fail to create file %v: %w", file, err)
 	}
 	m := jsonpb.Marshaler{}
 	if err := m.Marshal(f, req); err != nil {
-		return errors.Annotate(err, "fail to marshal request to file %v", file).Err()
+		return errors.Fmt("fail to marshal request to file %v: %w", file, err)
 	}
 	return nil
 }
@@ -101,7 +101,7 @@ func writeTestFinderInput(file string, req *api.CrosTestFinderRequest) error {
 func readTestFinderOutput(filePath string) (*api.CrosTestFinderResponse, error) {
 	r, err := os.Open(filePath)
 	if err != nil {
-		return nil, errors.Annotate(err, "read output").Err()
+		return nil, errors.Fmt("read output: %w", err)
 	}
 	out := &api.CrosTestFinderResponse{}
 

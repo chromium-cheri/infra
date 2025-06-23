@@ -26,10 +26,10 @@ func startService(ctx context.Context, d *docker.Docker, block bool, netbind boo
 		log.Printf("failed to clean up container %q. Error: %s", d.Name, err)
 	}
 	if err := d.Auth(ctx); err != nil {
-		return d, errors.Annotate(err, "start service").Err()
+		return d, errors.Fmt("start service: %w", err)
 	}
 	if err := d.Run(ctx, block, netbind, service); err != nil {
-		return d, errors.Annotate(err, "start service").Err()
+		return d, errors.Fmt("start service: %w", err)
 	}
 	return d, nil
 }
@@ -49,17 +49,17 @@ func startService(ctx context.Context, d *docker.Docker, block bool, netbind boo
 //	}
 func createImagePath(i *build_api.ContainerImageInfo) (string, error) {
 	if i.GetName() == "" {
-		return "", errors.Reason("create image path: name is empty").Err()
+		return "", errors.New("create image path: name is empty")
 	}
 	if i.GetRepository() == nil {
-		return "", errors.Reason("create image path: no repository info").Err()
+		return "", errors.New("create image path: no repository info")
 	}
 	r := i.GetRepository()
 	if r.GetHostname() == "" || r.GetProject() == "" {
-		return "", errors.Reason("create image path: repository info is missing").Err()
+		return "", errors.New("create image path: repository info is missing")
 	}
 	if len(i.GetTags()) == 0 {
-		return "", errors.Reason("create image path: no tags found").Err()
+		return "", errors.New("create image path: no tags found")
 	}
 	var path string
 	if i.GetDigest() == "sha256:" {
@@ -76,11 +76,11 @@ func createImagePath(i *build_api.ContainerImageInfo) (string, error) {
 // createRegistryName creates the Registry name used for authing to docker.
 func createRegistryName(i *build_api.ContainerImageInfo) (string, error) {
 	if i.GetRepository() == nil {
-		return "", errors.Reason("create image path: no repository info").Err()
+		return "", errors.New("create image path: no repository info")
 	}
 	r := i.GetRepository()
 	if r.GetHostname() == "" || r.GetProject() == "" {
-		return "", errors.Reason("create image path: repository info is missing").Err()
+		return "", errors.New("create image path: repository info is missing")
 	}
 	return fmt.Sprintf("%s/%s", r.GetHostname(), r.GetProject()), nil
 }
@@ -88,18 +88,18 @@ func createRegistryName(i *build_api.ContainerImageInfo) (string, error) {
 // createProvisionInput created input file for cros-provision.
 func createProvisionInput(state *api.CrosProvisionRequest, dir string) error {
 	if dir == "" {
-		return errors.Reason("create input: directory is not provided").Err()
+		return errors.New("create input: directory is not provided")
 	}
 	inputFilePath := path.Join(dir, InputFileName)
 	f, err := os.Create(inputFilePath)
 	if err != nil {
-		return errors.Annotate(err, "create input").Err()
+		return errors.Fmt("create input: %w", err)
 	}
 	defer f.Close()
 
 	marshaler := jsonpb.Marshaler{}
 	if err := marshaler.Marshal(f, state); err != nil {
-		return errors.Annotate(err, "create input").Err()
+		return errors.Fmt("create input: %w", err)
 	}
 	log.Printf("cros-provision request:" + state.String())
 
