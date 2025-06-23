@@ -8,7 +8,8 @@ create {
   }
   build {
     no_toolchain: true
-    tool: "tools/cpython38"
+    tool: "tools/cpython3"
+    tool: "static_libs/curl"
   }
 }
 
