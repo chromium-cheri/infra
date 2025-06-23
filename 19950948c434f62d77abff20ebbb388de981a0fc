@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16890022_423f185c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-06-23T22:58:28Z",
+      "side": 1,
+      "message": "This is confusing.  you get hiveName from utils.GetHive which calls GetHiveForDut.  You then call ufsUtils.GetHiveForDut again to the the hive.  I think this behavior is more odd.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 50
+      },
+      "revId": "19950948c434f62d77abff20ebbb388de981a0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f023a582_a697e80d",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/labstation/add_labstation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-06-23T22:58:28Z",
+      "side": 1,
+      "message": "You first need to get if there is a user defined labstation hive before calling GetHiveForDut.  https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto#106",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 70
+      },
+      "revId": "19950948c434f62d77abff20ebbb388de981a0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db08dd2b_267babde",
+        "filename": "go/src/infra/cmd/shivas/utils/admin_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-06-23T22:58:28Z",
+      "side": 1,
+      "message": "This is not correct for labstation. \nhttps://chromium.googlesource.com/infra/infra/+/main/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/device.proto#106",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 102
+      },
+      "revId": "19950948c434f62d77abff20ebbb388de981a0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
