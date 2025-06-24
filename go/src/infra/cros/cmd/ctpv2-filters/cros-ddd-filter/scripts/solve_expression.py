@@ -85,13 +85,13 @@ def generate_eqc_device_counts_csv(solved_results: SolvedResults,
 
 
 if __name__ == "__main__":
-  pool = Pools._CHAMELEON_AUDIO.value
+  pool = Pools._DUT_POOL_QUOTA.value
   ddd_dir = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
   cli = DDDCli(ddd_dir=ddd_dir)
   # exp_gen = ExpressionGenerator()
 
   variant_expression = syntax_pb2.CategoryExpression(
-      name=Categories._AUDIO_BOARD.value)
+      name=Categories._AUDIO_MODEL.value)
 
   # # Example 1
   # variant_expression = syntax_pb2.CategoryExpression(
@@ -124,7 +124,7 @@ if __name__ == "__main__":
 
   solved_results = cli.execute_solve_expression(
       variant_expression=variant_expression,
-      # inventory_swarming_pool=pool,
+      inventory_swarming_pool=pool,
       # inventory_file_path="/usr/local/google/home/thandakas/chromiumos/src/config-internal/ttcp/scripts/mau_inventory.txt"
   )
   solved_results.print_eqc_targets()
