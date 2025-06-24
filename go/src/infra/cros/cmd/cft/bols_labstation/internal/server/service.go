@@ -441,6 +441,27 @@ func (s *service) HWInitServod(ctx context.Context, req *bols.HWInitServodReques
 	return &bols.HWInitServodResponse{}, nil
 }
 
+// DocServod reads a servod control documentation.
+func (s *service) DocServod(ctx context.Context, req *bols.DocServodRequest) (*bols.DocServodResponse, error) {
+	s.logger.Printf("Receive DocServod Request for control %q", req.GetControl())
+	// For labstation, servod runs directly on the host, so "localhost" is used.
+	// The containerName from StationIdentifier is ignored in this context.
+	port := int(req.GetStationId().GetServodPort())
+	control := req.GetControl()
+
+	cl := servod_xmlrpc.New("localhost", port) // Use the imported servod_xmlrpc
+	docString, err := xmlrpc.DocServod(ctx, control, cl)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to get doc for control %q from servod: %w", control, err))
+	}
+
+	s.logger.Println("Served DocServod Request Successfully")
+	return &bols.DocServodResponse{
+		Control:     control,
+		Description: docString,
+	}, nil
+}
+
 // GetServod gets a servod control value.
 func (s *service) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
 	s.logger.Println("Receive GetServod Request")
