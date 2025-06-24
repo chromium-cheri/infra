@@ -16,6 +16,69 @@
       "message": "Feedback has been addressed. Please review. Thanks.",
       "revId": "36dc61fdd87883ff3c6c3985a07f5120335d206b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebb44b0_0d166657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T21:33:23Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "36dc61fdd87883ff3c6c3985a07f5120335d206b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d5516b_a5b58d86",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T21:33:23Z",
+      "side": 1,
+      "message": "same here. just pass stationId and rest hidden to avoid extra params and conversions.",
+      "range": {
+        "startLine": 452,
+        "startChar": 20,
+        "endLine": 452,
+        "endChar": 24
+      },
+      "revId": "36dc61fdd87883ff3c6c3985a07f5120335d206b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e77245d0_b91d8756",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T21:33:23Z",
+      "side": 1,
+      "message": "i think passing only stationId is good enough as rest can be inside.",
+      "range": {
+        "startLine": 458,
+        "startChar": 25,
+        "endLine": 458,
+        "endChar": 43
+      },
+      "revId": "36dc61fdd87883ff3c6c3985a07f5120335d206b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
