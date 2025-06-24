@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3322646_d45a94ca",
+        "filename": "go/src/infra/cros/cmd/labpack/push-paris",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T18:47:58Z",
+      "side": 1,
+      "message": "let\u0027s combine them as we need treat them as a single push.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "457e0d47254fa5e41fc27b22ef3202e9f9518706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
