@@ -63,6 +63,30 @@
       },
       "revId": "884970cdbf07274d812f4973c0246dc95e694900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb28e937_5008212f",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-24T03:13:49Z",
+      "side": 1,
+      "message": "But there is no code setting 25 in\nhttps://github.com/search?q\u003drepo%3Agoogleapis%2Fgoogle-api-go-client%20GRPCConnPoolSize\u0026type\u003dcode\n?",
+      "parentUuid": "2eeae30a_16874ea0",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "884970cdbf07274d812f4973c0246dc95e694900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
