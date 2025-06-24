@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09bfff1c_06ba56dd",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/prepare_filter_containers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-06-24T16:00:52Z",
+      "side": 1,
+      "message": "nit: make this a func",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 139,
+        "endChar": 84
+      },
+      "revId": "1f3d01c8f8d232abe008adeae05b10d12d2f4ecc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
