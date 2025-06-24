@@ -177,6 +177,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccea7e33_108fdf2d",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-24T21:00:52Z",
+      "side": 1,
+      "message": "one more thing -- cmd.Stdout and cmd.Stderr can change after localexec.go because of `DepsAfterRun`: \n\n```\n\tstep.cmd.StdoutWriter().Write(filteredOutput)\n\tstep.cmd.StderrWriter().Write(nil)\n\t...\n\tclog.Infof(ctx, \"deps-for-msvc stdout\u003d%d stderr\u003d%d -\u003e deps\u003d%d inputs\u003d%d extra\u003d%q\", len(step.cmd.Stdout()), len(step.cmd.Stderr()), len(deps), len(step.cmd.Inputs), filteredOutput)\n```\n\nI think this is similar pattern to inputRootDigest mutating problem that I mentioned before. It\u0027s not great that there\u0027s no clear boundary where/when `cmd` and `cmd.ActionResult()` should be finalized.",
+      "parentUuid": "9e1a41a1_5cc24dd8",
+      "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7c9a37b9_b25e6534",
