@@ -52,6 +52,24 @@
       "parentUuid": "32de46d1_c4b40c34",
       "revId": "6b65bcb60332b9d95c16ec8290f5b4e85bed9edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c8bbc2_47cd5475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-24T02:44:06Z",
+      "side": 1,
+      "message": "hmm. ok.\n\nmight want built-in mechanism in `gn gen` to emit resolved args?",
+      "parentUuid": "f6bc9f6f_99535634",
+      "revId": "6b65bcb60332b9d95c16ec8290f5b4e85bed9edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
