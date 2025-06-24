@@ -16,6 +16,69 @@
       "message": "Hi, could you please have another look? I updated the change to audit for usb testers.",
       "revId": "38a57e673234c835f368d4203c0ef7d5aa40b8b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63b5562_23fceb77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T15:55:57Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "38a57e673234c835f368d4203c0ef7d5aa40b8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12fdbe29_3b50c0fa",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T15:55:57Z",
+      "side": 1,
+      "message": "please update the message to be clear. like  `Missing USB tester: %q in inventory records but found in testbed. Please update inventory records!`",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 43
+      },
+      "revId": "38a57e673234c835f368d4203c0ef7d5aa40b8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b61b206_518ce092",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T15:55:57Z",
+      "side": 1,
+      "message": "please update the message to be clear. like  `Found a new USB tester: %q in  testbed. Please update inventory records!`",
+      "range": {
+        "startLine": 96,
+        "startChar": 18,
+        "endLine": 96,
+        "endChar": 52
+      },
+      "revId": "38a57e673234c835f368d4203c0ef7d5aa40b8b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
