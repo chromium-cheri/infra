@@ -16,6 +16,24 @@
       "message": "Should we use gn_logs to get the GN value more reliable?",
       "revId": "6b65bcb60332b9d95c16ec8290f5b4e85bed9edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32de46d1_c4b40c34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-24T02:14:58Z",
+      "side": 1,
+      "message": "hmm, so better to keep broken gn.star?",
+      "parentUuid": "3a9e3a1c_17808a43",
+      "revId": "6b65bcb60332b9d95c16ec8290f5b4e85bed9edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
