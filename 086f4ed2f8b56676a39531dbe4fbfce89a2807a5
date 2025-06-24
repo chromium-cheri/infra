@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fab002_9e787dc2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-06-24T22:13:49Z",
+      "side": 1,
+      "message": "also ran `led` with this + https://crrev.com/c/6669156 + https://crrev.com/c/6669556, and it worked as expected: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8711144308441340161/+/u/cros_test_runner/u/step/15/log/2",
+      "revId": "086f4ed2f8b56676a39531dbe4fbfce89a2807a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
