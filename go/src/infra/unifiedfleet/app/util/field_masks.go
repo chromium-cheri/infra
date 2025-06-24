@@ -16,6 +16,68 @@ package util
 
 const (
 	// Common
+<<<<<<< PATCH SET (843d9a [UFS] Modify update_drac field masks to follow google's guid)
+	CapacityPath                string = "capacity"
+	DeploymentTicketPath        string = "deploymentTicket"
+	DescriptionPath             string = "description"
+	LogicalZonePath             string = "logicalZone"
+	MacAddressPath              string = "mac_address"
+	MachinePath                 string = "machine"
+	MachinesPath                string = "machines"
+	ManufacturerPath            string = "manufacturer"
+	MlseprototypePath           string = "mlseprototype"
+	NamePath                    string = "name"
+	OsImagePath                 string = "osImage"
+	OsVersionPath               string = "osVersion"
+	PlatformPath                string = "platform"
+	RackPath                    string = "rack"
+	ResourceStatePath           string = "resource_state"
+	SerialNumberPath            string = "serial_number"
+	SerialNumberCamelPath       string = "serialNumber"
+	SwitchInterfacePortNamePath string = "switch_interface.port_name"
+	SwitchInterfaceSwitchPath   string = "switch_interface.switch"
+	TagsPath                    string = "tags"
+	TagsRemovePath              string = "tags.remove"
+	TypePath                    string = "type"
+	UpdateTimePath              string = "update_time"
+	ZonePath                    string = "zone"
+	ZonesPath                   string = "zones"
+	ZonesRemovePath             string = "zones.remove"
+	// Non-standard paths for backwards compatibility.
+	ResourceStateCamelPath string = "resourceState"
+	MacAddressCamelPath    string = "macAddress"
+	PortNameCamelPath      string = "portName"
+	SwitchCamelPath        string = "switch"
+||||||| BASE
+	CapacityPath          string = "capacity"
+	DeploymentTicketPath  string = "deploymentTicket"
+	DescriptionPath       string = "description"
+	LogicalZonePath       string = "logicalZone"
+	MacAddressPath        string = "macAddress"
+	MachinePath           string = "machine"
+	MachinesPath          string = "machines"
+	ManufacturerPath      string = "manufacturer"
+	MlseprototypePath     string = "mlseprototype"
+	NamePath              string = "name"
+	OsImagePath           string = "osImage"
+	OsVersionPath         string = "osVersion"
+	PlatformPath          string = "platform"
+	PortNamePath          string = "portName"
+	RackPath              string = "rack"
+	ResourceStatePath     string = "resource_state"
+	SerialNumberPath      string = "serial_number"
+	SerialNumberCamelPath string = "serialNumber"
+	SwitchPath            string = "switch"
+	TagsPath              string = "tags"
+	TagsRemovePath        string = "tags.remove"
+	TypePath              string = "type"
+	UpdateTimePath        string = "update_time"
+	ZonePath              string = "zone"
+	ZonesPath             string = "zones"
+	ZonesRemovePath       string = "zones.remove"
+	// Non-standard
+	ResourceStateCamelPath string = "resourceState"
+=======
 	CapacityPath         string = "capacity"
 	DeploymentTicketPath string = "deployment_ticket"
 	DescriptionPath      string = "description"
@@ -46,6 +108,7 @@ const (
 	DeploymentTicketCamelPath string = "deploymentTicket"
 	ResourceStateCamelPath    string = "resourceState"
 	SerialNumberCamelPath     string = "serialNumber"
+>>>>>>> BASE      (e8c6f6 [UFS] DefaultWifi: use constants in update mask for field pa)
 
 	// Location
 	LocationPath            string = "location"
@@ -188,7 +251,9 @@ const (
 	BbnumPath string = "bbnum"
 
 	// Drac
-	DisplayNamePath string = "displayName"
+	DisplayNamePath string = "display_name"
+	// Non-standard paths for backwards compatibility.
+	DisplayNameCamelPath string = "displayName"
 
 	// Vlan
 	VlanAddressPath string = "vlan_address"
