@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a71af4_4e4efa97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-06-24T21:10:24Z",
+      "side": 1,
+      "message": "led build: https://ci.chromium.org/b/8711149226526403617/infra (based on https://ci.chromium.org/b/8712412220193470433/infra)\n\nThe build _seems_ to pass `foil-provision`, but a closer look at the [logs](https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8711149226526403617/+/u/cros_test_runner/u/step/15/log/2) shows the following:\n\n```\n2025/06/24 20:50:40 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb connect chromeos8-row14-rack3-host37:5555\n2025/06/24 20:50:40 adb_cmds.go:42: \u003cfoil-provision\u003eadb connected!: already connected to chromeos8-row14-rack3-host37:5555\n\n2025/06/24 20:50:40 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb devices\n2025/06/24 20:50:40 adb_cmds.go:90: \u003cfoil-provision\u003eDevice online\n2025/06/24 20:50:40 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb root\n2025/06/24 20:50:43 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb disable-verity\n2025/06/24 20:50:43 adb_cmds.go:74: \u003cfoil-provision\u003eADB command  failed: exit status 1\n2025/06/24 20:50:43 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb disable-verity\n2025/06/24 20:50:43 adb_cmds.go:74: \u003cfoil-provision\u003eADB command  failed: exit status 1\n2025/06/24 20:50:43 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb disable-verity\n2025/06/24 20:50:43 adb_cmds.go:74: \u003cfoil-provision\u003eADB command  failed: exit status 1\n2025/06/24 20:50:43 disable_verity.go:62: \u003cfoil-provision\u003eVerity disabled.\n```\n\nOddly, `adb disable-verity` fails every time, but then it claims that verity was successfully disabled. That\u0027s clearly a bug -- adb should return an error. I believe https://crrev.com/c/6668720 will address that bug, so that adb will report failure, and verity would _not_ report as successfully disabled.\n\nThen, separately, I need to figure out why `adb disable-verity` failed.",
+      "revId": "c16b4abf52305ae80f25c314479d83270878d2dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
