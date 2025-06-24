@@ -34,6 +34,24 @@
       "parentUuid": "6b3b5055_aa12a098",
       "revId": "be69e2d52845ea7470e0b455fe47f3a63dc96c22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccbe865_de1bfdde",
+        "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-24T19:08:24Z",
+      "side": 1,
+      "message": "This is fine. My only concern is trying to roll out changes to metrics manually like this will take a lot of effort and time for each metric. I\u0027d be more inclined to doing a proper fix and migration plan that can be used generally everywhere in UFS.",
+      "parentUuid": "3b878bcf_9fdcdfbe",
+      "revId": "be69e2d52845ea7470e0b455fe47f3a63dc96c22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
