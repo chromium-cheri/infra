@@ -5,6 +5,11 @@
 load("@builtin//path.star", "path")
 load("@builtin//struct.star", "module")
 
+# TODO(https://issues.chromium.org/426055183): deprecate this.
+# parsing args.gn doesn't work well if args default is modified
+# by .gn or so.
+# better to emit computed value and parse it, like gn_logs.txt
+
 # TODO(https://bugs.chromium.org/p/gn/issues/detail?id=346): use gn if possible.
 # similar with https://chromium.googlesource.com/chromium/tools/depot_tools/+/422ba5b9a58c764572478b2c3d948b35ef9c2811/autoninja.py#30
 def __load_args(ctx, fname, gnargs):
