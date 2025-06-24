@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ed972b_591933c1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-24T20:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50ce401_48ccf375",
+      "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ffafc06_4a8559f2",
@@ -85,6 +103,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3489080c_43d91c37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-24T20:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8bbf56_fbe7d634",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "396f8c05_896d9e67",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -113,6 +155,24 @@
       "writtenOn": "2025-06-23T01:39:29Z",
       "side": 1,
       "message": "ah.\n\nis it better to set StdoutDigest, StderrDigest, instead of StdoutRaw, StderrRaw in\nexecute/localexec/localexec.go ?\n\nand add digest.FromBytes for stdout, stderr into ds ?",
+      "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1a41a1_5cc24dd8",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-24T20:24:20Z",
+      "side": 1,
+      "message": "for `execute/localexec/localexec.go` if we set `StdoutDigest/StderrDigest` on `rpb.ActionResult` it has to be `*rpb.Digest` so we lose the source from `digest.Data` to upload it later in `exec_local.go`. \n\n\nwe could write it into cache or fstate in `localexec.go` but I\u0027m not sure I like it",
+      "parentUuid": "2f6544bd_daef4919",
       "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
