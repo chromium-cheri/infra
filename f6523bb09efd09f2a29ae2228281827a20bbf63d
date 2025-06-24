@@ -39,6 +39,30 @@
       },
       "revId": "f6523bb09efd09f2a29ae2228281827a20bbf63d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a233298_c9c9a714",
+        "filename": "go/src/infra/unifiedfleet/app/controller/drac.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-24T19:34:54Z",
+      "side": 1,
+      "message": "I don\u0027t know how I forgot about this. Fixed.",
+      "parentUuid": "7a0f296a_4d5a947e",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 31
+      },
+      "revId": "f6523bb09efd09f2a29ae2228281827a20bbf63d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
