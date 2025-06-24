@@ -34,6 +34,24 @@
       "parentUuid": "b7901c99_2ca62775",
       "revId": "4832859495ea03abb5c801e04c3cb50ee91d1828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f848b255_39f46ff1",
+        "filename": "go/src/infra/cros/satlab/common/dut/open_ccd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T00:11:49Z",
+      "side": 1,
+      "message": "i think that was mistakes in the code as missused `\u003d\u003d` and `!\u003d`",
+      "parentUuid": "1321015e_57aca823",
+      "revId": "4832859495ea03abb5c801e04c3cb50ee91d1828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
