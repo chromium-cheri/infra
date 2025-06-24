@@ -62,6 +62,29 @@
       },
       "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7be1958_01cfff7d",
+        "filename": "go/src/infra/build/siso/execute/localexec/oom_score_adj_linux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-24T08:25:09Z",
+      "side": 1,
+      "message": "Better to use strconv?",
+      "range": {
+        "startLine": 18,
+        "startChar": 72,
+        "endLine": 18,
+        "endChar": 83
+      },
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
