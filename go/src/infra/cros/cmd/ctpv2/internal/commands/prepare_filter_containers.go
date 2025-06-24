@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strings"
 
 	testapi "go.chromium.org/chromiumos/config/go/test/api"
 	"go.chromium.org/luci/common/errors"
@@ -125,10 +126,22 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 		firestoreDB = common.PartnerTestPlatformFireStore
 	}
 	for _, filter := range ctpFilters {
+		container := filter.GetContainerInfo().GetContainer()
+		filterName := container.GetName()
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}
 		filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-env", cmd.Environment)
+		// Enable TF plugin in production for internal jobs when LUCI experimental flag is set.
+		if !cmd.IsPartnerRun && filterName == "ants-publish-filter" && cmd.Experiments != nil {
+			// Check if "chromeos.cros_infra_config.tfplugin_enabled" is present in cmd.Experiments
+			for _, experiment := range cmd.Experiments {
+				if strings.Contains(experiment, "chromeos.cros_infra_config.tfplugin_enabled") {
+					filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-use-tf-plugin", "true")
+					break
+				}
+			}
+		}
 		filtersQueue.PushBack(filter)
 	}
 
