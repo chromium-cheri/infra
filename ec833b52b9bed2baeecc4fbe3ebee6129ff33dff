@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551f1985_6858a156",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-24T07:51:45Z",
+      "side": 1,
+      "message": "```suggestion\n\tif experiments.Enabled(\"oom-score-adj\", \"Set oom_score_adj\u003d1000 on local exec\") {\n```",
+      "range": {
+        "startLine": 496,
+        "startChar": 46,
+        "endLine": 496,
+        "endChar": 59
+      },
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928ab1eb_4ff37924",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-24T07:51:45Z",
+      "side": 1,
+      "message": "```suggestion\n\t// OOMScoreAdj is value to set oom_score_adj on local exec (linux only)\n```",
+      "range": {
+        "startLine": 211,
+        "startChar": 32,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
