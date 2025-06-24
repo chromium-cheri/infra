@@ -3,6 +3,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 load("@builtin//path.star", "path")
+load("@builtin//runtime.star", "runtime")
 load("@builtin//struct.star", "module")
 
 # TODO(https://bugs.chromium.org/p/gn/issues/detail?id=346): use gn if possible.
@@ -26,6 +27,19 @@ def __load_args(ctx, fname, gnargs):
             raw_import_path = raw_import_path[:i]
             if raw_import_path.startswith("//"):
                 import_path = raw_import_path[2:]
+            elif raw_import_path.startswith("/"):
+                # GN uses "/"-prefix as absolute path,
+                # https://gn.googlesource.com/gn/+/main/docs/reference.md#labels
+                # e.g.
+                #  /usr/local/foo:bar
+                #  /C:/Program Files/MyLibs:bar
+                # but Win32's absolute path doesn't have "/"-prefix.
+                if runtime.os == "windows":
+                    import_path = raw_import_path[1:]
+                else:
+                    import_path = raw_import_path
+                if not path.isabs(import_path):
+                    fail("Wrong absolute path for import %s" % raw_import_path)
             else:
                 import_path = path.join(path.dir(fname), raw_import_path)
             print("import_path %s" % import_path)
