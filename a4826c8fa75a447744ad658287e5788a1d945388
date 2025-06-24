@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d5b271_5468921d",
+        "filename": "go/src/infra/cros/satlab/common/dns/dns.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T00:17:51Z",
+      "side": 1,
+      "message": "nits: probably better to replace with \n```\nerrors.Fmt(\"%w: set backup dns file content: running %s\", err, strings.Join(args, \" \"))\n``` \nto clean up it.",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 107
+      },
+      "revId": "a4826c8fa75a447744ad658287e5788a1d945388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
