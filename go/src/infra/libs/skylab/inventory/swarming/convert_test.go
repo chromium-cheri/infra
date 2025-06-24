@@ -203,6 +203,9 @@ siminfo: [{
 // revertedFullTextProto does not contain servo_topology as we only use it to
 // derive servo component. We are not exposing servo topology at the moment
 // so we are omitting the reverters for servo topology and component.
+//
+// Notes:
+// Servo field still present due to proto usage.
 const revertedFullTextProto = `
 variant: "somevariant"
 test_coverage_hints {
@@ -233,7 +236,7 @@ phase: 8
 peripherals: {
   wificell: true
   stylus: true
-  servo: true
+  servo: false
   servo_component: ["servo_v4", "ccd_cr50"]
   servo_state: 1
   servo_type: ""
@@ -468,7 +471,7 @@ var fullDimensions = Dimensions{
 	"label-reference_design":        {"reef"},
 	"label-touchpad":                {"True"},
 	"label-touchscreen":             {"True"},
-	"label-servo":                   {"True"},
+	"label-servo_deployed":          {"True"},
 	"label-wifi_state":              {"ACCEPTABLE"},
 	"label-bluetooth_state":         {"NEED_REPLACEMENT"},
 	"label-cellular_modem_state":    {"NEED_REPLACEMENT"},
@@ -556,31 +559,36 @@ func TestConvertFull(t *testing.T) {
 }
 
 var servoStateConvertStateCases = []struct {
-	stateValue    int32
-	expectedEmpty bool
-	expectValue   string
+	stateValue  int32
+	deployedStr string
+	expectValue string
 }{
-	{0, true, ""},
-	{1, false, "WORKING"},
-	{2, false, "NOT_CONNECTED"},
-	{3, false, "BROKEN"},
-	{4, false, "WRONG_CONFIG"},
-	{99, true, ""}, //wrong value
+	{0, "", ""},
+	{1, "True", "WORKING"},
+	{2, "True", "NOT_CONNECTED"},
+	{3, "True", "BROKEN"},
+	{4, "True", "WRONG_CONFIG"},
+	{5, "False", "MISSING_CONFIG"},
+	{99, "True", ""}, //wrong value
 }
 
 func TestConvertServoStateWorking(t *testing.T) {
 	for _, testCase := range servoStateConvertStateCases {
-		t.Run("State value is "+string(testCase.stateValue), func(t *testing.T) {
+		name := fmt.Sprintf("State value is %d", testCase.stateValue)
+		t.Run(name, func(t *testing.T) {
 			var ls inventory.SchedulableLabels
-			var dims Dimensions
+
 			protoText := fmt.Sprintf(`peripherals: { servo_state: %v}`, testCase.stateValue)
 			if err := proto.UnmarshalText(protoText, &ls); err != nil {
-				t.Fatalf("Error unmarshalling example text: %s", err)
+				t.Fatalf("%s, error unmarshalling example text: %s", name, err)
 			}
-			if testCase.expectedEmpty {
-				dims = Dimensions{}
-			} else {
-				dims = Dimensions{"label-servo_state": {testCase.expectValue}}
+			dims := Dimensions{}
+
+			if testCase.deployedStr != "" {
+				dims["label-servo_deployed"] = []string{testCase.deployedStr}
+			}
+			if testCase.expectValue != "" {
+				dims["label-servo_state"] = []string{testCase.expectValue}
 			}
 			got := Convert(&ls)
 			assert.That(t, got, should.Match(dims))
