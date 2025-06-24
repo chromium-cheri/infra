@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6357c633_408211e4",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-24T21:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099130e6_43379900",
+      "range": {
+        "startLine": 452,
+        "startChar": 1,
+        "endLine": 452,
+        "endChar": 43
+      },
+      "revId": "5a403bc6260018348bc33a6c9630a8038cef68ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f9b91e_95758e72",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9f24a6d_142ad449",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-24T21:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f9b91e_95758e72",
+      "range": {
+        "startLine": 457,
+        "startChar": 1,
+        "endLine": 464,
+        "endChar": 79
+      },
+      "revId": "5a403bc6260018348bc33a6c9630a8038cef68ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4193698_4dd62fce",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-06-24T18:44:34Z",
       "side": 1,
       "message": "maybe use xmlValueToServodValue to get servoValue and then only read that as it will reduce code and supported cases to a single function xmlValueToServodValue to manage XML responses?",
+      "range": {
+        "startLine": 201,
+        "startChar": 5,
+        "endLine": 201,
+        "endChar": 21
+      },
+      "revId": "5a403bc6260018348bc33a6c9630a8038cef68ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290f72a4_1cb87afa",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-24T21:29:19Z",
+      "side": 1,
+      "message": "I would prefer to have a seperate function this because I still need to go through different value type of ServodValue. I don\u0027t see a reduction in code.",
+      "parentUuid": "c4193698_4dd62fce",
       "range": {
         "startLine": 201,
         "startChar": 5,
