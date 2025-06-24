@@ -16,6 +16,29 @@
       "message": "oops, applied on different branch.\nPTAL",
       "revId": "884970cdbf07274d812f4973c0246dc95e694900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a91dd4_c35534c0",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-24T03:09:59Z",
+      "side": 1,
+      "message": "Better to use 0 for default value to keep existing behavior?",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "884970cdbf07274d812f4973c0246dc95e694900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
