@@ -22,6 +22,30 @@
       },
       "revId": "457e0d47254fa5e41fc27b22ef3202e9f9518706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b637742c_1861e870",
+        "filename": "go/src/infra/cros/cmd/labpack/push-paris",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-06-24T20:19:55Z",
+      "side": 1,
+      "message": "Combined the two announcements into one. Let me know if that\u0027s OK. Thanks!",
+      "parentUuid": "c3322646_d45a94ca",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "457e0d47254fa5e41fc27b22ef3202e9f9518706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
