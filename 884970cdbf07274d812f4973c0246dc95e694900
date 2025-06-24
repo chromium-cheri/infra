@@ -87,6 +87,30 @@
       },
       "revId": "884970cdbf07274d812f4973c0246dc95e694900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3007939b_36c2a55c",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-24T03:16:30Z",
+      "side": 1,
+      "message": "we used 25 in https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/reapi/reapi.go#246 ?",
+      "parentUuid": "fb28e937_5008212f",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "884970cdbf07274d812f4973c0246dc95e694900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
