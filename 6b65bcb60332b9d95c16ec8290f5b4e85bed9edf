@@ -70,6 +70,24 @@
       "parentUuid": "f6bc9f6f_99535634",
       "revId": "6b65bcb60332b9d95c16ec8290f5b4e85bed9edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5a48d9_efb34b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-24T02:53:54Z",
+      "side": 1,
+      "message": "Ah, yeah. That sounds more robust way. \nFor now, I\u0027m fine to submit this CL with a TODO to replace with the GN\u0027s built-in solution.",
+      "parentUuid": "61c8bbc2_47cd5475",
+      "revId": "6b65bcb60332b9d95c16ec8290f5b4e85bed9edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
