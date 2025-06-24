@@ -16,6 +16,23 @@
       "message": "Hi, please another look. I added the audit exec for the USB testers.",
       "revId": "91f14c600b94002276d733711bf3e474ae674707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9c7806_2462206c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-24T15:57:38Z",
+      "side": 1,
+      "message": "LGTM % please validate changes with custom config run before merge to avoid issues with real testbeds.",
+      "revId": "91f14c600b94002276d733711bf3e474ae674707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
