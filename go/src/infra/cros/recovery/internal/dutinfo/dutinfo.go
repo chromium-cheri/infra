@@ -475,6 +475,8 @@ func createPasit(pasit *ufslab.Pasit) *tlw.Pasit {
 
 	res := &tlw.Pasit{
 		Hostname: pasit.GetHostname(),
+		// Default to WORKING state, let repair change state on failure.
+		State: convertPasitStates(ufslab.PeripheralState_WORKING),
 	}
 
 	for _, d := range pasit.GetDevices() {
@@ -798,6 +800,9 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 		if c := chromeos.GetCellular(); c != nil {
 			state.CellularModemState = convertHardwareStateToUFS(c.GetModemState())
 			state.StarfishState = convertStarfishStateToUFS(c.GetStarfishState())
+		}
+		if p := chromeos.GetPasit(); p != nil {
+			state.PasitState = convertPasitStateToUFS(p.GetState())
 		}
 		if ch := chromeos.GetChameleon(); ch != nil {
 			for us, rs := range chameleonStates {
