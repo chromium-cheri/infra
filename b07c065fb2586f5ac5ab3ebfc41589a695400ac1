@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b8aeea_6df7815c",
+        "filename": "go/src/infra/cros/cmd/cft/common/adb/adb_cmds.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-06-24T20:58:41Z",
+      "side": 1,
+      "message": "This is throwing away `err`. Even if L72 returns an error every single loop, we return err\u003d\u003dnil.",
+      "revId": "b07c065fb2586f5ac5ab3ebfc41589a695400ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
