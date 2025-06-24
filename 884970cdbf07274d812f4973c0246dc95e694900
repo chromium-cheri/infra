@@ -39,6 +39,30 @@
       },
       "revId": "884970cdbf07274d812f4973c0246dc95e694900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eeae30a_16874ea0",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-24T03:10:56Z",
+      "side": 1,
+      "message": "I think existing behavior is 25",
+      "parentUuid": "08a91dd4_c35534c0",
+      "range": {
+        "startLine": 87,
+        "startChar": 52,
+        "endLine": 87,
+        "endChar": 54
+      },
+      "revId": "884970cdbf07274d812f4973c0246dc95e694900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
