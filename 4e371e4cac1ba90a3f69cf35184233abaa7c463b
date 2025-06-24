@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12cf8d05_ca03221c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-24T17:58:59Z",
+      "side": 1,
+      "message": "thanks removed",
+      "parentUuid": "df5f1d7e_38fbc626",
+      "revId": "4e371e4cac1ba90a3f69cf35184233abaa7c463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2fcc9889_951fe703",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-23T07:02:17Z",
       "side": 1,
       "message": "The `b/` prefix isn\u0027t necessary. `Bug: 426405322` will be linked to crbug.com/426405322.",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "4e371e4cac1ba90a3f69cf35184233abaa7c463b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9709a1d8_97803b76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-24T17:58:59Z",
+      "side": 1,
+      "message": "thanks removed",
+      "parentUuid": "2fcc9889_951fe703",
       "range": {
         "startLine": 11,
         "startChar": 5,
