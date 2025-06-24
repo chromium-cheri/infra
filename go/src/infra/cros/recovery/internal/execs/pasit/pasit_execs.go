@@ -19,6 +19,7 @@ import (
 
 // auditSwitchesExec checks that the switches described in the topology match those reported by PassPort.
 func auditSwitchesExec(ctx context.Context, info *execs.ExecInfo) error {
+	p := info.GetChromeos().GetPasit()
 	client, err := cft.PassportSwitchClientFromScope(ctx, info.GetDut())
 	if err != nil {
 		return errors.Annotate(err, "audit switches: get switch client").Err()
@@ -27,6 +28,8 @@ func auditSwitchesExec(ctx context.Context, info *execs.ExecInfo) error {
 	foundSwitches := make(map[string]bool)
 	resp, err := client.GetSwitches(ctx, &passport.GetSwitchesRequest{})
 	if err != nil {
+		// If we fail get_switch call then set to broken.
+		p.State = tlw.Pasit_STATE_BROKEN
 		return errors.Annotate(err, "audit switches: call GetSwitches").Err()
 	}
 
@@ -37,7 +40,7 @@ func auditSwitchesExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 
 	var missingSwitches []string
-	for _, d := range info.GetChromeos().GetPasit().GetDevices() {
+	for _, d := range p.GetDevices() {
 		if d.GetType() != tlw.Pasit_Device_SWITCH_FIXTURE {
 			continue
 		}
@@ -54,6 +57,7 @@ func auditSwitchesExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 
 	if len(missingSwitches) > 0 {
+		p.State = tlw.Pasit_STATE_BROKEN
 		return errors.Reason("audit switches: Missing switch with IDs %v", missingSwitches).Err()
 	}
 
