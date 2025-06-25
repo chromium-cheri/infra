@@ -51,6 +51,24 @@
       "parentUuid": "dc9c7806_2462206c",
       "revId": "91f14c600b94002276d733711bf3e474ae674707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664ef013_b07ddaf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-25T16:20:45Z",
+      "side": 1,
+      "message": "Yeah after merging that, you can do with mallet `./mallet recovery -latest -config \u003cYOUR_CONFIG\u003e`",
+      "parentUuid": "8278d98c_08fad49f",
+      "revId": "91f14c600b94002276d733711bf3e474ae674707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
