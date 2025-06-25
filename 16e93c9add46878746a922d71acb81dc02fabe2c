@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69dc6925_ba668e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-06-25T01:42:21Z",
+      "side": 1,
+      "message": "Defer approval to infra owners",
+      "revId": "16e93c9add46878746a922d71acb81dc02fabe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4121e4fa_a0116617",
+        "filename": "go/src/infra/cros/cmd/cft/common/adb/adb_cmds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-06-25T01:42:21Z",
+      "side": 1,
+      "message": "nit: Can you explain the reasoning behind this change? It appears to be unrelated to the rest of the change.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "16e93c9add46878746a922d71acb81dc02fabe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
