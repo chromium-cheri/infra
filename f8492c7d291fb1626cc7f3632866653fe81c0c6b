@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ef9437_735499f5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T16:44:01Z",
+      "side": 1,
+      "message": "let make set state execs for passit so you can add actions anywhere and alos it can be more visible for user when read the UI.",
+      "revId": "f8492c7d291fb1626cc7f3632866653fe81c0c6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
