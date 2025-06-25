@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f7a88e_e6e07bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-25T21:54:23Z",
+      "side": 1,
+      "message": "PTAL and lmk if the testcase comment is correct thanks",
+      "revId": "886c502ab7dcedcde724200833c70f7de1474513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0f95418_6b080322",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-25T21:54:23Z",
+      "side": 1,
+      "message": "This should have 4 cache hits too. Will add details to bug thread, I want to demonstrate the issue in this CR.",
+      "revId": "886c502ab7dcedcde724200833c70f7de1474513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d68a37_362eb5e5",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/tools/deps-gcc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-25T21:54:23Z",
+      "side": 1,
+      "message": "copied example from `subcmd\\ninja\\testdata\\TestBuild_Deps_Incremental`",
+      "revId": "886c502ab7dcedcde724200833c70f7de1474513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
