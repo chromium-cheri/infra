@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aef6ee4_7b597370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T01:32:32Z",
+      "side": 1,
+      "message": "turned out it is because OOMPolicy\u003dstop.\n\nOOMPolicy\u003dcontinue works as expected.",
+      "parentUuid": "c9e6d6bd_51e38778",
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "551f1985_6858a156",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-24T07:51:45Z",
       "side": 1,
       "message": "```suggestion\n\tif experiments.Enabled(\"oom-score-adj\", \"Set oom_score_adj\u003d1000 on local exec\") {\n```",
+      "range": {
+        "startLine": 496,
+        "startChar": 46,
+        "endLine": 496,
+        "endChar": 59
+      },
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cb71f8_78a66106",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T01:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "551f1985_6858a156",
       "range": {
         "startLine": 496,
         "startChar": 46,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba6af0e_6d465572",
+        "filename": "go/src/infra/build/siso/execute/cmd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T01:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928ab1eb_4ff37924",
+      "range": {
+        "startLine": 211,
+        "startChar": 32,
+        "endLine": 211,
+        "endChar": 45
+      },
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7be1958_01cfff7d",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-06-24T08:25:09Z",
       "side": 1,
       "message": "Better to use strconv?",
+      "range": {
+        "startLine": 18,
+        "startChar": 72,
+        "endLine": 18,
+        "endChar": 83
+      },
+      "revId": "ec833b52b9bed2baeecc4fbe3ebee6129ff33dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6cf84f2_0597a23b",
+        "filename": "go/src/infra/build/siso/execute/localexec/oom_score_adj_linux.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T01:32:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7be1958_01cfff7d",
       "range": {
         "startLine": 18,
         "startChar": 72,
