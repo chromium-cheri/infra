@@ -8,14 +8,13 @@ package fs
 import (
 	"fmt"
 	"os"
+
+	"go.chromium.org/infra/build/gong/gn/syntax"
 )
 
 // InputFile represents a lazy-loadable file.
 type InputFile struct {
-	// Name is the virtual name for representing this file. This does not take into
-	// account whether the file was loaded from the secondary source tree (see
-	// BuildSettings secondarySourcePath).
-	Name     SourceFile
+	name     SourceFile
 	contents string
 }
 
@@ -25,7 +24,7 @@ func NewInputFile(name, path string) (*InputFile, error) {
 	if err != nil {
 		return nil, err
 	}
-	inputFile := &InputFile{Name: source}
+	inputFile := &InputFile{name: source}
 	err = inputFile.load(path)
 	if err != nil {
 		return nil, err
@@ -43,7 +42,22 @@ func (f *InputFile) load(systemPath string) error {
 	return nil
 }
 
+// DisplayName is the virtual name for representing this file. This does not take into
+// account whether the file was loaded from the secondary source tree (see
+// BuildSettings secondarySourcePath).
+func (f InputFile) DisplayName() string {
+	return f.name.Filename()
+}
+
 // Contents represents contents of the file.
 func (f InputFile) Contents() string {
 	return f.contents
+}
+
+// Identical returns whether the input source is equivalent to the other.
+func (f InputFile) Identical(other syntax.InputSource) bool {
+	if inputFile, ok := other.(*InputFile); ok {
+		return f.name.value == inputFile.name.value
+	}
+	return false
 }

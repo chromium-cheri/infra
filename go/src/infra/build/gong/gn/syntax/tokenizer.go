@@ -4,10 +4,6 @@
 
 package syntax
 
-import (
-	"go.chromium.org/infra/build/gong/gn/fs"
-)
-
 // whitespaceTransform is option for tokenization whitespace handling.
 type whitespaceTransform int
 
@@ -24,7 +20,7 @@ const (
 
 type tokenizer struct {
 	tokens              []Token
-	inputFile           *fs.InputFile
+	inputSource         InputSource
 	input               string
 	whitespaceTransform whitespaceTransform
 	cur                 int // Byte offset into input buffer.
@@ -33,15 +29,15 @@ type tokenizer struct {
 }
 
 // Tokenize reads a GN input file and returns a list of tokens.
-func Tokenize(inputFile *fs.InputFile) ([]Token, error) {
+func Tokenize(inputFile InputSource) ([]Token, error) {
 	return TokenizeWithTransform(inputFile, whitespaceTransformMaintainOriginalInput)
 }
 
 // TokenizeWithTransform reads a GN input file with provided whitespace transformation option and returns a list of tokens.
-func TokenizeWithTransform(inputFile *fs.InputFile, whitespaceTransform whitespaceTransform) ([]Token, error) {
+func TokenizeWithTransform(inputSource InputSource, whitespaceTransform whitespaceTransform) ([]Token, error) {
 	tokenizer := tokenizer{
-		inputFile:           inputFile,
-		input:               inputFile.Contents(),
+		inputSource:         inputSource,
+		input:               inputSource.Contents(),
 		whitespaceTransform: whitespaceTransform,
 		tokens:              []Token{},
 		lineNumber:          1,
@@ -427,7 +423,7 @@ func (s *tokenizer) advance() {
 
 func (s *tokenizer) getCurrentLocation() Location {
 	return Location{
-		s.inputFile,
+		s.inputSource,
 		s.lineNumber,
 		s.columnNumber,
 	}
