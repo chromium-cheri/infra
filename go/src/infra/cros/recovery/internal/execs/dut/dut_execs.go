@@ -143,6 +143,11 @@ func isChromeOSHWExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
+// @jordanmbeleg: Implementation to Follow (FDS)
+func reportRepairFailed(ctx context.Context, info *execs.ExecInfo) error {
+	return nil
+}
+
 func init() {
 	execs.Register("dut_has_name", hasDutNameActionExec)
 	execs.Register("dut_regex_name_match", regexNameMatchExec)
@@ -152,4 +157,5 @@ func init() {
 	execs.Register("dut_reset_state_reason", resetDutStateReasonExec)
 	execs.Register("dut_state_reason_is_empty", isDutStateReasonEmptyExec)
 	execs.Register("dut_state_reason_set_from_tags", setDutStateReasonFromTaskTagsExec)
+	execs.Register("dut_report_repair_failed", reportRepairFailed)
 }
