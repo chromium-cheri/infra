@@ -131395,10 +131395,27 @@ plans:
           exec_name: ctr_passport_reset_switches
           docs:
             - Resets all switches connected to the host.
-        - name: Audit switches (Allow to fail)
-          exec_name: pasit_audit_switches
+        - name: Audit Pasit (Allow to fail)
+          exec_name: sample_pass
           docs:
-            - Verifies that the switches reported by passport match those reported by PassPort.
+            - Audits the devices connected to the PassPort host
+          dependencies:
+            - name: Set state to BROKEN
+              exec_name: pasit_set_state
+              exec_args:
+                - state:broken
+              docs:
+                - Sets the PASIT state to 'BROKEN'
+            - name: Audit switches
+              exec_name: pasit_audit_switches
+              docs:
+                - Verifies that the switches reported by passport match those reported by PassPort.
+            - name: Set state to WORKING
+              exec_name: pasit_set_state
+              exec_args:
+                - state:working
+              docs:
+                - Sets the PASIT state to 'WORKING'
         - name: Stop container (Allow to fail)
           exec_name: ctr_passport_stop
           docs:
