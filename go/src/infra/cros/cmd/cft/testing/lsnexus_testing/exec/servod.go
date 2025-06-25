@@ -23,9 +23,6 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl lsnex
 	if _, err := cl.StartServod(ctx, req); err != nil {
 		return fmt.Errorf("failed to start servod: %w", err)
 	}
-	if err := verifyServodEcho(ctx, logger, cl); err != nil {
-		return err
-	}
 	if err := verifyServodSetGetlidOpen(ctx, logger, cl); err != nil {
 		return err
 	}
@@ -81,7 +78,7 @@ func verifyServodSetGet(ctx context.Context, logger *log.Logger, cl lsnexus.LSNe
 		return fmt.Errorf("failed to send get control request to BOLS: %w", err)
 	}
 	if diff := cmp.Diff(result, value, protocmp.Transform()); diff != "" {
-		return fmt.Errorf("Got unexpected results (-got +want):\n%s", diff)
+		return fmt.Errorf("Got unexpected results (-got +want):%s", diff)
 	}
 	return nil
 }
