@@ -114284,6 +114284,18 @@ plans:
                         - 'exists in the file system. A pre-existing file indicates that '
                         - 'the collection of any pre-existing logs has already been '
                         - tried to be collected.
+                - name: Collect /sys/fs/pstore logs (Allow to fail) (RUN_ONCE)
+                  exec_name: cros_copy_to_logs
+                  exec_args:
+                    - src_host_type:dut
+                    - src_path:/sys/fs/pstore
+                    - src_type:dir
+                    - use_host_dir:true
+                    - dest_suffix:prior_logs
+                  docs:
+                    - 'We collect any pre-existing logs before executing repairs on '
+                    - 'the DUT. Any failures with this initial log collection are '
+                    - not critical.
                 - name: 'Android: Collect dmesg logs from DUT (Allow to fail)'
                   exec_name: cros_dmesg
                   exec_args:

@@ -33242,6 +33242,7 @@ plans:
                 - name: Create log collection info ('cros_create_log_collection_info') (RUN_ONCE)
                   conditions:
                     - name: Confirm log collection info does not exist ('cros_confirm_file_not_exists')
+                - name: Collect /sys/fs/pstore logs (Allow to fail) ('cros_copy_to_logs') (RUN_ONCE)
                 - name: 'Android: Collect dmesg logs from DUT (Allow to fail) (''cros_dmesg'')'
             - name: Read bootId ('cros_read_bootid')
               recoveries:
