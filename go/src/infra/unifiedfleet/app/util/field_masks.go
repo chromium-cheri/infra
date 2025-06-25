@@ -119,9 +119,19 @@ const (
 	DutWifiWificellPath         string = "dut.wifi.wificell"
 
 	// Labstation
-	LabstationHivePath      string = "labstation.hive"
-	LabstationHostnamePath  string = "labstation.hostname"
-	LabstationPoolsPath     string = "labstation.pools"
+	ChromeosMachineLseDeviceLseLabstationHivePath               string = "chromeos_machine_lse.device_lse.labstation.hive"
+	ChromeosMachineLseDeviceLseLabstationHostnamePath           string = "chromeos_machine_lse.device_lse.labstation.hostname"
+	ChromeosMachineLseDeviceLseLabstationPoolsPath              string = "chromeos_machine_lse.device_lse.labstation.pools"
+	ChromeosMachineLseDeviceLseLabstationRpmPowerunitNamePath   string = "chromeos_machine_lse.device_lse.labstation.rpm.powerunit_name"
+	ChromeosMachineLseDeviceLseLabstationRpmPowerunitOutletPath string = "chromeos_machine_lse.device_lse.labstation.rpm.powerunit_outlet"
+	ChromeosMachineLseDeviceLseLabstationRpmPowerunitTypePath   string = "chromeos_machine_lse.device_lse.labstation.rpm.powerunit_type"
+	LabstationHivePath                                          string = "labstation.hive"
+	LabstationHostnamePath                                      string = "labstation.hostname"
+	LabstationPoolsPath                                         string = "labstation.pools"
+	LabstationRpmPowerunitNamePath                              string = "labstation.rpm.powerunit_name"
+	LabstationRpmPowerunitOutletPath                            string = "labstation.rpm.powerunit_outlet"
+	LabstationRpmPowerunitTypePath                              string = "labstation.rpm.powerunit_type"
+	// Non-standard
 	LabstationRpmHostPath   string = "labstation.rpm.host"
 	LabstationRpmOutletPath string = "labstation.rpm.outlet"
 	LabstationRpmTypePath   string = "labstation.rpm.type"
