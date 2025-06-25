@@ -45,6 +45,30 @@
       },
       "revId": "304322d0dd7ab8997bfe649d5b2c94b4d8074cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d5f21f_3f704059",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T15:22:34Z",
+      "side": 1,
+      "message": "yes, to keep labels empty if there is not states, means no deployment task run yet. plus for compatibility existing test which expected empty labels when nothing set.",
+      "parentUuid": "39577989_f6a695ec",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "304322d0dd7ab8997bfe649d5b2c94b4d8074cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
