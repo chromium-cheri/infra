@@ -15,7 +15,7 @@ func pasitRepairPlan() *Plan {
 			"Do not run on Mobile Harness box",
 			"Start container",
 			"Reset switches",
-			"Audit switches",
+			"Audit Pasit",
 			"Stop container",
 		},
 		Actions: map[string]*Action{
@@ -45,11 +45,40 @@ func pasitRepairPlan() *Plan {
 				ExecName:    "ctr_passport_reset_switches",
 				ExecTimeout: &durationpb.Duration{Seconds: 120},
 			},
+			"Set state to WORKING": {
+				Docs: []string{
+					"Sets the PASIT state to 'WORKING'",
+				},
+				ExecExtraArgs: []string{
+					"state:working",
+				},
+				ExecName: "pasit_set_state",
+			},
+			"Set state to BROKEN": {
+				Docs: []string{
+					"Sets the PASIT state to 'BROKEN'",
+				},
+				ExecExtraArgs: []string{
+					"state:broken",
+				},
+				ExecName: "pasit_set_state",
+			},
 			"Audit switches": {
 				Docs: []string{
 					"Verifies that the switches reported by passport match those reported by PassPort.",
 				},
-				ExecName:               "pasit_audit_switches",
+				ExecName: "pasit_audit_switches",
+			},
+			"Audit Pasit": {
+				Docs: []string{
+					"Audits the devices connected to the PassPort host",
+				},
+				Dependencies: []string{
+					"Set state to BROKEN",
+					"Audit switches",
+					"Set state to WORKING",
+				},
+				ExecName:               "sample_pass",
 				AllowFailAfterRecovery: true,
 			},
 			"CrosToolRunner is up": {
