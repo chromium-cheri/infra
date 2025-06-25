@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4321e05b_c340d444",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T16:40:04Z",
+      "side": 1,
+      "message": "please drop it or read what we have in UFS, the state should be updated as part of actions. also for pasit-free testbeds we do not want to have state working.",
+      "range": {
+        "startLine": 478,
+        "startChar": 3,
+        "endLine": 478,
+        "endChar": 65
+      },
+      "revId": "bed6bcce1f9dd57e552fe387ed37f47e1f8c1340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
