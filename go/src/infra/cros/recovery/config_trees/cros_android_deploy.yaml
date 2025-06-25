@@ -16118,6 +16118,12 @@ plans:
           exec_name: ctr_passport_reset_switches
           docs:
             - Resets all switches connected to the host.
+        - name: Set state to WORKING
+          exec_name: pasit_set_state
+          exec_args:
+            - state:working
+          docs:
+            - Verifies that the switches reported by passport match those reported by PassPort.
         - name: Audit switches (Allow to fail)
           exec_name: pasit_audit_switches
           docs:

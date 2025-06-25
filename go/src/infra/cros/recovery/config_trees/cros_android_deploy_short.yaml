@@ -4973,6 +4973,7 @@ plans:
             - name: ctr_passport_address_not_in_scope
             - name: CrosToolRunner is up ('ctr_is_up')
         - name: Reset switches ('ctr_passport_reset_switches') (time:'2m0s')
+        - name: Set state to WORKING ('pasit_set_state')
         - name: Audit switches (Allow to fail) ('pasit_audit_switches')
         - name: Stop container (Allow to fail) ('ctr_passport_stop')
     - name: close (Allow to fail)

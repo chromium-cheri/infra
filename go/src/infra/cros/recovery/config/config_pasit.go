@@ -15,6 +15,7 @@ func pasitRepairPlan() *Plan {
 			"Do not run on Mobile Harness box",
 			"Start container",
 			"Reset switches",
+			"Set state to WORKING",
 			"Audit switches",
 			"Stop container",
 		},
@@ -44,6 +45,15 @@ func pasitRepairPlan() *Plan {
 				},
 				ExecName:    "ctr_passport_reset_switches",
 				ExecTimeout: &durationpb.Duration{Seconds: 120},
+			},
+			"Set state to WORKING": {
+				Docs: []string{
+					"Verifies that the switches reported by passport match those reported by PassPort.",
+				},
+				ExecExtraArgs: []string{
+					"state:working",
+				},
+				ExecName: "pasit_set_state",
 			},
 			"Audit switches": {
 				Docs: []string{
