@@ -127,6 +127,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "04126ff5_7864995c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-25T00:26:36Z",
+      "side": 1,
+      "message": "Np! But, it still has the prefix 😢",
+      "parentUuid": "3489080c_43d91c37",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 7
+      },
+      "revId": "dbb911cce4d40ed42d253b9db0260665653e65ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "396f8c05_896d9e67",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
