@@ -51,18 +51,21 @@ def mk_checker(*tool_name):
     retcode = 0
 
     for dpath in group_by_dir(filestream):
-      proc = subprocess.Popen(
+      r = subprocess.run(
           tool_cmd + ['.'],
           cwd=dpath,
           stdout=subprocess.PIPE,
           stderr=subprocess.STDOUT,
-          universal_newlines=True)
-      out = proc.communicate()[0].strip()
-      if proc.returncode and 'build constraints exclude all Go files' in out:
+          text=True)
+      out = r.stdout.strip()
+      if r.returncode and 'build constraints exclude all Go files' in out:
         continue
-      if out or proc.returncode:
+      # Ignore "go: downloading ..." lines printed by Go when it needs to
+      # download deps.
+      out = [x for x in out.splitlines() if not x.startswith('go: downloading')]
+      if out or r.returncode:
         found_errs.append(out or 'Unrecognized error')
-        retcode = proc.returncode or 1
+        retcode = r.returncode or 1
 
     for err in found_errs:
       print(err)
