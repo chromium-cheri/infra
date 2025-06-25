@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2648c15_dcded911",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T08:07:01Z",
+      "side": 1,
+      "message": "Equal ?\n\ne.g. cmp handle Equal method.\nhttps://pkg.go.dev/github.com/google/go-cmp/cmp",
+      "revId": "e75ed53900a40c0966f0e2237c45f3147d068c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993a7ebc_77fce871",
+        "filename": "go/src/infra/build/gong/gn/syntax/input_source.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T08:07:01Z",
+      "side": 1,
+      "message": "[]byte ?",
+      "revId": "e75ed53900a40c0966f0e2237c45f3147d068c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9e6148_84f0e490",
+        "filename": "go/src/infra/build/gong/gn/syntax/input_source.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-25T08:07:01Z",
+      "side": 1,
+      "message": "Equal ?",
+      "revId": "e75ed53900a40c0966f0e2237c45f3147d068c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
