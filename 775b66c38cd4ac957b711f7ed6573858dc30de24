@@ -34,6 +34,24 @@
       "parentUuid": "35c28552_36ceea52",
       "revId": "775b66c38cd4ac957b711f7ed6573858dc30de24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf56655_21fc2e4d",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T23:20:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fb38c232_6af12f3f",
+      "revId": "775b66c38cd4ac957b711f7ed6573858dc30de24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
