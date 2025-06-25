@@ -69,6 +69,30 @@
       },
       "revId": "304322d0dd7ab8997bfe649d5b2c94b4d8074cac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c9f984a_ff380874",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-25T16:03:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41d5f21f_3f704059",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "304322d0dd7ab8997bfe649d5b2c94b4d8074cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
