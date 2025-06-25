@@ -385,5 +385,14 @@ func crosRepairClosingActions() map[string]*Action {
 			AllowFailAfterRecovery: true,
 			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 		},
+		"Report DUT repair failure": {
+			Docs: []string{
+				"Send failure report to BQ for DUT state as repair_failed.",
+			},
+			ExecName:               "dut_report_repair_failed",
+			AllowFailAfterRecovery: true,
+			MetricsConfig:          &MetricsConfig{UploadPolicy: MetricsConfig_DEFAULT_UPLOAD_POLICY},
+			RunControl:             RunControl_RUN_ONCE,
+		},
 	}
 }
