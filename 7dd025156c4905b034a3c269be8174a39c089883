@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87f2aaf_5d9eb75b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T23:22:56Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "7dd025156c4905b034a3c269be8174a39c089883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f60ce63c_3c733954",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T23:22:56Z",
+      "side": 1,
+      "message": "not longer true statement, please drop it.",
+      "range": {
+        "startLine": 478,
+        "startChar": 2,
+        "endLine": 478,
+        "endChar": 66
+      },
+      "revId": "7dd025156c4905b034a3c269be8174a39c089883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

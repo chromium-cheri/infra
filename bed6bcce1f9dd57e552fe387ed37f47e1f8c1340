@@ -93,6 +93,30 @@
       },
       "revId": "bed6bcce1f9dd57e552fe387ed37f47e1f8c1340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ef7661_6aa67451",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-25T23:22:56Z",
+      "side": 1,
+      "message": "yes, then you do not need this if, so please drop it and use `chromeos.GetPasit().GetState()`. it will simplify reading for future readers.",
+      "parentUuid": "c175a4e8_2bc890b1",
+      "range": {
+        "startLine": 804,
+        "startChar": 10,
+        "endLine": 804,
+        "endChar": 29
+      },
+      "revId": "bed6bcce1f9dd57e552fe387ed37f47e1f8c1340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
