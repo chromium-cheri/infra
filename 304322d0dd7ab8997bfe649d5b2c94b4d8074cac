@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b5634c_3d668b2e",
+        "filename": "go/src/infra/libs/skylab/inventory/autotest/attached_device/convert_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-25T15:20:04Z",
+      "side": 1,
+      "message": "nit: Why is this change needed?",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "304322d0dd7ab8997bfe649d5b2c94b4d8074cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39577989_f6a695ec",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/peripherals.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-06-25T15:20:04Z",
+      "side": 1,
+      "message": "Is not setting the label for missing config intentional?",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "304322d0dd7ab8997bfe649d5b2c94b4d8074cac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
