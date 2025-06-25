@@ -33,23 +33,6 @@ import (
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
 )
 
-const (
-	// LSE related UpdateMask paths.
-	machinesPath    = "machines"
-	descriptionPath = "description"
-	tagsPath        = "tags"
-	ticketPath      = "deploymentTicket"
-
-	// RPM related UpdateMask paths.
-	rpmHostPath   = "labstation.rpm.host"
-	rpmOutletPath = "labstation.rpm.outlet"
-	rpmTypePath   = "labstation.rpm.type"
-
-	// Labstation related UpdateMask paths.
-	poolsPath = "labstation.pools"
-	hivePath  = "labstation.hive"
-)
-
 // UpdateLabstationCmd update dut by given hostname and start a swarming job to deploy.
 var UpdateLabstationCmd = &subcommands.Command{
 	UsageLine: "labstation [options]",
@@ -298,11 +281,11 @@ func (c *updateLabstation) isDeployTaskRequired(req *ufsAPI.UpdateMachineLSERequ
 		return true
 	}
 	// If machine is being updated. Then we cannot skip the deploy task.
-	if containsAnyStrings(req.UpdateMask.Paths, machinesPath) {
+	if containsAnyStrings(req.UpdateMask.Paths, ufsUtil.MachinesPath) {
 		return true
 	}
 	// If rpm is being updated. Then we cannot skip the deploy task.
-	if containsAnyStrings(req.UpdateMask.Paths, rpmHostPath, rpmOutletPath) {
+	if containsAnyStrings(req.UpdateMask.Paths, ufsUtil.LabstationRpmPowerunitNamePath, ufsUtil.LabstationRpmPowerunitOutletPath) {
 		return true
 	}
 	return false
@@ -440,12 +423,12 @@ func (c *updateLabstation) initializeLSEAndMask(recMap map[string]string) (*ufsp
 	// Check if machines are being updated.
 	if len(machines) > 0 && machines[0] != "" {
 		lse.Machines = machines
-		mask.Paths = append(mask.Paths, machinesPath)
+		mask.Paths = append(mask.Paths, ufsUtil.MachinesPath)
 	}
 
 	// Check and update pools if required.
 	if len(pools) > 0 && pools[0] != "" {
-		mask.Paths = append(mask.Paths, poolsPath)
+		mask.Paths = append(mask.Paths, ufsUtil.LabstationPoolsPath)
 		// Check if user is clearing the pool
 		if ufsUtil.ContainsAnyStrings(pools, utils.ClearFieldValue) {
 			lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Pools = nil
@@ -454,7 +437,7 @@ func (c *updateLabstation) initializeLSEAndMask(recMap map[string]string) (*ufsp
 		}
 	}
 	if hive != "" {
-		mask.Paths = append(mask.Paths, hivePath)
+		mask.Paths = append(mask.Paths, ufsUtil.LabstationHivePath)
 		if hive != utils.ClearFieldValue {
 			lse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Hive = hive
 		} else {
@@ -469,7 +452,7 @@ func (c *updateLabstation) initializeLSEAndMask(recMap map[string]string) (*ufsp
 
 	// Check if description field is being updated/cleared.
 	if c.description != "" {
-		mask.Paths = append(mask.Paths, descriptionPath)
+		mask.Paths = append(mask.Paths, ufsUtil.DescriptionPath)
 		if c.description != utils.ClearFieldValue {
 			lse.Description = c.description
 		} else {
@@ -479,7 +462,7 @@ func (c *updateLabstation) initializeLSEAndMask(recMap map[string]string) (*ufsp
 
 	// Check if deployment ticket is being updated/cleared.
 	if c.deploymentTicket != "" {
-		mask.Paths = append(mask.Paths, ticketPath)
+		mask.Paths = append(mask.Paths, ufsUtil.DeploymentTicketPath)
 		if c.deploymentTicket != utils.ClearFieldValue {
 			lse.DeploymentTicket = c.deploymentTicket
 		} else {
@@ -489,7 +472,7 @@ func (c *updateLabstation) initializeLSEAndMask(recMap map[string]string) (*ufsp
 
 	// Check if tags are being appended/deleted. Tags can either be appended or cleared.
 	if len(c.tags) > 0 {
-		mask.Paths = append(mask.Paths, tagsPath)
+		mask.Paths = append(mask.Paths, ufsUtil.TagsPath)
 		lse.Tags = c.tags
 		// Check if utils.ClearFieldValue is included in any of the tags.
 		if containsAnyStrings(c.tags, utils.ClearFieldValue) {
@@ -509,7 +492,7 @@ func generateRPMWithMask(rpmHost, rpmOutlet, rpmType string) (*chromeosLab.OSRPM
 	// Check if rpm is being deleted.
 	if rpmHost == utils.ClearFieldValue {
 		// Generate mask and empty rpm.
-		return nil, []string{rpmHostPath}
+		return nil, []string{ufsUtil.LabstationRpmPowerunitNamePath}
 	}
 
 	rpm := &chromeosLab.OSRPM{}
@@ -517,15 +500,15 @@ func generateRPMWithMask(rpmHost, rpmOutlet, rpmType string) (*chromeosLab.OSRPM
 	// Check and update rpm.
 	if rpmHost != "" {
 		rpm.PowerunitName = rpmHost
-		paths = append(paths, rpmHostPath)
+		paths = append(paths, ufsUtil.LabstationRpmPowerunitNamePath)
 	}
 	if rpmOutlet != "" {
 		rpm.PowerunitOutlet = rpmOutlet
-		paths = append(paths, rpmOutletPath)
+		paths = append(paths, ufsUtil.LabstationRpmPowerunitOutletPath)
 	}
 	if rpmType != "" {
 		rpm.PowerunitType = ufsUtil.ToRPMType(rpmType)
-		paths = append(paths, rpmTypePath)
+		paths = append(paths, ufsUtil.LabstationRpmPowerunitTypePath)
 	}
 	return rpm, paths
 }

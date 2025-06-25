@@ -194,29 +194,50 @@ func validateUpdateLabstationMask(ctx context.Context, mask *field_mask.FieldMas
 	// validate the give field mask
 	for _, path := range mask.Paths {
 		switch path {
-		case "name":
+		case util.NamePath:
 			return status.Error(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - name cannot be updated, delete and create a new machinelse instead.")
-		case "update_time":
+		case util.UpdateTimePath:
 			return status.Error(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - update_time cannot be updated, it is a output only field.")
-		case "machines":
+		case util.MachinesPath:
 			if machinelse.GetMachines() == nil || len(machinelse.GetMachines()) == 0 || machinelse.GetMachines()[0] == "" {
 				return status.Error(codes.InvalidArgument, "machines field cannot be empty/nil.")
 			}
-		case "labstation.hostname":
+		case util.ChromeosMachineLseDeviceLseLabstationHostnamePath, util.LabstationHostnamePath:
 			return status.Error(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - hostname cannot be updated, delete and create a new dut.")
-		case "labstation.rpm.host":
+		case util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitNamePath, util.LabstationRpmPowerunitNamePath, util.LabstationRpmHostPath:
 			// Check for deletion of the host. Outlet cannot be updated if host is deleted.
-			if _, ok := maskSet["labstation.rpm.outlet"]; ok && rpm.GetPowerunitName() == "" && rpm.GetPowerunitOutlet() != "" {
+			hasOutletMask := false
+			for _, p := range []string{util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitOutletPath, util.LabstationRpmPowerunitOutletPath, util.LabstationRpmOutletPath} {
+				if _, ok := maskSet[p]; ok {
+					hasOutletMask = true
+					break
+				}
+			}
+			if hasOutletMask && rpm.GetPowerunitName() == "" && rpm.GetPowerunitOutlet() != "" {
 				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - Deleting rpm host deletes everything. Cannot update outlet.")
 			}
-		case "labstation.rpm.outlet":
+		case util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitOutletPath, util.LabstationRpmPowerunitOutletPath, util.LabstationRpmOutletPath:
 			// Check for deletion of rpm outlet. This should not be possible without deleting the host.
-			if _, ok := maskSet["labstation.rpm.host"]; rpm.GetPowerunitOutlet() == "" && (!ok || (ok && rpm.GetPowerunitName() != "")) {
+			hasHostMask := false
+			for _, p := range []string{util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitNamePath, util.LabstationRpmPowerunitNamePath, util.LabstationRpmHostPath} {
+				if _, ok := maskSet[p]; ok {
+					hasHostMask = true
+					break
+				}
+			}
+			if rpm.GetPowerunitOutlet() == "" && (!hasHostMask || (hasHostMask && rpm.GetPowerunitName() != "")) {
 				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - Cannot remove rpm outlet. Please delete rpm.")
 			}
-		case "labstation.rpm.type":
+		case util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitTypePath, util.LabstationRpmPowerunitTypePath, util.LabstationRpmTypePath:
 			// Check that an RPM exists for this device
-			if _, ok := maskSet["labstation.rpm.host"]; (ok && rpm.GetPowerunitName() == "") || (!ok && oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetRpm().GetPowerunitName() == "") {
+			hasHostMask := false
+			for _, p := range []string{util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitNamePath, util.LabstationRpmPowerunitNamePath, util.LabstationRpmHostPath} {
+				if _, ok := maskSet[p]; ok {
+					hasHostMask = true
+					break
+				}
+			}
+			if (hasHostMask && rpm.GetPowerunitName() == "") || (!hasHostMask && oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetRpm().GetPowerunitName() == "") {
 				return status.Error(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - Cannot update rpm type. Existing rpm not found or will be deleted.")
 			}
 			// Check for a non-default RPM type. For now, log a warning.
@@ -224,16 +245,16 @@ func validateUpdateLabstationMask(ctx context.Context, mask *field_mask.FieldMas
 			if rpm.GetPowerunitType() == chromeosLab.OSRPM_TYPE_UNKNOWN {
 				logging.Infof(ctx, "Updating OSRPM Type with default/unknown value for labstation %s", labstation.GetHostname())
 			}
-		case "logicalZone":
+		case util.LogicalZonePath, util.LogicalZoneCamelPath:
 			if err := validateMachineLSELogicalZone(machinelse, machine); err != nil {
 				return err
 			}
-		case "deploymentTicket":
-		case "tags":
-		case "description":
-		case "resourceState":
-		case "labstation.pools":
-		case "labstation.hive":
+		case util.DeploymentTicketPath, util.DeploymentTicketCamelPath:
+		case util.TagsPath:
+		case util.DescriptionPath:
+		case util.ResourceStatePath, util.ResourceStateCamelPath:
+		case util.ChromeosMachineLseDeviceLseLabstationPoolsPath, util.LabstationPoolsPath:
+		case util.ChromeosMachineLseDeviceLseLabstationHivePath, util.LabstationHivePath:
 			// valid fields, nothing to validate.
 		default:
 			return status.Errorf(codes.InvalidArgument, "validateUpdateMachineLSELabstationUpdateMask - unsupported update mask path %q", path)
@@ -248,7 +269,7 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 	newLabstation := newMachineLSE.GetChromeosMachineLse().GetDeviceLse().GetLabstation()
 	for _, path := range mask.Paths {
 		switch path {
-		case "machines":
+		case util.MachinesPath:
 			if len(newMachineLSE.GetMachines()) == 0 || newMachineLSE.GetMachines()[0] == "" {
 				return nil, status.Errorf(codes.InvalidArgument, "Cannot delete asset connected to %s", oldMachineLSE.GetName())
 			}
@@ -263,12 +284,12 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 			}
 			oldMachineLSE.Machines = newMachineLSE.GetMachines()
 			setOutputField(ctx, machine, oldMachineLSE)
-		case "resourceState":
+		case util.ResourceStatePath, util.ResourceStateCamelPath:
 			// Avoid setting state to unspecified.
 			if newMachineLSE.GetResourceState() != ufspb.State_STATE_UNSPECIFIED {
 				oldMachineLSE.ResourceState = newMachineLSE.GetResourceState()
 			}
-		case "tags":
+		case util.TagsPath:
 			if tags := newMachineLSE.GetTags(); len(tags) > 0 {
 				// Regular tag updates append to the existing tags.
 				oldMachineLSE.Tags = mergeTags(oldMachineLSE.GetTags(), newMachineLSE.GetTags())
@@ -276,13 +297,13 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 				// Updating tags without any input clears the tags.
 				oldMachineLSE.Tags = nil
 			}
-		case "description":
+		case util.DescriptionPath:
 			oldMachineLSE.Description = newMachineLSE.Description
-		case "deploymentTicket":
+		case util.DeploymentTicketPath, util.DeploymentTicketCamelPath:
 			oldMachineLSE.DeploymentTicket = newMachineLSE.GetDeploymentTicket()
-		case "labstation.hive":
+		case util.ChromeosMachineLseDeviceLseLabstationHivePath, util.LabstationHivePath:
 			oldLabstation.Hive = newLabstation.GetHive()
-		case "labstation.pools":
+		case util.ChromeosMachineLseDeviceLseLabstationPoolsPath, util.LabstationPoolsPath:
 			// Append/Clear the pools given.
 			if len(newLabstation.GetPools()) > 0 {
 				oldLabstation.Pools = util.AppendUniqueStrings(oldLabstation.GetPools(), newLabstation.GetPools()...)
@@ -290,12 +311,9 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 				// Clear all the pools assigned if nothing is given.
 				oldLabstation.Pools = nil
 			}
-		case "labstation.rpm.host":
+		case util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitNamePath, util.LabstationRpmPowerunitNamePath, util.LabstationRpmHostPath:
 			if newLabstation.GetRpm() == nil || newLabstation.GetRpm().GetPowerunitName() == "" {
-				// Ensure that outlet is not being updated when deleting RPM.
-				if util.ContainsAnyStrings(mask.Paths, "labstation.rpm.outlet") && newLabstation.GetRpm() != nil && newLabstation.GetRpm().GetPowerunitOutlet() != "" {
-					return nil, status.Errorf(codes.InvalidArgument, "Cannot delete RPM and update outlet to %s", newLabstation.GetRpm().GetPowerunitOutlet())
-				}
+				// Delete rpm
 				oldLabstation.Rpm = nil
 			} else {
 				if oldLabstation.Rpm == nil {
@@ -303,12 +321,8 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 				}
 				oldLabstation.GetRpm().PowerunitName = newLabstation.GetRpm().GetPowerunitName()
 			}
-		case "labstation.rpm.outlet":
+		case util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitOutletPath, util.LabstationRpmPowerunitOutletPath, util.LabstationRpmOutletPath:
 			if newLabstation.GetRpm() == nil || newLabstation.GetRpm().GetPowerunitOutlet() == "" {
-				// Ensure host is being cleared if the outlet is cleared
-				if util.ContainsAnyStrings(mask.Paths, "labstation.rpm.host") && newLabstation.GetRpm() != nil && newLabstation.GetRpm().GetPowerunitName() != "" {
-					return nil, status.Errorf(codes.InvalidArgument, "Cannot update RPM to %s and delete outlet", newLabstation.GetRpm().GetPowerunitName())
-				}
 				// Delete rpm
 				oldLabstation.Rpm = nil
 			} else {
@@ -318,9 +332,9 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 				// Copy the outlet for update
 				oldLabstation.GetRpm().PowerunitOutlet = newLabstation.GetRpm().GetPowerunitOutlet()
 			}
-		case "labstation.rpm.type":
+		case util.ChromeosMachineLseDeviceLseLabstationRpmPowerunitTypePath, util.LabstationRpmPowerunitTypePath, util.LabstationRpmTypePath:
 			oldLabstation.GetRpm().PowerunitType = newLabstation.GetRpm().GetPowerunitType()
-		case "logicalZone":
+		case util.LogicalZonePath, util.LogicalZoneCamelPath:
 			oldMachineLSE.LogicalZone = newMachineLSE.GetLogicalZone()
 		default:
 			// Ideally, this piece of code should never execute unless validation is wrong.
