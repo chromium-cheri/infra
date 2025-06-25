@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32aaabad_96d7052b",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-25T22:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4321e05b_c340d444",
+      "range": {
+        "startLine": 478,
+        "startChar": 3,
+        "endLine": 478,
+        "endChar": 65
+      },
+      "revId": "bed6bcce1f9dd57e552fe387ed37f47e1f8c1340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83bce565_a4cd23d2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-06-25T16:42:59Z",
       "side": 1,
       "message": "q:that is always exist, right?",
+      "range": {
+        "startLine": 804,
+        "startChar": 10,
+        "endLine": 804,
+        "endChar": 29
+      },
+      "revId": "bed6bcce1f9dd57e552fe387ed37f47e1f8c1340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c175a4e8_2bc890b1",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-25T22:48:01Z",
+      "side": 1,
+      "message": "Yes, in `createPasit()` we never return nil so technically it should always exist.",
+      "parentUuid": "83bce565_a4cd23d2",
       "range": {
         "startLine": 804,
         "startChar": 10,
