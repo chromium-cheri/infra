@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fd6e96_e25b0bad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-06-25T02:24:57Z",
+      "side": 1,
+      "message": "whoops, I got mixed up between Chris\u0027s and Julio\u0027s ownership. thanks for fixing the reviewers :)",
+      "parentUuid": "69dc6925_ba668e5c",
+      "revId": "16e93c9add46878746a922d71acb81dc02fabe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4121e4fa_a0116617",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-25T01:42:21Z",
       "side": 1,
       "message": "nit: Can you explain the reasoning behind this change? It appears to be unrelated to the rest of the change.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 28
+      },
+      "revId": "16e93c9add46878746a922d71acb81dc02fabe2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95b8f15_111721b9",
+        "filename": "go/src/infra/cros/cmd/cft/common/adb/adb_cmds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-06-25T02:24:57Z",
+      "side": 1,
+      "message": "Sure!\n\nI found that when I ran `adb root` and then _immediately_ ran `adb disable-verity`, it failed, even with retries. Introducing the 1-second delay fixed this issue. I think the reason is that `adb root` causes the adbd to restart, which takes a little bit of time (\u003c1sec) to expose the adb connection again, even after returning. So the delay makes time for the adb connection to restabilize.\n\nTheoretically I could have fixed this more narrowly by adding `time.Sleep` in `disable_verity.go`. But since adb usually includes network calls, I figured that there may be other future problems that would be helped by a one-second delay, so it seemed better to generalize the fix.\n\nThis makes the behavior more consistent with `RetrySetupAdb()` (below). I also know that retries were only [recently added](https://crrev.com/c/6524427) to `AdbCmd()` as a quick fix for [another instability bug](http://b/416236631), so I assumed that the lack of a delay was an unintentional oversight that might welcome improvement. (See also https://crrev.com/c/6668720 and https://crrev.com/c/6669556 for some rough edges I found in `AdbCmd` today.)",
+      "parentUuid": "4121e4fa_a0116617",
       "range": {
         "startLine": 75,
         "startChar": 0,
