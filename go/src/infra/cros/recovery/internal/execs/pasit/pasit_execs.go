@@ -19,6 +19,7 @@ import (
 
 // auditSwitchesExec checks that the switches described in the topology match those reported by PassPort.
 func auditSwitchesExec(ctx context.Context, info *execs.ExecInfo) error {
+	p := info.GetChromeos().GetPasit()
 	client, err := cft.PassportSwitchClientFromScope(ctx, info.GetDut())
 	if err != nil {
 		return errors.Annotate(err, "audit switches: get switch client").Err()
@@ -37,7 +38,7 @@ func auditSwitchesExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 
 	var missingSwitches []string
-	for _, d := range info.GetChromeos().GetPasit().GetDevices() {
+	for _, d := range p.GetDevices() {
 		if d.GetType() != tlw.Pasit_Device_SWITCH_FIXTURE {
 			continue
 		}
@@ -99,11 +100,32 @@ func auditUSBTestersExec(ctx context.Context, info *execs.ExecInfo) error {
 	if len(missingTesters) > 0 {
 		return errors.Reason("audit usb testers: Missing tester with IDs %v", missingTesters).Err()
 	}
+	return nil
+}
 
+// setPasitStateExec sets the DUT's pasit state to the requested value.
+func setPasitStateExec(ctx context.Context, info *execs.ExecInfo) error {
+	p := info.GetChromeos().GetPasit()
+	if p == nil {
+		return errors.Reason("set pasit state: pasit data is not present in dut info").Err()
+	}
+
+	actionMap := info.GetActionArgs(ctx)
+	state := strings.ToUpper(actionMap.AsString(ctx, "state", ""))
+	if state == "" {
+		return errors.Reason("set pasit state: state is not provided").Err()
+	}
+	s, ok := tlw.Pasit_State_value[state]
+	if !ok {
+		return errors.Reason("set pasit state state: state %q is invalid", state).Err()
+	}
+
+	p.State = tlw.Pasit_State(s)
 	return nil
 }
 
 func init() {
 	execs.Register("pasit_audit_switches", auditSwitchesExec)
 	execs.Register("pasit_audit_usb_testers", auditUSBTestersExec)
+	execs.Register("pasit_set_state", setPasitStateExec)
 }
