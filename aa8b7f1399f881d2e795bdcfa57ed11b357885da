@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e684d8b_965ee5f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-25T18:02:56Z",
+      "side": 1,
+      "message": "This CL changes the default log path for bols_labstation and default log file name for both bols_labstation and bols_satlab. Please review. Thanks.",
+      "revId": "aa8b7f1399f881d2e795bdcfa57ed11b357885da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
