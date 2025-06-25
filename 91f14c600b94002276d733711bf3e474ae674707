@@ -33,6 +33,24 @@
       "message": "LGTM % please validate changes with custom config run before merge to avoid issues with real testbeds.",
       "revId": "91f14c600b94002276d733711bf3e474ae674707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8278d98c_08fad49f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3419322
+      },
+      "writtenOn": "2025-06-25T08:51:02Z",
+      "side": 1,
+      "message": "Hi, in order to do this I first need to merge this CL, right? https://chromium-review.googlesource.com/c/infra/infra/+/6627973/10",
+      "parentUuid": "dc9c7806_2462206c",
+      "revId": "91f14c600b94002276d733711bf3e474ae674707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
