@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4597bcb_91b24218",
+        "filename": "go/src/infra/build/gong/gn/syntax/input_source.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-06-25T08:10:25Z",
+      "side": 1,
+      "message": "Then, String()?",
+      "parentUuid": "993a7ebc_77fce871",
+      "revId": "e75ed53900a40c0966f0e2237c45f3147d068c99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f9e6148_84f0e490",
         "filename": "go/src/infra/build/gong/gn/syntax/input_source.go",
         "patchSetId": 3
