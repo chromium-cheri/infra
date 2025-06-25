@@ -16,6 +16,24 @@
       "message": "here you can set state broken and set state working after all checks before stop the container or even after that. remember that pasit plan will not run if there is no name for pasit host",
       "revId": "775b66c38cd4ac957b711f7ed6573858dc30de24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb38c232_6af12f3f",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-25T22:54:25Z",
+      "side": 1,
+      "message": "Haven\u0027t tested yet, but LMK if this is what you\u0027re thinking of. I moved the state setting to wrap the Auditing actions",
+      "parentUuid": "35c28552_36ceea52",
+      "revId": "775b66c38cd4ac957b711f7ed6573858dc30de24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
