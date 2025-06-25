@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bcbefd03_c6db2114",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-06-25T20:28:24Z",
+      "side": 1,
+      "message": "validateDeleteAsset only pulls the name and realm fields from the asset proto for checking realm permissions and determining if there is an extant MachineLSE that uses the given asset\u0027s name; I don\u0027t think this needs to be specialized for Nlyte assets?",
+      "parentUuid": "1b702a3b_0222c6b4",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "287e5aed7b0a8be872cbc1f4a2ff57b63143fb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1585f449_fad3f6ac",
         "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2025-06-25T15:39:54Z",
       "side": 1,
       "message": "Should this be LogNlyteAssetChanges?",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "287e5aed7b0a8be872cbc1f4a2ff57b63143fb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95e572c_4f92f758",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-06-25T20:28:24Z",
+      "side": 1,
+      "message": "Possibly. It seems to generate email notifications and log messages of what changed in an asset based on the asset name, so it could get confusing for an Nlyte asset of the same name being logged. Perhaps I can just elide it with a TODO since we plan on removing the nlyte kind anyway in the near future?",
+      "parentUuid": "1585f449_fad3f6ac",
       "range": {
         "startLine": 135,
         "startChar": 2,
