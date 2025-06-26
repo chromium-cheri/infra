@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6767ff7_681cd4b0",
+        "filename": "go/src/infra/build/siso/build/deps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-26T06:08:57Z",
+      "side": 1,
+      "message": "```suggestion\n// depsFixCmd checks the purity of the command by comparing step inputs and deps.\n// It also updates the command inputs when fast deps is enabled.\nfunc depsFixCmd(ctx context.Context, b *Builder, step *Step, deps []string) {\n```",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 15
+      },
+      "revId": "c034bad040269f2df72b7efecfaf6c651448866b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
