@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c780a65_a33bab15",
+        "filename": "go/src/infra/unifiedfleet/app/util/field_masks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-26T02:58:49Z",
+      "side": 1,
+      "message": "I added support for a shortened path, but it\u0027s technically not-standard because it omits the beginning of the nested proto fields. Let me know if I should remove it.\n\nI think we do need to keep the longer field just to make things easier for migrating to our permanent solution.",
+      "revId": "ba5695375748aa9a25ed2382d34ed5dc7e1191b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
