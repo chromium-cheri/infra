@@ -2530,6 +2530,20 @@ wheel: <
 
 * *universal*
 
+## **fastmcp-py3**
+
+### 2.9.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/fastmcp-py3"
+  version: "version:2.9.2"
+>
+```
+
+
+* *universal*
+
 ## **filecheck**
 
 ### 1.0.1
