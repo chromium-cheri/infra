@@ -16,6 +16,23 @@
       "message": "This CL implement 3 APIs for LsNexus. Please review.",
       "revId": "f3301a642977aa4e6df27baeb978aaa2be9ff75e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50599297_befc666d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-26T01:55:07Z",
+      "side": 1,
+      "message": "lgtm, conflict after another cl merged, I think you need rebase this.",
+      "revId": "f3301a642977aa4e6df27baeb978aaa2be9ff75e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
