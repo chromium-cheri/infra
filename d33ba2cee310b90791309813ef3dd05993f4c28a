@@ -22,6 +22,30 @@
       },
       "revId": "d33ba2cee310b90791309813ef3dd05993f4c28a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c7b3fd_9e507bee",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_xts_command_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1390217
+      },
+      "writtenOn": "2025-06-26T06:35:14Z",
+      "side": 1,
+      "message": "These might serve as defaults. We can ovveride them via ATP if needed.",
+      "parentUuid": "43ffb193_86df1017",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 106
+      },
+      "revId": "d33ba2cee310b90791309813ef3dd05993f4c28a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
