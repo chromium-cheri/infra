@@ -68,6 +68,24 @@
       "message": "copied example from `subcmd\\ninja\\testdata\\TestBuild_Deps_Incremental`",
       "revId": "886c502ab7dcedcde724200833c70f7de1474513",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3299ed_3e72f07e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/tools/deps-gcc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-26T06:41:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86d68a37_362eb5e5",
+      "revId": "886c502ab7dcedcde724200833c70f7de1474513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
