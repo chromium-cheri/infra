@@ -171,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50729659_d0594e2a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-26T16:35:58Z",
+      "side": 1,
+      "message": "I will keep this CL open as I merge other parts of the implementation.",
+      "parentUuid": "178d4824_3e040083",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893c3a94_69323c2a",
