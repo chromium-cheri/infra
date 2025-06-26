@@ -33,6 +33,24 @@
       "message": "Look at the diff between `patchset 3` and `patchset 2`. The call to `b.updateDeps(ctx, step)` mutates the step inputs. \n\nBefore `b.updateDeps` the `cmd` looks like so\n```\n  Dir: \"out/siso\",\n  Inputs: []string{\n    \"base\",\n    \"base/foo.cc\",\n    \"base/foo.h\",\n  },\n```\n\nAfter `b.updateDeps`\n```\n  \"Dir\": \"out/siso\",\n  \"Inputs\": [\n    \"base/foo.cc\",\n    \"tools/deps-gcc.py\",\n    \"base/foo.h\"\n  ],\n```\n\nChange in inputs causes cache miss on subsequent remote run",
       "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7fe9e2_08fac8ba",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-26T05:10:07Z",
+      "side": 1,
+      "message": "hmm, it would be a problem in depsFixCmd.\n\nIt was used when using `clang -M` or fast deps, so fix cmd to match with deps.\nbut if we don\u0027t use fast deps, it would be problematic...\n\nlet me think we can eliminate depsFixCmd...",
+      "parentUuid": "3a80790a_4c49502e",
+      "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
