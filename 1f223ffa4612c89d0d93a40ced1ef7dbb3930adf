@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae22fe1_24dc13b9",
+        "filename": "go/src/infra/cros/recovery/config/cros_android_actions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-26T22:15:14Z",
+      "side": 1,
+      "message": "what is difference from `\"Collect logs from DUT on /sys/fs/pstore/*\"`?",
+      "range": {
+        "startLine": 409,
+        "startChar": 3,
+        "endLine": 409,
+        "endChar": 34
+      },
+      "revId": "1f223ffa4612c89d0d93a40ced1ef7dbb3930adf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
