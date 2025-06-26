@@ -22,6 +22,30 @@
       },
       "revId": "a773813511f98e952a5780e5bca84947d208e5cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c04af2_67a2871b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/build/config/siso/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-26T06:39:56Z",
+      "side": 1,
+      "message": "removed the line: https://chromium-review.googlesource.com/c/infra/infra/+/6674638/5..7\n\nplease ignore push for patchset 6 that is my bad",
+      "parentUuid": "d29ca5e1_7acfa428",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "a773813511f98e952a5780e5bca84947d208e5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
