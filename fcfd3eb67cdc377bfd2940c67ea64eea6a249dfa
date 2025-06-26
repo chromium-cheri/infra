@@ -51,6 +51,24 @@
       "parentUuid": "3a80790a_4c49502e",
       "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c47e827_46e62584",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-26T05:45:39Z",
+      "side": 1,
+      "message": "maybe, https://chromium-review.googlesource.com/c/infra/infra/+/6678291 makes this file\u0027s change unnecessary?",
+      "parentUuid": "6c7fe9e2_08fac8ba",
+      "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
