@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0084b799_f03b5498",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-26T17:59:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa95cff4_5ef89388",
+      "revId": "414a208e592abf92d2868d256b9e4f4940b1110e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ce98568_267dceb5",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b655f7dc_e2c1d802",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-26T17:59:48Z",
+      "side": 1,
+      "message": "Ahh good catch! Fixed",
+      "parentUuid": "5ce98568_267dceb5",
+      "range": {
+        "startLine": 115,
+        "startChar": 1,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "414a208e592abf92d2868d256b9e4f4940b1110e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27738c72_99f0322c",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-06-26T01:11:06Z",
       "side": 1,
       "message": "please check that the state is not unknown.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 2
+      },
+      "revId": "414a208e592abf92d2868d256b9e4f4940b1110e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a57b3ce6_7a56e4e4",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-26T17:59:48Z",
+      "side": 1,
+      "message": "L118 checks that the state is in the enum list and would raise an error if unknown.",
+      "parentUuid": "27738c72_99f0322c",
       "range": {
         "startLine": 121,
         "startChar": 1,
