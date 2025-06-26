@@ -39,6 +39,30 @@
       },
       "revId": "7dd025156c4905b034a3c269be8174a39c089883",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "863755be_ab91d17c",
+        "filename": "go/src/infra/cros/recovery/internal/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-26T00:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f60ce63c_3c733954",
+      "range": {
+        "startLine": 478,
+        "startChar": 2,
+        "endLine": 478,
+        "endChar": 66
+      },
+      "revId": "7dd025156c4905b034a3c269be8174a39c089883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
