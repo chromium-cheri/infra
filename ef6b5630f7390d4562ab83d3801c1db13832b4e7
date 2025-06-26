@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9ee0fe_a0443f03",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-26T00:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf20f7a_f35c65a5",
+      "revId": "ef6b5630f7390d4562ab83d3801c1db13832b4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bee3729_ef165fb8",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-06-25T23:20:18Z",
       "side": 1,
       "message": "please add `MetricsConfig: \u0026MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},`",
+      "revId": "ef6b5630f7390d4562ab83d3801c1db13832b4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65b4606_4b7a4e6c",
+        "filename": "go/src/infra/cros/recovery/config/config_pasit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1541462
+      },
+      "writtenOn": "2025-06-26T00:01:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bee3729_ef165fb8",
       "revId": "ef6b5630f7390d4562ab83d3801c1db13832b4e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
