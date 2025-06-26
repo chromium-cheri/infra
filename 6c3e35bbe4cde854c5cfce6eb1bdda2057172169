@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86956e5e_f4e49de3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-26T06:20:57Z",
+      "side": 1,
+      "message": "Can you add `Bug: 426405322` and the references to https://crrev.com/c/6674638?",
+      "revId": "6c3e35bbe4cde854c5cfce6eb1bdda2057172169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f74c94_84208991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-26T06:20:57Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "6c3e35bbe4cde854c5cfce6eb1bdda2057172169",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
