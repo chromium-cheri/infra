@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d831deef_a35f7c12",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-26T05:54:17Z",
+      "side": 1,
+      "message": "is the goal to collect when task started as repair_failed or end up as it. is it only for recovery tasks or any tasks? this plan used almost for all configurations. \n\nDue to no enough details in the bug probably good to define what are the target events or something else to understand the actions reason.",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 64
+      },
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f114c748_e375d0d2",
         "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
         "patchSetId": 1
@@ -31,6 +54,64 @@
       "writtenOn": "2025-06-25T22:33:34Z",
       "side": 1,
       "message": "We probably can use `MetricsConfig_SKIP_ALL`? no need to report the metrics for this action itself?",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b977bd_e8747172",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-26T05:54:17Z",
+      "side": 1,
+      "message": "this action expected to pass always, right? if so then you can use MetricsConfig_UPLOAD_ON_ERROR to monitor only failed cases.",
+      "parentUuid": "f114c748_e375d0d2",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca48b6ec_ed034678",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-26T05:54:17Z",
+      "side": 1,
+      "message": "please do not merge placeholder as it will not help for testing. instead you can test it locally and then merge exec with logic for testing in the lab.\n\n\nplease more the exec to separate file as i think the logic can be more complicated.",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893c3a94_69323c2a",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-26T05:54:17Z",
+      "side": 1,
+      "message": "all exec function follow pattern `{name}Exec(...)`",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 23
+      },
       "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
