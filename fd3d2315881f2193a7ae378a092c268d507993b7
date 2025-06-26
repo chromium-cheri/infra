@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c112b8_ec7bf216",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-26T16:32:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "278ca6d6_9ae34507",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d831deef_a35f7c12",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-26T05:54:17Z",
       "side": 1,
       "message": "is the goal to collect when task started as repair_failed or end up as it. is it only for recovery tasks or any tasks? this plan used almost for all configurations. \n\nDue to no enough details in the bug probably good to define what are the target events or something else to understand the actions reason.",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 64
+      },
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad86f6f6_41a75d63",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-26T16:32:16Z",
+      "side": 1,
+      "message": "The goal is to collect data when the dut state changes from ready to repair_failed. \n\u003c is it only for recovery tasks or any tasks? \u003e We focus on recovery tasks for now and target events that leads to repair_failed. The dut has to be in ready state prior to the repair_failed status. (adding to bug description)\u003e We want to run it once (ready -\u003e repair_failed only) and once the dut is in repair_failed state, we don\u0027t report anything",
+      "parentUuid": "d831deef_a35f7c12",
       "range": {
         "startLine": 390,
         "startChar": 4,
@@ -76,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53d74c1b_9e77c0e2",
+        "filename": "go/src/infra/cros/recovery/config/config_cros_closing.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-26T16:32:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52b977bd_e8747172",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca48b6ec_ed034678",
@@ -93,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "178d4824_3e040083",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-26T16:32:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca48b6ec_ed034678",
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893c3a94_69323c2a",
@@ -106,6 +184,30 @@
       "writtenOn": "2025-06-26T05:54:17Z",
       "side": 1,
       "message": "all exec function follow pattern `{name}Exec(...)`",
+      "range": {
+        "startLine": 147,
+        "startChar": 5,
+        "endLine": 147,
+        "endChar": 23
+      },
+      "revId": "fd3d2315881f2193a7ae378a092c268d507993b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7283e872_3669a05c",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-06-26T16:32:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "893c3a94_69323c2a",
       "range": {
         "startLine": 147,
         "startChar": 5,
