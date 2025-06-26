@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cf362c8_dace4233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-26T09:12:00Z",
+      "side": 1,
+      "message": "thanks for the changes! the logic looks much better now. If there is some context around the logic it would still be awesome to add a link to the explanation or something. If not and these numbers are basically coming from our own heads then I would add it as a comment as well. I\u0027m saying that because in a few months if we come to this place we have no idea where these numbers are coming from and we will be scared to change anything",
+      "revId": "0cae4dee486bc9b936d0289092c21d7a758643c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c703ad7_665ef5c1",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
         "patchSetId": 13
