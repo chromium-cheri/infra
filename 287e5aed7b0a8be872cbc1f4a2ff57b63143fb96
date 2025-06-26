@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfd857a3_d9be7219",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-26T18:02:01Z",
+      "side": 1,
+      "message": "In that case won\u0027t this validation fail since the Nlyte asset doesn\u0027t have an associated machine LSE?",
+      "parentUuid": "bcbefd03_c6db2114",
+      "range": {
+        "startLine": 122,
+        "startChar": 12,
+        "endLine": 122,
+        "endChar": 31
+      },
+      "revId": "287e5aed7b0a8be872cbc1f4a2ff57b63143fb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1585f449_fad3f6ac",
         "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
         "patchSetId": 4
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Possibly. It seems to generate email notifications and log messages of what changed in an asset based on the asset name, so it could get confusing for an Nlyte asset of the same name being logged. Perhaps I can just elide it with a TODO since we plan on removing the nlyte kind anyway in the near future?",
       "parentUuid": "1585f449_fad3f6ac",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 20
+      },
+      "revId": "287e5aed7b0a8be872cbc1f4a2ff57b63143fb96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750fa445_daa01e0c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-06-26T18:02:01Z",
+      "side": 1,
+      "message": "Sure, that is fine. As long as we don\u0027t log any incorrect data in the regular assets history.",
+      "parentUuid": "b95e572c_4f92f758",
       "range": {
         "startLine": 135,
         "startChar": 2,
