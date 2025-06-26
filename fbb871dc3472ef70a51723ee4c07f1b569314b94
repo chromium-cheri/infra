@@ -33,6 +33,24 @@
       "message": "I think we may want a return nil, fmt.Errorf here?\n\nIf Fatal is used in the Start here the entire LSNexus server process will crash and exit immediately. The client call this Start will get some other general error instead of a specific gRPC error.",
       "revId": "fbb871dc3472ef70a51723ee4c07f1b569314b94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f898a8e_e0e82aea",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-26T01:18:23Z",
+      "side": 1,
+      "message": "We can\u0027t return error. If we return error, the whole CFT will fail even it the test don\u0027t need to use LSNexus. Just log and let it fails later.",
+      "parentUuid": "6ca97e7e_b0645950",
+      "revId": "fbb871dc3472ef70a51723ee4c07f1b569314b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
