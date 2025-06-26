@@ -16,6 +16,23 @@
       "message": "Upload lsnexus_testing to test LsNexus.",
       "revId": "fbb871dc3472ef70a51723ee4c07f1b569314b94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca97e7e_b0645950",
+        "filename": "go/src/infra/cros/cmd/cft/lsnexus/internal/server/generic_service_rpc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-26T01:14:32Z",
+      "side": 1,
+      "message": "I think we may want a return nil, fmt.Errorf here?\n\nIf Fatal is used in the Start here the entire LSNexus server process will crash and exit immediately. The client call this Start will get some other general error instead of a specific gRPC error.",
+      "revId": "fbb871dc3472ef70a51723ee4c07f1b569314b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
