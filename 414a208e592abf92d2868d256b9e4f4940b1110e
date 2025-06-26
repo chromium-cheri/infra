@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa95cff4_5ef89388",
+        "filename": "go/src/infra/cros/recovery/internal/execs/pasit/pasit_execs.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-26T01:09:01Z",
+      "side": 1,
+      "message": "please add unit test for this function as it depend to state name and we had cases when enum changes and no one notice it and then system was crashing :)",
+      "revId": "414a208e592abf92d2868d256b9e4f4940b1110e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
