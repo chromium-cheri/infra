@@ -198,6 +198,9 @@ func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg,
 			logger.Println(d, k, v)
 		}
 	}
+	if configParams.TestParams == nil {
+		configParams.TestParams = paramMap{}
+	}
 	for k, v := range lsnexues {
 		configParams.TestParams[k] = v
 	}
