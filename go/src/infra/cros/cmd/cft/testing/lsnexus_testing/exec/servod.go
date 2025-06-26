@@ -9,6 +9,7 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"strings"
 
 	"github.com/google/go-cmp/cmp"
 	"google.golang.org/protobuf/testing/protocmp"
@@ -26,6 +27,27 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl lsnex
 	if err := verifyServodSetGetlidOpen(ctx, logger, cl); err != nil {
 		return err
 	}
+	if err := verifyEcho(ctx, logger, cl); err != nil {
+		return err
+	}
+	return nil
+}
+
+func verifyEcho(ctx context.Context, logger *log.Logger, cl lsnexus.LSNexusServiceClient) error {
+	logger.Println("verifyEcho: Verifying Echo request to LSNexus")
+	testMsg := "hello lsnexus echo"
+	req := &lsnexus.EchoRequest{Msg: testMsg}
+
+	rsp, err := cl.Echo(ctx, req)
+	if err != nil {
+		return fmt.Errorf("failed to call Echo: %w", err)
+	}
+
+	if !strings.Contains(rsp.GetResult(), testMsg) {
+		return fmt.Errorf("unexpected echo response: got %q, want %q", rsp.GetResult(), testMsg)
+	}
+
+	logger.Println("verifyEcho: verification was successful")
 	return nil
 }
 
