@@ -105,6 +105,24 @@
       "parentUuid": "85fa3e91_535d979f",
       "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd0c924_48620dbe",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-26T22:12:20Z",
+      "side": 1,
+      "message": "if we keep the original ordering `depsfile` gets removed by \n\n```\n\tdefer func() {\n\t\t// don\u0027t remove depfile if it is used as output.\n\t\tif slices.Contains(step.cmd.Outputs, step.cmd.Depfile) {\n\t\t\treturn\n\t\t}\n\t\tb.hashFS.Remove(ctx, step.cmd.ExecRoot, step.cmd.Depfile)\n\t\tb.hashFS.Flush(ctx, step.cmd.ExecRoot, []string{step.cmd.Depfile})\n\t}()\n```\nin  `b.updateDeps(ctx, step)` of `siso/build/exec_local.go`\n\nThen after remote cache hit `depsfile` is missing in following check: \n```\n\t// need to update deps for cache hit for deps\u003dgcc, msvc.\n\t// even if cache hit, deps should be updated with gcc depsfile,\n\t// or with msvc showIncludes outputs.\n\tif err \u003d b.updateDeps(ctx, step); err !\u003d nil {\n\t\treturn err\n\t}\n\treturn b.outputs(ctx, step)\n```\nin `execRemoteCache` of `siso/build/exec_remote.go`",
+      "parentUuid": "1934c485_c0ed0848",
+      "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
