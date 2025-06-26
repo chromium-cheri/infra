@@ -76,8 +76,227 @@ func (s *LsNexus) CallServod(ctx context.Context, req *lsnexus.CallServodRequest
 			return nil, err
 		}
 		return rspn, nil
+	case lsnexus.CallServodRequest_GET_SERVOD_VERSION:
+		rspn, err := s.getServodVersion(ctx)
+		if err != nil {
+			err = fmt.Errorf("failed to run get servod version request: %w", err)
+			s.log(err)
+			return nil, err
+		}
+		return rspn, nil
 	}
 	return nil, status.Error(codes.Unimplemented, "the specified call servod method not implemented")
+}
+
+func (s *LsNexus) RemoveFile(ctx context.Context, req *lsnexus.RemoveFileRequest) (*lsnexus.RemoveFileResponse, error) {
+	s.log("Serving RemoveFile request for file:", req.GetFileName())
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	bolsReq := &bols.RemoveFileRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Filename: req.GetFileName(),
+	}
+
+	if _, err := s.cl.RemoveFile(ctx, bolsReq); err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS RemoveFile: %w", err))
+	}
+
+	s.log("Successfully removed file:", req.GetFileName())
+	return &lsnexus.RemoveFileResponse{}, nil
+}
+
+func (s *LsNexus) MakeDir(ctx context.Context, req *lsnexus.MakeDirRequest) (*lsnexus.MakeDirResponse, error) {
+	s.log("Serving MakeDir request for path:", req.GetPath())
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	bolsReq := &bols.MakeDirRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Path: req.GetPath(),
+	}
+
+	if _, err := s.cl.MakeDir(ctx, bolsReq); err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS MakeDir: %w", err))
+	}
+
+	s.log("Successfully made directory:", req.GetPath())
+	return &lsnexus.MakeDirResponse{}, nil
+}
+
+func (s *LsNexus) RemoveDir(ctx context.Context, req *lsnexus.RemoveDirRequest) (*lsnexus.RemoveDirResponse, error) {
+	s.log("Serving RemoveDir request for path:", req.GetPath())
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	bolsReq := &bols.RemoveDirRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Path:      req.GetPath(),
+		RemoveAll: true, // Recursively remove the directory and its contents.
+	}
+
+	if _, err := s.cl.RemoveDir(ctx, bolsReq); err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS RemoveDir: %w", err))
+	}
+
+	s.log("Successfully removed directory:", req.GetPath())
+	return &lsnexus.RemoveDirResponse{}, nil
+}
+
+func (s *LsNexus) MakeTempDir(ctx context.Context, req *lsnexus.MakeTempDirRequest) (*lsnexus.MakeTempDirResponse, error) {
+	s.log("Serving MakeTempDir request, parent dir:", req.GetParent())
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	bolsReq := &bols.MakeTempDirRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Dir: req.GetParent(),
+		// Pattern is left empty to use the default behavior of the BOLS service.
+	}
+
+	bolsRsp, err := s.cl.MakeTempDir(ctx, bolsReq)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS MakeTempDir: %w", err))
+	}
+
+	if bolsRsp.GetInfo() == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS MakeTempDir returned a response with no directory info"))
+	}
+
+	path := bolsRsp.GetInfo().GetPath()
+	s.log("Successfully created temp directory:", path)
+
+	return &lsnexus.MakeTempDirResponse{
+		Path: path,
+	}, nil
+}
+
+func (s *LsNexus) Echo(ctx context.Context, req *lsnexus.EchoRequest) (*lsnexus.EchoResponse, error) {
+	s.log("Serving Echo request")
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	bolsReq := &bols.EchoServodRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Echo: req.GetMsg(),
+	}
+
+	bolsRsp, err := s.cl.EchoServod(ctx, bolsReq)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS EchoServod: %w", err))
+	}
+
+	return &lsnexus.EchoResponse{
+		Result: bolsRsp.GetResult(),
+	}, nil
+}
+
+func (s *LsNexus) RunFutility(ctx context.Context, req *lsnexus.RunFutilityRequest) (*lsnexus.RunFutilityResponse, error) {
+	s.log("Serving RunFutility request")
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	// Prepare parameters for the BOLS request.
+	bolsParams := req.GetParams()
+	if len(bolsParams) > 0 {
+		// Insert the servo_port argument as the second element, after the subcommand.
+		portArg := fmt.Sprintf("--servo_port=%d", s.servodPort)
+		bolsParams = append(bolsParams[:1], append([]string{portArg}, bolsParams[1:]...)...)
+	}
+
+	bolsReq := &bols.RunFutilityRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Params: bolsParams,
+	}
+
+	s.log(fmt.Sprintf("Calling BOLS RunFutility with params: %v", bolsReq.Params))
+	bolsRsp, err := s.cl.RunFutility(ctx, bolsReq)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS RunFutility: %w", err))
+	}
+
+	// The OutputStream message is structurally identical between the lsnexus and bols packages,
+	// but they are distinct types. We need to copy the fields.
+	output := bolsRsp.GetOutput()
+	lsnexusOutput := &lsnexus.OutputStream{}
+	if output != nil {
+		lsnexusOutput.Stdout = output.GetStdout()
+		lsnexusOutput.Stderr = output.GetStderr()
+	}
+
+	return &lsnexus.RunFutilityResponse{
+		Output: lsnexusOutput,
+	}, nil
+}
+
+func (s *LsNexus) RunFlashEC(ctx context.Context, req *lsnexus.RunFlashECRequest) (*lsnexus.RunFlashECResponse, error) {
+	s.log("Serving RunFlashEC request")
+	if s.cl == nil {
+		return nil, s.logAndReturnErr(errors.New("BOLS is not available"))
+	}
+
+	// Prepare parameters for the BOLS request.
+	bolsParams := req.GetParams()
+	// As per the requirement, insert the port if other parameters are present.
+	if len(bolsParams) > 0 {
+		bolsParams = append([]string{fmt.Sprintf("--port=%d", s.servodPort)}, bolsParams...)
+	}
+
+	bolsReq := &bols.RunFlashECRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+		Params: bolsParams,
+	}
+
+	s.log(fmt.Sprintf("Calling BOLS RunFlashEC with params: %v", bolsReq.Params))
+	bolsRsp, err := s.cl.RunFlashEC(ctx, bolsReq)
+	if err != nil {
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to call BOLS RunFlashEC: %w", err))
+	}
+
+	output := bolsRsp.GetOutput()
+	lsnexusOutput := &lsnexus.OutputStream{}
+	if output != nil {
+		lsnexusOutput.Stdout = output.GetStdout()
+		lsnexusOutput.Stderr = output.GetStderr()
+	}
+
+	return &lsnexus.RunFlashECResponse{
+		Output: lsnexusOutput,
+	}, nil
 }
 
 func (s *LsNexus) log(args ...any) {
@@ -142,6 +361,28 @@ func (s *LsNexus) setServodRequest(ctx context.Context, req *lsnexus.CallServodR
 		return nil, err
 	}
 	return &lsnexus.CallServodResponse{Result: &lsnexus.CallServodResponse_Success_{}}, nil
+}
+
+func (s *LsNexus) getServodVersion(ctx context.Context) (*lsnexus.CallServodResponse, error) {
+	bolsReq := &bols.GetServodVersionRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    s.servodPort,
+			ServoSerial:   s.servodSerial,
+			ContainerName: s.servodContainer,
+		},
+	}
+	bolsRsp, err := s.cl.GetServodVersion(ctx, bolsReq)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get servod version from BOLS: %w", err)
+	}
+	return &lsnexus.CallServodResponse{
+		Result: &lsnexus.CallServodResponse_Success_{
+			Success: &lsnexus.CallServodResponse_Success{
+				Result: &bols.ServodValue{
+					Value: &bols.ServodValue_StringValue{StringValue: bolsRsp.GetVersion()},
+				},
+			},
+		}}, nil
 }
 
 func (s *LsNexus) DownloadServoLogs(ctx context.Context, req *lsnexus.DownloadServoLogsRequest) (*lsnexus.DownloadServoLogsResponse, error) {
