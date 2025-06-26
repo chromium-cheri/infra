@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "418feebf_8aa37d8d",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-26T22:54:33Z",
+      "side": 1,
+      "message": "nit: comment not match function name verifyFileAPIs",
+      "revId": "c5d7d070b584477e1fc90b90620e3d079fa2e323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa27741_e60645f5",
+        "filename": "go/src/infra/cros/cmd/cft/testing/lsnexus_testing/exec/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-06-26T22:54:33Z",
+      "side": 1,
+      "message": "nit: May I know why using ```!strings.Contains(rsp.GetResult(), testMsg)``` rather than ```rsp.GetResult() !\u003d testMsg``` ?  Is rsp.GetResult() can contain sth other than testMsg ?",
+      "revId": "c5d7d070b584477e1fc90b90620e3d079fa2e323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
