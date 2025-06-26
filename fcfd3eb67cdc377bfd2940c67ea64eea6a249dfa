@@ -69,6 +69,24 @@
       "parentUuid": "6c7fe9e2_08fac8ba",
       "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fa3e91_535d979f",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-26T06:46:54Z",
+      "side": 1,
+      "message": "let me rebase and see -- good thing the e2e test will tell us",
+      "parentUuid": "2c47e827_46e62584",
+      "revId": "fcfd3eb67cdc377bfd2940c67ea64eea6a249dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
