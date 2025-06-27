@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "534288d6_dfca3d0f",
+        "filename": "go/src/infra/cros/recovery/.gitignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-06-27T06:17:52Z",
+      "side": 1,
+      "message": "Might be better to submit this as a different CL mentioning the update to .gitignore?",
+      "revId": "3539b9150eb7c2365b04e3c3ab4fe1c4f173b4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2b87e0_556a7306",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-06-27T06:17:52Z",
+      "side": 1,
+      "message": "Could this be the error expected (nil or otherwise) instead of a boolean? Your test comparisons could then just be if errors.Is(err, tt.wantErr)",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 9
+      },
+      "revId": "3539b9150eb7c2365b04e3c3ab4fe1c4f173b4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0831c98d_0d88ed00",
+        "filename": "go/src/infra/cros/recovery/internal/execs/dut/dut_execs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-06-27T06:17:52Z",
+      "side": 1,
+      "message": "Nit: This test name might make more sense as \"state:invalid\"",
+      "revId": "3539b9150eb7c2365b04e3c3ab4fe1c4f173b4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
