@@ -16,6 +16,46 @@
       "message": "This CL implement StopServod for both bols_satlab and bols_labstation. Please review. Thanks.",
       "revId": "aeaf467d819297a268f3a6c9f8496f003dd3fba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e37776ad_62dc387d",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T20:44:52Z",
+      "side": 1,
+      "message": "i think we need check if servod is running by calling `servodtool instance show --port {servod-port}` \n- if exist, then stop\n- if not, then exit with success",
+      "revId": "aeaf467d819297a268f3a6c9f8496f003dd3fba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ec07be_176782fa",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T20:44:52Z",
+      "side": 1,
+      "message": "i think we need to check if container `IsUp`\n- if yes, then remove\n- if not, then exit with success",
+      "range": {
+        "startLine": 512,
+        "startChar": 1,
+        "endLine": 514,
+        "endChar": 2
+      },
+      "revId": "aeaf467d819297a268f3a6c9f8496f003dd3fba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
