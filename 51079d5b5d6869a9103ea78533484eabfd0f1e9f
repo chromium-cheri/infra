@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7929af9_18980e09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T02:52:19Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "51079d5b5d6869a9103ea78533484eabfd0f1e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22a740e_2de42a6c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T02:52:19Z",
+      "side": 1,
+      "message": "i think container name is checked in dockerClient so we can drop it here. it also will simplify checks.",
+      "range": {
+        "startLine": 447,
+        "startChar": 4,
+        "endLine": 447,
+        "endChar": 23
+      },
+      "revId": "51079d5b5d6869a9103ea78533484eabfd0f1e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
