@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"sync"
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/iterator"
@@ -20,6 +21,7 @@ import (
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/infra/unifiedfleet/app/controller"
+	"go.chromium.org/infra/unifiedfleet/app/model/registration"
 	"go.chromium.org/infra/unifiedfleet/app/util"
 )
 
@@ -79,6 +81,9 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 	}()
 	logging.Infof(ctx, "Setting namespce as OS")
 	ctx, err := util.SetupDatastoreNamespace(ctx, util.OSNamespace)
+	if err != nil {
+		return errors.Annotate(err, "setting DataStore namespace").Err()
+	}
 	client, err := bigquery.NewClient(ctx, "nlyte-tng-prod")
 	if err != nil {
 		return fmt.Errorf("bigquery.NewClient: %w", err)
@@ -99,7 +104,11 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 		return errors.Annotate(err, "executing nlyte query").Err()
 	}
 
-	return parallel.WorkPool(16, func(c chan<- func() error) {
+	var merr []error
+
+	// Use sync.Map to ensure we don't have a data race while writing
+	nlyteAssetMap := &sync.Map{}
+	err = parallel.WorkPool(16, func(c chan<- func() error) {
 		for {
 			var row assetResult
 			if err := it.Next(&row); err != nil {
@@ -112,6 +121,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 			} else {
 				logging.Debugf(ctx, "Nlyte sync attempt got data: %+v", row)
 				c <- func() error {
+					nlyteAssetMap.Store(row.Tag, struct{}{})
 					na, err := row.toAssetProto()
 					if err != nil {
 						return err
@@ -121,22 +131,61 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 			}
 		}
 	})
+	if err != nil {
+		merr = append(merr, errors.Annotate(err, "upcerting Nlyte assets").Err())
+	}
+
+	err = parallel.WorkPool(16, func(c chan<- func() error) {
+		var token string
+		var page []*ufspb.Asset
+		var total int
+		for page, token, err = registration.ListNlyteAssets(ctx, 1000, token, nil, true); token != "" && err == nil; {
+			total += len(page)
+			for _, v := range page {
+				c <- func() error {
+					if _, ok := nlyteAssetMap.Load(v.Name); !ok {
+						// UFS stored asset was not in the query results; delete
+						logging.Debugf(ctx, "Removing stale UFS asset %q", v.Name)
+						err = controller.DeleteNlyteAsset(ctx, v.Name)
+						if err != nil {
+							logging.Errorf(ctx, "Unable to remove stale UFS asset %q: %s", v.Name, err)
+						}
+					}
+					return errors.Annotate(err, "removing stale asset").Err()
+				}
+			}
+		}
+		logging.Debugf(ctx, "Checked %d assets for staleness", total)
+		if err != nil {
+			c <- func() error {
+				return err
+			}
+		}
+	})
+	if err != nil {
+		merr = append(merr, errors.Annotate(err, "checking for stale assets").Err())
+	}
+
+	return errors.Join(merr...)
 }
 
 // Create a new nlyte asset Kind if one does not exist, otherwise update an existing nlyte asset Kind.
 func nlyteUpcertAsset(ctx context.Context, nlyteAsset *ufspb.Asset) error {
 	ufsAsset, err := controller.GetNlyteAsset(ctx, nlyteAsset.Name)
 	if err == nil {
-		logging.Debugf(ctx, "Nlyte kind asset %s found", nlyteAsset.Name)
+		logging.Debugf(ctx, "Nlyte kind asset %q found", nlyteAsset.Name)
 		if proto.Equal(ufsAsset, nlyteAsset) {
-			logging.Debugf(ctx, "Nlyte kind asset %s is up to date", nlyteAsset.Name)
+			logging.Debugf(ctx, "Nlyte kind asset %q is up to date", nlyteAsset.Name)
 		} else {
-			logging.Debugf(ctx, "Nlyte kind asset %s is out of date, updating", nlyteAsset.Name)
+			logging.Debugf(ctx, "Nlyte kind asset %q is out of date, updating", nlyteAsset.Name)
 			_, err = controller.UpdateNlyteAsset(ctx, nlyteAsset, nil)
 		}
 	} else if util.IsNotFoundError(err) {
-		logging.Debugf(ctx, "Unable to find nlye kind asset %s, creating", nlyteAsset.Name)
+		logging.Debugf(ctx, "Unable to find nlye kind asset %q, creating", nlyteAsset.Name)
 		_, err = controller.NlyteAssetRegistration(ctx, nlyteAsset)
+	}
+	if err != nil {
+		logging.Errorf(ctx, "Unable to upscert Nlyte asset %q: %s", nlyteAsset.Name, err)
 	}
 	return err
 }
