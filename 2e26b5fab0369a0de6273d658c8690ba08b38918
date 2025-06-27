@@ -22,6 +22,30 @@
       },
       "revId": "2e26b5fab0369a0de6273d658c8690ba08b38918",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a4e3d3_1291429e",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-06-27T20:59:34Z",
+      "side": 0,
+      "message": "These are not removed. `go-fmt` added a space to align all the struct types, and Git/Gerrit shows the change as an addition + deletion.",
+      "parentUuid": "5d483f90_493941fb",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 20
+      },
+      "revId": "2e26b5fab0369a0de6273d658c8690ba08b38918",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
