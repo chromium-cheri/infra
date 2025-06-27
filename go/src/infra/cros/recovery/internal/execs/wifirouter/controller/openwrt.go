@@ -42,9 +42,13 @@ const (
 	// files.
 	openWrtArchiveFileExt = ".tar.xz"
 
-	// openWrtImageFileExt is the file extension of all OpenWrt image binary
+	// openWrtBinImageFileExt is the file extension of old OpenWrt image binary
 	// files contained within image archive files.
-	openWrtImageFileExt = ".bin"
+	openWrtBinImageFileExt = ".bin"
+
+	// openWrtItbImageFileExt is the file extension of new OpenWrt image binary
+	// files contained within image archive files.
+	openWrtItbImageFileExt = ".itb"
 )
 
 // hostIsOpenWrtRouter checks if the remote host is an OpenWrt router.
@@ -543,9 +547,9 @@ func (c *OpenWrtRouterController) downloadImageToDevice(ctx context.Context, ima
 		"-J",
 		"--xz",
 
-		// Only extract image binary file.
+		// Only extract sysupgrade image file.
 		"--wildcards",
-		"*"+openWrtImageFileExt,
+		"*-sysupgrade*",
 
 		// List extracted files in stdout (paths will be relative).
 		"-v",
@@ -554,7 +558,8 @@ func (c *OpenWrtRouterController) downloadImageToDevice(ctx context.Context, ima
 		return "", errors.Annotate(err, "failed to extract binary from archive %q on router", archiveRouterPath).Err()
 	}
 	imageBinaryRouterPath := filepath.Join(tmpDir, strings.TrimSpace(tarRunOutput))
-	if !strings.HasSuffix(imageBinaryRouterPath, openWrtImageFileExt) {
+	if !strings.HasSuffix(imageBinaryRouterPath, openWrtBinImageFileExt) &&
+		!strings.HasSuffix(imageBinaryRouterPath, openWrtItbImageFileExt) {
 		return "", errors.Reason("invalid image binary file %q extracted from image archive %q on router", imageBinaryRouterPath, imageArchiveGCSPath).Err()
 	}
 	exists, err := ssh.TestFileExists(ctx, c.sshRunner, imageBinaryRouterPath)
