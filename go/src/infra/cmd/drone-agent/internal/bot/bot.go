@@ -66,10 +66,10 @@ func (b realBot) Drain() error {
 	log.Printf("Draining bot %s", b.config.BotID)
 	f, err := os.Create(b.config.drainFilePath())
 	if err != nil {
-		return errors.Annotate(err, "drain bot %s", b.config.BotID).Err()
+		return errors.Fmt("drain bot %s: %w", b.config.BotID, err)
 	}
 	if err := f.Close(); err != nil {
-		return errors.Annotate(err, "drain bot %s", b.config.BotID).Err()
+		return errors.Fmt("drain bot %s: %w", b.config.BotID, err)
 	}
 	return nil
 }
@@ -96,11 +96,11 @@ func NewStarter(c *http.Client, swarmingURL string) Starter {
 // to interact with the bot.
 func (s Starter) Start(c Config) (b Bot, err error) {
 	if err := s.downloadBotCode(c); err != nil {
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		return nil, errors.Fmt("start bot with %+v: %w", c, err)
 	}
 	f, err := os.Create(c.logFilePath())
 	if err != nil {
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		return nil, errors.Fmt("start bot with %+v: %w", c, err)
 	}
 	defer func() {
 		if err != nil {
@@ -112,7 +112,7 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	cmd.Stderr = f
 	cmd.Env = append(c.env(), os.Environ()...)
 	if err := cmd.Start(); err != nil {
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		return nil, errors.Fmt("start bot with %+v: %w", c, err)
 	}
 	bot := realBot{
 		config:     c,
@@ -123,7 +123,7 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 	control, err := addToCgroup(c.BotID, uint64(cmd.Process.Pid), c.Resources)
 	if err != nil {
 		bot.TerminateOrKill()
-		return nil, errors.Annotate(err, "start bot with %+v", c).Err()
+		return nil, errors.Fmt("start bot with %+v: %w", c, err)
 	}
 	bot.cgroup = control
 	log.Printf("Bot for %s started", c.BotID)
@@ -133,24 +133,24 @@ func (s Starter) Start(c Config) (b Bot, err error) {
 func (s Starter) downloadBotCode(c Config) error {
 	f, err := os.Create(c.botZipPath())
 	if err != nil {
-		return errors.Annotate(err, "download bot code for %+v", c).Err()
+		return errors.Fmt("download bot code for %+v: %w", c, err)
 	}
 	defer f.Close()
 
 	resp, err := s.client.Get(s.botCodeURL(c.BotID))
 	if err != nil {
-		return errors.Annotate(err, "download bot code for %+v", c).Err()
+		return errors.Fmt("download bot code for %+v: %w", c, err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
-		return errors.Reason("download bot code for %+v: unexpected status %v", c, resp.StatusCode).Err()
+		return errors.Fmt("download bot code for %+v: unexpected status %v", c, resp.StatusCode)
 	}
 
 	if _, err := io.Copy(f, resp.Body); err != nil {
-		return errors.Annotate(err, "download bot code for %+v", c).Err()
+		return errors.Fmt("download bot code for %+v: %w", c, err)
 	}
 	if err := f.Close(); err != nil {
-		return errors.Annotate(err, "download bot code for %+v", c).Err()
+		return errors.Fmt("download bot code for %+v: %w", c, err)
 	}
 	return nil
 }
