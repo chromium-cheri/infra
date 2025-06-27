@@ -37,7 +37,7 @@ func (gs *gsSource) Open(ctx context.Context, tmp string) (io.ReadCloser, error)
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
-		return nil, errors.Annotate(err, "gsutil call failed").Err()
+		return nil, errors.Fmt("gsutil call failed: %w", err)
 	}
 
 	return os.Open(tmp)

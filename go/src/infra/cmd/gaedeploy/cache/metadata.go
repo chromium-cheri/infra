@@ -38,7 +38,7 @@ func readMetadata(ctx context.Context, dir string) (m cacheMetadata, err error) 
 	blob, err := os.ReadFile(metadataPath(dir))
 	if err != nil {
 		if !os.IsNotExist(err) {
-			err = errors.Annotate(err, "failed to read the existing metadata file").Err()
+			err = errors.Fmt("failed to read the existing metadata file: %w", err)
 			return
 		}
 		err = nil
@@ -64,10 +64,10 @@ func modifyMetadata(ctx context.Context, dir string, cb func(m *cacheMetadata)) 
 
 	blob, err := json.MarshalIndent(&m, "", "  ")
 	if err != nil {
-		return errors.Annotate(err, "failed to marshal metadata").Err()
+		return errors.Fmt("failed to marshal metadata: %w", err)
 	}
 	if err := os.WriteFile(metadataPath(dir), blob, 0600); err != nil {
-		return errors.Annotate(err, "failed to write the metadata file").Err()
+		return errors.Fmt("failed to write the metadata file: %w", err)
 	}
 	return nil
 }

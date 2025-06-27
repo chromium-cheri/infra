@@ -31,7 +31,7 @@ func fetchAndUntar(ctx context.Context, src source.Source, tmpName, destDir stri
 	logging.Infof(ctx, "Fetching the tarball...")
 	rc, err := src.Open(ctx, tmpName)
 	if err != nil {
-		return errors.Annotate(err, "failed to fetch the tarball").Err()
+		return errors.Fmt("failed to fetch the tarball: %w", err)
 	}
 	defer rc.Close()
 
@@ -42,7 +42,7 @@ func fetchAndUntar(ctx context.Context, src source.Source, tmpName, destDir stri
 
 	gz, err := gzip.NewReader(r)
 	if err != nil {
-		return errors.Annotate(err, "failed to read the gzip header").Err()
+		return errors.Fmt("failed to read the gzip header: %w", err)
 	}
 	defer gz.Close()
 
@@ -53,23 +53,23 @@ func fetchAndUntar(ctx context.Context, src source.Source, tmpName, destDir stri
 			break
 		}
 		if err != nil {
-			return errors.Annotate(err, "error when reading the tar file").Err()
+			return errors.Fmt("error when reading the tar file: %w", err)
 		}
 		if err := extractOneFromTar(ctx, header, tr, destDir); err != nil {
-			return errors.Annotate(err, "when extracting %q", header.Name).Err()
+			return errors.Fmt("when extracting %q: %w", header.Name, err)
 		}
 	}
 
 	// Read the rest of the file to update the hash. Theoretically it may have
 	// some trailer that the gzip reader didn't read.
 	if _, err := io.Copy(io.Discard, r); err != nil {
-		return errors.Annotate(err, "failed to read the file trailer").Err()
+		return errors.Fmt("failed to read the file trailer: %w", err)
 	}
 
 	// Verify the hash.
 	if got, want := h.Sum(nil), src.SHA256(); !bytes.Equal(got, want) {
-		return errors.Reason("tarball hash mismatch: got %q, want %q",
-			hex.EncodeToString(got), hex.EncodeToString(want)).Err()
+		return errors.Fmt("tarball hash mismatch: got %q, want %q",
+			hex.EncodeToString(got), hex.EncodeToString(want))
 	}
 
 	logging.Infof(ctx, "Done.")
@@ -84,12 +84,12 @@ func fetchAndUntar(ctx context.Context, src source.Source, tmpName, destDir stri
 // All attributes other than +x owner bit are silently discarded.
 func extractOneFromTar(ctx context.Context, h *tar.Header, r io.Reader, destDir string) error {
 	if h.Typeflag != tar.TypeDir && h.Typeflag != tar.TypeReg && h.Typeflag != tar.TypeSymlink {
-		return errors.Reason("unsupported type %d", h.Typeflag).Err()
+		return errors.Fmt("unsupported type %d", h.Typeflag)
 	}
 
 	name := filepath.Clean(filepath.FromSlash(h.Name))
 	if strings.HasPrefix(name, ".."+string(filepath.Separator)) {
-		return errors.Reason("fishy name").Err()
+		return errors.New("fishy name")
 	}
 
 	if h.Typeflag == tar.TypeDir {
@@ -100,7 +100,7 @@ func extractOneFromTar(ctx context.Context, h *tar.Header, r io.Reader, destDir 
 		target := filepath.FromSlash(h.Linkname)
 		destRel := filepath.Clean(filepath.Join(filepath.Dir(name), target))
 		if strings.HasPrefix(destRel, ".."+string(filepath.Separator)) {
-			return errors.Reason("fishy link target %q", h.Linkname).Err()
+			return errors.Fmt("fishy link target %q", h.Linkname)
 		}
 		return os.Symlink(target, filepath.Join(destDir, name))
 	}
@@ -112,14 +112,14 @@ func extractOneFromTar(ctx context.Context, h *tar.Header, r io.Reader, destDir 
 
 	dest, err := os.OpenFile(filepath.Join(destDir, name), os.O_WRONLY|os.O_CREATE, perms)
 	if err != nil {
-		return errors.Annotate(err, "failed to open the destination file").Err()
+		return errors.Fmt("failed to open the destination file: %w", err)
 	}
 	defer dest.Close() // fallback on errors
 	if _, err := io.Copy(dest, r); err != nil {
-		return errors.Annotate(err, "extraction failed").Err()
+		return errors.Fmt("extraction failed: %w", err)
 	}
 	if err := dest.Close(); err != nil {
-		return errors.Annotate(err, "failed to flush the file").Err()
+		return errors.Fmt("failed to flush the file: %w", err)
 	}
 	return nil
 }

@@ -117,7 +117,7 @@ func (c *commandBase) Run(a subcommands.Application, args []string, env subcomma
 func (c *commandBase) handleArgsAndFlags(args []string, env subcommands.Env) error {
 	switch {
 	case len(args) != 0:
-		return errors.Reason("unexpected positional arguments %q", args).Err()
+		return errors.Fmt("unexpected positional arguments %q", args)
 	case c.extraFlags.appID && c.appID == appIDPlaceholder:
 		return errBadFlag("-app-id", "a value is required")
 	case c.extraFlags.tarball && c.tarballSource == tarballSourcePlaceholder:
@@ -144,12 +144,12 @@ func (c *commandBase) handleArgsAndFlags(args []string, env subcommands.Env) err
 		default:
 			home, err := os.UserHomeDir()
 			if err != nil {
-				return errors.Annotate(err, "failed to determine the home dir, pass -cache-dir directly").Err()
+				return errors.Fmt("failed to determine the home dir, pass -cache-dir directly: %w", err)
 			}
 			cacheDir = filepath.Join(home, ".gaedeploy_cache")
 		}
 		if err := os.MkdirAll(cacheDir, 0700); err != nil {
-			return errors.Annotate(err, "failed to create the cache directory").Err()
+			return errors.Fmt("failed to create the cache directory: %w", err)
 		}
 		c.cache = &cache.Cache{Root: cacheDir}
 	}
@@ -162,7 +162,7 @@ var isCLIError = errtag.Make("bad CLI invocation", true)
 
 // errBadFlag produces an error related to malformed or absent CLI flag
 func errBadFlag(flag, msg string) error {
-	return errors.Reason("bad %q: %s", flag, msg).Tag(isCLIError).Err()
+	return isCLIError.Apply(errors.Fmt("bad %q: %s", flag, msg))
 }
 
 // handleErr prints the error and returns the process exit code.

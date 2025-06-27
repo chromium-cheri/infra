@@ -38,7 +38,7 @@ func (s DroneStarter) Start(botID string) (Bot, error) {
 	workingDirPrefix := abbreviate(botID, workingDirPrefixLength)
 	dir, err := os.MkdirTemp(s.WorkingDir, workingDirPrefix+".")
 	if err != nil {
-		return nil, errors.Annotate(err, "start bot %v", botID).Err()
+		return nil, errors.Fmt("start bot %v: %w", botID, err)
 	}
 	if err := s.shareCIPDCacheWithBot(dir); err != nil {
 		// The bot can run without problem with its own CIPD cache, though it
@@ -48,7 +48,7 @@ func (s DroneStarter) Start(botID string) (Bot, error) {
 	b, err := s.StartBotFunc(s.BotConfigFunc(botID, dir))
 	if err != nil {
 		_ = os.RemoveAll(dir)
-		return nil, errors.Annotate(err, "start bot %v", botID).Err()
+		return nil, errors.Fmt("start bot %v: %w", botID, err)
 	}
 	return b, nil
 }
