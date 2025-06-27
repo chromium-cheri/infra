@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2f29b2a_7b6b20be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T18:53:37Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "a8322281b0817be72349260e7544d65eec9faa02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df501bff_07c8b3a7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T18:53:37Z",
+      "side": 1,
+      "message": "please convert it to switch as it will help to generate logs about what is detected, and default can generate error.",
+      "range": {
+        "startLine": 561,
+        "startChar": 1,
+        "endLine": 564,
+        "endChar": 2
+      },
+      "revId": "a8322281b0817be72349260e7544d65eec9faa02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
