@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "19c575aa_849cac92",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2025-06-27T19:38:28Z",
+      "side": 1,
+      "message": "0.17.4 is current.\n\nhttps://pypi.org/project/altgraph/\nhttps://github.com/ronaldoussoren/altgraph/tags",
+      "revId": "41b0392379b40d71e93011c6987074a6f13c86ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ea5d4c30_061b7d8b",
@@ -31,6 +48,29 @@
       "writtenOn": "2025-06-27T19:15:31Z",
       "side": 1,
       "message": "PTAL\n\nSee the bug for details",
+      "revId": "41b0392379b40d71e93011c6987074a6f13c86ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df37914_2cae4e52",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2025-06-27T19:38:28Z",
+      "side": 1,
+      "message": "Don’t know if py2_py3 is necessary, as we’ll never use py2 again. I’d follow the lead that we used for macholib and specify this as py3-only.",
+      "range": {
+        "startLine": 735,
+        "startChar": 38,
+        "endLine": 735,
+        "endChar": 45
+      },
       "revId": "41b0392379b40d71e93011c6987074a6f13c86ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
