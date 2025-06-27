@@ -77,9 +77,15 @@ func GetStateRecord(ctx context.Context, id string) (*ufspb.StateRecord, error) 
 	return nil, err
 }
 
-// UpdateStateRecord updates a state record in datastore.
+// UpdateStateRecord updates a state record in datastore with latest update
+// time.
 func UpdateStateRecord(ctx context.Context, stateRecord *ufspb.StateRecord) (*ufspb.StateRecord, error) {
 	stateRecord.UpdateTime = timestamppb.Now()
+	return UpdateRawStateRecord(ctx, stateRecord)
+}
+
+// UpdateRawStateRecord updates a state record in datastore with raw data.
+func UpdateRawStateRecord(ctx context.Context, stateRecord *ufspb.StateRecord) (*ufspb.StateRecord, error) {
 	pm, err := ufsds.PutSingle(ctx, stateRecord, newRecordEntity)
 	if err == nil {
 		return pm.(*ufspb.StateRecord), err
