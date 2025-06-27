@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56013831_1c5fd85e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T22:30:51Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "59420663e61f316a0f4d7f0e4297305dd0d49ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21294336_322ef78f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1758,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-27T22:30:51Z",
+      "side": 1,
+      "message": "nits: wonder if we can merge all of then as a list of paths",
+      "range": {
+        "startLine": 1747,
+        "startChar": 3,
+        "endLine": 1758,
+        "endChar": 5
+      },
+      "revId": "59420663e61f316a0f4d7f0e4297305dd0d49ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
