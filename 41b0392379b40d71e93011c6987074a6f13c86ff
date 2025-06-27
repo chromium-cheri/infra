@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7165e4b1_2160ac77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002182
+      },
+      "writtenOn": "2025-06-27T19:53:14Z",
+      "side": 1,
+      "message": "Done. Now I know how to read the page :)",
+      "parentUuid": "19c575aa_849cac92",
+      "revId": "41b0392379b40d71e93011c6987074a6f13c86ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ea5d4c30_061b7d8b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -65,6 +83,30 @@
       "writtenOn": "2025-06-27T19:38:28Z",
       "side": 1,
       "message": "Don’t know if py2_py3 is necessary, as we’ll never use py2 again. I’d follow the lead that we used for macholib and specify this as py3-only.",
+      "range": {
+        "startLine": 735,
+        "startChar": 38,
+        "endLine": 735,
+        "endChar": 45
+      },
+      "revId": "41b0392379b40d71e93011c6987074a6f13c86ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68dbdabb_e532323c",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1002182
+      },
+      "writtenOn": "2025-06-27T19:53:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7df37914_2cae4e52",
       "range": {
         "startLine": 735,
         "startChar": 38,
