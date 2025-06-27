@@ -728,6 +728,18 @@ wheel: <
 
 * *universal*
 
+### 0.17.3
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/altgraph-py2_py3"
+  version: "version:0.17.3"
+>
+```
+
+
+* *universal*
+
 ## **ansicon**
 
 ### 1.89.0
