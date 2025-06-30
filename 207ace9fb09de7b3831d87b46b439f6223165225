@@ -43,6 +43,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5ba7587_be7c5226",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T18:07:04Z",
+      "side": 1,
+      "message": "extract to a separate func?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb63365c_d86ecf65",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T18:07:04Z",
+      "side": 1,
+      "message": "need logging for all info (pending requests, asking state) for original vs after, not only this logging.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08281cfa_8aaee522",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T18:07:04Z",
+      "side": 1,
+      "message": "we\u0027re doing loop check for every user/state? seems expensive. Only load once?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a7f88e_05a01522",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T18:07:04Z",
+      "side": 1,
+      "message": "You only care the priority of the first state you found? then should you make allStates as a map? as anyway if you find s as a key, you will use the cfg.GetPriority().",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7a052b75_075505d9",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
         "patchSetId": 3
