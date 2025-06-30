@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0396a52_1636259f",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-30T20:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fab56637_7a6ff3a7",
+      "range": {
+        "startLine": 423,
+        "startChar": 2,
+        "endLine": 423,
+        "endChar": 81
+      },
+      "revId": "199475cc899acf5dd95830e462fbcc1e5dd0a128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acf5d8da_64ced6a1",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2a1fe8_234b33e9",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-30T20:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acf5d8da_64ced6a1",
+      "revId": "199475cc899acf5dd95830e462fbcc1e5dd0a128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b9f8f0_fb9c9899",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-06-30T18:26:31Z",
       "side": 1,
       "message": "maybe compare with ServodStatus_SERVOD_RUNNING?\n\n\nbtw: container can be up but servod is stopped, so i think in this case better to copy servodStatus or export isUp separately. \n\n\nsorry i would provide it in the first review.\ni think we need has steps:\n- if servo up: do nothing\n- if servo is down but container is up: stop container, or just start servod.\n- if both down: then proceed with a start.",
+      "range": {
+        "startLine": 505,
+        "startChar": 29,
+        "endLine": 505,
+        "endChar": 56
+      },
+      "revId": "199475cc899acf5dd95830e462fbcc1e5dd0a128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dadc528_84ad1579",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-30T20:59:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b9f8f0_fb9c9899",
       "range": {
         "startLine": 505,
         "startChar": 29,
