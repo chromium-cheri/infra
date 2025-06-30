@@ -378,10 +378,25 @@ func (s *service) StartServod(ctx context.Context, req *bols.StartServodRequest)
 		return nil, s.logAndReturnErr(
 			fmt.Errorf("failed to mark in use file: %w", err))
 	}
+	// 1. Check if servod process is running.
 	if getServodStatus(ctx, port) == bols.ServodStatus_SERVOD_RUNNING {
-		// Since servod has already been started, do not need to start again.
-		return &bols.StartServodResponse{}, nil
+		// 2. If it is running and StartServodRequest.ReuseExisting is true, just return.
+		if req.GetReuseExisting() {
+			s.logger.Println("Servod is already running and reuse is allowed. Skipping start.")
+			return &bols.StartServodResponse{}, nil
+		}
+		// 3. If it is running and StartServodRequest.ReuseExisting is not true, stop servod.
+		s.logger.Println("Servod is already running and reuse is not allowed. Stopping before start again...")
+		stopArgs := []string{"servod", fmt.Sprintf("PORT=%d", port)}
+		if out, err := exec.CommandContext(ctx, "stop", stopArgs...).CombinedOutput(); err != nil {
+			// Log the error but proceed, as 'stop' might fail if the process is unresponsive,
+			// but 'start' might still succeed in cleaning up and starting a new one.
+			s.logger.Printf("failed to stop existing servod at port %d, proceeding with start anyway: %s: %v", port, string(out), err)
+		}
+		// Sleep for three second to make sure.
+		time.Sleep(3 * time.Second)
 	}
+	// 4. Start servod.
 	args := []string{"servod"}
 	args = append(args, fmt.Sprintf("PORT=%d", port))
 	if board := req.GetBoard(); board != "" {
@@ -428,6 +443,8 @@ func (s *service) StopServod(ctx context.Context, req *bols.StopServodRequest) (
 		return nil, s.logAndReturnErr(
 			fmt.Errorf("failed to stop servod at port %d: %s: %w", port, string(out), err))
 	}
+	// Sleep for three second to make sure.
+	time.Sleep(3 * time.Second)
 	s.logger.Println("Served StopServod Request Successfully")
 	return &bols.StopServodResponse{}, nil
 }
