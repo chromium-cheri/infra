@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8a70c4_ac2656cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T17:50:08Z",
+      "side": 1,
+      "message": "Add another reviewer as it\u0027s a big change",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62a40484_5e189cd5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T17:50:08Z",
+      "side": 1,
+      "message": "I feel it\u0027s still updateStateHelper, you\u0027re not only decide, you\u0027re adding some logic to decide the state and then update.",
+      "range": {
+        "startLine": 470,
+        "startChar": 21,
+        "endLine": 470,
+        "endChar": 42
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a052b75_075505d9",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T17:50:08Z",
+      "side": 1,
+      "message": "the test here seems should exist in machine_lse_test.go, you\u0027re not testing functions directly in state_priority?",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8f6cca_0a7ceea8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T17:50:08Z",
+      "side": 1,
+      "message": "do we need to return error or we just log and keep human-decide state? will returning error causes bot dead?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 93
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
