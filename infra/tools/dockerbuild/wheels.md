@@ -9943,6 +9943,18 @@ wheel: <
 
 * *universal*
 
+### 4.34.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/selenium-py3"
+  version: "version:4.34.0"
+>
+```
+
+
+* *universal*
+
 ## **semantic-version**
 
 ### 2.10.0
@@ -10961,6 +10973,18 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/typing-extensions-py3"
   version: "version:4.13.2"
+>
+```
+
+
+* *universal*
+
+### 4.14.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/typing-extensions-py3"
+  version: "version:4.14.0"
 >
 ```
 
