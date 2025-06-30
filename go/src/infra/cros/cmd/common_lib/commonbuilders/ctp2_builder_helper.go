@@ -335,6 +335,7 @@ func buildSuiteRequest(v1 *test_platform.Request) *testapi.SuiteRequest {
 		Iterations:            v1.GetTestPlan().GetIterations(),
 		IgnoreVariantCategory: v1.GetTestPlan().GetIgnoreVariantCategory(),
 		Tags:                  tags,
+		SkipProvision:         v1.GetParams().GetSkipProvisioning(),
 	}
 }
 
