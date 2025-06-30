@@ -22,6 +22,30 @@
       },
       "revId": "cc992f83080af192ff190add418cb41b4062fde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb404dea_07c9c8f1",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T19:19:16Z",
+      "side": 1,
+      "message": "This is used for checking if the incoming request user is a human or not. The human users may be from @google.com (default) or partner domains.\n\n\u003e why not reusing user_regexp ?\n\nI think you meant the \u0027user_regexp\u0027 I defined in the priority configuration? They are not the same. \u0027user_regexp\u0027 is used to see which priority should be applied to the incoming request. The user there can be a human or a service account email.",
+      "parentUuid": "9289a7e0_23e4be54",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "cc992f83080af192ff190add418cb41b4062fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
