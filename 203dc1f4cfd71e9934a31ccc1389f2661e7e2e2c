@@ -33,6 +33,24 @@
       "message": "Do you change newline here? If so, could you keep LF newline?",
       "revId": "203dc1f4cfd71e9934a31ccc1389f2661e7e2e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d722e8_7975c5e8",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/out/siso/obj/foo0.inputdeps.out",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-06-30T03:39:15Z",
+      "side": 1,
+      "message": "I *think* this is normalized LF but I will fix it on next CR if not. sorry for the diff. I did not intentionally change anything but I did regenerate the output files.",
+      "parentUuid": "7456d5de_5819058e",
+      "revId": "203dc1f4cfd71e9934a31ccc1389f2661e7e2e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
