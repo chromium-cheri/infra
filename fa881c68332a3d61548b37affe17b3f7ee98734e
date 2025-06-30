@@ -16,6 +16,24 @@
       "message": "Why we have to use GNUmakefile instead of Makefile? I think the later is more preferred.",
       "revId": "fa881c68332a3d61548b37affe17b3f7ee98734e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa32c55e_cb2b15e0",
+        "filename": "go/src/infra/cros/cmd/labservice/GNUmakefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T20:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c978913d_2811d76f",
+      "revId": "fa881c68332a3d61548b37affe17b3f7ee98734e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
