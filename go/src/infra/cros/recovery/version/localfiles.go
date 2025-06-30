@@ -59,5 +59,6 @@ func readLocalVersionFile(ctx context.Context, localDir, board, model string) (D
 		OsImagePath:         fmt.Sprintf("%s-release/%s", board, rv.GetOsImage()),
 		FirmwareRoVersion:   rv.GetFwVersion(),
 		FirmwareRoImagePath: rv.GetFwImage(),
+		Branch:              rv.GetBranch(),
 	}, nil
 }
