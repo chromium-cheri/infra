@@ -16,6 +16,23 @@
       "message": "added context",
       "revId": "203dc1f4cfd71e9934a31ccc1389f2661e7e2e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7456d5de_5819058e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_TrustedLocal/out/siso/obj/foo0.inputdeps.out",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-06-30T02:26:14Z",
+      "side": 1,
+      "message": "Do you change newline here? If so, could you keep LF newline?",
+      "revId": "203dc1f4cfd71e9934a31ccc1389f2661e7e2e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
