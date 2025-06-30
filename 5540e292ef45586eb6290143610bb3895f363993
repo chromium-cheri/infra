@@ -201,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10baf9c_e9dd5d2e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-30T10:36:57Z",
+      "side": 1,
+      "message": "I see what you mean but I don\u0027t really know how to answer, basically this is what go/las-explore does and we want to replicate the same logic but I don\u0027t know why exactly why THIS is the formula. \n\nMy guess is that there is not exact reason for why, for example, the offline ratio needs to be greater than 0.8 rather than 0.7 or 0.9 they probably just aggread on a number and it\u0027s working in practice.\n\nI added a comment specifying that the \"source of truth\" is go/las-explore and hopefully that helps make things clearer",
+      "parentUuid": "9771838b_6d60e3fc",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba4985f_46360ce3",

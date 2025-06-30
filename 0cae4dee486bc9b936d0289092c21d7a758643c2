@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd3b137_65c35494",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-30T10:36:57Z",
+      "side": 1,
+      "message": "I added a comment saying that we are replicating what is there in go/lax-explore, I am not really sure if there is a deeper reason than that",
+      "parentUuid": "0cf362c8_dace4233",
+      "revId": "0cae4dee486bc9b936d0289092c21d7a758643c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c703ad7_665ef5c1",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-06-26T09:04:25Z",
       "side": 1,
       "message": "shouldn\u0027t it be the other way around?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 47
+      },
+      "revId": "0cae4dee486bc9b936d0289092c21d7a758643c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eabbd74_4970f44b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-06-30T10:36:57Z",
+      "side": 1,
+      "message": "Done, good catch",
+      "parentUuid": "7c703ad7_665ef5c1",
       "range": {
         "startLine": 107,
         "startChar": 0,
