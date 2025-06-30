@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa10c051_57718544",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T21:32:58Z",
+      "side": 1,
+      "message": "I guess I know what you meant. But I think the proto file should focus on the interface/behavior instead of the implementation (which is subject to change in the future).",
+      "parentUuid": "2cfb1e7c_6b53dd6d",
+      "revId": "feb6239746b98da131ec5bc7ab3174b753775862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4264f654_d7179c22",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-06-30T20:36:41Z",
       "side": 1,
       "message": "maybe add creating as need to know an user set it.",
+      "revId": "feb6239746b98da131ec5bc7ab3174b753775862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5cab4a_615daee9",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T21:32:58Z",
+      "side": 1,
+      "message": "We may extend when we have real use cases.",
+      "parentUuid": "4264f654_d7179c22",
       "revId": "feb6239746b98da131ec5bc7ab3174b753775862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
