@@ -97,6 +97,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3825241_a383c3cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-30T11:53:21Z",
+      "side": 1,
+      "message": "nit: long scheduler latency",
+      "range": {
+        "startLine": 9,
+        "startChar": 38,
+        "endLine": 9,
+        "endChar": 55
+      },
+      "revId": "0aac9de60afdbb72cbb4b43f7394833e4519cccc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa08728a_8f16215c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
