@@ -49,6 +49,7 @@ func getApplication() *cli.Application {
 			tasks.ProvisionBtpeers,
 			tasks.Labqual,
 			tasks.SetFwTarget,
+			tasks.DutTopology,
 		},
 	}
 }
