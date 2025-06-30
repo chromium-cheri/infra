@@ -225,6 +225,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa9c1d6_b14feeab",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-06-30T10:44:46Z",
+      "side": 1,
+      "message": "yes, that\u0027s already much more helpful, thanks!",
+      "parentUuid": "c10baf9c_e9dd5d2e",
+      "range": {
+        "startLine": 97,
+        "startChar": 11,
+        "endLine": 97,
+        "endChar": 30
+      },
+      "revId": "5540e292ef45586eb6290143610bb3895f363993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba4985f_46360ce3",
