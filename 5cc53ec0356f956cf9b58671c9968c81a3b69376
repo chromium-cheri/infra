@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8055fb6b_d83dae3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-06-30T15:51:15Z",
+      "side": 1,
+      "message": "This CL add checks for reusing existing servod during StartServod. Please review. Thanks.",
+      "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
