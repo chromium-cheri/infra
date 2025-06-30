@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da05352b_b9ca0c01",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "In the code below (lin 439 to line 467), the oldMacineLSE may be modified, so we have to save the original state here.",
+      "parentUuid": "b01324cc_af6b4dfc",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62a40484_5e189cd5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -48,6 +66,30 @@
       "writtenOn": "2025-06-30T17:50:08Z",
       "side": 1,
       "message": "I feel it\u0027s still updateStateHelper, you\u0027re not only decide, you\u0027re adding some logic to decide the state and then update.",
+      "range": {
+        "startLine": 470,
+        "startChar": 21,
+        "endLine": 470,
+        "endChar": 42
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebccb096_68b5c2b3",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "\u0027updateStateHelper\u0027 is used for the simple case of state updating, i.e. no priority checking. I have to create a new function here.",
+      "parentUuid": "62a40484_5e189cd5",
       "range": {
         "startLine": 470,
         "startChar": 21,
@@ -107,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da5a34fb_ac86c818",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "\u003e do we allow 1 user have multiple requests?\n\nAt a time, one user can only have one request. If a user issues multiple requests in a row, this function will be called for each request. \n\n\u003e Also do we treat all human user as the same user and only keep 1 request for all human users?\n\nYes, we treat all human users as one user, so they have the same privileges. (there\u0027s a bug in my original PS in checking human user equivalence. Will fix it in the new PS)\n\n\u003e I assume we treat different service (accounts) as different service and will keep tracking the latest pending request from them, is that true? \n\nYes, different service accounts are different.\n\n\u003e  like service A and service B are trying to update, and service A wins, then service B\u0027s pending request will always be there.\n\nYes, this is the current design. Once service A attempts set the state to a lower prioritized state (than the service B\u0027s), the B\u0027s pending requests will be activated.",
+      "parentUuid": "32a468b3_5f49618b",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5ba7587_be7c5226",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
         "patchSetId": 3
@@ -118,6 +184,30 @@
       "writtenOn": "2025-06-30T18:07:04Z",
       "side": 1,
       "message": "extract to a separate func?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb4a550e_83f2ba9f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5ba7587_be7c5226",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -151,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "260e5745_8ecc456e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb63365c_d86ecf65",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08281cfa_8aaee522",
@@ -164,6 +278,30 @@
       "writtenOn": "2025-06-30T18:07:04Z",
       "side": 1,
       "message": "we\u0027re doing loop check for every user/state? seems expensive. Only load once?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 50
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb85fc4_f74d4fcf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08281cfa_8aaee522",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -197,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e52d80e4_11762c91",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a7f88e_05a01522",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 3
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a052b75_075505d9",
@@ -216,6 +378,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35bac286_9746b7b0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "The file of machine_lse_test.go is too long (~5K LOC). I think creating a separate unit test file should be better?\n\n(for any tests, even unit tests, we should test the interface/behavior, instead of the implementation http://go/unit-testing-practices#public-apis).",
+      "parentUuid": "7a052b75_075505d9",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78e12a88_97765adf",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -227,6 +407,30 @@
       "writtenOn": "2025-06-30T20:32:37Z",
       "side": 1,
       "message": "i think this logic misses `PendingRequests` as needed for next time. \n\nalso probably there is should a logic of compare priorities and previous PendingRequests to see what need to be copied from old-record.",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05f90136_78d2906c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "It\u0027s on purpose because we respect human decision.\n\nAdded a comment to explain it.",
+      "parentUuid": "78e12a88_97765adf",
       "range": {
         "startLine": 79,
         "startChar": 58,
@@ -262,6 +466,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31e2299d_71a90901",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "The state update time is recorded in the datastore. Is it your question?",
+      "parentUuid": "8afd5103_96776a28",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa8f6cca_0a7ceea8",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -273,6 +501,30 @@
       "writtenOn": "2025-06-30T17:50:08Z",
       "side": 1,
       "message": "do we need to return error or we just log and keep human-decide state? will returning error causes bot dead?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 93
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c02df455_c554f015",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "\u003e will returning error causes bot dead?\n\nNo. This is an error for the service requesting state change, having nothing related to bots.\n\n\u003e do we need to return error or we just log and keep human-decide state?\n\nMaybe returning an error is better, because it\u0027s more explicit?",
+      "parentUuid": "aa8f6cca_0a7ceea8",
       "range": {
         "startLine": 82,
         "startChar": 2,
@@ -302,6 +554,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dc49e24_2fbfe3aa",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "We can do it later if needed.",
+      "parentUuid": "99d17842_fb31d0a1",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4a75b7a_5610f139",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -313,6 +583,30 @@
       "writtenOn": "2025-06-30T20:32:37Z",
       "side": 1,
       "message": "human check seems redundant, just specify in description is good enough",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f0b881_3e881647",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T23:40:54Z",
+      "side": 1,
+      "message": "No. The state protection is only for human users. http://docs/document/d/1Plczh2hm_p2nY6i8fRQ76e4vATgVHy15B5iSPNx_WXg?resourcekey\u003d0-GZWK2X4C4a8FD1uvUO9nJA\u0026tab\u003dt.46z4xzh52j44#heading\u003dh.8ss3hrxurzd1",
+      "parentUuid": "e4a75b7a_5610f139",
       "range": {
         "startLine": 112,
         "startChar": 0,
