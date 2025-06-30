@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b01324cc_af6b4dfc",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T20:32:37Z",
+      "side": 1,
+      "message": "move close to usage (line 470)",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62a40484_5e189cd5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -199,6 +216,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78e12a88_97765adf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T20:32:37Z",
+      "side": 1,
+      "message": "i think this logic misses `PendingRequests` as needed for next time. \n\nalso probably there is should a logic of compare priorities and previous PendingRequests to see what need to be copied from old-record.",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afd5103_96776a28",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T20:32:37Z",
+      "side": 1,
+      "message": "based on logic this part will be reached only service, then how this logic gets latest human change time?",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa8f6cca_0a7ceea8",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -215,6 +278,46 @@
         "startChar": 2,
         "endLine": 82,
         "endChar": 93
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d17842_fb31d0a1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T20:32:37Z",
+      "side": 1,
+      "message": "nits: maybe extract it to configs for flexibility as 15 minutes is a lot.",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a75b7a_5610f139",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T20:32:37Z",
+      "side": 1,
+      "message": "human check seems redundant, just specify in description is good enough",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
       },
       "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
