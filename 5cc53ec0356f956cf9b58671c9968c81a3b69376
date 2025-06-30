@@ -16,6 +16,121 @@
       "message": "This CL add checks for reusing existing servod during StartServod. Please review. Thanks.",
       "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20da5349_b2cd0708",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T16:27:17Z",
+      "side": 1,
+      "message": "nits: probably `Stopping before start again...`",
+      "range": {
+        "startLine": 389,
+        "startChar": 72,
+        "endLine": 389,
+        "endChar": 89
+      },
+      "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e3e6c9_9e384c22",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T16:27:17Z",
+      "side": 1,
+      "message": "need to sleep for 3 seconds as the stop does not stop it right away.",
+      "range": {
+        "startLine": 395,
+        "startChar": 2,
+        "endLine": 395,
+        "endChar": 3
+      },
+      "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3aeedb0_a18ba9f1",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T16:27:17Z",
+      "side": 1,
+      "message": "btw. up does not mean that servod is up as it can be started without servod. PARIS does it to update fw. i would recommend reuse logic from getServodStatus",
+      "range": {
+        "startLine": 506,
+        "startChar": 4,
+        "endLine": 506,
+        "endChar": 8
+      },
+      "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadd2cee_3d3626f4",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T16:27:17Z",
+      "side": 1,
+      "message": "nits: wonder if better to print it at the start of the block of IsUP as note. and it will simplify following comments.",
+      "range": {
+        "startLine": 509,
+        "startChar": 20,
+        "endLine": 509,
+        "endChar": 51
+      },
+      "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b5a9da_71b77378",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T16:27:17Z",
+      "side": 1,
+      "message": "let keep the name is clean, `stopContainer` to reflect the action.",
+      "range": {
+        "startLine": 784,
+        "startChar": 18,
+        "endLine": 784,
+        "endChar": 28
+      },
+      "revId": "5cc53ec0356f956cf9b58671c9968c81a3b69376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
