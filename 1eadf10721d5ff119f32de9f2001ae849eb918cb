@@ -16,6 +16,69 @@
       "message": "Feedbacks have been addressed. Please review again. Thanks.",
       "revId": "1eadf10721d5ff119f32de9f2001ae849eb918cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7666d4d9_87440094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T21:32:59Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "1eadf10721d5ff119f32de9f2001ae849eb918cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "252ab3e8_61246322",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T21:32:59Z",
+      "side": 1,
+      "message": "nits: maybe compare with ServodStatus_SERVOD_STOPPED as that is the expected status after stopping servod.",
+      "range": {
+        "startLine": 449,
+        "startChar": 39,
+        "endLine": 449,
+        "endChar": 66
+      },
+      "revId": "1eadf10721d5ff119f32de9f2001ae849eb918cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d415174_e04ec6a8",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-06-30T21:32:59Z",
+      "side": 1,
+      "message": "that is not always a true. \n\nplease print that container is up on line 508 and then online 514 you can specify that container doe not have a running servod so will restart the container.",
+      "range": {
+        "startLine": 515,
+        "startChar": 51,
+        "endLine": 515,
+        "endChar": 75
+      },
+      "revId": "1eadf10721d5ff119f32de9f2001ae849eb918cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
