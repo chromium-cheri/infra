@@ -23,6 +23,7 @@ type Data interface {
 	GetOsImagePath() string
 	GetFirmwareRoVersion() string
 	GetFirmwareRoImagePath() string
+	GetBranch() string
 }
 
 // ByDut finds version for DUT.

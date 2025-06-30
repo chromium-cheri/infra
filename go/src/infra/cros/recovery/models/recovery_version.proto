@@ -15,4 +15,5 @@ message RecoveryVersion {
     string os_image = 3;
     string fw_version = 4;
     string fw_image = 5;
+    string branch = 6;
 }

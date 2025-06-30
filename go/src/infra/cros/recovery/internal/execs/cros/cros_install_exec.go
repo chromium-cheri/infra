@@ -305,7 +305,11 @@ func crosProvisionActionsFromUSBDriveInRecoveryModeExec(ctx context.Context, inf
 		if androidInstall {
 			osVersion := recoveryVersion.GetOsVersion()
 			board := dut.GetBoard()
-			installCMD = fmt.Sprintf("al-install android-build/builds/%s/%s-trunk_staging-userdebug/attempts/latest/artifacts/android-desktop_image.bin.gz %s", osVersion, board, cachingIPAddr)
+			branch := recoveryVersion.GetBranch()
+			if branch == "" {
+				branch = "trunk_staging-userdebug"
+			}
+			installCMD = fmt.Sprintf("al-install android-build/builds/%s/%s-%s/attempts/latest/artifacts/android-desktop_image.bin.gz %s", osVersion, board, branch, cachingIPAddr)
 		} else if crosInstall {
 			// The path is modified path which look like `chromeos-image-archive/nami-kernelnext-release/R137-16253.0.0`
 			// where `chromeos-image-archive` is defined by envoroment where it runs.
