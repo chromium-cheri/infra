@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996268fa_c5c16505",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-06-30T06:44:27Z",
+      "side": 1,
+      "message": "ah, should not be read-lock here as mutating e.dch...",
+      "revId": "c48430b1a70069639bd15d1ea0995bc913866e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
