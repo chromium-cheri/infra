@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32a468b3_5f49618b",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T18:40:42Z",
+      "side": 1,
+      "message": "from the logic here I assume no;\n\nAlso do we treat all human user as the same user and only keep 1 request for all human users?\n\nI assume we treat different service (accounts) as different service and will keep tracking the latest pending request from them, is that true? like service A and service B are trying to update, and service A wins, then service B\u0027s pending request will always be there.",
+      "parentUuid": "e5632dc5_3957f6f0",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5ba7587_be7c5226",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
         "patchSetId": 3
