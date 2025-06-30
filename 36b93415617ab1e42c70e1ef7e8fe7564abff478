@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177edbe3_33ec4b17",
+        "filename": "go/src/infra/cros/cmd/labservice/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-06-30T21:24:35Z",
+      "side": 1,
+      "message": "nit: merge the two .PHONY line together.",
+      "revId": "36b93415617ab1e42c70e1ef7e8fe7564abff478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
