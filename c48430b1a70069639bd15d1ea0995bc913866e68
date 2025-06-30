@@ -16,6 +16,24 @@
       "message": "ah, should not be read-lock here as mutating e.dch...",
       "revId": "c48430b1a70069639bd15d1ea0995bc913866e68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0219973f_4c2ad374",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1626,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-06-30T06:44:58Z",
+      "side": 1,
+      "message": "Yeah, it seems breaking tests.",
+      "parentUuid": "996268fa_c5c16505",
+      "revId": "c48430b1a70069639bd15d1ea0995bc913866e68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
