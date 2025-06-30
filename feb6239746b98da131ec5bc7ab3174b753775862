@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c21e678a_cd8b7826",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/state.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-06-30T21:35:00Z",
+      "side": 1,
+      "message": "I feel the description here is the behavior, so should be added to the comment. At least add that how pending requests will be used and what\u0027s the general rule there (link to your doc if needed).",
+      "parentUuid": "aa10c051_57718544",
+      "revId": "feb6239746b98da131ec5bc7ab3174b753775862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4264f654_d7179c22",
         "filename": "go/src/infra/unifiedfleet/api/v1/models/state.proto",
         "patchSetId": 1
