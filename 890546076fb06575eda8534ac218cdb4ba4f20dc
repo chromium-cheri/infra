@@ -24,6 +24,82 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaeb3f80_d54a0b46",
+        "filename": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T16:40:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "e2e71e94_322440b6",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7b09683_1ced6125",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 13,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "\n\t\"go.chromium.org/infra/unifiedfleet/app/util\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "890546076fb06575eda8534ac218cdb4ba4f20dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6ddbe88_9289895c",
+        "filename": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T16:40:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e71e94_322440b6",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "890546076fb06575eda8534ac218cdb4ba4f20dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33b6016_b453917b",
@@ -47,6 +123,58 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f13b32_0cf92dda",
+        "filename": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T16:40:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "b33b6016_b453917b",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "03ecbe96_343335b7",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+              "range": {
+                "startLine": 70,
+                "startChar": 0,
+                "endLine": 72,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/interceptor.go",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 0
+              },
+              "replacement": "\t\treturn \"\", status.Errorf(codes.InvalidArgument, \"namespace %s in the context metadata is invalid. Valid namespaces: [%s]\", namespace[0], strings.Join(util.ValidClientNamespaceStr(), \", \"))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "890546076fb06575eda8534ac218cdb4ba4f20dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a58d92c2_52ef1060",
@@ -64,6 +192,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c2b4f2_5003c41f",
+        "filename": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T16:40:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a58d92c2_52ef1060",
+      "fixSuggestions": [
+        {
+          "fixId": "f5b55427_d1c8c96c",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+              "range": {
+                "startLine": 1,
+                "startChar": 0,
+                "endLine": 2,
+                "endChar": 0
+              },
+              "replacement": "// Copyright 2025 The Chromium Authors\n"
+            }
+          ]
+        }
+      ],
+      "revId": "890546076fb06575eda8534ac218cdb4ba4f20dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecb6ea18_fed1107f",
@@ -77,6 +241,30 @@
       "writtenOn": "2025-07-01T16:02:24Z",
       "side": 1,
       "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/go-style/decisions#contexts](http://go/go-style/decisions#contexts) - it may improve this code:\n\nUnlike some other languages, Go programs pass contexts explicitly. When passed to a function or method, `context.Context` is always the first parameter.\n\nDo not add a context member to a struct type. Instead, add a context parameter to each method that needs it.\n\nSee the document for exceptions to these guidelines.\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F6691221%2F2) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F6691221%2F2)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fchromium%2Fc%2Finfra%2Finfra%2F%2B%2F6691221%2F2)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "890546076fb06575eda8534ac218cdb4ba4f20dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c00a558_02b0575e",
+        "filename": "go/src/infra/cros/cmd/labservice/server/stream.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T16:40:17Z",
+      "side": 1,
+      "message": "that existing logic. i try to avoid changing it during this step as that is too much changes.",
+      "parentUuid": "ecb6ea18_fed1107f",
       "range": {
         "startLine": 17,
         "startChar": 2,
