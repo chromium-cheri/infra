@@ -1,0 +1,24 @@
+edition = "2023";
+
+package google.internal.turboci.orchestrator.v1;
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/go_features.proto";
+
+option features.repeated_field_encoding = EXPANDED;
+option features.utf8_validation = NONE;
+option features.(pb.go).api_level = API_OPAQUE;
+
+option go_package = "go.chromium.org/infra/experimental/turboci/turbocipb";
+
+service WorkPlanService {
+  rpc Get(GetWorkPlanRequest) returns (GetWorkPlanResponse);
+}
+
+message GetWorkPlanRequest {
+  string work_plan_id = 1;
+}
+
+message GetWorkPlanResponse {
+  google.protobuf.Empty work_plan = 1;
+}
