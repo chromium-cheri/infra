@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf3b13f_27b96e69",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logging.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-07-01T23:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc74621e_f65496d9",
+      "revId": "a7738d4c288316526da3d98fec096ea9b3d97d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38b0901c_4eb48b9a",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-01T19:42:12Z",
       "side": 1,
       "message": "Is this capturing the err during the log step or the actual execution of the run? \nFor the recent bug we\u0027d want to indicate the failure if the step has error.",
+      "revId": "a7738d4c288316526da3d98fec096ea9b3d97d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8445ed_447c98ce",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_post_process_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-07-01T23:46:21Z",
+      "side": 1,
+      "message": "This should capture the error during the log step. I have updated the log to be clearer.",
+      "parentUuid": "38b0901c_4eb48b9a",
       "revId": "a7738d4c288316526da3d98fec096ea9b3d97d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

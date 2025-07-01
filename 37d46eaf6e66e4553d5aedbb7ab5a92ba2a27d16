@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b40411_74f2de0d",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-07-01T23:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c933750_e7532ce8",
+      "range": {
+        "startLine": 27,
+        "startChar": 63,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "37d46eaf6e66e4553d5aedbb7ab5a92ba2a27d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d560ecc_47f709d2",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-01T23:42:14Z",
       "side": 1,
       "message": "Print out an error msg here to help debug before returning nil?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "37d46eaf6e66e4553d5aedbb7ab5a92ba2a27d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae948d59_a327a4a8",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/logging.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 3681646
+      },
+      "writtenOn": "2025-07-01T23:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d560ecc_47f709d2",
       "range": {
         "startLine": 30,
         "startChar": 2,
