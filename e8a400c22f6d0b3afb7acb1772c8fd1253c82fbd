@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc43e61_d3554ff5",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "please add test for this cuntion\n1) when old-record do not have pending requests\n2) when old-record have pending requests and lower service try to update\n3) when old-record have pending requests and higher service try to update\n4) when old-record have pending requests and same service try to update",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b97e0e_cee93def",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "i think instead of store it here we need read it once in updateMachineLSEState and then pass it down as needed for all internal calls. it will simplify testing and also reduce possibility of double use of object as the config is in the memory already.\n\nalternative we do not need to parse it all and only need to find one which match to the user we need to match with priority",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f4d613_f2d4bad8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "please set a default state or states per use-case",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d092fb6e_73fd837f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "please add comments to explain that state is from previous case.",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a751308b_2496ac10",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "can user define how long state need to be set or why user state can be changed if human state should be a permanent till it revoked?",
+      "range": {
+        "startLine": 75,
+        "startChar": 3,
+        "endLine": 75,
+        "endChar": 48
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157125d7_033cf396",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "please explain why `ready` state works as releasing state.",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 54
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c19e0ce_bd90961e",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "please add cases when lower service updates after higher service.",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 3
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d57cfb_b0d11887",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "please update to reflect what function does, in example `updateStateTimeToBypassProtectionPeriod`",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4649168_ce304725",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "do we need this function? why not keep everything inside?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

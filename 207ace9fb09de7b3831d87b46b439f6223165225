@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4890a87_50b17df4",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "the code can be changes always, right now it is not in use. if we do not have plans of following cls to do so. let me close to usage.",
+      "parentUuid": "da05352b_b9ca0c01",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62a40484_5e189cd5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -443,6 +461,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c31dc02_2e3214d8",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "not sure we need it based on https://docs.google.com/document/d/1Plczh2hm_p2nY6i8fRQ76e4vATgVHy15B5iSPNx_WXg/edit?resourcekey\u003d0-GZWK2X4C4a8FD1uvUO9nJA\u0026disco\u003dAAABlWrp3J0",
+      "parentUuid": "05f90136_78d2906c",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8afd5103_96776a28",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -478,6 +520,30 @@
       "side": 1,
       "message": "The state update time is recorded in the datastore. Is it your question?",
       "parentUuid": "8afd5103_96776a28",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984cac24_08ca4c48",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "the logic seems hidden in stateInProtection which is confused me. better to explain it. also if the state is exclude state for user then protection should not to be applied, right?",
+      "parentUuid": "31e2299d_71a90901",
       "range": {
         "startLine": 81,
         "startChar": 1,
@@ -537,6 +603,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bed7e21b_9252f53f",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "wonder if we will have error like that populates as UFS issue to update the state and it can cause other issues. probably set some code will simplify or just log and ignore update of the state.",
+      "parentUuid": "c02df455_c554f015",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 93
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99d17842_fb31d0a1",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -566,6 +656,24 @@
       "side": 1,
       "message": "We can do it later if needed.",
       "parentUuid": "99d17842_fb31d0a1",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889ac150_eb306102",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "why not now? are we sure that time will be fixed for now.",
+      "parentUuid": "2dc49e24_2fbfe3aa",
       "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -607,6 +715,30 @@
       "side": 1,
       "message": "No. The state protection is only for human users. http://docs/document/d/1Plczh2hm_p2nY6i8fRQ76e4vATgVHy15B5iSPNx_WXg?resourcekey\u003d0-GZWK2X4C4a8FD1uvUO9nJA\u0026tab\u003dt.46z4xzh52j44#heading\u003dh.8ss3hrxurzd1",
       "parentUuid": "e4a75b7a_5610f139",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f09f6a78_05749771",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T00:59:53Z",
+      "side": 1,
+      "message": "yes, just it create more confusing in resolveNewState as this function does 2 tasks and name explain only for time check.",
+      "parentUuid": "23f0b881_3e881647",
       "range": {
         "startLine": 112,
         "startChar": 0,
