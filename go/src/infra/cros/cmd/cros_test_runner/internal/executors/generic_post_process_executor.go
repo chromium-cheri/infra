@@ -178,7 +178,11 @@ func (ex *GenericPostProcessExecutor) RunActivities(
 		err = errors.Annotate(err, "RunActivities failure: ").Err()
 		return
 	}
-	common.WriteProtoToStepLog(ctx, step, resp, "RunActivities response")
+	err = common.WriteProtoToStepLog(ctx, step, resp, "RunActivities response")
+	if err != nil {
+		err = errors.Annotate(err, "RunActivities response failure: ").Err()
+		return
+	}
 
 	return
 }
