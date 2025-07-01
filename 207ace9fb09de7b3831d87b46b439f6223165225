@@ -711,6 +711,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca99b155_14883294",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T18:09:47Z",
+      "side": 1,
+      "message": "I see the point. How about we add an explicit error code, e.g. FailedPreCondition, to indicates it\u0027s an client side issue instead of server side?",
+      "parentUuid": "bed7e21b_9252f53f",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 93
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99d17842_fb31d0a1",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3

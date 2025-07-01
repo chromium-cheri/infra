@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4215d2f_66ae7263",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T18:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d092fb6e_73fd837f",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a751308b_2496ac10",
@@ -151,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbc34bf_f2f4cfc1",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T18:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157125d7_033cf396",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 174,
+        "endChar": 54
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c19e0ce_bd90961e",
@@ -164,6 +206,30 @@
       "writtenOn": "2025-07-01T00:59:53Z",
       "side": 1,
       "message": "please add cases when lower service updates after higher service.",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 3
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd59fe3_325fd0a2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T18:09:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c19e0ce_bd90961e",
       "range": {
         "startLine": 201,
         "startChar": 2,
@@ -235,6 +301,30 @@
       "side": 1,
       "message": "it is misleading",
       "parentUuid": "cffa12ea_7b0a7f86",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cae49c_f7b20d1c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T18:09:47Z",
+      "side": 1,
+      "message": "Renamed to `bypassProtectionPeriod`.",
+      "parentUuid": "dd945786_691cd567",
       "range": {
         "startLine": 207,
         "startChar": 5,
