@@ -16,6 +16,24 @@
       "message": "I\u0027m curious why not just use one of the enums. They seem to be similar and it would mean less code changes for the next chip",
       "revId": "67d5f2caffea736ee2972057ed48a13c540895a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7670df34_4c5b7f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T15:12:39Z",
+      "side": 1,
+      "message": "i think that is something established as norm for all protos.",
+      "parentUuid": "d6823445_f02750e0",
+      "revId": "67d5f2caffea736ee2972057ed48a13c540895a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
