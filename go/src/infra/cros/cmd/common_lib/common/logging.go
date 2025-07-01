@@ -24,10 +24,11 @@ import (
 	"go.chromium.org/infra/cros/cmd/common_lib/interfaces"
 )
 
-// WriteProtoToStepLog writes provided proto to build step.
-func WriteProtoToStepLog(ctx context.Context, step *build.Step, proto proto.Message, logText string) {
+// WriteProtoToStepLog writes provided proto to build step and returns error.
+func WriteProtoToStepLog(ctx context.Context, step *build.Step, proto proto.Message, logText string) error {
 	if step == nil || proto == nil {
-		return
+		logging.Infof(ctx, "step or proto is nil")
+		return nil
 	}
 
 	outputLog := step.Log(logText)
@@ -35,13 +36,14 @@ func WriteProtoToStepLog(ctx context.Context, step *build.Step, proto proto.Mess
 	bytes, err := marshaller.Marshal(proto)
 	if err != nil {
 		logging.Infof(ctx, "%s: %q", fmt.Sprintf("Marshalling %q failed:", logText), err.Error())
-		return
+		return err
 	}
 	_, err = outputLog.Write(bytes)
 	if err != nil {
 		logging.Infof(ctx, "%s: %q", fmt.Sprintf("Writing %q failed:", logText), err.Error())
-		return
+		return err
 	}
+	return nil
 }
 
 // WriteAnyObjectToStepLog writes provided obj to build step.
