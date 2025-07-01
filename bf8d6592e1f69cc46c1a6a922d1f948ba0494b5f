@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3a2006_c44ddbe3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-01T22:50:07Z",
+      "side": 1,
+      "message": "This CL add server subcommand to lsnexus_testing\n\nTo start a LsNexus server \n\n\nTo start a lsnexus server:\n\n$ ./lsnexus_testing server -working_dir\u003d/var/tmp/lsnexus_testing \\\n  -bols_addr\u003dlocalhost:9100 -servod_container\u003dservod_anahera -servod_port\u003d9999 \\\n  -servo_serial\u003dSERVOV4P1-C-2309122136 -board\u003dbrya -model\u003danahera\n2025/07/01 15:37:16 Running Server mode!\n...\n2025/07/01 22:37:16 LSNexus test server started at: 127.0.0.1:38241\n...\n\nTo verify the new change, use the new lsnexus address 127.0.0.1:38241.\n\n$  ./lsnexus_testing cli -working_dir\u003d/var/tmp/lsnexus_testing \\\n   -lsnexus_addr\u003d127.0.0.1:38241 -bols_addr\u003dlocalhost:9100  \\\n   -servod_port\u003d9996 -servo_serial\u003dSERVOV4P1-S-2204212259 \\\n   -board\u003dtrogdor -model\u003dpompom\n\nPlease review.",
+      "revId": "bf8d6592e1f69cc46c1a6a922d1f948ba0494b5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
