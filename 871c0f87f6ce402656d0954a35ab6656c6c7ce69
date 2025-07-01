@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982cc263_4d6e16bc",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-01T00:15:07Z",
+      "side": 1,
+      "message": "```suggestion\n\tif projectID !\u003d \"\" || c.reopt.NeedCred() {\n```",
+      "revId": "871c0f87f6ce402656d0954a35ab6656c6c7ce69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
