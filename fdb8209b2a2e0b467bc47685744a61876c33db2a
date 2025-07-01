@@ -22,6 +22,30 @@
       },
       "revId": "fdb8209b2a2e0b467bc47685744a61876c33db2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f969eb_662fad2d",
+        "filename": "go/src/infra/unifiedfleet/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-07-01T14:28:04Z",
+      "side": 1,
+      "message": "This is after `go fmt`",
+      "parentUuid": "0c938457_cea3d1f5",
+      "range": {
+        "startLine": 50,
+        "startChar": 45,
+        "endLine": 50,
+        "endChar": 89
+      },
+      "revId": "fdb8209b2a2e0b467bc47685744a61876c33db2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
