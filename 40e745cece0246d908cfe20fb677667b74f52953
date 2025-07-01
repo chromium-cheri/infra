@@ -41,6 +41,58 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6faba5c0_dc7ddd09",
+        "filename": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T17:19:32Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "4497b223_f94f6b33",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e03362da_a5b1c8d6",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+              "range": {
+                "startLine": 17,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 34,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "40e745cece0246d908cfe20fb677667b74f52953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcb2fece_89034e24",
@@ -64,6 +116,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbada32_9ff3df20",
+        "filename": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T17:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcb2fece_89034e24",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "40e745cece0246d908cfe20fb677667b74f52953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "479677c1_2928234e",
@@ -77,6 +153,30 @@
       "writtenOn": "2025-07-01T17:16:55Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: Linter: unused\n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\nLinter: unused\n\nfunc (*mockUFSClient).Close is unused",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "40e745cece0246d908cfe20fb677667b74f52953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f356e8cb_0df49c62",
+        "filename": "go/src/infra/cros/cmd/labservice/server/server_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T17:19:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "479677c1_2928234e",
       "range": {
         "startLine": 31,
         "startChar": 0,
