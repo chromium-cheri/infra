@@ -16,6 +16,23 @@
       "message": "I guess this is fine, but I don\u0027t have OWNERS rights.\n\n@vadimsh@chromium.org May I ask for your opinion and review of this change? :)",
       "revId": "5e134dff2adc84d7808ccdeb079c1b5f69b97c3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c5d1d88_68402053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-07-01T07:21:25Z",
+      "side": 1,
+      "message": "Considering that it only affects Siso and both Erik as well as Fumitoshi +1\u0027d, I\u0027ll go ahead and submit this. :)",
+      "revId": "5e134dff2adc84d7808ccdeb079c1b5f69b97c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
