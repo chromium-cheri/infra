@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "4aedbee41f0de66ca925de9dc6fc5dfe95a0f322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f611301_c8ee09ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T22:12:10Z",
+      "side": 1,
+      "message": "CC Otabek for understand what\u0027s included_states and excluded_states.",
+      "revId": "4aedbee41f0de66ca925de9dc6fc5dfe95a0f322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
