@@ -22,6 +22,30 @@
       },
       "revId": "cb153224e892d98deda3078b61ab73f9cb4abf3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e80143f_ee8b64e1",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-01T07:05:09Z",
+      "side": 1,
+      "message": "ah, not in infra\u0027s go env..",
+      "parentUuid": "0279dba6_6c923f47",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "cb153224e892d98deda3078b61ab73f9cb4abf3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
