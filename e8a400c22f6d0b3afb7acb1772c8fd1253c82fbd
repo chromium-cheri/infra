@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6ce588_4b772b57",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T01:49:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0e7a4472_19de6d58",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d092fb6e_73fd837f",
@@ -193,6 +211,30 @@
       "side": 1,
       "message": "I think a better function name should reflect what to do, instead of how to do (as the implementation details can be changed).",
       "parentUuid": "91d57cfb_b0d11887",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd945786_691cd567",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-01T01:49:36Z",
+      "side": 1,
+      "message": "it is misleading",
+      "parentUuid": "cffa12ea_7b0a7f86",
       "range": {
         "startLine": 207,
         "startChar": 5,
