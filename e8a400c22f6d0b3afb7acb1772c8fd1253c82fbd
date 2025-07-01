@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e7a4472_19de6d58",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T01:43:16Z",
+      "side": 1,
+      "message": "The default state is UNSPECIFIED. It\u0027s not useful for real world, but I think it\u0027s good enough for unit tests.",
+      "parentUuid": "44f4d613_f2d4bad8",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d092fb6e_73fd837f",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
         "patchSetId": 4
@@ -163,6 +181,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cffa12ea_7b0a7f86",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T01:43:16Z",
+      "side": 1,
+      "message": "I think a better function name should reflect what to do, instead of how to do (as the implementation details can be changed).",
+      "parentUuid": "91d57cfb_b0d11887",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 33
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4649168_ce304725",
         "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
         "patchSetId": 4
@@ -174,6 +216,30 @@
       "writtenOn": "2025-07-01T00:59:53Z",
       "side": 1,
       "message": "do we need this function? why not keep everything inside?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 26
+      },
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c82d2d1_89e15f0f",
+        "filename": "go/src/infra/unifiedfleet/app/model/state/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T01:43:16Z",
+      "side": 1,
+      "message": "It\u0027s used in the unit test. Please search the function name in the unit test cases. We need this function to change the update time in the datastore.",
+      "parentUuid": "a4649168_ce304725",
       "range": {
         "startLine": 88,
         "startChar": 1,

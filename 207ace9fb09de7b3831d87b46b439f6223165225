@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fabcb73_ae592538",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T01:43:16Z",
+      "side": 1,
+      "message": "I would say it\u0027s not the main focus of this CL. Let\u0027s keep this CL short and sweet.",
+      "parentUuid": "e4890a87_50b17df4",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62a40484_5e189cd5",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 3
@@ -485,6 +503,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "737e0cc7_bf4160cb",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T01:43:16Z",
+      "side": 1,
+      "message": "We MUST clear pending requests for EVERY human state change. Otherwise a human set lower priority state (e.g. SERVING) will be immediately overwritten by a pending higher priority state from a service. This will confuse human users.",
+      "parentUuid": "8c31dc02_2e3214d8",
+      "range": {
+        "startLine": 79,
+        "startChar": 58,
+        "endLine": 79,
+        "endChar": 60
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8afd5103_96776a28",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
         "patchSetId": 3
@@ -674,6 +716,24 @@
       "side": 1,
       "message": "why not now? are we sure that time will be fixed for now.",
       "parentUuid": "2dc49e24_2fbfe3aa",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e6e696a_271c5fa0",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-01T01:43:16Z",
+      "side": 1,
+      "message": "15 min should be stable as it\u0027s mainly to avoid human users confusion if the state changes too fast (and allow UFS to propagate change logs to BigQuery). I don\u0027t expect it should be changed from time to time.",
+      "parentUuid": "889ac150_eb306102",
       "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
