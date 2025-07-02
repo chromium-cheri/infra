@@ -36,7 +36,7 @@ func NlyteAssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Ass
 		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "AddNlyeAsset - unable to update asset %s", asset.GetName()).Err()
+		return nil, errors.Annotate(err, "AddNlyteAsset - unable to update asset %s", asset.GetName()).Err()
 	}
 	// Nlyte: Don't try to update asset with info from HaRT
 	return asset, nil
@@ -111,6 +111,32 @@ func GetNlyteAsset(ctx context.Context, name string) (*ufspb.Asset, error) {
 	return asset, nil
 }
 
+// DeleteNlyteAsset deletes an Nlyte asset from UFS
+func DeleteNlyteAsset(ctx context.Context, name string) error {
+	f := func(ctx context.Context) error {
+		asset, err := registration.GetNlyteAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteNlyteAsset - cannot find asset %s", name).Err()
+		}
+		if err := validateDeleteAsset(ctx, asset); err != nil {
+			return errors.Annotate(err, "DeleteNlyteAsset - failed to delete %s", name).Err()
+		}
+		// delete associated machine
+		// TODO(warrenpw): Nlyte sync doesn't yet create machine entries, want to avoid deleting production data.
+		// if err := deleteMachineHelper(ctx, asset.GetName()); err != nil {
+		// 	return errors.Annotate(err, "DeleteNlyteAsset - failed to delete associated machine %s", asset.GetName()).Err()
+		// }
+		// delete the asset
+		err = registration.DeleteNlyteAsset(ctx, name)
+		if err != nil {
+			return errors.Annotate(err, "DeleteNlyteAsset - failed to delete %s", name).Err()
+		}
+		// TODO(warrenpw): Nlyte kind asset history
+		return nil
+	}
+	return datastore.RunInTransaction(ctx, f, nil)
+}
+
 func validateNlyteUpdateAsset(ctx context.Context, oldAsset *ufspb.Asset, asset *ufspb.Asset, mask *field_mask.FieldMask) error {
 	if err := util.CheckPermission(ctx, util.RegistrationsUpdate, oldAsset.GetRealm()); err != nil {
 		return err
@@ -122,7 +148,7 @@ func validateNlyteUpdateAsset(ctx context.Context, oldAsset *ufspb.Asset, asset 
 	}
 	if mask == nil || mask.Paths == nil {
 		// If mask doesn't exist then validate the given asset
-		return validateAsset(ctx, asset)
+		return validateNlyteAsset(ctx, asset)
 	}
 	// Validate AssetUpdate Mask if it exists
 	return validateAssetUpdateMask(ctx, asset, mask)
@@ -132,13 +158,32 @@ func validateNlyteAssetRegistration(ctx context.Context, asset *ufspb.Asset) err
 	if err := util.CheckPermission(ctx, util.RegistrationsCreate, asset.GetRealm()); err != nil {
 		return err
 	}
-	if err := validateAsset(ctx, asset); err != nil {
+	if err := validateNlyteAsset(ctx, asset); err != nil {
 		return err
 	}
 	var errMsg strings.Builder
-	errMsg.WriteString("validateAsset - ")
+	errMsg.WriteString("validateNlyteAsset - ")
 	if err := ResourceExist(ctx, []*Resource{GetNlyteAssetResource(asset.GetName())}, &errMsg); err == nil {
 		return status.Errorf(codes.FailedPrecondition, "validateNlyteAssetRegistration - Asset %s exists, cannot create another", asset.GetName())
 	}
 	return nil
+}
+
+func validateNlyteAsset(ctx context.Context, asset *ufspb.Asset) error {
+	if asset.GetName() == "" {
+		return status.Error(codes.InvalidArgument, "validateNlyteAsset - Missing name")
+	}
+	if asset.GetLocation() == nil {
+		return status.Error(codes.InvalidArgument, "validateNlyteAsset - Location unspecified")
+	}
+	if asset.GetLocation().GetZone() == ufspb.Zone_ZONE_UNSPECIFIED {
+		return status.Error(codes.InvalidArgument, "validateNlyteAsset - Zone unspecified")
+	}
+	// Check if the rack exists
+	if r := asset.GetLocation().GetRack(); r != "" {
+		var errMsg strings.Builder
+		errMsg.WriteString("validateNlyteAsset - ")
+		return ResourceExist(ctx, []*Resource{GetRackResource(r)}, &errMsg)
+	}
+	return status.Error(codes.InvalidArgument, "validateNlyteAsset - Rack unspecified")
 }

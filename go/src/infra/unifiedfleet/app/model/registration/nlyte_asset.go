@@ -119,6 +119,11 @@ func CreateNlyteAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, er
 	return pm.(*ufspb.Asset), nil
 }
 
+// DeleteNlyteAsset deletes the Nlyte asset corresponding to id from datastore.
+func DeleteNlyteAsset(ctx context.Context, id string) error {
+	return ufsds.Delete(ctx, &ufspb.Asset{Name: id}, newNlyteAssetEntity)
+}
+
 // UpdateAsset updates the asset to the given asset proto.
 func UpdateNlyteAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
 	asset.UpdateTime = timestamppb.Now()
