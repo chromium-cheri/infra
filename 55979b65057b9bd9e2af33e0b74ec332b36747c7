@@ -74,6 +74,30 @@
       },
       "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ace866_bc2ca277",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-02T21:49:34Z",
+      "side": 1,
+      "message": "I am not sure how bad of this dependency.\n\nUsing state directly can simplify the loading and parsing, etc. If the dependency causes troubles, we can change it to a string, which should be trivial (from the protobuf perspective). Sounds good?",
+      "parentUuid": "8c5d9a34_e073d643",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
