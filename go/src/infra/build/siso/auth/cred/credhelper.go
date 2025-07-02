@@ -11,6 +11,7 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
@@ -28,6 +29,7 @@ type credHelper struct {
 
 	mu    sync.Mutex
 	cache map[string]*credCacheEntry
+	sema  chan struct{}
 }
 
 // https://github.com/EngFlow/credential-helper-spec/blob/7df9bef60ef05636fd93114a17a7b2ea08143af6/schemas/get-credentials-response.schema.json
@@ -130,7 +132,18 @@ func (h *credHelper) GetRequestMetadata(ctx context.Context, uri ...string) (map
 	}
 	var md map[string]string
 	errch := make(chan error)
+	h.mu.Lock()
+	if h.sema == nil {
+		h.sema = make(chan struct{}, runtime.NumCPU())
+	}
+	h.mu.Unlock()
+	select {
+	case h.sema <- struct{}{}:
+	case <-ctx.Done():
+		return nil, context.Cause(ctx)
+	}
 	go func() {
+		defer func() { <-h.sema }()
 		prc, err := h.get(endpoint)
 		if err != nil {
 			errch <- err
