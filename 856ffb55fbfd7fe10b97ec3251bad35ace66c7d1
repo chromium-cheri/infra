@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd9bb4b_ae633f44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-07-02T05:00:04Z",
+      "side": 1,
+      "message": "SGTM, just confirm my understanding the `asset` in this context is just a string but not necessary link to a Asset in UFS?",
+      "revId": "856ffb55fbfd7fe10b97ec3251bad35ace66c7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
