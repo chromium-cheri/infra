@@ -22,6 +22,30 @@
       },
       "revId": "c6770964524014171d971b55a292bd861381209a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96f51b3e_6b90a0cc",
+        "filename": "go/src/infra/cros/cmd/cft/common/gbb/gbb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-07-02T20:34:04Z",
+      "side": 1,
+      "message": "Smart, thanks!\n\nSince the package is now outside of kernel-provisioning, I don\u0027t think we can expect all callers to have called `adb root`. I\u0027m inclined to leave it as-is for compatibility, unless there\u0027s a reason to change it.",
+      "parentUuid": "996a95d2_69b95c2a",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "c6770964524014171d971b55a292bd861381209a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
