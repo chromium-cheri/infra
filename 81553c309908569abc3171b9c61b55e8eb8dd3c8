@@ -39,6 +39,30 @@
       },
       "revId": "81553c309908569abc3171b9c61b55e8eb8dd3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7ca4d6_2a85a1fa",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/enable_dev_mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-07-02T22:04:33Z",
+      "side": 1,
+      "message": "For how simple this is, I think that\u0027s unnecessary complexity. If we want to combine them into one mask (as I\u0027ve done in L45) then we need some way to process flags. Or we could just have a big list of all the GBB flags and do it in two transactions, but then we\u0027re adding an unnecessary round-trip. So I\u0027m inclined to leave it as-is. Lmk if you disagree and I\u0027m happy to address in a follow-up.",
+      "parentUuid": "341d6497_9988b77d",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 92
+      },
+      "revId": "81553c309908569abc3171b9c61b55e8eb8dd3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
