@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29c2cd83_c36d028b",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:02:09Z",
+      "side": 1,
+      "message": "I like the idea of ​​only handling states for users that are explicitly written in priorities. This will reduce complexity.\n\nSecondly, the unique key for a pending request is the user, which means that when we change the user, we won\u0027t clear it from requests (except when user set the state). So maybe we should set a unique name that will be associated with the user? This will help with merging/migrating/combine service accounts. It will also help with fast cleanup, since if we have any request with a name that is not listed, we can remove it from the pending-requests.",
+      "parentUuid": "76cf6930_2cd3cdfa",
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5d9a34_e073d643",
         "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
         "patchSetId": 5
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "I am not sure how bad of this dependency.\n\nUsing state directly can simplify the loading and parsing, etc. If the dependency causes troubles, we can change it to a string, which should be trivial (from the protobuf perspective). Sounds good?",
       "parentUuid": "8c5d9a34_e073d643",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501c8459_07f721fe",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:02:09Z",
+      "side": 1,
+      "message": "i do not have a strong opinion about state vs string. i always try to keep service configs as simple as possible as any dependency can complicate any migrations or changes.",
+      "parentUuid": "90ace866_bc2ca277",
       "range": {
         "startLine": 223,
         "startChar": 13,
