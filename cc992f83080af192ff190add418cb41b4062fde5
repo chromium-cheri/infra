@@ -118,6 +118,30 @@
       },
       "revId": "cc992f83080af192ff190add418cb41b4062fde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da79bd62_3dd20aec",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-07-02T01:55:48Z",
+      "side": 1,
+      "message": "then let\u0027s drop it as I\u0027m not quite sure the use case now.",
+      "parentUuid": "e0cfdd78_02fab8e9",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "cc992f83080af192ff190add418cb41b4062fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
