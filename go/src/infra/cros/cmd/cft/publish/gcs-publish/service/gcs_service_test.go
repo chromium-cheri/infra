@@ -122,21 +122,32 @@ func TestArchiveXTSResultsWithALResult(t *testing.T) {
 			LocalArtifactPath:           tempDir,
 			ServiceAccountCredsFilePath: "/path/to/credentials",
 			XtsArchiverMetadata: &api.XtsArchiverMetadata{
-				AlRun:                true,
-				ApfeGcsPrefix:        "gs://apfe-bucket",
-				ResultsGcsPrefix:     "gs://result-bucket",
-				Build:                "brya-trunk-userdebug/P1454321",
-				Product:              "brya.brya",
-				ParentSwarmingTaskId: "parent_job_id",
+				AlRun:                   true,
+				ApfeGcsPrefix:           "gs://apfe-bucket",
+				ResultsGcsPrefix:        "gs://result-bucket",
+				Build:                   "brya-trunk-userdebug/P1454321",
+				Product:                 "brya.brya",
+				ParentSwarmingTaskId:    "parent_job_id",
+				EnableAlResultsArchiver: true,
+				EnableAlApfeArchiver:    true,
 			},
 		}
 		wantMockCalls := []*gomock.Call{
 			mockStorage.EXPECT().Write(
-				gomock.Any(), filepath.Join(resultDir, "test_result.xml.gz"),
+				gomock.Any(),
+				filepath.Join(resultDir, "cros-test", "result", fmt.Sprintf("tradefed_%s.zip", testclock.TestTimeUTC.Format(AL_PACKAGE_TIMESTAMP_FORMAT))),
+				storage.GSObject{
+					Bucket: "apfe-bucket",
+					Object: fmt.Sprintf("al_project/brya.brya-release/P1454321/parent_job_id/tradefed_%s.zip", testclock.TestTimeUTC.Format(AL_PACKAGE_TIMESTAMP_FORMAT)),
+				}).Return(nil),
+			mockStorage.EXPECT().Write(
+				gomock.Any(),
+				filepath.Join(resultDir, "test_result.xml.gz"),
 				storage.GSObject{
 					Bucket: "result-bucket",
 					Object: fmt.Sprintf("al_project/tradefed_%s/test_result.xml.gz", testclock.TestTimeUTC.Format(AL_PACKAGE_TIMESTAMP_FORMAT)),
-				}).Return(nil)}
+				}).Return(nil),
+		}
 
 		if err := os.MkdirAll(resultDir, 0755); err != nil {
 			t.Fatalf("failed to create directory structure for file: %v", err)
