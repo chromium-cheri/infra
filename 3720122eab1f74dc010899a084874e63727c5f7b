@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2943357_26b38843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T21:25:47Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "3720122eab1f74dc010899a084874e63727c5f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a33784_f97f38d9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T21:25:47Z",
+      "side": 1,
+      "message": "q: I always wanted and forgot to add notes on what the final line might look like. Can I request it to be added here, in this cl or in a separate one? Let me know if that\u0027s okay and feel free to resolve this note.\n\nsomething like that\n```\nthe specific path is required for install script and it required provide\n1) path to ota archive file. like `android-build/builds/13334867/brya-trunk_staging-userdebug/attempts/latest/artifacts/android-desktop_image.bin.gz`\n2) addr-path to cache service. \n```",
+      "revId": "3720122eab1f74dc010899a084874e63727c5f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6781ec2a_a43ac3a2",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T21:25:47Z",
+      "side": 1,
+      "message": "please use `%q` so it will print untrimmed string.",
+      "range": {
+        "startLine": 419,
+        "startChar": 50,
+        "endLine": 419,
+        "endChar": 52
+      },
+      "revId": "3720122eab1f74dc010899a084874e63727c5f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1849e8_0576abb5",
+        "filename": "go/src/infra/cros/recovery/internal/execs/cros/cros_install_exec_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T21:25:47Z",
+      "side": 1,
+      "message": "please add other cases when value is empty or do not have file name.",
+      "revId": "3720122eab1f74dc010899a084874e63727c5f7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
