@@ -16,6 +16,29 @@
       "message": "Xixuan, can you +1 again. I ran `make gen` and it generated changes to another file.",
       "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5d9a34_e073d643",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T20:57:19Z",
+      "side": 1,
+      "message": "nits: wonder if we want to use string instead of states in configs to avoid issues with dependency to project protos.",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 45
+      },
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
