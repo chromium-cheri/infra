@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31299278_8c260a4c",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-07-02T01:56:36Z",
+      "side": 1,
+      "message": "this is used to filter service account right? then let\u0027s specify that explicitly.",
+      "range": {
+        "startLine": 211,
+        "startChar": 7,
+        "endLine": 211,
+        "endChar": 18
+      },
+      "revId": "a1eb1aff40ea20539e8e16e356c7a2c155c7091d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
