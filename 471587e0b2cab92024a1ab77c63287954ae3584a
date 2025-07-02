@@ -156,6 +156,24 @@
       "parentUuid": "500f55df_1d56ea0c",
       "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb34303_74d10a38",
+        "filename": "go/src/infra/build/gong/gn/build/fs/source_file.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T06:26:20Z",
+      "side": 1,
+      "message": "could you improve doc comment?",
+      "parentUuid": "1e2e8605_8506f06a",
+      "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
