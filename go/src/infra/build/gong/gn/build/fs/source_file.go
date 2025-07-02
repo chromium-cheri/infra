@@ -6,6 +6,8 @@ package fs
 
 import (
 	"fmt"
+	"path"
+	"path/filepath"
 	"strings"
 	"unique"
 )
@@ -31,4 +33,17 @@ func makeSourceFile(value string) (SourceFile, error) {
 // Filename returns the source file name.
 func (s SourceFile) Filename() string {
 	return s.value.Value()
+}
+
+// Resolve resolves this source file relative to some given source root.
+func (s SourceFile) Resolve(sourceRoot string) string {
+	if !IsPathSourceAbsolute(s.Filename()) {
+		// TODO: handle windows properly like ResolvePath in filesystem_utils.cc does
+		return s.Filename()
+	}
+	trimmed := strings.TrimPrefix(s.Filename(), "//")
+	if sourceRoot == "" {
+		return filepath.ToSlash(trimmed)
+	}
+	return filepath.ToSlash(path.Join(sourceRoot, trimmed))
 }
