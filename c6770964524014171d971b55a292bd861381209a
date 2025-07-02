@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996a95d2_69b95c2a",
+        "filename": "go/src/infra/cros/cmd/cft/common/gbb/gbb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-07-02T20:30:20Z",
+      "side": 1,
+      "message": "nit: (maybe for a followup) you will not need to pass this in if the adb connection is set to adb root session.",
+      "range": {
+        "startLine": 25,
+        "startChar": 26,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "c6770964524014171d971b55a292bd861381209a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
