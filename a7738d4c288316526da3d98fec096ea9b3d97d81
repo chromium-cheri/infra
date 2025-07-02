@@ -69,6 +69,24 @@
       "parentUuid": "38b0901c_4eb48b9a",
       "revId": "a7738d4c288316526da3d98fec096ea9b3d97d81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "942239c0_62399baa",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/executors/generic_post_process_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-02T02:47:45Z",
+      "side": 1,
+      "message": "This is fine though for the bug, is there a follow-up cl to actually mark the step as fail?",
+      "parentUuid": "4a8445ed_447c98ce",
+      "revId": "a7738d4c288316526da3d98fec096ea9b3d97d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
