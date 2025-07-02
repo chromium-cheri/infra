@@ -16,6 +16,29 @@
       "message": "test_runner: https://ci.chromium.org/b/8710424831162927393/infra\n\nfoil-provision logs: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8710424831162927393/+/u/cros_test_runner/u/step/15/log/3\n\n```\n2025/07/02 20:46:06 init.go:46: \u003cfoil-provision\u003eGBB flags before kernel provisioning: 0x80000000\n...\n2025/07/02 20:46:14 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row2-rack3-host29:5555 shell su root futility gbb --set --flash --flags +0x00000009\n...\n2025/07/02 20:46:16 enable_dev_mode.go:53: \u003cfoil-provision\u003eUpdated GBB flags: 0x80000009\n...\n2025/07/02 20:46:16 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row2-rack3-host29:5555 shell su root futility gbb --set --flash --flags 0x80000000\n```",
       "revId": "81553c309908569abc3171b9c61b55e8eb8dd3c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341d6497_9988b77d",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/enable_dev_mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-02T21:16:05Z",
+      "side": 1,
+      "message": "Can these just be constants instead?",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 92
+      },
+      "revId": "81553c309908569abc3171b9c61b55e8eb8dd3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
