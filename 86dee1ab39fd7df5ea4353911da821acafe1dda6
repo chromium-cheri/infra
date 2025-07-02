@@ -22,6 +22,30 @@
       },
       "revId": "86dee1ab39fd7df5ea4353911da821acafe1dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bc37cc_324e91b2",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1590782
+      },
+      "writtenOn": "2025-07-02T14:06:22Z",
+      "side": 1,
+      "message": "Is your suggestion to create a new TMNT ASCII art that incorporates Shiso? The original ninja easter egg is related to an American comic/cartoon: https://en.wikipedia.org/wiki/Teenage_Mutant_Ninja_Turtles\n\nOr are you suggesting that siso should have its own basil/cooking-related ascii art easter egg?",
+      "parentUuid": "1f32eed2_a03a602c",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 0
+      },
+      "revId": "86dee1ab39fd7df5ea4353911da821acafe1dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
