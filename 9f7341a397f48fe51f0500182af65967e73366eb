@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579fda86_27a938b9",
+        "filename": "go/src/infra/cmd/shivas/clilib/clilib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:03:27Z",
+      "side": 1,
+      "message": "can we merge the changes?",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b63956_5758d119",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_adminlib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:03:27Z",
+      "side": 1,
+      "message": "please merge with repair tool as having 2 will confuse users.",
+      "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28410af_efa0a981",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:03:27Z",
+      "side": 1,
+      "message": "i think it needs package comment and copyright details.",
+      "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

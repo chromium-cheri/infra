@@ -33,6 +33,75 @@
       "message": "Marked as unresolved.",
       "revId": "c285a9da17c5000cd573befa7f5ace0ca6f6b790",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "461deda0_ef07800b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:03:27Z",
+      "side": 1,
+      "message": "please use `buildbucket.CipdVersion(c.latestVersion)`, also it can be outside the loop as the value will be always the same.",
+      "range": {
+        "startLine": 117,
+        "startChar": 21,
+        "endLine": 117,
+        "endChar": 46
+      },
+      "revId": "c285a9da17c5000cd573befa7f5ace0ca6f6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c92f897_ee792bda",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:03:27Z",
+      "side": 1,
+      "message": "nits: if possible let\u0027s return some structure that will have a URL so we can return something else for convenience and testing.",
+      "range": {
+        "startLine": 128,
+        "startChar": 3,
+        "endLine": 128,
+        "endChar": 6
+      },
+      "revId": "c285a9da17c5000cd573befa7f5ace0ca6f6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4caa07d7_a852c8aa",
+        "filename": "go/src/infra/libs/fleet/admintask/autorepair.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-02T23:03:27Z",
+      "side": 1,
+      "message": "q: why do we need a new type?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 1
+      },
+      "revId": "c285a9da17c5000cd573befa7f5ace0ca6f6b790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
