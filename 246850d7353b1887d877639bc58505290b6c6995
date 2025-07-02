@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c1cd69_e350ec3b",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "should use pointer for InputFileManager as it embeds sync.Mutex (which is not copiable)",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceae8914_7e5a6048",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "parse.ParseNode looks stutter...",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfc82dbe_e90fc9c7",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "prefer synchronous function?\nhttps://go.dev/wiki/CodeReviewComments#synchronous-functions",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2db90e1c_7761102b",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "better to minimize lock just on m.inputFiles access,\nand have other lock per each file?",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b59be7a_580676ef",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "no else for less indent for normal flow?\nhttps://go.dev/wiki/CodeReviewComments#indent-error-flow\n\nif .. {\n  ...\n  return\n}\n...",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6bae78_323e2720",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "Long string literals within functions should not be broken for the sake of line length. \ngo/go-style/decisions#func-formatting",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ad0a8e_7d51e2ce",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "use %q instead of \\\"%s\\\"",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5cfcaf_2eb719db",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "Long string literals within functions should not be broken for the sake of line length.",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27452d86_c59f62fd",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "use %q instead of \\\"%s\\\"",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de20e144_44c5a9de",
+        "filename": "go/src/infra/build/gong/gn/build/fs/source_file.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-02T02:46:45Z",
+      "side": 1,
+      "message": "unnecessary?\n\npath.Join(\"\", x) is x",
+      "revId": "246850d7353b1887d877639bc58505290b6c6995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
