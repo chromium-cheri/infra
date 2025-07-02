@@ -11,12 +11,15 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
+	"runtime"
 	"strings"
 	"sync"
 	"time"
 
 	log "github.com/golang/glog"
 	"golang.org/x/oauth2"
+
+	"go.chromium.org/infra/build/siso/o11y/clog"
 )
 
 var errNoAuthorization = errors.New("no authrozation header")
@@ -28,6 +31,7 @@ type credHelper struct {
 
 	mu    sync.Mutex
 	cache map[string]*credCacheEntry
+	sema  chan struct{}
 }
 
 // https://github.com/EngFlow/credential-helper-spec/blob/7df9bef60ef05636fd93114a17a7b2ea08143af6/schemas/get-credentials-response.schema.json
@@ -80,7 +84,7 @@ type credHelperPerRPCCredentials struct {
 	stdout  []byte
 }
 
-func (h *credHelper) get(endpoint string) (credHelperPerRPCCredentials, error) {
+func (h *credHelper) get(ctx context.Context, endpoint string) (credHelperPerRPCCredentials, error) {
 	if strings.HasPrefix(endpoint, "https://") && strings.Contains(endpoint, ".googleapis.com/") {
 		endpoint = "https://*.googleapis.com/"
 	}
@@ -99,6 +103,7 @@ func (h *credHelper) get(endpoint string) (credHelperPerRPCCredentials, error) {
 	defer cce.mu.Unlock()
 	if cce.cred.expires.IsZero() || cce.cred.expires.Before(time.Now()) {
 		// first call, or expired
+		started := time.Now()
 		resp, err := h.run(endpoint)
 		if err != nil {
 			return cce.cred, fmt.Errorf("credhelper failed: %w", err)
@@ -119,6 +124,7 @@ func (h *credHelper) get(endpoint string) (credHelperPerRPCCredentials, error) {
 		}
 		cce.cred.expires = expires
 		cce.cred.stdout = resp.stdout
+		clog.Infof(ctx, "cred %s %s valid %s", endpoint, time.Since(started), time.Until(expires))
 	}
 	return cce.cred, nil
 }
@@ -130,8 +136,19 @@ func (h *credHelper) GetRequestMetadata(ctx context.Context, uri ...string) (map
 	}
 	var md map[string]string
 	errch := make(chan error)
+	h.mu.Lock()
+	if h.sema == nil {
+		h.sema = make(chan struct{}, runtime.NumCPU())
+	}
+	h.mu.Unlock()
+	select {
+	case h.sema <- struct{}{}:
+	case <-ctx.Done():
+		return nil, context.Cause(ctx)
+	}
 	go func() {
-		prc, err := h.get(endpoint)
+		defer func() { <-h.sema }()
+		prc, err := h.get(ctx, endpoint)
 		if err != nil {
 			errch <- err
 		}
@@ -153,8 +170,8 @@ func (*credHelper) RequireTransportSecurity() bool {
 	return true
 }
 
-func (h *credHelper) token(endpoint string) (*oauth2.Token, error) {
-	prc, err := h.get(endpoint)
+func (h *credHelper) token(ctx context.Context, endpoint string) (*oauth2.Token, error) {
+	prc, err := h.get(ctx, endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -178,5 +195,5 @@ type credHelperGoogle struct {
 }
 
 func (h *credHelperGoogle) Token() (*oauth2.Token, error) {
-	return h.h.token("https://*.googleapis.com/")
+	return h.h.token(context.Background(), "https://*.googleapis.com/")
 }
