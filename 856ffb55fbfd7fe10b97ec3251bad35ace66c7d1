@@ -16,6 +16,24 @@
       "message": "SGTM, just confirm my understanding the `asset` in this context is just a string but not necessary link to a Asset in UFS?",
       "revId": "856ffb55fbfd7fe10b97ec3251bad35ace66c7d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c2be364_aa21221d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552404
+      },
+      "writtenOn": "2025-07-02T13:59:07Z",
+      "side": 1,
+      "message": "Yes... I was thinking of putting \"asset tag\" like the field name, but that\u0027s just as ambiguous,\n\nI\u0027ll update the help message to clarify this further.",
+      "parentUuid": "fcd9bb4b_ae633f44",
+      "revId": "856ffb55fbfd7fe10b97ec3251bad35ace66c7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
