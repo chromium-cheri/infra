@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c46881_82edc976",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-02T06:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87848e72_14b4460e",
+      "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e234ab1_f79cb9d4",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-02T05:49:18Z",
       "side": 1,
       "message": "no need to use pointer, since inputFileData is used as pointer,\nso just use zero initialized value ?",
+      "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e225070a_702a58f5",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-02T06:19:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e234ab1_f79cb9d4",
       "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cbecf7_56a95ca7",
+        "filename": "go/src/infra/build/gong/gn/build/fs/input_file_manager.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-02T06:19:10Z",
+      "side": 1,
+      "message": "Oops",
+      "parentUuid": "931c2f4c_e1c0ec50",
+      "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "500f55df_1d56ea0c",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-07-02T05:49:18Z",
       "side": 1,
       "message": "if this func returns relative to source root, need to path.Join?",
+      "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2e8605_8506f06a",
+        "filename": "go/src/infra/build/gong/gn/build/fs/source_file.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-02T06:19:10Z",
+      "side": 1,
+      "message": "Not source root of build tree, can be any path per usage in build_settings.go?",
+      "parentUuid": "500f55df_1d56ea0c",
       "revId": "471587e0b2cab92024a1ab77c63287954ae3584a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
