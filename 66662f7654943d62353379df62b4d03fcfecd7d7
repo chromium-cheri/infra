@@ -16,6 +16,24 @@
       "message": "test_runner: https://ci.chromium.org/b/8710429905233722737/infra\n\nfoil-provision logs: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8710429905233722737/+/u/cros_test_runner/u/step/15/log/3\n\n```\n2025/07/02 19:24:11 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row5-rack17-host51:5555 shell su root futility gbb --get --flash --flags\n2025/07/02 19:24:11 init.go:46: \u003cfoil-provision\u003eGBB flags before kernel provisioning: 0x80000000\n...\n2025/07/02 19:24:20 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row5-rack17-host51:5555 shell su root futility gbb --set --flash --flags 0x80000000\n```",
       "revId": "66662f7654943d62353379df62b4d03fcfecd7d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "badb0366_2d29057f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-07-02T20:26:10Z",
+      "side": 1,
+      "message": "new led job for patch set 4:\n\ntest_runner: https://ci.chromium.org/b/8710426362599236129/infra\n\nfoil-provision logs: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8710426362599236129/+/u/cros_test_runner/u/step/15/log/3\n\n```\n2025/07/02 20:24:41 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row1-rack2-host46:5555 shell su root futility gbb --get --flash --flags\n2025/07/02 20:24:42 init.go:46: \u003cfoil-provision\u003eGBB flags before kernel provisioning: 0x80000000\n...\n2025/07/02 20:24:49 adb_cmds.go:54: \u003cfoil-provision\u003eRunning ADB SHELL CMD:  /usr/bin/adb -s chromeos8-row1-rack2-host46:5555 shell su root futility gbb --set --flash --flags 0x80000000\n```",
+      "parentUuid": "117372b1_50843677",
+      "revId": "66662f7654943d62353379df62b4d03fcfecd7d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -22,6 +22,30 @@
       },
       "revId": "d4430a8f7be675432481110a4c8a2fc945c0e9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe62b52_28dce917",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/gbb/gbb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-07-02T20:26:10Z",
+      "side": 1,
+      "message": "Done. Moved to `cros/cmd/cft/common/gbb`, because I reckon it\u0027s similar in scope to the existing `cros/cmd/cft/common/adb` package.",
+      "parentUuid": "9d60be01_706f4947",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "d4430a8f7be675432481110a4c8a2fc945c0e9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
