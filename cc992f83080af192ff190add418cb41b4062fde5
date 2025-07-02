@@ -142,6 +142,30 @@
       },
       "revId": "cc992f83080af192ff190add418cb41b4062fde5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ee0e30_844c0fdc",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-02T01:56:35Z",
+      "side": 1,
+      "message": "Has dropped, please review the latest PS. Thanks.",
+      "parentUuid": "da79bd62_3dd20aec",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "cc992f83080af192ff190add418cb41b4062fde5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
