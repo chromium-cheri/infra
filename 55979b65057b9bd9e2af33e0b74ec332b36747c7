@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16f6f118_56219adf",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-02T23:24:11Z",
+      "side": 1,
+      "message": "I think a solution can just discard any requests with priority 0 from the pending requests queue, if it\u0027s the concern here.\n\nBecause the priority 0 requests in the queue will never have a chance to become the current state. This is because:\n  1. They are priority 0 (the lowest), so any request has higher priority will win them.\n  2. The only case they can compete is the incoming request is also priority 0. But the current logic is that the later one wins when the priority is the same. So the pending requests still have no chance.\n  \nIn this way, the pending queue can be cleaned up automatically when no service requests a \u003e0 priority state.\n\nAnyway, this is the implementation layer problem, not related to the protobuf I think.",
+      "parentUuid": "29c2cd83_c36d028b",
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5d9a34_e073d643",
         "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
         "patchSetId": 5
