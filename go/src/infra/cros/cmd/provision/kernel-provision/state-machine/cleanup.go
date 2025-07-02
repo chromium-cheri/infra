@@ -8,6 +8,7 @@ package statemachine
 
 import (
 	"context"
+	"fmt"
 	"log"
 
 	"google.golang.org/protobuf/types/known/anypb"
@@ -16,6 +17,7 @@ import (
 
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/service"
+	"go.chromium.org/infra/cros/cmd/provision/kernel-provision/state-machine/gbb"
 )
 
 // KernelProvisionCleanUpState represents the clean up tasks needed to be done
@@ -29,7 +31,21 @@ func NewKernelProvisionCleanUpState(service *service.KernelProvisionService) com
 }
 
 func (s *KernelProvisionCleanUpState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
+	if err := s.resetGBBFlags(ctx, log); err != nil {
+		return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, err
+	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
+}
+
+// resetGBBFlags sets the DUT's GBB flags back to their original value.
+func (s *KernelProvisionCleanUpState) resetGBBFlags(ctx context.Context, log *log.Logger) error {
+	if s.service.OriginalGBBFlags == "" {
+		return fmt.Errorf("original gbb flags not found during kernel-provision cleanup")
+	}
+	if err := gbb.SetGBBFlags(ctx, log, s.service.DUT.GetChromeos().GetSsh().GetAddress(), s.service.OriginalGBBFlags); err != nil {
+		return fmt.Errorf("setting gbb flags back to original value %s: %w", s.service.OriginalGBBFlags, err)
+	}
+	return nil
 }
 
 func (s *KernelProvisionCleanUpState) Next() commonutils.ServiceState {
