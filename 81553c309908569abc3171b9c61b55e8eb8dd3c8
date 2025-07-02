@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a0491a_4edc1f5f",
+        "filename": "go/src/infra/cros/cmd/provision/kernel-provision/state-machine/enable_dev_mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1270601
+      },
+      "writtenOn": "2025-07-02T22:07:55Z",
+      "side": 1,
+      "message": "Though I wonder if we even want `fastbootd` accessible while in normal/locked bootloader mode. It seems more of a developer feature.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 78
+      },
+      "revId": "81553c309908569abc3171b9c61b55e8eb8dd3c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "341d6497_9988b77d",
