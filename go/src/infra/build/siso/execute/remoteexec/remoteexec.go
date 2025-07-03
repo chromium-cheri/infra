@@ -67,11 +67,10 @@ func (re *RemoteExec) Run(ctx context.Context, cmd *execute.Cmd) error {
 	if err != nil {
 		return err
 	}
-
 	cctx, cspan := trace.NewSpan(ctx, "execute-and-wait")
-	if cmd.Timeout > 0 {
+	if cmd.TotalTimeout > 0 {
 		var cancel context.CancelFunc
-		cctx, cancel = context.WithTimeoutCause(cctx, cmd.Timeout, fmt.Errorf("remote exec timeout=%v: %w", cmd.Timeout, context.DeadlineExceeded))
+		cctx, cancel = context.WithTimeoutCause(cctx, cmd.TotalTimeout, fmt.Errorf("remote exec timeout=%v: %w", cmd.TotalTimeout, context.DeadlineExceeded))
 		defer cancel()
 	}
 	opName, resp, err := re.client.ExecuteAndWait(cctx, &rpb.ExecuteRequest{

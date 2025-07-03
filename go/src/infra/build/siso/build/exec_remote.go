@@ -22,15 +22,6 @@ import (
 func (b *Builder) execRemote(ctx context.Context, step *Step) error {
 	ctx, span := trace.NewSpan(ctx, "exec-remote")
 	defer span.Close(nil)
-	noFallback := !b.localFallbackEnabled()
-	var timeout time.Duration
-	if noFallback {
-		// In no-fallback mode, remote execution will be tried 4 times at most.
-		// Since an execution sets cmd.Timeout * 2 as action timeout, the 2nd try might be deduplicated by RBE scheduler. 3rd or 4th try should successfully restart a new execution.
-		// Alternatively, Siso could avoid extending action timeout in no-fallback mode.
-		// However, this will lose the opportunity to cache long actions.
-		timeout = step.cmd.Timeout * 4
-	}
 	step.cmd.RecordPreOutputs(ctx)
 	clog.Infof(ctx, "exec remote %s", step.cmd.Desc)
 	phase := stepRemoteRun
@@ -88,8 +79,8 @@ func (b *Builder) execRemote(ctx context.Context, step *Step) error {
 			return err
 		})
 		reExecDur += time.Duration(step.metrics.RunTime)
-		if code := status.Code(err); noFallback && (code == codes.DeadlineExceeded || errors.Is(err, context.DeadlineExceeded)) && reExecDur < timeout {
-			clog.Warningf(ctx, "exec remote timedout duration=%s timeout=%s: %v", reExecDur, timeout, err)
+		if code := status.Code(err); !b.localFallbackEnabled() && (code == codes.DeadlineExceeded || errors.Is(err, context.DeadlineExceeded)) && reExecDur < step.cmd.TotalTimeout {
+			clog.Warningf(ctx, "exec remote timedout duration=%s timeout=%s: %v", reExecDur, step.cmd.TotalTimeout, err)
 			err = status.Errorf(codes.Unavailable, "reapi timedout %v", err)
 		}
 		return err

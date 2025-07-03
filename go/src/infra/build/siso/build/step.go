@@ -9,6 +9,7 @@ import (
 	"context"
 	"encoding/base64"
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -434,6 +435,23 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef, stepManifest *step
 		stepManifest.outputs = append(stepManifest.outputs, b.path.MaybeFromWD(ctx, "build.ninja"))
 	}
 
+	timeout := stepTimeout(ctx, stepDef.Binding("timeout"))
+	totalTimeout := timeout
+	if !b.localFallbackEnabled() {
+		// In no-fallback mode, remote execution will be tried 4 times at most.
+		// Since an execution sets cmd.Timeout * 2 as action timeout, the 2nd try might be deduplicated by RBE scheduler. 3rd or 4th try should successfully restart a new execution.
+		// Alternatively, Siso could avoid extending action timeout in no-fallback mode.
+		// However, this will lose the opportunity to cache long actions.
+		totalTimeout = totalTimeout * 4
+	}
+	// Allow override by the environment.
+	if remoteExecTimeoutStr := os.Getenv("SISO_REMOTE_EXEC_TIMEOUT"); remoteExecTimeoutStr != "" {
+		parsed, err := time.ParseDuration(remoteExecTimeoutStr)
+		if err == nil && parsed != 0 {
+			totalTimeout = parsed
+		}
+	}
+
 	cmd := &execute.Cmd{
 		ID:             stepDef.String(),
 		Desc:           stepDescription(stepDef),
@@ -471,7 +489,8 @@ func newCmd(ctx context.Context, b *Builder, stepDef StepDef, stepManifest *step
 		// TODO(b/266518906): enable DoNotCache for read-only client
 		// DoNotCache: !b.reCacheEnableWrite,
 		SkipCacheLookup: !b.reCacheEnableRead,
-		Timeout:         stepTimeout(ctx, stepDef.Binding("timeout")),
+		Timeout:         timeout,
+		TotalTimeout:    totalTimeout,
 		ActionSalt:      b.actionSalt,
 	}
 	if envfile := stepDef.Binding("envfile"); envfile != "" {

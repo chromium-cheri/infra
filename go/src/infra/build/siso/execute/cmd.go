@@ -195,8 +195,12 @@ type Cmd struct {
 	// DoNotCache specifies whether it won't update cache in remote execution.
 	DoNotCache bool
 
-	// Timeout specifies timeout of the cmd.
+	// Timeout specifies timeout of the cmd to execute.
 	Timeout time.Duration
+
+	// TotalTimeout specifies the timeout for the whole command including time
+	// spent queueing.
+	TotalTimeout time.Duration
 
 	// ActionSalt is arbitrary bytes used for cache salt.
 	ActionSalt []byte
