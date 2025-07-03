@@ -39,6 +39,29 @@
       },
       "revId": "2f00ac32791d730e0b187d3d6bcc292f98859f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69dc04e_8887dadb",
+        "filename": "go/src/infra/build/siso/subcmd/ninjafrontend/ninjafrontend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-03T02:07:15Z",
+      "side": 1,
+      "message": "Chatted offline:\nLine break isn\u0027t added automatically, otherwise empty lines are printed.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 24
+      },
+      "revId": "2f00ac32791d730e0b187d3d6bcc292f98859f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
