@@ -197,17 +197,20 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 		return 2
 	}
 	if c.frontendFile != "" {
-		f, err := os.OpenFile(c.frontendFile, os.O_WRONLY|os.O_APPEND, 0644)
-		if err != nil {
-			ui.Default.Errorf("failed to open frontend file: %v\n", err)
-			return 1
-		}
-		defer func() {
-			err = f.Close()
+		f := os.Stdout
+		if c.frontendFile != "-" {
+			f, err = os.OpenFile(c.frontendFile, os.O_WRONLY|os.O_APPEND, 0644)
 			if err != nil {
-				ui.Default.Errorf("failed to close frontend file: %v\n", err)
+				ui.Default.Errorf("failed to open frontend file: %v\n", err)
+				return 1
 			}
-		}()
+			defer func() {
+				err = f.Close()
+				if err != nil {
+					ui.Default.Errorf("failed to close frontend file: %v\n", err)
+				}
+			}()
+		}
 		frontend := soongutil.NewFrontend(ctx, f)
 		ui.Default = frontend
 		defer frontend.Close()
