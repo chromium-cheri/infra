@@ -16,6 +16,29 @@
       "message": "Can you add a bug?",
       "revId": "2f00ac32791d730e0b187d3d6bcc292f98859f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d9dd6c_1530017e",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-03T01:45:53Z",
+      "side": 1,
+      "message": "Can you update this doc for \u0027-\u0027?",
+      "range": {
+        "startLine": 1146,
+        "startChar": 0,
+        "endLine": 1146,
+        "endChar": 114
+      },
+      "revId": "2f00ac32791d730e0b187d3d6bcc292f98859f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
