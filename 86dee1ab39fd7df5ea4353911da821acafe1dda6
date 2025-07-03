@@ -94,6 +94,30 @@
       },
       "revId": "86dee1ab39fd7df5ea4353911da821acafe1dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b672973d_4481141c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1590782
+      },
+      "writtenOn": "2025-07-03T01:50:18Z",
+      "side": 1,
+      "message": "I asked sideshowbarker for some ideas, and the only one that stuck was the possibility to interpret `siso ninja -turtle` as a misspelling of `shishō ninja -turtle`. That way, the ASCII art can be of Master Splinter. However, I also had bad luck with AI generating a reasonable picture.",
+      "parentUuid": "ea9bf8bd_17a8a734",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 0
+      },
+      "revId": "86dee1ab39fd7df5ea4353911da821acafe1dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
