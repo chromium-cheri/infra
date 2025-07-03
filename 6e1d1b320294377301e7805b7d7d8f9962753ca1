@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43983321_82f4a16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-07-03T06:15:06Z",
+      "side": 1,
+      "message": "Ah, good idea. I copied that one now, too.",
+      "parentUuid": "077798b1_a80b0491",
+      "revId": "6e1d1b320294377301e7805b7d7d8f9962753ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43d1eca2_9720b741",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-03T06:05:18Z",
       "side": 1,
       "message": "2025?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6e1d1b320294377301e7805b7d7d8f9962753ca1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d4f122b_65fa82cc",
+        "filename": "go/src/infra/build/LICENSE",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-07-03T06:15:06Z",
+      "side": 1,
+      "message": "Yeah, considering that this is a new file and repository, you\u0027re right. Let\u0027s use the current year. :)",
+      "parentUuid": "43d1eca2_9720b741",
       "range": {
         "startLine": 1,
         "startChar": 13,

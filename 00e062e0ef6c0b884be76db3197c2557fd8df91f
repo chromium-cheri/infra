@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d26b70_756e0ecd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-07-03T06:15:06Z",
+      "side": 1,
+      "message": "PTAL, I also copied the WATCHLISTS file over (modified to only contain the things related to our repository) - wdyt?\n\nIf I understand go/chromium-docs/infra/watchlists.md correctly, it should simply be ignored in the \"infra\" repository, because watchlists are only parsed at the root of the repository. But it would ensure that it already works in the new repo out of the box.",
+      "revId": "00e062e0ef6c0b884be76db3197c2557fd8df91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
