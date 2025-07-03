@@ -46,6 +46,30 @@
       },
       "revId": "86dee1ab39fd7df5ea4353911da821acafe1dda6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f49580c_f63eb051",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-03T01:28:50Z",
+      "side": 1,
+      "message": "\u003e Is your suggestion to create a new TMNT ASCII art that incorporates Shiso? \n\nI meant this. Yesterday, I tried generating an ASCII art with a Mutant Ninja Turtle with Shiso leaves. But, my AI couldn\u0027t generate anything cool. The diffs weren\u0027t noticeable to human :/",
+      "parentUuid": "91bc37cc_324e91b2",
+      "range": {
+        "startLine": 391,
+        "startChar": 0,
+        "endLine": 393,
+        "endChar": 0
+      },
+      "revId": "86dee1ab39fd7df5ea4353911da821acafe1dda6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
