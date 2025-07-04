@@ -4,6 +4,12 @@
 
 package build
 
+import (
+	"iter"
+
+	"go.chromium.org/infra/build/gong/gn/resolve"
+)
+
 // Settings holds the settings for one toolchain invocation. There will be one
 // Settings object for each toolchain type, each referring to the same
 // BuildSettings object for shared stuff.
@@ -14,6 +20,7 @@ package build
 // TODO: rename this to something else, since build.BuildSettings would be better named build.Settings?
 type Settings struct {
 	buildSettings *BuildSettings
+	baseConfig    *Scope
 }
 
 // NewSettings creates a new Settings.
@@ -21,4 +28,34 @@ func NewSettings(buildSettings *BuildSettings) *Settings {
 	return &Settings{
 		buildSettings: buildSettings,
 	}
+}
+
+func (s *Settings) NewNestedScope() resolve.MutableScope {
+	return &Scope{
+		Settings: s,
+		values:   make(map[string]record),
+	}
+}
+
+func (s *Settings) HasValues() bool {
+	return s.baseConfig.HasValues()
+}
+
+func (s *Settings) Value(ident string, markAsUsed bool) resolve.Value {
+	return s.baseConfig.Value(ident, false)
+}
+
+func (s *Settings) ValueWithScope(ident string, markAsUsed bool) (resolve.Value, resolve.ReadableScope) {
+	if value := s.Value(ident, markAsUsed); value != nil {
+		return value, s
+	}
+	return nil, nil
+}
+
+func (s *Settings) ValuesInCurrentScope() iter.Seq2[string, resolve.Value] {
+	return s.baseConfig.ValuesInCurrentScope()
+}
+
+func (s *Settings) ValueInCurrentScope(ident string, markAsUsed bool) resolve.Value {
+	return s.Value(ident, markAsUsed)
 }
