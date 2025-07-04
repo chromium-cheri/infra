@@ -39,6 +39,30 @@
       },
       "revId": "00e062e0ef6c0b884be76db3197c2557fd8df91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5196f2d5_940208ac",
+        "filename": "go/src/infra/build/CONTRIBUTING.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1577257
+      },
+      "writtenOn": "2025-07-04T03:20:34Z",
+      "side": 1,
+      "message": "The plan is to completely move our \"build\" directory out of the `infra/infra` repository and into the new `chromium/build` repo. The mirroring via Copybara will only temporarily run while we still need to complete the move.\n\nRough steps:\n- Create new `chromium/build` repo\n- Setup Copybara Service to copy `go/src/infra/build` from `infra/infra` into `chromium/build`. Use transformations to modify import paths accordingly.\n- Setup builders (CQ/CI/packager etc) for the new build repo.\n- Wait for builders to be ready, CIPD packages looking good, Gerrit works, ...\n- Switch source of truth for our \"build\" things to the new `chromium/build` repo.\n- Stop and remove Copybara Service registration.\n- Update all references to the new source of truth.\n- Remove old \"go/src/infra/build\" directory from `infra/infra`.",
+      "parentUuid": "a033828d_70120533",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "00e062e0ef6c0b884be76db3197c2557fd8df91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
