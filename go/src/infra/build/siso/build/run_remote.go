@@ -39,7 +39,15 @@ func (b *Builder) runRemote(ctx context.Context, step *Step) error {
 	fastNeedCheckCache := true
 	needCheckCache := true
 	cacheCheck := b.cache != nil && b.reCacheEnableRead
-	if b.fastLocalSema != nil && int(b.progress.numLocal.Load()) < b.fastLocalSema.Capacity() {
+	startLocal := b.startLocalCounter.Add(-1) >= 0
+	if startLocal {
+		// no cacheCheck as startlocal for incremental build
+		// will build modified code, and not expect cache hit (?)
+		clog.Infof(ctx, "start local %s", step.cmd.Desc)
+		err := b.execLocal(ctx, step)
+		step.metrics.StartLocal = true
+		return err
+	} else if b.fastLocalSema != nil && int(b.progress.numLocal.Load()) < b.fastLocalSema.Capacity() {
 		// TODO: skip check cache when step is too new and can't expect cache hit?
 		if cacheCheck {
 			clog.Infof(ctx, "check cache before fast local")
