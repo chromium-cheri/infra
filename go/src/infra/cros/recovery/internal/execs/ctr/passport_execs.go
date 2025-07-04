@@ -148,15 +148,20 @@ func passportResetAllUSBTestersExec(ctx context.Context, info *execs.ExecInfo) e
 		return errors.Annotate(err, "reset passport usb testers: get testers").Err()
 	}
 
-	for _, tester := range testers.GetTesters() {
-		if _, err := client.OpenTester(ctx, &passport.OpenTesterRequest{Id: tester.Id}); err != nil {
-			return errors.Annotate(err, "reset passport usb testers: open tester %q", tester.Id).Err()
+	for _, tester := range info.GetChromeos().GetPasit().GetDevices() {
+		if d.GetType() != tlw.Pasit_Device_USB_TESTER {
+			continue
 		}
-		if _, err := client.HardResetTester(ctx, &passport.HardResetTesterRequest{Id: tester.Id}); err != nil {
-			return errors.Annotate(err, "reset passport usb testers: hard reset tester %q", tester.Id).Err()
+		id := strings.ToUpper(tester.GetId())
+
+		if _, err := client.OpenTester(ctx, &passport.OpenTesterRequest{Id: id}); err != nil {
+			return errors.Annotate(err, "reset passport usb testers: open tester %q", id).Err()
 		}
-		if _, err := client.CloseTester(ctx, &passport.CloseTesterRequest{Id: tester.Id}); err != nil {
-			return errors.Annotate(err, "reset passport usb testers: close tester %q", tester.Id).Err()
+		if _, err := client.HardResetTester(ctx, &passport.HardResetTesterRequest{Id: id}); err != nil {
+			return errors.Annotate(err, "reset passport usb testers: hard reset tester %q", id).Err()
+		}
+		if _, err := client.CloseTester(ctx, &passport.CloseTesterRequest{Id: id}); err != nil {
+			return errors.Annotate(err, "reset passport usb testers: close tester %q", id).Err()
 		}
 	}
 
