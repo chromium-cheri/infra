@@ -34,6 +34,24 @@
       "parentUuid": "39fecaf3_95aca9f0",
       "revId": "51ec52f0253dfc4215801202bb9c087f029738df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa32aa1d_9477078c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-04T14:29:12Z",
+      "side": 1,
+      "message": "There should be max 100 ish devices per host and the param limit is 65k so we should be good",
+      "parentUuid": "0d91cc35_6eed65ea",
+      "revId": "51ec52f0253dfc4215801202bb9c087f029738df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
