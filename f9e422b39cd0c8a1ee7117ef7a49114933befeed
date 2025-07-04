@@ -1,0 +1,191 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3710e40c_eb7e2efb",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "parent ?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "823cd387_e0a0918f",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "`X implements Y interface` alone is not good doc comment.",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38475c3d_1b7406d7",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "DetachFromParent or just Detach?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b1ba35d_3e5f8ef4",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "order of range on map is flaky.\nis it ok?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fee9b6_ff3f1fd2",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "order of range on map is flaky.\nis it ok?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7843b6b2_c29591d9",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "no else needed?\n\nif ... {\n   ...\n   return ..\n}\n...",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e68351_c41ffeaf",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "baseConfig never nil?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6282fada_a769b524",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "baseConfig never nil?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd4c436f_bfb6d772",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "baseConfig never nil?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b75f9c_6fe28abd",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "switch cur.(type) {\ncase *parse.ListNode, *parse.LiteralNode, *parse.UnaryOpNode,...:\n   return nil, parse.MakeErrFromParseNode(cur, ..\n   \n}\n?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419cde09_0e13c26e",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T07:04:29Z",
+      "side": 1,
+      "message": "//args.gn looks like args.gn at root dir (where .gn exists), but args.gn in build dir?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
