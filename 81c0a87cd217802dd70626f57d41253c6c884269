@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eaa0d18_63a311ac",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-04T01:12:58Z",
+      "side": 1,
+      "message": "The ninja command\u0027s run and init have become so complex. Can we have unit tests for the flag handling + the initialization steps? But, there are many instantiations for clients, which we don\u0027t need to test... So, it\u0027s not clear for me if we can have a good scope for unit testing.",
+      "range": {
+        "startLine": 393,
+        "startChar": 22,
+        "endLine": 393,
+        "endChar": 25
+      },
+      "revId": "81c0a87cd217802dd70626f57d41253c6c884269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
