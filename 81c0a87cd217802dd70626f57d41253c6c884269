@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18cdf4e3_f377ce1c",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T01:21:59Z",
+      "side": 1,
+      "message": "it would be not so easy to write good unit test, as most case unit looks good, but wrong in integration..\nmaybe, we would need real end-to-end test (not e2e_*_test.go in subcmd/ninja, but build siso command and run test scenario?)",
+      "parentUuid": "4eaa0d18_63a311ac",
+      "range": {
+        "startLine": 393,
+        "startChar": 22,
+        "endLine": 393,
+        "endChar": 25
+      },
+      "revId": "81c0a87cd217802dd70626f57d41253c6c884269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d9c49564_791db088",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-04T01:19:22Z",
       "side": 1,
       "message": "Given this condition worked without `!c.offline`, what exact situation does this change fixes?",
+      "range": {
+        "startLine": 558,
+        "startChar": 4,
+        "endLine": 558,
+        "endChar": 14
+      },
+      "revId": "81c0a87cd217802dd70626f57d41253c6c884269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4785379_900ea179",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-04T01:21:59Z",
+      "side": 1,
+      "message": "just defensive to make sure not initialize credential when offline mode.",
+      "parentUuid": "d9c49564_791db088",
       "range": {
         "startLine": 558,
         "startChar": 4,
