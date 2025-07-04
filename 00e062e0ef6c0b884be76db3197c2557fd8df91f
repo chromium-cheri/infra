@@ -63,6 +63,30 @@
       },
       "revId": "00e062e0ef6c0b884be76db3197c2557fd8df91f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af3171b_f5db0f08",
+        "filename": "go/src/infra/build/CONTRIBUTING.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-04T03:46:04Z",
+      "side": 1,
+      "message": "Oh, I see. Sorry that I missed the plan is moving to the new repo...\n\n\u003e CIPD packages\n\nSounds like we need the same set of packagers with infra packagers, which we will maintain... http://screen/5p6A5WbDnSt52gT\n\n\u003e Create new chromium/build repo\n\nThere is `chromium_build_stats` app engine code that we own. Need to consider what we do for this code. But, it may depend on some shared app engine deploy scripts etc in the infra repo.\nhttps://chromium.googlesource.com/infra/infra/+/acec42126739f64313804318ce2c79df1fa9f5e8/go/src/infra/appengine/chromium_build_stats",
+      "parentUuid": "5196f2d5_940208ac",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "00e062e0ef6c0b884be76db3197c2557fd8df91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
