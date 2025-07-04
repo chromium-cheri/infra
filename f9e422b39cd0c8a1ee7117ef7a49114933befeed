@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f9f0227_1382464e",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3710e40c_eb7e2efb",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "823cd387_e0a0918f",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-04T07:04:29Z",
       "side": 1,
       "message": "`X implements Y interface` alone is not good doc comment.",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b58d78b_b877c47b",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823cd387_e0a0918f",
       "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f57c66d_157ae703",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38475c3d_1b7406d7",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b1ba35d_3e5f8ef4",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-04T07:04:29Z",
       "side": 1,
       "message": "order of range on map is flaky.\nis it ok?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df8e8ff_e63c1578",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Ah, good catch\n\nC++ GN will iterate `std::map\u003cstd::string_view, Value\u003e` so yes",
+      "parentUuid": "9b1ba35d_3e5f8ef4",
       "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2018c702_19e03b88",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Fixed for same reason as above",
+      "parentUuid": "71fee9b6_ff3f1fd2",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7843b6b2_c29591d9",
@@ -99,6 +189,24 @@
       "writtenOn": "2025-07-04T07:04:29Z",
       "side": 1,
       "message": "no else needed?\n\nif ... {\n   ...\n   return ..\n}\n...",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60d793e_c2207da5",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7843b6b2_c29591d9",
       "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +228,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff7e3a9_e71932b6",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e68351_c41ffeaf",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6282fada_a769b524",
@@ -133,6 +259,24 @@
       "writtenOn": "2025-07-04T07:04:29Z",
       "side": 1,
       "message": "baseConfig never nil?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5ac80f_6138c869",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6282fada_a769b524",
       "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "991e7902_c92ddcfb",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd4c436f_bfb6d772",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3b75f9c_6fe28abd",
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0e47fd3_f7677f89",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b75f9c_6fe28abd",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "419cde09_0e13c26e",
@@ -184,6 +364,24 @@
       "writtenOn": "2025-07-04T07:04:29Z",
       "side": 1,
       "message": "//args.gn looks like args.gn at root dir (where .gn exists), but args.gn in build dir?",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bf2172_6ccae9b1",
+        "filename": "go/src/infra/build/gong/gn/setup.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-04T08:43:06Z",
+      "side": 1,
+      "message": "Fixed to match C++ GN behavior",
+      "parentUuid": "419cde09_0e13c26e",
       "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
