@@ -22,6 +22,30 @@
       },
       "revId": "df13ec83ddead365d8b9454c0b4027d7b232d3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8cdf50_8ad92767",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T20:59:33Z",
+      "side": 1,
+      "message": "If we move it to be inside ScheduleRepairTask() then we need to copy over the getBuilderAndTaskName() function as well (https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/dep/infra.git/go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go;l\u003d160?q\u003dgetBuilderAndTaskName\u0026sq\u003d) to get the builder name. we also need to copy over PrepareAdminParams from Shiva\u0027s uitl (https://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cmd/shivas/utils/admin_task.go?q\u003dPrepareAdminParams). I\u0027m not too sure if that\u0027s a good idea to have adminlib depend on Shiva\u0027s until because it\u0027s supposed to be something Shiva\u0027s can call for admin tasks right?\n\nalso I thought we wanted to pass in authenticated clients, including Scheduke, and we get scheduke by preparing admin params outside of the library call.\n\nPls lmk if I misunderstood anything!",
+      "parentUuid": "90c8a996_153df6a5",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "df13ec83ddead365d8b9454c0b4027d7b232d3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

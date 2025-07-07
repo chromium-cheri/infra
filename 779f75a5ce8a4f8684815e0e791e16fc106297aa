@@ -16,6 +16,24 @@
       "message": "I should have read the error message more carefully. The root cause here is the import stanza in the file in question not being formatted correctly.\n\nI can never remember what the exactly correct rules are, though, for formatting import stanzas and I\u0027m totally fine with just landing the CL and doing a fixup later.",
       "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1e40f3_b622bcee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T20:59:33Z",
+      "side": 1,
+      "message": "yeah it\u0027s mad about the import ordering. I\u0027ve tried to appease it a lot lol... it\u0027s practically not happy abt any ordering. the suggestions have looped back to my original ordering, and I couldn\u0027t find any details on what exactly is violating it",
+      "parentUuid": "eaf904ca_c7f9a197",
+      "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
