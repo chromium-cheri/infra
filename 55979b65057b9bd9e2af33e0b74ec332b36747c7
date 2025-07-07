@@ -91,6 +91,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "686d9f20_dd40a11b",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T16:34:26Z",
+      "side": 1,
+      "message": "each used has unique ldap which mean that is one user set state then other cannot override it as that is under a different user, right?\n\nmaybe we need add some code for records then we can use it as identifier by which we can merge pending-requests?",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47487b93_f85f3d83",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T16:34:26Z",
+      "side": 1,
+      "message": "I like the idea of ​​removing unlisted or priorities with 0. Please add notes:\n1) any states associated with priority 0 will be ignored when calculating the final state.\n\nPlease correct me if my assumptions are correct before proceeding with your proposed change.\n- when a service or person tries to set a state, then:\n1) collect all pending requests and a new one from the incoming state\n2) set the priority for the pending requests\n3) remove pending requests with priority 0\n4) calculate a new final state.\n\n- for people: save other pending requests before creating a pending request for a person, then follow the steps above (that is different from today implementation logic)\n\nplease feel free to rephrase any wording.",
+      "parentUuid": "16f6f118_56219adf",
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c5d9a34_e073d643",
         "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
         "patchSetId": 5
