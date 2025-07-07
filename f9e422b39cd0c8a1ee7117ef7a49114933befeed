@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3a96650_615d4d5a",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-07T02:41:10Z",
+      "side": 1,
+      "message": "s/so yes/so no, fixed",
+      "parentUuid": "8df8e8ff_e63c1578",
+      "revId": "f9e422b39cd0c8a1ee7117ef7a49114933befeed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71fee9b6_ff3f1fd2",
