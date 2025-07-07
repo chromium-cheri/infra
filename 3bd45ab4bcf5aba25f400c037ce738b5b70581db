@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3158fe0_3797f4fe",
+        "filename": "go/src/infra/cmd/shivas/utils/transaction_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T17:02:53Z",
+      "side": 1,
+      "message": "is it left from debugging? not sure we need it as it will pollute the output.",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 32
+      },
+      "revId": "3bd45ab4bcf5aba25f400c037ce738b5b70581db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
