@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ebbe48_293308be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-07T20:54:27Z",
+      "side": 1,
+      "message": "I rebased your CL past https://chromium-review.googlesource.com/c/infra/infra/+/6709264 , let\u0027s see if that satisfies the lint checker.\n\nIf it doesn\u0027t, we can just overrule it and fix up the lint errors later.",
+      "revId": "d41ce90f46bac0929386dc6850da54f473490f1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
