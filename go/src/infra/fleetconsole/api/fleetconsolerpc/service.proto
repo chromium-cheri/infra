@@ -348,6 +348,7 @@ message ResourceRequest {
   optional string execution_status = 38;
   repeated string resource_groups = 39;
   optional string resource_request_bug_id = 40;
+  optional Status resource_request_status = 41;
 }
 
 message CountResourceRequestsRequest {
