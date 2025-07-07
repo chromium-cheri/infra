@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533d4ced_1fe3b245",
+        "filename": "go/src/infra/build/gong/gn/build/scope.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-07T09:25:39Z",
+      "side": 1,
+      "message": "why scope in build, not resolve?\nit would be more like executing GN AST, rather than build graph?\n\nthen, we may not need such interfaces?",
+      "revId": "ac5a1e009c70a7522d7cb5a927bc192ec8f37974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee880728_40c27a58",
+        "filename": "go/src/infra/build/gong/gn/build/settings.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-07T09:25:39Z",
+      "side": 1,
+      "message": "need Settings to be resolve.ReadableScope?\ncan\u0027t use NewScopeFromSettings to create scope from Settings?",
+      "revId": "ac5a1e009c70a7522d7cb5a927bc192ec8f37974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
