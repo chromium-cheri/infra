@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe37c15_e7912f1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13a00679_0eb11e29",
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "148126cf_5eca6b03",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-07T18:18:42Z",
       "side": 1,
       "message": "please note. will be removed when b/XXXX removed (probably match with bug in the commit message)",
+      "range": {
+        "startLine": 57,
+        "startChar": 102,
+        "endLine": 57,
+        "endChar": 107
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f775de_b25689e5",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "added comment with TODO!",
+      "parentUuid": "148126cf_5eca6b03",
       "range": {
         "startLine": 57,
         "startChar": 102,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d3a7f5_52ac1383",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012c62f8_6d95f816",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21d8ea14_48209e15",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-07-07T18:18:42Z",
       "side": 1,
       "message": "nits: probably we can just depend on existence of `adminLibClient` here as it created based on a flag.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9c8a81_20581099",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d8ea14_48209e15",
       "range": {
         "startLine": 136,
         "startChar": 5,
@@ -135,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f35848e_4fe675d7",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "I\u0027m having some problems with lint issues here. it\u0027s not happy with the order of my imports. I have lint set up locally to format on save. but when i first uploaded the cl, lint was not happy with the ordering (https://screenshot.googleplex.com/AHpxh7aFYCXHSna). so I flipped it. but it\u0027s still not happy (https://screenshot.googleplex.com/8MnpPcr9TmKMfLm)\n\nand both times i ran golangci lint explicitly, it found no issues. when I click on the presubmit lint link on the warning, it just leads me back to the CL\n\ndo you have any idea what might be happening by chance? I brought this up to Tiff and Gowri, and Tiff mentioned when she ran fix locally, she also found 0 issues and that I might want to raise it up to goose squad",
+      "parentUuid": "c50aee77_b670461d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b5a698e_204cfb27",
         "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
         "patchSetId": 15
@@ -146,6 +260,54 @@
       "writtenOn": "2025-07-07T18:18:42Z",
       "side": 1,
       "message": "please move them to Task and rename `RealBuilderName` to `BuilderName`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c0f09b_3e2b3074",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5a698e_204cfb27",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d14cc25_c7d26472",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T19:15:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5a698e_204cfb27",
       "range": {
         "startLine": 45,
         "startChar": 1,
