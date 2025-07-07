@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362d1c07_ad571328",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-07T09:29:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0612131f_f0e079f8",
+      "revId": "a8d61a0d3ef61bd503c4fcfc50c29ba3b8242248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21116182_8bc33105",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "REAPIEnvs or RBEEnvs?",
       "parentUuid": "21116182_8bc33105",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "a8d61a0d3ef61bd503c4fcfc50c29ba3b8242248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "face1508_4226b7ed",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-07T09:29:13Z",
+      "side": 1,
+      "message": "it\u0027s in reapi package, so used as reapi.Envs.\nhttps://go.dev/wiki/CodeReviewComments#package-names",
+      "parentUuid": "d9aa64bd_a6f11555",
       "range": {
         "startLine": 61,
         "startChar": 5,
