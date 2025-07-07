@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e127823f_14db22ad",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "nit: PDEIO Test Results \u0026 Infra?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4910ff7f_80af78e7",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "Is this configurable/stable? Is this from TF or other component?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4cc4cd_cd8a146e",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "would be useful to indicate it\u0027d be an empty string or something else in this case?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef4c25b_eb616a24",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "AL need to skip also if it\u0027s collect test unless this is determined by the caller? Ideally the logic is located at the same location as classic though to make things simpler.",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5b20e3_c980d13f",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "is the release check done upstream and there\u0027s no guarantee at this level? \n\ni.e. it just follows what the flag instructs it?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0823cee2_4c6339b4",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "optional: omit if it\u0027s not an actual use case? Usually collect-tests only should never be uploaded to APFE (or it\u0027d get all pass).",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1e6d25_15441d1c",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-07T23:16:39Z",
+      "side": 1,
+      "message": "if the EnableAl* set to true for non AL runs, it\u0027d be mostly no-op or error/warning?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
