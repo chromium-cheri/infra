@@ -22,6 +22,30 @@
       },
       "revId": "010952fd29ee3187ef3bb2573573422887318270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82b55db_659a9617",
+        "filename": "go/src/infra/cmd/shivas/site/site.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T18:04:58Z",
+      "side": 0,
+      "message": "I think my changes over-wrote the sync. the TSMon changes were pushed by someone else. I reverted the overwrite",
+      "parentUuid": "5ec5924d_18a2e4ad",
+      "range": {
+        "startLine": 100,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "010952fd29ee3187ef3bb2573573422887318270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

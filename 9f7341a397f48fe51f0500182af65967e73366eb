@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bca6cf_11283630",
+        "filename": "go/src/infra/cmd/shivas/clilib/clilib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T18:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "579fda86_27a938b9",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2b63956_5758d119",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5957feca_06f9ec8e",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_adminlib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T18:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2b63956_5758d119",
+      "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c28410af_efa0a981",
@@ -54,6 +96,24 @@
       "writtenOn": "2025-07-02T23:03:27Z",
       "side": 1,
       "message": "i think it needs package comment and copyright details.",
+      "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30527bd4_527e33f3",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-07T18:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c28410af_efa0a981",
       "revId": "9f7341a397f48fe51f0500182af65967e73366eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
