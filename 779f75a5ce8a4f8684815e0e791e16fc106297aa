@@ -34,6 +34,23 @@
       "parentUuid": "eaf904ca_c7f9a197",
       "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62bc4a93_e4092bba",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-07T21:01:55Z",
+      "side": 1,
+      "message": "our assert library is the ftt assert. Please use that one instead.",
+      "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
