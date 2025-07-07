@@ -39,6 +39,30 @@
       },
       "revId": "a8d61a0d3ef61bd503c4fcfc50c29ba3b8242248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9aa64bd_a6f11555",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-07T09:23:33Z",
+      "side": 1,
+      "message": "REAPIEnvs or RBEEnvs?",
+      "parentUuid": "21116182_8bc33105",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "a8d61a0d3ef61bd503c4fcfc50c29ba3b8242248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
