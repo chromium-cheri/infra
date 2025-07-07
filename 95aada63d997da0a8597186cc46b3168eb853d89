@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a00679_0eb11e29",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "please add details after cl description.\n```\nBUG\u003db/XXXX\nTEST\u003dgo test ./... and XXX type of testing\n```",
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148126cf_5eca6b03",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "please note. will be removed when b/XXXX removed (probably match with bug in the commit message)",
+      "range": {
+        "startLine": 57,
+        "startChar": 102,
+        "endLine": 57,
+        "endChar": 107
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012c62f8_6d95f816",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "can we call this part inside legacy block and for a new workflow duplicate it inside `adminLibClient`?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d8ea14_48209e15",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "nits: probably we can just depend on existence of `adminLibClient` here as it created based on a flag.",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7452c933_d683251b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix cmd/shivas/internal/swarming/cmds` to fix this.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50aee77_b670461d",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix libs/fleet/admintask` to fix this.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5a698e_204cfb27",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-07T18:18:42Z",
+      "side": 1,
+      "message": "please move them to Task and rename `RealBuilderName` to `BuilderName`.",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 23
+      },
+      "revId": "95aada63d997da0a8597186cc46b3168eb853d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
