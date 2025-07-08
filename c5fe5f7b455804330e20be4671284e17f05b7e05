@@ -16,6 +16,41 @@
       "message": "I believe there is a file change missing in this CL, cause I didn\u0027t find the `MapStatus` function add/rename stuff.",
       "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b090f51_803d772f",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-08T14:13:31Z",
+      "side": 1,
+      "message": "I tagged you in the rename place, it can be overlooked easily :D",
+      "parentUuid": "34c18305_0ba01f67",
+      "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a4dfeae_b79d35f2",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-08T14:13:31Z",
+      "side": 1,
+      "message": "@vaghinak@google.com the rename is here",
+      "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
