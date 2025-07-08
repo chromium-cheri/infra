@@ -46,6 +46,30 @@
       },
       "revId": "df13ec83ddead365d8b9454c0b4027d7b232d3b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacf9af7_c1fbf4ed",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T16:55:05Z",
+      "side": 1,
+      "message": "I moved the use scheduke logic inside of admin library and create Scheduke client outside (in Shiva\u0027s cmd)",
+      "parentUuid": "8d8cdf50_8ad92767",
+      "range": {
+        "startLine": 129,
+        "startChar": 3,
+        "endLine": 137,
+        "endChar": 4
+      },
+      "revId": "df13ec83ddead365d8b9454c0b4027d7b232d3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

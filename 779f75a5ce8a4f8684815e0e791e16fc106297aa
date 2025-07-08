@@ -51,6 +51,24 @@
       "message": "our assert library is the ftt assert. Please use that one instead.",
       "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e5813f_2092b4b1",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T16:55:05Z",
+      "side": 1,
+      "message": "replaced testing with our luci assert",
+      "parentUuid": "62bc4a93_e4092bba",
+      "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
