@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c18305_0ba01f67",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-08T14:03:08Z",
+      "side": 1,
+      "message": "I believe there is a file change missing in this CL, cause I didn\u0027t find the `MapStatus` function add/rename stuff.",
+      "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
