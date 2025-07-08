@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcd5da11_f607d77c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-08T21:34:46Z",
+      "side": 1,
+      "message": "Consider splitting the code in this for loop into smaller functions to improve readability.",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ff9c615b_a13aeb6e",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_adminlib_manualtest.md",
         "patchSetId": 24
