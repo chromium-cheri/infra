@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a3cc8c2_0023db11",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "nits: maybe just `adminClient` for simplisity?",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "854689e3_7cfae6c3",
         "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
         "patchSetId": 22
@@ -49,6 +72,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20baa71_1ab111a0",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "that seems can be private as no set from outside, right?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a41c41_15b5182b",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "can we rename it to RepairTaskRequest and add UnitName (instead dutName) here?",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88931416_5077ef1d",
         "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
         "patchSetId": 22
@@ -65,6 +134,75 @@
         "startChar": 1,
         "endLine": 52,
         "endChar": 47
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc1c906_c5b3bfcd",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "nits: why not to make it a function of  RepairTaskOptions?",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25b9011_5cf6aa27",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "nits: we can extend GEtDeviceInfo to provide also Hive as it will be easier and less request to UFS.",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06078efa_ed33243d",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "can be private if not used outside. or we can use infra/go/src/infra/cmd/shivas/utils/context_helper.go;l\u003d22 instead of creating a new one.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 25
       },
       "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

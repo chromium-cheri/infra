@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad410b5_5a33b6e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T17:42:35Z",
+      "side": 1,
+      "message": "please fix the format as \n```\nBUG\u003db:394429368\nTEST\u003dgo test ./... and manual verification\n```",
+      "revId": "779f75a5ce8a4f8684815e0e791e16fc106297aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eaf904ca_c7f9a197",
