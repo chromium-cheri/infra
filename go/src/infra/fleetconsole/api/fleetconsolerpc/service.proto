@@ -328,9 +328,6 @@ message ResourceRequest {
   optional DateOnly config_target_delivery_date = 24;
   optional DateOnly config_actual_delivery_date = 25;
 
-  // Expected ETA for the resource request.
-  optional DateOnly expected_eta = 8; // DEPRECATED
-
   // Status of the Fulfillment bug for the resource request.
   optional Status fulfillment_status = 9;
   optional Status material_sourcing_status = 26;

@@ -13,7 +13,6 @@ import (
 	"cloud.google.com/go/civil"
 
 	"go.chromium.org/luci/common/data/aip132"
-	"go.chromium.org/luci/common/data/aip160"
 	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
@@ -24,8 +23,7 @@ import (
 )
 
 const (
-	DefaultPageSize      = 10
-	ExpectedEtaColumnKey = "expected_eta" // computed column key, doesn't exist in the db
+	DefaultPageSize = 10
 )
 
 func BigQueryValueToDate(value bigquery.Value) (date *fleetconsolerpc.DateOnly) {
@@ -70,22 +68,10 @@ func bigQueryRepeatedString(value bigquery.Value) []string {
 
 func MapRow(row map[string]bigquery.Value) *fleetconsolerpc.ResourceRequest {
 	rrID := row[rri.RrIDColumn].(string)
-	actualDeliveryDate := BigQueryValueToDate(row[rri.ResourceRequestActualDeliveryDateColumn])
-	targetDeliveryDate := BigQueryValueToDate(row[rri.ResourceRequestTargetDeliveryDateColumn])
-
-	var expectedEta *fleetconsolerpc.DateOnly
-
-	if actualDeliveryDate != nil {
-		expectedEta = actualDeliveryDate
-	} else if targetDeliveryDate != nil {
-		expectedEta = targetDeliveryDate
-	}
-
 	return &fleetconsolerpc.ResourceRequest{
 		RrId:                              row[rri.RrIDColumn].(string),
 		Name:                              "resourceRequests/" + rrID,
 		ResourceDetails:                   row[rri.ResourceDetailsColumn].(string),
-		ExpectedEta:                       expectedEta,
 		FulfillmentStatus:                 rri.MapFulfillmentStatus(row[rri.FulfillmentStatusColumn]),
 		ProcurementTargetStartDate:        BigQueryValueToDate(row[rri.ProcurementTargetStartDateColumn]),
 		ProcurementActualStartDate:        BigQueryValueToDate(row[rri.ProcurementActualStartDateColumn]),
@@ -200,21 +186,6 @@ func resourceRequestsOffsetToPageToken(offset int, req *fleetconsolerpc.ListReso
 	})
 }
 
-func comparableOverride(comparable *aip160.Comparable) (string, bool) {
-	if comparable.Member == nil {
-		return "", false
-	}
-	if len(comparable.Member.Fields) > 0 {
-		return "", false
-	}
-
-	if comparable.Member.Value != ExpectedEtaColumnKey {
-		return "", false
-	}
-
-	return fmt.Sprintf("COALESCE(%s, %s)", rri.ResourceRequestActualDeliveryDateColumn, rri.ResourceRequestTargetDeliveryDateColumn), true
-}
-
 // buildListResourceRequestsQuery uses queryutils to build a query for listing
 // resource requests.
 func buildListResourceRequestsQuery(ctx context.Context, bqClient *bigquery.Client, req *fleetconsolerpc.ListResourceRequestsRequest, offset int, isProd bool) (*bigquery.Query, error) {
@@ -222,8 +193,7 @@ func buildListResourceRequestsQuery(ctx context.Context, bqClient *bigquery.Clie
 	queryBuilder = queryBuilder.SetSqlLangType(queryutils.BigQueryLangType)
 	queryBuilder = queryBuilder.WithSelectAllClause()
 
-	comparableOverridePtr := queryutils.ComparableOverride(comparableOverride)
-	queryBuilder, err := queryBuilder.WithWhereClause(req.GetFilter(), &comparableOverridePtr)
+	queryBuilder, err := queryBuilder.WithWhereClause(req.GetFilter(), nil)
 	if err != nil {
 		logging.Errorf(ctx, "failed to build where clause: %s", err)
 		return nil, err
@@ -260,11 +230,7 @@ func mapOrderBy(orderByAip string) (string, error) {
 		return "", fmt.Errorf("only one order by is supported")
 	}
 
-	if orderBy[0].FieldPath.String() == ExpectedEtaColumnKey {
-		orderByString = "CASE WHEN " + rri.ResourceRequestActualDeliveryDateColumn + " IS NULL THEN " + rri.ResourceRequestTargetDeliveryDateColumn + " ELSE " + rri.ResourceRequestActualDeliveryDateColumn + " END"
-	} else {
-		orderByString = orderBy[0].FieldPath.String()
-	}
+	orderByString = orderBy[0].FieldPath.String()
 
 	if orderBy[0].Descending {
 		orderByString += " DESC"
