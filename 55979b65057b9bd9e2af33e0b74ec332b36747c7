@@ -130,6 +130,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "270449f5_bc777d80",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T22:20:30Z",
+      "side": 1,
+      "message": "based on offline chat: at this moment we can ignore this question as we will clean up pending-requests always.",
+      "parentUuid": "686d9f20_dd40a11b",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 22
+      },
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7d28b7_0e3db459",
+        "filename": "go/src/infra/unifiedfleet/app/config/config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-08T22:20:30Z",
+      "side": 1,
+      "message": "based on offline chat: i see changes in https://crrev.com/c/6685558/9",
+      "parentUuid": "47487b93_f85f3d83",
+      "revId": "55979b65057b9bd9e2af33e0b74ec332b36747c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c5d9a34_e073d643",
