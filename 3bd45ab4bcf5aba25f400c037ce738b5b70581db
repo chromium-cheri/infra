@@ -22,6 +22,30 @@
       },
       "revId": "3bd45ab4bcf5aba25f400c037ce738b5b70581db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ba72f7_341786cd",
+        "filename": "go/src/infra/cmd/shivas/utils/transaction_output.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-08T10:23:59Z",
+      "side": 1,
+      "message": "Yes it was a left over, thanks for catching it.",
+      "parentUuid": "a3158fe0_3797f4fe",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 32
+      },
+      "revId": "3bd45ab4bcf5aba25f400c037ce738b5b70581db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
