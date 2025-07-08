@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbddd2a_c26783a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-07-08T19:58:54Z",
+      "side": 1,
+      "message": "Let\u0027s tie these related CLs together with something like:\n\n```suggestion\nsuffix -test_only.\n\nFor go.dev/issue/65814.\n```",
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b8ab9ad_e0cd58ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-07-08T19:58:54Z",
+      "side": 1,
+      "message": "Thanks.",
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3716c295_7a47255f",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-07-08T19:58:54Z",
+      "side": 1,
+      "message": "a, _ \u003d strings.CutSuffix(a, ...) is equivalent to a \u003d strings.TrimSuffix(a, ...). So this can be simplified since Cut\u0027s ok return value is not being used.",
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbf8ee6_c27d12b7",
+        "filename": "go/src/infra/experimental/golangbuild/testmode_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-07-08T19:58:54Z",
+      "side": 1,
+      "message": "This slice will always have 2 elements and doesn\u0027t need to be sliced; I wonder if there\u0027s much of an overhead in using a slice instead of an array here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64b86bd_aa06f31e",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/lookup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-07-08T19:58:54Z",
+      "side": 1,
+      "message": "Since it\u0027s important that the caller doesn\u0027t include sharding-related suffixes in the LUCI builder name, and not very clear otherwise, I suggest updating For\u0027s documentation to capture that.\n\n```suggestion\n// For returns a weight for the test by name.\n//\n// builderName must be a LUCI builder name without\n// any sharding-related suffixes like \"-test_only\".\nfunc For(builderName, testName string) float64 {\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
