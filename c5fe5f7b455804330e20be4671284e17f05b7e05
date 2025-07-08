@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a1494d_a03bff79",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/list_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-08T14:15:05Z",
+      "side": 1,
+      "message": "Yeah, I did that :D",
+      "parentUuid": "0b090f51_803d772f",
+      "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a4dfeae_b79d35f2",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-07-08T14:13:31Z",
       "side": 1,
       "message": "@vaghinak@google.com the rename is here",
+      "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79a78ce_c8ea6408",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/rri/datamodel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-08T14:15:05Z",
+      "side": 1,
+      "message": "Damn. Looked twice to this file ))",
+      "parentUuid": "0a4dfeae_b79d35f2",
       "revId": "c5fe5f7b455804330e20be4671284e17f05b7e05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
