@@ -135,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c5c0d4_a8e4f12a",
+        "filename": "go/src/infra/experimental/golangbuild/testmode_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-07-08T21:05:00Z",
+      "side": 1,
+      "message": "That\u0027s handy.",
+      "parentUuid": "fac01322_6b2ac613",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e64b86bd_aa06f31e",
