@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "994c8b82_9ac75d5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-07-08T20:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbddd2a_c26783a6",
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b8ab9ad_e0cd58ab",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16fdc959_d6fb1190",
+        "filename": "go/src/infra/experimental/golangbuild/testmode.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-07-08T20:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3716c295_7a47255f",
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3dbf8ee6_c27d12b7",
         "filename": "go/src/infra/experimental/golangbuild/testmode_test.go",
         "patchSetId": 1
@@ -65,6 +101,30 @@
       "writtenOn": "2025-07-08T19:58:54Z",
       "side": 1,
       "message": "This slice will always have 2 elements and doesn\u0027t need to be sliced; I wonder if there\u0027s much of an overhead in using a slice instead of an array here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac01322_6b2ac613",
+        "filename": "go/src/infra/experimental/golangbuild/testmode_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-07-08T20:39:24Z",
+      "side": 1,
+      "message": "I suspect the compiler can see the exact size and it just ends up as an array anyway.",
+      "parentUuid": "3dbf8ee6_c27d12b7",
       "range": {
         "startLine": 27,
         "startChar": 20,
@@ -88,6 +148,30 @@
       "writtenOn": "2025-07-08T19:58:54Z",
       "side": 1,
       "message": "Since it\u0027s important that the caller doesn\u0027t include sharding-related suffixes in the LUCI builder name, and not very clear otherwise, I suggest updating For\u0027s documentation to capture that.\n\n```suggestion\n// For returns a weight for the test by name.\n//\n// builderName must be a LUCI builder name without\n// any sharding-related suffixes like \"-test_only\".\nfunc For(builderName, testName string) float64 {\n```",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "8b39e39cccde3fa8d62c21d16284fe4451bd817b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c05ca0dc_ee3e0a01",
+        "filename": "go/src/infra/experimental/golangbuild/testweights/lookup.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2025-07-08T20:39:24Z",
+      "side": 1,
+      "message": "Done, though I actually just moved the logic down here. the tests call For directly, so I figure let\u0027s just make For more resilient, rather than pushing the detail so far up.",
+      "parentUuid": "e64b86bd_aa06f31e",
       "range": {
         "startLine": 9,
         "startChar": 0,
