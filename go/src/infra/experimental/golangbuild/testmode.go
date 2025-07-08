@@ -241,6 +241,10 @@ func shardTestsByHash(builderName string, tests []string, shard testShard) []str
 // to strike a balance between sharding reproducibility and build latency by
 // sharding work more evenly.
 func shardTestsByWeight(builderName string, tests []string, shard testShard) []string {
+	// The testweights package expects top-level builder names, but we may have
+	// a -test_only suffix passed to us, since we may be in a test shard.
+	builderName, _ = strings.CutSuffix(builderName, "-test_only")
+
 	// First, split off long tests from short tests.
 	type longTest struct {
 		name   string
