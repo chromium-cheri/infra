@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c168d12_03e08ccc",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "I think I\u0027m leaning towards leaving the loop as is for now since we will eventually move Shivas cmd implementation to use adminlib once it gets rolled out so the lengthy loop of the two implementations will be removed. Pls let me know if you would still like me to refactor this however!",
+      "parentUuid": "fcd5da11_f607d77c",
+      "range": {
+        "startLine": 124,
+        "startChar": 1,
+        "endLine": 124,
+        "endChar": 31
+      },
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff9c615b_a13aeb6e",
@@ -71,6 +95,24 @@
       "writtenOn": "2025-07-08T21:24:15Z",
       "side": 1,
       "message": "q: I\u0027m not sure we need this file here. If so, please format it as a step-by-step guide.",
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b45f41b_4b3d261c",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_adminlib_manualtest.md",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9c615b_a13aeb6e",
       "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4961d4fa_b4cb5a72",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c511ee7c_8dfd6a33",
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34741f2b_87537101",
@@ -105,6 +165,30 @@
       "writtenOn": "2025-07-08T21:24:15Z",
       "side": 1,
       "message": "this one is duplicate of OnlyVerify. probably better to keep the field in Task.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f326df_d33cd44e",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34741f2b_87537101",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f8cb95_3caa6525",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe3155e_650c3084",
+      "range": {
+        "startLine": 17,
+        "startChar": 28,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e7ee632_63bfd91d",
@@ -161,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a13be8_8e42254a",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e7ee632_63bfd91d",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 12
+      },
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcff5a67_194b0604",
@@ -174,6 +306,30 @@
       "writtenOn": "2025-07-08T21:24:15Z",
       "side": 1,
       "message": "that will work only for DUTs but not for labstations. i am ok with merge as it is and have changes in following cls.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 102
+      },
+      "revId": "e1ba87adde7d00201b4cb8dc64facee576ba9ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86aadbe_863077a0",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dcff5a67_194b0604",
       "range": {
         "startLine": 38,
         "startChar": 6,

@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eba71633_e53aac73",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "wait forgive me if I\u0027m wrong - I tried to make the it private and took out setting it in repair_duts, and I tested it against a few DUTs but they all failed.\n\nI then did some A/B testing with assigning UFS to serviceaddress vs not, and it seems like taking it out was the problem. here are the devices I tested on:\n- https://chromeos-swarming.appspot.com/bot?id\u003dcrossk-chrome-chromeos8-row30-rack3-host31\n- https://chromeos-swarming.appspot.com/bot?id\u003dcrossk-chrome-chromeos8-row30-rack3-host32\n\nall the failures have been without assigning UFS. I then traced the repair Json (example: https://chromeos-swarming.appspot.com/task?id\u003d720515ddada37310), and I saw that the service address is never overwritten with anything so it\u0027s just left as empty https://screenshot.googleplex.com/ARtNjmAivjuEZYC\n\nso from my best understanding - I think we do need it. Please correct me if I\u0027m wrong though!",
+      "parentUuid": "f3528fdc_c596aeff",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27a41c41_15b5182b",
         "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
         "patchSetId": 22
@@ -345,6 +369,30 @@
       "side": 1,
       "message": "Yes, please mark it with a TODO for future planned work or remove.",
       "parentUuid": "891ce530_48553e95",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fffd12de_a8e53bbc",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T23:13:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa8a095_89c58025",
       "range": {
         "startLine": 52,
         "startChar": 1,
