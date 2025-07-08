@@ -49,6 +49,9 @@ service FleetConsole {
   // ExportDevicesToCSV exports the devices in the csv format.
   rpc ExportDevicesToCSV(ExportDevicesToCSVRequest) returns (ExportDevicesToCSVResponse) {}
 
+  // ScheduleAutorepair schedules an autorepair for the specified devices.
+  rpc ScheduleAutorepair(ScheduleAutorepairRequest) returns (ScheduleAutorepairResponse) {}
+
   // ************** RESOURCE REQUEST INSIGHTS *********************
 
   // ListResourceRequests returns Resource Requests provided by BigQuery
@@ -252,6 +255,26 @@ message Column {
 
 message ExportDevicesToCSVResponse {
   string csv_data = 1;
+}
+
+// request for scheduling autorepair for the specified devices
+message ScheduleAutorepairRequest {
+
+  // The list of device names to schedule autorepair for.
+  repeated string unit_names = 1;
+
+  // Options for the autorepair task.
+  bool deep_repair = 2;
+  bool only_verify = 3;
+}
+
+message ScheduleAutorepairResponse {
+  // The URL of the admin session.
+  string session_url = 1;
+  // A map from device name to the URL of the scheduled task. empty if no task was scheduled.
+  map<string, string> task_urls = 2;
+  // A map from device name to the error message of the scheduled task. empty if no error.
+  map<string, string> task_errors = 3;
 }
 
 // ************** RESOURCE REQUEST INSIGHTS *********************
