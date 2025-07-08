@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b562f7fe_def6887b",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d447c4b_0da18b85",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 94
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a3cc8c2_0023db11",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "185f2296_0d62f389",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3cc8c2_0023db11",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 19
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "854689e3_7cfae6c3",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-08T17:36:32Z",
       "side": 1,
       "message": "Looks like this can be moved outside the loop?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 3
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb68371f_82724014",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "854689e3_7cfae6c3",
       "range": {
         "startLine": 117,
         "startChar": 2,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "925414a1_9f839f8e",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "it gets set in repair_duts for passing in UFS",
+      "parentUuid": "e20baa71_1ab111a0",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27a41c41_15b5182b",
         "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
         "patchSetId": 22
@@ -106,6 +202,54 @@
       "writtenOn": "2025-07-08T17:42:35Z",
       "side": 1,
       "message": "can we rename it to RepairTaskRequest and add UnitName (instead dutName) here?",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11876db2_4c1dbbe0",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a41c41_15b5182b",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 22
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf59d4b_d25d727a",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27a41c41_15b5182b",
       "range": {
         "startLine": 44,
         "startChar": 5,
@@ -141,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "891ce530_48553e95",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "So the result structure was created for otabek\u0027s comment Abt returning a structure that has the task url and other fields that we can easily add on in the future or for debugging purposes. Should I remove this comment for now?",
+      "parentUuid": "88931416_5077ef1d",
+      "range": {
+        "startLine": 52,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 47
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3bc1c906_c5b3bfcd",
         "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
         "patchSetId": 22
@@ -152,6 +320,30 @@
       "writtenOn": "2025-07-08T17:42:35Z",
       "side": 1,
       "message": "nits: why not to make it a function of  RepairTaskOptions?",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 47
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae13c361_3c4fea7e",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc1c906_c5b3bfcd",
       "range": {
         "startLine": 61,
         "startChar": 26,
@@ -185,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d73d613f_ab66e1d2",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "I think this will be something I would like to explore in the future. I don\u0027t want to modify too much code outside of modifying Shivas cmd since I don\u0027t want to create too many side effects with this CL. \n\nbut I will definitely look into optimizations to limit the amt of calls in the future.",
+      "parentUuid": "e25b9011_5cf6aa27",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06078efa_ed33243d",
@@ -198,6 +414,30 @@
       "writtenOn": "2025-07-08T17:42:35Z",
       "side": 1,
       "message": "can be private if not used outside. or we can use infra/go/src/infra/cmd/shivas/utils/context_helper.go;l\u003d22 instead of creating a new one.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14825d8b_15b1902f",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-08T20:32:25Z",
+      "side": 1,
+      "message": "i\u0027ll make it private. My reasoning for creating a copy is that I don\u0027t want admin lib to depend on Shiva\u0027s because it\u0027s supposed to be a centralized logic that other services can use. so I made it a copy \u003d\u003e we can just modify the function inside of adminlib if needed",
+      "parentUuid": "06078efa_ed33243d",
       "range": {
         "startLine": 42,
         "startChar": 5,
