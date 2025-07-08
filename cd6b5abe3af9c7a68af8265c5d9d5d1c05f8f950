@@ -39,6 +39,30 @@
       },
       "revId": "cd6b5abe3af9c7a68af8265c5d9d5d1c05f8f950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c114d412_0a0044e8",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/machine/get_machine.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-08T10:24:39Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "969393d1_62d698a6",
+      "range": {
+        "startLine": 158,
+        "startChar": 3,
+        "endLine": 158,
+        "endChar": 94
+      },
+      "revId": "cd6b5abe3af9c7a68af8265c5d9d5d1c05f8f950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
