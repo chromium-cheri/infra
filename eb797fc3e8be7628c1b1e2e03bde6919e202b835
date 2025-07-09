@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b13d111c_a0d15cab",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-09T07:23:15Z",
+      "side": 1,
+      "message": "yeah, do we need to implement this?",
+      "parentUuid": "b4d226e0_bd962378",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f3676a1_c835e734",
         "filename": "go/src/infra/build/siso/build/plan.go",
         "patchSetId": 1
@@ -84,6 +102,24 @@
       "writtenOn": "2025-07-09T07:12:41Z",
       "side": 1,
       "message": "nit: No need for this empty line.",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa634f5c_1c18ea0b",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-09T07:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3676a1_c835e734",
       "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
