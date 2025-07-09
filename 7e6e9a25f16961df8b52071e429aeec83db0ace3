@@ -16,6 +16,24 @@
       "message": "Does it need to check if the command is expected?",
       "revId": "7e6e9a25f16961df8b52071e429aeec83db0ace3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b228b88e_88508547",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/manifest_parser_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-09T07:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f9e9f7_04e86c6c",
+      "revId": "7e6e9a25f16961df8b52071e429aeec83db0ace3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
