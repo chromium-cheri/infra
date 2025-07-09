@@ -476,6 +476,15 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		clog.Infof(ctx, "build %v", err)
 	}()
 
+	buildDir := b.graph.Binding("builddir")
+	clog.Infof(ctx, "builddir %s", buildDir)
+	if buildDir != "" {
+		err := os.MkdirAll(buildDir, 0755)
+		if err != nil {
+			return err
+		}
+	}
+
 	if b.rebuildManifest == "" && b.reapiclient != nil {
 		// upload build.ninja in background.
 		// if build finished earilier, we'll cancel the uploading
