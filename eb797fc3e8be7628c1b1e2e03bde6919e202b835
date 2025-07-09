@@ -34,6 +34,40 @@
       "parentUuid": "ad9a1183_f10ee0ef",
       "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03630c49_933932c4",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-09T07:12:41Z",
+      "side": 1,
+      "message": "Oh, didn\u0027t know this special binding. \nDoesn\u0027t Siso need this for something else? (Still trying to understand what it is.)",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3676a1_c835e734",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-09T07:12:41Z",
+      "side": 1,
+      "message": "nit: No need for this empty line.",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
