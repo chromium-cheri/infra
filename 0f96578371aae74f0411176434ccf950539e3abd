@@ -16,6 +16,24 @@
       "message": "PTAL.\n\nMaybe one of the two backing bots could be removed now? Though, they still serve the WPT syncer services and they are still somewhat utilized I think.",
       "revId": "0f96578371aae74f0411176434ccf950539e3abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f359723_06619338",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-09T16:35:54Z",
+      "side": 1,
+      "message": "Yeah, prob want to leave those bots up.",
+      "parentUuid": "c9f78d81_df9b639a",
+      "revId": "0f96578371aae74f0411176434ccf950539e3abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
