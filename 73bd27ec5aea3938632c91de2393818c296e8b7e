@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb77e2b_ab1d3a8f",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-09T19:55:22Z",
+      "side": 1,
+      "message": "Are all the secondaries treated the same? i.e. no semantics as in primary vs secondary?",
+      "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8575600_c7977700",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-09T19:55:22Z",
+      "side": 1,
+      "message": "nit: prefer 1 or 2 or put this as suffix?\n\ni.e. easier to scan `board1` or `boardA` vs `eiBoard` \u0026 `ejBoard`?",
+      "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e1b0d72_02e9955d",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2025-07-09T19:55:22Z",
+      "side": 1,
+      "message": "phase has a slightly different ordering unless they\u0027re treated as string cmp only.",
+      "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
