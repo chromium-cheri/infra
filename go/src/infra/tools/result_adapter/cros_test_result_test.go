@@ -41,6 +41,10 @@ const (
 	// Test result JSON file with multi-DUT testing information.
 	multiDUTTestResultFile = "test_data/cros_test_result/multi_dut_result.json"
 
+	// Test result JSON file with multi-DUT testing information with unsorted
+	// secondary execution infos.
+	multiDUTUnsortedTestResultFile = "test_data/cros_test_result/multi_dut_result_unsorted.json"
+
 	// Test result JSON file with skipped test results.
 	skippedTestResultFile = "test_data/cros_test_result/skipped_test_result.json"
 
@@ -624,6 +628,46 @@ func TestCrosTestResultConversions(t *testing.T) {
 			assert.Loosely(t, testResults, should.HaveLength(1))
 			assert.Loosely(t, testResults, should.Match(expected))
 			assert.Loosely(t, testResults[0].GetProperties().GetFields(), should.NotBeEmpty)
+		})
+
+		t.Run(`Check multi DUT testing with secondary execution infos out of order`, func(t *ftt.Test) {
+			testResultsJSON := ReadJSONFileToString(multiDUTUnsortedTestResultFile)
+			results := &CrosTestResult{}
+			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
+			assert.Loosely(t, err, should.BeNil)
+
+			testResults, err := results.ToProtos(ctx)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, testResults, should.HaveLength(1))
+
+			// We only care about a subset of tags for this test.
+			tagsToKeep := map[string]bool{
+				"multiduts":        true,
+				"primary_board":    true,
+				"primary_model":    true,
+				"primary_phase":    true,
+				"secondary_boards": true,
+				"secondary_models": true,
+				"secondary_phases": true,
+			}
+			var filteredTags []*pb.StringPair
+			for _, tag := range testResults[0].Tags {
+				if tagsToKeep[tag.Key] {
+					filteredTags = append(filteredTags, tag)
+				}
+			}
+
+			expectedTags := SortTags([]*pb.StringPair{
+				pbutil.StringPair("multiduts", "True"),
+				pbutil.StringPair("primary_board", "hatch"),
+				pbutil.StringPair("primary_model", "nipperkin"),
+				pbutil.StringPair("primary_phase", "DVT"),
+				pbutil.StringPair("secondary_boards", "brya | brya | zappa"),
+				pbutil.StringPair("secondary_models", "gimble | zork | alpha"),
+				pbutil.StringPair("secondary_phases", "DVT | EVT | PVT"),
+			})
+
+			assert.Loosely(t, filteredTags, should.Match(expectedTags))
 		})
 
 		t.Run(`Check with missing test id`, func(t *ftt.Test) {

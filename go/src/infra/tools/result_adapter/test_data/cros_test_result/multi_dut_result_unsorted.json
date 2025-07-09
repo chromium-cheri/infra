@@ -1,0 +1,82 @@
+{
+  "test_invocation": {
+      "primary_execution_info":{
+          "build_info":{
+              "name":"hatch-release/R125-15837.0.0",
+              "board":"hatch"
+          },
+          "dut_info":{
+              "dut":{
+                  "chromeos":{
+                      "dut_model":{
+                          "model_name":"nipperkin"
+                      },
+                      "phase": 1
+                  }
+              }
+          }
+      },
+      "secondary_executions_info": [
+          {
+              "build_info":{
+                  "name":"zappa-release/R125-15837.0.0",
+                  "board":"zappa"
+              },
+              "dut_info":{
+                  "dut":{
+                      "chromeos":{
+                          "dut_model":{
+                              "model_name":"alpha"
+                          },
+                          "phase": 20
+                      }
+                  }
+              }
+          },
+          {
+              "build_info":{
+                  "name":"brya-release/R125-15837.0.0",
+                  "board":"brya"
+              },
+              "dut_info":{
+                  "dut":{
+                      "chromeos":{
+                          "dut_model":{
+                              "model_name":"gimble"
+                          },
+                          "phase": 1
+                      }
+                  }
+              }
+          },
+          {
+              "build_info":{
+                  "name":"brya-release/R125-15837.0.0",
+                  "board":"brya"
+              },
+              "dut_info":{
+                  "dut":{
+                      "chromeos":{
+                          "dut_model":{
+                              "model_name":"zork"
+                          },
+                          "phase": 12
+                      }
+                  }
+              }
+          }
+      ]
+  },
+  "test_runs":[
+      {
+          "test_case_info":{
+              "test_case_result":{
+                  "test_case_id": {
+                      "value": "some_test"
+                  },
+                  "pass":{}
+              }
+          }
+      }
+  ]
+}

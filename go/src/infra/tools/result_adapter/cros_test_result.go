@@ -623,6 +623,9 @@ func configMultiDUTTags(tags []*pb.StringPair, primaryExecInfo *artifactpb.Execu
 	newTags = AppendTags(newTags, "primary_model", primaryExecInfo.GetDutInfo().GetDut().GetChromeos().GetDutModel().GetModelName())
 	newTags = AppendTags(newTags, "primary_phase", primaryExecInfo.GetDutInfo().GetDut().GetChromeos().GetPhase().String())
 
+	// Sort secondaryExecInfos to ensure consistent tag generation order across runs.
+	sortSecondaryExecInfos(secondaryExecInfos)
+
 	secordaryDUTSize := len(secondaryExecInfos)
 	secondaryBoards := make([]string, 0, secordaryDUTSize)
 	secondaryModels := make([]string, 0, secordaryDUTSize)
@@ -642,6 +645,46 @@ func configMultiDUTTags(tags []*pb.StringPair, primaryExecInfo *artifactpb.Execu
 	newTags = AppendTags(newTags, "secondary_models", strings.Join(secondaryModels, " | "))
 	newTags = AppendTags(newTags, "secondary_phases", strings.Join(secondaryPhases, " | "))
 	return newTags
+}
+
+// sortSecondaryExecInfos sorts the slice of secondary execution infos
+// ascendingly by board and model.
+// Empty boards and models are sorted last.
+func sortSecondaryExecInfos(secondaryExecInfos []*artifactpb.ExecutionInfo) {
+	sort.SliceStable(secondaryExecInfos, func(i, j int) bool {
+		info1 := secondaryExecInfos[i]
+		info2 := secondaryExecInfos[j]
+
+		// Extract relevant fields for comparison.
+		board1 := info1.GetBuildInfo().GetBoard()
+		board2 := info2.GetBuildInfo().GetBoard()
+		model1 := info1.GetDutInfo().GetDut().GetChromeos().GetDutModel().GetModelName()
+		model2 := info2.GetDutInfo().GetDut().GetChromeos().GetDutModel().GetModelName()
+
+		// Compare boards.
+		if board1 == "" && board2 != "" {
+			return false
+		}
+		if board1 != "" && board2 == "" {
+			return true
+		}
+		if c := strings.Compare(board1, board2); c != 0 {
+			return c < 0
+		}
+
+		// Compare models.
+		if model1 == "" && model2 != "" {
+			return false
+		}
+		if model1 != "" && model2 == "" {
+			return true
+		}
+		if c := strings.Compare(model1, model2); c != 0 {
+			return c < 0
+		}
+
+		return false
+	})
 }
 
 // configProjectTrackerMetadataTags configs test result tags based on the project tracker metadata.
