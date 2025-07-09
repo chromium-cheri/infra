@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "908f8163_54f1866d",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:47:49Z",
+      "side": 1,
+      "message": "Let\u0027s address this in a follow-up CL.",
+      "parentUuid": "0cd46f47_1ba0fc13",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d4f2b49_0c8ad114",
@@ -225,6 +249,30 @@
       "writtenOn": "2025-07-09T16:52:12Z",
       "side": 1,
       "message": "nits: please move it with RepairTaskRequest struct",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8c999b_85666342",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:47:49Z",
+      "side": 1,
+      "message": "Let\u0027s also address this in a follow-up CL.",
+      "parentUuid": "9d4f2b49_0c8ad114",
       "range": {
         "startLine": 49,
         "startChar": 0,
