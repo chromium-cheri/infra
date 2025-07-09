@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29523da3_61cd1127",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:45:22Z",
+      "side": 1,
+      "message": "Let\u0027s defer this to a later CL.",
+      "parentUuid": "12ecd459_bb1276cd",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d09ae6c_a72c9936",
@@ -94,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4197111_e904fd8d",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:45:22Z",
+      "side": 1,
+      "message": "Let\u0027s address this in a follow-up CL.",
+      "parentUuid": "bc9347f4_57e62a59",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48fdacc_544b1e49",
@@ -107,6 +155,30 @@
       "writtenOn": "2025-07-09T16:52:12Z",
       "side": 1,
       "message": "nits: please move it to client.go",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24224e5b_82324308",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:45:22Z",
+      "side": 1,
+      "message": "Let\u0027s address this in a follow-up CL.",
+      "parentUuid": "e48fdacc_544b1e49",
       "range": {
         "startLine": 17,
         "startChar": 0,

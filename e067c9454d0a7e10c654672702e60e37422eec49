@@ -261,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6c903f_f61a3cfb",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:45:22Z",
+      "side": 1,
+      "message": "Let\u0027s address this in a follow-up CL.",
+      "parentUuid": "c1f9e2a3_155cf668",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a41c41_15b5182b",

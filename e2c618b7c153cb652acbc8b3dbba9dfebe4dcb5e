@@ -33,6 +33,42 @@
       "message": "nits: not sure you need this file here.",
       "revId": "e2c618b7c153cb652acbc8b3dbba9dfebe4dcb5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0353014a_bf0d4a23",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_manualtest.md",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:45:22Z",
+      "side": 1,
+      "message": "Let\u0027s defer this to a later CL.",
+      "parentUuid": "338ce7af_a0f6218a",
+      "revId": "e2c618b7c153cb652acbc8b3dbba9dfebe4dcb5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aad84b0_72412b65",
+        "filename": "go/src/infra/cmd/shivas/internal/swarming/cmds/repair_duts_manualtest.md",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-09T21:45:22Z",
+      "side": 1,
+      "message": "Let\u0027s defer this to a later CL.",
+      "parentUuid": "5d8b6a59_17b0f742",
+      "revId": "e2c618b7c153cb652acbc8b3dbba9dfebe4dcb5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
