@@ -155,6 +155,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25893b91_ba16530d",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T18:34:22Z",
+      "side": 1,
+      "message": "If SHIVAS exposes it we should definitely support it in the library for compatibility reasons.",
+      "parentUuid": "8b10f571_8042df69",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6d8c3f_a3a6c925",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T18:34:22Z",
+      "side": 1,
+      "message": "Yes enum definitely makes sense here. Also if the flags are mutually exclusive, we should consider oneof.",
+      "parentUuid": "9e165d6d_b9157c6d",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9680966a_c56fd3e4",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 1
