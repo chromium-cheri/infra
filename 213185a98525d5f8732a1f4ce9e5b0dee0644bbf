@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "321ea8a9_1c0a0079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-09T05:50:50Z",
+      "side": 1,
+      "message": "thank you so much for your comments and for taking the time to explain a few things to me. you brought up some really good questions, and I had follow ups to a few of them. We could also go over them in our 1-on-1 if it\u0027s easier to talk it out! \n\nAbout generating proto: sounds good - I will generate the proto after I see what Greg or Gowri say about representing the flags and see if I need to modify my code again",
+      "parentUuid": "a42b1fc8_99dbefbb",
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e53137be_015043be",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-09T00:20:16Z",
       "side": 1,
       "message": "Nit: Can we call this hostname, device_name, or dut_name to be more consistent with other terminology used in the Fleet Console, shivas, and similar places?",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 264,
+        "endChar": 28
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7884e71_d847b391",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-09T05:50:50Z",
+      "side": 1,
+      "message": "Yeah for sure. I\u0027ll change it to dut_name. The admintask library uses unit_name because otabek asked me to change it from dut_name \u003d\u003e unit_names. In this case is it ok that the fleet console terminology is not consistent with admintask since it\u0027s separate from it?",
+      "parentUuid": "e53137be_015043be",
       "range": {
         "startLine": 264,
         "startChar": 18,
@@ -89,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b10f571_8042df69",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-09T05:50:50Z",
+      "side": 1,
+      "message": "it\u0027s an option on the Shiva\u0027s cmd but it basically changes the buildername to only verify. here\u0027s an example https://ci.chromium.org/p/chromeos/builders/labpack_runner/verify-clank/b8710422440957791393\n\nI couldn\u0027t find an option to do this on the fleet console ui so I was actually wondering  if it\u0027s something we want to support.",
+      "parentUuid": "9ef0cbdc_451347b7",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9680966a_c56fd3e4",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 1
@@ -100,6 +166,30 @@
       "writtenOn": "2025-07-09T00:20:16Z",
       "side": 1,
       "message": "Usually for API endpoints, we want to pass in the minimum information needed by the client to do the job - for session_url, do we need the full URL or do we really only need the ID of the admin session? I feel like the client might be able to generate the admin session link from only the admin session ID.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 25
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70646e53_d0574f8d",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-09T05:50:50Z",
+      "side": 1,
+      "message": "that makes sense to me - I\u0027ll change it to the session ID instead, and I\u0027ll let the client deal with generating link",
+      "parentUuid": "9680966a_c56fd3e4",
       "range": {
         "startLine": 273,
         "startChar": 2,
@@ -123,6 +213,30 @@
       "writtenOn": "2025-07-09T00:20:16Z",
       "side": 1,
       "message": "I think we may be able to simplify the design of this response using the common best practices for batch update style methods defined in https://google.aip.dev/234\n\n1. A common convention in batch update responses is to, rather than have a map that includes the key of every item being edited, return an Array in the order the request was sent. \n\nFor example, if you sent and Array with [host1, host2], your response might include something like [host1_task, host2_task]\n\nThis pattern allows reducing the amount of data we need to transfer through the network and also simplifies code a bit because you don\u0027t need so much logic to handle keys in maps. \n\n2. The presence of the task_errors field implies that we are implementing a pattern where we\u0027re trying to allow partial successes of our request (ie: some repair jobs can succeed in being scheduled while others fail) - There is guidance on how to implement that sort of pattern here that we may be able to follow: https://google.aip.dev/234#adopting-partial-success",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 1
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f8bd2d_a5c6279a",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-09T05:50:50Z",
+      "side": 1,
+      "message": "thank you so much for linking the API convention guide - it was super helpful to read through the common practice and see how it applies to our case!\n\n1) sounds good - I changed the task urls to be a repeated string\n2) so in order to support partial successes, we most likely have to use an async rpc call. there\u0027s pros and cons for making synch/ async so I\u0027d love to talk about them during our 1-on-1 - I think it would be easier to talk through them because I have a few intermediate questions as well. I\u0027ll make sure to organize my thoughts / questions in advance!",
+      "parentUuid": "d0fe1524_73418aa4",
       "range": {
         "startLine": 274,
         "startChar": 0,
