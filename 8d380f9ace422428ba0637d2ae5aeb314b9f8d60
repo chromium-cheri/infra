@@ -16,6 +16,29 @@
       "message": "LED: https://ci.chromium.org/b/8709785194191599041/infra",
       "revId": "8d380f9ace422428ba0637d2ae5aeb314b9f8d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c349d8dc_11a3639a",
+        "filename": "go/src/infra/cros/cmd/cft/common/finder/find_tests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-09T22:49:32Z",
+      "side": 1,
+      "message": "if possible can you add in a description for what each of these loops are doing. Right now it\u0027s pretty hard to make out what exactly is happening. That or just split it up into mini functions and just call those.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "8d380f9ace422428ba0637d2ae5aeb314b9f8d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
