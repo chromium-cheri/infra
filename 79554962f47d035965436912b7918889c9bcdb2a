@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ecd459_bb1276cd",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "nits: please move it to client.go\n\nalso i think that is temporary tag as tag need to belong to the client as we try track which tool was interacting with user to schedule a task. So probably add todo to remove it before enable as default for shivas or anywhere else. we can have a field for that in `Task`",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d09ae6c_a72c9936",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix libs/fleet/admintask` to fix this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc9347f4_57e62a59",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "nits: wonder if `Task` is overloaded term here - maybe `TaskParams` or `TaskDetails` will give more for reader and reduce confusions?",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48fdacc_544b1e49",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "nits: please move it to client.go",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd46f47_1ba0fc13",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "please keep it close to ScheduleRepairTask",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4f2b49_0c8ad114",
+        "filename": "go/src/infra/libs/fleet/admintask/util.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "nits: please move it with RepairTaskRequest struct",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 1
+      },
+      "revId": "79554962f47d035965436912b7918889c9bcdb2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

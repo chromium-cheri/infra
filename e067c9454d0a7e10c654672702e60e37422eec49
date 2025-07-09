@@ -239,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1f9e2a3_155cf668",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-09T16:52:12Z",
+      "side": 1,
+      "message": "ok we was talking about `InventoryNamespace` and the task you linked has empty `inventory_service` field.\n\n- InventoryNamespace can be private as you need read DUT from UFS and for that namespace need to be in context and you can read it from it. so no need to set it outside\n\n- InventoryServiceAddress is provided by client. I think it is better to keep this way for now.",
+      "parentUuid": "eba71633_e53aac73",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "e067c9454d0a7e10c654672702e60e37422eec49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27a41c41_15b5182b",
         "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
         "patchSetId": 22
