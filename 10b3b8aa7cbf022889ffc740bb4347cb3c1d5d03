@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3640311_d07f1542",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T04:49:20Z",
+      "side": 1,
+      "message": "can we add unit tests for this function?",
+      "range": {
+        "startLine": 115,
+        "startChar": 5,
+        "endLine": 115,
+        "endChar": 21
+      },
+      "revId": "10b3b8aa7cbf022889ffc740bb4347cb3c1d5d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5694c162_ce821112",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T04:49:20Z",
+      "side": 1,
+      "message": "Nit: Add space after //",
+      "range": {
+        "startLine": 139,
+        "startChar": 1,
+        "endLine": 140,
+        "endChar": 135
+      },
+      "revId": "10b3b8aa7cbf022889ffc740bb4347cb3c1d5d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177f44d8_f9a26a66",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T04:49:20Z",
+      "side": 1,
+      "message": "Can we move this logic to a separate function?",
+      "range": {
+        "startLine": 142,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 2
+      },
+      "revId": "10b3b8aa7cbf022889ffc740bb4347cb3c1d5d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1193effa_054639dc",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/nlyte_bq_sync.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T04:49:20Z",
+      "side": 1,
+      "message": "I think this function should be re-written to remove the excessive logging and also to handle the error conditions first, potentially returning early and then the success condition.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 74
+      },
+      "revId": "10b3b8aa7cbf022889ffc740bb4347cb3c1d5d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a121a860_c88304b9",
+        "filename": "go/src/infra/unifiedfleet/app/model/registration/nlyte_asset.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-09T04:49:20Z",
+      "side": 1,
+      "message": "Nit: to the",
+      "range": {
+        "startLine": 122,
+        "startChar": 58,
+        "endLine": 122,
+        "endChar": 63
+      },
+      "revId": "10b3b8aa7cbf022889ffc740bb4347cb3c1d5d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
