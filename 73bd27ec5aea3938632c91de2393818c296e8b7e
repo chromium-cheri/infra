@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57b3c27d_6e191d1c",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-07-09T23:08:43Z",
+      "side": 1,
+      "message": "Yes, I think so. @azrahman@google.com could you please confirm if this is correct?",
+      "parentUuid": "3cb77e2b_ab1d3a8f",
+      "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d8575600_c7977700",
         "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-09T19:55:22Z",
       "side": 1,
       "message": "nit: prefer 1 or 2 or put this as suffix?\n\ni.e. easier to scan `board1` or `boardA` vs `eiBoard` \u0026 `ejBoard`?",
+      "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0615cba3_914da131",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 655,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-07-09T23:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8575600_c7977700",
       "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-09T19:55:22Z",
       "side": 1,
       "message": "phase has a slightly different ordering unless they\u0027re treated as string cmp only.",
+      "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3954e716_50df2329",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-07-09T23:08:43Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to compare the phase, removed. The phase should be the same for a given board model",
+      "parentUuid": "7e1b0d72_02e9955d",
       "revId": "73bd27ec5aea3938632c91de2393818c296e8b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
