@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ffa614_308da7d7",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/OWNERS",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e127823f_14db22ad",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4910ff7f_80af78e7",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-07T23:16:39Z",
       "side": 1,
       "message": "Is this configurable/stable? Is this from TF or other component?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3fb8eae_4c258809",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "This is outputted by TF itself and should be stable in individual test runners.",
+      "parentUuid": "4910ff7f_80af78e7",
       "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "762e764f_c807aa9f",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4cc4cd_cd8a146e",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ef4c25b_eb616a24",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-07T23:16:39Z",
       "side": 1,
       "message": "AL need to skip also if it\u0027s collect test unless this is determined by the caller? Ideally the logic is located at the same location as classic though to make things simpler.",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da7f965_4299af20",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "Good catch, yes collect-tests are gonna be skipped for AL as well. We are looking to see if we can start enabling these for AL as well.",
+      "parentUuid": "0ef4c25b_eb616a24",
       "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe2ee8b_4f90f60a",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "Correct, the ATP config would tell the archiver which runs to archive for AL. This is mostly dictated by which branch they run on.\n\ne.g. archive tests running on `git_desktop-trunk-release` and skip ones running on `git_main-throttled`",
+      "parentUuid": "0a5b20e3_c980d13f",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0823cee2_4c6339b4",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbdee80d_064753d2",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0823cee2_4c6339b4",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a1e6d25_15441d1c",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-07-07T23:16:39Z",
       "side": 1,
       "message": "if the EnableAl* set to true for non AL runs, it\u0027d be mostly no-op or error/warning?",
+      "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74743ea0_c3b35180",
+        "filename": "go/src/infra/cros/cmd/cft/publish/gcs-publish/service/xts_archiver_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-09T15:27:38Z",
+      "side": 1,
+      "message": "Correct, it is a no-op. Added the test case for it.",
+      "parentUuid": "6a1e6d25_15441d1c",
       "revId": "479fa6a33f71d7d0960d24ea736d987c69158d03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
