@@ -623,6 +623,9 @@ func configMultiDUTTags(tags []*pb.StringPair, primaryExecInfo *artifactpb.Execu
 	newTags = AppendTags(newTags, "primary_model", primaryExecInfo.GetDutInfo().GetDut().GetChromeos().GetDutModel().GetModelName())
 	newTags = AppendTags(newTags, "primary_phase", primaryExecInfo.GetDutInfo().GetDut().GetChromeos().GetPhase().String())
 
+	// Sort secondaryExecInfos to ensure consistent tag generation order across runs.
+	sortSecondaryExecInfos(secondaryExecInfos)
+
 	secordaryDUTSize := len(secondaryExecInfos)
 	secondaryBoards := make([]string, 0, secordaryDUTSize)
 	secondaryModels := make([]string, 0, secordaryDUTSize)
@@ -642,6 +645,32 @@ func configMultiDUTTags(tags []*pb.StringPair, primaryExecInfo *artifactpb.Execu
 	newTags = AppendTags(newTags, "secondary_models", strings.Join(secondaryModels, " | "))
 	newTags = AppendTags(newTags, "secondary_phases", strings.Join(secondaryPhases, " | "))
 	return newTags
+}
+
+// sortSecondaryExecInfos sorts the slice of secondary execution infos descendingly
+// by board, then model, then phase.
+func sortSecondaryExecInfos(secondaryExecInfos []*artifactpb.ExecutionInfo) {
+	sort.SliceStable(secondaryExecInfos, func(i, j int) bool {
+		ei := secondaryExecInfos[i]
+		ej := secondaryExecInfos[j]
+
+		// Extract relevant fields for comparison.
+		eiBoard := ei.GetBuildInfo().GetBoard()
+		ejBoard := ej.GetBuildInfo().GetBoard()
+		eiModel := ei.GetDutInfo().GetDut().GetChromeos().GetDutModel().GetModelName()
+		ejModel := ej.GetDutInfo().GetDut().GetChromeos().GetDutModel().GetModelName()
+		eiPhase := ei.GetDutInfo().GetDut().GetChromeos().GetPhase().String()
+		ejPhase := ej.GetDutInfo().GetDut().GetChromeos().GetPhase().String()
+
+		// Sort descending: board -> model -> phase.
+		if c := strings.Compare(ejBoard, eiBoard); c != 0 {
+			return c < 0
+		}
+		if c := strings.Compare(ejModel, eiModel); c != 0 {
+			return c < 0
+		}
+		return strings.Compare(ejPhase, eiPhase) < 0
+	})
 }
 
 // configProjectTrackerMetadataTags configs test result tags based on the project tracker metadata.
