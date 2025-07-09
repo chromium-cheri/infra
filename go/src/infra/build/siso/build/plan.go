@@ -77,6 +77,9 @@ type Graph interface {
 	// steps by pool name.
 	StepLimits(context.Context) map[string]int
 
+	// Binding returns top-level binding
+	Binding(name string) string
+
 	// Filenames returns filenames of build manifest (all files loaded by build.ninja).
 	Filenames() []string
 }
@@ -571,6 +574,7 @@ func (s *scheduler) add(ctx context.Context, graph Graph, step *Step) {
 		// don't add output for phony targets. https://crbug.com/1517575
 		for _, output := range step.outputs {
 			s.plan.targets[output].output = true
+
 		}
 	}
 	if step.ReadyToRun("", Target(0)) {
