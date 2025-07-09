@@ -16,6 +16,24 @@
       "message": "If the issue is just for the board name in Testhaus, shall we just simply update `get_secondary_boards` function in our BQ table?",
       "revId": "0e52d689f3e907ac16e4ee17ce858efceccd46dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0ec577_d25039e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-07-09T23:26:48Z",
+      "side": 1,
+      "message": "I think that function is only used for not run results? For resultdb results we get the info from tags:\n\nhttps://source.corp.google.com/h/chromium/infra/infra_superproject/+/main:infra_internal/go/src/infra_internal/appengine/testhaus/internal/bqutil/sql/cros_test_results.sql;l\u003d1584\n\nhttps://screenshot.googleplex.com/9nGLbDSyMNCKEZi\n\nSo the adapter should be updated to append the tag with the correct order",
+      "parentUuid": "f4fc7462_60d6da3a",
+      "revId": "0e52d689f3e907ac16e4ee17ce858efceccd46dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
