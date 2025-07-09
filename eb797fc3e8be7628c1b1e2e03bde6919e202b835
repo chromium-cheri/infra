@@ -16,6 +16,24 @@
       "message": "Is this relevant to b/430443403?",
       "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4d7a8f_9670f9c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-09T07:05:42Z",
+      "side": 1,
+      "message": "Initially, I thought it was failed due to wrong builddir, so fixed this.\n\nbut actual issue was different... (builder, not builddir..)",
+      "parentUuid": "ad9a1183_f10ee0ef",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
