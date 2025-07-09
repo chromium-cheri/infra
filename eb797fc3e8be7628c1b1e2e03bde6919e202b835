@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea3d186a_7a91c892",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-09T07:32:27Z",
+      "side": 1,
+      "message": "I would either 1) implementing it or 2) just showing a warning message about \"not supported yet\". Is there any reason to only create this dir?",
+      "parentUuid": "b13d111c_a0d15cab",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f3676a1_c835e734",
         "filename": "go/src/infra/build/siso/build/plan.go",
         "patchSetId": 1
