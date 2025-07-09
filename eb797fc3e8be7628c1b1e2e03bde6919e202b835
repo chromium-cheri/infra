@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4d226e0_bd962378",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-09T07:14:41Z",
+      "side": 1,
+      "message": "https://ninja-build.org/manual.html#ref_log\n\n\u003e The log file is kept in the build root in a file called .ninja_log. If you provide a variable named builddir in the outermost scope, .ninja_log will be kept in that directory instead.",
+      "parentUuid": "03630c49_933932c4",
+      "revId": "eb797fc3e8be7628c1b1e2e03bde6919e202b835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f3676a1_c835e734",
         "filename": "go/src/infra/build/siso/build/plan.go",
         "patchSetId": 1
