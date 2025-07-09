@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42b1fc8_99dbefbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T00:20:16Z",
+      "side": 1,
+      "message": "Nice! I put in a few comments - one high level thing is that for protocol buffer changes, usually you want your CL to also include the generated code resulting from the protocol buffer change. This will not be code you write yourself, but it will be included in your CL.\n\nFor the fleetconsoleserver, you should be able to generate the proto clients with:\n\n```\ngo generate api/fleetconsolerpc/gen.go\n```",
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e53137be_015043be",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T00:20:16Z",
+      "side": 1,
+      "message": "Nit: Can we call this hostname, device_name, or dut_name to be more consistent with other terminology used in the Fleet Console, shivas, and similar places?",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 264,
+        "endChar": 28
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef0cbdc_451347b7",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T00:20:16Z",
+      "side": 1,
+      "message": "What does the only_verify option do?",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e165d6d_b9157c6d",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T00:20:16Z",
+      "side": 1,
+      "message": "I\u0027m wondering a bit what the best practice for representing flag like options as parameters in a protocol buffer is. For example, I could also imagine representing these as a repeated set of enums like so, but I\u0027m not sure if it\u0027s recommended:\n\n```\nrepeated AutorepairFlag \u003d 2;\n\nenum AutorepairFlag {\n  // The default value, indicating no specific repair strategy.\n  FLAG_UNSPECIFIED \u003d 0;\n\n  // Specifies a deep repair of the resource.\n  DEEP_REPAIR \u003d 1;\n\n  // Indicates that the resource should only be verified, without making changes.\n  ONLY_VERIFY \u003d 2;\n}\n```\n\n@gregorynisbet or @gowriden, do either of you have opinions on what\u0027s best here?",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9680966a_c56fd3e4",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T00:20:16Z",
+      "side": 1,
+      "message": "Usually for API endpoints, we want to pass in the minimum information needed by the client to do the job - for session_url, do we need the full URL or do we really only need the ID of the admin session? I feel like the client might be able to generate the admin session link from only the admin session ID.",
+      "range": {
+        "startLine": 273,
+        "startChar": 2,
+        "endLine": 273,
+        "endChar": 25
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fe1524_73418aa4",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-09T00:20:16Z",
+      "side": 1,
+      "message": "I think we may be able to simplify the design of this response using the common best practices for batch update style methods defined in https://google.aip.dev/234\n\n1. A common convention in batch update responses is to, rather than have a map that includes the key of every item being edited, return an Array in the order the request was sent. \n\nFor example, if you sent and Array with [host1, host2], your response might include something like [host1_task, host2_task]\n\nThis pattern allows reducing the amount of data we need to transfer through the network and also simplifies code a bit because you don\u0027t need so much logic to handle keys in maps. \n\n2. The presence of the task_errors field implies that we are implementing a pattern where we\u0027re trying to allow partial successes of our request (ie: some repair jobs can succeed in being scheduled while others fail) - There is guidance on how to implement that sort of pattern here that we may be able to follow: https://google.aip.dev/234#adopting-partial-success",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 1
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
