@@ -20,12 +20,18 @@ type tagMatcher struct {
 	excludes         map[string]struct{}
 	testNames        map[string]struct{}
 	testNameExcludes map[string]struct{}
+	// Points a tag into a group of OR'd tags
+	tagToTagGroup map[string]string
 }
 
 func newTagMatcher(criteria *api.TestSuite_TestCaseTagCriteria) *tagMatcher {
 	tags := make(map[string]struct{})
+	tagToTagGroup := make(map[string]string)
 	for _, tag := range criteria.Tags {
 		tags[tag] = struct{}{}
+		for _, OrTag := range strings.Split(tag, "||") {
+			tagToTagGroup[strings.Trim(OrTag, " ")] = tag
+		}
 	}
 	excludes := make(map[string]struct{})
 	for _, tag := range criteria.TagExcludes {
@@ -45,6 +51,7 @@ func newTagMatcher(criteria *api.TestSuite_TestCaseTagCriteria) *tagMatcher {
 		excludes:         excludes,
 		testNames:        testNames,
 		testNameExcludes: testNameExcludes,
+		tagToTagGroup:    tagToTagGroup,
 	}
 }
 
@@ -85,8 +92,8 @@ func (tm *tagMatcher) match(md *api.TestCaseMetadata) bool {
 		if _, ok := tm.excludes[tag.Value]; ok {
 			return false
 		}
-		if _, ok := tm.tags[tag.Value]; ok {
-			matchedTags[tag.Value] = struct{}{}
+		if tagGroup, ok := tm.tagToTagGroup[tag.Value]; ok {
+			matchedTags[tagGroup] = struct{}{}
 		}
 	}
 
