@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d011282b_eedfe00a",
+        "filename": "go/src/infra/build/gong/gn/resolve/scope.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-09T04:47:42Z",
+      "side": 1,
+      "message": "ignore other has parent?",
+      "revId": "2ad7b3600f526c591ebd95021ee05325b1ce1768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccce6035_36fe17ab",
+        "filename": "go/src/infra/build/gong/gn/resolve/value_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-09T04:47:42Z",
+      "side": 1,
+      "message": "no need to use pointer to empty struct\nand no receiver name is needed if it is not used\n\nfunc (fakeExecContext)",
+      "revId": "2ad7b3600f526c591ebd95021ee05325b1ce1768",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
