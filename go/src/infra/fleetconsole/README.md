@@ -62,6 +62,22 @@ If you are unable to use Docker, you can set up a local PostgreSQL database usin
     make run-local-db
     ```
 
+### Hot reloading
+
+To run the server in development mode with hot-reloading, first install the necessary tools:
+
+```sh
+make tools
+```
+
+Then, run the server with:
+
+```sh
+make dev-local-db
+```
+
+This will automatically rebuild and restart the server when you make changes to the code.
+
 ### Connecting to the dev db
 
 Create a tunnel to the dev alloydb vpc
@@ -158,7 +174,7 @@ alembic upgrade head
 
 Create a tunnel to the dev db vpc
 
-```
+```sh
 ./scripts/setup_dev_db_tunnel.sh
 ```
 
@@ -178,13 +194,17 @@ gcloud auth application-default login
 
 Create a tunnel to the prod db vpc
 
-```
+```sh
 ./scripts/setup_prod_db_tunnel.sh
 ```
 
 Run migrations specifying `env=prod`
+<<<<<<< HEAD
 
 ```bash
+=======
+```sh
+>>>>>>> 4606e4ab20 (Fleet Console server: Add local support for hot reloading the server on code changes.)
 alembic -x env=prod upgrade head
 ```
 
