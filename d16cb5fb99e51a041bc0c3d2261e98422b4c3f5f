@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a78256_b707584c",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-10T05:29:28Z",
+      "side": 1,
+      "message": "nit: better to log if $HOME isn\u0027t set?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "d16cb5fb99e51a041bc0c3d2261e98422b4c3f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
