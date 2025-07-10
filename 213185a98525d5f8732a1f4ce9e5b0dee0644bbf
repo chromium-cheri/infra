@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30dcdd48_23fbb352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-10T01:04:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "321ea8a9_1c0a0079",
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e53137be_015043be",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Yeah for sure. I\u0027ll change it to dut_name. The admintask library uses unit_name because otabek asked me to change it from dut_name \u003d\u003e unit_names. In this case is it ok that the fleet console terminology is not consistent with admintask since it\u0027s separate from it?",
       "parentUuid": "e53137be_015043be",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 264,
+        "endChar": 28
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fb6588_d0383ee7",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-10T01:04:50Z",
+      "side": 1,
+      "message": "per discussion about dut_name vs unit_name in lab management infra (https://chat.google.com/room/AAAA8dRpzfk/KEFYO-U-_jk/KEFYO-U-_jk?cls\u003d10) and 1-on-1 with Tiff, going to stick to unit_name across backend and use dut_name for user-facing code.",
+      "parentUuid": "b7884e71_d847b391",
       "range": {
         "startLine": 264,
         "startChar": 18,
@@ -201,6 +243,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b60aced_815fac6c",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-10T01:04:50Z",
+      "side": 1,
+      "message": "during 1-on-1 with Tiff, we actually decided to take out only_verify because only Shivas supports this flag, the fleet console doesn\u0027t, and this is the proto for fleet backend. since it\u0027s only 1 flag for now, I\u0027ll leave it as a bool field but if flags expand in the future, I\u0027ll make an enum!",
+      "parentUuid": "ce6d8c3f_a3a6c925",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393077fd_59ce9f12",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-10T01:04:50Z",
+      "side": 1,
+      "message": "per discussion with tiff, I\u0027m going to take out only_verify for now because Shivas supports it but fleet console doesn\u0027t atm. The shared library does take in this flag tho so there shouldn\u0027t be compatibility issues!",
+      "parentUuid": "25893b91_ba16530d",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9680966a_c56fd3e4",
@@ -285,6 +375,30 @@
       "side": 1,
       "message": "thank you so much for linking the API convention guide - it was super helpful to read through the common practice and see how it applies to our case!\n\n1) sounds good - I changed the task urls to be a repeated string\n2) so in order to support partial successes, we most likely have to use an async rpc call. there\u0027s pros and cons for making synch/ async so I\u0027d love to talk about them during our 1-on-1 - I think it would be easier to talk through them because I have a few intermediate questions as well. I\u0027ll make sure to organize my thoughts / questions in advance!",
       "parentUuid": "d0fe1524_73418aa4",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 1
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c33d8f_c36661b0",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-10T01:04:50Z",
+      "side": 1,
+      "message": "In order to follow the partial success convention mentioned in aip, the rpc has to be async. I discussed the tradeoffs with Tiff. Notes are documented here for more details https://docs.google.com/document/d/1CDO6eHn8uz7YogvHXu7UlUn3bJ5r3k7zR3ad6quyFJk/edit?tab\u003dt.0\n\nso the conclusion was to keep the rpc call synchronous. I made a result structure that includes the unit_name and either task url or error message, and returned an arr of that for the main rpc response",
+      "parentUuid": "48f8bd2d_a5c6279a",
       "range": {
         "startLine": 274,
         "startChar": 0,
