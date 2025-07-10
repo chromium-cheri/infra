@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55bd257_ee18077b",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-10T07:22:59Z",
+      "side": 1,
+      "message": "yeah, will add tests for different types of nodes",
+      "parentUuid": "b6975118_fda2b58e",
+      "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b09101f9_65c4d490",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-10T07:13:39Z",
       "side": 1,
       "message": "no error if got \u003d\u003d nil, but tc.want has some value?",
+      "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aaad527_52d6f19b",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-10T07:22:59Z",
+      "side": 1,
+      "message": "fix using cmp?",
+      "parentUuid": "b09101f9_65c4d490",
       "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
