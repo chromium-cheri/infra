@@ -34,6 +34,24 @@
       "parentUuid": "0a6a4f36_8977cd73",
       "revId": "bd31c131d7aa848cad94465b5ea6bd27363d44d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb55cc5_c96e29bc",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-10T08:22:31Z",
+      "side": 1,
+      "message": "I confirmed that Ninja generates .ninja_deps under `builddir`, too.\nSo, the Siso version of `builddir` would be `-log_dir`.",
+      "parentUuid": "0a6a4f36_8977cd73",
+      "revId": "bd31c131d7aa848cad94465b5ea6bd27363d44d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
