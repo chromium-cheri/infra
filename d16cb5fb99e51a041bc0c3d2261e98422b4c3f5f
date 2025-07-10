@@ -22,6 +22,30 @@
       },
       "revId": "d16cb5fb99e51a041bc0c3d2261e98422b4c3f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da713e6c_ad68abd7",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-10T05:41:24Z",
+      "side": 1,
+      "message": "https://crrev.com/c/6721069",
+      "parentUuid": "03a78256_b707584c",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 7
+      },
+      "revId": "d16cb5fb99e51a041bc0c3d2261e98422b4c3f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
