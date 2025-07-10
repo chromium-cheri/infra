@@ -88,6 +88,8 @@ const (
 	RdbPublishStartCmdType  interfaces.CommandType = "RdbPublishStart"
 	RdbPublishUploadCmdType interfaces.CommandType = "RdbPublishUpload"
 
+	FetchCrashesCmdType interfaces.CommandType = "FetchCrashesCmd"
+
 	// Ufs related commands
 	UpdateDutStateCmdType interfaces.CommandType = "UpdateDutState"
 

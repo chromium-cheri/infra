@@ -229,6 +229,9 @@ func (cfg *CommandConfig) GetCommand(
 	case commands.ProcessResultsCmdType:
 		cmd = commands.NewProcessResultsCmd()
 
+	case commands.FetchCrashesCmdType:
+		cmd = commands.NewFetchCrashesCmd()
+
 	case commands.UpdateDutStateCmdType:
 		cmd = commands.NewUpdateDutStateCmd()
 
