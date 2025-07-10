@@ -48,6 +48,7 @@ var TkoPublishUpload_CrosTkoPublishExecutor = &commonconfigs.CommandExecutorPair
 var CpconPublishStart_CrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishStartCmdType, ExecutorType: executors.CrosPublishExecutorType}
 var CpconPublishUpload_CrosCpconPublishExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.CpconPublishUploadCmdType, ExecutorType: executors.CrosPublishExecutorType}
 var ProcessResults_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.ProcessResultsCmdType, ExecutorType: executors.NoExecutorType}
+var FetchCrashes_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.FetchCrashesCmdType, ExecutorType: executors.NoExecutorType}
 var UpdateDutState_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.UpdateDutStateCmdType, ExecutorType: executors.NoExecutorType}
 var TkoDirectUpload_NoExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.TkoDirectUploadCmdType, ExecutorType: executors.NoExecutorType}
 var SshStartTunnel_SshTunnelExecutor = &commonconfigs.CommandExecutorPairedConfig{CommandType: commands.SshStartTunnelCmdType, ExecutorType: executors.SshTunnelExecutorType}
@@ -163,6 +164,9 @@ func hwConfigsForPlatform(cftHwStepsConfig *tpcommon.HwTestConfig, sk *data.HwTe
 			TestsExecution_CrosTestExecutor)
 	}
 
+	// Fetch crashes before CTR is stopped
+	mainConfigs = append(mainConfigs, FetchCrashes_NoExecutor)
+
 	// Add support for dynamic command/executor for post-process.
 	if !cftHwStepsConfig.GetSkipPostProcess() {
 		mainConfigs = append(mainConfigs,
@@ -276,6 +280,9 @@ func hwConfigsForPlatformV2(cftHwStepsConfig *tpcommon.HwTestConfig, inputV2 *ap
 	// Add task configs
 	mainConfigs = append(mainConfigs, generateTaskConfigs(inputV2, platform).MainConfigs...)
 
+	// Fetch crashes before CTR is stopped
+	mainConfigs = append(mainConfigs, FetchCrashes_NoExecutor)
+
 	// Stop CTR and result processing commands
 	mainConfigs = append(mainConfigs,
 		ContainerCloseLogs_ContainerExecutor.WithRequired(true),
@@ -345,6 +352,9 @@ func GenerateLocalConfigs(ctx context.Context, sk *data.LocalTestStateKeeper) *c
 			CpconPublishStart_CrosCpconPublishExecutor,
 			CpconPublishUpload_CrosCpconPublishExecutor)
 	}
+
+	// Fetch crashes before CTR is stopped
+	mainConfigs = append(mainConfigs, FetchCrashes_NoExecutor)
 
 	mainConfigs = append(mainConfigs,
 		CtrStop_CtrExecutor,
