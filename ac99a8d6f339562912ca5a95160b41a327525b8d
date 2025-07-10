@@ -46,6 +46,30 @@
       },
       "revId": "ac99a8d6f339562912ca5a95160b41a327525b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53921c38_cc836f61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-10T07:03:32Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/build/siso/#:~:text\u003ddepfile%20parse%20error",
+      "parentUuid": "d821b4c1_8ef98a11",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "ac99a8d6f339562912ca5a95160b41a327525b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
