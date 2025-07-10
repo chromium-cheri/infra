@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6975118_fda2b58e",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-10T07:13:39Z",
+      "side": 1,
+      "message": "only one test case?\nneed to be table driven test?",
+      "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09101f9_65c4d490",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-10T07:13:39Z",
+      "side": 1,
+      "message": "no error if got \u003d\u003d nil, but tc.want has some value?",
+      "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
