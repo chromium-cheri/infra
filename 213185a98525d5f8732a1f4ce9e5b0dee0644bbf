@@ -317,6 +317,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8620b74c_30c8d47f",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-10T16:54:03Z",
+      "side": 1,
+      "message": "For more context on this, see the protocol buffer best practices: https://protobuf.dev/best-practices/dos-donts/#change-type",
+      "parentUuid": "8cdb3740_3a41b0d5",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9680966a_c56fd3e4",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 1
