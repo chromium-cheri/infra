@@ -106,6 +106,24 @@
       "parentUuid": "f1210af6_da9224ef",
       "revId": "bd31c131d7aa848cad94465b5ea6bd27363d44d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94da3e5_9f8f65e7",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-10T08:38:37Z",
+      "side": 1,
+      "message": "The purpose of `builddir` of Soong is to specify out dir without changing current directory. (no `-C`, but out in out/soong etc)",
+      "parentUuid": "42004c9a_b03fdeb7",
+      "revId": "bd31c131d7aa848cad94465b5ea6bd27363d44d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
