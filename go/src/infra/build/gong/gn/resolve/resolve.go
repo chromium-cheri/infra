@@ -7,15 +7,23 @@ package resolve
 
 import (
 	"fmt"
+	"strconv"
 
 	"go.chromium.org/infra/build/gong/gn/parse"
+	"go.chromium.org/infra/build/gong/gn/syntax"
 )
 
 // ExecuteNode executes a given node in the AST.
 func ExecuteNode(n parse.ParseNode, s *Scope) (Value, error) {
 	switch n := n.(type) {
 	case *parse.AccessorNode:
-		return nil, fmt.Errorf("don't know how to execute AccessorNode yet. got: %T(%v)", n, n)
+		if n.Subscript != nil {
+			return executeSubscriptAccess(n, s)
+		}
+		if n.Member != nil {
+			return executeScopeAccess(n.Base, n.Member.Value.Value(), n.Member.LocationRange(), s)
+		}
+		return nil, parse.MakeErrFromParseNode(n, "Invalid AST.", "Found an AccessorNode without a subscript or member defined.")
 
 	case *parse.BinaryOpNode:
 		return nil, fmt.Errorf("don't know how to execute BinaryOpNode yet. got: %T(%v)", n, n)
@@ -76,7 +84,34 @@ func ExecuteNode(n parse.ParseNode, s *Scope) (Value, error) {
 		return nil, fmt.Errorf("don't know how to execute ListNode yet. got: %T(%v)", n, n)
 
 	case *parse.LiteralNode:
-		return nil, fmt.Errorf("don't know how to execute LiteralNode yet. got: %T(%v)", n, n)
+		switch n.Token.TokenType() {
+		case syntax.TokenTrue:
+			return &BooleanValue{
+				origin: n,
+				value:  true,
+			}, nil
+		case syntax.TokenFalse:
+			return &BooleanValue{
+				origin: n,
+				value:  false,
+			}, nil
+		case syntax.TokenString:
+			// TODO: need string literal expansion.
+			return &StringValue{
+				origin: n,
+				value:  n.Token.Value(),
+			}, nil
+		case syntax.TokenInteger:
+			i, err := strconv.ParseInt(n.Token.Value(), 10, 64)
+			if err != nil {
+				return nil, parse.MakeErrFromParseNode(n, "This does not look like an integer", "")
+			}
+			return &IntegerValue{
+				origin: n,
+				value:  i,
+			}, nil
+		}
+		return nil, fmt.Errorf("don't know how to execute LiteralNode of type %d yet", n.Token.TokenType())
 
 	case *parse.BlockCommentNode:
 		return nil, fmt.Errorf("don't know how to execute BlockCommentNode yet. got: %T(%v)", n, n)
@@ -86,4 +121,97 @@ func ExecuteNode(n parse.ParseNode, s *Scope) (Value, error) {
 	}
 
 	return nil, parse.MakeErrFromParseNode(n, fmt.Sprintf("Unimplemented node found %T(%v)", n, n), "")
+}
+
+// executeSubscriptAccess executes a subscript e.g. `a[b]` access for the parse.AccessorNode in the given scope.
+// This is permitted for both lists and scopes.
+func executeSubscriptAccess(n *parse.AccessorNode, scope *Scope) (Value, error) {
+	baseValue := scope.Value(n.Base.Value(), false)
+	if baseValue == nil {
+		return nil, n.Base.MakeError("Undefined identifier.")
+	}
+	switch baseValue.valueType() {
+	case ValueTypeList:
+		// Lists support zero-based subscripting to extract values.
+		listValue := baseValue.(*ListValue)
+		i, err := computeAndValidateListIndex(n, scope, len(listValue.list))
+		if err != nil {
+			return nil, err
+		}
+		return listValue.list[i], nil
+	case ValueTypeScope:
+		// Scopes support string subscripting to extract members.
+		keyValue, err := ExecuteNode(n.Subscript, scope)
+		if keyValue == nil {
+			return nil, err
+		}
+		if err := VerifyValueTypeIs(keyValue, ValueTypeString); err != nil {
+			return nil, err
+		}
+		stringValue := keyValue.(*StringValue)
+		return executeScopeAccess(n.Base, stringValue.value, keyValue.OriginNode().LocationRange(), scope)
+	}
+	return nil, n.Base.MakeError(
+		fmt.Sprintf("Expecting either a list or a scope for subscript, got %s.", baseValue.valueType()))
+}
+
+// executeScopeAccess executes a scope access for the base and member in the given scope.
+func executeScopeAccess(baseToken syntax.Token, member string, memberRange syntax.LocationRange, scope *Scope) (Value, error) {
+	if baseValue := scope.Value(baseToken.Value(), true); baseValue != nil {
+		if scopeValue, ok := baseValue.(*ScopeValue); ok {
+			if result := scopeValue.scope.Value(member, true); result != nil {
+				return result, nil
+			}
+		}
+	}
+	// Don't return early above, instead let all cases fall back to the same error.
+	// This matches C++ GN behavior.
+	//
+	// Given:
+	//     a = { b = "c" }
+	//
+	// ERROR at //BUILD.gn:8:9: No value named "c" in scope "a"
+	// print(a.c)
+	//         ^
+	// ERROR at //BUILD.gn:8:9: No value named "c" in scope "a"
+	// print(a["c"])
+	//         ^--
+	// ERROR at //BUILD.gn:8:10: No value named "c" in scope "ab"
+	// print(ab.c)
+	//          ^
+	//
+	// Given:
+	//     a = [ "b" ]
+	//
+	// ERROR at //BUILD.gn:10:9: No value named "b" in scope "a"
+	// print(a.b)
+	//         ^
+	return nil, syntax.MakeErrorAt(memberRange.Begin(), []syntax.LocationRange{memberRange},
+		fmt.Sprintf("No value named %q in scope %q", member, baseToken.Value()), "")
+}
+
+func computeAndValidateListIndex(n *parse.AccessorNode, s *Scope, maxLen int) (int64, error) {
+	indexValue, err := ExecuteNode(n.Subscript, s)
+	if err != nil {
+		return -1, err
+	}
+	if err := VerifyValueTypeIs(indexValue, ValueTypeInteger); err != nil {
+		return -1, err
+	}
+	integerValue := indexValue.(*IntegerValue)
+
+	indexInt := integerValue.value
+	if indexInt < 0 {
+		return -1, parse.MakeErrFromParseNode(n.Subscript, "Negative array subscript.",
+			fmt.Sprintf("You gave me %d", indexInt))
+	}
+	if maxLen == 0 {
+		return -1, parse.MakeErrFromParseNode(n.Subscript, "Array subscript out of range.",
+			fmt.Sprintf("You gave me %d but the array has no elements.", indexInt))
+	}
+	if indexInt > int64(maxLen) {
+		return -1, parse.MakeErrFromParseNode(n.Subscript, "Array subscript out of range.",
+			fmt.Sprintf("You gave me %d but I was expecting something from 0 to %d, inclusive.", indexInt, maxLen-1))
+	}
+	return indexInt, nil
 }
