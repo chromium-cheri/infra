@@ -339,6 +339,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a301662_fd8b9b3a",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-10T17:10:31Z",
+      "side": 1,
+      "message": "Thanks for linking the best practices! I\u0027ll read through it for better knowledge in the future.\n\nI agree with the points mentioned above - I\u0027ll go ahead and change it to use enum with just 1 field now. It will be easier to expand in the future to have more flags. There\u0027s a merge conflict on the CL now so I\u0027ll work on rebasing. Thanks Tiff! :D",
+      "parentUuid": "8620b74c_30c8d47f",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9680966a_c56fd3e4",
