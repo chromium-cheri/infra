@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c4175b4_ab116ec4",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-10T06:02:27Z",
+      "side": 1,
+      "message": "Does luci-auth-context without $HOME being set?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 0
+      },
+      "revId": "7f18c4a5cf2015249acd8cb46ee3185eb62897ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
