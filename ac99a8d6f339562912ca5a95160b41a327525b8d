@@ -70,6 +70,23 @@
       },
       "revId": "ac99a8d6f339562912ca5a95160b41a327525b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0caf6b4_c6b33e1c",
+        "filename": "go/src/infra/build/siso/build/experiments.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-10T07:17:27Z",
+      "side": 1,
+      "message": "Can we leave TODO to remove this when android fixed their dep file format?",
+      "revId": "ac99a8d6f339562912ca5a95160b41a327525b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
