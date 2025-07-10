@@ -12,6 +12,7 @@ From the root directory for this repo.
 ### With a local db
 
 First start the db using docker docker:
+
 ```sh
 docker compose up -d
 ```
@@ -22,21 +23,37 @@ It also runs pgadmin so if you want to connect to the db via pgadmin visit
 If this is your first time you will have to [run migrations](#migrations-local)
 
 You can now run the web server:
+
 ```sh
 make build
 make run-local-db
 ```
 
+To run the server in development mode with hot-reloading, first install the necessary tools:
+
+```sh
+make tools
+```
+
+Then, run the server with:
+
+```sh
+make dev-local-db
+```
+
+This will automatically rebuild and restart the server when you make changes to the code.
+
 ### Connecting to the dev db
 
 Create a tunnel to the dev alloydb vpc
 
-```
+```sh
 ./scripts/setup_dev_db_tunnel.sh
 ```
 
 You can now run the web server
-```bash
+
+```sh
 make build
 make run-dev-db
 ```
@@ -44,7 +61,8 @@ make run-dev-db
 ### Making calls to the local service
 
 To make calls to your local service, you can use `prpc` command line tool.
-```
+
+```sh
 prpc call localhost:8800 fleetconsole.FleetConsole.PingDB <<EOF
 {}
 EOF
@@ -94,6 +112,7 @@ Run go test ./...
 ## Run migrations
 
 In order to run migrations you need python installed. You can either do that using your OS package manager or using the version distributed in depot_tools:
+
 ```bash
 alias python=/your/infra/directory/depot_tools/vpython3
 ```
@@ -111,6 +130,7 @@ pip install -r requirements.txt
 The necessary tools to manage the Postgres or AlloyDB database are installed.
 
 You can now apply the migrations:
+
 ```bash
 alembic upgrade head
 ```
@@ -119,12 +139,12 @@ alembic upgrade head
 
 Create a tunnel to the dev db vpc
 
-```
+```sh
 ./scripts/setup_dev_db_tunnel.sh
 ```
 
 Run migrations specifying `env=dev`
-```bash
+```sh
 alembic -x env=dev upgrade head
 ```
 If you get an error make sure you are logged in gcloud cli for your application-default
@@ -136,12 +156,12 @@ gcloud auth application-default login
 
 Create a tunnel to the prod db vpc
 
-```
+```sh
 ./scripts/setup_prod_db_tunnel.sh
 ```
 
 Run migrations specifying `env=prod`
-```bash
+```sh
 alembic -x env=prod upgrade head
 ```
 If you get an error make sure you are logged in gcloud cli for your application-default
