@@ -124,6 +124,24 @@
       "parentUuid": "42004c9a_b03fdeb7",
       "revId": "bd31c131d7aa848cad94465b5ea6bd27363d44d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2331f23f_0aa9c515",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-10T12:15:04Z",
+      "side": 1,
+      "message": "Ah, the main purpose is to using $builddir for output paths. Still, it\u0027s expected to generate all the logs under $builddir, too. Yeah, so it should be fixed.",
+      "parentUuid": "a94da3e5_9f8f65e7",
+      "revId": "bd31c131d7aa848cad94465b5ea6bd27363d44d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
