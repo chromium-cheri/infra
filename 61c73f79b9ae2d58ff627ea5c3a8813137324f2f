@@ -69,6 +69,24 @@
       "parentUuid": "b09101f9_65c4d490",
       "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d2b0a3d_ca6cd620",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-10T07:47:30Z",
+      "side": 1,
+      "message": "discussed offline that this works",
+      "parentUuid": "5aaad527_52d6f19b",
+      "revId": "61c73f79b9ae2d58ff627ea5c3a8813137324f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
