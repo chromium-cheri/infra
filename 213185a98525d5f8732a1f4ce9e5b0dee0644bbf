@@ -293,6 +293,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cdb3740_3a41b0d5",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-10T03:03:14Z",
+      "side": 1,
+      "message": "This sounds good to me, but just one thing to know about protocol buffers: usually the best practice for protocol buffers is to never delete fields once you\u0027ve added them to ensure backwards compatibility. This is because protocol buffer schemas are implemented by clients and deleting old fields can cause those client implementations to break. \n\nThis is to say that if you want to use enums here long-term, then it probably makes sense to start with enums to begin with, even if you are only implementing one option because it may not be easy to change to things later.",
+      "parentUuid": "3b60aced_815fac6c",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "213185a98525d5f8732a1f4ce9e5b0dee0644bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9680966a_c56fd3e4",
         "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
         "patchSetId": 1
