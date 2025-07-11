@@ -1,0 +1,1939 @@
+shivas$ ./update_doc  -d //depot/company/teams/chrome/ops/fleet/fleet-infra-sw/projects/inventory/unified-fleet-system/tooling/shivas-os-lab-user-manual.md -c .
+Processing paths: .
+Using include pattern: *
+Using exclude pattern:
+Ignoring hidden files/directories (within scanned dirs) and binary files.
+Maximum file size: 5,242,880 bytes
+Scanning directory: /usr/local/google/home/anushruth/workspace/labtools/infra/go/src/infra/cmd/shivas
+Found 193 potential files. Preparing list...
+Processing 193 files...
+Processed: 193/193
+Reading complete.
+Outputting to stdout
+Writing: 100.0%
+
+Successfully combined content of 193 files.
+Total tokens (approximate): 367,066
+Querying model 'gemini-2.5-pro' (google)...
+
+AI Response:
+
+# User Manual for OS Lab
+
+go/shivas-manual-os
+
+<!--*
+# Document freshness: For more information, see go/fresh-source.
+freshness: { owner: 'peep-fleet-infra-sw' reviewed: '2023-07-17' }
+
+toc_depth: 4
+*-->
+
+This document is intended to be user manual for shivas (from OS Lab
+perspective). It records various commands meant for use in OS Lab. If you are
+looking for developer documentation for shivas, see
+[http://go/shivas-dev](http://go/shivas-dev)
+
+[TOC]
+
+For using shivas to modify OS Lab related data, it is required that the
+`SHIVAS_NAMESPACE=os` is set in the env. This can be done by simply prepending
+the shivas command, example: `SHIVAS_NAMESPACE=os shivas ....` or set the
+variable persistently for long time use.
+
+To set it for duration of the session use (on linux or mac)
+
+```
+export SHIVAS_NAMESPACE=os
+```
+
+To set it for every session you'll need to write to shell configuration like
+`.bashrc`
+
+## Quick links
+
+| Entity                      | Action   | Command                          |
+| --------------------------- | -------- | -------------------------------- |
+| [`asset`](#asset)           | `add`    | [`shivas add asset`](#add-asset) |
+|                             | `update` | [`shivas update                  |
+:                             :          : asset`](#update-asset)           :
+|                             | `get`    | [`shivas get asset`](#get-asset) |
+|                             | `delete` | [`shivas delete                  |
+:                             :          : asset`](#delete-asset)           :
+| [`rack`](#rack)             | `add`    | [`shivas add rack`](#add-rack)   |
+|                             | `update` | [`shivas update                  |
+:                             :          : rack`](#update-rack)             :
+|                             | `get`    | [`shivas get rack`](#get-rack)   |
+|                             | `delete` | [`shivas delete                  |
+:                             :          : rack`](#delete-rack)             :
+| [`dut`](#dut)               | `add`    | [`shivas add dut`](#add-dut)     |
+|                             | `update` | [`shivas update                  |
+:                             :          : dut`](#update-dut)               :
+|                             | `get`    | [`shivas get dut`](#get-dut)     |
+|                             | `delete` | [`shivas delete                  |
+:                             :          : dut`](#delete-dut)               :
+| [`labstation`](#labstation) | `add`    | [`shivas add                     |
+:                             :          : labstation`](#add-labstation)    :
+|                             | `update` | [`shivas update                  |
+:                             :          : labstation`](#update-labstation) :
+
+### Assets {#asset}
+
+Assets are basically the smallest unit of device inventory in UFS. Most devices
+that need to be tracked are considered assets. Basically if there is a unique
+identifier to the device you can track it as an asset. Some assets are treated
+different. DUT/Labstation assets are mapped 1:1 to a machine entity. You don't
+have to create a machine for DUT/Labstation, this gets created automatically.
+And any updates to these assets will be reflected in the machine. If the asset
+is used to create a DUT, changing the location of the asset will also change the
+location of the DUT.
+
+For assets with asset tag, UFS attempts to update some info from
+[HaRT](http://go/hart-g3doc). These are mostly DUTs and Labstations (at the time
+of this writing). This update is triggered on
+[registering an asset](#add-asset), failing which there is an hourly cron job
+that attempts the update again. If you add an asset with an asset tag recognized
+by HaRT, you can verify that HaRT data is updated by running
+[get asset](#get-asset).
+
+#### Registering assets {#add-asset}
+
+Shivas supports registering DUTs, Labstations and servos as assets. It is
+recommended that this be done first with an asset that fits the description
+before attempting anything else. This is a one time requirement, once registered
+these set of commands are seldom used until the asset is decommissioned.
+
+```
+shivas add asset
+```
+
+This is mainly used to register a device with UFS with the location of the
+device. Any DUT/Labstation/Host that gets created using this device will use the
+same location.
+
+Barcode reader support is included for bulk registration. Connect a barcode
+reader to your computer and run
+
+```
+shivas add asset -scan -type dut -model eve -board eve
+```
+
+This give a prompt to scan the location tag. Scan the location barcode if
+available or type in the location where this asset would be in (Ex:
+`chromeos6-row2-rack3`). This will give a prompt to scan the assets, scan all
+the assets that will go into this location.
+
+Asset registration might trigger update for more info from
+[HaRT](http://go/hart-g3doc). This is only done for DUTs/Labstation and if the
+udate fails, there is also a cron job that attempts this every hour.
+
+For assets of type DUT/Labstation, UFS will create a machine for the
+DUT/Labstation asset. This can be verified by
+
+```
+shivas get machine {asset tag}
+```
+
+The following options are supported for adding an asset
+
+| option                  | assigns             | comment                      | {.sortable}
+| ----------------------- | ------------------- | ---------------------------- |
+| `-f`                    | 'json/csv file      | Input a json or csv file.    |
+:                         : input'              : Check `shivas add asset      :
+:                         :                     : -help` for format            :
+| `-scan`                 | support for barcode | Runs barcode based workflow  |
+:                         : reader              : for adding multiple assets   :
+| `-name`                 | identifier for the  | The standard barcode asset   |
+:                         : asset               : tag of the asset is          :
+:                         :                     : recommended.                 :
+| `-tags`                 | optional tags to    | This is meant to be used for |
+:                         : add                 : easier listing of a group of :
+:                         :                     : assets. Ex\: `shivas add     :
+:                         :                     : asset -name assettag-1       :
+:                         :                     : -location                    :
+:                         :                     : chromeos1-row1-rack1 -type   :
+:                         :                     : labstation -tags             :
+:                         :                     : mylabstation` will add an    :
+:                         :                     : asset with `mylabstation`    :
+:                         :                     : tag. This can later be used  :
+:                         :                     : to list all the assets with  :
+:                         :                     : this tag. See `shivas get    :
+:                         :                     : asset`                       :
+| `-type`                 | dut, labstation or  | Type of asset being added    |
+:                         : servo               : (Required)                   :
+| `-board`                | board of the device | Board of device. Only        |
+:                         :                     : applicable for               :
+:                         :                     : dut/labstation               :
+| `-model`                | model of the device | Model of the device. Only    |
+:                         :                     : applicable to dut/labstation :
+| `-location`             | location of the     | Used to input location in    |
+:                         : asset input as a    : one input. Ex\:              :
+:                         : string              : `chromeos1-row1-rack1`.      :
+| `-aisle`                | optional aisle      | Aisle that the asset is in   |
+:                         : record              :                              :
+| `-position`             | Fine location input | Position that the asset is   |
+:                         : for the asset       : in. Ex                       :
+:                         :                     : `chromeos6-row6-rack6-host1` :
+:                         :                     : would have the position 6.   :
+:                         :                     : Not required if `location`   :
+:                         :                     : flag is used to set the      :
+:                         :                     : location.                    :
+| `-rack`                 | rack that the asset | It is recommended to use     |
+:                         : is in. This is      : standardized rack names.     :
+:                         : required            : Ex\:                         :
+:                         :                     : `chromeos1-row1-rack1-host1` :
+:                         :                     : would be in rack             :
+:                         :                     : `chromeos1-row1-rack1`,      :
+:                         :                     : alternatively it's also      :
+:                         :                     : possible to use non-standard :
+:                         :                     : rack names for various use   :
+:                         :                     : cases, Ex\:                  :
+:                         :                     : `chromeos6-firecabinet`      :
+| `-row`                  | row that the asset  | Ex:                          |
+:                         : is in               : `chromeos1-row2-rack1-host1` :
+:                         :                     : would be in row `2`          :
+| `-zone`                 | Name of the lab     | Valid options: `atlanta,     |
+:                         : that the asset is   : mtv96, unspecified,          :
+:                         : in                  : chromeos7, atl97, iad97,     :
+:                         :                     : fuchsia, chromeos2,          :
+:                         :                     : chromeos3, mtv97,            :
+:                         :                     : cros_googler_desk,           :
+:                         :                     : mtv1950_testing, chromeos1,  :
+:                         :                     : chromeos4, chromeos6,        :
+:                         :                     : chromeos5, chromeos15`       :
+| `-dev`                  | Run in dev          | For use in testing. Runs     |
+:                         : environment         : shivas in dev UFS instance   :
+| `-namespace`            | Optional, Always    | namespace where data         |
+:                         : set to `os`         : resides. Users can also set  :
+:                         :                     : os env SHIVAS_NAMESPACE.     :
+:                         :                     : It's recommended os env be   :
+:                         :                     : set instead of using this    :
+:                         :                     : flag                         :
+| `-service-account-json` | Path to JSON file   | Need not use if you're       |
+:                         : with service        : logged in. Check `shivas     :
+:                         : account credentials : login`                       :
+:                         : to use              :                              :
+| `-verbose`              | log more details to | For use in debugging         |
+:                         : output              :                              :
+
+#### Updating assets {#update-asset}
+
+This command is meant to be used to update/change the asset parameters after
+it's registration.
+
+A common use case for this is to move an asset to a different location. Doing
+this will also change the location for machine/DUT/Labstation if any. Other use
+cases include adding tags to the asset, updating type, model, board, .. etc,.
+
+```
+ shivas update asset
+```
+
+If the asset is DUT/Labstation type, updating the asset will also update the
+machine associated with the asset. This can be verified by running
+
+```
+shivas get machine {asset tag}
+```
+
+Barcode scanner is supported for update assets. But you can only update location
+of an asset using this.
+
+```
+shivas update asset -scan
+```
+
+Scan or type the location where the assets need to be moved to and scan all the
+assets that will be moved to that location.
+
+The following options are supported in this command
+
+| option                  | assigns            | comment                       | {.sortable}
+| ----------------------- | ------------------ | ----------------------------- |
+| `-f`                    | 'json/csv file     | Input a json or csv file.     |
+:                         : input'             : Check `shivas update asset    :
+:                         :                    : -help` for format             :
+| `-scan`                 | update the         | Barcode scanner support to    |
+:                         : location of the    : update asset location         :
+:                         : asset              :                               :
+| `-name`                 | identifier for the | The standard barcode asset    |
+:                         : asset              : tag of the asset is           :
+:                         :                    : recommended. Ex\: `-name      :
+:                         :                    : C100213`                      :
+| `-type`                 | dut, labstation or | Change type of the asset if   |
+:                         : servo              : it was mistakenly added       :
+| `-board`                | board/build target | Ex: `-board eve` for          |
+:                         : of the asset       : pixelbook. To clear this      :
+:                         :                    : field and set it to empty,    :
+:                         :                    : assign '-'                    :
+| `-reference`            | Reference board of | Ex: `-reference eve` for      |
+:                         : the asset          : pixelbook. To clear this      :
+:                         :                    : field and set it to empty,    :
+:                         :                    : assign '-'                    :
+| `-costcenter`           | Cost center        | To clear this field and set   |
+:                         : associated with    : it to empty, assign '-'. Ex\: :
+:                         : the asset          : `-costcenter -`               :
+| `-gcn`                  | Google code name   | Ex: `-gcn eve` for pixelbook. |
+:                         : of the asset       : To clear this field and set   :
+:                         :                    : it to empty, assign '-'       :
+| `-mac`                  | Mac address of the | Ex: `-mac 10:23:ff:ab:1d:3f`  |
+:                         : asset              : To clear this field and set   :
+:                         :                    : it to empty, assign '-'       :
+| `-model`                | model of the asset | Ex: `-model kevin` for        |
+:                         :                    : samsung kevin devices. To     :
+:                         :                    : clear this field and set it   :
+:                         :                    : to empty, assign '-'          :
+| `-phase`                | Phase of the asset | To clear this field and set   |
+:                         :                    : it to empty, assign '-'       :
+| `-location`             | location of the    | Used to input location in one |
+:                         : asset input as a   : input. Ex\:                   :
+:                         : string             : `chromeos1-row1-rack1`,       :
+:                         :                    : `chromeos1-row2-rack1-host3`. :
+| `-aisle`                | optional aisle     | Aisle that the asset is in    |
+:                         : record             :                               :
+| `-position`             | Fine location      | Position that the asset is    |
+:                         : input for the      : in. Ex                        :
+:                         : asset              : `chromeos6-row6-rack6-host1`  :
+:                         :                    : would have the position 6.    :
+:                         :                    : Not required if `location`    :
+:                         :                    : flag is used to set the       :
+:                         :                    : location.                     :
+| `-rack`                 | rack that the      | It is recommended to use      |
+:                         : asset is in. This  : standardized rack names. Ex\: :
+:                         : is required        : `chromeos1-row1-rack1-host1`  :
+:                         :                    : would be in rack              :
+:                         :                    : `chromeos1-row1-rack1`,       :
+:                         :                    : alternatively it's also       :
+:                         :                    : possible to use non-standard  :
+:                         :                    : rack names for various use    :
+:                         :                    : cases, Ex\:                   :
+:                         :                    : `chromeos6-firecabinet`       :
+| `-row`                  | row that the asset | Ex:                           |
+:                         : is in              : `chromeos1-row2-rack1-host1`  :
+:                         :                    : would be in row `2`           :
+| `-shelf`                | Shelf that the     | To clear this field and set   |
+:                         : asset is in        : it to empty, assign '-'       :
+| `-barcode`              | Barcode name of    | To clear this field and set   |
+:                         : the asset          : it to empty, assign '-'       :
+| `-racknumber`           | Rack location      | Ex: `chromeos2-row8-rack3`    |
+:                         : identifie          : has racknumber `3`            :
+| `-zone`                 | Name of the lab    | Valid options: `atlanta,      |
+:                         : that the asset is  : mtv96, unspecified,           :
+:                         : in                 : chromeos7, atl97, iad97,      :
+:                         :                    : fuchsia, chromeos2,           :
+:                         :                    : chromeos3, mtv97,             :
+:                         :                    : cros_googler_desk,            :
+:                         :                    : mtv1950_testing, chromeos1,   :
+:                         :                    : chromeos4, chromeos6,         :
+:                         :                    : chromeos5, chromeos15`        :
+| `-dev`                  | Run in dev         | For use in testing. Runs      |
+:                         : environment        : shivas in dev UFS instance    :
+| `-namespace`            | Optional, Always   | namespace where data resides. |
+:                         : set to `os`        : Users can also set os env     :
+:                         :                    : SHIVAS_NAMESPACE. It's        :
+:                         :                    : recommended os env be set     :
+:                         :                    : instead of using this flag    :
+| `-service-account-json` | Path to JSON file  | Need not use if you're logged |
+:                         : with service       : in. Use`shivas login` to      :
+:                         : account            : login once instead.           :
+:                         : credentials to use :                               :
+| `-verbose`              | log more details   | For use in debugging          |
+:                         : to output          :                               :
+
+#### Listing assets {#get-asset}
+
+Shivas supports listing assets based on various filters. This is meant to be
+used for verifying any info associated with the asset. The size of output of
+this command is largely dependent on the type of input (listing all assets in
+lab `chromeos1` would result in a long output).
+
+```
+shivas get asset
+```
+
+Use various filters available to list the requirede assets. For example, to list
+all the assets with model `eve` in `chromeos6`, run
+
+```
+shivas get asset -model eve -zone chromeos6
+```
+
+The following options are supported by the command
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-n`                    | number of items to get  | The service may return   |
+:                         :                         : fewer than this value.   :
+| `-tsv`                  | log output in tsv       |                          |
+:                         : format (without title)  :                          :
+| `-noemit`               | Don't print unpopulated | specifies NOT to         |
+:                         : fields                  : emit/print unpopulated   :
+:                         :                         : fields in json format.   :
+:                         :                         : Users can also set os    :
+:                         :                         : env                      :
+:                         :                         : `SHIVAS_NO_JSON_EMIT` to :
+:                         :                         : enable this.             :
+| `-assettype`            | type of the asset to    | List all assets based on |
+:                         : list                    : type. Ex\: `-assettype   :
+:                         :                         : dut` lists all the DUTs. :
+:                         :                         : Multiple types can be    :
+:                         :                         : input in the same        :
+:                         :                         : command.                 :
+| `-model`                | Name(s) of a model to   | Ex: `-model eve` will    |
+:                         : filter by               : filter all eve models    :
+| `-board`                | Name(s) of a board to   | Ex: `-board eve` will    |
+:                         : filter by               : filter all eve boards    :
+| `-keys`                 | prints only the keys in | `-keys -json` prints the |
+:                         : table format (without   : entire JSON object, but  :
+:                         : title)                  : only name/id field will  :
+:                         :                         : be filled, other fields  :
+:                         :                         : will be empty. `-keys    :
+:                         :                         : -json -noemit` prints    :
+:                         :                         : JSON object with only    :
+:                         :                         : name/id field. Operation :
+:                         :                         : will be faster as only   :
+:                         :                         : name/id will be          :
+:                         :                         : retrieved from the       :
+:                         :                         : service.                 :
+| `-tag`                  | Name(s) of a tag to     | Filter by user specified |
+:                         : filter by. Can be       : tags. Tags can be        :
+:                         : specified multiple      : assigned to an asset     :
+:                         : times.                  : during registration or   :
+:                         :                         : can be updated using     :
+:                         :                         : `update` command.        :
+| `-phase`                | Name(s) of a phase to   |                          |
+:                         : filter by. Can be       :                          :
+:                         : specified multiple      :                          :
+:                         : times.                  :                          :
+| `-rack`                 | Name(s) of a rack to    |                          |
+:                         : filter by. Can be       :                          :
+:                         : specified multiple      :                          :
+:                         : times.                  :                          :
+| `-zone`                 | Name of the lab that    | Valid options: `atlanta, |
+:                         : the asset is in         : mtv96, unspecified,      :
+:                         :                         : chromeos7, atl97, iad97, :
+:                         :                         : fuchsia, chromeos2,      :
+:                         :                         : chromeos3, mtv97,        :
+:                         :                         : cros_googler_desk,       :
+:                         :                         : mtv1950_testing,         :
+:                         :                         : chromeos1, chromeos4,    :
+:                         :                         : chromeos6, chromeos5,    :
+:                         :                         : chromeos15`              :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+:                         :                         : instance                 :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+| `-verbose`              | log more details to     | For use in debugging     |
+:                         : output                  :                          :
+
+#### Decommissioning assets {#delete-asset}
+
+This command is meant to be used for decommissioning an asset. This is not meant
+for removing a host from swarming. Use `shivas delete dut` for that.
+Decommissioning an asset effectively removes it from our database. If you want
+to reuse the asset after decommissioning, you'll have to register it again.
+
+```
+shivas delete asset {assettag}
+```
+
+If the asset is associated with a machine, machine is deleted too.
+
+It is possible to use a barcode scanner to speed up the process to delete
+assets. Connect a barcode scanner to the computer and run
+
+```
+shivas delete asset -scan
+```
+
+Scan the asset tag barcode on the asset to delete it from UFS.
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-scan`                 | Barcode scanner support | Delete assets from UFS   |
+:                         :                         : by scanning barcode on   :
+:                         :                         : the assets               :
+| `-yes`                  | Skip confirmation       | Skip the 'are you sure'  |
+:                         : prompt. Defaults to     : prompt for non-scan      :
+:                         : true                    : based deletes            :
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+:                         :                         : instance                 :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+
+### Racks {#rack}
+
+Racks are meant to be the smallest unit of location tracked by UFS. The location
+data in UFS actually tracks finer details like `shelf` on the rack and
+`position` in the rack, but UFS does't enforce them.
+
+#### Registering racks {#add-rack}
+
+This needs to be done once per rack in its lifetime. It is not possible to add
+any asset to the rack without registering it first.
+
+```
+shivas add rack -name {rackname} -zone {labname}
+```
+
+Rack can be added using a json file. For example
+
+```
+cat rack.json
+{
+    "name": "cr82XXX",
+    "location": {
+        "rack": "cr82XXX",
+        "zone": "ZONE_CHROMEOS1"
+    },
+    "capacity_ru": 5,
+    "tags": ["dell", "8g"],
+    "chromeosRack": {}
+}
+shivas add rack -f rack.json
+```
+
+Racks can also be added using csv file
+
+```
+cat rack.csv
+name,zone,capacity_ru,desc,tags
+rack-2,chromeos2,12,"steel rack", "steel
+rack-3,chromeos2,13,"Ytterbium", "Nah, it's plastic"
+shivas add rack -f rack.csv
+```
+
+The following options are supported by the command
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-f`                    | json/csv file input     | Input a json or csv      |
+:                         :                         : file. Check `shivas add  :
+:                         :                         : rack -help` for format   :
+:                         :                         : of the file.             :
+| `-i`                    | input the rack details  | enable interactive mode  |
+:                         : interactively           : for input                :
+| `-name`                 | the name of the rack to | It's recommended to use  |
+:                         : add                     : standardized names Ex\:  :
+:                         :                         : `chromeos6-row6-rack4`.  :
+:                         :                         : Non standard names are   :
+:                         :                         : also acceptable          :
+| `-tags`                 | optional tags to index  | This is meant to be used |
+:                         : racks by                : for easier listing of a  :
+:                         :                         : group of racks. Ex\:     :
+:                         :                         : `-tags                   :
+:                         :                         : notarack,iphonerack`     :
+| `-zone`                 | Name of the lab that    | Valid options: `atlanta, |
+:                         : the asset is in         : mtv96, unspecified,      :
+:                         :                         : chromeos7, atl97, iad97, :
+:                         :                         : fuchsia, chromeos2,      :
+:                         :                         : chromeos3, mtv97,        :
+:                         :                         : cros_googler_desk,       :
+:                         :                         : mtv1950_testing, chromeos1, :
+:                         :                         : chromeos4, chromeos6,    :
+:                         :                         : chromeos5, chromeos15`   :
+| `-capacity_ru`          | optional size of the    | indicate the size of the |
+:                         : rack                    : rack in rack units (U).  :
+:                         :                         : This is not              :
+:                         :                         : verified/checked         :
+:                         :                         : anywhere currently, But  :
+:                         :                         : can be used to specify   :
+:                         :                         : relative size of racks.  :
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+:                         :                         : instance                 :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+| `-verbose`              | log more details to     | For use in debugging     |
+:                         : output                  :                          :
+
+#### Updating racks {#update-rack}
+
+It is possible to update a rack record using shivas
+
+```
+shivas update rack -name {rackname} -capacity {rack-capacity}
+```
+
+Updating a rack using JSON file is also supported.
+
+```
+cat rack.json
+{
+    "name": "cr82XXX",
+    "location": {
+        "rack": "cr82XXX",
+        "zone": "ZONE_CHROMEOS1"
+    },
+    "capacity_ru": 5,
+    "tags": ["dell", "8g"],
+    "chromeosRack": {}
+}
+shivas update rack -f rack.json
+```
+
+The following options are available with this operation
+
+| option                  | assigns                      | comment                      | {.sortable}
+| ----------------------- | ---------------------------- | ---------------------------- |
+| `-f`                    | json/csv file input          | Input a json or csv file.    |
+:                         :                              : Check `shivas update rack    :
+:                         :                              : -help` for format of the     :
+:                         :                              : file.                        :
+| `-name`                 | the name of the rack to      |                              |
+:                         : update                       :                              :
+| `-capacity_ru`          | indicate the size of the     | To clear this field set it   |
+:                         : rack in rack units (U)       : to -1                        :
+| `-bbnum`                | indicate the breadboard      | To clear this field set it   |
+:                         : number of the rack           : to -1                        :
+| `-tags`                 | optional tags to index racks | This is meant to be used for |
+:                         : by                           : easier listing of a group of :
+:                         :                              : racks. Ex\: `-tags           :
+:                         :                              : notarack,iphonerack`         :
+| `-zone`                 | Name of the lab that the     | Valid options: `atlanta,     |
+:                         : asset is in                  : mtv96, unspecified,          :
+:                         :                              : chromeos7, atl97, iad97,     :
+:                         :                              : fuchsia, chromeos2,          :
+:                         :                              : chromeos3, mtv97,            :
+:                         :                              : cros_googler_desk,           :
+:                         :                              : mtv1950_testing, chromeos1,  :
+:                         :                              : chromeos4, chromeos6,        :
+:                         :                              : chromeos5, chromeos15`       :
+| `-state`                | Update state of rack         | Updates the rack state.      |
+:                         :                              : Ex: `decommissioned`         :
+| `-dev`                  | Run in dev                   | For use in testing.          |
+:                         : environment                  : Runs shivas in dev           :
+:                         :                              : UFS instance                 :
+| `-namespace`            | Optional,                    | namespace where data         |
+:                         : Always set to                : resides. Users can           :
+:                         : `os`                         : also set os env              :
+:                         :                              : SHIVAS_NAMESPACE.            :
+:                         :                              : It's recommended             :
+:                         :                              : os env be set instead        :
+:                         :                              : of using this flag           :
+| `-verbose`              | log more                     | For use in debugging         |
+:                         : details to                   :                              :
+:                         : output                       :                              :
+| `-service-account-json` | Path to JSON                 | Need not use if              |
+:                         : file with                    : you're logged in.            :
+:                         : service account              : Use`shivas login` to         :
+:                         : credentials to               : login once instead.          :
+:                         : use                          :                              :
+
+#### Listing racks {#get-rack}
+
+Racks can be listed using the following command
+
+```
+shivas get rack {name} [...{name}]
+```
+
+The following options and filters are available with this operation
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-n`                    | number of items to get  | The service may return   |
+:                         :                         : fewer than this value in :
+:                         :                         : some cases               :
+| `-state`                | Name(s) of a state to   | Can be specified         |
+:                         : filter by               : multiple times. Valid    :
+:                         :                         : inputs                   :
+:                         :                         : `deployed_testing,       :
+:                         :                         : disabled, deploying,     :
+:                         :                         : ready, registered,       :
+:                         :                         : deployed_pre_serving,    :
+:                         :                         : needs_repair,            :
+:                         :                         : repair_failed, reserved, :
+:                         :                         : decommissioned, serving, :
+:                         :                         : needs_reset`             :
+| `-tag`                  | Name(s) of a tag to     | Can be specified         |
+:                         : filter by               : multiple times.          :
+| `-full`                 | log full output in      | Setting os env           |
+:                         : specified format, only  : SHIVAS_FULL_MODE         :
+:                         : works for GET           : achieves the same result :
+:                         : command(latency is      :                          :
+:                         : high)                   :                          :
+| `-noemit`               | specifies NOT to        | Set os env               |
+:                         : emit/print unpopulated  : SHIVAS_NO_JSON_EMIT to   :
+:                         : fields in json format   : achieve the same result  :
+| `-json`                 | print dut output in     |                          |
+:                         : json format             :                          :
+| `-keys`                 | prints only the keys in |                          |
+:                         : table format (without   :                          :
+:                         : title). `-keys -json`   :                          :
+:                         : prints the entire JSON  :                          :
+:                         : object, but only        :                          :
+:                         : name/id field will be   :                          :
+:                         : filled, other fields    :                          :
+:                         : will be empty. `-keys   :                          :
+:                         : -json -noemit` prints   :                          :
+:                         : JSON object with only   :                          :
+:                         : name/id field.          :                          :
+:                         : Operation will be       :                          :
+:                         : faster as only name/id  :                          :
+:                         : will be retrieved from  :                          :
+:                         : the service.            :                          :
+| `-zone`                 | Name(s) of a lab to     | Can be specified         |
+:                         : filter by               : multiple times. Valid    :
+:                         :                         : options\: `atlanta,      :
+:                         :                         : mtv96, unspecified,      :
+:                         :                         : chromeos7, atl97, iad97, :
+:                         :                         : fuchsia, chromeos2,      :
+:                         :                         : chromeos3, mtv97,        :
+:                         :                         : cros_googler_desk,       :
+:                         :                         : mtv1950_testing,         :
+:                         :                         : chromeos1, chromeos4,    :
+:                         :                         : chromeos6, chromeos5,    :
+:                         :                         : chromeos15`              :
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+:                         :                         : instance                 :
+| `-verbose`              | log more details to     | For use in debugging     |
+:                         : output                  :                          :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+
+#### Decommissioning a rack {#delete-rack}
+
+Racks can be removed using
+
+```
+shivas delete rack {rackname}
+```
+
+Note: This command fails if there are any assets/machines associated with the
+rack. Make sure everything is moved from the rack or deleted before deleting the
+rack.
+
+The following options are supported with this command
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+| `-verbose`              | display debugging info  | Prints more info for     |
+:                         :                         : debugging purposes       :
+
+### DUTs {#dut}
+
+DUTs require an underlying asset to be registered. Ensure that the
+[asset]{#asset} and [rack]{#rack} are registered before deploying a DUT. It
+fails to deploy otherwise.
+
+#### DUTs in Lab
+
+With satlab under development, there is a slight difference in DUTs that are
+deployed in the lab vs remote DUTs that might be added to UFS. If you are
+deploying DUTs in one of our labs. This means you also need a servo that is
+connected to a labstation in order to deploy a DUT.
+
+#### Other DUTs
+
+Most other DUTs are deployed with a Satlab device. These do not use a labstation
+but have a servo. The servod process is instead run on a docker container. The
+docker container name for servod process needs to be assigned for the deployment
+process to work
+
+#### Deploy task and repair
+
+DUTs are deployed, monitored and repaired by various tasks maintained by the
+autorepair team. These tasks are important as they ensure that the DUTs are
+available in swarming. [Registration]{#add-dut} and [Update]{#update-dut} run
+deploy tasks to ensure that the DUT is in required state. This is done
+automatically by shivas, however there are a few options that are available.
+
+#### Deploying a DUT {#add-dut}
+
+DUTs can be deployed using the following.
+
+```
+shivas add dut
+```
+
+DUT deployments are a two part process. The first part is adding the DUT to the
+UFS record and the second part is running deploy task in the DUT to prep it for
+swarming. This command does both of them and provides a nice summary of results
+at the end.
+
+Adding multiple DUTs in a single command is supported through use of `csv`
+files. Check `--help` for format and options available. However only servo, rpm
+and pool configs are supported in csv mode. For detailed configuration it's
+recommended to use the options in the command or a JSON file.
+
+Examples:
+
+Add a dut
+
+```
+shivas add dut -name chromeos6-row2-rack1-host99 -asset C120034 -servo chromeos6-row2-rack1-labstation:9987 -servo-serial C1234534255
+```
+
+Add a dut using json file
+
+```
+cat dut-1.json
+{
+        "name": "chromeos1-row1-rack11-host4",
+        "machineLsePrototype": "atl:standard",
+        "hostname": "chromeos1-row1-rack11-host4",
+        "chromeosMachineLse": {
+                "deviceLse": {
+                        "dut": {
+                                "hostname": "chromeos1-row1-rack11-host4",
+                                "peripherals": {
+                                        "servo": {
+                                                "servoHostname": "chromeos1-row1-rack11-labstation",
+                                                "servoPort": 9904
+                                        },
+                                        "rpm": {
+                                                "powerunitName": "chromeos1-row2-rack3-rpm",
+                                                "powerunitOutlet": ".A1"
+                                        }
+                                },
+                                "pools": [
+                                                "DUT_POOL_QUOTA"
+                                ]
+                        }
+                }
+        },
+        "machines": [
+                "1156928"
+        ],
+        "deploymentTicket": "crbug.com/123456",
+        "description": "Fixed and replaced"
+}
+shivas add dut -f dut-1.json
+```
+
+> NOTE: If you see "Device Config Not found" failure please:
+>
+> *   Create CL to add device config for new board/model:
+>     [example](https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/4102493)
+> *   CC
+>     [deputy](https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/fleet-infra-sw/oncall/current-oncall.md)
+>     to review
+> *   Attach your deployment buganizer bug (b/xxxx) to commit message
+> *   After the CL is merged, wait for up to 60 minutes (to make this CL take
+>     effect in prod) then re-deploy.
+
+Add multiple duts using csv file
+
+```
+cat duts-rack4.csv
+name,asset,servo_host,servo_port,servo_serial,servo_setup,rpm_host,rpm_outlet,pools
+dut-1,asset-1,servo-1,9998,ServoXdw,REGULAR,rpm-1,23,"CTS QUOTA"
+dut-2,asset-2,servo-2,9998,ServoYdw,,rpm-2,43,QUOTA
+dut-3,asset-3,chromeos6-row2-rack3-host4-servo,,,,,,,
+shivas add dut -f duts-rack4.csv
+```
+
+The following options are supported in the command.
+
+| option                        | assigns          | comment                   | {.sortable}
+| ----------------------------- | ---------------- | ------------------------- |
+| `-f`                          | 'json/csv file   | Input a json or csv file. |
+:                               : input'           : Check `shivas add dut     :
+:                               :                  : -help` for format of the  :
+:                               :                  : file.                     :
+| `-name`                       | Hostname of the  |                           |
+:                               : DUT              :                           :
+| `-asset`                      | asset tag of the | This is the asset tag on  |
+:                               : machine          : the device being added as :
+:                               :                  : a DUT                     :
+| `-antennaconnection`          | type of antenna  | Valid inputs `conductive, |
+:                               : connection in    : ota`. Set to `unknown`    :
+:                               : the test bed     :                           :
+| `-atrus`                      | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : atrus is present :                           :
+| `-audioboard`                 | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : audioboard is    :                           :
+:                               : present          :                           :
+| `-audiobox`                   | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : audiobox is      :                           :
+:                               : present          :                           :
+| `-audiocable`                 | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : audiocable is    :                           :
+:                               : present          :                           :
+| `-board`                      | update the board | Updates the board for the |
+:                               : of the           : asset/machine before      :
+:                               : underlying asset : creating the DUT          :
+| `-cables`                     | Record types of  | This can be one of        |
+:                               : cables connected : `hdmiaudio, invalid,      :
+:                               : to the DUT       : audiojack, usbaudio,      :
+:                               :                  : usbprinting`              :
+| `-camerabox`                  | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : camerabox is     :                           :
+:                               : present          :                           :
+| `-cameras`                    | type of camera   | This can be one of        |
+:                               :                  : `invalid, huddly,         :
+:                               :                  : ptzpro2`                  :
+| `-carrier`                    | string name of   | Provide without prefix    |
+:                               : the carrier      : `CARRIER_`                :
+| `-chameleons`                 | Specify type of  | This can be one of `hdmi, |
+:                               : chameleon device : invalid, dp, vga,         :
+:                               :                  : btblehid, bta2dpsink,     :
+:                               :                  : btpeer, bthid, dphdmi`    :
+| `-chaos`                      | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : chaos is present :                           :
+| `-desc`                       | optional         | Ex: `Top shelf            |
+:                               : description for  : pixelbooks`               :
+:                               : the machine      :                           :
+| `-facing`                     | camera details   | Valid options are `back`  |
+:                               :                  : and `front`. Set to       :
+:                               :                  : `unknown` by default      :
+| `-licenseid`                  | license id       | License id and type are   |
+:                               : associated with  : read in order. If you     :
+:                               : the device if    : have two licenses         :
+:                               : any              : `l_id-1` and `l_id-2` of  :
+:                               :                  : type `windows10pro` and   :
+:                               :                  : `msofficestd`             :
+:                               :                  : respectively. The input   :
+:                               :                  : for `-licensetype` needs  :
+:                               :                  : to be in the same order   :
+| `-licensetype`                | type of license  | Valid inputs are          |
+:                               :                  : `windows10pro,            :
+:                               :                  : msofficestd`              :
+| `-light`                      | Type of light    | Valid types are           |
+:                               : source available : `noled,led`               :
+:                               : on the device    :                           :
+| `-model`                      | update the model | Updates the model for the |
+:                               : for the          : asset/machine before      :
+:                               : underlying       : creating the DUT          :
+:                               : asset/machine    :                           :
+| `-pools`                      | pools assigned   |                           |
+:                               : to the DUT       :                           :
+| `-router`                     | type of the      | Valid type `80211ax`      |
+:                               : router connected :                           :
+:                               : to the DUT       :                           :
+| `-rpm`                        | Hostname of the  |                           |
+:                               : RPM assigned to  :                           :
+:                               : this DUT         :                           :
+| `-rpm-outlet`                 | Outlet in the    |                           |
+:                               : RPM DUT is       :                           :
+:                               : connected to     :                           :
+| `-servo`                      | servo hostname   | If port is not given then |
+:                               : and port written : UFS picks one for you     :
+:                               : as               :                           :
+:                               : hostname\:port   :                           :
+| `-servo-serial`               | serial number    | Cannot skip this unless   |
+:                               : for the servo    : it's a Servo V3 device.   :
+| `-servo-setup`                | servo setup type | Valid inputs are          |
+:                               :                  : `REGULAR, DUAL_V4,        :
+:                               :                  : INVALID`, `REGULAR` is    :
+:                               :                  : assigned by default if    :
+:                               :                  : unassigned                :
+| `-servod-docker`              | If servod is     | Required if servod is     |
+:                               : running on a     : running on a container    :
+:                               : docker           : (not a labstation)        :
+:                               : container, this  :                           :
+:                               : assigns the      :                           :
+:                               : container to     :                           :
+:                               : servo            :                           :
+| `-smartusbhub`                | Specify if the   |                           |
+:                               : smart USB hub is :                           :
+:                               : present          :                           :
+| `-state`                      | State of the DUT | Valid options are         |
+:                               :                  : `deployed_pre_serving,    :
+:                               :                  : needs_reset, reserved,    :
+:                               :                  : decommissioned, ready,    :
+:                               :                  : registered,               :
+:                               :                  : deployed_testing,         :
+:                               :                  : serving, needs_repair,    :
+:                               :                  : repair_failed, disabled,  :
+:                               :                  : deploying`. Avoid using   :
+:                               :                  : this if unsure            :
+| `-tags`                       | optional tags to | This is meant to be used  |
+:                               : index DUTs by    : for easier listing of a   :
+:                               :                  : group of duts. Ex\:       :
+:                               :                  : `-tags badbattery`        :
+| `-ticket`                     | Relevant         | the deployment ticket for |
+:                               : buganizer or     : this machine              :
+:                               : crbug            :                           :
+| `-touchmimo`                  | adding this flag |                           |
+:                               : will specify if  :                           :
+:                               : touchmimo is     :                           :
+:                               : present          :                           :
+| `-wificell`                   | specify if wifi  |                           |
+:                               : cell is present  :                           :
+| `-rack`                       | Rack that the    | If unspecified, then the  |
+:                               : device is in     : last known location of    :
+:                               :                  : the asset is used to      :
+:                               :                  : locate the device. It's a :
+:                               :                  : good practice to specify  :
+:                               :                  : this                      :
+| `-zone`                       | Name of the lab  | Valid options: `atlanta,  |
+:                               : that the asset   : mtv96, unspecified,       :
+:                               : is in            : chromeos7, atl97, iad97,  :
+:                               :                  : fuchsia, chromeos2,       :
+:                               :                  : chromeos3, mtv97,         :
+:                               :                  : cros_googler_desk,        :
+:                               :                  : mtv1950_testing,          :
+:                               :                  : chromeos1, chromeos4,     :
+:                               :                  : chromeos6, chromeos5,     :
+:                               :                  : chromeos15`               :
+| `-deploy-tags`                | tag the deploy   | The shivas tool includes  |
+:                               : task for easier  : `shivas\:<version>` and   :
+:                               : indexing/listing : `triggered_using\:shivas` :
+:                               : in swarming      : tags by default           :
+| `-deploy-timeout`             | execution        | This is set to 18000      |
+:                               : timeout for      : seconds by default        :
+:                               : deploy task in   :                           :
+:                               : seconds          :                           :
+| `-ignore-ufs`                 | skip updating    | If unsure, Don't use it   |
+:                               : UFS create a     :                           :
+:                               : deploy task      :                           :
+| `-namespace`                  | Optional, Always | namespace where data      |
+:                               : set to `os`      : resides. Users can also   :
+:                               :                  : set os env                :
+:                               :                  : SHIVAS_NAMESPACE. It's    :
+:                               :                  : recommended os env be set :
+:                               :                  : instead of using this     :
+:                               :                  : flag                      :
+| `-dev`                        | Run in dev       | For use in testing. Runs  |
+:                               : environment      : shivas in dev UFS         :
+| `-verbose`                    | log more details | For use in debugging      |
+:                               : to output        :                           :
+
+#### Search a deployment task
+
+All deploy tasks are swarming tasks with label "pool:ChromeOSSkylab".
+
+If you generally want to search all deploy tasks:
+
+*   Use label "task:Deploy":
+    [example link](https://chromeos-swarming.appspot.com/tasklist?c=name&c=created_ts&c=pending_time&c=duration&c=bot&c=pool-tag&c=state&d=desc&et=1576478433562&f=pool-tag%3AChromeOSSkylab&f=task-tag%3ADeploy&s=created_ts&st=1575268800000)
+
+If you want to search deploy tasks for a particular attempt:
+
+*   Use "admin_session:session_id":
+    [example link](https://chromeos-swarming.appspot.com/tasklist?c=name&c=created_ts&c=pending_time&c=duration&c=bot&c=pool-tag&c=state&d=desc&et=1663877230862&f=pool-tag%3AChromeOSSkylab&f=admin_session-tag%3A6ff6030c-b575-44d4-8425-aa6b761ff780&s=created_ts&st=1575268800000)
+
+#### Updating a DUT {#update-dut}
+
+DUTs can be updated once deployed. This command also runs in two stages, one is
+updating the DUT record and the other is running a deployment job in swarming to
+validate and prep the DUT. Shivas tries to determine automatically what sort of
+update to perform based on the scenario. A summary of both these tasks are
+displayed at the end of the command output.
+
+```
+shivas update dut
+```
+
+A JSON file can also be used to update the dut. For example consider the
+following JSON file
+
+```
+cat dut.json
+{
+        "name": "chromeos1-row1-rack11-host4",
+        "machineLsePrototype": "atl:standard",
+        "hostname": "chromeos1-row1-rack11-host4",
+        "chromeosMachineLse": {
+                "deviceLse": {
+                        "dut": {
+                                "hostname": "chromeos1-row1-rack11-host4",
+                                "peripherals": {
+                                        "servo": {
+                                                "servoHostname": "chromeos1-row1-rack11-labstation",
+                                                "servoPort": 9904,
+                                                "servoSerial": "C126246346"
+                                        },
+                                        "rpm": {
+                                                "powerunitName": "chromeos1-row2-rack3-rpm",
+                                                "powerunitOutlet": ".A1"
+                                        },
+                                        "chameleon": {
+                                                "chameleon_peripherals": [1],
+                                                "audioBoard": false,
+                                        },
+                                        "connectedCamera": [{
+                                                "cameraType": 1,
+                                        }],
+                                        "audio": {
+                                                "audioBox": false,
+                                                "atrus": false,
+                                                "audioCable": true,
+                                        },
+                                        "wifi": {
+                                                "wificell": true,
+                                                "antennaConn": 1,
+                                                "router": 1,
+                                        },
+                                        "touch": {
+                                                "mimo": false,
+                                        },
+                                        "carrier": "att",
+                                        "camerabox": false,
+                                        "chaos": false,
+                                        "cable": [{
+                                                "type": 1,
+                                        }],
+                                        "cameraboxInfo": {
+                                                "facing": 1,
+                                                "light": 1,
+                                        },
+                                        "smartUsbhub": false
+                                },
+                                "pools": [
+                                        "DUT_POOL_QUOTA"
+                                ]
+                        }
+                }
+        },
+        "machines": [
+                "1156928"
+        ],
+        "deploymentTicket": "crbug.com/123456",
+        "description": "Fixed and replaced",
+}
+```
+
+Can be used to update the dut by running
+
+```
+shivas update dut -f dut.json
+```
+
+A list of DUTs can be updated using csv file. CSV file updates only support
+updating asset, servo, rpm and pools. `-` can also be used to clear a field
+where available. Empty fields are skipped from updating. Consider the following
+csv file
+
+```
+cat duts.csv
+name,asset,servo_host,servo_port,servo_serial,servo_setup,rpm_host,rpm_outlet,pools
+dut-1,asset-1,servo-1,9998,servo-serial-1,DUAL_V4,rpm-1,22,QUOTA
+dut-2,,,9998,,,,,
+dut-3,asset-1,,,,,,,
+dut-4,,,,,,rpm-1,22,
+dut-6,,-,9998,servo-serial-1,DUAL_V4,,,
+dut-7,,,,,,-,,
+dut-8,asset-2,,,,,-,,
+dut-9,,,,,,-,,"QUOTA CQ"
+```
+
+These duts can be updated using shivas by running
+
+```
+shivas update dut -f duts.csv
+```
+
+The following options are supported in `shivas update dut`
+
+| option                  | assigns                | comment                   | {.sortable}
+| ----------------------- | ---------------------- | ------------------------- |
+| `-f`                    | 'json/csv file input'  | Input a json or csv file. |
+:                         :                        : Check `shivas update dut  :
+:                         :                        : -help` for format of the  :
+:                         :                        : file.                     :
+| `-name`                 | Hostname of the DUT    |                           |
+| `-asset`                | asset tag of the       | Assign a new device to    |
+:                         : machine                : the DUT. This can be used :
+:                         :                        : to swap the device        :
+:                         :                        : running as host.          :
+| `-antennaconnection`    | type of antenna        | Valid inputs `conductive, |
+:                         : connection in the test : ota`. Set to `unknown` to :
+:                         : bed                    : clear this field          :
+| `-atrus`                | adding this flag will  | Use `-atrus=false` to     |
+:                         : specify if atrus is    : unset the field           :
+:                         : present                :                           :
+| `-audioboard`           | adding this flag will  | Use `-audioboard=false`   |
+:                         : specify if audioboard  : to unset the field        :
+:                         : is present             :                           :
+| `-audiobox`             | adding this flag will  | Use `-audiobox=false` to  |
+:                         : specify if audiobox is : unset the field           :
+:                         : present                :                           :
+| `-audiocable`           | adding this flag will  | Use `-audiocable=false`   |
+:                         : specify if audiocable  : to unset the field        :
+:                         : is present             :                           :
+| `-cables`               | Record types of cables | This can be one of        |
+:                         : connected to the DUT   : `hdmiaudio, invalid,      :
+:                         :                        : audiojack, usbaudio,      :
+:                         :                        : usbprinting`. Setting     :
+:                         :                        : this to `-` will clear    :
+:                         :                        : all the cables currently  :
+:                         :                        : assigned                  :
+| `-camerabox`            | adding this flag will  | Use `-camerabox=false` to |
+:                         : specify if camerabox   : unset the field           :
+:                         : is present             :                           :
+| `-cameras`              | type of camera         | This can be one of        |
+:                         :                        : `huddly, ptzpro2`. Set to :
+:                         :                        : `invalid` to clear this   :
+:                         :                        : field                     :
+| `-carrier`              | string name of the     | Setting `-` as the        |
+:                         : carrier                : carrier clears this       :
+:                         :                        : field. Provide without    :
+:                         :                        : prefix `CARRIER_`.        :
+| `-chameleons`           | Specify type of        | This can be one of `hdmi, |
+:                         : chameleon device       : dp, vga, btblehid,        :
+:                         :                        : bta2dpsink, btpeer,       :
+:                         :                        : bthid, dphdmi`. Set to    :
+:                         :                        : `invalid` to clear the    :
+:                         :                        : field                     :
+| `-chaos`                | adding this flag will  | Use `-chaos=false` to     |
+:                         : specify if chaos is    : unset the field           :
+:                         : present                :                           :
+| `-desc`                 | optional description   | Ex: `Top shelf            |
+:                         : for the machine        : pixelbooks`. Setting it   :
+:                         :                        : to `-` clears this field  :
+| `-facing`               | camera details         | Valid options are `back`  |
+:                         :                        : and `front`. Set to       :
+:                         :                        : `unknown` to clear this   :
+:                         :                        : field.                    :
+| `-licenseid`            | license id associated  | License id and type are   |
+:                         : with the device if any : read in order. If you     :
+:                         :                        : have two licenses         :
+:                         :                        : `l_id-1` and `l_id-2` of  :
+:                         :                        : type `windows10pro` and   :
+:                         :                        : `msofficestd`             :
+:                         :                        : respectively. The input   :
+:                         :                        : for `-licensetype` needs  :
+:                         :                        : to be in the same order.  :
+:                         :                        : Set this to `-` to clear  :
+:                         :                        : all licenses on record.   :
+| `-licensetype`          | type of license        | Valid inputs are          |
+:                         :                        : `windows10pro,            :
+:                         :                        : msofficestd`              :
+| `-light`                | Type of light source   | Valid types are           |
+:                         : available on the       : `noled,led`. Set to       :
+:                         : device                 : `unknown` to cleat this   :
+:                         :                        : field                     :
+| `-pools`                | pools assigned to the  |                           |
+:                         : DUT                    :                           :
+| `-router`               | type of the router     | Valid type `80211ax`. Set |
+:                         : connected to the DUT   : to `unspecified` to clear :
+:                         :                        : this field.               :
+| `-rpm`                  | Hostname of the RPM    |                           |
+:                         : assigned to this DUT   :                           :
+| `-rpm-outlet`           | Outlet in the RPM DUT  |                           |
+:                         : is connected to        :                           :
+| `-servo`                | servo hostname and     | Set to `-` to             |
+:                         : port written as        : clear/delete servo from   :
+:                         : hostname\:port         : this DUT.                 :
+| `-servo-fw-channel`     | servo firmware channel | Valid inputs are `PREV,   |
+:                         :                        : DEV, ALPHA, STABLE`       :
+| `-servo-serial`         | serial number for the  | Cannot skip this if       |
+:                         : servo                  : updating servo and it's   :
+:                         :                        : not a Servo V3 device.    :
+| `-servo-setup`          | servo setup type       | Valid inputs are          |
+:                         :                        : `REGULAR, DUAL_V4,        :
+:                         :                        : INVALID`.                 :
+| `-servod-docker`        | name of the docker     | Only applicable for DUTs  |
+:                         : conatainer where       : where servod is running   :
+:                         : servod is running      : in a docker container     :
+:                         :                        : instead of labstation     :
+| `-smartusbhub`          | Specify if the smart   | Use `-smartusbhub=false`  |
+:                         : USB hub is present     : to clear the field.       :
+| `-tags`                 | append tags to         | Set to `-` to clear all   |
+:                         : existing tags          : tags from the record      :
+| `-ticket`               | Relevant buganizer or  | the deployment ticket for |
+:                         : crbug                  : this machine. Set to `-`  :
+:                         :                        : to clear this field       :
+| `-touchmimo`            | adding this flag will  | Use `-touchmimo=false` to |
+:                         : specify if touchmimo   : unset the field           :
+:                         : is present             :                           :
+| `-wificell`             | Specify if wifi cell   | Use `-wificell=false` to  |
+:                         : is present             : clear this field.         :
+| `-deploy-tags`          | tag the deploy task    | The shivas tool includes  |
+:                         : for easier             : `shivas\:<version>` and   :
+:                         : indexing/listing in    : `triggered_using\:shivas` :
+:                         : swarming               : tags by default           :
+| `-deploy-timeout`       | execution timeout for  | This is set to 18000      |
+:                         : deploy task in seconds : seconds by default        :
+| `-force-deploy`         | forces a deploy task   | If unsure don't use this  |
+:                         : for all the updates    : flag                      :
+| `-namespace`            | Optional, Always set   | namespace where data      |
+:                         : to `os`                : resides. Users can also   :
+:                         :                        : set os env                :
+:                         :                        : SHIVAS_NAMESPACE. It's    :
+:                         :                        : recommended os env be set :
+:                         :                        : instead of using this     :
+:                         :                        : flag                      :
+| `-dev`                  | Run in dev environment | For use in testing. Runs  |
+:                         :                        : shivas in dev UFS         :
+| `-verbose`              | log more details to    | For use in debugging      |
+:                         : output                 :                           :
+
+#### Listing DUTs {#get-dut}
+
+DUTs can be listed by name or specifying one of the various filters. This
+operation may take a long time to run depending on the result of the operation.
+List duts using
+
+```
+shivas get dut
+```
+
+This operation takes the following options
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-n`                    | number of items to get  | The service may return   |
+:                         :                         : fewer than this value in :
+:                         :                         : some cases               :
+| `-full`                 | log full output in      | Setting os env           |
+:                         : specified format, only  : SHIVAS_FULL_MODE         :
+:                         : works for GET           : achieves the same result :
+:                         : command(latency is      :                          :
+:                         : high)                   :                          :
+| `-tsv`                  | log output in tsv       |                          |
+:                         : format (without title)  :                          :
+| `-host-info-store`      | write host info store   |                          |
+:                         : to stdout               :                          :
+| `-json`                 | print dut output in     |                          |
+:                         : json format             :                          :
+| `-keys`                 | prints only the keys in |                          |
+:                         : table format (without   :                          :
+:                         : title). `-keys -json`   :                          :
+:                         : prints the entire JSON  :                          :
+:                         : object, but only        :                          :
+:                         : name/id field will be   :                          :
+:                         : filled, other fields    :                          :
+:                         : will be empty. `-keys   :                          :
+:                         : -json -noemit` prints   :                          :
+:                         : JSON object with only   :                          :
+:                         : name/id field.          :                          :
+:                         : Operation will be       :                          :
+:                         : faster as only name/id  :                          :
+:                         : will be retrieved from  :                          :
+:                         : the service.            :                          :
+| `-machine`              | Name(s) of a asset to   | Can be specified         |
+:                         : filter by               : multiple times           :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+| `-noemit`               | specifies NOT to        | Set os env               |
+:                         : emit/print unpopulated  : SHIVAS_NO_JSON_EMIT to   :
+:                         : fields in json format   : achieve the same result  :
+| `-pools`                | Name(s) of a pool to    | Can be specified         |
+:                         : filter by               : multiple times.          :
+| `-prototype`            | Name(s) of a host       | Can be specified         |
+:                         : prototype to filter by  : multiple times.          :
+| `-rack`                 | Name(s) of a rack to    | Can be specified         |
+:                         : filter by               : multiple times           :
+| `-rpm`                  | Name(s) of a rpm to     | Can be specified         |
+:                         : filter by               : multiple times.          :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+| `-servo`                | Name(s) of a servo:port | Can be specified         |
+:                         : to filter by            : multiple times.          :
+| `-servotype`            | Name(s) of a servo type | Can be specified         |
+:                         : to filter by            : multiple times.          :
+| `-state`                | Name(s) of a state to   | Can be specified         |
+:                         : filter by               : multiple times. Valid    :
+:                         :                         : inputs                   :
+:                         :                         : `deployed_testing,       :
+:                         :                         : disabled, deploying,     :
+:                         :                         : ready, registered,       :
+:                         :                         : deployed_pre_serving,    :
+:                         :                         : needs_repair,            :
+:                         :                         : repair_failed, reserved, :
+:                         :                         : decommissioned, serving, :
+:                         :                         : needs_reset`             :
+| `-switch`               | Name(s) of a switch to  | Can be specified         |
+:                         : filter by               : multiple times.          :
+| `-tag`                  | Name(s) of a tag to     | Can be specified         |
+:                         : filter by               : multiple times.          :
+| `-zone`                 | Name(s) of a lab to     | Can be specified         |
+:                         : filter by               : multiple times. Valid    :
+:                         :                         : options\: `atlanta,      :
+:                         :                         : mtv96, unspecified,      :
+:                         :                         : chromeos7, atl97, iad97, :
+:                         :                         : fuchsia, chromeos2,      :
+:                         :                         : chromeos3, mtv97,        :
+:                         :                         : cros_googler_desk,       :
+:                         :                         : mtv1950_testing,         :
+:                         :                         : chromeos1, chromeos4,    :
+:                         :                         : chromeos6, chromeos5,    :
+:                         :                         : chromeos15`              :
+| `-verbose`              | log more details to     | For use in debugging     |
+:                         : output                  :                          :
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+
+#### Decommissioning a DUT {#delete-dut}
+
+Decommissioning a DUT removes it from swarming. This operation doesn't remove
+the asset record, it only affects duts. Remove a DUT using
+
+```
+shivas delete dut {hostname} [...{hostname}]
+```
+
+The following options are supported for this operation
+
+| option                  | assigns                 | comment                  | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `-dev`                  | Run in dev environment  | For use in testing. Runs |
+:                         :                         : shivas in dev UFS        :
+| `-namespace`            | Optional, Always set to | namespace where data     |
+:                         : `os`                    : resides. Users can also  :
+:                         :                         : set os env               :
+:                         :                         : SHIVAS_NAMESPACE. It's   :
+:                         :                         : recommended os env be    :
+:                         :                         : set instead of using     :
+:                         :                         : this flag                :
+| `-service-account-json` | Path to JSON file with  | Need not use if you're   |
+:                         : service account         : logged in. Use`shivas    :
+:                         : credentials to use      : login` to login once     :
+:                         :                         : instead.                 :
+
+### Labstation {#labstation}
+
+Labstations provide host services for servo and are used for various other
+tasks. For adding a servo to a DUT a labstation needs to exist
+
+#### Deploy a Labstation {#add-labstation}
+
+Labstations can be deployed using
+
+```
+shivas add labstation -name {hostname} -asset {asset tag} -pool {labstation pool}
+```
+
+Deploying a labstation with rpm can be done using
+
+```
+shivas add labstation -name {hostname} -pool {labstation pool} -rpm {rpm host} -rpm-outlet {rpm outlet}
+```
+
+It's also possible to deploy a labstation using config in a JSON file. For
+example
+
+```
+cat labstation.json
+{
+        "name": "chromeos6-row10-rack22-labstation1",
+        "machineLsePrototype": "atl:labstation",
+        "chromeosMachineLse": {
+                "deviceLse": {
+                        "labstation": {
+                                "rpm": {
+                                        "powerunitName": "chromeos6-row9_10-rack22-rpm3",
+                                        "powerunitOutlet": "AA3"
+                                },
+                                "pools": [
+                                        "labstation_main"
+                                ]
+                        }
+                }
+        },
+        "tags": ["fizz_labstation", "chromeos6-row10"],
+        "zone": "ZONE_CHROMEOS6",
+        "deploymentTicket": "crbug.com/c/35007",
+        "description": "CrOS6-ro10-r22 labstation",
+}
+shivas add labstation -f labstation.json
+```
+
+Multiple labstations can be deployed using a csv file. For example
+
+```
+cat labstations.csv
+name,asset,rpm_host,rpm_outlet,pools
+labstation-1,asset-1,rpm-1,A2,labstation_main
+labstation-2,asset-2,rpm-2,A2,"labstation_main labstation_tryjob"
+labstation-3,asset-3,rpm-3,A2,labstation_main
+shivas add labstation labstations.csv
+```
+
+The following options are supported in this operation
+
+| option                  | assigns                | comment                   | {.sortable}
+| ----------------------- | ---------------------- | ------------------------- |
+| `-asset`                | asset tag of the       |                           |
+:                         : Labstation             :                           :
+| `-deploy-tags`          | Add tags to the deploy | `shivas:<version>` and    |
+:                         : task for this          : `triggered_using\:shivas` :
+:                         : labstation             : are included by default   :
+| `-deploy-timeout`       | execution timeout for  | Set to 18000 seconds by   |
+:                         : deploy task in seconds : default                   :
+| `-desc`                 | optional description   |                           |
+:                         : for the labstation     :                           :
+| `-dev`                  | Run in dev environment | For use in testing. Runs  |
+:                         :                        : shivas in dev UFS         :
+| `-f`                    | Path to a JSON or CSV  |                           |
+:                         : file containing        :                           :
+:                         : Labstation             :                           :
+:                         : specification          :                           :
+| `-name`                 | hostname of the        |                           |
+:                         : Labstation             :                           :
+| `-namespace`            | Optional, Always set   | namespace where data      |
+:                         : to `os`                : resides. Users can also   :
+:                         :                        : set os env                :
+:                         :                        : SHIVAS_NAMESPACE. It's    :
+:                         :                        : recommended os env be set :
+:                         :                        : instead of using this     :
+:                         :                        : flag                      :
+| `-pools`                | pools assigned to the  | 'labstation_main'         |
+:                         : Labstation             : assigned on no input      :
+| `-rpm`                  | hostname of the rpm    |                           |
+:                         : assigned to the        :                           :
+:                         : Labstation             :                           :
+| `-rpm-outlet`           | rpm outlet used for    |                           |
+:                         : the Labstation         :                           :
+| `-service-account-json` | Path to JSON file with | Need not use if you're    |
+:                         : service account        : logged in. Use`shivas     :
+:                         : credentials to use     : login` to login once      :
+:                         :                        : instead.                  :
+| `-tags`                 | add tags for the       | This can be used as an    |
+:                         : Labstation             : index for filtering       :
+| `-ticket`               | the deployment ticket  | relevant buganizer or     |
+:                         : for this machine       : crbug record              :
+| `-verbose`              | log more details to    | For use in debugging      |
+:                         : output                 :                           :
+
+#### Updating a Labstation {#update-labstation}
+
+Labstations can be updated using
+
+```
+shivas update labstation
+```
+
+Update rpm labstation is connected to
+
+```
+shivas update labstation -name {hostname} -rpm {rpm host} -outlet {rpm outlet}
+```
+
+Update labstation using a JSON file. This method overwrites any skipped fields
+to default value.
+
+```
+cat labstation.json
+{
+        "name": "chromeos6-row10-rack22-labstation1",
+        "machineLsePrototype": "atl:labstation",
+        "chromeosMachineLse": {
+                "deviceLse": {
+                        "labstation": {
+                                "rpm": {
+                                        "powerunitName": "chromeos6-row9_10-rack22-rpm3",
+                                        "powerunitOutlet": "AA3"
+                                },
+                                "pools": [
+                                        "labstation_main"
+                                ]
+                        }
+                }
+        },
+        "tags": ["fizz_labstation", "chromeos6-row10"],
+        "zone": "ZONE_CHROMEOS6",
+        "deploymentTicket": "crbug.com/c/35007",
+        "description": "CrOS6-ro10-r22 labstation",
+}
+shivas update labstation -f labstation.json
+```
+
+Update labstations using csv
+
+```
+cat labstations.csv
+name,asset,rpm_host,rpm_outlet,pools
+labstation-1,,rpm-1,A2,labstation_main
+labstation-2,asset-1,,,
+labstation-3,,,,"labstation_main labstation_tryjob"
+labstation-1,,-,,labstation_main
+labstation-2,asset-1,-,,
+shivas update labstation -f labstations.csv
+```
+
+The following options are supported with this operation
+
+| option                  | assigns                | comment                   | {.sortable}
+| ----------------------- | ---------------------- | ------------------------- |
+| `-asset`                | asset tag of the       | Swap the labstation with  |
+:                         : Labstation             : a different device.       :
+| `-deploy-tags`          | tag the deploy task    | The shivas tool includes  |
+:                         : for easier             : `shivas\:<version>` and   :
+:                         : indexing/listing in    : `triggered_using\:shivas` :
+:                         : swarming               : tags by default           :
+| `-deploy-timeout`       | execution timeout for  | Set to 18000 seconds by   |
+:                         : deploy task in seconds : default                   :
+| `-desc`                 | optional description   | Ex: `Fizz-labstation`.    |
+:                         : for the machine        : Setting it to `-` clears  :
+:                         :                        : this field                :
+| `-dev`                  | Run in dev environment | For use in testing. Runs  |
+:                         :                        : shivas in dev UFS         :
+| `-f`                    | Path to a JSON or CSV  |                           |
+:                         : file containing        :                           :
+:                         : Labstation             :                           :
+:                         : specification          :                           :
+| `-force-deploy`         | forces a redeploy task | If unsure, avoid using    |
+:                         :                        : this                      :
+| `-name`                 | hostname of the        |                           |
+:                         : Labstation             :                           :
+| `-namespace`            | Optional, Always set   | namespace where data      |
+:                         : to `os`                : resides. Users can also   :
+:                         :                        : set os env                :
+:                         :                        : SHIVAS_NAMESPACE. It's    :
+:                         :                        : recommended os env be set :
+:                         :                        : instead of using this     :
+:                         :                        : flag                      :
+| `-pools`                | pools assigned to the  |                           |
+:                         : DUT                    :                           :
+| `-rpm`                  | rpm assigned to the    | To clear this field and   |
+:                         : Labstation. Clearing   : set it to empty, assign   :
+:                         : this field will delete : '-'                       :
+:                         : rpm                    :                           :
+| `-rpm-outlet`           | rpm outlet used for    |                           |
+:                         : the Labstation         :                           :
+| `-service-account-json` | Path to JSON file with | Need not use if you're    |
+:                         : service account        : logged in. Use`shivas     :
+:                         : credentials to use     : login` to login once      :
+:                         :                        : instead.                  :
+| `-tags`                 | append tags to         | Set to `-` to clear all   |
+:                         : existing tags          : tags from the record      :
+| `-ticket`               | Relevant buganizer or  | the deployment ticket for |
+:                         : crbug                  : this machine. Set to `-`  :
+:                         :                        : to clear this field       :
+| `-verbose`              | log more details to    | For use in debugging      |
+:                         : output                 :                           :
+
+#### Listing and deleting labstations {#get-labstation}
+
+This can be achieved by `shivas get dut` and `shivas delete dut`. Refer to the
+manual for those commands.
+
+#### Update a DUT's asset tag without re-deploy task. {#rename}
+
+This is a work around until we have a single command.
+
+```
+./shivas rename asset -name {OLD_ASSET_TAG} -new-name {NEW_ASSET_TAG}
+```
+
+Follow these steps to update an asset tag of a DUT without redeploy.
+
+```
+OLD_ASSET_TAG: 8151d431-8baa-4cb4-8c74-26f3ec450290
+NEW_ASSET_TAG: C058190
+
+Step 1:
+RUN: export SHIVAS_NAMESPACE=os
+
+Step 2:
+RUN: ./shivas add asset -name {NEW_ASSET_TAG} -rack {OLD_RACK_NAME} -zone {OLD_ZONE} -model {OLD_MODEL} -board {OLD_BORAD} -type {dut/labstation}
+Egs: ./shivas add asset -name C058190 -rack chromeos15-row2-rack9 -zone chromeos15 -model samus -board samus -type dut
+Note: the rack name/zone/model/board should be same the as the OLD_ASSET.
+
+Step 3.
+RUN: ./shivas delete machine {NEW_ASSET_TAG}
+Egs: ./shivas delete machine C058190
+
+Step 4:
+RUN: ./shivas rename machine -name {OLD_ASSET_TAG} -new-name {NEW_ASSET_TAG}
+Egs: ./shivas rename machine -name 8151d431-8baa-4cb4-8c74-26f3ec450290 -new-name C058190
+```
+
+#### Substitute for skylab dut-list command
+
+Option 1: You can use the this dashboard to filter DUTs/Labstations by
+board/model/pool.
+https://data.corp.google.com/sites/chrome-fleet-dashboards/filter_cros_dut_info/
+
+Option 2: If you want to use CLI, you can follow these steps.
+
+```
+Step 1: Set the namespace as OS.
+export SHIVAS_NAMESPACE=os
+
+Step 2: Get all the DUTs/Labstations in a particular pool. Find the "machines" in the json output. This is the machine_id you will use in the next step.
+./shivas get dut -json -pools toolchain
+
+Step 3: Get all the machines for a given model/board(target). This will output all the machine_ids for a particular board(target)/model. Now you can do a subset match from step 2 and step 3 output.
+./shivas get machine -target coral -model eve -keys
+
+OR
+
+./shivas get machine -json {machine_id from Step 3}
+This will give you the board(buildTarget)/model info for the DUT/Labstation.
+```
+
+### Multi-Peripherals {#multi-peripherals}
+
+This section talks about commands related to managing multi-peripherals. These
+are peripherals that can have more than one of them connected to a single DUT.
+There is a sub-command to manage each kind of multi-peripherals. It can act on
+multiple peripherals attached to a single DUT at each invocation.
+
+*   Add: Adds specified peripherals to the DUT. If any of the peripherals
+    specified already exists on the DUT it throws an error.
+*   Delete: Deletes the list of peripherals from the DUT. If any of the
+    peripherals specified do not exist on the DUT it throws an error.
+*   Replace: Replaces the *entire* set of peripherals from the DUT.
+
+#### Audio Latency Toolkit
+
+Usage is specified as follows,
+
+```bash
+shivas add|delete peripheral-audio-latency-toolkit -dut {DUT name}
+# OR
+shivas add|delete peripheral-alt -dut {DUT name}
+```
+
+*   Add: adds the specified Audio Latency Toolkit to the DUT.
+*   Delete: deletes the Audio Latency Toolkit attached to the DUT.
+
+Examples:
+
+```bash
+shivas add peripheral-audio-latency-toolkit -dut {DUT name}
+shivas add peripheral-alt -dut {DUT name}
+shivas delete peripheral-audio-latency-toolkit -dut {DUT name}
+shivas delete peripheral-alt -dut {DUT name}
+```
+
+#### Bluetooth Peers
+
+Usage is specified as follows,
+
+```
+shivas add|replace|delete bluetooth-peers -dut {DUT name} -hostname {BTP hostname} [-hostname {BTP hostname}...]
+```
+
+Examples,
+
+```
+shivas add bluetooth-peers -dut {d} -hostname {h1} -hostname {h2}
+shivas delete bluetooth-peers -dut {d} -hostname {h2}
+shivas replace bluetooth-peers -dut {d} -hostname {h3} -hostname {h4} -hostname {h5}
+```
+
+#### Chameleon
+
+Usage is specified as follows,
+
+```
+shivas add|replace|delete chameleon -dut {DUT name} -hostname {chameleon hostname} -type {chameleon type1} -type {chameleon type2} -rpm {rpm hostname} -rpm-outlet {outlet number}
+```
+
+*   Add: adds specified chameleon to the DUT.
+*   Delete: deletes the specified chameleon in the DUT.
+*   Replace: replaces the existing with the specified chameleon, which
+    includes update existing chameleon's type or RPM information.
+
+Examples,
+
+```
+shivas add chameleon -dut {d} -hostname {h1} -type {t1} -audio-board
+shivas delete chameleon -dut {d} -hostname {h2}
+shivas replace chameleon -dut {d} -hostname {h1} -type {t1} -type {t2}  -rpm {rh1} -rpm-outlet {o1} -audio-board
+
+Add V2 chameleon with RPM info -
+shivas add chameleon -dut chromeos88-host1 -hostname chromeos88-host1-chameleon -type v2 -audio-board -rpm chromeoes88-rpm1 -rpm-outlet AA08
+
+Replace chameleon to v3 and hdmi type -
+shivas replace chameleon -dut chromeoes88-host1 -hostname chromeos88-host1-chameleon -type v3 -type hdmi -audio-board -rpm chromeos88-rpm1 -rpm-outlet AA08
+```
+
+#### Peripheral Wifi
+
+###### Use -wifi-feature, -router flag:
+
+```
+shivas add|replace|delete peripheral-wifi -dut {DUT name} -wifi-feature {wifi feature} -router {hostname:h1,build_target:b1,model:m1,feature:f1} [-router {hostanme:hn,...}...]
+```
+
+Examples:
+
+```
+shivas add peripheral-wifi -dut {d} -wifi-feature {f1} -wifi-feature {f2} -router {hostname:h1,build_target:b1,model:m1,feature:f2} -router {hostname:h2,build_target:b1,model:m1,feature:f3}
+shivas delete peripheral-wifi -dut {d} -router {hostanme:h1} -router {hostname:h2}
+shivas replace peripheral-wifi -dut {d} -wifi-feature {f3} -wifi-feature {f4}
+shivas replace peripheral-wifi -dut {d} -router {hostname:h3,build_target:b1}
+shivas replace peripheral-wifi -dut {d} -wifi-feature {f5} -wifi-feature {f6} -router {hostname:h6,build_target:b2}
+```
+
+###### Use wifi proto in json file
+
+https://source.corp.google.com/chromium_infra/go/src/infra/unifiedfleet/api/v1/models/chromeos/lab/peripherals.proto;l=106
+
+```
+shivas add peripheral-wifi -dut {d} -f {wifi_proto.json}
+shivas replace peripheral-wifi -dut {d} -f {wifi_proto.json}
+shivas delete peripheral-wifi -dut {d} -f {wifi_proto.json}
+
+wifi_proto.json
+{       "wifiRouters": [
+        {
+                "hostname": "h1",
+                "model": "gale",
+                "build_target": "gale",
+                "state": "WORKING"
+                },
+        {
+        "hostname": "h2",
+        "model": "gale",
+        "build_target": "gale",
+                "state": "WORKING"
+        }
+        ],
+        "features": ["ROUTER", "PCAP"]
+}
+```
+
+###### Use CSV file
+
+```
+shivas add peripheral-wifi -f {fpath.csv}
+shivas replace peripheral-wifi -f {fpath.csv}
+shivas delete peripheral-wifi -f {fpath.csv}
+```
+
+Example of CSV Format:
+
+Good Format:
+
+```
+dut,wifi_features,router,router,[routers,...]
+d1,f1;f2,hostname:h1;model:m1;feature:f1;feature:f2,hostname:h2
+d2,f2,,hostname:h3;model:m2
+```
+
+Bad Format:
+
+```
+dut,wifi_features,router,router
+d1,f1;f2,hostname:h1;model:m1;feature:f1;feature:f2,hostname:h2,(extra column),
+d2,f2,,hostname:h3;model:m2
+
+add: parsing CSV file error: record on line 2: wrong number of fields
+exit status 1
+```
+
+### Comparison to skylab
+
+Comparing various skylab commands to shivas alternatives in terms of
+functionality
+
+| skylab                  | shivas                  | comments                 | {.sortable}
+| ----------------------- | ----------------------- | ------------------------ |
+| `skylab dut-info`       | `shivas get dut`        | shivas get also allows   |
+:                         :                         : for filtering on certain :
+:                         :                         : fields. Can give         :
+:                         :                         : multiple duts as         :
+:                         :                         : argument                 :
+| `skylab dut-list`       | `shivas get dut`        | Running the shivas get   |
+:                         :                         : command without any      :
+:                         :                         : filters                  :
+| `skylab add-dut`        | `shivas add dut`        | Need to have the asset   |
+:                         :                         : registered in UFS using  :
+:                         :                         : `shivas add asset`       :
+| `skylab add-labstation` | `shivas add labstation` | Need to have the asset   |
+:                         :                         : registered in UFS using  :
+:                         :                         : `shivas add asset`       :
+| `skylab                 | No support              | Deprecated               |
+: validate-new-dut-json`  :                         :                          :
+| `skylab remove-duts`    | `shivas delete dut`     |                          |
+| `skylab update-dut`     | `shivas update dut`     |                          |
+| `skylab                 | `shivas update          |                          |
+: update-labstation`      : labstation`             :                          :
+| `skylab                 | `shivas update dut -f   | CSV input allows         |
+: batch-update-duts`      : duts.csv`               : updating multiple duts   :
+| `shivas audit-duts`     |                         |                          |
+| `shivas get-assets`     | `shivas get asset`      |                          |
+| `skylab repair/verify`  | `shivas repair-duts`    |                          |
+
+### FAQ
+
+1.  Why are there so many options for specifying location?
+
+    This is done mostly for convenience. Location data structure can store `lab,
+    aisle, row, rack, shelf, position` data. Most devices are currently located
+    using `lab, row, rack and position` data Ex: `chromeos1-row1-rack1-host1`.
+    Therefore there is support to input location as a string in a standard
+    format, or finer location assignment is available using each individual
+    option.
+
+2.  `Permission denied` issues when using shivas.
+
+    This can happen if you are not in the correct group for using shivas.
+    Contact us for resolution
+
+3.  Why is shivas missing feature `x`?
+
+    Please contact us. Either it was superseded by another feature or we missed
+    it
+
+4.  Why is my deployment failing with `x is missing`, `entity not found` etc?
+
+    UFS validates the dependencies before creating/updating/deleting anything.
+    It might be that you need to add/update/delete something else before running
+    this command. Check this manual and you might find the answer
+
+5.  Is there a shivas wrapper for support in `x` language or environment?
+
+    Shivas was meant to be used a user tool. As such we recommend against using
+    wrappers over it. If your language/environment supports calling GRPC then
+    you can directly use the UFS GRPC to do the job. If that is not possible
+    please contact us with your issue. We might know of some existing wrappers
+    that might be useful
+
+### Contact us
+
+Point of contacts for shivas and UFS are anushruth@ xixuan@
