@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cb5772_a0e6f991",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-07-11T17:45:10Z",
+      "side": 1,
+      "message": "Additionally, the feature should not land until the installations have been updated to support the option and the arguments have been finalized after verification w/ additional server side changes",
+      "revId": "98a9698f46f1871ced51289a7be1a66f4ba27072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cb6b7bd_86048120",
