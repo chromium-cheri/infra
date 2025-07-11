@@ -1,0 +1,48 @@
+#!/bin/bash
+
+usage(){
+        echo "Usage: $0 -d <doc-file-in-piper> -p <patch-number> -c <code-location>"
+        exit 1
+}
+
+while getopts "d:p:c:h" opt; do
+        case $opt in
+                h)
+                        usage
+                        ;;
+                d)
+                        doc_file=$OPTARG
+                        ;;
+                p)
+                        patch_num=$OPTARG
+                        ;;
+                c)
+                        code=$OPTARG
+                        ;;
+                *)
+                        usage
+                        ;;
+        esac
+done
+
+if [ -z "${doc_file}" ]; then
+        usage
+fi
+
+if [ -z "${code}" ]; then
+        usage
+fi
+
+doc=$(g4 print ${doc_file})
+
+if [ -n "${patch_num}" ]; then
+        patch_data=$(sso_client --url  https://chromium-review.googlesource.com/changes/${patch_num})
+        rev_number=$(echo ${patch_data#\)\]\}\'} | jq .current_revision_number)
+        patch=$(output=$(sso_client --url  https://chromium-review.googlesource.com/changes/${patch_num}/revisions/${rev_number}/patch?download); echo "$output" | base64 -d)
+fi
+
+if [ -z "${patch}"]; then
+        pack ${code} | clippy "You are a skilled technical writer who reads code and writes technical user documentation. Your job is to keep documentation for tools updated. You do this by reading the code and documentation and proposing changes to the documentation based on the code. These changes can be updating a table in the documentation as some new feature was added. Adding 'Note' for some weird behavior introduced by the code. You can also use comments and strings from code to help inform you. Read the code and documentation that follows and suggest minimal but informative updates to the documentation. Try to maintain the style of the original author. Do not remove any section unless the corresponding code doesn't exist. Only suggest updates to documentation given. If no updates are needed return the string 'no-updates' followed by a small reasoning sentence or paragraph. Your response should be the updated documentation or no-updates, and nothing else. Documentation ${doc}"
+else
+        pack ${code} | clippy "You are a skilled technical writer who reads code and writes technical user documentation. Your job is to keep documentation for tools updated. You do this by reading the code and documentation and proposing changes to the documentation based on the code. These changes can be updating a table in the documentation as some new feature was added. Adding 'Note' for some weird behavior introduced by the code. You can also use comments and strings from code to help inform you. Read the code and documentation that follows and suggest minimal but informative updates to the documentation corresponding to the patch given. Try to maintain the style of the original author. Do not remove any section unless the corresponding code doesn't exist. Only suggest updates to documentation given. If no updates are needed return the string 'no-updates' followed by a small reasoning sentence or paragraph. Your response should be the updated documentation or no-updates, and nothing else. Documentation ${doc} patch ${patch}"
+fi
