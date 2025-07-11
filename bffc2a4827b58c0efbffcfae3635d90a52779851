@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1464ff84_58d716ba",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-11T05:12:06Z",
+      "side": 1,
+      "message": "Ah, and the fact the integers are 64-bits is documented further below https://gn.googlesource.com/gn/+/main/docs/reference.md#types",
+      "parentUuid": "bcc3e984_6cee289d",
+      "range": {
+        "startLine": 103,
+        "startChar": 46,
+        "endLine": 103,
+        "endChar": 82
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ff573b_673385fb",
