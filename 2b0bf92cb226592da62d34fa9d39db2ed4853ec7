@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f7f811_84d984bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-11T23:42:52Z",
+      "side": 1,
+      "message": "This CL will change cros-test behavior to ask Tast not to do retry by default instead of retrying once. Please review. Thanks.",
+      "revId": "2b0bf92cb226592da62d34fa9d39db2ed4853ec7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
