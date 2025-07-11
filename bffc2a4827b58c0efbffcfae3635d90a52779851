@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81e92a69_fb228694",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-11T12:39:25Z",
+      "side": 1,
+      "message": "nit: the nest can be avoided.\n\n```suggestion\n\t\t\tif s \u003d\u003d \"-0\" {\n\t\t\t\treturn nil, parse.MakeErrFromParseNode(n, \"Negative zero doesn\u0027t make sense\", \"\")\n\t\t\t}\n\t\t\tif (strings.HasPrefix(s, \"0\") \u0026\u0026 len(s) \u003e 1) || strings.HasPrefix(s, \"-0\") {\n\t\t\t\treturn nil, parse.MakeErrFromParseNode(n, \"Leading zeros not allowed\", \"\")\n\t\t\t}\n```",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bd700aa_f2895b34",
         "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
         "patchSetId": 5
@@ -162,6 +185,29 @@
         "startChar": 2,
         "endLine": 22,
         "endChar": 14
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c216c5_465ba492",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-11T12:39:25Z",
+      "side": 1,
+      "message": "```suggestion\n\t\t},\n\t\t{\n\t\t\tname:    \"literal_string_empty\",\n\t\t\tnode:    \u0026parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, `\"\"`)},\n\t\t\tscope:   \u0026Scope{},\n\t\t\twant:    \u0026StringValue{value: \"\"},\n\t\t\twantErr: false,\n\t\t},\n```",
+      "range": {
+        "startLine": 88,
+        "startChar": 3,
+        "endLine": 88,
+        "endChar": 4
       },
       "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
