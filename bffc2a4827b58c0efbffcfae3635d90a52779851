@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc3e984_6cee289d",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-11T05:10:37Z",
+      "side": 1,
+      "message": "GN doc on integers: https://gn.googlesource.com/gn/+/main/docs/reference.md#integer-literals\n\nI guess it\u0027s not very specific but since it is documented and is existing behavior I\u0027m in favor of keeping the error as-is",
+      "parentUuid": "2bd700aa_f2895b34",
+      "range": {
+        "startLine": 103,
+        "startChar": 46,
+        "endLine": 103,
+        "endChar": 82
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ff573b_673385fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-11T05:06:12Z",
       "side": 1,
       "message": "Can we have specific error checker as well? Right now it\u0027s mostly inference, but we don\u0027t know what code specifically rejects them.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21006944_3a78b41e",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-11T05:10:37Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m starting to think I want to have tests for what error shows up. Would prefer to do this in a followup CL though.\n\nNormally I think testing for exact error message isn\u0027t really good but in this case part of my goal is to actually behave similarly to C++ GN where possible\n\nSo either add tests to bake those assumptions in\n\nOr drop that goal, and I prefer not dropping that goal unless it becomes really impractical",
+      "parentUuid": "d0ff573b_673385fb",
       "range": {
         "startLine": 22,
         "startChar": 2,
