@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd700aa_f2895b34",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-07-11T05:06:12Z",
+      "side": 1,
+      "message": "Do you think client would like to know a precise reason why this failed?",
+      "range": {
+        "startLine": 103,
+        "startChar": 46,
+        "endLine": 103,
+        "endChar": 82
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ff573b_673385fb",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-07-11T05:06:12Z",
+      "side": 1,
+      "message": "Can we have specific error checker as well? Right now it\u0027s mostly inference, but we don\u0027t know what code specifically rejects them.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
