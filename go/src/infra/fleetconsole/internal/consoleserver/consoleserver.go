@@ -13,6 +13,8 @@ import (
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/devicemanagerclient"
 	"go.chromium.org/infra/fleetconsole/internal/ufsclient"
+	"go.chromium.org/infra/libs/fleet/admintask"
+	"go.chromium.org/infra/libs/skylab/buildbucket"
 )
 
 // NewFleetConsoleFrontend creates a new fleet console frontend.
@@ -25,6 +27,12 @@ type FleetConsoleFrontend struct {
 	fleetconsolerpc.UnimplementedFleetConsoleServer
 
 	cloudProject        string
+	bbclient            buildbucket.Client
+	adminServiceAddress string
+	inventoryServiceAddress string
+	inventoryNamespace      string
+	cipdVersion            buildbucket.CIPDVersion
+
 	deviceManagerClient func(context.Context, bool) (*devicemanagerclient.Client, error)
 	ufsClient           func(context.Context, bool) (ufsclient.Client, error)
 }
@@ -48,7 +56,32 @@ func SetUFSClient(consoleFrontend *FleetConsoleFrontend, ufsClient func(context.
 	consoleFrontend.ufsClient = ufsClient
 }
 
-// SetCloudProject sets the cloud project
+// SetCloudProject sets the cloud project.
 func SetCloudProject(consoleFrontend *FleetConsoleFrontend, cloudProject string) {
 	consoleFrontend.cloudProject = cloudProject
+}
+
+// SetBBClient sets the buildbucket client.
+func setBBClient(consoleFrontend *FleetConsoleFrontend, bbclient buildbucket.Client) {
+	consoleFrontend.bbclient = bbclient
+}
+
+// SetAdminServiceAddress sets the admin service address.
+func SetAdminServiceAddress(consoleFrontend *FleetConsoleFrontend, adminServiceAddress string) {
+	consoleFrontend.adminServiceAddress = adminServiceAddress
+}
+
+// SetInventoryServiceAddress sets the inventory service address.
+func setInventoryServiceAddress(consoleFrontend *FleetConsoleFrontend, inventoryServiceAddress string) {
+	consoleFrontend.inventoryServiceAddress = inventoryServiceAddress
+}
+
+// SetInventoryNamespace sets the inventory namespace.
+func setInventoryNamespace(consoleFrontend *FleetConsoleFrontend, inventoryNamespace string) {
+	consoleFrontend.inventoryNamespace = inventoryNamespace
+}
+
+// SetCIPDVersion sets the CIPD version.
+func setCIPDVersion(consoleFrontend *FleetConsoleFrontend, cipdVersion buildbucket.CIPDVersion) {
+	consoleFrontend.cipdVersion = cipdVersion
 }
