@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb6b7bd_86048120",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/full_os_image_state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-07-11T17:44:11Z",
+      "side": 1,
+      "message": "This should be the last in the argument without a flag prefix",
+      "range": {
+        "startLine": 178,
+        "startChar": 44,
+        "endLine": 178,
+        "endChar": 62
+      },
+      "revId": "98a9698f46f1871ced51289a7be1a66f4ba27072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
