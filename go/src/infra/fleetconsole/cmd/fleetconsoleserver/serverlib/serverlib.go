@@ -97,6 +97,36 @@ func ServerMain(srv *server.Server) error {
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
 	consoleserver.SetUFSClient(consoleFrontend, GetUfsClient)
 
+	bbClient, err := GetBBClient(srv.Context)
+	if err != nil {
+		return errors.Annotate(err, "failed to get buildbucket client").Err()
+	}
+	consoleserver.SetBBClient(consoleFrontend, bbClient)
+
+	inventoryServiceAddress, err := GetInventoryServiceAddress(srv.Context, consoleFrontend.IsProdEnvironment())
+	if err != nil {
+		return errors.Annotate(err, "failed to get inventory service address").Err()
+	}
+	consoleserver.SetInventoryServiceAddress(consoleFrontend, inventoryServiceAddress)
+
+	adminServiceAddress, err := GetAdminServiceAddress(srv.Context)
+	if err != nil {
+		return errors.Annotate(err, "failed to get admin service address").Err()
+	}
+	consoleserver.SetAdminServiceAddress(consoleFrontend, adminServiceAddress)
+
+	inventoryNamespace, err := GetInventoryNamespace(srv.Context)
+	if err != nil {
+		return errors.Annotate(err, "failed to get inventory namespace").Err()
+	}
+	consoleserver.SetInventoryNamespace(consoleFrontend, inventoryNamespace)
+
+	cipdVersion, err := GetCIPDVersion(srv.Context)
+	if err != nil {
+		return errors.Annotate(err, "failed to get CIPD version").Err()
+	}
+	consoleserver.SetCIPDVersion(consoleFrontend, cipdVersion)
+
 	cron.RegisterHandler("ping-db", func(ctx context.Context) error {
 		_, err := consoleFrontend.PingDB(ctx, &fleetconsolerpc.PingDBRequest{})
 		return err
@@ -147,6 +177,18 @@ func ConfigureCORS(ctx context.Context, srv *server.Server) {
 	})
 }
 
+func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
+	if err != nil {
+		return nil, errors.Annotate(err, "setting up Buildbucket client transport").Err()
+	}
+
+	return buildbucket.NewClient(&prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: buildbucket.ProdHost,
+	}), nil
+}
+
 func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagerclient.Client, error) {
 	deviceManagerAddr := devicemanagerclient.DMDevURL
 	if isProd {
@@ -176,6 +218,18 @@ func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagercli
 		return nil, errors.Annotate(err, "configuring device manager client").Err()
 	}
 	return deviceManagerClient, nil
+}
+
+func GetInventoryServiceAddress(ctx context.Context, isProd bool) (string, error) {
+	ufsAddr := ufsclient.UfsDevURL
+	if isProd {
+		ufsAddr = ufsclient.UfsProdURL
+	}
+	if *flags.UfsAddr != "" {
+		res := strings.Split(*flags.UfsAddr, ":")
+		ufsAddr = res[0]
+	}
+	return ufsAddr, nil
 }
 
 func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
@@ -214,4 +268,29 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 
 	logging.Infof(ctx, "Initializing ufs client with address: %s:%d", ufsAddr, ufsPort)
 	return ufsClient, nil
+}
+
+// TODO: b/394429368 - Implement GetAdminServiceAddress to get the Admin Service address from flags or config.
+// GetAdminServiceAddress returns the Admin Service address.
+func GetAdminServiceAddress(ctx context.Context) (string, error) {
+	if *flags.AdminServiceAddr == "" {
+		return "", errors.Reason("admin service address flag is empty").Err()
+	}
+	return *flags.AdminServiceAddr, nil
+}
+
+// TODO: b/394429368 - Implement GetInventoryNamespace to get the Inventory Namespace from flags or config.
+// GetInventoryNamespace returns the Inventory Namespace.
+func GetInventoryNamespace(ctx context.Context) (string, error) {
+	if *flags.InventoryNamespace == "" {
+		return "", errors.Reason("inventory namespace flag is empty").Err()
+	}
+	return *flags.InventoryNamespace, nil
+}
+
+// TODO: b/394429368 - Implement GetCIPDVersion to get the CIPD Version from flags or config.
+// This might be a specific version string or derived from the build.
+// GetCIPDVersion returns the CIPD Version.
+func GetCIPDVersion(ctx context.Context) (buildbucket.CIPDVersion, error) {
+	return buildbucket.CIPDVersion(*flags.CIPDVersion), nil
 }
