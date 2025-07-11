@@ -733,6 +733,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ee947a_05713853",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-11T00:43:48Z",
+      "side": 1,
+      "message": "The related code has been removed. This comment is not valid anymore.",
+      "parentUuid": "ca99b155_14883294",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 93
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99d17842_fb31d0a1",
@@ -822,6 +846,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec04f96_a48f0eac",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-11T00:43:48Z",
+      "side": 1,
+      "message": "The related code has been removed in the new PS, so the comment is no more valid.",
+      "parentUuid": "715ff370_a299faf1",
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a75b7a_5610f139",
@@ -883,6 +925,30 @@
       "side": 1,
       "message": "yes, just it create more confusing in resolveNewState as this function does 2 tasks and name explain only for time check.",
       "parentUuid": "23f0b881_3e881647",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 2
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13537a89_af92f53a",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-11T00:43:48Z",
+      "side": 1,
+      "message": "Related code has been removed, so the comment is no more valid.",
+      "parentUuid": "f09f6a78_05749771",
       "range": {
         "startLine": 112,
         "startChar": 0,
