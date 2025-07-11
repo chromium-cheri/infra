@@ -194,7 +194,6 @@ func (cmd *ScheduleTasksCmd) extractDepsFromFilterStateKeeper(
 	default:
 		return fmt.Errorf("cmd %q specified invalid scheduler type %s", cmd.GetCommandType(), s)
 	}
-
 	cmd.ExecutionError = sk.ExecutionError
 	cmd.IsAlRun = sk.IsAlRun
 	return nil

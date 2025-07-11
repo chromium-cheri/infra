@@ -142,7 +142,12 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}
-		filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-env", cmd.Environment)
+		if filter.GetContainerInfo().GetContainer().GetName() == "cros-ddd-filter" {
+			filter.ContainerInfo.Container.Digest = "sha256:f9d69b909064a8b0b7d5a6cd137447466a4a59ed8433b493fd2c63f4ba3df372"
+			filter.ContainerInfo.Container.Tags = []string{"tom-test"}
+		} else {
+			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-env", cmd.Environment)
+		}
 		// Enable TF plugin in production for internal jobs when LUCI experimental flag is set.
 		if !cmd.IsPartnerRun {
 			addEnableTFPluginFlag(ctx, filter, cmd.Experiments)

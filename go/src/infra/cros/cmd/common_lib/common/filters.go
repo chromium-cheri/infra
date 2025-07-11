@@ -81,7 +81,7 @@ func MakeDefaultFilters(ctx context.Context, suiteReq *api.SuiteRequest, experim
 	} else {
 		hwFilter = LegacyHWContainerName
 	}
-
+	hwFilter = TtcpContainerName
 	filters := []string{}
 	if isPartner && !isAlRun {
 		filters = append(filters, PartnerStagingContainerName)

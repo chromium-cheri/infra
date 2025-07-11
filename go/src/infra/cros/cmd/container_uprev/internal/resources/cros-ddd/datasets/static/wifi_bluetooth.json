@@ -1208,6 +1208,18 @@
         }
     },
     "categories": {
+        "Wireless:WifiChipset": {
+            "name": "Wireless:WifiChipset",
+            "description": "Category with unique Wifi",
+            "combinatorial": {
+                "subcategories": [
+                    {
+                        "name": "HWID:wireless_field:distinct_values"
+                    }
+                ]
+            },
+            "reportCategory": "wirelessWifBtChipset"
+        },
         "Wireless:Wifi_Soc": {
             "name": "Wireless:Wifi_Soc",
             "description": "Category with unique Wifi SOCs",
