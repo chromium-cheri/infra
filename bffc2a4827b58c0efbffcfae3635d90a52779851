@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4ccef8b_a0416ecc",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-07-13T13:45:03Z",
+      "side": 1,
+      "message": "Come to think of it do we even need this check? -0 and -05 are not THAT much different. I think this check is superfluous and we can keep only Leading Zeroes error around.",
+      "parentUuid": "81e92a69_fb228694",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 4
+      },
+      "revId": "bffc2a4827b58c0efbffcfae3635d90a52779851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2bd700aa_f2895b34",
         "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
         "patchSetId": 5
