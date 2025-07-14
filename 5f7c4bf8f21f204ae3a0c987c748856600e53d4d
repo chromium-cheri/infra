@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9209a6_e679c05a",
+        "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T03:33:04Z",
+      "side": 1,
+      "message": "ErrUnknown is a syntax error that has not yet been classified into a kind. It\u0027s not meant to be a permanent type. Errors that are ErrUnknown should in the future be either replaced with an existing `ErrKind` or create a new `ErrKind`",
+      "parentUuid": "b189d126_2151455e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a718988_8ae31cdf",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-14T03:28:01Z",
       "side": 1,
       "message": "still concrete error type",
+      "range": {
+        "startLine": 130,
+        "startChar": 55,
+        "endLine": 130,
+        "endChar": 61
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed6ecec_8555c306",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T03:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a718988_8ae31cdf",
       "range": {
         "startLine": 130,
         "startChar": 55,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb062a0_92cddedf",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T03:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc915a85_f686a8fa",
+      "range": {
+        "startLine": 140,
+        "startChar": 73,
+        "endLine": 140,
+        "endChar": 79
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de1fdf9_ca722334",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98b98bd_6f19d51f",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T03:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de1fdf9_ca722334",
+      "range": {
+        "startLine": 268,
+        "startChar": 80,
+        "endLine": 268,
+        "endChar": 86
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73946da_feea2665",
@@ -106,6 +202,30 @@
       "writtenOn": "2025-07-14T03:28:01Z",
       "side": 1,
       "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix build/gong/gn/testutil` to fix this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b81ad8e_127bd989",
+        "filename": "go/src/infra/build/gong/gn/testutil/testutil.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T03:33:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73946da_feea2665",
       "range": {
         "startLine": 9,
         "startChar": 0,
