@@ -265,7 +265,7 @@ func (s *tokenizer) advanceToNextToken() {
 	}
 }
 
-func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) error {
+func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) *Error {
 	switch tokenType {
 	case TokenInteger:
 		s.advance()
@@ -277,7 +277,7 @@ func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) 
 			// or operator.
 			c := s.curChar()
 			if !s.isCurrentWhitespace() && !couldBeOperator(c) && !isScoperChar(c) && c != ',' {
-				return Error{
+				return &Error{
 					location: s.getCurrentLocation(),
 					ranges: []LocationRange{
 						{
@@ -286,6 +286,7 @@ func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) 
 						},
 					},
 					message: "This is not a valid number.",
+					kind:    ErrNotNumeric,
 				}
 			}
 		}
@@ -295,7 +296,7 @@ func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) 
 		s.advance() // Advance past initial "
 		for {
 			if s.atEnd() {
-				return Error{
+				return &Error{
 					location: location,
 					ranges: []LocationRange{
 						{
@@ -305,13 +306,14 @@ func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) 
 					},
 					message:  "Unterminated string literal.",
 					helpText: "Don't leave me hanging like this!",
+					kind:     ErrUnterminatedString,
 				}
 			}
 			if s.isCurrentStringTerminator(initial) {
 				s.advance() // Skip past last "
 				break
 			} else if s.isCurrentNewline() {
-				return Error{
+				return &Error{
 					location: location,
 					ranges: []LocationRange{
 						{
@@ -320,6 +322,7 @@ func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) 
 						},
 					},
 					message: "Newline in string constant.",
+					kind:    ErrNewlineInStringConstant,
 				}
 			}
 			s.advance()
@@ -355,10 +358,11 @@ func (s *tokenizer) advanceToEndOfToken(location Location, tokenType TokenType) 
 	case TokenInvalid:
 		fallthrough
 	default:
-		return Error{
+		return &Error{
 			location: location,
 			message:  "Everything is all messed up",
 			helpText: "Please insert system disk in drive A: and press any key.",
+			kind:     ErrUnknown,
 		}
 	}
 	return nil
@@ -429,7 +433,7 @@ func (s *tokenizer) getCurrentLocation() Location {
 	}
 }
 
-func (s *tokenizer) getErrorForInvalidToken(location Location) error {
+func (s *tokenizer) getErrorForInvalidToken(location Location) *Error {
 	help := "I have no idea what this is."
 	switch s.curChar() {
 	case ';':
@@ -446,10 +450,11 @@ func (s *tokenizer) getErrorForInvalidToken(location Location) error {
 			help = "Comments should start with # instead"
 		}
 	}
-	return Error{
+	return &Error{
 		location: location,
 		message:  "Invalid token.",
 		helpText: help,
+		kind:     ErrInvalidToken,
 	}
 }
 
