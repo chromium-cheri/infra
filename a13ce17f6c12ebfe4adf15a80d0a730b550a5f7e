@@ -67,6 +67,24 @@
       "message": "nits: do we want  also apply ip discovery here? and other functions which calls servod.",
       "revId": "a13ce17f6c12ebfe4adf15a80d0a730b550a5f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4628a242_26f880eb",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-14T20:45:07Z",
+      "side": 1,
+      "message": "Will do it in the next CL. I don\u0027t want too many changes in one single CL. Next one will come later today. Thanks for pointing it out.",
+      "parentUuid": "93fef147_880f17f8",
+      "revId": "a13ce17f6c12ebfe4adf15a80d0a730b550a5f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
