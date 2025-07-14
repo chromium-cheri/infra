@@ -69,6 +69,24 @@
       "message": "Compare doesn\u0027t cover these?",
       "revId": "0e52d689f3e907ac16e4ee17ce858efceccd46dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc841000_7a4689d6",
+        "filename": "go/src/infra/tools/result_adapter/cros_test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-07-14T16:42:09Z",
+      "side": 1,
+      "message": "Compare evaluates empty strings as less than any other string. Need to handle it here to push them to the end in case they appear, e.g. to get `brya | rex |` instead of `| brya | rex`",
+      "parentUuid": "055fe4be_ec79a6b9",
+      "revId": "0e52d689f3e907ac16e4ee17ce858efceccd46dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
