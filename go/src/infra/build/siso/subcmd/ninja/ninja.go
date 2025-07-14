@@ -157,12 +157,13 @@ type ninjaCmdRun struct {
 	buildPprof         string
 	// uploadBuildPprof bool
 
-	fsopt              *hashfs.Option
-	reopt              *reapi.Option
-	reExecEnable       bool
-	reCacheEnableRead  bool
-	reCacheEnableWrite bool
-	reproxyAddr        string
+	fsopt                      *hashfs.Option
+	reopt                      *reapi.Option
+	reExecEnable               bool
+	reCacheEnableRead          bool
+	reCacheEnableWrite         bool
+	reCacheEnableWriteStrategy string
+	reproxyAddr                string
 
 	artfsDir      string
 	artfsEndpoint string
@@ -1202,6 +1203,7 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.BoolVar(&c.reExecEnable, "re_exec_enable", true, "remote exec enable")
 	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
 	c.Flags.BoolVar(&c.reCacheEnableWrite, "re_cache_enable_write", false, "remote exec cache allow local trusted uploads")
+	c.Flags.StringVar(&c.reCacheEnableWriteStrategy, "re_cache_enable_write_strategy", "fallback", `strategy for re_cache_enable_write. "full": upload all local results. "fallback": upload only local executions that are caused by remote fallbacks.`)
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
 	c.reproxyAddr = os.Getenv("RBE_server_address")

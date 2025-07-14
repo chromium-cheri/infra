@@ -153,6 +153,13 @@ func (b *Builder) trustedLocalUpload(ctx context.Context, step *Step) error {
 	if b.reapiclient == nil || !b.reCacheEnableWrite || !step.cmd.Pure {
 		return nil
 	}
+
+	// Check trustedLocal upload modes
+	res, _ := step.cmd.RemoteFallbackResult()
+	if b.reCacheEnableWriteStrategy == "fallback" && res == nil {
+		return nil
+	}
+
 	// Action digests are lazily computed for local so they are not available at this point
 	cmd := step.cmd
 	result, _ := cmd.ActionResult()
