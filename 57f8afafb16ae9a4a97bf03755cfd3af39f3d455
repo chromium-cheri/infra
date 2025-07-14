@@ -33,6 +33,24 @@
       "message": "This is just a reminder, but the API of this function is a bit odd and it should return an error rather than nil if something went wrong.\n\nThat error should be forgiven (and both success and failure should be logged) in server main, at least until we have confidence that all of these clients will be created reliably in dev, prod, and locally.\n\nBut this isn\u0027t a like a huge thing and shouldn\u0027t block landing this. So it won\u0027t block landing this. But I don\u0027t want to forget, either. Thus the comment.",
       "revId": "57f8afafb16ae9a4a97bf03755cfd3af39f3d455",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49bc74a_70dd3f77",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-14T21:51:04Z",
+      "side": 1,
+      "message": "Self-acking to bypass the stupid no open comments rule.",
+      "parentUuid": "6aee20f0_d6d9d59c",
+      "revId": "57f8afafb16ae9a4a97bf03755cfd3af39f3d455",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
