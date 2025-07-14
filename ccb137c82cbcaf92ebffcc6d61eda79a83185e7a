@@ -56,6 +56,30 @@
       },
       "revId": "ccb137c82cbcaf92ebffcc6d61eda79a83185e7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8316b152_4e467376",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-14T23:03:33Z",
+      "side": 1,
+      "message": "This comment is 100% incorrect. The error is second.",
+      "parentUuid": "2cc1a726_f80c6e82",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 12
+      },
+      "revId": "ccb137c82cbcaf92ebffcc6d61eda79a83185e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
