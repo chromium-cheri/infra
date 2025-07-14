@@ -9,6 +9,7 @@ import (
 	"fmt"
 
 	"go.chromium.org/infra/build/gong/gn/parse"
+	"go.chromium.org/infra/build/gong/gn/syntax"
 )
 
 // ExecuteNode executes a given node in the AST.
@@ -43,6 +44,7 @@ func ExecuteNode(n parse.ParseNode, s *Scope) (Value, error) {
 			switch cur.(type) {
 			case *parse.ListNode, *parse.LiteralNode, *parse.UnaryOpNode, *parse.IdentifierNode, *parse.BlockNode:
 				return nil, parse.MakeErrFromParseNode(cur,
+					syntax.ErrUnknown,
 					"This statement has no effect.",
 					"Either delete it or do something with the result.")
 			}
@@ -85,5 +87,5 @@ func ExecuteNode(n parse.ParseNode, s *Scope) (Value, error) {
 		return nil, fmt.Errorf("don't know how to execute ConditionNode yet. got: %T(%v)", n, n)
 	}
 
-	return nil, parse.MakeErrFromParseNode(n, fmt.Sprintf("Unimplemented node found %T(%v)", n, n), "")
+	return nil, parse.MakeErrFromParseNode(n, syntax.ErrNotImplemented, fmt.Sprintf("Unimplemented node found %T(%v)", n, n), "")
 }

@@ -6,7 +6,6 @@ package parse
 
 import (
 	"bytes"
-	"errors"
 	"strings"
 	"testing"
 
@@ -14,6 +13,7 @@ import (
 	"github.com/google/go-cmp/cmp/cmpopts"
 
 	"go.chromium.org/infra/build/gong/gn/syntax"
+	"go.chromium.org/infra/build/gong/gn/testutil"
 )
 
 type mockInput struct {
@@ -337,8 +337,8 @@ func TestParse_Large(t *testing.T) {
 			}
 
 			var buf strings.Builder
-			err = RenderDump(&buf, parsed.Dump())
-			if err != nil {
+			renderErr := RenderDump(&buf, parsed.Dump())
+			if renderErr != nil {
 				t.Fatal(err)
 			}
 			if diff := cmp.Diff(tc.expected, buf.String()); diff != "" {
@@ -493,16 +493,11 @@ else {
 
 			_, err = Parse(tokens)
 
-			if err == nil {
-				t.Errorf("Parse(_) = nil, nil; want error")
-			}
-			var syntaxErr syntax.Error
-			if !errors.As(err, &syntaxErr) {
-				t.Errorf("Parse(_) = nil, %v; want syntax.Error", err)
-			}
-			if syntaxErr.Location().LineNumber() != tc.line || syntaxErr.Location().ColumnNumber() != tc.column {
+			se := testutil.SyntaxError(t, err, syntax.ErrUnknown, "Parse(_)")
+
+			if se.Location().LineNumber() != tc.line || se.Location().ColumnNumber() != tc.column {
 				t.Errorf("syntax.Error at line = %d, column = %d; want line = %d, column = %d",
-					syntaxErr.Location().LineNumber(), syntaxErr.Location().ColumnNumber(),
+					se.Location().LineNumber(), se.Location().ColumnNumber(),
 					tc.line, tc.column)
 			}
 		})
