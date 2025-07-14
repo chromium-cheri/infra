@@ -67,6 +67,7 @@ func TestGetAdminServiceAddress(t *testing.T) {
 	originalFlag := *flags.AdminServiceAddr
 	defer func() { *flags.AdminServiceAddr = originalFlag }()
 
+	// Test case 1: Flag is set.
 	expectedAddr := "fake-admin-service-host:1234"
 	flag.Set("admin-service-addr", expectedAddr)
 	addr, err := GetAdminServiceAddress(ctx)
@@ -76,6 +77,17 @@ func TestGetAdminServiceAddress(t *testing.T) {
 	if addr != expectedAddr {
 		t.Errorf("GetAdminServiceAddress returned %q, expected %q", addr, expectedAddr)
 	}
+
+	// Test case 2: Flag is not set (empty string).
+	flag.Set("admin-service-addr", "")
+	addr, err = GetAdminServiceAddress(ctx)
+	if err == nil {
+		t.Error("GetAdminServiceAddress did not return an error when flag was not set")
+	}
+	if addr != "" {
+		t.Errorf("GetAdminServiceAddress returned %q, expected empty string on error", addr)
+	}
+
 }
 
 func TestGetInventoryServiceAddress(t *testing.T) {
@@ -157,6 +169,7 @@ func TestGetInventoryNamespace(t *testing.T) {
 	originalFlag := *flags.InventoryNamespace
 	defer func() { *flags.InventoryNamespace = originalFlag }()
 
+	// Test case 1: Flag is set.
 	expectedNamespace := "test-namespace"
 	flag.Set("inventory-namespace", expectedNamespace)
 	namespace, err := GetInventoryNamespace(ctx)
@@ -165,6 +178,16 @@ func TestGetInventoryNamespace(t *testing.T) {
 	}
 	if namespace != expectedNamespace {
 		t.Errorf("GetInventoryNamespace returned %q, expected %q", namespace, expectedNamespace)
+	}
+
+	// Test case 2: Flag is not set (empty string).
+	flag.Set("inventory-namespace", "")
+	namespace, err = GetInventoryNamespace(ctx)
+	if err == nil {
+		t.Error("GetInventoryNamespace did not return an error when flag was not set")
+	}
+	if namespace != "" {
+		t.Errorf("GetInventoryNamespace returned %q, expected empty string on error", namespace)
 	}
 }
 
