@@ -16,6 +16,109 @@
       "message": "I commented out test cases on lines 81 and 185 since I originally was throwing an error if field was unset but I took out the errors to change it to logging so it doesn\u0027t break anything. I will change serverlib back to throwing err and uncomment the test cases once we verify dev doesn\u0027t break. Please let me know if there\u0027s a better approach!",
       "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429d9937_bfacbf68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-14T16:09:39Z",
+      "side": 1,
+      "message": "LGTM with some nits to resolve before submitting.",
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c72480_2ec93d66",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-14T16:09:39Z",
+      "side": 1,
+      "message": "Nit: I think it may be good to clarify in this comment that this is the admin service for managing fleet admin tasks in general. Otherwise, since the Fleet Console is a very generic tool, people might get confused and think it\u0027s like an admin service for the Fleet Console itself or something else.",
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b332fa11_4e035201",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-14T16:09:39Z",
+      "side": 1,
+      "message": "Nit: this comment doesn\u0027t seem quite right to me because \"os\" isn\u0027t inherently a production namespace - It\u0027s just the namespace for getting OS devices, which could exist in either prod or dev.",
+      "range": {
+        "startLine": 19,
+        "startChar": 66,
+        "endLine": 19,
+        "endChar": 133
+      },
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0364a48c_a3e68d7b",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-14T16:09:39Z",
+      "side": 1,
+      "message": "Nit: It\u0027s usually a best practice to not commit commented out code because commented out code tends to get out of date.\n\nSee: go/comments#comment_out",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4e9c3f4_16bafad1",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-14T16:09:39Z",
+      "side": 1,
+      "message": "Nit: Suggest deleting commented out code, similar to above.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
