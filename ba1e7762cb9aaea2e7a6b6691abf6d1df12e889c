@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "442d302b_9d4e6189",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T15:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2aff09_426188b5",
+      "revId": "ba1e7762cb9aaea2e7a6b6691abf6d1df12e889c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80641118_a80e1d64",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-12T00:16:03Z",
       "side": 1,
       "message": "Same.\n\n`//t.Parallel() -- manipulates global flag state` is the standard way of explaining why a test can\u0027t be parallel, comment out the line that would make it parallel and explain the reason.",
+      "revId": "ba1e7762cb9aaea2e7a6b6691abf6d1df12e889c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96fe51a8_61fb3802",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T15:58:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80641118_a80e1d64",
       "revId": "ba1e7762cb9aaea2e7a6b6691abf6d1df12e889c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
