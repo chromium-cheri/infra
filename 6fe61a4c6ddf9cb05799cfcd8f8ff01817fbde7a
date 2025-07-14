@@ -151,6 +151,24 @@
       "parentUuid": "049daa13_d00a97a3",
       "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fb0394_3234ca46",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-14T06:48:26Z",
+      "side": 1,
+      "message": "+1 to reset before returning it.",
+      "parentUuid": "049daa13_d00a97a3",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
