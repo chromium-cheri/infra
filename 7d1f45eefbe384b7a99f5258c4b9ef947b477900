@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdce6f4_19f2fd3f",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T20:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51c72480_2ec93d66",
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b332fa11_4e035201",
@@ -65,6 +83,30 @@
       "writtenOn": "2025-07-14T16:09:39Z",
       "side": 1,
       "message": "Nit: this comment doesn\u0027t seem quite right to me because \"os\" isn\u0027t inherently a production namespace - It\u0027s just the namespace for getting OS devices, which could exist in either prod or dev.",
+      "range": {
+        "startLine": 19,
+        "startChar": 66,
+        "endLine": 19,
+        "endChar": 133
+      },
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3640a4d4_84a2885a",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/flags/flags.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T20:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b332fa11_4e035201",
       "range": {
         "startLine": 19,
         "startChar": 66,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3380abda_eafc950c",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T20:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0364a48c_a3e68d7b",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 5
+      },
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4e9c3f4_16bafad1",
@@ -111,6 +177,30 @@
       "writtenOn": "2025-07-14T16:09:39Z",
       "side": 1,
       "message": "Nit: Suggest deleting commented out code, similar to above.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "7d1f45eefbe384b7a99f5258c4b9ef947b477900",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b24a406_4b9bf9db",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T20:25:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e9c3f4_16bafad1",
       "range": {
         "startLine": 185,
         "startChar": 0,
