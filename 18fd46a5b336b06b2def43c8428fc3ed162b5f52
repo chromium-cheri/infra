@@ -16,6 +16,155 @@
       "message": "The CL is ready for a new round of review.",
       "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108cab1b_efe399e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "thanks for addressing comments.",
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71630518_be4c4255",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "nits: i think that will never return true as for each usr we always reset pending-requests so no chance to have 2 users in that list.",
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcbd1a4_77a38b1d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "please add state try to set State_STATE_REGISTERED.",
+      "range": {
+        "startLine": 109,
+        "startChar": 34,
+        "endLine": 109,
+        "endChar": 39
+      },
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364a9fb2_27508301",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "please add context, my understanding is that service can update as user state is lower priority.",
+      "range": {
+        "startLine": 116,
+        "startChar": 7,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7ed3d3_3a70062d",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "please add reason to keep context for readers. my understanding the change is blocked due to user state is higher priority.",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 52
+      },
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d2cc2e_73af976c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "is it duplicate with previous test case?",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 74
+      },
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4091f2_cee7c699",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T18:16:35Z",
+      "side": 1,
+      "message": "nits: miss match with test case.",
+      "range": {
+        "startLine": 153,
+        "startChar": 11,
+        "endLine": 153,
+        "endChar": 18
+      },
+      "revId": "18fd46a5b336b06b2def43c8428fc3ed162b5f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
