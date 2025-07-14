@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "943fb29a_5d8a53ca",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T20:25:53Z",
+      "side": 1,
+      "message": "If your concern is thread-safe, I don\u0027t think moving it to the request level can resolve it, as the race conditions still exist that we get a request while reloading the config.\n\nGemini suggested me to use sync.RWMutex which has very high performance for reading heavy cases. \"The cost of acquiring a read lock in this case is extremely low, making read operations nearly as fast as an unguarded access.\"",
+      "parentUuid": "0209872f_2a67a002",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44f4d613_f2d4bad8",
         "filename": "go/src/infra/unifiedfleet/app/controller/state_priority_test.go",
         "patchSetId": 4
