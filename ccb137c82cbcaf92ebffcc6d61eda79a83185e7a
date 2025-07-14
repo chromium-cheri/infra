@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4601f9_e4306804",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-14T22:57:56Z",
+      "side": 1,
+      "message": "For context, the current way that initializing the buildbucket client and other clients work is pretty forgiving.\n\nWe just log. On both success and failure.\n\nI think we should be stricter and crash at startup if initializing any of the clients fails, but I would just like to double check that this change isn\u0027t going to break anyone\u0027s workflow when running locally.",
+      "revId": "ccb137c82cbcaf92ebffcc6d61eda79a83185e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc1a726_f80c6e82",
