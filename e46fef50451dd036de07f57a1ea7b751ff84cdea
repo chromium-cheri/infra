@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86144e55_3d79dd7e",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T04:31:49Z",
+      "side": 1,
+      "message": "Sorry, I meant to say that if you\u0027re expecting it to not be a syntax.Error, don\u0027t use this, because NotSyntaxError isn\u0027t checked.",
+      "parentUuid": "dc6f9a5a_d95eb39f",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "e46fef50451dd036de07f57a1ea7b751ff84cdea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668ebfbf_913401a0",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "In general I\u0027m of the mind that for testing DRY is more of an anti-pattern and it\u0027s preferred to have things like the actual assert be in the body of the test, with helpers hiding away only things like repetitive setup: go/unit-testing-practices?polyglot\u003dgo#assertions (Or in this case the unfortunate typecast that has to be done)\n\nI see there\u0027s already an `IsErrKind`, so I think this util might not be necessary",
       "parentUuid": "62f11eb7_8dce9d10",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "e46fef50451dd036de07f57a1ea7b751ff84cdea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3818676a_8c98be17",
+        "filename": "go/src/infra/build/gong/gn/testutil/testutil.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T04:31:49Z",
+      "side": 1,
+      "message": "I strongly dislike the API for `IsErrKind` being used in tests.\n\nTaking your thoughts into account, I\u0027ve created an API `AsErrKind` that doesn\u0027t hide the asserts away, forces you to check the error kind, and strongly encourages you to put the error kind in the error message",
+      "parentUuid": "bccbe735_e1a85392",
       "range": {
         "startLine": 16,
         "startChar": 0,
