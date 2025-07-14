@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92f6a24c_9c0839cc",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T06:44:40Z",
+      "side": 1,
+      "message": "The code seems to be made much more complex by the wrapper type. Any reason we can\u0027t just do the following:\n\n```suggestion\n\t\treturn make([][]byte, 0, 256)\n```",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a0c60e6_259237e6",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T06:44:40Z",
+      "side": 1,
+      "message": "```suggestion\n\ts :\u003d evalLookupStackPool.Get().([][]byte)\n```",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "00a84d59_b2f44eaa",
         "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
         "patchSetId": 3
@@ -44,6 +78,23 @@
         "endLine": 112,
         "endChar": 22
       },
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049daa13_d00a97a3",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T06:44:40Z",
+      "side": 1,
+      "message": "```suggestion\nevalLookupStackPool.Put(s[:0])\n```",
       "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
