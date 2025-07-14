@@ -33,6 +33,24 @@
       "message": "please address all comments or specify what is expectation from reviews at this moment.\n\nnot sure if the changes are ready for review or there is a question in the comments.",
       "revId": "4a2f03c2a6d436a89e82b25a95f310f9fe8d98ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2160031_2b96b4ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T17:26:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c2cc6d_f0ec9659",
+      "revId": "4a2f03c2a6d436a89e82b25a95f310f9fe8d98ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
