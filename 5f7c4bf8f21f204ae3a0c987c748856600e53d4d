@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b189d126_2151455e",
+        "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T03:28:01Z",
+      "side": 1,
+      "message": "There\u0027s a lot of errors in this CL classified as ErrUnknown where there already is another possible meaning like \"syntax error\", what\u0027s the idea for this error type?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a718988_8ae31cdf",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T03:28:01Z",
+      "side": 1,
+      "message": "still concrete error type",
+      "range": {
+        "startLine": 130,
+        "startChar": 55,
+        "endLine": 130,
+        "endChar": 61
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc915a85_f686a8fa",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T03:28:01Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 140,
+        "startChar": 73,
+        "endLine": 140,
+        "endChar": 79
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de1fdf9_ca722334",
+        "filename": "go/src/infra/build/gong/gn/syntax/tokenizer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T03:28:01Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 268,
+        "startChar": 80,
+        "endLine": 268,
+        "endChar": 86
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73946da_feea2665",
+        "filename": "go/src/infra/build/gong/gn/testutil/testutil.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T03:28:01Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by golangci-lint: \n\nAnalyzer Description: golangci-lint Go linter\nOwner: chops-source-team@google.com\n\n\nImport order is not sorted or file is not proerly formatted.\nRun `golangci-lint run --fix build/gong/gn/testutil` to fix this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 0
+      },
+      "revId": "5f7c4bf8f21f204ae3a0c987c748856600e53d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
