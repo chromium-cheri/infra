@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da2dedcc_f987624d",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-14T23:01:14Z",
+      "side": 1,
+      "message": "I started a conversation with Greg discussing the method of setting fields in lines 96-99 (which existed before I made any changes) vs that of lines 101-129 (which I wrote).\n\nThe TLDR of the Convo is \n- lines 96-99 are currently passing a helper function (ex-GetUfsClient) to consoleserver setter (SetUFSClient)\n- if the helper function doesn\u0027t succeed, a null client might just get passed in the setter, and the Server main function continues\n- my implementation (lines 101-129) will check the output of the helper function and throw an error + exit out of ServerMain if the helper function fails\n\nthe main Convo is tradeoffs between throwing an error when a client fails to initiate or continuing. Greg said he wants to look into this more since the decision might affect other people\u0027s workflow so I will work on other parts of my project in the mean time",
+      "revId": "ccb137c82cbcaf92ebffcc6d61eda79a83185e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cc1a726_f80c6e82",
         "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
         "patchSetId": 1
