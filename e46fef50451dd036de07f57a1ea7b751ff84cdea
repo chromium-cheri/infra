@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc6f9a5a_d95eb39f",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T04:11:23Z",
+      "side": 1,
+      "message": "\"Returns false if not a syntax.Error\"?\n\nThis function will definitely be fed non syntax errors even if unintentionally",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 56
+      },
+      "revId": "e46fef50451dd036de07f57a1ea7b751ff84cdea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "668ebfbf_913401a0",
         "filename": "go/src/infra/build/gong/gn/testutil/testutil.go",
         "patchSetId": 10
@@ -61,6 +84,30 @@
       "writtenOn": "2025-07-14T04:01:36Z",
       "side": 1,
       "message": "Oh yeah, and the other reason was that if you do %v on the error it doesn\u0027t output the error kind, which makes it much harder to debug.",
+      "parentUuid": "62f11eb7_8dce9d10",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 57
+      },
+      "revId": "e46fef50451dd036de07f57a1ea7b751ff84cdea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccbe735_e1a85392",
+        "filename": "go/src/infra/build/gong/gn/testutil/testutil.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T04:11:23Z",
+      "side": 1,
+      "message": "In general I\u0027m of the mind that for testing DRY is more of an anti-pattern and it\u0027s preferred to have things like the actual assert be in the body of the test, with helpers hiding away only things like repetitive setup: go/unit-testing-practices?polyglot\u003dgo#assertions (Or in this case the unfortunate typecast that has to be done)\n\nI see there\u0027s already an `IsErrKind`, so I think this util might not be necessary",
       "parentUuid": "62f11eb7_8dce9d10",
       "range": {
         "startLine": 16,
