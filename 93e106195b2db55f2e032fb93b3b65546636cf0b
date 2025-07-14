@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5a7567_5d863551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-14T23:15:13Z",
+      "side": 1,
+      "message": "This CL let user to override the -retries flag of Tast. Please review. Thanks.",
+      "revId": "93e106195b2db55f2e032fb93b3b65546636cf0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
