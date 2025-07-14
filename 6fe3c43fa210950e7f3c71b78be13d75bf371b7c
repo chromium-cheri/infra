@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2a0e98_a4ed0e53",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-07-14T22:27:19Z",
+      "side": 1,
+      "message": "This seems not correct, or at least need to be refactored. \n\nThis function is only to update nwOpt. If the state needs to be updated, the state should already be updated in controller.UpdateMachineLSE(). The only thing to change in this function, is probably that if machinelse.ResourceState is not UNSPECIFIED, don\u0027t change it to State_STATE_DEPLOYING. But we shouldn\u0027t update state in this function.",
+      "range": {
+        "startLine": 1442,
+        "startChar": 47,
+        "endLine": 1442,
+        "endChar": 78
+      },
+      "revId": "6fe3c43fa210950e7f3c71b78be13d75bf371b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
