@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "681fecb4_f57d95d1",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-14T06:47:42Z",
+      "side": 1,
+      "message": "lint claims if we don\u0027t use pointer for sync.Pool",
+      "parentUuid": "92f6a24c_9c0839cc",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0c60e6_259237e6",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-14T06:44:40Z",
       "side": 1,
       "message": "```suggestion\n\ts :\u003d evalLookupStackPool.Get().([][]byte)\n```",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7056a214_c1efdc4f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-14T06:47:42Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "2a0c60e6_259237e6",
       "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +131,24 @@
       "writtenOn": "2025-07-14T06:44:40Z",
       "side": 1,
       "message": "```suggestion\nevalLookupStackPool.Put(s[:0])\n```",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2defd8e5_66785464",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-14T06:47:42Z",
+      "side": 1,
+      "message": "ditto.",
+      "parentUuid": "049daa13_d00a97a3",
       "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
