@@ -22,6 +22,30 @@
       },
       "revId": "1e164740772e755dac8db864ae07f6db6ebfdbb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca82454_e46983db",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-14T00:00:37Z",
+      "side": 1,
+      "message": "yeah.\nmaybe, we should not write it when --prepare mode? (for ide query)",
+      "parentUuid": "fe1f5bf3_f881560a",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 27
+      },
+      "revId": "1e164740772e755dac8db864ae07f6db6ebfdbb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
