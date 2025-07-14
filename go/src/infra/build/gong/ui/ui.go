@@ -14,11 +14,11 @@ import (
 
 // FormatError formats provided GN syntax error for printing.
 // TODO: implement SGR colors.
-func FormatError(err syntax.Error) string {
+func FormatError(err *syntax.Error) string {
 	return formatError(err, false)
 }
 
-func formatError(err syntax.Error, isSubErr bool) string {
+func formatError(err *syntax.Error, isSubErr bool) string {
 	var sb strings.Builder
 
 	if !isSubErr {
@@ -43,7 +43,7 @@ func formatError(err syntax.Error, isSubErr bool) string {
 
 	// Sub errors.
 	for _, subErr := range err.Unwrap() {
-		var syntaxErr syntax.Error
+		var syntaxErr *syntax.Error
 		if errors.As(subErr, &syntaxErr) {
 			sb.WriteString(formatError(syntaxErr, true))
 		} else {

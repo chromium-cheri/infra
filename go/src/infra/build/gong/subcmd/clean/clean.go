@@ -46,7 +46,7 @@ func (h *cleanCmdRun) cleanOneDir(dir string) error {
 func (h *cleanCmdRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	for _, dir := range args {
 		if err := h.cleanOneDir(dir); err != nil {
-			var syntaxErr syntax.Error
+			var syntaxErr *syntax.Error
 			if errors.As(err, &syntaxErr) {
 				fmt.Fprint(os.Stderr, ui.FormatError(syntaxErr))
 				return 1
