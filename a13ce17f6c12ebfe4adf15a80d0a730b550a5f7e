@@ -16,6 +16,23 @@
       "message": "This CL change bols_satlab to use ip address instead of container name to send XMLRPC request to servo container. Please review.",
       "revId": "a13ce17f6c12ebfe4adf15a80d0a730b550a5f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2bb944_cb448067",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-14T20:37:51Z",
+      "side": 1,
+      "message": "More CLs will come later for other functions that send XMLRPC request to servod container.",
+      "revId": "a13ce17f6c12ebfe4adf15a80d0a730b550a5f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
