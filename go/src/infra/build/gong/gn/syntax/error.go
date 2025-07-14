@@ -15,45 +15,84 @@ type Error struct {
 	message   string
 	helpText  string
 	subErrors []error
+	kind      ErrKind
 }
 
 // MakeErrorAt makes an error at the provided location and ranges.
 // TODO(b/388723392): just make the struct fields exported?
-func MakeErrorAt(location Location, ranges []LocationRange, message, helpText string) error {
-	return Error{
+func MakeErrorAt(location Location, ranges []LocationRange, kind ErrKind, message, helpText string) error {
+	return &Error{
 		location: location,
 		ranges:   ranges,
 		message:  message,
 		helpText: helpText,
+		kind:     kind,
 	}
 }
 
 // Error returns formatted message for this error.
-func (e Error) Error() string {
+func (e *Error) Error() string {
 	return fmt.Sprintf("syntax error at %s: %q", e.location.Describe(true), e.message)
 }
 
 // Unwrap returns wrapped errors.
-func (e Error) Unwrap() []error {
+func (e *Error) Unwrap() []error {
 	return e.subErrors
 }
 
 // Location returns location this error occurred.
-func (e Error) Location() Location {
+func (e *Error) Location() Location {
 	return e.location
 }
 
 // Ranges returns location ranges this error occurred.
-func (e Error) Ranges() []LocationRange {
+func (e *Error) Ranges() []LocationRange {
 	return e.ranges
 }
 
 // Message returns message for this error.
-func (e Error) Message() string {
+func (e *Error) Message() string {
 	return e.message
 }
 
 // HelpText returns help text for this error, if available.
-func (e Error) HelpText() string {
+func (e *Error) HelpText() string {
 	return e.helpText
+}
+
+// Kind returns error kind for this error
+func (e *Error) Kind() ErrKind {
+	return e.kind
+}
+
+// GetErrKind returns the kind of error err corresponds to.
+func GetErrKind(err error) ErrKind {
+	if err != nil {
+		if syntaxErr, ok := err.(*Error); ok {
+			return syntaxErr.kind
+		}
+		return ErrNotSyntaxError
+	} else {
+		return ErrNone
+	}
+}
+
+// IsErrKind returns whether the err matches error kind.
+// If err is not a syntax.Error, returns false.
+func IsErrKind(err error, kind ErrKind) bool {
+	if err == nil {
+		return false
+	}
+	if syntaxErr, ok := err.(*Error); ok {
+		return syntaxErr.kind == kind
+	}
+	return false
+}
+
+// AsErrKind returns the error, or nil if it's an error.
+func AsErrKind(err error, kind ErrKind) *Error {
+	if syntaxErr, ok := err.(*Error); ok && syntaxErr.kind == kind {
+		return syntaxErr
+	}
+	return nil
 }
