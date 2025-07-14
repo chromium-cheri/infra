@@ -118,21 +118,23 @@ func GNLiteralRvalue(v Value) string {
 }
 
 // MakeErrFromValue makes an error at the provided value.
-func MakeErrFromValue(value Value, message, helpText string) error {
+func MakeErrFromValue(value Value, kind syntax.ErrKind, message, helpText string) *syntax.Error {
 	return syntax.MakeErrorAt(
 		value.OriginNode().LocationRange().Begin(),
 		[]syntax.LocationRange{value.OriginNode().LocationRange()},
+		kind,
 		message,
 		helpText)
 }
 
 // VerifyValueTypeIs returns a user-facing error that references the parse node
 // if the value isn't the expected type.
-func VerifyValueTypeIs(v Value, t ValueType) error {
+func VerifyValueTypeIs(v Value, t ValueType) *syntax.Error {
 	if v.valueType() == t {
 		return nil
 	}
 	return parse.MakeErrFromParseNode(v.OriginNode(),
+		syntax.ErrTypeMismatch,
 		fmt.Sprintf("This is not a %s. Instead I see a %s = true",
 			t.String(),
 			v.valueType().String()), "")
