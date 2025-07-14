@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4bae97_72fdcf39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-14T08:00:02Z",
+      "side": 1,
+      "message": "fixed e2e tests to call b.Close()\n\nPTAL",
+      "revId": "bea8e4947c8c13a02530bc17fb8d62ff669d5b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
