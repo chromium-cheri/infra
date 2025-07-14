@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "564dbd29_b5751dca",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67fde503_51ec0ae8",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba8f5e9_8a99247b",
@@ -166,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a43a505_535cfcce",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbac79a_573a2adc",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 14
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40a75d7c_3b74909f",
@@ -189,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c4ce64_1f9e7435",
+        "filename": "go/src/infra/build/gong/subcmd/clean/clean.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40a75d7c_3b74909f",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "786f799a_d3eb2b44",
@@ -202,6 +274,30 @@
       "writtenOn": "2025-07-14T04:46:11Z",
       "side": 1,
       "message": "And here",
+      "range": {
+        "startLine": 17,
+        "startChar": 21,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dff1f80_ad54990c",
+        "filename": "go/src/infra/build/gong/ui/ui.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T23:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "786f799a_d3eb2b44",
       "range": {
         "startLine": 17,
         "startChar": 21,
