@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1120e2c_d376cfb4",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T05:54:32Z",
+      "side": 1,
+      "message": "I considered reverting these when I made the original change but I thought that pointer receivers would be better anyway, since you pretty much always want pointer receivers unless the type is sufficiently tiny to be copied in a single operation.\n\nIs there a reason you don\u0027t want pointer receivers?",
+      "parentUuid": "b3af71f0_83903fa2",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ba8f5e9_8a99247b",
         "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-14T04:48:02Z",
       "side": 1,
       "message": "Would something like `func (t ValueType) String() string` be better?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee014bec_04f4d2e5",
+        "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T05:54:32Z",
+      "side": 1,
+      "message": "That\u0027s a lot more work to maintain and a lot more likely to end up incorrect since the error definition is stored in a different location to the function.\n\nI considered https://pkg.go.dev/golang.org/x/tools/cmd/stringer?utm_source\u003dgodoc but it requires you to have stringer installed on your system.",
+      "parentUuid": "4ba8f5e9_8a99247b",
       "range": {
         "startLine": 12,
         "startChar": 0,
