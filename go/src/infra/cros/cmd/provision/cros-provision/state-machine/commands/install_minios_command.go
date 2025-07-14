@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"strings"
+	"time"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 
@@ -31,15 +32,24 @@ func NewInstallMiniOSCommand(ctx context.Context, cs *service.CrOSService) *Inst
 func (c *InstallMiniOSCommand) Execute(log *log.Logger) error {
 	log.Printf("Start InstallMiniOSCommand Execute")
 	for _, rootPart := range commonutils.GetMiniOSPartitions() {
-		if isSupported, err := c.isMiniOSPartitionSupported(rootPart); err == nil && !isSupported {
+		var isSupported bool
+		var err error
+		for i := 0; i < 3; i++ {
+			isSupported, err = c.isMiniOSPartitionSupported(rootPart)
+			if err == nil {
+				break
+			}
+			log.Printf("failed to determine miniOS support on attempt %d: %s, retrying in 5s...", i+1, err)
+			time.Sleep(5 * time.Second)
+		}
+
+		if err == nil && !isSupported {
 			log.Printf("InstallMiniOSCommand device does not support MiniOS, skipping installation.")
 			return nil
 		} else if err != nil {
 			return fmt.Errorf("failed to determine miniOS suport, %w", err)
-		}
-	}
+		}	}
 	log.Printf("InstallMiniOSCommand Running Install")
-
 	return c.installMiniOS(log)
 }
 
