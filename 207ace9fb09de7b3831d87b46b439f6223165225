@@ -154,6 +154,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f691a64_c0a93536",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T17:25:24Z",
+      "side": 1,
+      "message": "I guess the my reply answered the question.",
+      "parentUuid": "ebccb096_68b5c2b3",
+      "range": {
+        "startLine": 470,
+        "startChar": 21,
+        "endLine": 470,
+        "endChar": 42
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5632dc5_3957f6f0",
@@ -215,6 +239,30 @@
       "side": 1,
       "message": "\u003e do we allow 1 user have multiple requests?\n\nAt a time, one user can only have one request. If a user issues multiple requests in a row, this function will be called for each request. \n\n\u003e Also do we treat all human user as the same user and only keep 1 request for all human users?\n\nYes, we treat all human users as one user, so they have the same privileges. (there\u0027s a bug in my original PS in checking human user equivalence. Will fix it in the new PS)\n\n\u003e I assume we treat different service (accounts) as different service and will keep tracking the latest pending request from them, is that true? \n\nYes, different service accounts are different.\n\n\u003e  like service A and service B are trying to update, and service A wins, then service B\u0027s pending request will always be there.\n\nYes, this is the current design. Once service A attempts set the state to a lower prioritized state (than the service B\u0027s), the B\u0027s pending requests will be activated.",
       "parentUuid": "32a468b3_5f49618b",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8690c88e_01286d99",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T17:25:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5a34fb_ac86c818",
       "range": {
         "startLine": 22,
         "startChar": 5,
@@ -652,6 +700,30 @@
       "side": 1,
       "message": "the logic seems hidden in stateInProtection which is confused me. better to explain it. also if the state is exclude state for user then protection should not to be applied, right?",
       "parentUuid": "31e2299d_71a90901",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "207ace9fb09de7b3831d87b46b439f6223165225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6c6250_53e6f941",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T17:25:24Z",
+      "side": 1,
+      "message": "I guess this comment is no more valid?",
+      "parentUuid": "984cac24_08ca4c48",
       "range": {
         "startLine": 81,
         "startChar": 1,

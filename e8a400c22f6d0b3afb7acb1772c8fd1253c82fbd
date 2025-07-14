@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0878d98c_cb9a618c",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T17:25:24Z",
+      "side": 1,
+      "message": "I guess the unit test cases should have cover them.",
+      "parentUuid": "dbc43e61_d3554ff5",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b97e0e_cee93def",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-01T00:59:53Z",
       "side": 1,
       "message": "i think instead of store it here we need read it once in updateMachineLSEState and then pass it down as needed for all internal calls. it will simplify testing and also reduce possibility of double use of object as the config is in the memory already.\n\nalternative we do not need to parse it all and only need to find one which match to the user we need to match with priority",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f618ef2_dfd7ccb2",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-14T17:25:24Z",
+      "side": 1,
+      "message": "Not quite understanding the question, and also not sure if it\u0027s still a valid comment. \n\n\u003e we need read it once in updateMachineLSEState and then pass it down as needed for all internal calls\n\nThe data is only used in this file. Not sure if it\u0027s good to expose it to higher level.\n\n\u003e we do not need to parse it all and only need to find one which match to the user\n\nYes, functionally it works, but the looping and regex compiling may impact the performance. That\u0027s why we want to load and parse the configuration only once.",
+      "parentUuid": "60b97e0e_cee93def",
       "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
