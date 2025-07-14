@@ -107,7 +107,7 @@ func (fs *FleetServerImpl) UpdateMachineLSE(ctx context.Context, req *ufsAPI.Upd
 				return nil, err
 			}
 		} else if nwOpt.GetVlan() != "" || nwOpt.GetIp() != "" || nwOpt.GetNic() != "" {
-			machinelse, err = controller.UpdateMachineLSEHost(ctx, req.MachineLSE.Name, nwOpt)
+			machinelse, err = controller.UpdateMachineLSEHost(ctx, req.MachineLSE, nwOpt)
 			if err != nil {
 				return nil, err
 			}

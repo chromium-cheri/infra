@@ -1297,7 +1297,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
 			assert.Loosely(t, err, should.BeNil)
 
-			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
+			_, err = UpdateMachineLSEHost(ctx, machineLSE1, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Nic:  "eth0",
 			})
@@ -1385,7 +1385,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
 			assert.Loosely(t, err, should.BeNil)
-			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
+			_, err = UpdateMachineLSEHost(ctx, machineLSE1, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.12",
 				Nic:  "eth0-delete",
@@ -1510,7 +1510,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
 			assert.Loosely(t, err, should.BeNil)
 
-			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
+			_, err = UpdateMachineLSEHost(ctx, machineLSE1, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.19",
 				Nic:  "eth0-user",
@@ -1607,7 +1607,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 			_, err = configuration.BatchUpdateIPs(ctx, []*ufspb.IP{ip})
 			assert.Loosely(t, err, should.BeNil)
 
-			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
+			_, err = UpdateMachineLSEHost(ctx, machineLSE1, &ufsAPI.NetworkOption{
 				Nic: "eth1-nic-user",
 			})
 			assert.Loosely(t, err, should.BeNil)

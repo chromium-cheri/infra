@@ -1439,14 +1439,14 @@ func shouldValidateDeviceConfig(m *ufspb.MachineLSE) bool {
 }
 
 // UpdateMachineLSEHost updates the machinelse host(update ip assignment).
-func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufsAPI.NetworkOption) (*ufspb.MachineLSE, error) {
+func UpdateMachineLSEHost(ctx context.Context, newMachinelse *ufspb.MachineLSE, nwOpt *ufsAPI.NetworkOption) (*ufspb.MachineLSE, error) {
 	var machinelse *ufspb.MachineLSE
 	var err error
 	f := func(ctx context.Context) error {
-		hc := getHostHistoryClient(&ufspb.MachineLSE{Name: machinelseName})
+		hc := getHostHistoryClient(&ufspb.MachineLSE{Name: newMachinelse.GetName()})
 
 		// Since we update the nic, we have to get machinelse within the transaction
-		machinelse, err = GetMachineLSE(ctx, machinelseName)
+		machinelse, err = GetMachineLSE(ctx, newMachinelse.GetName())
 		if err != nil {
 			return err
 		}
@@ -1466,7 +1466,9 @@ func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufs
 		if err := hc.netUdt.addLseHostHelper(ctx, nwOpt, machinelse); err != nil {
 			return errors.Annotate(err, "Fail to assign ip to host %s", machinelse.Name).Err()
 		}
-		machinelse.ResourceState = ufspb.State_STATE_DEPLOYING
+		if newMachinelse.ResourceState != ufspb.State_STATE_UNSPECIFIED {
+			machinelse.ResourceState = newMachinelse.GetResourceState()
+		}
 		if err := hc.stUdt.updateStateHelper(ctx, machinelse.ResourceState); err != nil {
 			return errors.Annotate(err, "Fail to update state to host %s", machinelse.GetName()).Err()
 		}
