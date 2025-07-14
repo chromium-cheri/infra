@@ -209,7 +209,7 @@ type Builder struct {
 	failedCommandsWriter io.Writer
 	localexecLogWriter   io.Writer
 	metricsJSONWriter    io.Writer
-	ninjaLogWriter       io.Writer
+	ninjaLogWriter       io.WriteCloser
 	outputLogWriter      io.Writer
 	traceExporter        *trace.Exporter
 	traceEvents          *traceEvents
@@ -280,10 +280,9 @@ func New(ctx context.Context, graph Graph, opts Options) (_ *Builder, err error)
 		return nil, err
 	}
 	defer func() {
-		clog.Infof(ctx, "close .ninja_log")
-		cerr := ninjaLogWriter.Close()
-		if err == nil {
-			err = cerr
+		if err != nil {
+			cerr := ninjaLogWriter.Close()
+			clog.Infof(ctx, "close .ninja_log: %v", cerr)
 		}
 	}()
 
@@ -422,6 +421,12 @@ func New(ctx context.Context, graph Graph, opts Options) (_ *Builder, err error)
 
 // Close cleans up the builder.
 func (b *Builder) Close() error {
+	if b.ninjaLogWriter != nil {
+		err := b.ninjaLogWriter.Close()
+		if err != nil {
+			return err
+		}
+	}
 	if b.reproxyExec == nil {
 		return nil
 	}
