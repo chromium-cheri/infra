@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03718710_1086ca2f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T06:51:52Z",
+      "side": 1,
+      "message": "Ah, I\u0027d forgotten that, good point.",
+      "parentUuid": "681fecb4_f57d95d1",
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a0c60e6_259237e6",
@@ -108,6 +126,30 @@
       "side": 1,
       "message": "need to reset len of stack as it will reused slice stored in sync.Pool",
       "parentUuid": "00a84d59_b2f44eaa",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 22
+      },
+      "revId": "6fe61a4c6ddf9cb05799cfcd8f8ff01817fbde7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a233ccfc_0dce259f",
+        "filename": "go/src/infra/build/siso/toolsupport/ninjautil/eval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-14T06:51:52Z",
+      "side": 1,
+      "message": "I think it becomes more obvious if we reset the length in the defer.",
+      "parentUuid": "d4f073dd_968d2417",
       "range": {
         "startLine": 112,
         "startChar": 0,
