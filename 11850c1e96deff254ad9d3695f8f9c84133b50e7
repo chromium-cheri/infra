@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6d8c73d_b80bd6c6",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tast_driver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-07-14T18:27:47Z",
+      "side": 0,
+      "message": "This part at minimum should not have been reverted.",
+      "range": {
+        "startLine": 305,
+        "startChar": 1,
+        "endLine": 305,
+        "endChar": 30
+      },
+      "revId": "11850c1e96deff254ad9d3695f8f9c84133b50e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
