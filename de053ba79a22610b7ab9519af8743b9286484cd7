@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67fde503_51ec0ae8",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T06:17:41Z",
+      "side": 1,
+      "message": "I understand it\u0027s a leftover of the original change, but as it now stands as just a diff against the original codebase it comes off as a premature optimization that\u0027s potentially even counterproductive at this size https://dev.to/anubhav023/go-benchmarks-does-pass-by-pointer-really-make-a-difference-1540\n\nSiso also uses value receivers for all custom errors https://source.chromium.org/search?q\u003d%22Error()%20string%22\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Finfra%2Fbuild%2Fsiso%2F",
+      "parentUuid": "b1120e2c_d376cfb4",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ba8f5e9_8a99247b",
         "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
         "patchSetId": 12
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "That\u0027s a lot more work to maintain and a lot more likely to end up incorrect since the error definition is stored in a different location to the function.\n\nI considered https://pkg.go.dev/golang.org/x/tools/cmd/stringer?utm_source\u003dgodoc but it requires you to have stringer installed on your system.",
       "parentUuid": "4ba8f5e9_8a99247b",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 22
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bbed8a3_1fd22979",
+        "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-14T06:17:41Z",
+      "side": 1,
+      "message": "SGTM worst case this shouldn\u0027t be hard to refactor",
+      "parentUuid": "ee014bec_04f4d2e5",
       "range": {
         "startLine": 12,
         "startChar": 0,
