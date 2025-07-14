@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1dc798_8e8fbbbf",
+        "filename": "go/src/infra/unifiedfleet/app/controller/state_priority.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T20:47:53Z",
+      "side": 1,
+      "message": "works for me. thanks for addressing it.",
+      "parentUuid": "943fb29a_5d8a53ca",
+      "revId": "e8a400c22f6d0b3afb7acb1772c8fd1253c82fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f4d613_f2d4bad8",
