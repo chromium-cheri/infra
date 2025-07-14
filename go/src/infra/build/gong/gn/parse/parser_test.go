@@ -6,7 +6,6 @@ package parse
 
 import (
 	"bytes"
-	"errors"
 	"strings"
 	"testing"
 
@@ -337,8 +336,8 @@ func TestParse_Large(t *testing.T) {
 			}
 
 			var buf strings.Builder
-			err = RenderDump(&buf, parsed.Dump())
-			if err != nil {
+			renderErr := RenderDump(&buf, parsed.Dump())
+			if renderErr != nil {
 				t.Fatal(err)
 			}
 			if diff := cmp.Diff(tc.expected, buf.String()); diff != "" {
@@ -496,13 +495,9 @@ else {
 			if err == nil {
 				t.Errorf("Parse(_) = nil, nil; want error")
 			}
-			var syntaxErr syntax.Error
-			if !errors.As(err, &syntaxErr) {
-				t.Errorf("Parse(_) = nil, %v; want syntax.Error", err)
-			}
-			if syntaxErr.Location().LineNumber() != tc.line || syntaxErr.Location().ColumnNumber() != tc.column {
+			if err.Location().LineNumber() != tc.line || err.Location().ColumnNumber() != tc.column {
 				t.Errorf("syntax.Error at line = %d, column = %d; want line = %d, column = %d",
-					syntaxErr.Location().LineNumber(), syntaxErr.Location().ColumnNumber(),
+					err.Location().LineNumber(), err.Location().ColumnNumber(),
 					tc.line, tc.column)
 			}
 		})
