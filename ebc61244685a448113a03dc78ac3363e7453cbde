@@ -16,6 +16,46 @@
       "message": "This complete all changes required for using IP address instead of container name. Also, I forgot there was a function \n\nxmlrpcClient(ctx context.Context, s *bols.StationIdentifier) \n\nI have moved to the code to look for IP address in this function and make all the satlab BOLS functions that need to make XMLRPC request to call this function.\n\nPlease review.",
       "revId": "ebc61244685a448113a03dc78ac3363e7453cbde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5855391c_7dd10120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T23:38:05Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "ebc61244685a448113a03dc78ac3363e7453cbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d17cfc8f_4af1f941",
+        "filename": "go/src/infra/cros/lib/bols/xmlrpc/xmlrpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-14T23:38:05Z",
+      "side": 1,
+      "message": "is it duplicate?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 41
+      },
+      "revId": "ebc61244685a448113a03dc78ac3363e7453cbde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
