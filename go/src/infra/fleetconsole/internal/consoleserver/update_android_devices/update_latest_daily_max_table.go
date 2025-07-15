@@ -13,7 +13,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 )
 
-func updateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (err error) {
+func UpdateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (err error) {
 	currentAllocatedCount, err := getCurrentAllocatedCount(ctx, tx, runTargetLabNameHostGroup)
 	if err != nil {
 		return err
@@ -55,7 +55,7 @@ func updateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabName
 					run_target = $3 AND
 					period_start < NOW() - INTERVAL '14 day'
 				`,
-			runTargetLabNameHostGroup.labName, runTargetLabNameHostGroup.hostGroup, runTargetLabNameHostGroup.runTarget)
+			runTargetLabNameHostGroup.LabName, runTargetLabNameHostGroup.HostGroup, runTargetLabNameHostGroup.RunTarget)
 		if err != nil {
 			logging.Errorf(ctx, "failed to delete old android daily max devices: %v", err)
 		}
@@ -88,7 +88,7 @@ func updateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabName
 	return nil
 }
 
-func getCurrentAllocatedCount(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (int, error) {
+func getCurrentAllocatedCount(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (int, error) {
 	currentAllocatedCount := 0
 	err := tx.QueryRowContext(ctx, `
 			SELECT count(*) FROM android_devices
@@ -98,7 +98,7 @@ func getCurrentAllocatedCount(ctx context.Context, tx *sql.Tx, runTargetLabNameH
 				run_target = $3 AND
 				LOWER(state) = 'allocated'
 			`,
-		runTargetLabNameHostGroup.labName, runTargetLabNameHostGroup.hostGroup, runTargetLabNameHostGroup.runTarget,
+		runTargetLabNameHostGroup.LabName, runTargetLabNameHostGroup.HostGroup, runTargetLabNameHostGroup.RunTarget,
 	).Scan(&currentAllocatedCount)
 	if err != nil {
 		return 0, errors.Annotate(err, "failed to get current allocated count").Err()
@@ -107,7 +107,7 @@ func getCurrentAllocatedCount(ctx context.Context, tx *sql.Tx, runTargetLabNameH
 	return currentAllocatedCount, nil
 }
 
-func getLastestDailyMax(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups, currentAllocatedCount int) (lastestDailyMax *androidDailyMaxDevice, err error) {
+func getLastestDailyMax(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups, currentAllocatedCount int) (lastestDailyMax *androidDailyMaxDevice, err error) {
 	lastestDailyMax = &androidDailyMaxDevice{}
 	err = tx.QueryRowContext(ctx, `
 			SELECT
@@ -125,21 +125,21 @@ func getLastestDailyMax(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGro
 			ORDER BY period_start DESC
 			LIMIT 1
 			`,
-		runTargetLabNameHostGroup.labName, runTargetLabNameHostGroup.hostGroup, runTargetLabNameHostGroup.runTarget,
+		runTargetLabNameHostGroup.LabName, runTargetLabNameHostGroup.HostGroup, runTargetLabNameHostGroup.RunTarget,
 	).Scan(&lastestDailyMax.ID, &lastestDailyMax.LabName, &lastestDailyMax.HostGroup, &lastestDailyMax.RunTarget, &lastestDailyMax.MaxDevicesAllocated, &lastestDailyMax.PeriodStart)
 
 	if err != nil && errors.Is(err, sql.ErrNoRows) {
 		lastestDailyMax = &androidDailyMaxDevice{
 			LabName: sql.NullString{
-				String: runTargetLabNameHostGroup.labName,
+				String: runTargetLabNameHostGroup.LabName,
 				Valid:  true,
 			},
 			HostGroup: sql.NullString{
-				String: runTargetLabNameHostGroup.hostGroup,
+				String: runTargetLabNameHostGroup.HostGroup,
 				Valid:  true,
 			},
 			RunTarget: sql.NullString{
-				String: runTargetLabNameHostGroup.runTarget,
+				String: runTargetLabNameHostGroup.RunTarget,
 				Valid:  true,
 			},
 			MaxDevicesAllocated: currentAllocatedCount,
