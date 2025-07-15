@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ea3b145_34ee6249",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T20:44:54Z",
+      "side": 1,
+      "message": "Still need to refactor this",
+      "range": {
+        "startLine": 247,
+        "startChar": 9,
+        "endLine": 247,
+        "endChar": 49
+      },
+      "revId": "cb7df907d84a0a8596d18467e8fbaa576c5e782c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c91ee08_374ede24",
+        "filename": "infra/services/swarm_docker/test/main_helpers_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T20:44:54Z",
+      "side": 1,
+      "message": "Needs updating",
+      "range": {
+        "startLine": 23,
+        "startChar": 34,
+        "endLine": 23,
+        "endChar": 46
+      },
+      "revId": "cb7df907d84a0a8596d18467e8fbaa576c5e782c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

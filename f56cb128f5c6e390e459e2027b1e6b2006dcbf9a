@@ -46,6 +46,30 @@
       },
       "revId": "f56cb128f5c6e390e459e2027b1e6b2006dcbf9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a003f4b6_d092f384",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T20:44:54Z",
+      "side": 0,
+      "message": "That\u0027s what happens when you listen to robots",
+      "parentUuid": "e194a7e9_8f13d201",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "f56cb128f5c6e390e459e2027b1e6b2006dcbf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
