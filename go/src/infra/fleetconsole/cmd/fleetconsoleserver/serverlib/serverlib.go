@@ -81,6 +81,7 @@ var ACLMap rpcacl.Map = map[string]string{
 	"/fleetconsole.FleetConsole/ScheduleAutorepair":         "googlers",
 
 	"/fleetconsole.FleetConsole/RepopulateCache":      "mdb/fleet-console-eng",
+	"/fleetconsole.FleetConsole/UpdateAndroidMetrics": "mdb/fleet-console-eng",
 	"/fleetconsole.FleetConsole/UpdateAndroidDevices": "mdb/fleet-console-eng",
 
 	"/discovery.Discovery/Describe": rpcacl.All,
@@ -135,6 +136,10 @@ func ServerMain(srv *server.Server) error {
 	})
 	cron.RegisterHandler("repopulate-cache", func(ctx context.Context) error {
 		_, err := consoleFrontend.RepopulateCache(ctx, &fleetconsolerpc.RepopulateCacheRequest{})
+		return err
+	})
+	cron.RegisterHandler("update-android-metrics", func(ctx context.Context) error {
+		_, err := consoleFrontend.UpdateAndroidMetrics(ctx, &fleetconsolerpc.UpdateAndroidMetricsRequest{})
 		return err
 	})
 

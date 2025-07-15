@@ -44,6 +44,7 @@ func Application(ctxFuncs ...func(context.Context) context.Context) *cli.Applica
 			commands.GetLabelsUFSCommand,
 			commands.MockUpdateAndroidDevicesCommand,
 			commands.PingAutorepairCommand,
+			commands.UpdateAndroidMetricsCommand,
 			subcommands.Section("Authentication"),
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
