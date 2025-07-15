@@ -22,6 +22,249 @@ func TestExecuteNode(t *testing.T) {
 		wantErr bool
 	}{
 		{
+			name: "access_undefined_base",
+			node: &parse.AccessorNode{
+				// a.b
+				Base:   syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Member: &parse.IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "b")},
+			},
+			scope: &Scope{
+				// The access should fail because a is not defined.
+				values: map[string]record{},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_undefined_member",
+			node: &parse.AccessorNode{
+				// a = { }
+				// a.b
+				Base:   syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Member: &parse.IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "b")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					// Define a as a Scope. It should still fail because b isn't defined.
+					"a": {value: &ScopeValue{
+						scope: &Scope{
+							values: map[string]record{},
+						},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_scope_member",
+			node: &parse.AccessorNode{
+				// a = { b = 42 }
+				// a.b
+				Base:   syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Member: &parse.IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "b")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ScopeValue{
+						scope: &Scope{
+							// Define b, accessor should succeed now.
+							values: map[string]record{
+								"b": {value: &IntegerValue{value: 42}},
+							},
+						},
+					}},
+				},
+			},
+			want:    &IntegerValue{value: 42},
+			wantErr: false,
+		},
+		{
+			name: "access_list_by_subscript",
+			node: &parse.AccessorNode{
+				// a = [42]
+				// a[0]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "0")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ListValue{
+						list: []Value{
+							&IntegerValue{value: 42},
+						},
+					}},
+				},
+			},
+			want:    &IntegerValue{value: 42},
+			wantErr: false,
+		},
+		{
+			name: "access_list_by_subscript_negative_index",
+			node: &parse.AccessorNode{
+				// a = [42]
+				// a[-1]
+				Base: syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{
+					Token: syntax.MakeToken(syntax.TokenInteger, "-1"),
+				},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ListValue{
+						list: []Value{
+							&IntegerValue{value: 42},
+						},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_list_by_subscript_out_of_bounds",
+			node: &parse.AccessorNode{
+				// a = [42]
+				// a[1]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "1")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ListValue{
+						list: []Value{
+							&IntegerValue{value: 42},
+						},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_list_by_subscript_empty_list",
+			node: &parse.AccessorNode{
+				// a = []
+				// a[0]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "0")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ListValue{
+						list: []Value{},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_list_by_subscript_non_integer",
+			node: &parse.AccessorNode{
+				// a = [42]
+				// a["0"]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "0")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ListValue{
+						list: []Value{
+							&IntegerValue{value: 42},
+						},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_scope_by_subscript",
+			node: &parse.AccessorNode{
+				// a = { b = 42 }
+				// a["b"]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, `"b"`)},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ScopeValue{
+						scope: &Scope{
+							values: map[string]record{
+								"b": {value: &IntegerValue{value: 42}},
+							},
+						},
+					}},
+				},
+			},
+			want:    &IntegerValue{value: 42},
+			wantErr: false,
+		},
+		{
+			name: "access_scope_by_subscript_undefined_member",
+			node: &parse.AccessorNode{
+				// a = { b = 42 }
+				// a["c"]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "c")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ScopeValue{
+						scope: &Scope{
+							values: map[string]record{
+								"b": {value: &IntegerValue{value: 42}},
+							},
+						},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_scope_by_subscript_non_string",
+			node: &parse.AccessorNode{
+				// a = { b = 42 }
+				// a[0]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "0")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &ScopeValue{
+						scope: &Scope{
+							values: map[string]record{
+								"b": {value: &IntegerValue{value: 42}},
+							},
+						},
+					}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_by_subscript_invalid_base",
+			node: &parse.AccessorNode{
+				// a = 1
+				// a[0]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "0")},
+			},
+			scope: &Scope{
+				values: map[string]record{
+					"a": {value: &IntegerValue{value: 1}},
+				},
+			},
+			wantErr: true,
+		},
+		{
+			name: "access_by_subscript_undefined_base",
+			node: &parse.AccessorNode{
+				// a[0]
+				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "0")},
+			},
+			scope: &Scope{
+				values: map[string]record{},
+			},
+			wantErr: true,
+		},
+		{
 			name:    "blockcomment_nothing",
 			node:    &parse.BlockCommentNode{},
 			scope:   &Scope{},
