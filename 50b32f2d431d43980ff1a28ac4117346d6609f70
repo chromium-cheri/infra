@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cb4784_e7675f33",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-15T18:48:57Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "6d046309_642c3500",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063ecfc4_347acb25",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "As-is though, it\u0027s not actually draining it.",
       "parentUuid": "2decb843_35183798",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4c9d8f_5b7e4a27",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-15T18:48:57Z",
+      "side": 1,
+      "message": "Ah I got the logic wrong... hows this?",
+      "parentUuid": "82efe772_53cfc2c1",
       "range": {
         "startLine": 230,
         "startChar": 0,
