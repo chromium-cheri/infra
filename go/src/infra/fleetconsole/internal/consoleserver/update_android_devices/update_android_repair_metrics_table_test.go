@@ -23,10 +23,10 @@ func TestCalculateSlo(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 
-	mockTarget := runTargetsLabNamesHostGroups{
-		runTarget: "test-target",
-		labName:   "test-lab",
-		hostGroup: "test-group",
+	mockTarget := RunTargetsLabNamesHostGroups{
+		RunTarget: "test-target",
+		LabName:   "test-lab",
+		HostGroup: "test-group",
 	}
 
 	deviceCountsCols := []string{"gone", "fastboot", "unavailable", "available", "allocated", "offline", "total"}
@@ -53,7 +53,7 @@ func TestCalculateSlo(t *testing.T) {
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0, 0, 90, 9, 0, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
@@ -63,13 +63,13 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(10))
 
 		tx, err := db.BeginTx(ctx, nil)
 		assert.Loosely(t, err, should.BeNil)
 
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_NICE))
 		assert.Loosely(t, minRepairs, should.Equal(0))
@@ -99,7 +99,7 @@ func TestCalculateSlo(t *testing.T) {
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(12, 0, 0, 10, 21, 11, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
@@ -109,11 +109,11 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(25))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_WATCH))
 		assert.Loosely(t, minRepairs, should.Equal(3))
@@ -143,7 +143,7 @@ func TestCalculateSlo(t *testing.T) {
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(11, 0, 0, 80, 79, 11, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
@@ -153,11 +153,11 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(80))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_BREACHED))
 		assert.Loosely(t, minRepairs, should.Equal(3))
@@ -186,7 +186,7 @@ func TestCalculateSlo(t *testing.T) {
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0, 0, 0, 0, 0, 0))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
@@ -196,11 +196,11 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(0))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_NICE))
 		assert.Loosely(t, minRepairs, should.Equal(0))
@@ -219,10 +219,10 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 		defer db.Close()
 
-		mockTarget := runTargetsLabNamesHostGroups{
-			runTarget: "test-target",
-			labName:   "test-lab",
-			hostGroup: "test-group",
+		mockTarget := RunTargetsLabNamesHostGroups{
+			RunTarget: "test-target",
+			LabName:   "test-lab",
+			HostGroup: "test-group",
 		}
 
 		mock.ExpectBegin()
@@ -252,9 +252,9 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 				total_devices = EXCLUDED.total_devices;
 			`)).WithArgs(
 			expectedSLO.String(),
-			mockTarget.labName,
-			mockTarget.hostGroup,
-			mockTarget.runTarget,
+			mockTarget.LabName,
+			mockTarget.HostGroup,
+			mockTarget.RunTarget,
 			strconv.Itoa(expectedMinimumRepairs),
 			strconv.Itoa(expectedDevicesOffline),
 			strconv.Itoa(expectedTotalDevices),
@@ -263,7 +263,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 		tx, err := db.BeginTx(ctx, nil)
 		assert.Loosely(t, err, should.BeNil)
 
-		err = updateAndroidRepairMetricsTable(ctx, tx, mockTarget,
+		err = UpdateAndroidRepairMetricsTable(ctx, tx, mockTarget,
 			expectedSLO,
 			expectedMinimumRepairs,
 			expectedDevicesOffline,
