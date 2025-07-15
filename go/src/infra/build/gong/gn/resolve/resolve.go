@@ -126,7 +126,27 @@ func ExecuteNode(n parse.ParseNode, s *Scope) (Value, error) {
 		return nil, nil
 
 	case *parse.ConditionNode:
-		return nil, fmt.Errorf("don't know how to execute ConditionNode yet. got: %T(%v)", n, n)
+		conditionResult, err := ExecuteNode(n.Condition, s)
+		if err != nil {
+			return nil, err
+		}
+		if conditionResult.valueType() != ValueTypeBoolean {
+			return nil, syntax.MakeErrorAt(
+				n.Condition.LocationRange().Begin(),
+				[]syntax.LocationRange{n.Condition.LocationRange(), n.IfToken.Range()},
+				syntax.ErrTypeMismatch,
+				"Condition does not evaluate to a boolean value.",
+				fmt.Sprintf("This is a value of type %q instead.", conditionResult.valueType()))
+		}
+		if b := conditionResult.(*BooleanValue); b.value {
+			// Execute the true block if the boolean evaluted to true.
+			ExecuteNode(n.IfTrue, s)
+		} else if n.IfFalse != nil {
+			// Otherwise the else block if it exists.
+			ExecuteNode(n.IfFalse, s)
+		}
+		// Conditionals don't return values, just cause side effects.
+		return nil, nil
 	}
 
 	return nil, parse.MakeErrFromParseNode(n, syntax.ErrNotImplemented, fmt.Sprintf("Unimplemented node found %T(%v)", n, n), "")
