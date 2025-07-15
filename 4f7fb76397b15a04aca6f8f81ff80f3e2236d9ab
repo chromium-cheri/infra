@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d071f5b_bf25ca7e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-15T11:23:34Z",
+      "side": 1,
+      "message": "I don\u0027t follow the logic here. Why do we want this? Especially why the 0 check? What if maxDevicesAllocatedIn24Hours \u003d\u003d 0 and allocated \u003d\u003d 1, isn\u0027t that an error as well?",
+      "revId": "4f7fb76397b15a04aca6f8f81ff80f3e2236d9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
