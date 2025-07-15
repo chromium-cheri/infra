@@ -224,3 +224,65 @@ func TestCheckExtensionIdempotency(t *testing.T) {
 		})
 	})
 }
+
+func TestListDeviceLeases(t *testing.T) {
+	t.Parallel()
+	ctx := context.Background()
+
+	ftt.Run("ListDeviceLeases", t, func(t *ftt.Test) {
+		t.Run("ListDeviceLeases: valid request", func(t *ftt.Test) {
+			db, mock, err := sqlmock.New()
+			if err != nil {
+				t.Fatalf("an error '%s' was not expected when opening a stub database connection", err)
+			}
+			defer func() {
+				mock.ExpectClose()
+				err = db.Close()
+				if err != nil {
+					t.Fatalf("failed to close db: %s", err)
+				}
+			}()
+
+			timeNow := time.Now()
+			rows := sqlmock.NewRows([]string{
+				"id",
+				"dut_id",
+				"device_id",
+				"device_address",
+				"device_type",
+				"owner_id",
+				"leased_time",
+				"released_time",
+				"expiration_time",
+				"last_updated_time",
+				"user_payload"}).
+				AddRow(
+					"test-lease-record-1",
+					"test-dut-id",
+					"test-device-1",
+					"1.1.1.1:1",
+					"DEVICE_TYPE_PHYSICAL",
+					"test-owner-id-1",
+					timeNow,
+					timeNow,
+					timeNow.Add(time.Hour*1),
+					timeNow,
+					`{"key":"value"}`,
+				)
+
+			mock.ExpectQuery(regexp.QuoteMeta(`SELECT id, dut_id, device_id, device_address, device_type, owner_id, leased_time, released_time, expiration_time, last_updated_time, user_payload FROM "DeviceLeaseRecords" WHERE dut_id = $1 ORDER BY leased_time DESC, id DESC LIMIT $2`)).
+				WithArgs(sqlmock.AnyArg(), sqlmock.AnyArg()).
+				WillReturnRows(rows)
+
+			req := &api.ListDeviceLeasesRequest{
+				Id: &api.ListDeviceLeasesRequest_DutId{
+					DutId: "test-dut-id",
+				},
+				PageSize: 100,
+			}
+			rsp, err := ListDeviceLeases(ctx, db, req)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, rsp.GetLeaseRecords(), should.HaveLength(1))
+		})
+	})
+}
