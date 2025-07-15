@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7afeaddf_ea3bc876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-07-15T23:29:15Z",
+      "side": 1,
+      "message": "Changed to use cipd version again. Just uses a different package to fetch the version data",
+      "revId": "17c2972c5bbd004b331b00693c5e88f6098b9b5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
