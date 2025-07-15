@@ -260,6 +260,30 @@
       },
       "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacc95d0_564f27c0",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-15T20:02:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a2e9be_2c546abe",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
