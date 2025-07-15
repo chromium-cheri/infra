@@ -34,6 +34,24 @@
       "parentUuid": "7d071f5b_bf25ca7e",
       "revId": "4f7fb76397b15a04aca6f8f81ff80f3e2236d9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782c70f4_02128148",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_repair_metrics_table.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-15T12:59:21Z",
+      "side": 1,
+      "message": "Marked as resolved.",
+      "parentUuid": "bd5f6853_c4f61be1",
+      "revId": "4f7fb76397b15a04aca6f8f81ff80f3e2236d9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
