@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e840874_327a2474",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T17:53:48Z",
+      "side": 1,
+      "message": "Overly broad exception catching is generally an anti-pattern. (See http://go/pystyle#:~:text\u003dNever%20use%20catch%2Dall%20except.) What exactly are you guarding against?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60268c0c_e6448717",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T17:53:48Z",
+      "side": 1,
+      "message": "```suggestion\np \u003d subprocess.Popen(\n    cmd,\n    text\u003dTrue,\n    stdout\u003dsubprocess.PIPE,\n    stderr\u003dsubprocess.STDOUT,\n)\nufs_host_json, _ \u003d p.communicate()\nif p.returncode:\n  logging.error(\u0027Unable to get host state from UFS: %s\u0027, output)\n  return True\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063ecfc4_347acb25",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T17:53:48Z",
+      "side": 1,
+      "message": "Why differentiate these two conditions? They seem the same?\n\nie: make this `draining_host \u003d os.path.exists(BOT_SHUTDOWN_FILE) or not check_host_ufs_serving()`",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
