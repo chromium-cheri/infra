@@ -3,16 +3,64 @@
 # found in the LICENSE file.
 
 import argparse
-import mock
 import random
+import socket
 import string
 import subprocess
 import unittest
 
 from infra.services.swarm_docker import main_helpers
+import mock
 
 
 MAIN_HELPERS = 'infra.services.swarm_docker.main_helpers.'
+
+
+class TestCheckHostUfsServing(unittest.TestCase):
+  hostname = 'build243-m4.golo.chromium.org'
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_ufs_serving_success(self, mock_popen, mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = ('[{"resourceState": "%s"}]' %
+                                          main_helpers.UFS_STATE_SERVING, '')
+    mock_proc.returncode = 0
+    mock_popen.return_value = mock_proc
+    self.assertTrue(main_helpers.check_host_ufs_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_ufs_serving_not_serving(self, mock_popen, mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = (
+        '[{"resourceState": "STATE_NEEDS_REPAIR"}]', '')
+    mock_proc.returncode = 0
+    mock_popen.return_value = mock_proc
+    self.assertFalse(main_helpers.check_host_ufs_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_ufs_serving_subprocess_error(self, mock_popen,
+                                                   mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = ('error', '')
+    mock_proc.returncode = 1
+    mock_popen.return_value = mock_proc
+    self.assertTrue(main_helpers.check_host_ufs_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_ufs_serving_json_error(self, mock_popen, mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = ('{error: this aint json"', '')
+    mock_proc.returncode = 0
+    mock_popen.return_value = mock_proc
+    self.assertTrue(main_helpers.check_host_ufs_serving())
 
 
 class TestMainHelpers(unittest.TestCase):

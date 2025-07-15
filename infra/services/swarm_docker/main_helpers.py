@@ -6,7 +6,6 @@ from __future__ import print_function
 
 import argparse
 import contextlib
-import datetime
 import hashlib
 import json
 import logging
@@ -43,6 +42,53 @@ _MIN_HOST_UPTIME = 60
 # https://chromium.googlesource.com/infra/infra/+/master/build/packages/swarm_docker.yaml
 _CIPD_VERSION_FILE = os.path.abspath(os.path.join(
     os.path.dirname(__file__), '..', '..', '..', 'CIPD_VERSION.json'))
+
+# Shivas service account credentials.
+SHIVAS_RO_CRED = '/creds/service_accounts/service-account-machine-db-ro.json'
+SHIVAS_STATE_CMD = [
+    '/opt/shivas/shivas', 'get', 'host', '-namespace', 'browser',
+    '-service-account-json', SHIVAS_RO_CRED, '-json'
+]
+
+# UFS states for a host to be considered "serving"
+UFS_STATE_SERVING = 'STATE_SERVING'
+
+
+def check_host_ufs_serving():
+  """Check if the host is in a serving state in UFS.
+
+  Returns:
+      True if UFS state is serving or there was an error querying UFS, False if
+      the state is not serving.
+  """
+  try:
+    fqdn = socket.getfqdn()
+    hostname = fqdn.split('.')[0]
+  except socket.gaierror as error:
+    logging.exception('Unable to get host FQDN for shivas state query: %s',
+                      error)
+    return True
+  cmd = SHIVAS_STATE_CMD + [hostname]
+  p = subprocess.Popen(
+      cmd,
+      text=True,
+      stdout=subprocess.PIPE,
+      stderr=subprocess.STDOUT,
+  )
+  output, _ = p.communicate()
+  if p.returncode:
+    logging.error('Unable to get host state from UFS: %s', output)
+    return True
+  try:
+    ufs_state = json.loads(output)[0]['resourceState']
+  except (json.JSONDecodeError, KeyError):
+    logging.exception('Unable to parse UFS host state: %s', output)
+    return True
+  logging.info('UFS state for %s is %s', hostname, ufs_state)
+  serving = ufs_state == UFS_STATE_SERVING
+  if not serving:
+    logging.info('Entering draining state due to UFS state %s', ufs_state)
+  return serving
 
 
 def get_cipd_version():  # pragma: no cover
@@ -190,7 +236,8 @@ def reboot_gracefully(args, running_containers):
 def launch_containers(
     docker_client, container_descriptors, args):  # pragma: no cover
   rebooting_host = os.path.exists(BOT_REBOOT_FILE)
-  draining_host = os.path.exists(BOT_SHUTDOWN_FILE)
+  draining_host = (
+      os.path.exists(BOT_SHUTDOWN_FILE) or not check_host_ufs_serving())
   draining_container_descriptors = [
       cd for cd in container_descriptors if os.path.exists(cd.shutdown_file)
   ]
@@ -373,7 +420,7 @@ def configure_logging(log_filename, log_prefix, verbose):  # pragma: no cover
   urllib3_logger = logging.getLogger('requests.packages.urllib3.connectionpool')
   urllib3_logger.setLevel(logging.WARNING)
   # urllib3's module path is different when invoked via vpython.
-  # TODO(crbug.com/977627): Remove the old path when we tear out infra VENV
+  # TODO(b/40633261): Remove the old path when we tear out infra VENV
   # support.
   vypy_urllib3_logger = logging.getLogger('urllib3.connectionpool')
   vypy_urllib3_logger.setLevel(logging.WARNING)
