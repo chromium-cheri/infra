@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4da3c77_9bbae770",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-15T23:15:09Z",
+      "side": 1,
+      "message": "For me personally, either way is fine here, and I\u0027m cool to go forward with whatever you do - but happy if others disagree.",
+      "parentUuid": "da2dedcc_f987624d",
+      "revId": "ccb137c82cbcaf92ebffcc6d61eda79a83185e7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cc1a726_f80c6e82",
         "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
         "patchSetId": 1
