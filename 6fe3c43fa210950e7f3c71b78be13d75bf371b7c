@@ -22,6 +22,30 @@
       },
       "revId": "6fe3c43fa210950e7f3c71b78be13d75bf371b7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c92518_4358be04",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1442,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-07-15T01:37:06Z",
+      "side": 1,
+      "message": "Removed the state change here and added the condition in the UpdateMachineLSE() method",
+      "parentUuid": "8f2a0e98_a4ed0e53",
+      "range": {
+        "startLine": 1442,
+        "startChar": 47,
+        "endLine": 1442,
+        "endChar": 78
+      },
+      "revId": "6fe3c43fa210950e7f3c71b78be13d75bf371b7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
