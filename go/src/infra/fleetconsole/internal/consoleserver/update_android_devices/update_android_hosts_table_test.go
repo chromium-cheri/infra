@@ -42,7 +42,7 @@ func TestUpdateAndroidHostsTable(t *testing.T) {
 		tx, err := db.BeginTx(ctx, nil)
 		assert.Loosely(t, err, should.BeNil)
 
-		mockHost := host{
+		mockHost := &host{
 			hostname:   "host1",
 			host_group: "group1",
 			state:      "state1",
