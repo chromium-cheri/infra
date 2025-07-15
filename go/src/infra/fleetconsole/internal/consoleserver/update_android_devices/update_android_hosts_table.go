@@ -11,7 +11,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-func updateAndroidHostsTable(ctx context.Context, tx *sql.Tx, host host) error {
+func updateAndroidHostsTable(ctx context.Context, tx *sql.Tx, host *host) error {
 	query := `
 		INSERT INTO android_hosts
 			(hostname, host_group, state)
