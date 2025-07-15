@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75ca1b86_e3d0382d",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T22:57:40Z",
+      "side": 1,
+      "message": "Not done; this line shouldn\u0027t be logged if BOT_SHUTDOWN_FILE doesn\u0027t exist",
+      "parentUuid": "49e1f75f_558cf568",
+      "range": {
+        "startLine": 247,
+        "startChar": 9,
+        "endLine": 247,
+        "endChar": 49
+      },
+      "revId": "cb7df907d84a0a8596d18467e8fbaa576c5e782c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c91ee08_374ede24",
         "filename": "infra/services/swarm_docker/test/main_helpers_test.py",
         "patchSetId": 10
