@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d046309_642c3500",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T18:43:50Z",
+      "side": 1,
+      "message": "That + otherwise equivalent code without try-except blocks is cleaner (IMO) + avoids unecessary stack trace in the logging.exception() call.",
+      "parentUuid": "f89abd34_f47cc01b",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "063ecfc4_347acb25",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 5
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "More targetted logging to indicate why the drain went into place so the user can undo it if necessary.",
       "parentUuid": "063ecfc4_347acb25",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82efe772_53cfc2c1",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T18:43:50Z",
+      "side": 1,
+      "message": "As-is though, it\u0027s not actually draining it.",
+      "parentUuid": "2decb843_35183798",
       "range": {
         "startLine": 230,
         "startChar": 0,
