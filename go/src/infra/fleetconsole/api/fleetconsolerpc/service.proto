@@ -52,6 +52,8 @@ service FleetConsole {
   // ScheduleAutorepair schedules an autorepair for the specified devices.
   rpc ScheduleAutorepair(ScheduleAutorepairRequest) returns (ScheduleAutorepairResponse) {}
 
+  rpc UpdateAndroidMetrics(UpdateAndroidMetricsRequest) returns (UpdateAndroidMetricsResponse);
+
   // ************** RESOURCE REQUEST INSIGHTS *********************
 
   // ListResourceRequests returns Resource Requests provided by BigQuery
@@ -287,6 +289,10 @@ message ScheduleAutorepairResponse {
   // The order of the results is the same as the order of the unit_names in the request.
   repeated ScheduleAutorepairResult results = 2;
 }
+
+message UpdateAndroidMetricsRequest {}
+
+message UpdateAndroidMetricsResponse {}
 
 // ************** RESOURCE REQUEST INSIGHTS *********************
 
