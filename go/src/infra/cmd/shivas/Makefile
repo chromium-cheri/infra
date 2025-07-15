@@ -1,3 +1,5 @@
+git_commit := $(shell git rev-parse HEAD)
+
 .PHONY: shivas
 shivas:
 	go build -o shivas main.go
