@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a75ceced_f2b942d8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-15T18:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e840874_327a2474",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 28
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60268c0c_e6448717",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f89abd34_f47cc01b",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-15T18:40:41Z",
+      "side": 1,
+      "message": "This seems very similar... why is it better?  Because it grabs stderr too?",
+      "parentUuid": "60268c0c_e6448717",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 15
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "063ecfc4_347acb25",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-15T17:53:48Z",
       "side": 1,
       "message": "Why differentiate these two conditions? They seem the same?\n\nie: make this `draining_host \u003d os.path.exists(BOT_SHUTDOWN_FILE) or not check_host_ufs_serving()`",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2decb843_35183798",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-15T18:40:41Z",
+      "side": 1,
+      "message": "More targetted logging to indicate why the drain went into place so the user can undo it if necessary.",
+      "parentUuid": "063ecfc4_347acb25",
       "range": {
         "startLine": 230,
         "startChar": 0,
