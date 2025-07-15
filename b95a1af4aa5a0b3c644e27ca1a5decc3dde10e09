@@ -46,6 +46,29 @@
       },
       "revId": "b95a1af4aa5a0b3c644e27ca1a5decc3dde10e09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07970e9_0d3f10de",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-15T09:55:38Z",
+      "side": 1,
+      "message": "Removed these, GN complains about statements without side effects so we\u0027d be testing the wrong thing",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 84
+      },
+      "revId": "b95a1af4aa5a0b3c644e27ca1a5decc3dde10e09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
