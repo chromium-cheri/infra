@@ -19,19 +19,19 @@ import (
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
-func updateAndroidRepairMetricsTable(
+func UpdateAndroidRepairMetricsTable(
 	ctx context.Context,
 	tx *sql.Tx,
-	runTargetLabNameHostGroup runTargetsLabNamesHostGroups,
+	runTargetLabNameHostGroup RunTargetsLabNamesHostGroups,
 	priority fleetconsolerpc.RepairMetric_Priority, minimumRepairs int, devicesOffline int, totalDevices int,
 ) error {
 	q, err := queryutils.NewInsertBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).
 		AllColumns().
 		Values(
 			priority.String(),
-			runTargetLabNameHostGroup.labName,
-			runTargetLabNameHostGroup.hostGroup,
-			runTargetLabNameHostGroup.runTarget,
+			runTargetLabNameHostGroup.LabName,
+			runTargetLabNameHostGroup.HostGroup,
+			runTargetLabNameHostGroup.RunTarget,
 			strconv.Itoa(minimumRepairs),
 			strconv.Itoa(devicesOffline),
 			strconv.Itoa(totalDevices),
@@ -44,7 +44,7 @@ func updateAndroidRepairMetricsTable(
 			).Replace(androidrepairmetricsdb.AndroidRepairMetricsTable.Columns...),
 		).Build()
 	if err != nil {
-		return errors.Annotate(err, "failed to build query").Err()
+		return errors.WrapIf(err, "failed to build query")
 	}
 
 	_, err = tx.ExecContext(ctx, q.Statement, q.Parameters...)
@@ -52,21 +52,17 @@ func updateAndroidRepairMetricsTable(
 	return errors.WrapIf(err, "failed to update android repair metrics")
 }
 
-func calculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup runTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int) {
+func CalculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup RunTargetsLabNamesHostGroups) (fleetconsolerpc.RepairMetric_Priority, int, int, int) {
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidDevicesTable).
 		WithCustomSelectClause(
-			queryutils.CountIf("LOWER(state)", nil).In("gone", "offline"),
-			queryutils.CountIf("LOWER(state)", nil).In("fastboot"),
-			queryutils.CountIf("LOWER(state)", nil).In("unavailable", "unknown"),
-			queryutils.CountIf("LOWER(state)", nil).In("available", "idle", "online"),
 			queryutils.CountIf("LOWER(state)", nil).In("allocated", "busy"),
 			queryutils.CountIf("LOWER(state)", nil).In("offline", "gone", "missing"),
 			queryutils.CountAll(nil),
 		).
 		WithWhereClause(fmt.Sprintf(`lab_name = "%s" host_group = "%s" run_target = "%s"`,
-			runTargetLabNameHostGroup.labName,
-			runTargetLabNameHostGroup.hostGroup,
-			runTargetLabNameHostGroup.runTarget,
+			runTargetLabNameHostGroup.LabName,
+			runTargetLabNameHostGroup.HostGroup,
+			runTargetLabNameHostGroup.RunTarget,
 		), nil)
 	if err != nil {
 		logging.Errorf(ctx, "failed to create query builder for android devices: %v", err)
@@ -79,14 +75,17 @@ func calculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup run
 		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
 	}
 
-	var gone, fastboot, unavailable, available, allocated, offline, total float64
-
+	var allocatedDb, offlineDb, totalDb sql.NullFloat64
 	err = tx.QueryRowContext(ctx, q.Statement, q.Parameters...).
-		Scan(&gone, &fastboot, &unavailable, &available, &allocated, &offline, &total)
+		Scan(&allocatedDb, &offlineDb, &totalDb)
 	if err != nil {
 		logging.Errorf(ctx, "failed to get android devices: %v", err)
 		return fleetconsolerpc.RepairMetric_MISSING_DATA, -1, -1, -1
 	}
+	// Map any NULL value to 0
+	allocated := allocatedDb.Float64
+	offline := offlineDb.Float64
+	total := totalDb.Float64
 
 	var maxDevicesAllocatedIn24Hours float64
 	err = tx.QueryRowContext(ctx, `
@@ -98,7 +97,7 @@ func calculateSlo(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGroup run
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
 		`,
-		runTargetLabNameHostGroup.labName, runTargetLabNameHostGroup.hostGroup, runTargetLabNameHostGroup.runTarget,
+		runTargetLabNameHostGroup.LabName, runTargetLabNameHostGroup.HostGroup, runTargetLabNameHostGroup.RunTarget,
 	).Scan(&maxDevicesAllocatedIn24Hours)
 	if err != nil {
 		logging.Errorf(ctx, "failed to get 14 days android_daily_max_devices: %v", err)
