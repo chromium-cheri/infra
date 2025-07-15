@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88544eef_0dc4cb24",
+        "filename": "go/src/infra/build/gong/gn/parse/parser_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-15T02:21:45Z",
+      "side": 1,
+      "message": "Duplicate",
+      "parentUuid": "ca6f1075_f22a4637",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 410,
+        "endChar": 7
+      },
+      "revId": "fa1e67956ae3d8ae98088a79988e24283bba4882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b07b6cd9_eff956aa",
