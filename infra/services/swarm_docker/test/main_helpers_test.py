@@ -3,16 +3,56 @@
 # found in the LICENSE file.
 
 import argparse
-import mock
 import random
+import socket
 import string
 import subprocess
 import unittest
 
 from infra.services.swarm_docker import main_helpers
+import mock
 
 
 MAIN_HELPERS = 'infra.services.swarm_docker.main_helpers.'
+
+
+class TestCheckHostUfsServing(unittest.TestCase):
+  hostname = 'build243-m4.golo.chromium.org'
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'check_output', autospec=True)
+  def test_check_host_ufs_serving_success(self, mock_subprocess, mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_subprocess.return_value = ('[{"resourceState": "%s"}]' %
+                                    main_helpers.UFS_STATE_SERVING)
+    self.assertTrue(main_helpers.check_host_ufs_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'check_output', autospec=True)
+  def test_check_host_ufs_serving_not_serving(self, mock_subprocess,
+                                              mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_subprocess.return_value = ('[{"resourceState": "STATE_NEEDS_REPAIR"}]')
+    self.assertFalse(main_helpers.check_host_ufs_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'check_output', autospec=True)
+  def test_check_host_ufs_serving_subprocess_error(self, mock_subprocess,
+                                                   mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_subprocess.side_effect = subprocess.CalledProcessError(
+        returncode=1,
+        cmd=main_helpers.SHIVAS_STATE_CMD + [self.hostname],
+        output='error')
+    self.assertTrue(main_helpers.check_host_ufs_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'check_output', autospec=True)
+  def test_check_host_ufs_serving_json_error(self, mock_subprocess,
+                                             mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_subprocess.return_value = '{error: [this aint no valid json"{'
+    self.assertTrue(main_helpers.check_host_ufs_serving())
 
 
 class TestMainHelpers(unittest.TestCase):
