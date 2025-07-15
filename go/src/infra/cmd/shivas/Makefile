@@ -1,6 +1,8 @@
+git_commit := $(shell git rev-parse HEAD)
+
 .PHONY: shivas
 shivas:
-	go build -o shivas main.go
+	go build -ldflags "-X main.Version=git:${git_commit}" -o shivas main.go
 
 .PHONY: test
 test:
