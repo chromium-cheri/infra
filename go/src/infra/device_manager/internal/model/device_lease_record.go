@@ -414,6 +414,7 @@ func ListLeases(ctx context.Context, db *sql.DB, pageToken database.PageToken, p
 			&releasedTime,
 			&expirationTime,
 			&lastUpdatedTime,
+			&lease.UserPayload,
 		)
 		if err != nil {
 			return nil, "", fmt.Errorf("ListLeases: %w", err)
@@ -468,7 +469,8 @@ func buildListLeasesQuery(ctx context.Context, pageToken database.PageToken, pag
 			leased_time,
 			released_time,
 			expiration_time,
-			last_updated_time
+			last_updated_time,
+			user_payload
 		FROM "DeviceLeaseRecords"`
 
 	var idFilter string
