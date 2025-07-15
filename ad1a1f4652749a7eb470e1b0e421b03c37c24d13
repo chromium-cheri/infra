@@ -16,6 +16,24 @@
       "message": "full uploads any pure steps, but fallback only updates remote-executable steps?\n\ncan we use config to set `impure` for non-remote steps to achieve \"fallback\" strategy?",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470f188d_d248a425",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-15T03:49:40Z",
+      "side": 1,
+      "message": "\"fallback\" is remote-executable steps that also failed remote-execution.\n\non our side we want this for transient issues such as load or server bugs. step config is not quite what we want since that would need to be known ahead of time.",
+      "parentUuid": "49016401_7286e9c6",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
