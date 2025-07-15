@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0c3270b_abea9fbb",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-15T01:23:59Z",
+      "side": 1,
+      "message": "Still returning `\u0026Error` here?\n\nhttps://source.chromium.org/search?q\u003d(return%5C%20%5Ba-zA-Z%5D%2B%3FError)\u0026ss\u003dchromium%2Finfra%2Finfra_superproject:infra%2Fgo%2Fsrc%2Finfra%2Fbuild%2Fsiso%2F",
+      "parentUuid": "564dbd29_b5751dca",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ba8f5e9_8a99247b",
         "filename": "go/src/infra/build/gong/gn/syntax/error_kind.go",
         "patchSetId": 12
