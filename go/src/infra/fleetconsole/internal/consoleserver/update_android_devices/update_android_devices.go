@@ -7,7 +7,6 @@ package updateandroiddevices
 import (
 	"context"
 	"database/sql"
-	"iter"
 	"maps"
 	"slices"
 
@@ -39,22 +38,6 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 	err = updateAndroidHostsTable(ctx, tx, host)
 	if err != nil {
 		return err
-	}
-
-	for runTargetLabNameHostGroup := range uniqueRunTargetsLabNamesHostGroups(devices) {
-		err = updateLatestDailyMaxTable(ctx, tx, runTargetLabNameHostGroup)
-		if err != nil {
-			return err
-		}
-
-		slo, minimumRepairs, devicesOffline, totalDevices := calculateSlo(ctx, tx, runTargetLabNameHostGroup)
-		err = updateAndroidRepairMetricsTable(ctx, tx,
-			runTargetLabNameHostGroup,
-			slo, minimumRepairs, devicesOffline, totalDevices,
-		)
-		if err != nil {
-			return err
-		}
 	}
 
 	return nil
@@ -130,24 +113,4 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 	}
 
 	return host, slices.Collect(maps.Values(devices))
-}
-
-type runTargetsLabNamesHostGroups struct {
-	runTarget string
-	hostGroup string
-	labName   string
-}
-
-func uniqueRunTargetsLabNamesHostGroups(devices []device) iter.Seq[runTargetsLabNamesHostGroups] {
-	out := make(map[string]runTargetsLabNamesHostGroups)
-	for _, device := range devices {
-		key := device.runTarget + device.labName + device.hostGroup
-
-		out[key] = runTargetsLabNamesHostGroups{
-			runTarget: device.runTarget,
-			hostGroup: device.hostGroup,
-			labName:   device.labName,
-		}
-	}
-	return maps.Values(out)
 }

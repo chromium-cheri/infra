@@ -23,13 +23,13 @@ func TestCalculateSlo(t *testing.T) {
 	t.Parallel()
 	ctx := context.Background()
 
-	mockTarget := runTargetsLabNamesHostGroups{
-		runTarget: "test-target",
-		labName:   "test-lab",
-		hostGroup: "test-group",
+	mockTarget := RunTargetsLabNamesHostGroups{
+		RunTarget: "test-target",
+		LabName:   "test-lab",
+		HostGroup: "test-group",
 	}
 
-	deviceCountsCols := []string{"gone", "fastboot", "unavailable", "available", "allocated", "offline", "total"}
+	deviceCountsCols := []string{"allocated", "offline", "total"}
 	maxAllocatedCols := []string{"max"}
 
 	t.Run("Nice SLO", func(t *testing.T) {
@@ -40,21 +40,17 @@ func TestCalculateSlo(t *testing.T) {
 		// 1 offline, 100 total, 10 max allocated
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('gone', 'offline') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('fastboot') THEN 1 ELSE 0 END) AS v1,
-			SUM(CASE WHEN LOWER(state) IN ('unavailable', 'unknown') THEN 1 ELSE 0 END) AS v2,
-			SUM(CASE WHEN LOWER(state) IN ('available', 'idle', 'online') THEN 1 ELSE 0 END) AS v3,
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v4,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v5,
-			COUNT(*) AS v6
+			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
+			COUNT(*) AS v2
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0, 0, 90, 9, 0, 100))
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(9, 0, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -63,13 +59,13 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(10))
 
 		tx, err := db.BeginTx(ctx, nil)
 		assert.Loosely(t, err, should.BeNil)
 
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_NICE))
 		assert.Loosely(t, minRepairs, should.Equal(0))
@@ -86,21 +82,17 @@ func TestCalculateSlo(t *testing.T) {
 		// 9 offline, 100 total, 85 max allocated
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('gone', 'offline') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('fastboot') THEN 1 ELSE 0 END) AS v1,
-			SUM(CASE WHEN LOWER(state) IN ('unavailable', 'unknown') THEN 1 ELSE 0 END) AS v2,
-			SUM(CASE WHEN LOWER(state) IN ('available', 'idle', 'online') THEN 1 ELSE 0 END) AS v3,
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v4,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v5,
-			COUNT(*) AS v6
+			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
+			COUNT(*) AS v2
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(12, 0, 0, 10, 21, 11, 100))
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(21, 11, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -109,11 +101,11 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(25))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_WATCH))
 		assert.Loosely(t, minRepairs, should.Equal(3))
@@ -130,21 +122,17 @@ func TestCalculateSlo(t *testing.T) {
 		// 11 offline, 100 total, 80 max allocated
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('gone', 'offline') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('fastboot') THEN 1 ELSE 0 END) AS v1,
-			SUM(CASE WHEN LOWER(state) IN ('unavailable', 'unknown') THEN 1 ELSE 0 END) AS v2,
-			SUM(CASE WHEN LOWER(state) IN ('available', 'idle', 'online') THEN 1 ELSE 0 END) AS v3,
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v4,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v5,
-			COUNT(*) AS v6
+			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
+			COUNT(*) AS v2
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(11, 0, 0, 80, 79, 11, 100))
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(79, 11, 100))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -153,11 +141,11 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(80))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_BREACHED))
 		assert.Loosely(t, minRepairs, should.Equal(3))
@@ -173,21 +161,17 @@ func TestCalculateSlo(t *testing.T) {
 		mock.ExpectBegin()
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT
-			SUM(CASE WHEN LOWER(state) IN ('gone', 'offline') THEN 1 ELSE 0 END) AS v0,
-			SUM(CASE WHEN LOWER(state) IN ('fastboot') THEN 1 ELSE 0 END) AS v1,
-			SUM(CASE WHEN LOWER(state) IN ('unavailable', 'unknown') THEN 1 ELSE 0 END) AS v2,
-			SUM(CASE WHEN LOWER(state) IN ('available', 'idle', 'online') THEN 1 ELSE 0 END) AS v3,
-			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v4,
-			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v5,
-			COUNT(*) AS v6
+			SUM(CASE WHEN LOWER(state) IN ('allocated', 'busy') THEN 1 ELSE 0 END) AS v0,
+			SUM(CASE WHEN LOWER(state) IN ('offline', 'gone', 'missing') THEN 1 ELSE 0 END) AS v1,
+			COUNT(*) AS v2
 		FROM "android_devices"
 		WHERE
 			((lab_name = $1) AND
 			(host_group = $2) AND
 			(run_target = $3))
 		;
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
-			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0, 0, 0, 0, 0, 0))
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
+			WillReturnRows(sqlmock.NewRows(deviceCountsCols).AddRow(0, 0, 0))
 		mock.ExpectQuery(regexp.QuoteMeta(`
 		SELECT MAX(max_devices_allocated)
 		FROM android_daily_max_devices
@@ -196,11 +180,11 @@ func TestCalculateSlo(t *testing.T) {
 			host_group = $2 AND
 			run_target = $3 AND
 			period_start >= NOW() - INTERVAL '14 days'
-		`)).WithArgs(mockTarget.labName, mockTarget.hostGroup, mockTarget.runTarget).
+		`)).WithArgs(mockTarget.LabName, mockTarget.HostGroup, mockTarget.RunTarget).
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(0))
 
 		tx, _ := db.BeginTx(ctx, nil)
-		slo, minRepairs, offline, total := calculateSlo(ctx, tx, mockTarget)
+		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
 		assert.Loosely(t, slo, should.Equal(fleetconsolerpc.RepairMetric_NICE))
 		assert.Loosely(t, minRepairs, should.Equal(0))
@@ -219,10 +203,10 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 		assert.Loosely(t, err, should.BeNil)
 		defer db.Close()
 
-		mockTarget := runTargetsLabNamesHostGroups{
-			runTarget: "test-target",
-			labName:   "test-lab",
-			hostGroup: "test-group",
+		mockTarget := RunTargetsLabNamesHostGroups{
+			RunTarget: "test-target",
+			LabName:   "test-lab",
+			HostGroup: "test-group",
 		}
 
 		mock.ExpectBegin()
@@ -252,9 +236,9 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 				total_devices = EXCLUDED.total_devices;
 			`)).WithArgs(
 			expectedSLO.String(),
-			mockTarget.labName,
-			mockTarget.hostGroup,
-			mockTarget.runTarget,
+			mockTarget.LabName,
+			mockTarget.HostGroup,
+			mockTarget.RunTarget,
 			strconv.Itoa(expectedMinimumRepairs),
 			strconv.Itoa(expectedDevicesOffline),
 			strconv.Itoa(expectedTotalDevices),
@@ -263,7 +247,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 		tx, err := db.BeginTx(ctx, nil)
 		assert.Loosely(t, err, should.BeNil)
 
-		err = updateAndroidRepairMetricsTable(ctx, tx, mockTarget,
+		err = UpdateAndroidRepairMetricsTable(ctx, tx, mockTarget,
 			expectedSLO,
 			expectedMinimumRepairs,
 			expectedDevicesOffline,
