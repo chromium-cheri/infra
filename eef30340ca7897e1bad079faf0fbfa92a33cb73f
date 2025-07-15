@@ -16,6 +16,24 @@
       "message": "The UpdateDracHost function updated the associated DHCP configuration but failed to save the parent DRAC entity itself. This same logical flaw existed for KVM and RPM entities in their respective Update\u003cEntity\u003eHost functions. The fix proposed is to add a batch update call to each of these functions, ensuring the parent entity is explicitly saved after a network update, which correctly triggers the updateTime field to be refreshed.",
       "revId": "eef30340ca7897e1bad079faf0fbfa92a33cb73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c61550b_00ae8402",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-15T09:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76fd523c_d908d943",
+      "revId": "eef30340ca7897e1bad079faf0fbfa92a33cb73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
