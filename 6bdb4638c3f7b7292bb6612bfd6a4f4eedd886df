@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74183d80_67fb14af",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_NinjaLog/buildtools/stamp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-15T05:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385ae533_ff33876f",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 48
+      },
+      "revId": "6bdb4638c3f7b7292bb6612bfd6a4f4eedd886df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b73e4231_fdde7ffc",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-15T04:49:29Z",
       "side": 1,
       "message": "redundant declaration?",
+      "revId": "6bdb4638c3f7b7292bb6612bfd6a4f4eedd886df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78fe6f32_82125b79",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_NinjaLog/buildtools/stamp.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-15T05:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b73e4231_fdde7ffc",
       "revId": "6bdb4638c3f7b7292bb6612bfd6a4f4eedd886df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
