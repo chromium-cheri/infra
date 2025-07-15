@@ -11,7 +11,9 @@ import (
 	"io"
 	"log"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"time"
 )
 
 // AbstractCommand represents a CLI grouping (e.g.: run as server, run as CLI, etc)
@@ -43,6 +45,20 @@ func SetUpLog(dir string) (*log.Logger, error) {
 	newLog.SetOutput(io.MultiWriter(lf, os.Stderr))
 	newLog.SetPrefix("<cros-fw-provision>")
 	newLog.SetFlags(log.LstdFlags | log.Lshortfile | log.Lmsgprefix)
+
+	// TODO(b/420710305): Remove this when we don't see Task bot died errors any more
+	// Periodically log the free memory on the system.
+	go func() {
+		for {
+			out, err := exec.Command("free", "-h").CombinedOutput()
+			if err != nil {
+				newLog.Printf("free -h failed: %v", err)
+			} else {
+				newLog.Printf("free -h:\n%s", string(out))
+			}
+			time.Sleep(1 * time.Minute)
+		}
+	}()
 	return newLog, nil
 }
 
