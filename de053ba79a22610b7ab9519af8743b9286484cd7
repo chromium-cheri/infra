@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8ef7c4c_cf13cf27",
+        "filename": "go/src/infra/build/gong/gn/syntax/error.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-15T01:43:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c3270b_abea9fbb",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 14
+      },
+      "revId": "de053ba79a22610b7ab9519af8743b9286484cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ba8f5e9_8a99247b",
