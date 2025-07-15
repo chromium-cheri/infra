@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58df188f_ca6593f0",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T19:06:49Z",
+      "side": 1,
+      "message": "Should at least review the diffs you apply (go/tott/750.md)",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "d9f0b9c5ea7cba9bce52346339d606d87c30286e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

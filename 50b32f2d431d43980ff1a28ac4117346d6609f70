@@ -236,6 +236,30 @@
       },
       "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a2e9be_2c546abe",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T19:06:49Z",
+      "side": 1,
+      "message": "Still not right to be storing two different vars (ie: draining_host and serving_host). Just move the logging upstream and unify",
+      "parentUuid": "3b4c9d8f_5b7e4a27",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 41
+      },
+      "revId": "50b32f2d431d43980ff1a28ac4117346d6609f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a7646a_a056bc75",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-15T19:06:49Z",
+      "side": 0,
+      "message": "Prev this was organized as std libs in one chunk, 3p libs in the next chunk (ie just six), then local libs in the final chunk. Unless pylint or some other formatter is forcing you to change this, it should be restored",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 50
+      },
+      "revId": "f56cb128f5c6e390e459e2027b1e6b2006dcbf9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
