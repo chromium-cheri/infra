@@ -20,6 +20,9 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 		return errors.Reason("invalid lab resource: host or identifier is nil").Err()
 	}
 	host, devices := parseHostAndDevice(labResource)
+	if host == nil || devices == nil {
+		return errors.Fmt("Invalid host or devices, labResource: %v", labResource)
+	}
 
 	err = updateAndroidDevicesTable(ctx, tx, devices)
 	if err != nil {
@@ -69,7 +72,7 @@ type device struct {
 	state     string
 }
 
-func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (host, []device) {
+func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (*host, []device) {
 	hostname := labResource.HostEntry.Identifier["host_name"]
 	host_group := ""
 	for _, attr := range labResource.HostEntry.Attribute {
@@ -84,10 +87,13 @@ func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (host, []de
 		}
 	}
 
-	host := host{
+	host := &host{
 		hostname:   hostname,
 		host_group: host_group,
 		state:      hostState,
+	}
+	if hostname == "" || host_group == "" {
+		return nil, nil
 	}
 
 	devices := make([]device, len(labResource.DeviceEntry))
@@ -104,12 +110,14 @@ func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (host, []de
 
 		}
 
-		devices[i] = device{
-			id:        d.Identifier["device_serial"],
-			labName:   labResource.HostEntry.Identifier["lab_name"],
-			hostGroup: host_group,
-			runTarget: runTarget,
-			state:     state,
+		if id := d.Identifier["device_serial"]; id != "" {
+			devices[i] = device{
+				id:        id,
+				labName:   labResource.HostEntry.Identifier["lab_name"],
+				hostGroup: host_group,
+				runTarget: runTarget,
+				state:     state,
+			}
 		}
 	}
 
