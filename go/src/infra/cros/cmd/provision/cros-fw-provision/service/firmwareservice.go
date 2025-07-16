@@ -790,22 +790,6 @@ func (fws *FirmwareService) GetEcRwPath() string {
 	return fws.ecRwPath.GetPath()
 }
 
-type configData struct {
-	ChromeOS struct {
-		Configs []struct {
-			Firmware struct {
-				BuildTargets struct {
-					// AP image name, if missing fallback to ImageName
-					Coreboot string `yaml:"coreboot"`
-					EC       string `yaml:"ec"`
-					ZephyrEC string `yaml:"zephyr-ec"`
-				} `yaml:"build-targets"`
-				ImageName string `yaml:"image-name"`
-			} `yaml:"firmware"`
-		}
-	}
-}
-
 // ReadAPFRID reads the AP FRID from the DUT.
 func (fws *FirmwareService) ReadAPFRID(ctx context.Context) (string, error) {
 	// The AP FRID should match this pattern.
@@ -887,6 +871,24 @@ func (fws *FirmwareService) ReadFRID(ctx context.Context) error {
 	return nil
 }
 
+type firmwareConfig struct {
+	BuildTargets struct {
+		// AP image name, if missing fallback to ImageName
+		Coreboot string `yaml:"coreboot"`
+		EC       string `yaml:"ec"`
+		ZephyrEC string `yaml:"zephyr-ec"`
+	} `yaml:"build-targets"`
+	ImageName string `yaml:"image-name"`
+}
+
+type configData struct {
+	ChromeOS struct {
+		Configs []struct {
+			Firmware firmwareConfig `yaml:"firmware"`
+		}
+	}
+}
+
 // ReadConfigYAML downloads config.yaml from the DUT and find the firmware binary names that should be used.
 func (fws *FirmwareService) ReadConfigYAML(ctx context.Context) error {
 	out, err := fws.connection.RunCmd(ctx, "crosid", nil)
@@ -910,41 +912,28 @@ func (fws *FirmwareService) ReadConfigYAML(ctx context.Context) error {
 	log.Printf("DUT configIndex = %d", configIndex)
 
 	yamlPath := "/usr/share/chromeos-config/yaml/config.yaml"
-	ok, err := fws.connection.PathExists(ctx, yamlPath)
-	if err != nil {
-		return errors.Wrap(err, "failed to check config.yaml")
-	} else if !ok {
-		log.Printf("No config.yaml found on DUT at %q", yamlPath)
-		return nil
-	}
-
-	configFile, err := fws.connection.FetchFile(ctx, yamlPath)
+	config, err := parseConfigYaml(ctx, yamlPath, configIndex, fws.connection)
 	if err != nil {
 		return errors.Wrapf(err, "failed to read %q", yamlPath)
 	}
-	defer configFile.Close()
-	configYaml := configData{}
-	parser := yaml.NewDecoder(configFile)
-	err = parser.Decode(&configYaml)
-	if err != nil {
-		return errors.Wrap(err, "failed to parse config.yaml")
+	if config == nil {
+		log.Printf("config.yaml not found, using blanks for AP: %s EC(legacy): %s EC(standalone): %s", fws.CorebootName, fws.LegacyECName, fws.StandaloneECName)
+		return nil
 	}
-	config := configYaml.ChromeOS.Configs[configIndex]
-	log.Printf("config entry: %+v", config)
-	thisAPName := config.Firmware.BuildTargets.Coreboot
+	thisAPName := config.BuildTargets.Coreboot
 	if thisAPName == "" {
-		thisAPName = config.Firmware.ImageName
+		thisAPName = config.ImageName
 	}
 	if thisAPName != "" {
 		fws.CorebootName = thisAPName
 	}
 	// Bizarrely, firmware branch builders use the coreboot name for the ec.bin file for zephyr binaries.
-	if config.Firmware.BuildTargets.ZephyrEC != "" {
-		fws.StandaloneECName = config.Firmware.BuildTargets.ZephyrEC
+	if config.BuildTargets.ZephyrEC != "" {
+		fws.StandaloneECName = config.BuildTargets.ZephyrEC
 		fws.LegacyECName = thisAPName
 	} else {
-		fws.StandaloneECName = config.Firmware.BuildTargets.EC
-		fws.LegacyECName = config.Firmware.BuildTargets.EC
+		fws.StandaloneECName = config.BuildTargets.EC
+		fws.LegacyECName = config.BuildTargets.EC
 	}
 	// Special case for reef boards. See b/398900326
 	if fws.CorebootName != fws.LegacyECName && fws.LegacyECName == "reef" {
@@ -953,6 +942,41 @@ func (fws *FirmwareService) ReadConfigYAML(ctx context.Context) error {
 	}
 	log.Printf("config.yaml image names AP: %s EC(legacy): %s EC(standalone): %s", fws.CorebootName, fws.LegacyECName, fws.StandaloneECName)
 	return nil
+}
+
+func parseConfigYaml(ctx context.Context, yamlPath string, configIndex int, connection commonutils.ServiceAdapterInterface) (*firmwareConfig, error) {
+	out, err := connection.RunCmd(ctx, "jq", []string{
+		fmt.Sprintf("<%s", Escape(yamlPath)), Escape(fmt.Sprintf(".chromeos.configs[%d].firmware", configIndex)),
+	})
+	if err == nil {
+		var config firmwareConfig
+		err = yaml.Unmarshal([]byte(out), &config)
+		if err != nil {
+			return nil, errors.Wrap(err, "failed to parse jq output")
+		}
+		return &config, nil
+	}
+	log.Printf("jq command failed, falling back to full file parsing: %v %s", err, out)
+	ok, err := connection.PathExists(ctx, yamlPath)
+	if err != nil {
+		return nil, errors.Wrap(err, "failed to check config.yaml")
+	} else if !ok {
+		log.Printf("No config.yaml found on DUT at %q", yamlPath)
+		return nil, nil
+	}
+
+	configFile, err := connection.FetchFile(ctx, yamlPath)
+	if err != nil {
+		return nil, errors.Wrapf(err, "failed to read %q", yamlPath)
+	}
+	defer configFile.Close()
+	parser := yaml.NewDecoder(configFile)
+	var config configData
+	err = parser.Decode(&config)
+	if err != nil {
+		return nil, errors.Wrap(err, "failed to parse config.yaml")
+	}
+	return &config.ChromeOS.Configs[configIndex].Firmware, nil
 }
 
 // DownloadAndProcess gets ready to extract the selected archive.
