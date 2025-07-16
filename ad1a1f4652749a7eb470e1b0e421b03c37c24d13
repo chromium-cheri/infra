@@ -52,6 +52,24 @@
       "parentUuid": "470f188d_d248a425",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b09baa_02dfba9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-16T21:37:56Z",
+      "side": 1,
+      "message": "This should exit if remote-fallback didn\u0027t happen? \n\n```\n\t// Check trustedLocal upload modes\n\tres, _ :\u003d step.cmd.RemoteFallbackResult()\n\tif b.reCacheEnableWriteStrategy \u003d\u003d \"fallback\" \u0026\u0026 res \u003d\u003d nil {\n\t\treturn nil\n\t}\n```\n\nI can add a unit test with the newflag if that is helpful to be certain.",
+      "parentUuid": "db25c485_eea27a62",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
