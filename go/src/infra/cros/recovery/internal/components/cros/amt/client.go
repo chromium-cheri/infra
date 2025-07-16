@@ -61,6 +61,7 @@ type AMTClient struct {
 	// response to a given nonce value. Required when using "auth"
 	// or "auth-int" modes.
 	nc int
+	pe                           PingExecutor
 }
 
 // NewAMTClient returns a new AMTClient instance.
@@ -72,7 +73,8 @@ func NewAMTClient(ctx context.Context, hostname string, username string, passwor
 			TLSClientConfig: &tlsConfig,
 		}
 	}
-	return &AMTClient{hostname, username, password, useTLS, &t, 0}
+	pe := DefaultPingExecutor{}
+	return &AMTClient{hostname, username, password, useTLS, &t, 0, &pe}
 }
 
 // uri returns the WS-Management endpoint URI.
@@ -204,14 +206,32 @@ func (c AMTClient) SetPowerState(ctx context.Context, state string) error {
 	}
 }
 
+// PingExecutor defines the interface for executing commands.
+type PingExecutor interface {
+	Run(cmd *exec.Cmd) error
+	Command(name string, arg ...string) *exec.Cmd
+}
+
+// DefaultPingExecutor is a concrete implementation of PingExecutor
+// that uses the standard os/exec package.
+type DefaultPingExecutor struct{}
+
+func (d *DefaultPingExecutor) Run(cmd *exec.Cmd) error {
+	return cmd.Run()
+}
+
+func (d *DefaultPingExecutor) Command(name string, arg ...string) *exec.Cmd {
+	return exec.Command(name, arg...)
+}
+
 // Ping the AMT interface count times or until it responds.
 func (c AMTClient) Ping(count int) error {
+	// Ping once with a timeout of one second.
+	cmd := c.pe.Command("ping", c.hostname, "-c", "1", "-W", "1")
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
 	for range count {
-		// Ping once with a timeout of one second.
-		cmd := exec.Command("ping", c.hostname, "-c", "1", "-W", "1")
-		var stderr bytes.Buffer
-		cmd.Stderr = &stderr
-		if err := cmd.Run(); err == nil {
+		if err := c.pe.Run(cmd); err == nil {
 			return nil
 		}
 	}
