@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7951d456_9610877b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-07-16T16:08:43Z",
+      "side": 1,
+      "message": "is this necessary? wouldn\u0027t AL run automatically just not have variant info? doing this explicitly sounds good to me but wondering if not doing that is going to affect anything as of today.",
+      "range": {
+        "startLine": 413,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 12
+      },
+      "revId": "923b3d8b2ab8b98b1e34dd40dd4e398040b821f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
