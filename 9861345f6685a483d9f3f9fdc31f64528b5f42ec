@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cb1e46_ae349a35",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-16T06:35:42Z",
+      "side": 1,
+      "message": "ah, it\u0027s .siso_failed_targets",
+      "parentUuid": "8f6ba3e1_630bd947",
+      "range": {
+        "startLine": 910,
+        "startChar": 34,
+        "endLine": 910,
+        "endChar": 52
+      },
+      "revId": "9861345f6685a483d9f3f9fdc31f64528b5f42ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a428d44_2e489874",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-16T06:35:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e5ee20_1e8cbe5b",
+      "range": {
+        "startLine": 910,
+        "startChar": 4,
+        "endLine": 910,
+        "endChar": 16
+      },
+      "revId": "9861345f6685a483d9f3f9fdc31f64528b5f42ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c700f433_bb0d44b7",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-16T06:21:26Z",
       "side": 1,
       "message": "nit: extremely long if condition? could this be improved by splitting into variable(s) or func?",
+      "range": {
+        "startLine": 914,
+        "startChar": 4,
+        "endLine": 914,
+        "endChar": 152
+      },
+      "revId": "9861345f6685a483d9f3f9fdc31f64528b5f42ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7075959_457ea839",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-16T06:35:42Z",
+      "side": 1,
+      "message": "hmm, not sure it would improved by splitting..",
+      "parentUuid": "c700f433_bb0d44b7",
       "range": {
         "startLine": 914,
         "startChar": 4,
