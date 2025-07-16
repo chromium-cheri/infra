@@ -29,22 +29,16 @@ func releaseCmd() *cobra.Command {
 				return fmt.Errorf("NextDutReleaseVersions is empty, failed to release")
 			}
 
-			versionForRelease := config.NextDutReleaseVersions[0]
-
 			log.Logger.Printf("Update nextDutReleaseVersions to []")
 			config.NextDutReleaseVersions = []string{}
-
-			log.Logger.Printf("Update bundle with nextChameleondCommit to have real version")
-			bundle, err := release.SelectChameleondBundleByNextCommit(config)
-			if err != nil {
-				return err
-			}
-			bundle.MinDutReleaseVersion = versionForRelease
 
 			log.Logger.Printf("Removing commit from NextChameleondCommit field")
 			config.NextChameleondCommit = ""
 
-			releaseManager.UpdateConfig(cmd.Context(), config, false)
+			config, err := releaseManager.UpdateConfig(cmd.Context(), config, false)
+			if err != nil {
+				return err
+			}
 
 			return nil
 		},
