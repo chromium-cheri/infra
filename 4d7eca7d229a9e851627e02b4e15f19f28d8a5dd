@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7694e0e0_c6d5e612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-16T20:10:35Z",
+      "side": 1,
+      "message": "LGTM with one nit - nice work!",
+      "revId": "4d7eca7d229a9e851627e02b4e15f19f28d8a5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b119c65_561e4fa3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/schedule_autorepair.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-16T20:10:35Z",
+      "side": 1,
+      "message": "Nit: I think it may make sense to move these into constants at the top of the file, so it\u0027s easy to find this info that might need to changed later in the future.",
+      "range": {
+        "startLine": 94,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 25
+      },
+      "revId": "4d7eca7d229a9e851627e02b4e15f19f28d8a5dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
