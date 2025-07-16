@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05e5ee20_1e8cbe5b",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 910,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-16T06:23:30Z",
+      "side": 1,
+      "message": "```suggestion\n\t// In prepare mode for ide_query, it won\u0027t record .siso_last_targets\n```",
+      "range": {
+        "startLine": 910,
+        "startChar": 4,
+        "endLine": 910,
+        "endChar": 16
+      },
+      "revId": "9861345f6685a483d9f3f9fdc31f64528b5f42ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c700f433_bb0d44b7",
         "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
         "patchSetId": 1
