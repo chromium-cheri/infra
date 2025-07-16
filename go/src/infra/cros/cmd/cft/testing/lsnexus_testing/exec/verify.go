@@ -58,6 +58,11 @@ func verify(ctx context.Context, logger *log.Logger, a *args) error {
 	if err := verifyServodAPIs(ctx, logger, a, cl); err != nil {
 		return fmt.Errorf("failed to verify servod related APIs via LSNexus at %s: %w", lsnexusTestServerAddr, err)
 	}
+	defer func() {
+		if _, err := cl.StopServod(ctx, &lsnexus.StopServodRequest{}); err != nil {
+			logger.Println("Failed to stop servod: ", err)
+		}
+	}()
 	// Verify file-related APIs.
 	if err := verifyFileAPIs(ctx, logger, a, cl); err != nil {
 		return fmt.Errorf("failed to verify file related APIs via LSNexus at %s: %w", lsnexusTestServerAddr, err)
