@@ -34,6 +34,24 @@
       "parentUuid": "49016401_7286e9c6",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db25c485_eea27a62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-16T02:23:54Z",
+      "side": 1,
+      "message": "Don\u0027t we include any remote-executable but ran-locally steps, i.e. not only fallback, but also fastlocal/startlocal etc?",
+      "parentUuid": "470f188d_d248a425",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
