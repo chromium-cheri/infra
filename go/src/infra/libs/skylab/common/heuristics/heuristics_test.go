@@ -163,7 +163,7 @@ func TestLooksLikeFieldMask(t *testing.T) {
 		{
 			name: "underscore",
 			in:   "invalid_field_mask",
-			out:  false,
+			out:  true,
 		},
 		{
 			name: "a6",
@@ -178,7 +178,7 @@ func TestLooksLikeFieldMask(t *testing.T) {
 		{
 			name: "a6E8_aaaa",
 			in:   "a6E8_aaaa",
-			out:  false,
+			out:  true,
 		},
 		{
 			name: "a6E8.aaaa",
