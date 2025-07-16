@@ -22,6 +22,30 @@
       },
       "revId": "923b3d8b2ab8b98b1e34dd40dd4e398040b821f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5d7bd3_0e1578cf",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1505932
+      },
+      "writtenOn": "2025-07-16T18:52:18Z",
+      "side": 1,
+      "message": "Yes, this is necessary because of the way we find the CrOS board variants via the build label. For AL the build format is different so it was mistakenly adding variants to boards, e.g. build `corsola-trunk_staging-userdebug/13780806` would lead to board being set to `corsola-trunk_staging-userdebug` instead of just `corsola`.",
+      "parentUuid": "7951d456_9610877b",
+      "range": {
+        "startLine": 413,
+        "startChar": 1,
+        "endLine": 413,
+        "endChar": 12
+      },
+      "revId": "923b3d8b2ab8b98b1e34dd40dd4e398040b821f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
