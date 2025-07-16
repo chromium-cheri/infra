@@ -34,6 +34,24 @@
       "parentUuid": "4b084843_6a5658e6",
       "revId": "694176d2661ba8bff820c3599058d4fbc740db95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfd2a88_612a270c",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-16T00:23:40Z",
+      "side": 1,
+      "message": "Could you elaborate further on your proposed solution @ukai@google.com\n\nAccording to the document go/how-to-err-in-go, it says that we should *not* be using `errors.Is` to distinguish these, but instead we should use `errors.As` (since this is a structured error).\n\nAFAICT, we use the exact mechanisms it proposes. \n`syntax.AsErrKind(err, tc.wantErrKind)` is just a shortcut for:\n\n```\nvar syntaxErr *syntax.Error\nif errors.As(err, \u0026syntaxErr) {\n  if error.Kind() !\u003d wantErrKind {\n    // handle different syntax error\n  } else {\n    // handle success\n} else {\n  // handle non-syntax error\n}\n```\n\nThis shortcut was made because non-syntax errors should be treated the same as a different type of syntax error.",
+      "parentUuid": "4435b3af_18168fe8",
+      "revId": "694176d2661ba8bff820c3599058d4fbc740db95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
