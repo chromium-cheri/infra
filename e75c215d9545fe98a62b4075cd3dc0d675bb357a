@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b82ef8_22759bfa",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-17T10:15:46Z",
+      "side": 1,
+      "message": "Basically it will always attempt to call `tx.Rollback()` but, if we correctly got to the end of the code, the transaction will already have been committed, and the rollback will fail with `sql.ErrTxDone`.",
+      "parentUuid": "6d5b9414_8d2894f6",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "e75c215d9545fe98a62b4075cd3dc0d675bb357a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a89364_9125674a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c4a417_2d6f0ed9",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-17T10:15:46Z",
+      "side": 1,
+      "message": "I guess it doesn\u0027t really matter. I took it out for now and we can add it back if the db gets filled too much",
+      "parentUuid": "d5a89364_9125674a",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "e75c215d9545fe98a62b4075cd3dc0d675bb357a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "816b8c4c_336297b3",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-17T09:57:41Z",
       "side": 1,
       "message": "leftover?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 85
+      },
+      "revId": "e75c215d9545fe98a62b4075cd3dc0d675bb357a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b06e88_22d8f6ff",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-17T10:15:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "816b8c4c_336297b3",
       "range": {
         "startLine": 114,
         "startChar": 0,
