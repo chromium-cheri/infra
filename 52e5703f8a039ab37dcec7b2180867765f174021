@@ -139,6 +139,24 @@
       "message": "aarch would be arm - you would want x86_64",
       "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20918062_7faad32f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1538487
+      },
+      "writtenOn": "2025-07-17T21:42:48Z",
+      "side": 1,
+      "message": "I think I got it. I had to create a map to find the prebuilt file correctly. Thanks Robbie for answering my question.",
+      "parentUuid": "c2ddc87e_89ea5549",
+      "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
