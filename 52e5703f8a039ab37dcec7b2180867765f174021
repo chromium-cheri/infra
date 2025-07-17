@@ -86,6 +86,24 @@
       "parentUuid": "c75e77f6_82cd35a5",
       "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37156a53_f137967b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1538487
+      },
+      "writtenOn": "2025-07-17T21:07:13Z",
+      "side": 1,
+      "message": "The [bot] is x64 machine. Does \"manylinux2014_aarch64\" work?",
+      "parentUuid": "3fcb3ae1_ba59a6bd",
+      "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
