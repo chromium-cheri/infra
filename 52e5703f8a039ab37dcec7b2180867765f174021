@@ -33,6 +33,23 @@
       "message": "Probably? +philwo\n\nNot sure who is in the best place to dig into investigating this at the moment.",
       "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fcb3ae1_ba59a6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-17T21:00:21Z",
+      "side": 1,
+      "message": "There are a bunch of prebuilts - you may be able to massage the wheels spec to get it to pull one of them. I assume it\u0027s only needed for linux amd64? (https://pypi.org/project/tiktoken/0.3.3/#files)",
+      "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
