@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58713398_4a3d92d2",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-07-17T21:30:03Z",
+      "side": 1,
+      "message": "If missing, ass another test case when there is no servo_state mentioned as dependency. In that case there should be no servo-deployed dependency",
+      "revId": "c54918cc05ba9deb9ad77e039cc30fa87e30f769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
