@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5b9414_8d2894f6",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-17T09:57:41Z",
+      "side": 1,
+      "message": "doesn\u0027t this syntax mean that we will always try to rollback the transaction even if it was successful?",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 4
+      },
+      "revId": "e75c215d9545fe98a62b4075cd3dc0d675bb357a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5a89364_9125674a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-17T09:57:41Z",
+      "side": 1,
+      "message": "actually do we need to delete them? Unless it gives us some concrete benefits maybe it\u0027s good to keep them for audit reasons?",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "e75c215d9545fe98a62b4075cd3dc0d675bb357a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "816b8c4c_336297b3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-17T09:57:41Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 85
+      },
+      "revId": "e75c215d9545fe98a62b4075cd3dc0d675bb357a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
