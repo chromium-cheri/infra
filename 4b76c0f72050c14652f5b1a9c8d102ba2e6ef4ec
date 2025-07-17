@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b80166_0bfc953a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1538487
+      },
+      "writtenOn": "2025-07-17T16:31:33Z",
+      "side": 1,
+      "message": "Unfortunately, I was unable to upload the wheel to the experimental environment to detect all dependencies. To unblock myself, I may need to submit multiple CLs. Apologies for the inconvenience.",
+      "revId": "4b76c0f72050c14652f5b1a9c8d102ba2e6ef4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
