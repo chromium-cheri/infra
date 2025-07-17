@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "419c0b56_ec8aab2b",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T09:37:53Z",
+      "side": 1,
+      "message": "I think you can simplify this like \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_modules/cipd/examples/full.py;l\u003d188;drc\u003db80f470ca4937108d03c56e474e1566cdc165631",
+      "revId": "087b7c69f6dbc8dcc8a5421eac2111e9b1fc0092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22502ecc_432fe20f",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T09:37:53Z",
+      "side": 1,
+      "message": "This can be merged with L88?",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "087b7c69f6dbc8dcc8a5421eac2111e9b1fc0092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e244a41_dff9e639",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T09:37:53Z",
+      "side": 1,
+      "message": "Can we merge these two with statement like\n```\nwith api.golang(...), api.context(...):\n```\n?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "087b7c69f6dbc8dcc8a5421eac2111e9b1fc0092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
