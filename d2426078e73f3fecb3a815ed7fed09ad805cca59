@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6e9a721_b4af7a52",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T08:28:39Z",
+      "side": 1,
+      "message": "Does this recipe need this assertion?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d714014d_8406809d",
         "filename": "recipes/recipes/build_repo_trybot.py",
         "patchSetId": 7
