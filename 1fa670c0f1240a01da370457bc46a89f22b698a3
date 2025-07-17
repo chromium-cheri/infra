@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf820e6_19ee7fbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-07-17T14:54:29Z",
+      "side": 1,
+      "message": "While it looks OK to me, I don\u0027t have much context on this code. Approving, but maybe Junji should also take a look?",
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51db730f_687ced19",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-07-17T14:54:29Z",
+      "side": 1,
+      "message": "Super nit\n\n```suggestion\n\t\t// TODO: b/432374760 - need to strip ${postCmd} part?\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
