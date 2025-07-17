@@ -50,6 +50,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d714014d_8406809d",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T08:26:50Z",
+      "side": 1,
+      "message": "We aren\u0027t using `api.infra_checkout.checkout()` on purpose?\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipes/infra_repo_trybot.py;l\u003d57;drc\u003d27612d94b243890a5db74545bb226a69355493d6",
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4500aaaa_53a3a028",
         "filename": "recipes/recipes/build_repo_trybot.py",
         "patchSetId": 7
