@@ -1,14 +1,98 @@
 # Gemini Code Assist - LUCI Fleet UI Subproject Context
 
-This document provides context for the LUCI Fleet Console subproject to AI code assistants like Gemini.
+This document provides context for the LUCI Fleet Console subproject to AI code
+assistants like Gemini.
 
-This is the backend of the fleet console.
+This is the backend of the Fleet Console.
 
 The frontend is located at the path below.
 
 - ../../go.chromium.org/luci/milo/ui/src/fleet
 
-Here is a sample CL that adds a new command to console admin. You should do something like this if you want to add a command to console admin.
+## Adding a new RPC on backend
+
+This section describes the workflow for implementing a new RPC for the Fleet
+Console backend, based on the experience of adding an autorepair scheduler.
+
+Modify the service.proto file: add new RPC along with request and result message
+definitions in `api/fleetconsolerpc/service.proto`. Example code change:
+
+```proto
+//service.proto
+
+rpc ScheduleAutorepair(ScheduleAutorepairRequest) returns (ScheduleAutorepairResponse) {}
+
+message ScheduleAutorepairRequest {
+    ...
+}
+
+message ScheduleAutorepairResponse {
+    ...
+}
+
+```
+
+After modifying the proto, generate the `.pb` files with
+
+```bash
+infraenv
+go generate api/fleetconsolerpc/gen.go
+```
+
+with RPC defined, implement the backend logic. update the main service
+implementation and configure the server to provide necessary clients and
+variables in `consoleserver.go` and `serverlib/serverlib.go`. write necessary
+tests for `serverlib` file changes
+
+example code change:
+
+```go
+//consoleserver.go
+
+type FleetConsoleFrontend struct {
+	fleetconsolerpc.UnimplementedFleetConsoleServer
+
+    // new clients here
+	cloudProject            string
+	bbclient                buildbucket.Client
+	adminServiceAddress     string
+	// etc...
+
+}
+
+func SetBBClient(consoleFrontend *FleetConsoleFrontend, bbclient buildbucket.Client) {
+	consoleFrontend.bbclient = bbclient
+}
+// more setters for new dependencies
+```
+
+```go
+// serverlib.go
+
+bbClient, err := GetBBClient(srv.Context)
+	if err != nil {
+		return errors.Annotate(err, "failed to get buildbucket client").Err()
+	}
+	consoleserver.SetBBClient(consoleFrontend, bbClient)
+
+    // set up other clients for consoleFrontend
+
+func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
+	// helper function to set up client
+}
+```
+
+after, implement the core logic for the RPC handler in a new file under
+`fleet/console/internal/consoleserver`. The handler's primary responsibility is
+to process the request, using the clients and configuration from the
+`FleetConsoleFrontend` struct. After implementing the handler, add unit tests in
+a corresponding test file in the same directory
+
+Optionally, add a CLI command for end-to-end testing. You could create a
+consoleadmin command to ping your rpc for integration test.
+
+Here is a sample CL that adds a new command to console admin. You should do
+something like this if you want to add a command to console admin.
 
 ```
 commit b50434a386a6e6d1011600015cc2ee2ff70c6c72
