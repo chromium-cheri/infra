@@ -16,6 +16,24 @@
       "message": "`api.post_process(DropExpectation)` is recommended for new recipe tests.\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:build/recipes/recipes/chromium_expectation_files/expectation_file_scripts.py;l\u003d310;drc\u003de014354bec5d07dbb06ccc60babcfb186e61133a",
       "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129e9b10_ceaaf8e6",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T06:02:40Z",
+      "side": 1,
+      "message": "You should also add some assertions to see if it works as expected.\nSee the example tests on the test file above.",
+      "parentUuid": "86efc50f_06b59968",
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
