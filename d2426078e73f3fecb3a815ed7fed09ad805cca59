@@ -67,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6649bdc1_48bfdcb0",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T08:28:14Z",
+      "side": 1,
+      "message": "We aren\u0027t fetching infra repo? So assumptions like https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/infra_checkout/api.py;l\u003d146;drc\u003da97817ba5da0b1ddaef5a7990adbe86fc3c6af7b won\u0027t work?",
+      "parentUuid": "d714014d_8406809d",
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4500aaaa_53a3a028",
         "filename": "recipes/recipes/build_repo_trybot.py",
         "patchSetId": 7
