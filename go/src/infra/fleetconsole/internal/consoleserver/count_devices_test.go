@@ -44,19 +44,21 @@ func TestCountDevices(t *testing.T) {
 		ctx = sqldb.UseDB(ctx, db)
 
 		mock.ExpectQuery(regexp.QuoteMeta(`
-				SELECT
-					COUNT(*) AS total,
-					COUNT(CASE WHEN state = 'DEVICE_STATE_LEASED' THEN 1 ELSE NULL END) AS leased,
-					COUNT(CASE WHEN state = 'DEVICE_STATE_AVAILABLE' THEN 1 ELSE NULL END) AS available,
-					COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'ready' THEN 1 ELSE NULL END) AS ready,
-					COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_manual_repair' THEN 1 ELSE NULL END) AS needs_manual_repair,
-					COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_repair' THEN 1 ELSE NULL END) AS needs_repair,
-					COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'repair_failed' THEN 1 ELSE NULL END) AS repair_failed
-				FROM "Devices"
-				WHERE (realm IN ($1) OR realm IS NULL) ;`)).WithArgs("").WillReturnRows(
+						SELECT
+						COUNT(*) AS total,
+						COUNT(CASE WHEN state = 'DEVICE_STATE_LEASED' THEN 1 ELSE NULL END) AS leased,
+						COUNT(CASE WHEN state = 'DEVICE_STATE_AVAILABLE' THEN 1 ELSE NULL END) AS available,
+						COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'ready' THEN 1 ELSE NULL END) AS ready,
+						COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_manual_repair' THEN 1 ELSE NULL END) AS needs_manual_repair,
+						COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_repair' THEN 1 ELSE NULL END) AS needs_repair,
+						COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'repair_failed' THEN 1 ELSE NULL END) AS repair_failed,
+						COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_deploy' THEN 1 ELSE NULL END) AS needs_deploy,
+						COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_replacement' THEN 1 ELSE NULL END) AS needs_replacement
+						FROM "Devices"
+						WHERE (realm IN ($1) OR realm IS NULL) ;`)).WithArgs("").WillReturnRows(
 			sqlmock.NewRows(
-				[]string{"total", "leased", "available", "ready", "needs_manual_repair", "needs_repair", "repair_failed"},
-			).AddRow(190, 90, 100, 60, 50, 40, 30))
+				[]string{"total", "leased", "available", "ready", "needs_manual_repair", "needs_repair", "repair_failed", "needs_deploy", "needs_replacement"},
+			).AddRow(190, 90, 100, 60, 50, 40, 30, 20, 10))
 
 		response, err := consoleFrontend.CountDevices(ctx, &fleetconsolerpc.CountDevicesRequest{})
 		assert.Loosely(t, err, should.BeNil)
@@ -71,6 +73,8 @@ func TestCountDevices(t *testing.T) {
 				NeedManualRepair: 50,
 				NeedRepair:       40,
 				RepairFailed:     30,
+				NeedsDeploy:      20,
+				NeedsReplacement: 10,
 			},
 		}))
 	})
