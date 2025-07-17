@@ -1053,6 +1053,24 @@ SPECS.update({
             ],
             arch_map={'linux-arm64-py3.11': ['manylinux_2_17_aarch64']},
         ),
+        # Requires Rust to build from source.
+        Prebuilt(
+            'pydantic_core',
+            '2.33.2',
+            [
+                'manylinux-x64-py3.11',
+                'linux-arm64-py3.11',
+                'mac-arm64-py3.11',
+                'mac-x64-py3.11',
+                'windows-x64-py3.11',
+                'windows-x86-py3.11',
+            ],
+            arch_map={
+                'linux-arm64-py3.11': ['manylinux2014_aarch64'],
+                'mac-x64-py3.11': ['macosx_10_12_x86_64'],
+            },
+            pyversions=['py3'],
+        ),
         Prebuilt(
             'pywin32',
             '306',
@@ -1202,7 +1220,6 @@ SPECS.update({
         UniversalSource('pybrctl', '0.1.3'),
         UniversalSource('pycparser', '2.17'),
         UniversalSource('pycparser', '2.19'),
-        UniversalSource('pydantic_core', '2.33.2', pyversions=['py3']),
         UniversalSource('pydot', '1.4.2'),
         UniversalSource('pyftpdlib', '0.7.0'),
         UniversalSource('pyftpdlib', '1.0.0'),
