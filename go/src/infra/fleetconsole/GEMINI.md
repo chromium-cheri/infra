@@ -8,6 +8,77 @@ The frontend is located at the path below.
 
 - ../../go.chromium.org/luci/milo/ui/src/fleet
 
+## Adding a new RPC on backend
+
+This section describes the workflow for implementing a new RPC for the fleet console backend, based on the experience of adding an autorepair scheduler.
+
+Modify the service.proto file: add new RPC along with request and result message definitions in `api/fleetconsolerpc/service.proto`. Example code change:
+
+
+```
+//service.proto
+
+rpc ScheduleAutorepair(ScheduleAutorepairRequest) returns (ScheduleAutorepairResponse) {}
+
+message ScheduleAutorepairRequest {
+    ...
+}
+
+message ScheduleAutorepairResponse {
+    ...
+}
+
+```
+
+After modifying the proto, generate the `.pb` files with
+```
+infraenv
+go generate api/fleetconsolerpc/gen.go
+```
+
+with RPC defined, implement the backend logic. update the main service implementation and configure the server to provide necessary clients and variables in `consoleserver.go` and `serverlib/serverlib.go`. write necessary tests for `serverlib` file changes
+
+example code change:
+```
+//consoleserver.go
+
+type FleetConsoleFrontend struct {
+	fleetconsolerpc.UnimplementedFleetConsoleServer
+
+    // new clients here
+	cloudProject            string
+	bbclient                buildbucket.Client
+	adminServiceAddress     string
+	// etc...
+
+}
+
+func SetBBClient(consoleFrontend *FleetConsoleFrontend, bbclient buildbucket.Client) {
+	consoleFrontend.bbclient = bbclient
+}
+// more setters for new dependencies
+```
+
+```
+// serverlib.go
+
+bbClient, err := GetBBClient(srv.Context)
+	if err != nil {
+		return errors.Annotate(err, "failed to get buildbucket client").Err()
+	}
+	consoleserver.SetBBClient(consoleFrontend, bbClient)
+
+    // set up other clients for consoleFrontend
+
+func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
+	// helper function to set up client
+}
+```
+
+after, implement the core logic for the RPC handler in a new file under `fleet/console/internal/consoleserver`. The handler's primary responsibility is to process the request, using the clients and configuration from the `FleetConsoleFrontend` struct. After implementing the handler, add unit tests in a corresponding test file in the same directory
+
+Optionally, add a CLI command for end-to-end testing. You could create a consoleadmin command to ping your rpc for integration test.
+
 Here is a sample CL that adds a new command to console admin. You should do something like this if you want to add a command to console admin.
 
 ```
