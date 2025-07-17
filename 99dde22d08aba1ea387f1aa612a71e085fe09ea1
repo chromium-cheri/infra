@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f56979_f4dc1d2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1348396
+      },
+      "writtenOn": "2025-07-17T03:58:24Z",
+      "side": 1,
+      "message": "@billyzhao@chromium.org\n\nThe issue might be related to cl/783109046. It looks like the format of the bug component is \"b:XXXX\". I\u0027ll make a change in g3.",
+      "revId": "99dde22d08aba1ea387f1aa612a71e085fe09ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
