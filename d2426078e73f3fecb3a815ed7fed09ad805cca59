@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e59ae77_2a47e03c",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T09:21:43Z",
+      "side": 1,
+      "message": "Yeah, see `wrong_repo` test. I added a SummaryMarkdownRE assert.",
+      "parentUuid": "b6e9a721_b4af7a52",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 0
+      },
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d714014d_8406809d",
@@ -137,6 +161,30 @@
       "writtenOn": "2025-07-17T07:58:59Z",
       "side": 1,
       "message": "Hmm, if we don\u0027t use \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/infra_checkout/api.py;l\u003d142;drc\u003da97817ba5da0b1ddaef5a7990adbe86fc3c6af7b,\n`go` may not be available here.\nConsider to get that from CIPD.",
+      "range": {
+        "startLine": 69,
+        "startChar": 48,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a37f46_282cb001",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T09:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4500aaaa_53a3a028",
       "range": {
         "startLine": 69,
         "startChar": 48,
