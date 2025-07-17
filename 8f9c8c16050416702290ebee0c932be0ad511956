@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d750c8ec_76c46daa",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T07:31:30Z",
+      "side": 1,
+      "message": "Is this equivalent to `api.expect_status(\u0027INFRA_FAILURE\u0027)`?\nhttps://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:infra/recipes/recipes/recipes_autoreleaser.py;l\u003d232;drc\u003dec220c774607735a6dec9f6e8003447ecedf2e1e",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "8f9c8c16050416702290ebee0c932be0ad511956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
