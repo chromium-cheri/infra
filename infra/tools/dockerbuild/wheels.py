@@ -553,27 +553,12 @@ SPECS.update({
         SourceOrPrebuilt(
             'grpcio', '1.57.0', pyversions=['py3'], env_cb=_GrpcEnv),
         SourceOrPrebuilt(
-            'grpcio',
-            '1.59.3',
-            pyversions=['py3'],
-            env_cb=_GrpcEnv),
+            'grpcio', '1.59.3', pyversions=['py3'], env_cb=_GrpcEnv),
         SourceOrPrebuilt(
-            'grpcio',
-            '1.69.0',
-            pyversions=['py3'],
-            env_cb=_GrpcEnv),
-        SourceOrPrebuilt(
-            'grpcio-tools',
-            '1.57.0',
-            pyversions=['py3']),
-        SourceOrPrebuilt(
-            'grpcio-tools',
-            '1.59.3',
-            pyversions=['py3']),
-        SourceOrPrebuilt(
-            'grpcio-tools',
-            '1.69.0',
-            pyversions=['py3']),
+            'grpcio', '1.69.0', pyversions=['py3'], env_cb=_GrpcEnv),
+        SourceOrPrebuilt('grpcio-tools', '1.57.0', pyversions=['py3']),
+        SourceOrPrebuilt('grpcio-tools', '1.59.3', pyversions=['py3']),
+        SourceOrPrebuilt('grpcio-tools', '1.69.0', pyversions=['py3']),
         SourceOrPrebuilt(
             'ijson',
             '3.1.4',
@@ -692,9 +677,7 @@ SPECS.update({
             ],
             pyversions=['py3'],
             src_filter=lambda path: not _OPENCV_SRC_RE.match(path),
-            arch_map={
-                'linux-arm64-py3.11': ['manylinux2014_aarch64']
-            },
+            arch_map={'linux-arm64-py3.11': ['manylinux2014_aarch64']},
             patch_version='chromium.1',
         ),
         SourceOrPrebuilt(
@@ -950,6 +933,15 @@ SPECS.update({
             'ruamel.yaml.clib',
             '0.2.8',
             packaged=(),
+            pyversions=['py3'],
+        ),
+        SourceOrPrebuilt(
+            'tiktoken',
+            '0.3.3',
+            packaged=(),
+            only_plat=[
+                'manylinux-x64-py3.11',
+            ],
             pyversions=['py3'],
         ),
         SourceOrPrebuilt(
