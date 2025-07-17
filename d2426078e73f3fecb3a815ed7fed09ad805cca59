@@ -22,6 +22,29 @@
       },
       "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4500aaaa_53a3a028",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T07:58:59Z",
+      "side": 1,
+      "message": "Hmm, if we don\u0027t use \nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/infra_checkout/api.py;l\u003d142;drc\u003da97817ba5da0b1ddaef5a7990adbe86fc3c6af7b,\n`go` may not be available here.\nConsider to get that from CIPD.",
+      "range": {
+        "startLine": 69,
+        "startChar": 48,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
