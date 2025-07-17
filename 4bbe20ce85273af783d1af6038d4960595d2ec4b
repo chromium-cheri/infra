@@ -154,6 +154,24 @@
       "message": "This file and the tokenizer_test feel like they should be a seperate CL. Do they need to be in the same CL?",
       "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dbacf7d_8abdebaf",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T04:08:40Z",
+      "side": 1,
+      "message": "Not doing so breaks this CL due to nil ref running the tests, do you feel strongly about separating this change?",
+      "parentUuid": "cbe52be8_c754979d",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
