@@ -39,6 +39,47 @@
       },
       "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bdb7c5_f31df3de",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T13:55:57Z",
+      "side": 1,
+      "message": "fyi: similar code to install multiple versions.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipe_modules/buildenv/api.py;l\u003d76-78;drc\u003d30da3ade8ba5ac29f692188148c2b684ceef1c02",
+      "parentUuid": "5326665b_0e26a24b",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "005e818f_6c766620",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T13:55:57Z",
+      "side": 1,
+      "message": "Do we want to have `go test -race`?\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipes/luci_go.py;l\u003d103;drc\u003d27612d94b243890a5db74545bb226a69355493d6",
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
