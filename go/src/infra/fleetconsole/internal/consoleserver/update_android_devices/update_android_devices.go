@@ -7,8 +7,11 @@ package updateandroiddevices
 import (
 	"context"
 	"database/sql"
+	"maps"
+	"slices"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 )
@@ -17,7 +20,7 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 	if labResource.HostEntry == nil || labResource.HostEntry.Identifier == nil {
 		return errors.Reason("invalid lab resource: host or identifier is nil").Err()
 	}
-	host, devices := parseHostAndDevice(labResource)
+	host, devices := parseHostAndDevice(ctx, labResource)
 	if host == nil || devices == nil {
 		return errors.Fmt("Invalid host or devices, labResource: %v", labResource)
 	}
@@ -54,7 +57,7 @@ type device struct {
 	state     string
 }
 
-func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (*host, []device) {
+func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.MonitoredRecord) (*host, []device) {
 	hostname := labResource.HostEntry.Identifier["host_name"]
 	host_group := ""
 	for _, attr := range labResource.HostEntry.Attribute {
@@ -79,7 +82,8 @@ func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (*host, []d
 		state:      hostState,
 	}
 
-	var devices []device
+	// Using a map to avoid duplicate ids
+	devices := make(map[string]device)
 	for _, d := range labResource.DeviceEntry {
 		runTarget := ""
 		state := "" //TODO (pietroscutta): parse the state into an enum
@@ -94,15 +98,19 @@ func parseHostAndDevice(labResource *omnilab_pubsub.MonitoredRecord) (*host, []d
 		}
 
 		if id := d.Identifier["device_serial"]; id != "" {
-			devices = append(devices, device{
+			if _, exists := devices[id]; exists {
+				logging.Warningf(ctx, "Duplicate device ID found: %s", id)
+			}
+
+			devices[id] = device{
 				id:        id,
 				labName:   labResource.HostEntry.Identifier["lab_name"],
 				hostGroup: host_group,
 				runTarget: runTarget,
 				state:     state,
-			})
+			}
 		}
 	}
 
-	return host, devices
+	return host, slices.Collect(maps.Values(devices))
 }
