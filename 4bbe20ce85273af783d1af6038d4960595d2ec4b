@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8fb5465_2cfe0c17",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:03:31Z",
+      "side": 1,
+      "message": "We shouldn\u0027t ever use syntax.ErrUnknown for new code. New code should have well-defined error types.\n\nDitto below",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c8d1ee_834405d2",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:03:31Z",
+      "side": 1,
+      "message": "This feels somewhat similar to error type, where we use `errors.As`.\n\nShould we implement something similar like `resolve.AsValue()`, which does verification and casting in one step:\n```\nfunc AsValue[T Value](v Value) (*T, error) {\n        if t, ok :\u003d value.(*T); ok {\n          return t, nil\n        }\n\treturn nil, parse.MakeErrFromParseNode(v.OriginNode(),\n\t\tsyntax.ErrTypeMismatch,\n\t\tfmt.Sprintf(\"This is not a %s. Instead I see a %s \u003d true\",\n\t\t\tt.String(),\n\t\t\tv.valueType().String()), \"\")\n}\n````\n\nThen you could instead write `integerValue, err :\u003d AsValue[IntegerValue](indexValue)`",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59bbffb0_f3ac92eb",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:03:31Z",
+      "side": 1,
+      "message": "The whole \"you gave me\" doesn\u0027t really sound like a compiler to me, it sounds like you\u0027re talking to a person.",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97655594_9569dfd9",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:03:31Z",
+      "side": 1,
+      "message": "I think telling someone the size of the array is probably a more useful diagnostic than \"was expecting something from 0 to %d, inclusive\". Users are very familiar with array lengths, but will probably have to think about it for a second to double-check an inclusive/inclusive ranges (since programmers are generally used to inclusive/exclusive ranges).\n\n```suggestion\n\t\t\tfmt.Sprintf(\"Attempted to access index %d into an array of %d elements\", indexInt, maxLen)\n```",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13556799_797eb2af",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:03:31Z",
+      "side": 1,
+      "message": "Can we put scopes before nodes?\n\nIt\u0027s rather confusing to see a comment saying\n```\na \u003d { b \u003d 42 }\na.b\n```\n\nfollowed by the `a.b`, then the `a \u003d {b \u003d 42}}`",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27243eec_c1b1e6c7",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:03:31Z",
+      "side": 1,
+      "message": "Optional: Might be handy to define a testutil package containing helper functions such as `IntegerLiteral(0)`, `StringLiteral(\"a\")`, `TokenLiteral(\"a\")`, `TrueLiteral`, `FalseLiteral`",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
