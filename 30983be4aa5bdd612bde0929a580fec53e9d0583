@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17c2313_035ce15c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-17T02:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197f8bad_1600eb76",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 45
+      },
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32ad2ee0_36b0e656",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-17T02:10:52Z",
+      "side": 1,
+      "message": "if missing outputs exists? it seems it exists only some specific products",
+      "parentUuid": "a21d67ce_189da8a2",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b4a3ae_e81036ea",
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e58c2d5_30e953b3",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-17T02:10:52Z",
+      "side": 1,
+      "message": "log in L1104 below?",
+      "parentUuid": "d4b4a3ae_e81036ea",
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af3e4ee_9fcce352",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-07-17T02:02:32Z",
       "side": 1,
       "message": "Should this handling be applied even when ignoring missing outputs on hashfs?",
+      "range": {
+        "startLine": 1105,
+        "startChar": 0,
+        "endLine": 1113,
+        "endChar": 0
+      },
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1171cc5d_5dd1c5fa",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1113,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-17T02:10:52Z",
+      "side": 1,
+      "message": "yeah, I think so.",
+      "parentUuid": "9af3e4ee_9fcce352",
       "range": {
         "startLine": 1105,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f1720c_dab564db",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-17T02:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42312213_8aa82e27",
+      "range": {
+        "startLine": 104,
+        "startChar": 28,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9075af6b_e91a21d1",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-07-17T02:02:32Z",
       "side": 1,
       "message": "Can you elaborate why you want to store the missing outputs separately as a comment?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c321c2_29b5ae3b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-17T02:10:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9075af6b_e91a21d1",
       "range": {
         "startLine": 105,
         "startChar": 0,
