@@ -36,6 +36,15 @@ func TestConverter(t *testing.T) {
 			},
 		},
 		{
+			name: "with servo_state",
+			inputDeps: []*api.TestCase_Dependency{
+				{Value: "servo_state:WORKING"},
+			},
+			expectedDeps: []*api.TestCase_Dependency{
+				{Value: "label-servo_state:WORKING"},
+			},
+		},
+		{
 			name: "Legacy style conversion",
 			inputDeps: []*api.TestCase_Dependency{
 				{Value: "suite:foo_test"},

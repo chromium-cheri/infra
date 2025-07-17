@@ -53,14 +53,12 @@ func boolPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels) 
 	if p.GetMimo() {
 		dims["label-mimo"] = []string{"True"}
 	}
-	if p.GetServoState() != inventory.PeripheralState_UNKNOWN {
+	if p.GetServoState() != inventory.PeripheralState_UNKNOWN && p.GetServoState() != inventory.PeripheralState_MISSING_CONFIG {
 		// Only set the label if the state is present.
 		// Do not use the state directly, as this will make it difficult
 		// to return to the previous state.
 		if p.GetServo() {
 			dims["label-servo_deployed"] = []string{"True"}
-		} else {
-			dims["label-servo_deployed"] = []string{"False"}
 		}
 	}
 	if p.GetStylus() {
