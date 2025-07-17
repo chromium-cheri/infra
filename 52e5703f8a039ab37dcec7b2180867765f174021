@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06273683_e95fcdb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1538487
+      },
+      "writtenOn": "2025-07-17T20:55:05Z",
+      "side": 1,
+      "message": "Hi Robbie,\nThanks for reviewing! The Linux build failed with `No module named \u0027setuptools_rust\u0027` error. It could be related to the required older version of \"setuptools\". Any suggestions?",
+      "revId": "52e5703f8a039ab37dcec7b2180867765f174021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
