@@ -219,7 +219,9 @@ func processDracUpdateMask(ctx context.Context, oldDrac *ufspb.Drac, drac *ufspb
 		case util.TagsPath:
 			oldDrac.Tags = mergeTags(oldDrac.GetTags(), drac.GetTags())
 		case util.ResourceStatePath, util.ResourceStateCamelPath:
-			oldDrac.ResourceState = drac.GetResourceState()
+			if drac.GetResourceState() != ufspb.State_STATE_UNSPECIFIED {
+				oldDrac.ResourceState = drac.GetResourceState()
+			}
 		}
 	}
 	// For partial update, validate switch interface just before updating in case

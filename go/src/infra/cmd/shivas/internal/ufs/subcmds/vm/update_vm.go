@@ -135,6 +135,7 @@ func (c *updateVM) innerRun(a subcommands.Application, args []string, env subcom
 		if vm.GetMachineLseId() == "" {
 			return errors.New("machineLseId field is empty in json. It is a required parameter for json input.")
 		}
+		fmt.Printf("Update VM - New resource state requested: %s\n", vm.GetResourceState().String())
 	} else {
 		c.parseArgs(&vm)
 	}

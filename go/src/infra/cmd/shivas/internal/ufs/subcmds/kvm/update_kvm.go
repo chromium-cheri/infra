@@ -117,6 +117,7 @@ func (c *updateKVM) innerRun(a subcommands.Application, args []string, env subco
 			if kvm.GetRack() == "" {
 				return errors.New("rack field is empty in json. It is a required parameter for json input.")
 			}
+			fmt.Printf("Update KVM - New resource state requested: %s", kvm.GetResourceState())
 		} else {
 			c.parseArgs(&kvm)
 		}
