@@ -30,6 +30,7 @@ func startServer(ctx context.Context, logger *log.Logger, a *args) error {
 		a.servodContainer,
 		int32(a.servodPort),
 		a.bolsAddr,
+		a.port,
 	)
 	if err != nil {
 		return fmt.Errorf("failed to start LSNexus test server: %w", err)

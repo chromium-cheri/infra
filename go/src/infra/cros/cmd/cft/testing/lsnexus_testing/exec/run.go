@@ -65,6 +65,7 @@ type args struct {
 	testServod      bool
 	board           string
 	model           string
+	port            int
 }
 
 // runCLI is the entry point for running cros-test (TestFinderService) in CLI mode.
@@ -119,6 +120,7 @@ func runLSNexusServer(ctx context.Context, d []string) int {
 	fs.StringVar(&a.servoSerial, "servo_serial", "", "The serial of the servo.")
 	fs.StringVar(&a.board, "board", "", "The board of the DUT")
 	fs.StringVar(&a.model, "model", "", "The model of the DUT")
+	fs.IntVar(&a.port, "port", 0, "The port for the LSNexus test server. Default value is 0 (ephemeral).")
 	fs.Parse(d)
 
 	os.MkdirAll(filepath.Join(a.workingDir, "data"), 0755)

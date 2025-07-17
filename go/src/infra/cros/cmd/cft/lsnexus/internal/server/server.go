@@ -101,7 +101,8 @@ func StartServerForTesting(
 	servodSerial string,
 	servodContainer string,
 	servodPort int32,
-	bolsAddr string) (addr string, stopFunc func(), err error) {
+	bolsAddr string,
+	port int) (addr string, stopFunc func(), err error) {
 
 	logFile, err := common.CreateLogFile(filepath.Join(artifactDir, "lsnexus_test_server_log.txt"))
 	if err != nil {
@@ -143,7 +144,7 @@ func StartServerForTesting(
 	api.RegisterGenericServiceServer(server, lsNexusService)
 	reflection.Register(server)
 
-	lis, err := net.Listen("tcp", "localhost:0")
+	lis, err := net.Listen("tcp", fmt.Sprintf("localhost:%d", port))
 	if err != nil {
 		bolsGrpcConn.Close() // Clean up BOLS connection
 		logFile.Close()      // Clean up log file
