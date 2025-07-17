@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e445df_f9333d72",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-17T16:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1505985e_bd8cb3cd",
+      "range": {
+        "startLine": 13,
+        "startChar": 71,
+        "endLine": 13,
+        "endChar": 84
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f9e40ed_80487188",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-07-17T15:56:08Z",
       "side": 1,
       "message": "Nit: For Markdown code blocks, it\u0027s usually recommended to specify the language that the code block is using. ie: this we could probably write \"proto\" for\n\nMD Lint will often catch missing language specifications for code blocks as a lint error if you wanted to try using md lint to highlight where to update this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20a5fbb_9bb1f739",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-17T16:57:55Z",
+      "side": 1,
+      "message": "gotcha - thanks!",
+      "parentUuid": "0f9e40ed_80487188",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28997518_6c124f3c",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-17T16:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b7581f6_0dd7a2d7",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe33c868_09db14f5",
@@ -100,6 +172,30 @@
       "writtenOn": "2025-07-17T15:56:08Z",
       "side": 1,
       "message": "If you download the mdformat tool, you can use that to automatically update line lengths for Markdown files - ie:\n\n`mdformat --wrap 80 --number \u003cfile\u003e`\n\nTo install on CloudTop, you can do `sudo apt-get mdformat`",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 256
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7320c6bd_14c70e46",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-17T16:57:55Z",
+      "side": 1,
+      "message": "thanks so much for the tip! In my environment, `sudo apt-get mdformat` says mdformat not found for some reason. but `sudo apt install mdformat` worked lol.\n\nI applied the command. I\u0027ll also add this in my doc of info!",
+      "parentUuid": "fe33c868_09db14f5",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -129,6 +225,47 @@
         "endLine": 42,
         "endChar": 3
       },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba5ba6b_a66f1bd0",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-17T16:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f59180_d185581e",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc68d963_88721876",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-17T16:57:55Z",
+      "side": 1,
+      "message": "I wanted to ask if I could clean this CL up to only keep relevant info I.e. code changes. because it has a lot of irrelevant info for the LLM that it needs to process - for example author, date reviewed etc.\n\nI know good LLMs will not have the attention tensors on those fields but it just makes the model\u0027s life easier to analyze everything so my opinion would be save as much text as possible.\n\nim happy to do it in another CL if you guys agree with it",
       "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
