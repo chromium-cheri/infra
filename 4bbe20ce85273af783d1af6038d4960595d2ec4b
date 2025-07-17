@@ -172,6 +172,24 @@
       "parentUuid": "cbe52be8_c754979d",
       "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd87ff3_67425e21",
+        "filename": "go/src/infra/build/gong/gn/syntax/token.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-17T04:09:37Z",
+      "side": 1,
+      "message": "Not particularly strongly, no, only if there was no justification",
+      "parentUuid": "3dbacf7d_8abdebaf",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
