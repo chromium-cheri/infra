@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5588c4d_b35cce6f",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T06:17:47Z",
+      "side": 1,
+      "message": "I think we don\u0027t need this anymore.",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c5f155_463b4fbb",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T06:17:47Z",
+      "side": 1,
+      "message": "Better to use\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_modules/file/api.py;l\u003d588;drc\u003db80f470ca4937108d03c56e474e1566cdc165631\n?\n\nI\u0027m not sure `find` is available on all platforms.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e9cf87_4fc88565",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T06:17:47Z",
+      "side": 1,
+      "message": "Why do you allow any return code?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7c3214_790fb51d",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T06:17:47Z",
+      "side": 1,
+      "message": "I think this is not necessary as Windows\u0027s API appends `.exe` automatically when running executables.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86efc50f_06b59968",
         "filename": "recipes/recipes/build_repo_trybot.py",
         "patchSetId": 4
