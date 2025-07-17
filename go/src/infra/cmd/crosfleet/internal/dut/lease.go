@@ -16,12 +16,10 @@ import (
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 
-	"go.chromium.org/infra/cmd/crosfleet/internal/buildbucket"
 	crosfleetcommon "go.chromium.org/infra/cmd/crosfleet/internal/common"
 	"go.chromium.org/infra/cmd/crosfleet/internal/flagx"
 	dutinfopb "go.chromium.org/infra/cmd/crosfleet/internal/proto"
 	"go.chromium.org/infra/cmd/crosfleet/internal/site"
-	"go.chromium.org/infra/cmd/crosfleet/internal/ufs"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/infra/cros/cmd/common_lib/common"
 	"go.chromium.org/infra/libs/skylab/common/heuristics"
@@ -30,8 +28,6 @@ import (
 const (
 	// maxLeaseLengthMinutes is 24 hours in minutes.
 	maxLeaseLengthMinutes = 24 * 60
-	// Buildbucket priority for dut_leaser builds.
-	dutLeaserBuildPriority = 15
 	// leaseCmdName is the name of the `crosfleet dut lease` command.
 	leaseCmdName             = "lease"
 	maxLeaseReasonCharacters = 30
@@ -111,7 +107,7 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 		c.dutID = dutID
 	}
 
-	botDims, buildTags, err := botDimsAndBuildTags(c.leaseFlags)
+	botDims, _, err := botDimsAndBuildTags(c.leaseFlags)
 	if err != nil {
 		return err
 	}
@@ -124,14 +120,8 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 		return fmt.Errorf("no matching DUTs found; please double-check the provided DUT dimensions")
 	}
 	c.printer.WriteTextStderr("Found %d DUT(s) (%d busy) matching the provided DUT dimensions", duts.Count, duts.Busy)
-	buildProps := map[string]any{
-		"lease_length_minutes": c.durationMins,
-	}
+
 	authOpts, err := c.authFlags.Options()
-	if err != nil {
-		return err
-	}
-	useScheduke, err := common.ShouldUseScheduke(ctx, c.pool, authOpts)
 	if err != nil {
 		return err
 	}
@@ -139,59 +129,29 @@ func (c *leaseRun) innerRun(a subcommands.Application, env subcommands.Env) erro
 	var host string
 	var allInfoFound bool
 
-	if useScheduke {
-		// Scheduke flow.
-		c.printer.WriteTextStderr("Requesting %d minute lease from Scheduke", c.durationMins)
-		c.printer.WriteTextStderr("Waiting to confirm DUT %s request validation and print leased DUT details...", leaseCmdName)
-		listDims := map[string][]string{}
-		for key, val := range botDims {
-			listDims[key] = []string{val}
-		}
-		leaseIDChan := make(chan int64)
-		var wg sync.WaitGroup
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			leaseInfo, allInfoFound, err = common.Lease(ctx, authOpts, listDims, c.durationMins, leaseIDChan)
-		}()
-		// Get the lease ID before the lease is obtained, in case the user wants to
-		// cancel the lease.
-		leaseID := <-leaseIDChan
-		c.printer.WriteTextStderr("Internal Scheduke lease ID (can be used for cancellation): %d", leaseID)
-		wg.Wait()
-		if err != nil {
-			return err
-		}
-		host = leaseInfo.Device.Name
-	} else {
-		uc, err := ufs.NewUFSClient(ctx, c.envFlags.Env().UFSService, &c.authFlags)
-		if err != nil {
-			return err
-		}
-		// Non-Scheduke (legacy) flow. TODO(b/332370221): Delete this.
-		leasesBBClient, err := buildbucket.NewClient(ctx, c.envFlags.Env().DUTLeaserBuilder, c.envFlags.Env().BuildbucketService, c.authFlags)
-		if err != nil {
-			return err
-		}
-		leaseInfo.Build, err = leasesBBClient.ScheduleBuild(ctx, buildProps, botDims, buildTags, dutLeaserBuildPriority)
-		if err != nil {
-			return err
-		}
-		c.printer.WriteTextStderr("Requesting %d minute lease at %s", c.durationMins, leasesBBClient.BuildURL(leaseInfo.Build.Id))
-
-		c.printer.WriteTextStderr("Waiting to confirm DUT %s request validation and print leased DUT details...", leaseCmdName)
-		leaseInfo.Build, err = leasesBBClient.WaitForBuildStepStart(ctx, leaseInfo.Build.Id, c.leaseStartStepName())
-		if err != nil {
-			return err
-		}
-		host = buildbucket.FindDimValInFinalDims("dut_name", leaseInfo.Build)
-
-		// Swallow any UFS errors since the lease has been secured at this point.
-		leaseInfo.Device, allInfoFound, err = getDutInfo(ctx, uc, host)
-		if err != nil {
-			c.printer.WriteTextStderr("RPC error: %s", err.Error())
-		}
+	// Scheduke flow.
+	c.printer.WriteTextStderr("Requesting %d minute lease from Scheduke", c.durationMins)
+	c.printer.WriteTextStderr("Waiting to confirm DUT %s request validation and print leased DUT details...", leaseCmdName)
+	listDims := map[string][]string{}
+	for key, val := range botDims {
+		listDims[key] = []string{val}
 	}
+	leaseIDChan := make(chan int64)
+	var wg sync.WaitGroup
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+		leaseInfo, allInfoFound, err = common.Lease(ctx, authOpts, listDims, c.durationMins, leaseIDChan)
+	}()
+	// Get the lease ID before the lease is obtained, in case the user wants to
+	// cancel the lease.
+	leaseID := <-leaseIDChan
+	c.printer.WriteTextStderr("Internal Scheduke lease ID (can be used for cancellation): %d", leaseID)
+	wg.Wait()
+	if err != nil {
+		return err
+	}
+	host = leaseInfo.Device.Name
 
 	// Slightly underestimate the printed end time to account for polling delay
 	// while waiting for Scheduke to return the lease status.
