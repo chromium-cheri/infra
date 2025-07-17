@@ -17,4 +17,4 @@ var UseLocalUfs = flag.Bool("use-local-ufs", false, "Uses insecure connection to
 // TODO (b/394429368): Determine correct addresses
 var AdminServiceAddr = flag.String("admin-service-addr", "chromeos-skylab-bot-fleet.appspot.com", "Admin Service address for managing fleet admin tasks. Uses production address by default")
 var InventoryNamespace = flag.String("inventory-namespace", "os", "Inventory namespace to use. Default namespace for OS devices")
-var CIPDVersion = flag.String("cipd-version", "", "CIPD version to use. Uses production version by default")
+var CIPDVersion = flag.String("cipd-version", "prod", "CIPD version to use. Uses production version by default")
