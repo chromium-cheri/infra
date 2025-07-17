@@ -363,12 +363,26 @@ func (ex *FilterExecutor) ExecuteFilter(
 			serviceTag = tags[0]
 		}
 		// Try to execute with the cloud run instance.
-		resp, err = ex.executeFilterCloudRun(ctx, cmd, step, filterReq, serviceName, serviceTag, cmd.IsPartnerRun)
-		// If no error found, return. Else will retry with the local container.
-		if err == nil {
-			return resp, err
+		// With Retry on connection issues.
+		connectionRetries := 3
+		for i := range connectionRetries + 1 /* Add one for first call */ {
+			logging.Infof(ctx, "Cloud run attempt #%s", i+1)
+			resp, err = ex.executeFilterCloudRun(ctx, cmd, step, filterReq, serviceName, serviceTag, cmd.IsPartnerRun)
+			// If no error found, return. Else will retry with the local container.
+			if err == nil {
+				return resp, err
+			}
+			logging.Infof(ctx, "Found Error: %s", err)
+			// Determine if error is retryable based on conenction issues.
+			switch {
+			case strings.Contains(err.Error(), "upstream connect error or disconnect/reset before headers. reset reason: connection termination"):
+				logging.Infof(ctx, "Connection error, retrying in 5 seconds.")
+				time.Sleep(5 * time.Second)
+				continue
+			}
+			// Error was not determined to be retryable, exit loop.
+			break
 		}
-		logging.Infof(ctx, "Found Error: %s", err)
 
 		// TODO(cdelagarza): Once rollout experiment for cloud run is finished,
 		// remove the fallback option.
