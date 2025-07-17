@@ -182,9 +182,7 @@ func ConfigureCORS(ctx context.Context, srv *server.Server) {
 func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		// TODO(phoebetang): Remove this logging once confirmed
-		logging.Infof(ctx, "error setting up Buildbucket client transport: %s", err)
-		return nil, nil
+		return nil, errors.Annotate(err, "setting up Buildbucket client").Err()
 	}
 
 	httpClient := &http.Client{
@@ -194,9 +192,7 @@ func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
 
 	client, err := buildbucket.NewClient(ctx, httpClient, &prpcOpts)
 	if err != nil {
-		// TODO(phoebetang): Remove this logging once confirmed
-		logging.Infof(ctx, "setting up Buildbucket client: %s", err)
-		return nil, nil
+		return nil, errors.Annotate(err, "setting up Buildbucket client").Err()
 	}
 	logging.Infof(ctx, "successfully set up buildbucket client")
 	return client, nil
@@ -287,9 +283,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 // GetAdminServiceAddress returns the Admin Service address.
 func GetAdminServiceAddress(ctx context.Context) (string, error) {
 	if *flags.AdminServiceAddr == "" {
-		// TODO(phoebetang): Remove this logging once confirmed
-		logging.Infof(ctx, "admin service address flag is empty")
-		return "", nil
+		return "", errors.Reason("admin service address flag cannot be empty").Err()
 	}
 	logging.Infof(ctx, "parsing admin service address from flag: %s", *flags.AdminServiceAddr)
 	return *flags.AdminServiceAddr, nil
@@ -298,9 +292,7 @@ func GetAdminServiceAddress(ctx context.Context) (string, error) {
 // GetInventoryNamespace returns the Inventory Namespace.
 func GetInventoryNamespace(ctx context.Context) (string, error) {
 	if *flags.InventoryNamespace == "" {
-		// TODO(phoebetang): Remove this logging once confirmed
-		logging.Infof(ctx, "inventory namespace flag is empty")
-		return "", nil
+		return "", errors.Reason("inventory namespace flag cannot be empty").Err()
 	}
 	logging.Infof(ctx, "parsing inventory namespace from flag: %s", *flags.InventoryNamespace)
 	return *flags.InventoryNamespace, nil
