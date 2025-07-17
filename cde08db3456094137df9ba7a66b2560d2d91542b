@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4515757_fd4f07c7",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1309389
+      },
+      "writtenOn": "2025-07-17T19:17:33Z",
+      "side": 1,
+      "message": "Look at data/config/configs/chromium-swarm/scripts/bot_config.py;l\u003d861-868\n\nThe other swarming bots do this.\n\n`shivas internal-print-bot-info -by-hostname -service-account-json /path/to/service/account $BOT_NAME`\n\nThis prints JSON and was added specifically for this purpose.",
+      "revId": "cde08db3456094137df9ba7a66b2560d2d91542b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
