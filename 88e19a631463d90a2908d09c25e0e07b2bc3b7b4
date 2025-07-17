@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b23796_8fb96cb7",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-07-17T19:08:40Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"conenction\" is a possible misspelling of \"connection\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"conenction\" is a possible misspelling of \"connection\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 376,
+        "startChar": 47,
+        "endLine": 376,
+        "endChar": 57
+      },
+      "revId": "88e19a631463d90a2908d09c25e0e07b2bc3b7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb0b781_01da0e04",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/executors/filter_executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-07-17T19:08:40Z",
+      "side": 1,
+      "message": "make it 2 seconds?",
+      "range": {
+        "startLine": 379,
+        "startChar": 54,
+        "endLine": 379,
+        "endChar": 55
+      },
+      "revId": "88e19a631463d90a2908d09c25e0e07b2bc3b7b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
