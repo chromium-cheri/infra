@@ -22,6 +22,30 @@
       },
       "revId": "8f9c8c16050416702290ebee0c932be0ad511956",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dc8b19_c68ea452",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T07:47:47Z",
+      "side": 1,
+      "message": "Seem so, done",
+      "parentUuid": "d750c8ec_76c46daa",
+      "range": {
+        "startLine": 121,
+        "startChar": 6,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "8f9c8c16050416702290ebee0c932be0ad511956",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

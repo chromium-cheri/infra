@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6521c231_c9b9bafd",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T07:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5588c4d_b35cce6f",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5c5f155_463b4fbb",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-17T06:17:47Z",
       "side": 1,
       "message": "Better to use\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_modules/file/api.py;l\u003d588;drc\u003db80f470ca4937108d03c56e474e1566cdc165631\n?\n\nI\u0027m not sure `find` is available on all platforms.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6e617c_c7530e32",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T07:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5c5f155_463b4fbb",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b5cc223_35463adc",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T07:47:47Z",
+      "side": 1,
+      "message": "Obsolete",
+      "parentUuid": "70e9cf87_4fc88565",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7c3214_790fb51d",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-17T06:17:47Z",
       "side": 1,
       "message": "I think this is not necessary as Windows\u0027s API appends `.exe` automatically when running executables.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 54
+      },
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348b46fe_96167e3a",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T07:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7c3214_790fb51d",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -124,6 +220,24 @@
       "side": 1,
       "message": "You should also add some assertions to see if it works as expected.\nSee the example tests on the test file above.",
       "parentUuid": "86efc50f_06b59968",
+      "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945f2c92_50ceba38",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T07:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "129e9b10_ceaaf8e6",
       "revId": "696d2c4f091f75660f22485d8dfda0e9ab96d0f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
