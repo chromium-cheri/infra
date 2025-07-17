@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a53125a9_7de6ed9c",
+        "filename": "go/src/infra/fleetconsole/api/fleetconsolerpc/service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T22:20:31Z",
+      "side": 1,
+      "message": "This is so that Chromium can show up in the frontend platform selector to help with prototyping the frontend for Browser.",
+      "revId": "9dc79148f2ebd8ded7cec4c83169fb3ff6b796d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
