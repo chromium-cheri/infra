@@ -10857,6 +10857,23 @@ wheel: <
 
 * *universal*
 
+## **tiktoken**
+
+### 0.3.3
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/tiktoken/${vpython_platform}"
+  version: "version:0.3.3"
+>
+```
+
+
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
+* *manylinux-x64-py3.11*
+* *windows-x64-py3.11*
+
 ## **tlslite**
 
 ### 0.4.9
