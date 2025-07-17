@@ -437,6 +437,7 @@ message UpdateAndroidDevicesResponse {}
 enum Platform {
   ANDROID = 0;
   CHROMEOS = 1;
+  CHROMIUM = 2;
 }
 
 message ListRepairMetricsRequest {
