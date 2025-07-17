@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a69d0c1_d981810e",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T02:17:36Z",
+      "side": 1,
+      "message": "Ah, I misread this code to do an early return. But it doesn\u0027t. NVM.",
+      "parentUuid": "3e58c2d5_30e953b3",
+      "revId": "30983be4aa5bdd612bde0929a580fec53e9d0583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9af3e4ee_9fcce352",
