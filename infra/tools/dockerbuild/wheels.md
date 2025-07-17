@@ -5659,6 +5659,20 @@ wheel: <
 
 * *universal*
 
+## **matplotlib-inline-py3**
+
+### 0.1.7
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/matplotlib-inline-py3"
+  version: "version:0.1.7"
+>
+```
+
+
+* *universal*
+
 ## **mccabe**
 
 ### 0.6.1
