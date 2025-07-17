@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "628acaf5_50f3d9f3",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-17T08:30:12Z",
+      "side": 1,
+      "message": "Ah, I see. Thanks",
+      "parentUuid": "6649bdc1_48bfdcb0",
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4500aaaa_53a3a028",
