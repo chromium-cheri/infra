@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a310be6c_475e960a",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T09:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "419c0b56_ec8aab2b",
+      "revId": "087b7c69f6dbc8dcc8a5421eac2111e9b1fc0092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22502ecc_432fe20f",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9a367f_3235020c",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T09:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22502ecc_432fe20f",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "087b7c69f6dbc8dcc8a5421eac2111e9b1fc0092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e244a41_dff9e639",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-07-17T09:37:53Z",
       "side": 1,
       "message": "Can we merge these two with statement like\n```\nwith api.golang(...), api.context(...):\n```\n?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 56
+      },
+      "revId": "087b7c69f6dbc8dcc8a5421eac2111e9b1fc0092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90b571fb_6d4a22fd",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T09:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e244a41_dff9e639",
       "range": {
         "startLine": 87,
         "startChar": 0,
