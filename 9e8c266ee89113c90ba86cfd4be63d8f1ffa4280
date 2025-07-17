@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5af33b6e_fedf2994",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-17T09:56:45Z",
+      "side": 1,
+      "message": "Update OWNERS file for this file too.",
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5326665b_0e26a24b",
         "filename": "recipes/recipes/build_repo_trybot.py",
         "patchSetId": 11
