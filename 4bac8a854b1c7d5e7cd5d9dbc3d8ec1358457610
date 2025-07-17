@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1af3bcf_b9c44f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T15:56:08Z",
+      "side": 1,
+      "message": "Thank you for adding this!! LGTM with just a few nits on formatting",
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1505985e_bd8cb3cd",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T15:56:08Z",
+      "side": 1,
+      "message": "Nit: fleet console -\u003e Fleet Console",
+      "range": {
+        "startLine": 13,
+        "startChar": 71,
+        "endLine": 13,
+        "endChar": 84
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9e40ed_80487188",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T15:56:08Z",
+      "side": 1,
+      "message": "Nit: For Markdown code blocks, it\u0027s usually recommended to specify the language that the code block is using. ie: this we could probably write \"proto\" for\n\nMD Lint will often catch missing language specifications for code blocks as a lint error if you wanted to try using md lint to highlight where to update this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7581f6_0dd7a2d7",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T15:56:08Z",
+      "side": 1,
+      "message": "Nit: Specify `bash` or `sh`",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe33c868_09db14f5",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T15:56:08Z",
+      "side": 1,
+      "message": "If you download the mdformat tool, you can use that to automatically update line lengths for Markdown files - ie:\n\n`mdformat --wrap 80 --number \u003cfile\u003e`\n\nTo install on CloudTop, you can do `sudo apt-get mdformat`",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 256
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f59180_d185581e",
+        "filename": "go/src/infra/fleetconsole/GEMINI.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-17T15:56:08Z",
+      "side": 1,
+      "message": "Nit: Add line break between these two lines.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "4bac8a854b1c7d5e7cd5d9dbc3d8ec1358457610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
