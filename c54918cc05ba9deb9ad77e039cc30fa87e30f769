@@ -16,6 +16,24 @@
       "message": "If missing, ass another test case when there is no servo_state mentioned as dependency. In that case there should be no servo-deployed dependency",
       "revId": "c54918cc05ba9deb9ad77e039cc30fa87e30f769",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016df3a9_1f7305b1",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/test-finder/common/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-17T22:28:07Z",
+      "side": 1,
+      "message": "ok i think i know what happens the labels converted separately and not as a set of dependencies. i think that is wrong but i made it work.",
+      "parentUuid": "58713398_4a3d92d2",
+      "revId": "c54918cc05ba9deb9ad77e039cc30fa87e30f769",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
