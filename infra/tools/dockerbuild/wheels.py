@@ -1086,6 +1086,15 @@ SPECS.update({
             arch_map={'manylinux-x64-py3.11': ['manylinux2014_x86_64']},
             pyversions=['py3'],
         ),
+        Prebuilt(
+            'tiktoken',
+            '0.3.3',
+            [
+                'manylinux-x64-py3.11',
+            ],
+            arch_map={'manylinux-x64-py3.11': ['manylinux2014_x86_64']},
+            pyversions=['py3'],
+        ),
     )
 })
 
@@ -1543,6 +1552,7 @@ SPECS.update({
         Universal('markdown-it-py', '2.1.0', pyversions=['py3']),
         Universal('markdown-it-py', '2.2.0', pyversions=['py3']),
         Universal('markdown-it-py', '3.0.0', pyversions=['py3']),
+        Universal('matplotlib-inline', '0.1.7', pyversions=['py3']),
         Universal('mccabe', '0.6.1'),
         Universal('mccabe', '0.7.0'),
         Universal('mcp', '1.9.4', pyversions=['py3']),
