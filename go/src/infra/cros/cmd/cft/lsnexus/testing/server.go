@@ -21,7 +21,8 @@ func StartServer(
 	servodSerial string,
 	servodContainer string,
 	servodPort int32,
-	bolsAddr string) (addr string, stopFunc func(), err error) {
+	bolsAddr string,
+	port int) (addr string, stopFunc func(), err error) {
 
 	return internalServer.StartServerForTesting(
 		artifactDir,
@@ -32,5 +33,6 @@ func StartServer(
 		servodContainer,
 		servodPort,
 		bolsAddr,
+		port,
 	)
 }
