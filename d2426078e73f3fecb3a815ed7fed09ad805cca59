@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc31175_55d2c965",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-17T08:05:36Z",
+      "side": 1,
+      "message": "NVM, I\u0027m getting confused by too many overloaded concepts\n\nI think this is correct because this is the Gerrit CL project, but for the actual LUCI project it should be infra",
+      "parentUuid": "91cf127a_98ff34e7",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 30
+      },
+      "revId": "d2426078e73f3fecb3a815ed7fed09ad805cca59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4500aaaa_53a3a028",
