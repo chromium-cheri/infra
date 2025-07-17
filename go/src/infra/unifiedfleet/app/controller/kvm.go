@@ -116,6 +116,9 @@ func UpdateKVM(ctx context.Context, kvm *ufspb.KVM, mask *field_mask.FieldMask) 
 				// Fill the zone to kvm OUTPUT only fields
 				kvm.Zone = rack.GetLocation().GetZone().String()
 			}
+			if kvm.GetResourceState() == ufspb.State_STATE_UNSPECIFIED {
+				kvm.ResourceState = oldKVM.GetResourceState()
+			}
 		}
 
 		// Update state
