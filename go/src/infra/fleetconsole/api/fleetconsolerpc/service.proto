@@ -225,6 +225,8 @@ message DeviceStateCounts {
   int32 need_manual_repair = 2;
   int32 need_repair = 3;
   int32 repair_failed = 4;
+  int32 needs_deploy = 5;
+  int32 needs_replacement = 6;
 }
 
 message RepopulateCacheRequest {}
