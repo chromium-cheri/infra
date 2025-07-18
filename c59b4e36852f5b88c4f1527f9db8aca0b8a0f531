@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee177ce_21273851",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:18:04Z",
+      "side": 1,
+      "message": "```suggestion\ndefaults. In addition to `SISO_*` variables, Siso partially supports `RBE_*` variables for Reclient compatibility, and `NINJA_*` variables for Ninja compatibility.\n```",
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2967fc_c30ee6bd",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:18:04Z",
+      "side": 1,
+      "message": "```suggestion\nfor experiments.\n\ne.g. limit the local/remote concurrencies to 10/100 respectively.\nSISO_LIMITS\u003dlocal\u003d10,remote\u003d100\n\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d99d6c_7a201b17",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:18:04Z",
+      "side": 1,
+      "message": "```suggestion\n- `preproc`: maximum number of concurrent preprocesses.\n```",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
