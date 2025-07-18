@@ -40,6 +40,8 @@ func CountDevices(ctx context.Context, dbConn *sql.DB, filter string, realms []s
 		&results.NeedManualRepair,
 		&results.NeedRepair,
 		&results.RepairFailed,
+		&results.NeedsDeploy,
+		&results.NeedsReplacement,
 	); err != nil {
 		return nil, fmt.Errorf("CountDevices: %w", err)
 	}
@@ -65,6 +67,8 @@ func CountDevices(ctx context.Context, dbConn *sql.DB, filter string, realms []s
 			NeedManualRepair: results.NeedManualRepair,
 			NeedRepair:       results.NeedRepair,
 			RepairFailed:     results.RepairFailed,
+			NeedsDeploy:      results.NeedsDeploy,
+			NeedsReplacement: results.NeedsReplacement,
 		},
 	}, nil
 }
