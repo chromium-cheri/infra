@@ -24,6 +24,9 @@ For the main Device Lease service:
   build: build the Device Lease service image
   dev: run the Device Lease service locally
 
+For integration/end-to-end tests:
+	e2e: run the integration/end-to-end tests.
+
 For running the service using Docker:
   build-docker-compose: build the Device Lease service stack with Docker Compose
   docker-service: build and run the Device Lease service as a Docker container
@@ -114,3 +117,7 @@ docker-pubsub:
 docker-down:
 	CURRENT_UID=$(CURRENT_UID) \
 	$(DOCKER_COMPOSE) -f docker-compose.dev.yml down
+
+.PHONY: e2e
+e2e:
+	go test ./cmd/device_lease_service -v -run TestLeaseDevice -e2e
