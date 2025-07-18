@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a543c01_9b7fd207",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/kvm/update_kvm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-07-18T22:32:35Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "bf2cc36a_a5e366cc",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 86
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0ca48e74_206a0c12",
+          "description": "GET_AI_FIX_FOR_COMMENT prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "go/src/infra/cmd/shivas/internal/ufs/subcmds/kvm/update_kvm.go",
+              "range": {
+                "startLine": 120,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "d996bac28f8da39dd4d568afccd831061e9fcfcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd26b667_c7920a17",
