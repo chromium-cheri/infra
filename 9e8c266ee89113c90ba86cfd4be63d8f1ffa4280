@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "651f96c7_8b3babdb",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:07:19Z",
+      "side": 1,
+      "message": "Ah, yeah. You are right.",
+      "parentUuid": "0c9642ba_b120ae97",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973fcdee_94690c3d",
@@ -199,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e66f93e_5bfa0158",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973fcdee_94690c3d",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 24
+      },
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e564326_e5b9fc05",
@@ -212,6 +260,30 @@
       "writtenOn": "2025-07-17T14:01:26Z",
       "side": 1,
       "message": "nit: build",
+      "range": {
+        "startLine": 179,
+        "startChar": 19,
+        "endLine": 179,
+        "endChar": 24
+      },
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d6e3e0_f077d45f",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:07:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e564326_e5b9fc05",
       "range": {
         "startLine": 179,
         "startChar": 19,
