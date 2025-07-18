@@ -154,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c9642ba_b120ae97",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T03:00:55Z",
+      "side": 1,
+      "message": "Does the builder project not refer to e.g. https://ci.chromium.org/ui/p/infra?",
+      "parentUuid": "69b758ae_2ffc4d30",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "973fcdee_94690c3d",
         "filename": "recipes/recipes/build_repo_trybot.py",
         "patchSetId": 11
