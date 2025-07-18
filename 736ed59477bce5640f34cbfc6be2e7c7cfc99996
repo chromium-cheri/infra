@@ -22,6 +22,30 @@
       },
       "revId": "736ed59477bce5640f34cbfc6be2e7c7cfc99996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a178df_135df172",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T05:20:56Z",
+      "side": 0,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/6549547/3/go/src/infra/build/siso/reapi/reapi.go#b256\n\nwas grpc.DialContext and just changed it to gtransport.Dial?",
+      "parentUuid": "9478537f_4f669d91",
+      "range": {
+        "startLine": 321,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 44
+      },
+      "revId": "736ed59477bce5640f34cbfc6be2e7c7cfc99996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
