@@ -12,7 +12,7 @@ REPO_URL = "https://chromium.googlesource.com/chromium/tools/build"
 
 infra.console_view(
     name = "build",
-    title = "build repository console",
+    title = "chromium/tools/build repository console",
     repo = REPO_URL,
 )
 
