@@ -30,10 +30,10 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 		return err
 	}
 
-	err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.host_group, devices)
-	if err != nil {
-		return err
-	}
+	// err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.host_group, devices)
+	// if err != nil {
+	// 	return err
+	// }
 
 	err = updateAndroidHostsTable(ctx, tx, host)
 	if err != nil {
