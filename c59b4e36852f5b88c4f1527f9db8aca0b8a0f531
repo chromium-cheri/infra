@@ -62,6 +62,98 @@
       },
       "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135b1dac_22659264",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:22:44Z",
+      "side": 1,
+      "message": "```suggestion\n- `local`: maximum number of concurrent local executions. same with `--local_jobs`.\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4412b1bb_a72b10d1",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:22:44Z",
+      "side": 1,
+      "message": "nit: I would drop reclient.\n\n```suggestion\n- `remote`: maximum number of remote executions. same with `--remote_jobs`.\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "185fcf23_15fec681",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:22:44Z",
+      "side": 1,
+      "message": "```suggestion\n- `rewrap`: maximum number of concurrent `use_remote_exec_wrapper` steps.\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc46af77_2b4d5a12",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:22:44Z",
+      "side": 1,
+      "message": "```suggestion\n- `thread`: maximum number of concurrent threads.\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 30,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
