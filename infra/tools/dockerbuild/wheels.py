@@ -1835,6 +1835,7 @@ SPECS.update({
         Universal('soupsieve', '1.9.5'),
         Universal('sqlparse', '0.4.4', pyversions=['py3']),
         Universal('sse-starlette', '2.4.1', pyversions=['py3']),
+        Universal('stack-data', '0.6.3', pyversions=['py3']),
         Universal('starlette', '0.47.1', pyversions=['py3']),
         Universal('tabulate', '0.8.9', pyversions=['py3']),
         Universal('tabulate', '0.8.10', pyversions=['py3']),

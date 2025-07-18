@@ -10535,6 +10535,20 @@ wheel: <
 
 * *universal*
 
+## **stack-data-py3**
+
+### 0.6.3
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/stack-data-py3"
+  version: "version:0.6.3"
+>
+```
+
+
+* *universal*
+
 ## **starlette-py3**
 
 ### 0.47.1
