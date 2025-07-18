@@ -22,6 +22,30 @@
       },
       "revId": "ee7f58851b3a72b05436b240caf745063664f0ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc7ea70_cef0799f",
+        "filename": "go/src/infra/cmd/shivas/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-18T23:42:18Z",
+      "side": 0,
+      "message": "`err \u003d\u003d nil` is also not the best check, since GetStatupVersion returns zero struct and no error for locally built binary. The best check would be\n\n```\nif v, err :\u003d version.GetStartupVersion(); err \u003d\u003d nil \u0026\u0026 v.PackageName !\u003d \"\" {\n  ...\n}\n```",
+      "parentUuid": "80aa14c2_f8d7eb57",
+      "range": {
+        "startLine": 39,
+        "startChar": 43,
+        "endLine": 39,
+        "endChar": 53
+      },
+      "revId": "ee7f58851b3a72b05436b240caf745063664f0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
