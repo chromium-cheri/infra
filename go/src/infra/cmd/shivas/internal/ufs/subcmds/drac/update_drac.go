@@ -7,6 +7,7 @@ package drac
 import (
 	"fmt"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth/client/authcli"
@@ -152,6 +153,8 @@ func (c *updateDrac) innerRun(a subcommands.Application, args []string, env subc
 	if err != nil {
 		return err
 	}
+	utils.SetDracNetwork(ctx, ic, []proto.Message{res})
+
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The drac after update:")
 	utils.PrintProtoJSON(res, !utils.NoEmitMode(false))
