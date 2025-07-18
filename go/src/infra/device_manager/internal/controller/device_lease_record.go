@@ -356,7 +356,7 @@ func ExtendLease(ctx context.Context, db *sql.DB, r *api.ExtendLeaseRequest) (*a
 // ReleaseDevice takes a lease ID and releases the device associated. In a
 // transaction, the RPC will update the lease and set the device to be
 // available.
-func ReleaseDevice(ctx context.Context, db *sql.DB, r *api.ReleaseDeviceRequest) (*api.ReleaseDeviceResponse, error) {
+func ReleaseDevice(ctx context.Context, db *sql.DB, ufs ufsAPI.FleetClient, r *api.ReleaseDeviceRequest) (*api.ReleaseDeviceResponse, error) {
 	// TODO (b/328662436): Collect metrics
 	leaseID := r.GetLeaseId()
 	record, err := model.GetDeviceLeaseRecordByID(ctx, db, leaseID)
@@ -381,19 +381,15 @@ func ReleaseDevice(ctx context.Context, db *sql.DB, r *api.ReleaseDeviceRequest)
 	}
 
 	// Pull device data from UFS
-	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
-	client, err := external.NewUFSClient(ctx, external.UFSServiceURI)
-	if err != nil {
-		return nil, fmt.Errorf("release device: %w", err)
-	}
 	// Try to pull dimensions from Device. Mark as inactive if not found.
+	ctx = external.SetupContext(ctx, ufsUtil.OSNamespace)
 	reportFunc := func(e error) { logging.Debugf(ctx, "sanitize dimensions: %s\n", e) }
-	dims, err := device.GetOSResourceDims(ctx, client, reportFunc, record.DeviceID)
+	dims, err := device.GetOSResourceDims(ctx, ufs, reportFunc, record.DeviceID)
 	if err != nil && status.Code(err) == codes.NotFound {
 		toReleaseDevice.IsActive = false
 	}
 	if err != nil {
-		return nil, fmt.Errorf("release device: %w", err)
+		return nil, fmt.Errorf("release device: get dims of %q from UFS: %w", record.DeviceID, err)
 	}
 
 	if err := toReleaseDevice.ApplySwarmingDims(ctx, dims); err != nil {
