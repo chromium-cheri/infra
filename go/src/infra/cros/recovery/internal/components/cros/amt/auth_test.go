@@ -7,11 +7,11 @@ package amt
 import (
 	"fmt"
 	"net/http"
-	"regexp"
 	"strconv"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestDigestFormatBool(t *testing.T) {
@@ -32,7 +32,7 @@ func TestDigestFormatBool(t *testing.T) {
 	for _, tt := range testCases {
 		t.Run(strconv.FormatBool(tt.provided), func(t *testing.T) {
 			t.Parallel()
-			assert.Equal(t, tt.expected, digestFormatBool(tt.provided))
+			assert.That(t, digestFormatBool(tt.provided), should.Equal(tt.expected))
 		})
 	}
 }
@@ -76,8 +76,8 @@ func TestParseDigestResponseSuccess(t *testing.T) {
 	}
 	for _, tt := range testCases {
 		got, err := parseDigestResponse(getTestResponse(tt.providedAlg, tt.providedAuth, tt.providedUserhash))
-		assert.Nil(t, err, fmt.Sprintf("error calling parseDigestResponse: %q", err))
-		assert.Equal(t, tt.expectedString, got.String())
+		assert.That(t, err, should.ErrLike(nil))
+		assert.That(t, got.String(), should.Equal(tt.expectedString))
 	}
 
 }
@@ -107,7 +107,7 @@ func TestParseDigestResponseFailure(t *testing.T) {
 	}
 	for _, tt := range testCases {
 		_, err := parseDigestResponse(tt.specifiedHdr)
-		assert.ErrorContains(t, err, tt.expectedErr)
+		assert.That(t, err, should.ErrLike(tt.expectedErr))
 	}
 }
 
@@ -138,8 +138,8 @@ func TestStrongestQOP(t *testing.T) {
 		t.Run(tt.testName, func(t *testing.T) {
 			t.Parallel()
 			dr, err := parseDigestResponse(getTestResponse("md2", tt.providedQOP, false))
-			assert.Nil(t, err, fmt.Sprintf("error calling parseDigestResponse: %q", err))
-			assert.Equal(t, tt.expectedQOP, dr.strongestQOP())
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, dr.strongestQOP(), should.Equal(tt.expectedQOP))
 		})
 	}
 }
@@ -185,13 +185,13 @@ func TestNewAuthorizationSuccess(t *testing.T) {
 		t.Run(tt.testName, func(t *testing.T) {
 			t.Parallel()
 			dr, err := parseDigestResponse(getTestResponse(tt.providedAlg, tt.providedQop, tt.providedUserhash))
-			assert.Nil(t, err, fmt.Sprintf("error calling parseDigestResponse: %q", err))
+			assert.That(t, err, should.ErrLike(nil))
 			da, err := dr.newAuthorization(http.MethodPost, "https://192.168.231.123:16993", "admin", "P@ssword123", "\r\n\r\n", 00000001)
-			assert.Nil(t, err, fmt.Sprintf("error calling newAuthorization: %q", err))
-			assert.Regexp(t, regexp.MustCompile(tt.expectedRegexp), da.String())
-			assert.Equal(t, "wk3WAUoBAAAAAAAAICeUA5ghsVCkDhfE", da.nonce)
-			assert.Equal(t, tt.expectedUsername, da.username)
-			assert.Equal(t, tt.providedQop, da.qop)
+			assert.That(t, err, should.ErrLike(nil))
+			assert.That(t, da.String(), should.MatchRegexp(tt.expectedRegexp))
+			assert.That(t, da.nonce, should.Equal("wk3WAUoBAAAAAAAAICeUA5ghsVCkDhfE"))
+			assert.That(t, da.username, should.Equal(tt.expectedUsername))
+			assert.That(t, da.qop, should.Equal(tt.providedQop))
 		})
 	}
 }
@@ -219,9 +219,10 @@ func TestNewAuthorizationFailure(t *testing.T) {
 		t.Run(tt.testName, func(t *testing.T) {
 			t.Parallel()
 			dr, err := parseDigestResponse(getTestResponse(tt.providedAlg, "auth", false))
-			assert.Nil(t, err, fmt.Sprintf("error calling parseDigestResponse: %q", err))
+			assert.That(t, err, should.ErrLike(nil))
 			_, err = dr.newAuthorization(http.MethodPost, "https://192.168.231.123:16993", "admin", "P@ssword123", "\r\n\r\n", 00000001)
-			assert.ErrorContains(t, err, tt.expectedErr)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.That(t, err.Error(), should.ContainSubstring(tt.expectedErr))
 		})
 	}
 }
