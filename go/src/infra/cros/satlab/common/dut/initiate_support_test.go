@@ -5,13 +5,14 @@
 package dut
 
 import (
-	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
 
-	"github.com/stretchr/testify/assert"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/testing/truth/assert"
+	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/infra/cros/satlab/common/paths"
 )
@@ -52,17 +53,7 @@ func TestValidateArgs(t *testing.T) {
 
 			err := c.validateArgs()
 
-			if tc.expectedErr != nil {
-				if err == nil {
-					t.Errorf("Expected error: %v, but got nil", tc.expectedErr)
-				} else if err.Error() != tc.expectedErr.Error() {
-					t.Errorf("Expected error message: %q, but got: %q", tc.expectedErr.Error(), err.Error())
-				}
-			} else {
-				if err != nil {
-					t.Errorf("Expected no error, but got: %v", err)
-				}
-			}
+			errIsLikeErr(t, err, tc.expectedErr)
 		})
 	}
 }
@@ -120,13 +111,8 @@ func TestExtractServiceAccountNameFromKeyFile(t *testing.T) {
 
 			name, err := extractServiceAccountNameFromKeyFile(keyFilePath)
 
-			if tc.expectedError != "" {
-				assert.ErrorContains(t, err, tc.expectedError)
-				return
-			}
-
-			assert.NoError(t, err)
-			assert.Equal(t, tc.expectedName, name)
+			assert.Loosely(t, name, should.Equal(tc.expectedName))
+			errIsLikeString(t, err, tc.expectedError)
 		})
 	}
 }
@@ -151,7 +137,7 @@ func TestStartDockerContainerForCloudSDK(t *testing.T) {
 	}
 
 	actual := c.startDockerContainerForCloudSDK()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestDockerCloudSDKImageName(t *testing.T) {
@@ -170,7 +156,7 @@ func TestDockerCloudSDKImageName(t *testing.T) {
 	for _, tc := range testCases {
 		originalVERSION := os.Getenv("GCLOUD_SDK_VERSION")
 		os.Setenv("GCLOUD_SDK_VERSION", tc.version)
-		assert.Equal(t, tc.expectedOutput, dockerCloudSDKImageName())
+		assert.Loosely(t, dockerCloudSDKImageName(), should.Match(tc.expectedOutput))
 		os.Setenv("GCLOUD_SDK_VERSION", originalVERSION)
 	}
 }
@@ -191,7 +177,7 @@ func TestAuthenticateToGCPWithServiceAccount(t *testing.T) {
 	}
 
 	actual := c.authenticateToGCPWithServiceAccount()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestSetProject(t *testing.T) {
@@ -212,7 +198,7 @@ func TestSetProject(t *testing.T) {
 	}
 
 	actual := c.setProject()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestSetZone(t *testing.T) {
@@ -233,7 +219,7 @@ func TestSetZone(t *testing.T) {
 	}
 
 	actual := c.setZone()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestCreateComputeInstance(t *testing.T) {
@@ -262,7 +248,7 @@ func TestCreateComputeInstance(t *testing.T) {
 	}
 
 	actual := c.createComputeInstance()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestKillDockerContainerForCloudSDK(t *testing.T) {
@@ -277,7 +263,7 @@ func TestKillDockerContainerForCloudSDK(t *testing.T) {
 	}
 
 	actual := c.killDockerContainerForCloudSDK()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestDeleteComputeInstance(t *testing.T) {
@@ -301,7 +287,7 @@ func TestDeleteComputeInstance(t *testing.T) {
 	}
 
 	actual := c.deleteComputeInstance()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestStartPortForwarding(t *testing.T) {
@@ -327,7 +313,7 @@ func TestStartPortForwarding(t *testing.T) {
 	}
 
 	actual := c.startPortForwarding()
-	assert.Equal(t, expected, actual)
+	assert.Loosely(t, actual, should.Match(expected))
 }
 
 func TestParseAndGroupDUTs(t *testing.T) {
@@ -432,7 +418,7 @@ malformed_line
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
 			got := baseInfo.parseAndGroupDUTs(tc.dnsOutput)
-			assert.Equal(t, tc.expected, got)
+			assert.Loosely(t, got, should.Resemble(tc.expected))
 		})
 	}
 }
@@ -514,14 +500,8 @@ func TestExecuteTemplate(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			output, err := executeTemplate(tc.templateName, tc.templateContent, tc.data)
 
-			if tc.expectedError != "" {
-				assert.Error(t, err)
-				assert.Contains(t, err.Error(), tc.expectedError)
-				assert.Empty(t, output, "Output should be empty on error")
-			} else {
-				assert.NoError(t, err)
-				assert.Equal(t, tc.expectedOutput, output)
-			}
+			assert.Loosely(t, output, should.Equal(tc.expectedOutput))
+			errIsLikeString(t, err, tc.expectedError)
 		})
 	}
 }
@@ -611,8 +591,24 @@ func TestGenerateConfig(t *testing.T) {
 
 			actualConfig, err := baseInfo.generateConfig(tc.duts, mockCheckFunc)
 
-			assert.NoError(t, err)
-			assert.Equal(t, tc.expectedConfig, actualConfig)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, actualConfig, should.Match(tc.expectedConfig))
 		})
+	}
+}
+
+func errIsLikeString(t *testing.T, e error, expected string) {
+	if expected == "" {
+		assert.NoErr(t, e)
+	} else {
+		assert.ErrIsLike(t, e, expected)
+	}
+}
+
+func errIsLikeErr(t *testing.T, e error, expected error) {
+	if expected == nil {
+		assert.NoErr(t, e)
+	} else {
+		assert.ErrIsLike(t, e, expected.Error())
 	}
 }
