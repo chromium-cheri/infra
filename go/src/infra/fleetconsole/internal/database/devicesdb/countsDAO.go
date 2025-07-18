@@ -12,4 +12,6 @@ type DeviceMetricsDAO struct {
 	NeedManualRepair int32
 	NeedRepair       int32
 	RepairFailed     int32
+	NeedsDeploy      int32
+	NeedsReplacement int32
 }
