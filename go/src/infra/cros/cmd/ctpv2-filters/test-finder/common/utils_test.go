@@ -27,12 +27,41 @@ func TestConverter(t *testing.T) {
 		{
 			name: "No conversion needed",
 			inputDeps: []*api.TestCase_Dependency{
-				{Value: "servo_deployed:true"},
+				{Value: "deployed:true"},
 				{Value: "dep2:value"}, // Already in the correct format
 			},
 			expectedDeps: []*api.TestCase_Dependency{
-				{Value: "servo_deployed:true"},
+				{Value: "deployed:true"},
 				{Value: "dep2:value"},
+			},
+		},
+		{
+			name: "with servo_state",
+			inputDeps: []*api.TestCase_Dependency{
+				{Value: "servo_state:WORKING"},
+			},
+			expectedDeps: []*api.TestCase_Dependency{
+				{Value: "label-servo_state:WORKING"},
+			},
+		},
+		{
+			name: "with servo_state and deployed",
+			inputDeps: []*api.TestCase_Dependency{
+				{Value: "servo_deployed:True"},
+				{Value: "servo_state:WORKING"},
+			},
+			expectedDeps: []*api.TestCase_Dependency{
+				{Value: "label-servo_deployed:True"},
+				{Value: "label-servo_state:WORKING"},
+			},
+		},
+		{
+			name: "with servo_state and deployed",
+			inputDeps: []*api.TestCase_Dependency{
+				{Value: "servo_deployed:True"},
+			},
+			expectedDeps: []*api.TestCase_Dependency{
+				{Value: "label-servo_deployed:True"},
 			},
 		},
 		{

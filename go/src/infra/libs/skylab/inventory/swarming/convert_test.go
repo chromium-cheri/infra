@@ -585,10 +585,6 @@ func TestConvertServoStateWorking(t *testing.T) {
 				t.Fatalf("%s, error unmarshalling example text: %s", name, err)
 			}
 			dims := Dimensions{}
-
-			if testCase.stateValue > 0 {
-				dims["label-servo_deployed"] = []string{"False"}
-			}
 			if testCase.expectValue != "" {
 				dims["label-servo_state"] = []string{testCase.expectValue}
 			}
