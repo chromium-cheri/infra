@@ -7499,6 +7499,20 @@ wheel: <
 
 * *universal*
 
+## **prompt-toolkit-py3**
+
+### 3.0.51
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/prompt-toolkit-py3"
+  version: "version:3.0.51"
+>
+```
+
+
+* *universal*
+
 ## **proto-plus-py3**
 
 ### 1.13.0

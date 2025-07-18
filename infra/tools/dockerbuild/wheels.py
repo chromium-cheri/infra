@@ -1653,6 +1653,7 @@ SPECS.update({
         Universal('ply', '3.11'),
         Universal('portend', '2.2'),
         Universal('portpicker', '1.6.0', pyversions=['py3']),
+        Universal('prompt-toolkit', '3.0.51', pyversions=['py3']),
         Universal('proto-plus', '1.20.3', pyversions=['py3']),
         Universal('proto-plus', '1.22.2', pyversions=['py3']),
         Universal('proto-plus', '1.22.3', pyversions=['py3']),
