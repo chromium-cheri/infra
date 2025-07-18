@@ -276,7 +276,8 @@ func GetDeviceLeaseRecordByID(ctx context.Context, db *sql.DB, recordID string) 
 			leased_time,
 			released_time,
 			expiration_time,
-			last_updated_time
+			last_updated_time,
+			user_payload
 		FROM "DeviceLeaseRecords"
 		WHERE id=$1;`, recordID).Scan(
 		&record.ID,
@@ -290,6 +291,7 @@ func GetDeviceLeaseRecordByID(ctx context.Context, db *sql.DB, recordID string) 
 		&releasedTime,
 		&expirationTime,
 		&lastUpdatedTime,
+		&record.UserPayload,
 	)
 	if err != nil {
 		logging.Debugf(ctx, "GetDeviceLeaseRecordByID: failed to get DeviceLeaseRecord %s: %s", recordID, err)
@@ -539,11 +541,13 @@ func ExtendLease(ctx context.Context, tx *sql.Tx, leaseRec DeviceLeaseRecord) er
 			"DeviceLeaseRecords"
 		SET
 			expiration_time=COALESCE($2, expiration_time),
-			last_updated_time=NOW()
+			last_updated_time=NOW(),
+			user_payload=COALESCE($3, user_payload)
 		WHERE
 			id=$1;`,
 		leaseRec.ID,
 		expirationTime,
+		leaseRec.UserPayload,
 	)
 	if err != nil {
 		logging.Errorf(ctx, "ExtendLease: failed to extend DeviceLeaseRecord %s: %s", leaseRec.ID, err)

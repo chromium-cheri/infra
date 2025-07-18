@@ -167,7 +167,8 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 				"leased_time",
 				"released_time",
 				"expiration_time",
-				"last_updated_time"}).
+				"last_updated_time",
+				"user_payload"}).
 				AddRow(
 					"test-lease-record-1",
 					"fe20140c-b1aa-4953-90fc-d15677df0c6a",
@@ -180,6 +181,7 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 					timeNow,
 					timeNow,
 					timeNow,
+					`{"key":"value"}`,
 				)
 
 			mock.ExpectQuery(regexp.QuoteMeta(`
@@ -194,7 +196,8 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 					leased_time,
 					released_time,
 					expiration_time,
-					last_updated_time
+					last_updated_time,
+					user_payload
 				FROM "DeviceLeaseRecords"
 				WHERE id=$1;`)).
 				WithArgs("test-lease-record-1").
@@ -214,6 +217,7 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 				ReleasedTime:    timeNow,
 				ExpirationTime:  timeNow,
 				LastUpdatedTime: timeNow,
+				UserPayload:     []byte(`{"key":"value"}`),
 			}))
 		})
 		t.Run("GetDeviceLeaseRecordByID: no record found", func(t *ftt.Test) {
@@ -240,7 +244,8 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 				"leased_time",
 				"released_time",
 				"expiration_time",
-				"last_updated_time"})
+				"last_updated_time",
+				"user_payload"})
 
 			mock.ExpectQuery(regexp.QuoteMeta(`
 				SELECT
@@ -254,7 +259,8 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 					leased_time,
 					released_time,
 					expiration_time,
-					last_updated_time
+					last_updated_time,
+					user_payload
 				FROM "DeviceLeaseRecords"
 				WHERE id=$1;`)).
 				WithArgs("test-lease-record-1").
@@ -430,17 +436,21 @@ func TestExtendLease(t *testing.T) {
 					"DeviceLeaseRecords"
 				SET
 					expiration_time=COALESCE($2, expiration_time),
-					last_updated_time=NOW()
+					last_updated_time=NOW(),
+					user_payload=COALESCE($3, user_payload)
 				WHERE
 					id=$1;`)).
 				WithArgs(
 					"test-lease-record-1",
-					timeNow.Add(time.Second*600)).
+					timeNow.Add(time.Second*600),
+					[]byte(`{"key":"new-value"}`),
+				).
 				WillReturnResult(sqlmock.NewResult(1, 1))
 
 			err = ExtendLease(ctx, tx, DeviceLeaseRecord{
 				ID:             "test-lease-record-1",
 				ExpirationTime: timeNow.Add(time.Second * 600),
+				UserPayload:    []byte(`{"key":"new-value"}`),
 			})
 			assert.Loosely(t, err, should.BeNil)
 		})

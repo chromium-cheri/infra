@@ -388,6 +388,21 @@ func ExtendLease(ctx context.Context, db *sql.DB, r *api.ExtendLeaseRequest) (*a
 		ExpirationTime: newExpirationTime,
 	}
 
+	if len(r.GetUserPayload()) > 0 {
+		var oldPayload map[string]interface{}
+		if err := json.Unmarshal(record.UserPayload, &oldPayload); err != nil {
+			return nil, lucierr.Fmt("extend lease %q: unmarshal old user payload: %w", r.GetLeaseId(), err)
+		}
+		for k, v := range r.GetUserPayload() {
+			oldPayload[k] = v
+		}
+		newUserPayload, err := json.Marshal(oldPayload)
+		if err != nil {
+			return nil, lucierr.Fmt("extend lease %q: marshal new user payload: %w", r.GetLeaseId(), err)
+		}
+		updatedRec.UserPayload = newUserPayload
+	}
+
 	err = model.ExtendLease(ctx, tx, updatedRec)
 	if err != nil {
 		logging.Errorf(ctx, "ExtendLease: failed to update DeviceLeaseRecord %s: %s", updatedRec.ID, err)
