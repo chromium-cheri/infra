@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1c2487_00590588",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cee177ce_21273851",
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c2967fc_c30ee6bd",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-18T03:18:04Z",
       "side": 1,
       "message": "```suggestion\nfor experiments.\n\ne.g. limit the local/remote concurrencies to 10/100 respectively.\nSISO_LIMITS\u003dlocal\u003d10,remote\u003d100\n\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe97ff05_ce21eedf",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2967fc_c30ee6bd",
       "range": {
         "startLine": 50,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00d83cf_6df7ea37",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d99d6c_7a201b17",
+      "range": {
+        "startLine": 53,
+        "startChar": 42,
+        "endLine": 53,
+        "endChar": 52
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135b1dac_22659264",
@@ -77,6 +143,30 @@
       "writtenOn": "2025-07-18T03:22:44Z",
       "side": 1,
       "message": "```suggestion\n- `local`: maximum number of concurrent local executions. same with `--local_jobs`.\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 47,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b4d80e_6941d3ed",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135b1dac_22659264",
       "range": {
         "startLine": 55,
         "startChar": 47,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f40082_92331dae",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4412b1bb_a72b10d1",
+      "range": {
+        "startLine": 60,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "185fcf23_15fec681",
@@ -123,6 +237,30 @@
       "writtenOn": "2025-07-18T03:22:44Z",
       "side": 1,
       "message": "```suggestion\n- `rewrap`: maximum number of concurrent `use_remote_exec_wrapper` steps.\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d2a963_4c3651e5",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "185fcf23_15fec681",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6b8e3e_d8d2be0b",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "need concurrent for threads?",
+      "parentUuid": "dc46af77_2b4d5a12",
+      "range": {
+        "startLine": 64,
+        "startChar": 30,
+        "endLine": 64,
+        "endChar": 37
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26506d15_615f7515",
@@ -169,6 +331,30 @@
       "writtenOn": "2025-07-18T03:26:24Z",
       "side": 1,
       "message": "```suggestion\n### NINJA_CORE_MULTIPLIER and NINJA_CORE_LIMIT\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 74
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7389c59b_4ff3df39",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26506d15_615f7515",
       "range": {
         "startLine": 66,
         "startChar": 46,
@@ -202,6 +388,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a98018_947f69e5",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59d07020_130756d1",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "493770b3_48a97416",
@@ -215,6 +425,30 @@
       "writtenOn": "2025-07-18T03:26:24Z",
       "side": 1,
       "message": "```suggestion\nfeatures. The available experiments will change in future versions.\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9f1b8f_bd18f63c",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T03:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493770b3_48a97416",
       "range": {
         "startLine": 99,
         "startChar": 9,
