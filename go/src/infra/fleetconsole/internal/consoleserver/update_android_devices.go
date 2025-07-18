@@ -21,9 +21,10 @@ import (
 // Maybe this shouldn't be part of FleetConsoleFrontend
 func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, req *fleetconsolerpc.UpdateAndroidDevicesRequest) (_ *fleetconsolerpc.UpdateAndroidDevicesResponse, err error) {
 	defer func() {
-		if err != nil {
-			logging.Errorf(ctx, "UpdateAndroidDevices: %v", err)
+		if errors.Is(err, context.Canceled) {
+			err = grpcutil.CanceledTag.Apply(err)
 		}
+
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
