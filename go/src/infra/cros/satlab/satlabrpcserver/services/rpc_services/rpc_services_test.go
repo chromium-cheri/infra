@@ -112,7 +112,7 @@ func createMockServer(t *testing.T) *SatlabRpcServiceServer {
 	var swarmingService = services.NewMockISwarmingService(ctl)
 
 	// Create a SATLab Server
-	return New(true, mockBuildService, mockBucketService, mockDUTService, nil, swarmingService)
+	return New(true, mockBuildService, mockBucketService, mockDUTService, nil, swarmingService, nil)
 }
 
 // TestListBuildTargetsShouldSuccess test `ListBuildTargets` function.
