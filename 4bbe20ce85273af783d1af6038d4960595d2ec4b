@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa77f202_49a65806",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T04:42:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8fb5465_2cfe0c17",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30c8d1ee_834405d2",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-17T04:03:31Z",
       "side": 1,
       "message": "This feels somewhat similar to error type, where we use `errors.As`.\n\nShould we implement something similar like `resolve.AsValue()`, which does verification and casting in one step:\n```\nfunc AsValue[T Value](v Value) (*T, error) {\n        if t, ok :\u003d value.(*T); ok {\n          return t, nil\n        }\n\treturn nil, parse.MakeErrFromParseNode(v.OriginNode(),\n\t\tsyntax.ErrTypeMismatch,\n\t\tfmt.Sprintf(\"This is not a %s. Instead I see a %s \u003d true\",\n\t\t\tt.String(),\n\t\t\tv.valueType().String()), \"\")\n}\n````\n\nThen you could instead write `integerValue, err :\u003d AsValue[IntegerValue](indexValue)`",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3aaeb72_8d967086",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T04:42:51Z",
+      "side": 1,
+      "message": "Split into https://crrev.com/c/6768114/1",
+      "parentUuid": "30c8d1ee_834405d2",
       "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +102,24 @@
       "side": 1,
       "message": "https://source.chromium.org/gn/gn/+/main:src/gn/parse_tree.cc;l\u003d469-473;drc\u003dd6085ac6a95b47b73b533047c739851ea0353789",
       "parentUuid": "59bbffb0_f3ac92eb",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfd7c1f_cbb7a7b3",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T04:42:51Z",
+      "side": 1,
+      "message": "Discussed offline - clarified that the intention for the `syntax` and `resolve` packages are to stay close to GN for user-facing error messages.\n\nThis might be abandoned for the `build` package, but that is a later discussion to have.",
+      "parentUuid": "7e536548_e52404d6",
       "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b944e934_82e51b60",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T04:42:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13556799_797eb2af",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27243eec_c1b1e6c7",
@@ -135,6 +207,24 @@
       "writtenOn": "2025-07-17T04:03:31Z",
       "side": 1,
       "message": "Optional: Might be handy to define a testutil package containing helper functions such as `IntegerLiteral(0)`, `StringLiteral(\"a\")`, `TokenLiteral(\"a\")`, `TrueLiteral`, `FalseLiteral`",
+      "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fb76a9_dee5009e",
+        "filename": "go/src/infra/build/gong/gn/resolve/resolve_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T04:42:51Z",
+      "side": 1,
+      "message": "I\u0027ll make another followup for this",
+      "parentUuid": "27243eec_c1b1e6c7",
       "revId": "4bbe20ce85273af783d1af6038d4960595d2ec4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
