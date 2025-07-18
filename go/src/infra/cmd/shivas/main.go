@@ -12,13 +12,13 @@ import (
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 
 	"go.chromium.org/infra/cmd/shivas/clilib"
 	"go.chromium.org/infra/cmd/shivas/site"
+	"go.chromium.org/infra/libs/cipd"
 )
 
 var (
@@ -36,9 +36,9 @@ func main() {
 	log.SetOutput(io.Discard)
 	ver := "unknown"
 	pkg := "infra/shivas"
-	if v, err := version.GetStartupVersion(); err != nil {
-		ver = v.InstanceID
-		pkg = v.PackageName
+	if v, err := cipd.FindPackage("shivas", site.CipdInstalledPath); err != nil {
+		ver = v.Pin.InstanceID
+		pkg = v.Pin.Package
 	}
 
 	exit := subcommands.Run(clilib.Application(), nil)
