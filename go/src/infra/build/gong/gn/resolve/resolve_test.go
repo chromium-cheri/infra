@@ -48,7 +48,6 @@ func TestExecuteNode(t *testing.T) {
 			},
 			node: &parse.AccessorNode{
 				// a = { }
-				// a.b
 				Base:   syntax.MakeToken(syntax.TokenIdentifier, "a"),
 				Member: &parse.IdentifierNode{Value: syntax.MakeToken(syntax.TokenIdentifier, "b")},
 			},
@@ -169,7 +168,7 @@ func TestExecuteNode(t *testing.T) {
 				// a = [42]
 				// a["0"]
 				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
-				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, `"0"`)},
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "\"0\"")},
 			},
 			wantErrKind: syntax.ErrTypeMismatch,
 		},
@@ -190,7 +189,7 @@ func TestExecuteNode(t *testing.T) {
 				// a = { b = 42 }
 				// a["b"]
 				Base:      syntax.MakeToken(syntax.TokenIdentifier, "a"),
-				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, `"b"`)},
+				Subscript: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "\"b\"")},
 			},
 			want:        &IntegerValue{value: 42},
 			wantErrKind: syntax.ErrNone,
@@ -324,14 +323,14 @@ func TestExecuteNode(t *testing.T) {
 		},
 		{
 			name:        "literal_string",
-			node:        &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, `"hello"`)},
+			node:        &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "\"hello\"")},
 			scope:       &Scope{},
 			want:        &StringValue{value: "hello"},
 			wantErrKind: syntax.ErrNone,
 		},
 		{
 			name:        "literal_string_empty",
-			node:        &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, `""`)},
+			node:        &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "\"\"")},
 			scope:       &Scope{},
 			want:        &StringValue{value: ""},
 			wantErrKind: syntax.ErrNone,
@@ -419,6 +418,71 @@ func TestExecuteNode(t *testing.T) {
 				},
 			},
 			scope:       &Scope{},
+			wantErrKind: syntax.ErrTypeMismatch,
+		},
+		{
+			name:  "list_empty",
+			scope: &Scope{},
+			node: &parse.ListNode{
+				Contents: []parse.ParseNode{},
+			},
+			want:        &ListValue{list: []Value{}},
+			wantErrKind: syntax.ErrNone,
+		},
+		{
+			name:  "list_simple",
+			scope: &Scope{},
+			node: &parse.ListNode{
+				Contents: []parse.ParseNode{
+					&parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "1")},
+					&parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenTrue, "true")},
+					&parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenString, "\"a\"")},
+				},
+			},
+			want: &ListValue{
+				list: []Value{
+					&IntegerValue{value: 1},
+					&BooleanValue{value: true},
+					&StringValue{value: "a"},
+				},
+			},
+			wantErrKind: syntax.ErrNone,
+		},
+		{
+			name:  "list_with_comment",
+			scope: &Scope{},
+			node: &parse.ListNode{
+				Contents: []parse.ParseNode{
+					&parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "1")},
+					&parse.BlockCommentNode{},
+					&parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenTrue, "true")},
+				},
+			},
+			want: &ListValue{
+				list: []Value{
+					&IntegerValue{value: 1},
+					&BooleanValue{value: true},
+				},
+			},
+			wantErrKind: syntax.ErrNone,
+		},
+		{
+			name:  "list_non_value",
+			scope: &Scope{},
+			node: &parse.ListNode{
+				Contents: []parse.ParseNode{
+					&parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenInteger, "1")},
+					// A condition node isn't a usable value in a list.
+					&parse.ConditionNode{
+						IfToken:   syntax.MakeToken(syntax.TokenIf, "if"),
+						Condition: &parse.LiteralNode{Token: syntax.MakeToken(syntax.TokenTrue, "true")},
+						IfTrue: &parse.BlockNode{
+							BeginToken: syntax.MakeToken(syntax.TokenLeftBrace, "{"),
+							End:        parse.EndNode{Value: syntax.MakeToken(syntax.TokenRightBrace, "}")},
+						},
+					},
+				},
+			},
 			wantErrKind: syntax.ErrTypeMismatch,
 		},
 	} {
