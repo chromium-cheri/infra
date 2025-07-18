@@ -8353,19 +8353,24 @@ wheel: <
 
 * *universal*
 
-## **pydantic_core-py3**
+## **pydantic_core**
 
 ### 2.33.2
 
 ```protobuf
 wheel: <
-  name: "infra/python/wheels/pydantic_core-py3"
+  name: "infra/python/wheels/pydantic_core/${vpython_platform}"
   version: "version:2.33.2"
 >
 ```
 
 
-* *universal*
+* *linux-arm64-py3.11*
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
+* *manylinux-x64-py3.11*
+* *windows-x64-py3.11*
+* *windows-x86-py3.11*
 
 ## **pydevd-pycharm**
 
