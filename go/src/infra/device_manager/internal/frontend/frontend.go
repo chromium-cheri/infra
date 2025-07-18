@@ -170,7 +170,7 @@ func (s *Server) ReleaseDevice(ctx context.Context, r *api.ReleaseDeviceRequest)
 	if r.GetLeaseId() == "" {
 		return nil, status.Errorf(codes.InvalidArgument, "ReleaseDevice: no lease id provided")
 	}
-	return controller.ReleaseDevice(ctx, s.ServiceClients.DBClient.Conn, r)
+	return controller.ReleaseDevice(ctx, s.ServiceClients.DBClient.Conn, s.ServiceClients.UFSClient, r)
 }
 
 // ExtendLease attempts to extend the lease on a device by ExtendLeaseRequest.
