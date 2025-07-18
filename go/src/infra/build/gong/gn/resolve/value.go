@@ -127,15 +127,26 @@ func MakeErrFromValue(value Value, kind syntax.ErrKind, message, helpText string
 		helpText)
 }
 
-// VerifyValueTypeIs returns a user-facing error that references the parse node
+// valuePointers is an interface of value types as pointers.
+//
+// This is required for AsValue, as it is not possible to cast to *T:
+//
+//	impossible type assertion: v.(*T)
+//	*T does not implement Value (type *T is pointer to type parameter, not type parameter)
+//	compilerImpossibleAssert
+type valuePointers interface {
+	*BooleanValue | *IntegerValue | *ListValue | *ScopeValue | *StringValue
+}
+
+// AsValue returns a user-facing error that references the parse node
 // if the value isn't the expected type.
-func VerifyValueTypeIs(v Value, t ValueType) error {
-	if v.valueType() == t {
-		return nil
+func AsValue[T valuePointers](v Value) (T, error) {
+	if t, ok := v.(T); ok {
+		return t, nil
 	}
-	return parse.MakeErrFromParseNode(v.OriginNode(),
+	return nil, parse.MakeErrFromParseNode(v.OriginNode(),
 		syntax.ErrTypeMismatch,
 		fmt.Sprintf("This is not a %s. Instead I see a %s = true",
-			t.String(),
+			v.String(),
 			v.valueType().String()), "")
 }
