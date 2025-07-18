@@ -154,6 +154,75 @@
       },
       "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26506d15_615f7515",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:26:24Z",
+      "side": 1,
+      "message": "```suggestion\n### NINJA_CORE_MULTIPLIER and NINJA_CORE_LIMIT\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 46,
+        "endLine": 66,
+        "endChar": 74
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d07020_130756d1",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:26:24Z",
+      "side": 1,
+      "message": "for Reclient compatibility.",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 38
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493770b3_48a97416",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T03:26:24Z",
+      "side": 1,
+      "message": "```suggestion\nfeatures. The available experiments will change in future versions.\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 11
+      },
+      "revId": "c59b4e36852f5b88c4f1527f9db8aca0b8a0f531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
