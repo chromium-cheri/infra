@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75c14308_9e6617db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T06:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece22120_bbb0a2ef",
+      "revId": "0557abb291ba598aaf61e48565ef609c56b150a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3279bf5_442e4915",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-18T05:38:56Z",
       "side": 1,
       "message": "Could you explain why you need to use valuePointers and why Value doesn\u0027t work in a comment.\n\nAlso, if we do have to do it this way, we could just do:\n`As[T valueNonPointer](v Value) (T*, error)`\n\nWould be more ergonomic, but not sure if you feel it\u0027d take away clarity",
+      "revId": "0557abb291ba598aaf61e48565ef609c56b150a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a735b5_1b3316a9",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T06:17:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3279bf5_442e4915",
       "revId": "0557abb291ba598aaf61e48565ef609c56b150a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
