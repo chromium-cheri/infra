@@ -16,6 +16,63 @@
       "message": "Defer to Otabek to see if we already have mock ping functionality in recovery.",
       "revId": "2f8fdf1b21074c5695fb66adb1954f3a0f1f37be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e901bbec_93a96708",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-18T22:00:43Z",
+      "side": 1,
+      "message": "please add test to validate that executer is added as part of the command.",
+      "revId": "2f8fdf1b21074c5695fb66adb1954f3a0f1f37be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b93ba01d_0d6d8aa1",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-18T22:00:43Z",
+      "side": 1,
+      "message": "please add note with details about mock creation for future reasders.",
+      "revId": "2f8fdf1b21074c5695fb66adb1954f3a0f1f37be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a5aac0_5c7bf2c3",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-18T22:00:43Z",
+      "side": 1,
+      "message": "please make it private as there is no usage outside of the package.",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 24
+      },
+      "revId": "2f8fdf1b21074c5695fb66adb1954f3a0f1f37be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
