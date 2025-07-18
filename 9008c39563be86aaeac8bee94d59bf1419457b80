@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff2ad1f_31168cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/refs/changes/13/6768113/2/go/src/infra/build/siso/docs/ is not sufficient?",
+      "parentUuid": "9dfdf067_34181fe9",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e415e44a_1ae4f9aa",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-18T02:49:33Z",
       "side": 1,
       "message": "Nit: can we replace \"is default for\" with \"sets the default value of\" throughout this document. It\u0027s a little more clear that way.",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75be3e47_ba77c8dd",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e415e44a_1ae4f9aa",
       "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca19a76_0afceb0e",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ad91fca_05adaa89",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381538d7_0f712aa0",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-07-18T02:49:33Z",
       "side": 1,
       "message": "\"like watchman\" implies that other file system monitors are supported.\n\nCan we say \"currently only watchman is supported\".",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1495c428_9406ff99",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381538d7_0f712aa0",
       "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "603bba75_48d68b9e",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f02f17_589b31ac",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92e436a9_cb96576c",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a37c2d75_1f8b1218",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92e436a9_cb96576c",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f618657b_dd666720",
@@ -116,6 +224,24 @@
       "writtenOn": "2025-07-18T02:49:33Z",
       "side": 1,
       "message": "Add markdown hyperlink",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39ae7812_09b8e8cb",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T02:56:44Z",
+      "side": 1,
+      "message": "need markdown hyperlink?\nURL becomes a link.",
+      "parentUuid": "f618657b_dd666720",
       "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
