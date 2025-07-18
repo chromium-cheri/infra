@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6b210ebc_30453204",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T05:09:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac55b2d_8b99f5a3",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "51db730f_687ced19",
         "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
         "patchSetId": 1
@@ -101,6 +125,30 @@
       "writtenOn": "2025-07-18T00:23:54Z",
       "side": 1,
       "message": "Hmm, why did the scandeps work without handling `--sysroot` before?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b733e19b_ec68bd28",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T05:09:09Z",
+      "side": 1,
+      "message": "`-isysroot` or `--sysroot\u003d` is used",
+      "parentUuid": "f1b6fdcb_f24c7030",
       "range": {
         "startLine": 99,
         "startChar": 0,
