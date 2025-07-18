@@ -247,6 +247,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 		} else {
 			logger.Printf("Fetched tests for suite: %s, to mount point: %s\n", testType, mountPoint)
 		}
+		cmd = append(cmd, "--enable-module-dynamic-download=true")
 	}
 
 	if servo != nil && servo.ServodAddress != nil && servo.ServodAddress.Address != "" && servo.ServodAddress.Port != 0 {
