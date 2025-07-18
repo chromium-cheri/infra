@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac55b2d_8b99f5a3",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T00:23:54Z",
+      "side": 1,
+      "message": "What would be other workarounds?\n- Use a compiler wrapper.\n- Stop setting PWD\u003d/proc/self/cwd\ne.g.\n\nIn any case, should we file a bug?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "51db730f_687ced19",
@@ -60,6 +83,29 @@
         "startChar": 5,
         "endLine": 59,
         "endChar": 23
+      },
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b6fdcb_f24c7030",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-18T00:23:54Z",
+      "side": 1,
+      "message": "Hmm, why did the scandeps work without handling `--sysroot` before?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
       },
       "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
