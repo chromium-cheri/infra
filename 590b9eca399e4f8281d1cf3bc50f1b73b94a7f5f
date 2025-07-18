@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226d75de_2e709e23",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-18T00:27:25Z",
+      "side": 1,
+      "message": "nit `assert.NoErr(t, err)` (need to automate this at some point...)",
+      "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553a8fb0_dc3e6fba",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-18T00:27:25Z",
+      "side": 1,
+      "message": "same",
+      "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36f274d_38d388d9",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-07-18T00:27:25Z",
+      "side": 1,
+      "message": "assert.ErrLike(t, ...",
+      "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
