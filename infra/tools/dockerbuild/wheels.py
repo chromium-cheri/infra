@@ -1865,6 +1865,7 @@ SPECS.update({
         Universal('tomli', '2.0.1', pyversions=['py3']),
         Universal('tomli', '2.1.0', pyversions=['py3']),
         Universal('tomlkit', '0.12.3', pyversions=['py3']),
+        Universal('traitlets', '5.14.3', pyversions=['py3']),
         Universal('trio', '0.20.0', pyversions=['py3']),
         Universal('trio', '0.22.1', pyversions=['py3']),
         Universal('trio', '0.30.0', pyversions=['py3']),
