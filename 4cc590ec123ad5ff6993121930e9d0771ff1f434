@@ -22,6 +22,30 @@
       },
       "revId": "4cc590ec123ad5ff6993121930e9d0771ff1f434",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13ae93e_3b3d4933",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-18T04:32:43Z",
+      "side": 1,
+      "message": "explained in the link above?",
+      "parentUuid": "bee3238c_71d5d375",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "4cc590ec123ad5ff6993121930e9d0771ff1f434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
