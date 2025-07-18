@@ -12,6 +12,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
+// TODO: (pietroscutta) delete all devices based on hostName rather than hostGroup
 func deleteAndroidDevicesOfHostNotInList(ctx context.Context, tx *sql.Tx, hostGroup string, devices []device) error {
 	if len(devices) == 0 {
 		q := "DELETE FROM android_devices WHERE host_group = $1"
