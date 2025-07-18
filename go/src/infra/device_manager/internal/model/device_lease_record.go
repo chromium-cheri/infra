@@ -455,6 +455,17 @@ func ListLeases(ctx context.Context, db *sql.DB, pageToken database.PageToken, p
 }
 
 // buildListLeasesQuery builds a ListLeases query using given params.
+//
+// Note: DO NOT quote the string when format the query, i.e. use
+//
+//	filter = fmt.Sprintf("dut_id = %s", id)
+//
+// instead of
+//
+//	filter = fmt.Sprintf("dut_id = '%s'", id)
+//
+// because we will parse the query and replace them with SQL parameters which
+// can handle the quotation and data type automatically.
 func buildListLeasesQuery(ctx context.Context, pageToken database.PageToken, pageSize int, filter string, idType DeviceIDType, id string) (string, []any, error) {
 	var queryArgs []any
 	query := `
@@ -475,9 +486,9 @@ func buildListLeasesQuery(ctx context.Context, pageToken database.PageToken, pag
 	if id != "" {
 		switch idType {
 		case IDTypeDutID:
-			idFilter = fmt.Sprintf("dut_id = '%s'", id)
+			idFilter = fmt.Sprintf("dut_id = %s", id)
 		case IDTypeHostname:
-			idFilter = fmt.Sprintf("device_id = '%s'", id)
+			idFilter = fmt.Sprintf("device_id = %s", id)
 		}
 	}
 
@@ -493,15 +504,15 @@ func buildListLeasesQuery(ctx context.Context, pageToken database.PageToken, pag
 			return "", queryArgs, fmt.Errorf("buildListLeasesQuery: %w", err)
 		}
 		if filter != "" {
-			filter = fmt.Sprintf("leased_time > '%s' AND %s", decodedTime, filter)
+			filter = fmt.Sprintf("leased_time < %s AND %s", decodedTime, filter)
 		} else {
-			filter = fmt.Sprintf("leased_time > '%s'", decodedTime)
+			filter = fmt.Sprintf("leased_time < %s", decodedTime)
 		}
 	}
 
 	queryFilter, filterArgs := database.BuildQueryFilter(ctx, filter)
 	query += queryFilter + fmt.Sprintf(`
-		ORDER BY leased_time
+		ORDER BY leased_time DESC, id DESC
 		LIMIT $%d;`, len(filterArgs)+1)
 	filterArgs = append(filterArgs, pageSize+1) // fetch one extra to check for 'next page'
 
