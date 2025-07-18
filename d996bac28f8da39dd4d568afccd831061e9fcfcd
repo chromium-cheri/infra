@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9743531_12c9815a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-07-18T17:40:38Z",
+      "side": 1,
+      "message": "LGTM + nits",
+      "revId": "d996bac28f8da39dd4d568afccd831061e9fcfcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2cc36a_a5e366cc",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/kvm/update_kvm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-07-18T17:40:38Z",
+      "side": 1,
+      "message": "Let\u0027s not do this. This might effect some scripts that depend on the output of this command being stable.",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 86
+      },
+      "revId": "d996bac28f8da39dd4d568afccd831061e9fcfcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd26b667_c7920a17",
+        "filename": "go/src/infra/cmd/shivas/internal/ufs/subcmds/vm/update_vm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-07-18T17:40:38Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 94
+      },
+      "revId": "d996bac28f8da39dd4d568afccd831061e9fcfcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
