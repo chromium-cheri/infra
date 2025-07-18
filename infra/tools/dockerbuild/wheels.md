@@ -11005,6 +11005,20 @@ wheel: <
 
 * *universal*
 
+## **traitlets-py3**
+
+### 5.14.3
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/traitlets-py3"
+  version: "version:5.14.3"
+>
+```
+
+
+* *universal*
+
 ## **trio-py3**
 
 ### 0.20.0
