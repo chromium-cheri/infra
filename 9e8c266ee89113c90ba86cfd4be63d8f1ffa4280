@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2645071c_b9e68101",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T03:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5af33b6e_fedf2994",
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5326665b_0e26a24b",
@@ -89,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b07afd5_1171bb6b",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T03:23:53Z",
+      "side": 1,
+      "message": "Ah great, thanks for finding that precedent - done.\n\nYeah, I think we would want to maintain the same version ideally, but enforcing that and being able to rely on that being 100% enforced is another matter...",
+      "parentUuid": "bbf99557_adf133c2",
+      "range": {
+        "startLine": 80,
+        "startChar": 11,
+        "endLine": 80,
+        "endChar": 41
+      },
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "005e818f_6c766620",
@@ -102,6 +144,24 @@
       "writtenOn": "2025-07-17T13:55:57Z",
       "side": 1,
       "message": "Do we want to have `go test -race`?\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/recipes/recipes/luci_go.py;l\u003d103;drc\u003d27612d94b243890a5db74545bb226a69355493d6",
+      "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e464853_280b24ee",
+        "filename": "recipes/recipes/build_repo_trybot.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-18T03:23:53Z",
+      "side": 1,
+      "message": "Ah, that might be nice. But I think this CL is going through too many review cycles, and the aim of this CL is to unblock CQ for `build` repo.\n\nLet\u0027s add this in a followup.",
+      "parentUuid": "005e818f_6c766620",
       "revId": "9e8c266ee89113c90ba86cfd4be63d8f1ffa4280",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
