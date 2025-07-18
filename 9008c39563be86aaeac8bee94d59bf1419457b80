@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfdf067_34181fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "Can we create an index page which links to subpages.",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e415e44a_1ae4f9aa",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "Nit: can we replace \"is default for\" with \"sets the default value of\" throughout this document. It\u0027s a little more clear that way.",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad91fca_05adaa89",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "Nit: for",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381538d7_0f712aa0",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "\"like watchman\" implies that other file system monitors are supported.\n\nCan we say \"currently only watchman is supported\".",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f02f17_589b31ac",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "Nit: Typo",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92e436a9_cb96576c",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "Nit\n\n```suggestion\nThe following environment variables are supported for reclient mode.\n```",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f618657b_dd666720",
+        "filename": "go/src/infra/build/siso/docs/environment_variables.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-07-18T02:49:33Z",
+      "side": 1,
+      "message": "Add markdown hyperlink",
+      "revId": "9008c39563be86aaeac8bee94d59bf1419457b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
