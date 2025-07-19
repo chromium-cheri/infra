@@ -59,7 +59,7 @@ func (c *ProvisionStatefulCommand) Execute(log *log.Logger) error {
 
 	log.Printf("ProvisionStatefulCommand PipeData Completed")
 
-	if _, err := c.cs.Connection.RunCmd(c.ctx, "echo", []string{"-n", "clobber", ">", commonutils.UpdateStatefulFilePath}); err != nil {
+	if _, err := c.cs.Connection.RunCmd(c.ctx, "echo", []string{"-n", "update", ">", commonutils.UpdateStatefulFilePath}); err != nil {
 		log.Printf("ProvisionStatefulCommand UpdateStatefulFilePath FAILED")
 		return err
 	}
