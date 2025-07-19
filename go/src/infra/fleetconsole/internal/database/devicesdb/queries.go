@@ -6,7 +6,9 @@ package devicesdb
 
 import (
 	"context"
+	"fmt"
 	"regexp"
+	"strings"
 
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
@@ -38,6 +40,41 @@ func buildListDevicesQuery(ctx context.Context, offset, pageSize int, filter, or
 func buildGetColumnQuery(ctx context.Context, distinct bool, column *queryutils.Column, realms []string) (*queryutils.Query, error) {
 	q, _ := queryutils.NewQueryBuilder(DevicesTable).WithSelectClause(distinct, column).WithFromClause().Build(realms)
 	return q, nil
+}
+
+// buildGetUnnestedLabelsQuery constructs a query to retrieve all unique label keys and their possible values.
+//
+// This function uses a raw SQL query with PostgreSQL's JSONB functions (`jsonb_each` and `jsonb_array_elements_text`)
+// to unnest the labels on the database side. This approach is significantly more performant than fetching the entire
+// JSONB object for each device and processing it in the application. By offloading the JSON parsing and extraction
+// to the database, we minimize data transfer and reduce the computational load on the application server.
+func buildGetUnnestedLabelsQuery(ctx context.Context, realms []string) (*queryutils.Query, error) {
+	statement := `
+	SELECT
+		key,
+		value
+	FROM
+		"Devices",
+		jsonb_each(labels) AS t(key, value_obj),
+		jsonb_array_elements_text(value_obj->'Values') as value
+	`
+	params := make([]interface{}, len(realms))
+	for i, v := range realms {
+		params[i] = v
+	}
+
+	if len(realms) > 0 {
+		placeholders := make([]string, len(realms))
+		for i := range realms {
+			placeholders[i] = fmt.Sprintf("$%d", i+1)
+		}
+		statement += fmt.Sprintf(" WHERE (realm IN (%s) OR realm IS NULL)", strings.Join(placeholders, ","))
+	}
+
+	return &queryutils.Query{
+		Statement:  statement,
+		Parameters: params,
+	}, nil
 }
 
 func buildCountDevicesQuery(ctx context.Context, filter string, realms []string) (*queryutils.Query, error) {
