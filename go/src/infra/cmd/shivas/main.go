@@ -36,7 +36,7 @@ func main() {
 	log.SetOutput(io.Discard)
 	ver := "unknown"
 	pkg := "infra/shivas"
-	if v, err := version.GetStartupVersion(); err != nil {
+	if v, err := version.GetStartupVersion(); err == nil && v.PackageName != "" {
 		ver = v.InstanceID
 		pkg = v.PackageName
 	}
