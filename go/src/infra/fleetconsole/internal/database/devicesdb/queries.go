@@ -40,6 +40,20 @@ func buildGetColumnQuery(ctx context.Context, distinct bool, column *queryutils.
 	return q, nil
 }
 
+func buildGetUnnestedLabelsQuery(ctx context.Context, realms []string) (*queryutils.Query, error) {
+	return &queryutils.Query{
+		Statement: `
+	SELECT
+		key,
+		value
+	FROM
+		"Devices",
+		jsonb_each(labels) AS t(key, value_obj),
+		jsonb_array_elements_text(value_obj->'Values') as value
+	`,
+	}, nil
+}
+
 func buildCountDevicesQuery(ctx context.Context, filter string, realms []string) (*queryutils.Query, error) {
 	q, err := queryutils.NewQueryBuilder(DevicesTable).WithRawSelectClause(`SELECT
 		COUNT(*) AS total,
