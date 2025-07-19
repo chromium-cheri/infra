@@ -7,18 +7,28 @@ package devicesdb
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"slices"
+	"time"
+
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 	"go.chromium.org/infra/fleetconsole/internal/utils"
 )
 
+type DimensionValue struct {
+	Name   string
+	Values []string
+}
+
 // GetLabels gets all the dynamic labels and their possible values
 func GetLabels(ctx context.Context, dbConn *sql.DB, realms []string) (map[string]*fleetconsolerpc.LabelValues, error) {
-	query, err := buildGetColumnQuery(ctx, false, LabelsColumn, realms)
+	defer func(start time.Time) {
+		logging.Infof(ctx, "GetLabels took %s", time.Since(start))
+	}(time.Now())
+	query, err := buildGetUnnestedLabelsQuery(ctx, realms)
 	if err != nil {
 		return nil, err
 	}
@@ -31,33 +41,23 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, realms []string) (map[string
 	results := map[string]utils.Set[string]{}
 	for rows.Next() {
 		var (
-			values []byte
+			key   string
+			value string
 		)
 		err := rows.Scan(
-			&values,
+			&key,
+			&value,
 		)
 
 		if err != nil {
 			return nil, fmt.Errorf("GetLabels: %w", err)
 		}
 
-		labels := make(map[string]*LabelValuesDAO)
-		err = json.Unmarshal(values, &labels)
-		if err != nil {
-			return nil, fmt.Errorf("GetLabels: %w", err)
+		if _, ok := results[key]; !ok {
+			results[key] = utils.Set[string]{}
 		}
-
-		for k, values := range labels {
-			if _, ok := results[k]; !ok {
-				results[k] = utils.Set[string]{}
-			}
-
-			for _, v := range values.Values {
-				if v != "" {
-					results[k].Add(v)
-				}
-			}
-
+		if value != "" {
+			results[key].Add(value)
 		}
 	}
 
@@ -83,6 +83,9 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, realms []string) (map[string
 
 // GetBaseDimensions gets all the base dimensions and their possible values
 func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, realms []string) (map[string]*fleetconsolerpc.LabelValues, error) {
+	defer func(start time.Time) {
+		logging.Infof(ctx, "GetBaseDimensions took %s", time.Since(start))
+	}(time.Now())
 	results := map[string]*LabelValuesDAO{}
 
 	for _, column := range DevicesTable.Columns {
