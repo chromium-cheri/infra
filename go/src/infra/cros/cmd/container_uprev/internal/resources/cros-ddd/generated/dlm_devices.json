@@ -1591,6 +1591,16 @@
       "model": "zager"
     },
     {
+      "device_id": 825,
+      "soc": "MT8189 / MT8189+",
+      "form_factor": "DETACHABLE",
+      "soc_vendor": "Mediatek",
+      "architecture": "ARM_64",
+      "device_type": "DEVICE",
+      "build_targets": "jedi",
+      "model": "padme"
+    },
+    {
       "device_id": 508,
       "soc": "Jasperlake/JSL+",
       "form_factor": "CLAMSHELL",
@@ -1909,6 +1919,16 @@
       "device_type": "DEVICE",
       "build_targets": "nissa",
       "model": "teltic"
+    },
+    {
+      "device_id": 833,
+      "soc": "N50",
+      "form_factor": "CLAMSHELL",
+      "soc_vendor": "Intel",
+      "architecture": "X86",
+      "device_type": "DEVICE",
+      "build_targets": "NONE",
+      "model": "ruken"
     },
     {
       "device_id": 832,
@@ -2641,16 +2661,6 @@
       "model": "obiwan"
     },
     {
-      "device_id": 825,
-      "soc": "MT8189 / MT8189+",
-      "form_factor": "DETACHABLE",
-      "soc_vendor": "Mediatek",
-      "architecture": "ARM_64",
-      "device_type": "DEVICE",
-      "build_targets": "NONE",
-      "model": "padme"
-    },
-    {
       "device_id": 812,
       "soc": "MT8189 / MT8189+",
       "form_factor": "CLAMSHELL",
@@ -3131,16 +3141,6 @@
       "model": "woomax"
     },
     {
-      "device_id": 359,
-      "soc": "Tigerlake-UP3",
-      "form_factor": "CONVERTIBLE",
-      "soc_vendor": "Intel",
-      "architecture": "X86_64",
-      "device_type": "DEVICE",
-      "build_targets": "NONE",
-      "model": "deltaur360"
-    },
-    {
       "device_id": 358,
       "soc": "Tigerlake-UP3",
       "form_factor": "CLAMSHELL",
@@ -3149,6 +3149,16 @@
       "device_type": "DEVICE",
       "build_targets": "NONE",
       "model": "deltaur"
+    },
+    {
+      "device_id": 359,
+      "soc": "Tigerlake-UP3",
+      "form_factor": "CONVERTIBLE",
+      "soc_vendor": "Intel",
+      "architecture": "X86_64",
+      "device_type": "DEVICE",
+      "build_targets": "NONE",
+      "model": "deltaur360"
     },
     {
       "device_id": 807,
@@ -3381,16 +3391,6 @@
       "model": "yoruk"
     },
     {
-      "device_id": 136,
-      "soc": "Ice Lake-Y",
-      "form_factor": "CONVERTIBLE",
-      "soc_vendor": "Intel",
-      "architecture": "X86_64",
-      "device_type": "DEVICE",
-      "build_targets": "dragonegg",
-      "model": "dragonegg"
-    },
-    {
       "device_id": 272,
       "soc": "NONE",
       "form_factor": "NONE",
@@ -3399,6 +3399,16 @@
       "device_type": "DEVICE",
       "build_targets": "NONE",
       "model": "ryu"
+    },
+    {
+      "device_id": 136,
+      "soc": "Ice Lake-Y",
+      "form_factor": "CONVERTIBLE",
+      "soc_vendor": "Intel",
+      "architecture": "X86_64",
+      "device_type": "DEVICE",
+      "build_targets": "dragonegg",
+      "model": "dragonegg"
     },
     {
       "device_id": 123,
