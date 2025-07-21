@@ -36,6 +36,13 @@ func (frontend *FleetConsoleFrontend) CountResourceRequests(ctx context.Context,
 			queryutils.CountIf(rri.QAStatusColumn, &qaInProgress).Equals(rri.InProgressStatus),
 			queryutils.CountIf(rri.ConfigStatusColumn, &configInProgress).Equals(rri.InProgressStatus))
 
+	queryBuilder, err = queryBuilder.WithWhereClause(req.GetFilter(), nil)
+
+	if err != nil {
+		logging.Errorf(ctx, "failed to build where clause: %s", err)
+		return nil, err
+	}
+
 	query, reader, err := queryBuilder.ToBigQueryQuery(bqClient)
 
 	if err != nil {
