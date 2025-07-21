@@ -22,6 +22,30 @@
       },
       "revId": "41f4a8a6455936b69116dcdbb2556e1c567b027f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d4519c_3a5b16e7",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1501785
+      },
+      "writtenOn": "2025-07-21T20:52:56Z",
+      "side": 1,
+      "message": "Thanks, CMDExecutor is better, since that it what we are actually mocking. Also makes sense that we should share it. I will look into moving code to the suggested common location today.",
+      "parentUuid": "4cba466f_dd1212dc",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 17
+      },
+      "revId": "41f4a8a6455936b69116dcdbb2556e1c567b027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
