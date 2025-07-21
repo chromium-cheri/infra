@@ -52,12 +52,15 @@ func WaitLro(ctx context.Context, lroClient longrunning.OperationsClient, lro *l
 		if err = ctx.Err(); err != nil {
 			return nil, fmt.Errorf("context deadline: %w", err)
 		}
-		logging.Infof(ctx, "POLLING LRO: %s", lro.GetName())
-		lro, err = lroClient.WaitOperation(ctx, &longrunning.WaitOperationRequest{
+		logging.Infof(ctx, "LRO not done: %s", lro.String())
+		req := &longrunning.WaitOperationRequest{
 			Name:    lro.GetName(),
 			Timeout: durationpb.New(LroTimeout),
-		})
+		}
+		logging.Infof(ctx, "POLLING LRO: %s", req.String())
+		lro, err = lroClient.WaitOperation(ctx, req)
 		if err != nil {
+			logging.Infof(ctx, "WaitOperation ERROR: %s", err.Error())
 			return nil, fmt.Errorf("WaitOperation failed: %w", err)
 		}
 	}
