@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15189774_20928856",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-21T12:12:15Z",
+      "side": 1,
+      "message": "Thanks a lot for looking into this. It is a quite nice optimization.",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbfb4244_9eae2b12",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/get_device_dimensions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-21T12:12:15Z",
+      "side": 1,
+      "message": "Is this log left intentionally?",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d222d25a_afa090be",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/get_device_dimensions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-21T12:12:15Z",
+      "side": 1,
+      "message": "Same here?",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73476ac3_10de69d4",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-21T12:12:15Z",
+      "side": 1,
+      "message": "You could use `DISTINCT` here, as there are likely many duplicate labels.",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0212401c_7c03eedb",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-21T12:12:15Z",
+      "side": 1,
+      "message": "`QueryBuilder` has `WithRawSelectClause` and `WithFromClause` (the latter currently doesn\u0027t do anything so can be changed to behave like the `WithRawSelectClause` for the `FROM` clause). Using this I think will enable us to reduce this code to something like `q.WithRawSelectClause(...).WithRawFromClause(...).Build(realms)` (Basically will get rid of the realm logic).\n\nBut keeping it this way is also fine for me.",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
