@@ -21,6 +21,7 @@ import (
 	"go.chromium.org/infra/cmd/shivas/site"
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/recovery/config"
+	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
@@ -113,6 +114,12 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 			continue
 		}
 
+		di, err := device.GetDeviceInfo(ctx, ic, unitName)
+		if err != nil {
+			fmt.Fprintf(a.GetErr(), "%s: failed to get device info %s\n", unitName, err)
+			continue
+		}
+
 		tags := []string{
 			c.session,
 			"task:reserve",
@@ -132,6 +139,7 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 			buildbucket.CIPDProd,
 			&buildbucket.Params{
 				UnitName:           unitName,
+				UnitID:             di.ID,
 				TaskName:           string(buildbucket.Custom),
 				BuilderName:        realBuilderName,
 				AdminService:       adminParams.AdminService,
