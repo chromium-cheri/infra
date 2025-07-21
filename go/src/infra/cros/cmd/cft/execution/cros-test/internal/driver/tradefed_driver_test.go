@@ -590,8 +590,8 @@ func TestAppendInvocationDataArgs(t *testing.T) {
 func TestExtractCsuitePackageInfo(t *testing.T) {
 	t.Parallel()
 
-	packagesFlag := "packages"
-	packagesFileFlag := "packages-file"
+	packagesFlag := "driverArg:packages"
+	packagesFileFlag := "driverArg:packages-file"
 
 	ftt.Run("Test extractCsuitePackageInfo", t, func(t *ftt.Test) {
 		logger := log.New(io.Discard, "", 0)
