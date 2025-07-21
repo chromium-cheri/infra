@@ -7,24 +7,13 @@ package devicesdb
 import (
 	"context"
 	"reflect"
-	"regexp"
-	"strings"
 	"testing"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+
+	"go.chromium.org/infra/fleetconsole/internal/testutils"
 )
-
-var re = regexp.MustCompile(`\s+`)
-
-// normalizeSQL normalizes a SQL query string.
-//
-// It removes leading/trailing whitespace, and replaces all other whitespace
-// sequences with a single space.
-func normalizeSQL(s string) string {
-	s = strings.TrimSpace(re.ReplaceAllString(s, " "))
-	return strings.ReplaceAll(s, " ;", ";")
-}
 
 func TestBuildListDevicesQuery(t *testing.T) {
 	t.Parallel()
@@ -103,8 +92,8 @@ func TestBuildListDevicesQuery(t *testing.T) {
 
 			assert.Loosely(t, err, should.BeNil)
 
-			if normalizeSQL(q.Statement) != tt.expectedStatement {
-				t.Errorf("Statement\ngot: %v\n\nexpected: %v", normalizeSQL(q.Statement), tt.expectedStatement)
+			if testutils.NormalizeSQL(q.Statement) != tt.expectedStatement {
+				t.Errorf("Statement\ngot: %v\n\nexpected: %v", testutils.NormalizeSQL(q.Statement), tt.expectedStatement)
 			}
 			if !reflect.DeepEqual(q.Parameters, tt.expectedParameters) {
 				t.Errorf("Parameters\ngot: %v\nexpected: %v", q.Parameters, tt.expectedParameters)
@@ -147,7 +136,7 @@ func TestBuildCountDevicesQuery(t *testing.T) {
 			t.Parallel()
 			q, err := buildCountDevicesQuery(ctx, tt.filter, tt.realms)
 			assert.Loosely(t, err, should.BeNil)
-			actualStatement := normalizeSQL(q.Statement)
+			actualStatement := testutils.NormalizeSQL(q.Statement)
 			assert.Loosely(t, actualStatement, should.Equal(tt.expectedStatement))
 			assert.That(t, q.Parameters, should.Match(tt.expectedParameters))
 		})
