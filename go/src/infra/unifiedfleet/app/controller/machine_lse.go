@@ -1104,9 +1104,16 @@ func getLabstationMachineLSE(ctx context.Context, labstationMachinelseName strin
 	return getHostMachineLSE(ctx, labstationMachinelseName, "Labstation")
 }
 
-// getLabstationMachineLSE get the Labstation MachineLSE
+// getAndroidHostMachineLSE get the Labstation MachineLSE
 func getAndroidHostMachineLSE(ctx context.Context, androidHostMachinelseName string) (*ufspb.MachineLSE, error) {
-	return getHostMachineLSE(ctx, androidHostMachinelseName, "Android Host")
+	hostMachineLSE, err := getHostMachineLSE(ctx, androidHostMachinelseName, "Android Host")
+	if err != nil {
+		return hostMachineLSE, err
+	}
+	if hostMachineLSE.GetAndroidHostLse() == nil {
+		return nil, nil
+	}
+	return hostMachineLSE, nil
 }
 
 func appendAttachedDeviceToHost(ctx context.Context, device *ufspb.MachineLSE, host *ufspb.MachineLSE) error {
