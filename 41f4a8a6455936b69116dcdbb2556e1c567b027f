@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cba466f_dd1212dc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-21T20:48:50Z",
+      "side": 1,
+      "message": "nits: wonder if it is ok to move the interface and default executer next to recovery/internal/components/components.go so we can have mocks there (package mocks) and make it common for any commands. also rename it  as `CMDExecutor` with  `Run` and `Create` methods. in that way it become common practice for PARIS. thanks.",
+      "range": {
+        "startLine": 212,
+        "startChar": 5,
+        "endLine": 212,
+        "endChar": 17
+      },
+      "revId": "41f4a8a6455936b69116dcdbb2556e1c567b027f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
