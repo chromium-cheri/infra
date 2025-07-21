@@ -7,6 +7,7 @@ package consoleserver
 import (
 	"context"
 	"fmt"
+	"sync"
 
 	"github.com/google/uuid"
 	"google.golang.org/grpc/metadata"
@@ -37,42 +38,18 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 		return nil, fmt.Errorf("at least one unit name is required")
 	}
 
-	// TODO: phoebetang - remove these checks if checks on initialization are more rigorous
-	// https://chromium-review.googlesource.com/c/infra/infra/+/6735702
-	bbClient := frontend.bbclient
-	if bbClient == nil {
-		return nil, fmt.Errorf("buildbucket client is nil")
-	}
-
-	adminServiceAddress := frontend.adminServiceAddress
-	if adminServiceAddress == "" {
-		return nil, fmt.Errorf("admin service address is empty")
-	}
-
-	inventoryServiceAddress := frontend.inventoryServiceAddress
-	if inventoryServiceAddress == "" {
-		return nil, fmt.Errorf("inventory service address is empty")
-	}
-
-	inventoryNamespace := frontend.inventoryNamespace
-	if inventoryNamespace == "" {
-		return nil, fmt.Errorf("inventory namespace is empty")
-	}
-
 	ufsClient, err := frontend.ufsClient(ctx, frontend.IsProdEnvironment())
 	if err != nil {
 		return nil, fmt.Errorf("failed to get ufs client: %w", err)
 	}
 
-	cipdVersion := frontend.cipdVersion
-
 	adminClient := &admintask.Client{
 		UFSClient:               ufsClient,
-		BBClient:                bbClient,
-		AdminServiceAddress:     adminServiceAddress,
-		InventoryServiceAddress: inventoryServiceAddress,
-		InventoryNamespace:      inventoryNamespace,
-		Version:                 cipdVersion,
+		BBClient:                frontend.bbclient,
+		AdminServiceAddress:     frontend.adminServiceAddress,
+		InventoryServiceAddress: frontend.inventoryServiceAddress,
+		InventoryNamespace:      frontend.inventoryNamespace,
+		Version:                 frontend.cipdVersion,
 	}
 
 	sessionID := uuid.New().String()
@@ -100,67 +77,75 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 		BuilderBucket:   builderBucket,
 	}
 
+	var wg sync.WaitGroup
 	for i, unitName := range req.UnitNames {
-		md := metadata.Pairs(ufsutil.Namespace, inventoryNamespace)
-		callCtx := metadata.NewOutgoingContext(ctx, md)
-		pools, err := device.GetPools(callCtx, ufsClient, unitName)
-		if err != nil {
+		wg.Add(1)
+		go func(i int, unitName string) {
+			defer wg.Done()
+			localAdminClient := *adminClient
+
+			md := metadata.Pairs(ufsutil.Namespace, frontend.inventoryNamespace)
+			callCtx := metadata.NewOutgoingContext(ctx, md)
+			pools, err := device.GetPools(callCtx, ufsClient, unitName)
+			if err != nil {
+				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
+					UnitName: unitName,
+					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+						ErrorMessage: fmt.Sprintf("failed to get pools for device %s: %v", unitName, err),
+					},
+				}
+				results[i] = scheduleResult
+				return
+			}
+			if len(pools) == 0 {
+				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
+					UnitName: unitName,
+					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+						ErrorMessage: fmt.Sprintf("no pools found for device %s", unitName),
+					},
+				}
+				results[i] = scheduleResult
+				return
+			}
+
+			pool := pools[0]
+			schedukeClient, err := schedulers.NewSchedukeClientForAutomation(ctx, pool)
+			if err != nil {
+				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
+					UnitName: unitName,
+					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+						ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
+					},
+				}
+				results[i] = scheduleResult
+				return
+			}
+
+			localAdminClient.SchedukeClient = schedukeClient
+			repairTaskRequest := &admintask.RepairTaskRequest{
+				Task:       task,
+				UnitName:   unitName,
+				DeepRepair: deepRepair,
+				OnlyVerify: false, // TODO: b/432058230 add support for onlyVerify on fleet console
+			}
+
+			result, err := (&localAdminClient).ScheduleRepairTask(callCtx, repairTaskRequest)
 			scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
 				UnitName: unitName,
-				Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-					ErrorMessage: fmt.Sprintf("failed to get pools for device %s: %v", unitName, err),
-				},
+			}
+			if err != nil {
+				scheduleResult.Result = &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+					ErrorMessage: err.Error(),
+				}
+			} else {
+				scheduleResult.Result = &fleetconsolerpc.ScheduleAutorepairResult_TaskUrl{
+					TaskUrl: result.TaskURL,
+				}
 			}
 			results[i] = scheduleResult
-			continue
-		}
-		if len(pools) == 0 {
-			scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-				UnitName: unitName,
-				Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-					ErrorMessage: fmt.Sprintf("no pools found for device %s", unitName),
-				},
-			}
-			results[i] = scheduleResult
-			continue
-		}
-
-		pool := pools[0]
-		schedukeClient, err := schedulers.NewSchedukeClientForAutomation(ctx, pool)
-		if err != nil {
-			scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-				UnitName: unitName,
-				Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-					ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
-				},
-			}
-			results[i] = scheduleResult
-			continue
-		}
-
-		adminClient.SchedukeClient = schedukeClient
-		repairTaskRequest := &admintask.RepairTaskRequest{
-			Task:       task,
-			UnitName:   unitName,
-			DeepRepair: deepRepair,
-			OnlyVerify: false, // TODO: b/432058230 add support for onlyVerify on fleet console
-		}
-
-		result, err := adminClient.ScheduleRepairTask(callCtx, repairTaskRequest)
-		scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-			UnitName: unitName,
-		}
-		if err != nil {
-			scheduleResult.Result = &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-				ErrorMessage: err.Error(),
-			}
-		} else {
-			scheduleResult.Result = &fleetconsolerpc.ScheduleAutorepairResult_TaskUrl{
-				TaskUrl: result.TaskURL,
-			}
-		}
-		results[i] = scheduleResult
+		}(i, unitName)
 	}
+	wg.Wait()
 
 	return &fleetconsolerpc.ScheduleAutorepairResponse{
 		SessionId: sessionID,
