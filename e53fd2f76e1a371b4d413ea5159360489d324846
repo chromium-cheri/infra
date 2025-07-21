@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3912611e_4bebb12e",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/get_device_dimensions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-21T21:40:03Z",
+      "side": 1,
+      "message": "Yes, I added these logs while trying to measure how much these optimizations sped things up and thought it might be helpful to include them in prod as well since we could use it to try to get more info on how long these queries take in prod.",
+      "parentUuid": "fbfb4244_9eae2b12",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d222d25a_afa090be",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-07-21T12:12:15Z",
       "side": 1,
       "message": "Same here?",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b6fd343_6dacf561",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/get_device_dimensions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-21T21:40:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d222d25a_afa090be",
       "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5879600_8e918b1b",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-21T21:40:03Z",
+      "side": 1,
+      "message": "Done! I ended up doing perf testing on this suggestion - what I found was \n\n\n1. DISTINCT seems to have no noticeable impact on performance\n2. GROUP BY (which does something similar) does seem to significantly speed up the calls again (see CL description for timings)\n\nBased on this result, I updated our logic here to use GROUP BY, which should reduce duplicate processing. I think the reason why GROUP BY is more efficient here, IIUC, is because GROUP BY reduces how much processing of duplicate data SQL is doing earlier on in the query processing while DISTINCT deduplicates the data in a later stage, but I\u0027m not an expert in the internals. \n\nAdding GROUP BY required more query build changes which ended up affecting other tests - I ended up sharing the NormalizeSql() function to make the tests more resilient to whitespace changes such as the ones introduced by the addition of GROUP BY - PTAL again and make sure this looks good to you.",
+      "parentUuid": "73476ac3_10de69d4",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0212401c_7c03eedb",
@@ -82,6 +136,24 @@
       "writtenOn": "2025-07-21T12:12:15Z",
       "side": 1,
       "message": "`QueryBuilder` has `WithRawSelectClause` and `WithFromClause` (the latter currently doesn\u0027t do anything so can be changed to behave like the `WithRawSelectClause` for the `FROM` clause). Using this I think will enable us to reduce this code to something like `q.WithRawSelectClause(...).WithRawFromClause(...).Build(realms)` (Basically will get rid of the realm logic).\n\nBut keeping it this way is also fine for me.",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab73a5f5_bb1be507",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-21T21:40:03Z",
+      "side": 1,
+      "message": "Great call! I ended up updating the code to use the query builder - PTAL again and LMK what you think.",
+      "parentUuid": "0212401c_7c03eedb",
       "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
