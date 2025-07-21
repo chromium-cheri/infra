@@ -35,14 +35,14 @@ func getTestRunner(testType string) string {
 
 func extractCsuitePackageInfo(logger *log.Logger, metadata *api.ExecutionMetadata) []string {
 	cmd := []string{}
-	if packages, err := extractMetadataFlag(metadata, "packages"); err == nil {
+	if packages, err := extractMetadataFlag(metadata, "driverArg:packages"); err == nil {
 		for _, pkg := range strings.Split(packages, ",") {
 			cmd = append(cmd, "--package="+pkg)
 		}
 		logger.Println("Got packages: ", cmd)
 		return cmd
 	}
-	if packageFile, err := extractMetadataFlag(metadata, "packages-file"); err == nil {
+	if packageFile, err := extractMetadataFlag(metadata, "driverArg:packages-file"); err == nil {
 		logger.Printf("Got package-file: %s", packageFile)
 		return []string{"--packages-file=" + packageFile}
 	}
