@@ -47,12 +47,21 @@ func TestGetDeviceDimensions(t *testing.T) {
 		ctx = sqldb.UseDB(ctx, db)
 
 		csvFilePath := filepath.Join("testdata", "devices.csv")
+		labelsCsvFilePath := filepath.Join("testdata", "labels.csv")
 
 		mock.ExpectQuery(regexp.QuoteMeta(`
-				SELECT labels
-				FROM "Devices"
-				WHERE (realm IN ($1) OR realm IS NULL) ;`)).WithArgs("").WillReturnRows(
-			testutils.MockSQLRowsFromCSVForCol(t, csvFilePath, false, "labels"))
+	SELECT
+		key,
+		value
+` + `
+	FROM
+		"Devices",
+		jsonb_each(labels) AS t(key, value_obj),
+		jsonb_array_elements_text(value_obj->'Values') as value
+` + `
+WHERE (realm IN ($1) OR realm IS NULL) GROUP BY key, value` + `
+;`)).WithArgs("").WillReturnRows(
+			testutils.MockSQLRowsFromCSV(t, labelsCsvFilePath, nil))
 
 		mock.ExpectQuery(regexp.QuoteMeta(`
 			SELECT DISTINCT id
