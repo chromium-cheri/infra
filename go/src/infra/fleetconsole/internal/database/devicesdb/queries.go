@@ -42,13 +42,17 @@ func buildGetColumnQuery(ctx context.Context, distinct bool, column *queryutils.
 
 func buildCountDevicesQuery(ctx context.Context, filter string, realms []string) (*queryutils.Query, error) {
 	q, err := queryutils.NewQueryBuilder(DevicesTable).WithRawSelectClause(`SELECT
-		COUNT(*) AS total,
-		COUNT(CASE WHEN state = 'DEVICE_STATE_LEASED' THEN 1 ELSE NULL END) AS leased,
-		COUNT(CASE WHEN state = 'DEVICE_STATE_AVAILABLE' THEN 1 ELSE NULL END) AS available,
-		COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'ready' THEN 1 ELSE NULL END) AS ready,
-		COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_manual_repair' THEN 1 ELSE NULL END) AS needs_manual_repair,
-		COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_repair' THEN 1 ELSE NULL END) AS needs_repair,
-		COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'repair_failed' THEN 1 ELSE NULL END) AS repair_failed`).WithFromClause().WithWhereClause(filter, nil)
+			COUNT(*) AS total,
+			COUNT(CASE WHEN state = 'DEVICE_STATE_LEASED' THEN 1 ELSE NULL END) AS leased,
+			COUNT(CASE WHEN state = 'DEVICE_STATE_AVAILABLE' THEN 1 ELSE NULL END) AS available,
+			COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'ready' THEN 1 ELSE NULL END) AS ready,
+			COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_manual_repair' THEN 1 ELSE NULL END) AS needs_manual_repair,
+			COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_repair' THEN 1 ELSE NULL END) AS needs_repair,
+			COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'repair_failed' THEN 1 ELSE NULL END) AS repair_failed,
+			COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_deploy' THEN 1 ELSE NULL END) AS needs_deploy,
+			COUNT(CASE WHEN labels -> 'dut_state' -> 'Values' ? 'needs_replacement' THEN 1 ELSE NULL END) AS needs_replacement
+		`).WithFromClause().WithWhereClause(filter, nil)
+
 	if err != nil {
 		return nil, utils.InvalidFilterError(err)
 	}
