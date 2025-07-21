@@ -139,6 +139,12 @@ func (q *QueryBuilder) WithRawSelectClause(selectClause string) *QueryBuilder {
 	return q
 }
 
+// WithRawFromClause adds a raw SQL from clause to the query.
+func (q *QueryBuilder) WithRawFromClause(fromClause string) *QueryBuilder {
+	q.fromClause = fromClause
+	return q
+}
+
 // WithFromClause currently does nothing and was left for backwards compatibility. TODO: remove it
 func (q *QueryBuilder) WithFromClause() *QueryBuilder {
 	return q
@@ -167,10 +173,12 @@ func (q *QueryBuilder) Build(realms []string) (*Query, error) {
 		}
 	}
 
-	if q.sqlLangType == BigQueryLangType {
-		q.fromClause = fmt.Sprintf("FROM `%s`", q.table.name)
-	} else {
-		q.fromClause = fmt.Sprintf("FROM \"%s\"", q.table.name)
+	if q.fromClause == "" {
+		if q.sqlLangType == BigQueryLangType {
+			q.fromClause = fmt.Sprintf("FROM `%s`", q.table.name)
+		} else {
+			q.fromClause = fmt.Sprintf("FROM \"%s\"", q.table.name)
+		}
 	}
 
 	parametersStrings := make([]any, len(q.parameters.values))
