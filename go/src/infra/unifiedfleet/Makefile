@@ -29,7 +29,7 @@ Helpers for managing ufs project in $(PROJECT_PATH):
 endef
 
 .PHONY: default
-default: vet test build
+default: vet test build build-dumper
 
 .PHONY: help
 help:
