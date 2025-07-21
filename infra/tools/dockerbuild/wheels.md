@@ -5285,6 +5285,20 @@ wheel: <
 
 * *universal*
 
+## **jedi**
+
+### 0.19.2
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/jedi-py2_py3"
+  version: "version:0.19.2"
+>
+```
+
+
+* *universal*
+
 ## **jinxed**
 
 ### 1.2.0
@@ -7164,6 +7178,18 @@ wheel: <
 * *manylinux-x64-py3.11*
 * *windows-x64-py3.11*
 * *windows-x86-py3.11*
+
+### 4.9.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pexpect-py2_py3"
+  version: "version:4.9.0"
+>
+```
+
+
+* *universal*
 
 ## **pg8000-py3**
 
@@ -10534,6 +10560,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/sse-starlette-py3"
   version: "version:2.4.1"
+>
+```
+
+
+* *universal*
+
+## **stack-data-py3**
+
+### 0.6.3
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/stack-data-py3"
+  version: "version:0.6.3"
 >
 ```
 
