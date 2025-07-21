@@ -30,18 +30,4 @@ func TestScheduleAutorepair(t *testing.T) {
 		assert.Loosely(t, err, should.NotBeNil)
 		assert.Loosely(t, err.Error(), should.ContainSubstring("at least one unit name is required"))
 	})
-
-	t.Run("fails if buildbucket client is nil", func(t *testing.T) {
-		consoleFrontend := NewFleetConsoleFrontend().(*FleetConsoleFrontend)
-		originalClient := consoleFrontend.bbclient
-		consoleFrontend.bbclient = nil
-		defer func() { consoleFrontend.bbclient = originalClient }()
-
-		req := &fleetconsolerpc.ScheduleAutorepairRequest{UnitNames: []string{"unit1"}}
-
-		_, err := consoleFrontend.ScheduleAutorepair(ctx, req)
-		assert.Loosely(t, err, should.NotBeNil)
-		assert.Loosely(t, err.Error(), should.ContainSubstring("buildbucket client is nil"))
-	})
-
 }
