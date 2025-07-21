@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f6bf04_59d9f7a6",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-21T21:09:10Z",
+      "side": 1,
+      "message": "I\u0027ll do this later.",
+      "parentUuid": "226d75de_2e709e23",
+      "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "553a8fb0_dc3e6fba",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "976a37dd_c88e2fdc",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-21T21:09:10Z",
+      "side": 1,
+      "message": "I\u0027ll do this later.",
+      "parentUuid": "553a8fb0_dc3e6fba",
+      "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d36f274d_38d388d9",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-18T00:27:25Z",
       "side": 1,
       "message": "assert.ErrLike(t, ...",
+      "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514aba45_ebff5717",
+        "filename": "go/src/infra/cros/recovery/internal/components/cros/amt/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-21T21:09:10Z",
+      "side": 1,
+      "message": "I will also do this later.",
+      "parentUuid": "d36f274d_38d388d9",
       "revId": "590b9eca399e4f8281d1cf3bc50f1b73b94a7f5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
