@@ -77,7 +77,7 @@ func TestBatchUpdateRotations(t *testing.T) {
 		response, err := server.BatchUpdateRotations(ctx, request)
 		datastore.GetTestable(ctx).CatchupIndexes()
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Checking response
 		rotations := response.Rotations
@@ -88,7 +88,7 @@ func TestBatchUpdateRotations(t *testing.T) {
 		q := datastore.NewQuery("Rotation")
 		dsRotations := []*Rotation{}
 		err = datastore.GetAll(ctx, q, &dsRotations)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(dsRotations), should.Equal(1))
 		diff := cmp.Diff(rotation1, &dsRotations[0].Proto, cmp.Comparer(proto.Equal))
 		assert.Loosely(t, diff, should.BeEmpty)
@@ -113,11 +113,11 @@ func TestBatchUpdateRotations(t *testing.T) {
 		}
 		_, err := server.BatchUpdateRotations(ctx, request)
 		datastore.GetTestable(ctx).CatchupIndexes()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		q := datastore.NewQuery("Rotation")
 		dsRotations := []*Rotation{}
 		err = datastore.GetAll(ctx, q, &dsRotations)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(dsRotations), should.Equal(1))
 		diff := cmp.Diff(rotation1Updated, &dsRotations[0].Proto, cmp.Comparer(proto.Equal))
 		assert.Loosely(t, diff, should.BeEmpty)
@@ -158,7 +158,7 @@ func TestGetRotation(t *testing.T) {
 		}
 		_, err := server.BatchUpdateRotations(ctx, updateRequest)
 		datastore.GetTestable(ctx).CatchupIndexes()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		getRequest := &rpb.GetRotationRequest{
 			Name: "rotation",
@@ -168,7 +168,7 @@ func TestGetRotation(t *testing.T) {
 		ctx, _ = testclock.UseTime(ctx, time.Unix(444, 0))
 
 		response, err := server.GetRotation(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		expected := &rpb.Rotation{
 			Name: "rotation",
 			Shifts: []*rpb.Shift{
@@ -221,7 +221,7 @@ func TestBatchGetRotations(t *testing.T) {
 		}
 		_, err := server.BatchUpdateRotations(ctx, updateRequest)
 		datastore.GetTestable(ctx).CatchupIndexes()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		getRequest := &rpb.BatchGetRotationsRequest{
 			Names: []string{"rotation"},
@@ -231,7 +231,7 @@ func TestBatchGetRotations(t *testing.T) {
 		ctx, _ = testclock.UseTime(ctx, time.Unix(444, 0))
 
 		response, err := server.BatchGetRotations(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(response.Rotations), should.Equal(1))
 		expected := &rpb.Rotation{
 			Name: "rotation",
@@ -280,21 +280,21 @@ func TestGetCurrentOncallEmails(t *testing.T) {
 		}
 		_, err := server.BatchUpdateRotations(ctx, updateRequest)
 		datastore.GetTestable(ctx).CatchupIndexes()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		ctx, _ = testclock.UseTime(ctx, time.Unix(444, 0))
 		emails, err := getCurrentOncallEmails(ctx, "rotation")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, emails, should.Match([]string{"person3@google.com", "person4@google.com"}))
 
 		ctx, _ = testclock.UseTime(ctx, time.Unix(666, 0))
 		emails, err = getCurrentOncallEmails(ctx, "rotation")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, emails, should.Match([]string{}))
 
 		ctx, _ = testclock.UseTime(ctx, time.Unix(888, 0))
 		emails, err = getCurrentOncallEmails(ctx, "rotation")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, emails, should.Match([]string{"person5@google.com"}))
 
 		ctx, _ = testclock.UseTime(ctx, time.Unix(888, 0))
