@@ -42,7 +42,6 @@ func getApplication() *cli.Application {
 			tasks.EthernetHook,
 			tasks.RecoveryHWID,
 			tasks.RepairCBI,
-			tasks.ParseStableVersion,
 			tasks.BatteryCutOff,
 			tasks.SerialConsole,
 			tasks.TestStateChange,
