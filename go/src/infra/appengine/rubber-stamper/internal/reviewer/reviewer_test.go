@@ -68,7 +68,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(&gerritpb.ReviewResult{}, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("valid BenignFileChange with Auto-Submit", func(t *ftt.Test) {
 				tsk.AutoSubmit = true
@@ -87,7 +87,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(&gerritpb.ReviewResult{}, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("invalid BenignFileChange", func(t *ftt.Test) {
 				gerritMock.EXPECT().ListFiles(gomock.Any(), proto.MatcherEqual(&gerritpb.ListFilesRequest{
@@ -113,7 +113,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(nil, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 		t.Run("CleanRevert", func(t *ftt.Test) {
@@ -151,7 +151,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(&gerritpb.ReviewResult{}, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("invalid CleanRevert but can pass the BenignFilePattern", func(t *ftt.Test) {
 				gerritMock.EXPECT().GetPureRevert(gomock.Any(), proto.MatcherEqual(&gerritpb.GetPureRevertRequest{
@@ -186,7 +186,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(&gerritpb.ReviewResult{}, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("invalid CleanRevert", func(t *ftt.Test) {
 				gerritMock.EXPECT().GetPureRevert(gomock.Any(), proto.MatcherEqual(&gerritpb.GetPureRevertRequest{
@@ -229,7 +229,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(nil, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 		t.Run("CleanCherryPick", func(t *ftt.Test) {
@@ -270,7 +270,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(&gerritpb.ReviewResult{}, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("invalid CherryPick but can pass the BenignFilePattern", func(t *ftt.Test) {
 				gerritMock.EXPECT().GetChange(gomock.Any(), proto.MatcherEqual(&gerritpb.GetChangeRequest{
@@ -307,7 +307,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(&gerritpb.ReviewResult{}, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("invalid CherryPick", func(t *ftt.Test) {
 				gerritMock.EXPECT().GetChange(gomock.Any(), proto.MatcherEqual(&gerritpb.GetChangeRequest{
@@ -348,7 +348,7 @@ func TestReviewChange(t *testing.T) {
 				})).Return(nil, nil)
 
 				err := ReviewChange(ctx, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 	})

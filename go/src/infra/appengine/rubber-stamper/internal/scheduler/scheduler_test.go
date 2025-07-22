@@ -159,7 +159,7 @@ func TestScheduleReviews(t *testing.T) {
 			})).Return(nil, nil)
 
 			err := ScheduleReviews(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			sched.Run(ctx, tqtesting.StopWhenDrained())
 			assert.Loosely(t, succeeded.Payloads(), should.Resemble([]protoreflect.ProtoMessage{
@@ -223,7 +223,7 @@ func TestScheduleReviews(t *testing.T) {
 			}, nil)
 
 			err := ScheduleReviews(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			sched.Run(ctx, tqtesting.StopWhenDrained())
 			assert.Loosely(t, len(succeeded.Payloads()), should.BeZero)

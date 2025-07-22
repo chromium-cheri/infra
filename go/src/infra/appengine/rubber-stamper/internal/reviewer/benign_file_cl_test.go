@@ -72,7 +72,7 @@ func TestReviewBenignFileChange(t *testing.T) {
 					},
 				}, nil)
 				invalidFiles, err := reviewBenignFileChange(ctx, hostCfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(invalidFiles), should.BeZero)
 			})
 			t.Run("gitigore style patterns' order matters", func(t *ftt.Test) {
@@ -90,7 +90,7 @@ func TestReviewBenignFileChange(t *testing.T) {
 					},
 				}, nil)
 				invalidFiles, err := reviewBenignFileChange(ctx, hostCfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, invalidFiles, should.Resemble([]string{"test/override/1.txt", "test/override/a/b/3.txt", "test/override/ab/5.txt"}))
 			})
 			t.Run("gerrit ListFiles API returns error", func(t *ftt.Test) {
@@ -140,7 +140,7 @@ func TestReviewBenignFileChange(t *testing.T) {
 					},
 				}, nil)
 				invalidFiles, err := reviewBenignFileChange(ctx, hostCfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(invalidFiles), should.BeZero)
 			})
 			t.Run("gitigore style patterns' order matters", func(t *ftt.Test) {
@@ -158,7 +158,7 @@ func TestReviewBenignFileChange(t *testing.T) {
 					},
 				}, nil)
 				invalidFiles, err := reviewBenignFileChange(ctx, hostCfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, invalidFiles, should.Resemble([]string{"test/override/1.txt", "test/override/a/b/3.txt", "test/override/ab/5.txt"}))
 			})
 			t.Run("gerrit ListFiles API returns error", func(t *ftt.Test) {
