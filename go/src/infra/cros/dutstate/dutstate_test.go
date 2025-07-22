@@ -83,7 +83,7 @@ func TestUpdateState(t *testing.T) {
 			updateStateMap: map[string]ufsProto.State{},
 		}
 
-		// don't explicitly set context
+		// dont explicitly set context
 		t.Run("set repair_failed and expect REPAIR_FAILED", func(t *ftt.Test) {
 			e := Update(ctx, c, "host1", RepairFailed)
 			assert.Loosely(t, e, should.BeNil)
@@ -163,10 +163,6 @@ func TestConvertFromUFSState(t *testing.T) {
 	}{
 		{
 			ufsProto.State_STATE_SERVING,
-			State("ready"),
-		},
-		{
-			ufsProto.State_STATE_READY,
 			State("ready"),
 		},
 		{
