@@ -35,7 +35,7 @@ func TestAssetResourceCreateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetResourceHandler{}
 		model, err := handler.Create(ctx, assetResourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{assetResourceRequest.GetAssetId(), assetResourceRequest.GetResourceId(), assetResourceRequest.GetAliasName()}
 		get := []string{model.GetAssetId(), model.GetResourceId(), model.GetAliasName()}
 		assert.Loosely(t, get, should.Match(want))
@@ -82,7 +82,7 @@ func TestAssetResourceUpdateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetResourceHandler{}
 		entity, err := handler.Create(ctx, assetResourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update asset_resource with some new value and the operation should not throw any error
 		entity.ResourceId = "Test ResourceId Updated"
@@ -93,14 +93,14 @@ func TestAssetResourceUpdateWithValidData(t *testing.T) {
 			UpdateMask:    &fieldmaskpb.FieldMask{Paths: []string{"resource_id", "alias_name"}},
 		}
 		_, err = handler.Update(ctx, updateRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Retrieve the updated asset_resource and make sure that the values were correctly updated
 		getRequest := &proto.GetAssetResourceRequest{
 			AssetResourceId: entity.GetAssetResourceId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{"Test AssetId", "Test ResourceId Updated", "Test Alias Name Updated"}
 		get := []string{readEntity.GetAssetId(), readEntity.GetResourceId(), readEntity.GetAliasName()}
 		assert.Loosely(t, get, should.Match(want))
@@ -115,7 +115,7 @@ func TestAssetResourceUpdateWithInvalidAsset(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetResourceHandler{}
 		entity, err := handler.Create(ctx, assetResourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.AssetId = ""
 		entity.ResourceId = "Test ResourceId"
 		entity.AliasName = "Test Alias Name Updated"
@@ -138,7 +138,7 @@ func TestAssetResourceUpdateWithInvalidResource(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetResourceHandler{}
 		entity, err := handler.Create(ctx, assetResourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.ResourceId = ""
 		entity.AliasName = "Test Alias Name Updated"
 
@@ -160,7 +160,7 @@ func TestAssetResourceUpdateWithInvalidAliasName(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetResourceHandler{}
 		entity, err := handler.Create(ctx, assetResourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.ResourceId = "Test ResourceId"
 		entity.AliasName = ""
 
@@ -180,12 +180,12 @@ func TestGetAssetResourceWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetResourceHandler{}
 		entity, err := handler.Create(ctx, assetResourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		getRequest := &proto.GetAssetResourceRequest{
 			AssetResourceId: entity.GetAssetResourceId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		want := []string{entity.GetAssetResourceId(), entity.GetAssetId(), entity.GetResourceId(), entity.GetAliasName()}
 		get := []string{readEntity.GetAssetResourceId(), readEntity.GetAssetId(), readEntity.GetResourceId(), readEntity.GetAliasName()}
@@ -201,12 +201,12 @@ func TestListAssetResources(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 		handler := &AssetResourceHandler{}
 		_, err := handler.Create(ctx, assetResourceRequest1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = handler.Create(ctx, assetResourceRequest2)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Verify
 		response, err := handler.List(ctx, &proto.ListAssetResourcesRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response.GetAssetResources(), should.HaveLength(2))
 		asset_resources := response.GetAssetResources()
 		want := []string{"Test AssetId1", "Test AssetId2"}

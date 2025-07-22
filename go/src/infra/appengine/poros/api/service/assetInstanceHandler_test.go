@@ -53,7 +53,7 @@ func TestAssetInstanceCreateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetInstanceHandler{}
 		model, err := handler.Create(ctx, request)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{request.GetAssetId(), request.GetStatus()}
 		get := []string{model.GetAssetId(), model.GetStatus()}
 		assert.Loosely(t, get, should.Match(want))
@@ -90,7 +90,7 @@ func TestAssetInstanceUpdateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetInstanceHandler{}
 		entity, err := handler.Create(ctx, createRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update AssetInstance with some new value and the operation should not throw any error
 		entity.AssetId = "Test AssetId Updated"
@@ -103,7 +103,7 @@ func TestAssetInstanceUpdateWithValidData(t *testing.T) {
 			UpdateMask:    &fieldmaskpb.FieldMask{Paths: []string{"asset_id", "status", "delete_at"}},
 		}
 		updatedEntity, err := handler.Update(ctx, updateRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{"Test AssetId Updated", proto.DeploymentStatus_name[1]}
 		get := []string{updatedEntity.GetAssetId(), updatedEntity.GetStatus()}
 		assert.Loosely(t, get, should.Match(want))
@@ -114,7 +114,7 @@ func TestAssetInstanceUpdateWithValidData(t *testing.T) {
 			AssetInstanceId: entity.GetAssetInstanceId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want = []string{"Test AssetId Updated", proto.DeploymentStatus_name[1]}
 		get = []string{readEntity.GetAssetId(), readEntity.GetStatus()}
 		assert.Loosely(t, get, should.Match(want))
@@ -129,7 +129,7 @@ func TestAssetInstanceUpdateWithInvalidAssetId(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetInstanceHandler{}
 		entity, err := handler.Create(ctx, createRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.AssetId = ""
 		entity.Status = proto.DeploymentStatus(1).String()
 
@@ -150,7 +150,7 @@ func TestAssetInstanceUpdateWithInvalidStatus(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetInstanceHandler{}
 		entity, err := handler.Create(ctx, createRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.AssetId = "Test AssetId Updated"
 		entity.Status = proto.DeploymentStatus(-1).String()
 
@@ -171,12 +171,12 @@ func TestGetAssetInstanceWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetInstanceHandler{}
 		entity, err := handler.Create(ctx, createRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		getRequest := &proto.GetAssetInstanceRequest{
 			AssetInstanceId: entity.GetAssetInstanceId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		want := []string{entity.GetAssetId(), entity.GetStatus()}
 		get := []string{readEntity.GetAssetId(), readEntity.GetStatus()}
@@ -193,12 +193,12 @@ func TestListAssetInstance(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 		handler := &AssetInstanceHandler{}
 		_, err := handler.Create(ctx, createRequest1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = handler.Create(ctx, createRequest2)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Verify
 		response, err := handler.List(ctx, &proto.ListAssetInstancesRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response.GetAssetInstances(), should.HaveLength(2))
 		asset_instances := response.GetAssetInstances()
 		want := []string{"Test AssetId1", "Test AssetId2"}
@@ -223,7 +223,7 @@ func TestTriggerDeployment_TypeAssetInstance(t *testing.T) {
 		assert.Loosely(t, entity.Status, should.Equal("STATUS_PENDING"))
 		triggerRequest := mockTriggerDeploymentRequest("AssetInstance", entity.AssetInstanceId)
 		triggerDeploymentResponse, err := handler.TriggerDeployment(ctx, triggerRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assetInstanceEntity, _ := getAssetInstanceById(ctx, entity.AssetInstanceId)
 		assert.Loosely(t, assetInstanceEntity.ProjectId, should.NotBeEmpty)
@@ -245,18 +245,18 @@ func TestTriggerDeployment_TypeAsset(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		datastore.GetTestable(ctx).Consistent(true)
 		err := createDefaultResources(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		handler := &AssetHandler{}
 		asset, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assetInstanceHandler := &AssetInstanceHandler{}
 		triggerRequest := mockTriggerDeploymentRequest("Asset", asset.Asset.AssetId)
 		triggerDeploymentResponse, err := assetInstanceHandler.TriggerDeployment(ctx, triggerRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assetInstance, err := getAssetInstanceById(ctx, triggerDeploymentResponse.AssetInstanceId)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, assetInstance.ProjectId, should.NotBeEmpty)
 		assert.Loosely(t, assetInstance.Status, should.Equal("STATUS_RUNNING"))
@@ -292,11 +292,11 @@ func TestDeploymentProject(t *testing.T) {
 				CreatedAt:       time.Now().UTC(),
 			}
 			err := datastore.Put(ctx, entity)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		project, err := deploymentProject(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, project, should.Equal(projectList[2]))
 	})
@@ -319,7 +319,7 @@ func TestDeploymentProject_NoAvailableProject(t *testing.T) {
 				CreatedAt:       time.Now().UTC(),
 			}
 			err := datastore.Put(ctx, entity)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		project, err := deploymentProject(ctx)
@@ -345,12 +345,12 @@ func TestFetchLogs(t *testing.T) {
 
 		ctx := memory.Use(context.Background())
 		err := datastore.Put(ctx, entity)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		request := mockFetchLogsRequest(id)
 		handler := &AssetInstanceHandler{}
 		logs, err := handler.FetchLogs(ctx, request)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, logs.Logs, should.Equal("My Test Logs"))
 	})
 }

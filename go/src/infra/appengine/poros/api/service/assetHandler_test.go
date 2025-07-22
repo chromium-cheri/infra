@@ -55,10 +55,10 @@ func TestAssetCreateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		datastore.GetTestable(ctx).Consistent(true)
 		err := createDefaultResources(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		handler := &AssetHandler{}
 		response, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{assetRequest.GetName(), assetRequest.GetDescription(), assetRequest.GetAssetType()}
 		get := []string{response.GetAsset().GetName(), response.GetAsset().GetDescription(), response.GetAsset().GetAssetType()}
 		assert.Loosely(t, get, should.Match(want))
@@ -131,7 +131,7 @@ func TestAssetUpdateWithValidData(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		createAssetesponse, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update asset with some new value and the operation should not throw any error
 		entity := createAssetesponse.GetAsset()
@@ -149,14 +149,14 @@ func TestAssetUpdateWithValidData(t *testing.T) {
 			AssetResourcesToDelete:  assetResourcesToDelete,
 		}
 		updateAssetResponse, err := handler.Update(ctx, updateRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Retrieve the updated asset and make sure that the values were correctly updated
 		getRequest := &proto.GetAssetRequest{
 			AssetId: entity.GetAssetId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{"Test Asset Name Updated", "Test Asset Description Updated", "active_directory_updated"}
 		get := []string{readEntity.GetName(), readEntity.GetDescription(), readEntity.GetAssetType()}
 		assert.Loosely(t, get, should.Match(want))
@@ -166,7 +166,7 @@ func TestAssetUpdateWithValidData(t *testing.T) {
 		req := &proto.GetAssetResourceRequest{AssetResourceId: updateAssetResponse.GetAssetResources()[0].GetAssetResourceId()}
 
 		readAssetResource, err := assetResourceHanlder.Get(ctx, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want = []string{"ResourceId Updated", "Alias Name Updated"}
 		get = []string{readAssetResource.GetResourceId(), readAssetResource.GetAliasName()}
 		assert.Loosely(t, get, should.Match(want))
@@ -182,7 +182,7 @@ func TestAssetUpdateWithInvalidName(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		response, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity := response.GetAsset()
 		entity.Name = ""
 		entity.Description = "Test Asset Description"
@@ -210,7 +210,7 @@ func TestAssetUpdateWithInvalidDescription(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		response, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity := response.GetAsset()
 		entity.Name = "Test Asset Name"
 		entity.Description = ""
@@ -238,7 +238,7 @@ func TestAssetUpdateWithInvalidAssetType(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		response, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity := response.GetAsset()
 		entity.Name = "Test Asset Name"
 		entity.Description = "Test Asset description"
@@ -268,7 +268,7 @@ func TestAssetUpdateWithInvalidAssetResource(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		response, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assetResourcesToSave[0].ResourceId = ""
 
 		updateRequest := &proto.UpdateAssetRequest{
@@ -292,12 +292,12 @@ func TestGetAssetWithValidData(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		response, err := handler.Create(ctx, assetRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		getRequest := &proto.GetAssetRequest{
 			AssetId: response.GetAsset().GetAssetId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		want := []string{response.GetAsset().GetName(), response.GetAsset().GetDescription(), response.GetAsset().GetAssetType()}
 		get := []string{readEntity.GetName(), readEntity.GetDescription(), readEntity.GetAssetType()}
@@ -315,12 +315,12 @@ func TestListAssets(t *testing.T) {
 		createDefaultResources(ctx)
 		handler := &AssetHandler{}
 		_, err := handler.Create(ctx, assetRequest1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = handler.Create(ctx, assetRequest2)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Verify
 		response, err := handler.List(ctx, &proto.ListAssetsRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response.GetAssets(), should.HaveLength(2))
 		assets := response.GetAssets()
 		want := []string{"Test Asset1", "Test Asset2"}
@@ -338,16 +338,16 @@ func TestAssetConfigWithValidDetails(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 		createDefaultResources(ctx)
 		asset, _, _, err := generateAssetAndResources(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		handler := &AssetHandler{}
 		mockRequest := mockGetAssetConfigRequest(asset.AssetId)
 		res, err := handler.GetAssetConfiguration(ctx, mockRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assetConfig := &proto.AssetConfiguration{}
 		err = protojson.Unmarshal([]byte(res.Config), assetConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, assetConfig.AssetId, should.Equal(asset.AssetId))
 
@@ -364,16 +364,16 @@ func TestHostConfigWithValidDetails(t *testing.T) {
 		createDefaultResources(ctx)
 
 		_, _, resource, err := generateAssetAndResources(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		handler := &AssetHandler{}
 		mockRequest := mockGetHostConfigRequest([]string{resource.ResourceId})
 		res, err := handler.GetHostConfiguration(ctx, mockRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		hostConfig := &proto.HostConfiguration{}
 		err = protojson.Unmarshal([]byte(res.Config), hostConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, len(hostConfig.Resources), should.Equal(1))
 	})
@@ -388,13 +388,13 @@ func TestDefaultResourcesWithActiveDirectory(t *testing.T) {
 		createDefaultResources(ctx)
 
 		_, _, _, err := generateAssetAndResources(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		handler := &AssetHandler{}
 		resourceRequest := &proto.GetDefaultResourcesRequest{AssetType: "active_directory"}
 		response, err := handler.GetDefaultResources(ctx, resourceRequest)
 		defaultResources := response.GetAssetResources()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{"primary", "test1.com", "domain-controll", "Joe"}
 		get := []string{defaultResources[0].GetAliasName(), defaultResources[1].GetAliasName(), defaultResources[2].GetAliasName(), defaultResources[3].GetAliasName()}
 		assert.Loosely(t, defaultResources, should.HaveLength(4))
@@ -460,13 +460,13 @@ func TestAssetDeleteWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &AssetHandler{}
 		model, err := handler.Create(ctx, createRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		deleteRequest := &proto.DeleteAssetRequest{AssetId: model.Asset.AssetId}
 		_, err = handler.Delete(ctx, deleteRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		getRequest := &proto.GetAssetRequest{AssetId: model.Asset.AssetId}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, readEntity.Deleted, should.Equal(true))
 	})
 }
