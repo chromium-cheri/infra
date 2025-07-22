@@ -28,22 +28,22 @@ func TestOrderByClause(t *testing.T) {
 
 		t.Run("empty order by", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithOrderByClause("", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.orderByClause, should.BeEmpty)
 		})
 		t.Run("single order by", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithOrderByClause("dut_state", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.orderByClause, should.Equal("ORDER BY dut_state"))
 		})
 		t.Run("multiple order by", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithOrderByClause("dut_state desc, dut_name", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.orderByClause, should.Equal("ORDER BY dut_state DESC, dut_name"))
 		})
 		t.Run("order by based on specific label from labels", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithOrderByClause("labels.`dut-state` desc", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 				{Name: "labels", Value: "labels"}, //TODO: binding is done differently than in filter generation, the logic could be aligned
 				{Name: "labels", Value: "dut-state"},
@@ -61,12 +61,12 @@ func TestOrderByClause(t *testing.T) {
 		})
 		t.Run("add deterministic field in order by", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithOrderByClause("dut_state", "id")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.orderByClause, should.Equal("ORDER BY dut_state, id"))
 		})
 		t.Run("don't add deterministic field in order by if it is already in use", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithOrderByClause("id desc, dut_state", "id")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.orderByClause, should.Equal("ORDER BY id DESC, dut_state"))
 		})
 	})

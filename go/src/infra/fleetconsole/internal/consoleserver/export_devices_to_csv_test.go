@@ -124,7 +124,7 @@ func TestExportDevicesToCSV(t *testing.T) {
 				Ids:     tt.ids,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.Match(&fleetconsolerpc.ExportDevicesToCSVResponse{
 				CsvData: string(expectedCSVData),
 			}))

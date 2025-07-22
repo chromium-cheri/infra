@@ -97,7 +97,7 @@ func TestGetZoneSubnet(t *testing.T) {
 	ftt.Run("Test GetZoneSubnet", t, func(t *ftt.Test) {
 		t.Run("GetZoneSubnet - happy path", func(t *ftt.Test) {
 			z, err := GetZoneSubnet(ctx, "test-region-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, z, should.Equal("regions/test-region/subnetworks/test-region"))
 		})
 		t.Run("GetZoneSubnet - bad zone", func(t *ftt.Test) {
@@ -115,7 +115,7 @@ func TestExtractGoogleApiZone(t *testing.T) {
 	ftt.Run("Test ExtractGoogleApiZone", t, func(t *ftt.Test) {
 		t.Run("ExtractGoogleApiZone - happy path", func(t *ftt.Test) {
 			z, err := ExtractGoogleApiZone("https://www.googleapis.com/compute/v1/projects/chrome-fleet-vm-leaser-dev/zones/us-central1-b")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, z, should.Equal("us-central1-b"))
 		})
 		t.Run("ExtractGoogleApiZone - bad zone", func(t *ftt.Test) {
@@ -139,7 +139,7 @@ func TestValidateZone(t *testing.T) {
 	ftt.Run("Test validateZone", t, func(t *ftt.Test) {
 		t.Run("validateZone - happy path", func(t *ftt.Test) {
 			err := validateZone("us-central1-b")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("validateZone - bad zone", func(t *ftt.Test) {
 			err := validateZone("us-central1")

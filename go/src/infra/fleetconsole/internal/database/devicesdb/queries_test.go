@@ -90,7 +90,7 @@ func TestBuildListDevicesQuery(t *testing.T) {
 			t.Parallel()
 			q, err := buildListDevicesQuery(ctx, tt.offset, tt.pageSize, tt.filter, tt.orderby, tt.ids, tt.realms)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			if testutils.NormalizeSQL(q.Statement) != tt.expectedStatement {
 				t.Errorf("Statement\ngot: %v\n\nexpected: %v", testutils.NormalizeSQL(q.Statement), tt.expectedStatement)
@@ -135,7 +135,7 @@ func TestBuildCountDevicesQuery(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			t.Parallel()
 			q, err := buildCountDevicesQuery(ctx, tt.filter, tt.realms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			actualStatement := testutils.NormalizeSQL(q.Statement)
 			assert.Loosely(t, actualStatement, should.Equal(tt.expectedStatement))
 			assert.That(t, q.Parameters, should.Match(tt.expectedParameters))

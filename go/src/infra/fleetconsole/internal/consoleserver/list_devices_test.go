@@ -59,7 +59,7 @@ func TestListDevices(t *testing.T) {
 		response, err := consoleFrontend.ListDevices(ctx, &fleetconsolerpc.ListDevicesRequest{
 			PageSize: 2,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response, should.Match(&fleetconsolerpc.ListDevicesResponse{
 			Devices: []*fleetconsolerpc.Device{
 				{
