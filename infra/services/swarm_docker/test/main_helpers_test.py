@@ -3,16 +3,86 @@
 # found in the LICENSE file.
 
 import argparse
-import mock
 import random
+import socket
 import string
 import subprocess
 import unittest
 
 from infra.services.swarm_docker import main_helpers
+import mock
 
 
 MAIN_HELPERS = 'infra.services.swarm_docker.main_helpers.'
+
+
+class TestCheckHostUfsServing(unittest.TestCase):
+  bot_info_json = '''
+      {
+        "Dimensions": {
+          "dut_state": ["%s"],
+          "ufs_state": ["ready"],
+          "ufs_zone": ["ZONE_SFO36_BROWSER"]
+        },
+        "State": null,
+        "UFSStateInfo": {
+          "User": "etphonehome@google.com",
+          "Description": ""
+        }
+      }
+  '''
+  hostname = 'build243-m4.golo.chromium.org'
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_ufs_bot_info_serving_serving(self, mock_popen,
+                                                   mock_socket):
+    for state in main_helpers.UFS_SERVING_STATES:
+      with self.subTest(state=state):
+        mock_socket.return_value = self.hostname
+        mock_proc = mock.Mock()
+        mock_proc.communicate.return_value = (self.bot_info_json % state, None)
+        mock_proc.returncode = 0
+        mock_popen.return_value = mock_proc
+        self.assertTrue(main_helpers.check_host_ufs_bot_info_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_ufs_bot_info_serving_not_serving(self, mock_popen,
+                                                       mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = (self.bot_info_json % 'repair', None)
+    mock_proc.returncode = 0
+    mock_popen.return_value = mock_proc
+    self.assertFalse(main_helpers.check_host_ufs_bot_info_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_bot_info_serving_subprocess_error(self, mock_popen,
+                                                        mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = ('', 'error')
+    mock_proc.returncode = 1
+    mock_popen.return_value = mock_proc
+    self.assertTrue(main_helpers.check_host_ufs_bot_info_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  @mock.patch.object(subprocess, 'Popen', autospec=True)
+  def test_check_host_bot_info_serving_json_error(self, mock_popen,
+                                                  mock_socket):
+    mock_socket.return_value = self.hostname
+    mock_proc = mock.Mock()
+    mock_proc.communicate.return_value = ('{error"', None)
+    mock_proc.returncode = 0
+    mock_popen.return_value = mock_proc
+    self.assertTrue(main_helpers.check_host_ufs_bot_info_serving())
+
+  @mock.patch.object(socket, 'getfqdn', autospec=True)
+  def test_check_host_ufs_serving_socket_error(self, mock_socket):
+    mock_socket.side_effect = socket.gaierror
+    self.assertTrue(main_helpers.check_host_ufs_bot_info_serving())
 
 
 class TestMainHelpers(unittest.TestCase):
