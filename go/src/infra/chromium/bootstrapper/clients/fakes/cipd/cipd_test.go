@@ -42,7 +42,7 @@ func TestEnsure(t *testing.T) {
 				},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packageVersions, should.ContainKey("fake-subdir"))
 			assert.Loosely(t, packageVersions["fake-subdir"], should.NotBeEmpty)
 		})
@@ -99,7 +99,7 @@ func TestEnsure(t *testing.T) {
 				},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packageVersions, should.ContainKey("fake-subdir"))
 			assert.Loosely(t, packageVersions["fake-subdir"], should.Equal("fake-instance-id"))
 		})
@@ -140,7 +140,7 @@ func TestEnsure(t *testing.T) {
 				},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packageVersions, should.ContainKey("fake-subdir"))
 			assert.Loosely(t, packageVersions["fake-subdir"], should.Equal("fake-instance-id"))
 		})
@@ -166,7 +166,7 @@ func TestEnsure(t *testing.T) {
 				},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			layout := collect(cipdRoot, "fake-subdir")
 			assert.Loosely(t, layout, should.Resemble(map[string]string{
 				"infra/config/recipes.cfg": "fake-recipes.cfg",
@@ -196,7 +196,7 @@ func TestIntegration(t *testing.T) {
 				},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packages, should.ContainKey("fake-subdir"))
 			pkg := packages["fake-subdir"]
 			assert.Loosely(t, pkg.Name, should.Equal("fake-package"))

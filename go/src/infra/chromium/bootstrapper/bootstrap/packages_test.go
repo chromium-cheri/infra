@@ -133,7 +133,7 @@ func TestDownloadPackages(t *testing.T) {
 
 				exe, cmd, err := DownloadPackages(ctx, input, fakePackagesRoot, packageChannels)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, exe, should.Match(mustParseBootstrappedExe(`{
 					"cipd": {
 						"server": "https://chrome-infra-packages.appspot.com",
@@ -172,7 +172,7 @@ func TestDownloadPackages(t *testing.T) {
 
 				_, _, err := DownloadPackages(ctx, input, fakePackagesRoot, packageChannels)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(depotToolsCh), should.Equal(1))
 				depotToolsPackagePath := <-depotToolsCh
 				assert.Loosely(t, depotToolsPackagePath, should.Equal(filepath.Join(fakePackagesRoot, "cipd", "depot-tools")))
@@ -223,7 +223,7 @@ func TestDownloadPackages(t *testing.T) {
 			t.Run("returns exe info and command on success", func(t *ftt.Test) {
 				exe, cmd, err := DownloadPackages(ctx, input, fakePackagesRoot, packageChannels)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, exe, should.Match(mustParseBootstrappedExe(`{
 					"cas": {
 						"cas_instance": "fake-cas-instance",
@@ -263,7 +263,7 @@ func TestDownloadPackages(t *testing.T) {
 
 				_, _, err := DownloadPackages(ctx, input, fakePackagesRoot, packageChannels)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(depotToolsCh), should.Equal(1))
 				depotToolsPackagePath := <-depotToolsCh
 				assert.Loosely(t, depotToolsPackagePath, should.Equal(filepath.Join(fakePackagesRoot, "cipd", "depot-tools")))

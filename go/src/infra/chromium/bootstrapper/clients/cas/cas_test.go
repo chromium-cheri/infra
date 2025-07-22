@@ -59,7 +59,7 @@ func TestClientForHost(t *testing.T) {
 			client := NewClient(ctx)
 			casClient, err := client.clientForInstance(ctx, "fake-instance")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, casClient, should.Equal(fakeClient))
 		})
 
@@ -131,7 +131,7 @@ func TestDownload(t *testing.T) {
 				SizeBytes: 42,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})

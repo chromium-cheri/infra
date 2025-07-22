@@ -83,7 +83,7 @@ func TestExecute(t *testing.T) {
 
 				err := Execute(ctx, "fake op", client.op)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				t.Run("unless retries are disabled", func(t *ftt.Test) {
 					client.count = 0
@@ -100,7 +100,7 @@ func TestExecute(t *testing.T) {
 
 					err := Execute(ctx, "fake op", client.op)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 		}

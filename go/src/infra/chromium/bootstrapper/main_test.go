@@ -174,7 +174,7 @@ func TestPerformBootstrap(t *testing.T) {
 
 			cmd, exeInput, err := performBootstrap(ctx, input, opts)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cmd, should.Resemble([]string{
 				filepath.Join(opts.packagesRoot, "cipd", "exe", "fake-exe"),
 				"--output",
@@ -237,7 +237,7 @@ func TestPerformBootstrap(t *testing.T) {
 			opts.polymorphic = true
 
 			_, exeInput, err := performBootstrap(ctx, input, opts)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			build := &buildbucketpb.Build{}
 			proto.Unmarshal(exeInput, build)
 			assert.That(t, build, should.Match(mustParseBBProto(`{
@@ -301,7 +301,7 @@ func TestPerformBootstrap(t *testing.T) {
 
 			cmd, exeInput, err := performBootstrap(ctx, input, opts)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cmd, should.Resemble([]string{
 				filepath.Join(opts.packagesRoot, "cipd", "exe", "fake-exe"),
 				"--output",
@@ -408,7 +408,7 @@ func TestBootstrapMain(t *testing.T) {
 		t.Run("does not update build on success", func(t *ftt.Test) {
 			sleepDuration, err := bootstrapMain(ctx, getOptions, performBootstrap, execute, getStream)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, sleepDuration, should.BeZero)
 			assert.Loosely(t, records.builds, should.BeEmpty)
 		})

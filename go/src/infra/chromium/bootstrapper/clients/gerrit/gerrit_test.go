@@ -52,7 +52,7 @@ func TestGerritClientForHost(t *testing.T) {
 			client := NewClient(ctx)
 			gerritClient, err := client.gerritClientForHost(ctx, "fake-host")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gerritClient, should.Equal(mockGerritClient))
 		})
 
@@ -149,7 +149,7 @@ func TestGetChangeInfo(t *testing.T) {
 			client := NewClient(ctx)
 			changeInfo, err := client.GetChangeInfo(ctx, "fake-host", "fake/project", 123, 1)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changeInfo, should.Resemble(&ChangeInfo{
 				TargetRef:       "fake-ref",
 				GitilesRevision: "fake-revision",

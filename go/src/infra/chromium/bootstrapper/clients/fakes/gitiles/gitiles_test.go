@@ -32,7 +32,7 @@ func TestFactory(t *testing.T) {
 
 			client, err := factory(ctx, "fake-host")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.NotBeNil)
 		})
 
@@ -55,7 +55,7 @@ func TestFactory(t *testing.T) {
 
 			client, err := factory(ctx, "fake-host")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.Resemble(&Client{
 				hostname: "fake-host",
 				gitiles:  host,
@@ -80,7 +80,7 @@ func TestLog(t *testing.T) {
 				PageSize:   4,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.NotBeNil)
 			assert.Loosely(t, response.Log, should.HaveLength(4))
 			assert.Loosely(t, response.Log[0].Id, should.NotBeEmpty)
@@ -155,7 +155,7 @@ func TestLog(t *testing.T) {
 				PageSize:   3,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.NotBeNil)
 			assert.Loosely(t, response.Log, should.HaveLength(3))
 			assert.Loosely(t, response.Log[0].Id, should.Equal("fake-revision"))
@@ -184,7 +184,7 @@ func TestLog(t *testing.T) {
 				PageSize:   3,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.NotBeNil)
 			assert.Loosely(t, response.Log, should.HaveLength(3))
 			assert.Loosely(t, response.Log[0].Id, should.Equal("fake-revision"))
@@ -259,7 +259,7 @@ func TestLog(t *testing.T) {
 				PageSize:   5,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.NotBeNil)
 			assert.Loosely(t, response.Log, should.HaveLength(4))
 			assert.Loosely(t, response.Log[0].Id, should.Equal("fake-revision-touching-path"))
@@ -360,7 +360,7 @@ func TestDownloadFile(t *testing.T) {
 
 				response, err := client.DownloadFile(ctx, downloadFileRequest("fake/project", "fake-revision", "fake/file"))
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.NotBeNil)
 				assert.Loosely(t, response.Contents, should.Equal("fake-contents"))
 			})
@@ -387,7 +387,7 @@ func TestDownloadFile(t *testing.T) {
 
 				response, err := client.DownloadFile(ctx, downloadFileRequest("fake/project", "fake-revision-2", "fake/file"))
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.NotBeNil)
 				assert.Loosely(t, response.Contents, should.Equal("fake-contents"))
 			})
@@ -438,7 +438,7 @@ func TestDownloadFile(t *testing.T) {
 
 				response, err := client.DownloadFile(ctx, downloadFileJSONRequest("fake/project", "fake-revision", "fake/submodule"))
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.NotBeNil)
 				assert.Loosely(t, response.Contents, should.Equal(`{"revision": "fake-submodule-revision"}`))
 			})
@@ -465,7 +465,7 @@ func TestDownloadFile(t *testing.T) {
 
 				response, err := client.DownloadFile(ctx, downloadFileJSONRequest("fake/project", "fake-revision-2", "fake/submodule"))
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.NotBeNil)
 				assert.Loosely(t, response.Contents, should.Equal(`{"revision": "fake-submodule-revision"}`))
 			})
@@ -513,7 +513,7 @@ func TestDownloadDiff(t *testing.T) {
 				Committish: "fake-revision",
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.NotBeNil)
 			assert.Loosely(t, response.Contents, should.BeEmpty)
 		})
@@ -602,7 +602,7 @@ func TestDownloadDiff(t *testing.T) {
 					Committish: "fake-revision-3",
 				})
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.NotBeNil)
 				// (?m) - multiline regex mode: ^ matches line start
 				contents := regexp.MustCompile(`(?m)^index [0-9a-f]+\.\.[0-9a-f]+`).ReplaceAllLiteralString(response.Contents, "index A..B")
@@ -658,7 +658,7 @@ index A..B
 					Path:       "to-modify",
 				})
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, response, should.NotBeNil)
 				// (?m) - multiline regex mode: ^ matches line start
 				contents := regexp.MustCompile(`(?m)^index [0-9a-f]+\.\.[0-9a-f]+`).ReplaceAllLiteralString(response.Contents, "index A..B")
@@ -710,7 +710,7 @@ index A..B 100644
 				Base:       "fake-revision-3",
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, response, should.NotBeNil)
 			// (?m) - multiline regex mode: ^ matches line start
 			contents := regexp.MustCompile(`(?m)^index [0-9a-f]+\.\.[0-9a-f]+`).ReplaceAllLiteralString(response.Contents, "index A..B")
@@ -742,7 +742,7 @@ func TestIntegration(t *testing.T) {
 
 			revision, err := client.FetchLatestRevision(ctx, "fake-host", "fake/project", "refs/heads/fake-branch")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, revision, should.NotBeEmpty)
 		})
 
@@ -766,7 +766,7 @@ func TestIntegration(t *testing.T) {
 
 			revision, err := client.GetSubmoduleRevision(ctx, "fake-host", "fake/project", "fake-revision", "fake/submodule")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, revision, should.Equal("fake-submodule-revision"))
 
 		})
@@ -791,7 +791,7 @@ func TestIntegration(t *testing.T) {
 
 			contents, err := client.DownloadFile(ctx, "fake-host", "fake/project", "fake-revision", "fake/file")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, contents, should.Equal("fake-contents"))
 		})
 
@@ -823,7 +823,7 @@ func TestIntegration(t *testing.T) {
 
 				contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2", gitiles.PARENT, "fake/file")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.NotBeEmpty)
 			})
 
@@ -853,7 +853,7 @@ func TestIntegration(t *testing.T) {
 
 				contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2", gitiles.PARENT, "other/fake/file")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.BeEmpty)
 			})
 
@@ -888,7 +888,7 @@ func TestIntegration(t *testing.T) {
 
 				contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2", "fake-revision-3", "fake/file")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.NotBeEmpty)
 			})
 
@@ -923,7 +923,7 @@ func TestIntegration(t *testing.T) {
 
 				contents, err := client.DownloadDiff(ctx, "fake-host", "fake/project", "fake-revision-2", "fake-revision-3", "fake/file")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.BeEmpty)
 			})
 

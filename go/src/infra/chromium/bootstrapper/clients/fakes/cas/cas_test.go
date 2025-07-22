@@ -32,7 +32,7 @@ func TestFactory(t *testing.T) {
 
 			client, err := factory(ctx, "fake-instance")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.NotBeNil)
 		})
 
@@ -54,7 +54,7 @@ func TestFactory(t *testing.T) {
 
 			client, err := factory(ctx, "fake-instance")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.NotBeNil)
 		})
 
@@ -84,7 +84,7 @@ func TestDownload(t *testing.T) {
 
 			_, _, err = client.DownloadDirectory(ctx, d, execRoot, cache)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("fails for a false blob", func(t *ftt.Test) {
@@ -114,7 +114,7 @@ func TestDownload(t *testing.T) {
 
 			_, _, err = client.DownloadDirectory(ctx, d, execRoot, cache)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})
@@ -137,7 +137,7 @@ func TestIntegration(t *testing.T) {
 				SizeBytes: 42,
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})

@@ -79,10 +79,10 @@ func writeConfigs(t *ftt.Test, configs ...*gceproviderpb.Configs) []string {
 	var configPaths []string
 	for i, config := range configs {
 		blob, err := prototext.Marshal(config)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		configPath := path.Join(tmpDir, fmt.Sprintf("config%d.cfg", i))
 		err = os.WriteFile(configPath, blob, 0666)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		configPaths = append(configPaths, configPath)
 	}
 	return configPaths

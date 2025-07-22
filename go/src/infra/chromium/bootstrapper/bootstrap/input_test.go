@@ -119,7 +119,7 @@ func TestInput(t *testing.T) {
 			t.Run("for well-formed properties", func(t *ftt.Test) {
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.commits, should.BeEmpty)
 				assert.Loosely(t, input.changes, should.BeEmpty)
 				assert.That(t, input.buildProperties, should.Match(&structpb.Struct{
@@ -164,7 +164,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.buildRequestedProperties, should.Match(&structpb.Struct{
 					Fields: map[string]*structpb.Value{
 						"foo": structpb.NewStringValue("bar"),
@@ -179,7 +179,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.shadowBuild, should.BeTrue)
 			})
 
@@ -188,7 +188,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.polymorphic, should.BeTrue)
 			})
 
@@ -198,7 +198,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.propertiesOptional, should.BeTrue)
 				assert.Loosely(t, input.propsProperties, should.BeNil)
 			})
@@ -208,7 +208,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.propertiesOptional, should.BeTrue)
 				assert.Loosely(t, input.propsProperties, should.Match(mustParseBootstrapPropertiesProperties(`{
 					"top_level_project": {
@@ -232,7 +232,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.commits, should.Resemble([]*buildbucketpb.GitilesCommit{build.Input.GitilesCommit}))
 				// Make sure we can't modify the build through aliased protos
 				assert.Loosely(t, input.commits[0], should.NotEqual(build.Input.GitilesCommit))
@@ -258,7 +258,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.commits, should.Resemble([]*buildbucketpb.GitilesCommit{
 					{
 						Host:    "fake-host1",
@@ -300,7 +300,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.commits, should.Resemble([]*buildbucketpb.GitilesCommit{
 					{
 						Host:    "fake-host1",
@@ -340,7 +340,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.changes, should.HaveLength(2))
 				assert.Loosely(t, input.changes, should.Resemble(build.Input.GerritChanges))
 				// Make sure we can't modify the build through aliased protos
@@ -359,7 +359,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.casRecipeBundle, should.Match(&apipb.CASReference{
 					CasInstance: "fake-instance",
 					Digest: &apipb.Digest{
@@ -380,7 +380,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, input.ledEditedProperties, should.Match(&structpb.Struct{
 					Fields: map[string]*structpb.Value{
 						"foo": structpb.NewStringValue("led-foo-value"),
@@ -402,7 +402,7 @@ func TestInput(t *testing.T) {
 
 				input, err := opts.NewInput(build)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.ledRemovedProperties, should.Resemble([]string{"foo", "bar"}))
 				assert.Loosely(t, input.buildProperties.Fields, should.NotContainKey("led_removed_properties"))
 				// Make sure the build wasn't modified

@@ -29,7 +29,7 @@ func TestGetDep(t *testing.T) {
 
 			revision, err := client.GetDep(ctx, depsContents, "foo")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, revision, should.Equal("foo-revision"))
 		})
 
