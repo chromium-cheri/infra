@@ -106,7 +106,7 @@ func TestBugFlagParsing(t *testing.T) {
 		bug := &bugValue{}
 		fs.Var(bug, "bug", "a Monorail issue in the form <project>:<id>")
 		err := fs.Parse([]string{"-bug", "chromium:1234"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, bug.project, should.Equal("chromium"))
 		assert.Loosely(t, bug.issueID, should.Equal(1234))
 	})
@@ -155,7 +155,7 @@ func TestGuessRepositoryDefaults(t *testing.T) {
 		gitiles, gerrit, repo, err := guessRepositoryDefaults(hardcodedCommandOutput(infraGitClIssueOutput))
 
 		t.Run("should return infra information", func(t *ftt.Test) {
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gitiles, should.Equal(infraGitilesHost))
 			assert.Loosely(t, gerrit, should.Equal(infraGerritHost))
 			assert.Loosely(t, repo, should.Equal(infraRepository))

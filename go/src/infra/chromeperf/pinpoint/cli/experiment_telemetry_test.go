@@ -127,9 +127,9 @@ func TestBatchKickoff(t *testing.T) {
 		runner.baseCommandRun.workDir, err = os.MkdirTemp("", "tmp")
 		runner.initialAttemptCount = int(testInitialAttemptCount)
 		runner.priority = int(testPriority)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		jobs, err := runBatchJob(&runner, context.Background(), os.Stdout, c, "batch", batch_experiments, &experiment)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		expected := []startedJob{
 			{
@@ -187,9 +187,9 @@ func TestBatchKickoff(t *testing.T) {
 		// Check the jobs file
 		jobs_filename := filepath.Join(runner.baseCommandRun.workDir, "batch.txt")
 		_, err = os.Stat(jobs_filename)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		content, err := os.ReadFile(jobs_filename)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmp.Equal(string(content), "4242\n4242\n4242\n4242\n4242\n4242\n"), should.BeTrue)
 	})
 }

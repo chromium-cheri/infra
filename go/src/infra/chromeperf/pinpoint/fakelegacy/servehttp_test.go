@@ -73,7 +73,7 @@ func TestStaticUsage(t *testing.T) {
 	ctx := context.Background()
 	ftt.Run("GetJob should return known job", t, func(t *ftt.Test) {
 		j, err := grpcPinpoint.GetJob(ctx, &proto.GetJobRequest{Name: legacyName0})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, j.Name, should.Equal(legacyName0))
 		assert.Loosely(t, j.State, should.Equal(proto.Job_SUCCEEDED))
 	})
@@ -83,7 +83,7 @@ func TestStaticUsage(t *testing.T) {
 	})
 	ftt.Run("ListJobs should return both known jobs", t, func(t *ftt.Test) {
 		list, err := grpcPinpoint.ListJobs(ctx, &proto.ListJobsRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, list.Jobs, should.HaveLength(2))
 
 		sort.Slice(list.Jobs, func(i, j int) bool {
@@ -102,7 +102,7 @@ func TestAddJob(t *testing.T) {
 			templateDir,
 			map[string]*fakelegacy.Job{},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		ts := httptest.NewServer(fake.Handler())
 		defer ts.Close()
 
@@ -129,12 +129,12 @@ func TestAddJob(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			name := job.Name
 
 			t.Run("Users can immediately GetJob", func(t *ftt.Test) {
 				job, err := grpcPinpoint.GetJob(ctx, &proto.GetJobRequest{Name: name})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, job.Name, should.Equal(name))
 				assert.Loosely(t, job.State, should.Equal(proto.Job_PENDING))
 				assert.Loosely(t, job.CreatedBy, should.Equal(userEmail))
@@ -142,7 +142,7 @@ func TestAddJob(t *testing.T) {
 
 			t.Run("The new job shows up in ListJobs", func(t *ftt.Test) {
 				list, err := grpcPinpoint.ListJobs(ctx, &proto.ListJobsRequest{})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, list.Jobs, should.HaveLength(1))
 				assert.Loosely(t, list.Jobs[0].Name, should.Equal(name))
 			})

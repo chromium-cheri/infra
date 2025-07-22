@@ -32,10 +32,10 @@ import (
 
 func validateFile(t testing.TB, path, expected string) {
 	_, err := os.Stat(path)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 
 	content, err := os.ReadFile(path)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	fmt.Println("Actual:\n" + string(content) + "\n\n")
 	fmt.Println("Expected:\n" + expected + "\n\n")
 	fmt.Println(cmp.Diff(string(content), expected))
@@ -89,7 +89,7 @@ func TestGenerateCSVsFromBatch(t *testing.T) {
 		}
 
 		err = summarizer.analyzeArtifactsAndGenerateCSVs(csvDir, p, "fakebatch", jobs)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		csvDir = filepath.Join(csvDir, "fakebatch_summaries")
 		validateFile(t, filepath.Join(csvDir, "cover.csv"),
@@ -107,7 +107,7 @@ func TestGenerateCSVsFromBatch(t *testing.T) {
 				"https://pinpoint-dot-chromeperf.appspot.com/job/15865492320000,android-pixel2-perf,Amazon,0.241588,356.00000,403.00000,0.481251,309.44700,323.92100,NaN,0.00000,0.00000,NaN,0.00000,0.00000\n")
 
 		content, err := os.ReadFile("testdata/generate-batch-summary-raw-expected.csv")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		validateFile(t, filepath.Join(csvDir, "raw.csv"), string(content))
 	})
 }

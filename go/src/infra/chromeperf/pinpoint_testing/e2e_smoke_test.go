@@ -237,11 +237,11 @@ func TestScheduleJobFlow(t *testing.T) {
 
 		cleanup, execCLI, err := start(ctx, t, paths)
 		defer cleanup()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("list-jobs is empty", func(t *ftt.Test) {
 			out, err := execCLI("list-jobs")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Equal("\n"))
 		})
 
@@ -254,16 +254,16 @@ func TestScheduleJobFlow(t *testing.T) {
 				"-story", "JetStream2",
 				"-cfg", "linux-perf",
 			)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			jobID := extractJobID(t, out)
 
 			t.Run("get-job shows the new job", func(t *ftt.Test) {
 				out, err = execCLI("get-job", "-name", jobID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("list-jobs shows the new job", func(t *ftt.Test) {
 				out, err = execCLI("list-jobs")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, out, should.ContainSubstring(jobID))
 			})
 		})
@@ -276,18 +276,18 @@ func TestScheduleJobFlow(t *testing.T) {
 				"-exp-cl", "1234/5",
 				"-preset", "sample",
 			)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			jobID := extractJobID(t, out)
 
 			t.Run("get-job shows the new job", func(t *ftt.Test) {
 				out, err = execCLI("get-job", "-name", jobID)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
 		t.Run("config shows the expected flags for a user config", func(t *ftt.Test) {
 			out, err := exec.Command(paths.pinpointCLI, "config").CombinedOutput()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(out), should.ContainSubstring("testdata/sample-presets.yaml"))
 		})
 	})

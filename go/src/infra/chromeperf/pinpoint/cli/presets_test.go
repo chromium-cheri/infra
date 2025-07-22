@@ -30,29 +30,29 @@ func TestLoadPresets(t *testing.T) {
 
 	ftt.Run("Given a simple presets file", t, func(t *ftt.Test) {
 		sp, err := os.Open("testdata/simple-presets.yaml")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer sp.Close()
 		t.Run("When we load the presets", func(t *ftt.Test) {
 			pd, err := loadPresets(sp)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Then we can find the \"basic\" preset", func(t *ftt.Test) {
 				_, err := pd.GetPreset("basic")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("And we can find the \"complex\" preset", func(t *ftt.Test) {
 				_, err := pd.GetPreset("complex")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("And we can find the \"summary_report\" preset", func(t *ftt.Test) {
 				_, err := pd.GetPreset("summary_report")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("And the \"basic\" and \"complex\" presets only differ with extra args", func(t *ftt.Test) {
 				b, err := pd.GetPreset("basic")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				c, err := pd.GetPreset("complex")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, b.TelemetryExperiment.ExtraArgs, should.NotMatch(c.TelemetryExperiment.ExtraArgs))
 				assert.Loosely(t, b.TelemetryExperiment.Benchmark, should.Equal(c.TelemetryExperiment.Benchmark))
 			})
@@ -62,11 +62,11 @@ func TestLoadPresets(t *testing.T) {
 
 	ftt.Run("Given an invalid presets file", t, func(t *ftt.Test) {
 		sp, err := os.Open("testdata/invalid-presets.yaml")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer sp.Close()
 		t.Run("When we load the presets", func(t *ftt.Test) {
 			pd, err := loadPresets(sp)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Then looking up a preset with invalid story selection fails", func(t *ftt.Test) {
 				_, err := pd.GetPreset("conflicting-story-selection")
 				expected := text.Doc(`

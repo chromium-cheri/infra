@@ -255,7 +255,7 @@ func TestValidConfigurations(t *testing.T) {
 			)
 
 			t.Run("Then we get a non-error response", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Messages, should.BeEmpty)
 			})
 		})
@@ -268,7 +268,7 @@ func TestValidConfigurations(t *testing.T) {
 			)
 
 			t.Run("Then we find that the defined template is in the list", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.WorkflowTemplates, should.NotBeEmpty)
 			})
 		})
@@ -279,7 +279,7 @@ func TestValidConfigurations(t *testing.T) {
 			})
 
 			t.Run("Then we get a non-error response", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("And we find that the defined template is retrieved", func(t *ftt.Test) {
@@ -313,7 +313,7 @@ func TestValidConfigurations(t *testing.T) {
 			)
 
 			t.Run("Then we get a non-error response", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.Messages, should.BeEmpty)
 			})
 		})
@@ -326,7 +326,7 @@ func TestValidConfigurations(t *testing.T) {
 			)
 
 			t.Run("Then we find that the defined templates are in the list", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, resp.WorkflowTemplates, should.HaveLength(2))
 			})
 
@@ -338,7 +338,7 @@ func TestValidConfigurations(t *testing.T) {
 			})
 
 			t.Run("Then we get a non-error response", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("And we find that the defined templates are retrieved", func(t *ftt.Test) {

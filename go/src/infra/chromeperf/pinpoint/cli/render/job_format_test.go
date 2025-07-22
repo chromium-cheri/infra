@@ -53,12 +53,12 @@ func TestJobRenderingLegacyURL(t *testing.T) {
 			j.Name = "jobs/legacy-1234567"
 			t.Run("Then we can generate a URL for the job", func(t *ftt.Test) {
 				u, err := legacyJobURL(j)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, u, should.Equal("https://pinpoint-dot-chromeperf.appspot.com/job/1234567"))
 			})
 			t.Run("Then we can generate a ID for the job", func(t *ftt.Test) {
 				u, err := JobID(j)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, u, should.Equal("1234567"))
 			})
 		})
@@ -66,18 +66,18 @@ func TestJobRenderingLegacyURL(t *testing.T) {
 			j.Name = "jobs/legacy-1234"
 			t.Run("Then we can generate a valid URL for the job", func(t *ftt.Test) {
 				u, err := legacyJobURL(j)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, u, should.Equal("https://pinpoint-dot-chromeperf.appspot.com/job/1234"))
 			})
 			t.Run("Then we can generate a valid ID for the job", func(t *ftt.Test) {
 				u, err := JobID(j)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, u, should.Equal("1234"))
 			})
 		})
 		t.Run("When we have a non-legacy ID", func(t *ftt.Test) {
 			uID, err := uuid.NewRandom()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			j.Name = uID.String()
 			assert.Loosely(t, j.Name, should.NotEqual(""))
 			t.Run("Then we cannot generate a valid URL for the job", func(t *ftt.Test) {
