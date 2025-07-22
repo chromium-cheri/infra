@@ -48,7 +48,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path for other chips", t, func(t *ftt.Test) {
@@ -74,7 +74,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path for chip override", t, func(t *ftt.Test) {
@@ -99,7 +99,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "chip_passed_in")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path for ite chip on ccd", t, func(t *ftt.Test) {
@@ -125,7 +125,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path for ite chip on servo_micro", t, func(t *ftt.Test) {
@@ -151,7 +151,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("use try_apshutdown is expected for ccd_cpu_fw_spi_depends_on_ec_fw:yes (1)", t, func(t *ftt.Test) {
@@ -177,7 +177,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("use try_apshutdown is expected for cpu_fw_spi_depends_on_ec_fw:yes (2)", t, func(t *ftt.Test) {
@@ -204,7 +204,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("do not use try_apshutdown if controls are not present", t, func(t *ftt.Test) {
@@ -230,7 +230,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("set try_apshutdown and board when fun flash", t, func(t *ftt.Test) {
@@ -258,7 +258,7 @@ func TestProgrammerV3ProgramEC(t *testing.T) {
 		}
 
 		err := p.programEC(ctx, fwBoard, imagePath, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 }
@@ -286,7 +286,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path w/o ifd config", t, func(t *ftt.Test) {
@@ -307,7 +307,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path with csme unlock chipset", t, func(t *ftt.Test) {
@@ -329,7 +329,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path with csme unlock ifdpath nissa", t, func(t *ftt.Test) {
@@ -351,7 +351,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path with csme unlock ifdpath unsupported", t, func(t *ftt.Test) {
@@ -373,7 +373,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path with GBB 0x18", t, func(t *ftt.Test) {
@@ -392,7 +392,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "0x18", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 	ftt.Run("Happy path with force update", t, func(t *ftt.Test) {
@@ -411,7 +411,7 @@ func TestProgrammerV3ProgramAP(t *testing.T) {
 		}
 
 		err := p.programAP(ctx, imagePath, "", true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.Equal(len(runRequest)))
 	})
 }

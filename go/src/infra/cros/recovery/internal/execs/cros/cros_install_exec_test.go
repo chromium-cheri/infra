@@ -14,7 +14,7 @@ import (
 func TestExtractBranch(t *testing.T) {
 	t.Run("Basic example", func(t *testing.T) {
 		branch, err := extractBranch("android-build/build_explorer/artifacts_list/P70315493/betty-trunk_staging-userdebug/11811312-ota-11811312.zip")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, branch, should.Equal("trunk_staging-userdebug"))
 	})
 
@@ -40,7 +40,7 @@ func TestExtractBranch(t *testing.T) {
 
 	t.Run("Another valid example", func(t *testing.T) {
 		branch, err := extractBranch("android-build/build_explorer/artifacts_list/P70315493/board-main-userdebug/11811312-ota-11811312.zip")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, branch, should.Equal("main-userdebug"))
 	})
 }
