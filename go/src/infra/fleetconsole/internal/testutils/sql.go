@@ -8,7 +8,9 @@ import (
 	"database/sql/driver"
 	"encoding/csv"
 	"os"
+	"regexp"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/DATA-DOG/go-sqlmock"
@@ -93,4 +95,15 @@ func findColIndex(t *testing.T, cols []string, column string) int {
 
 	t.Fatalf("column '%s' not found in the CSV", column)
 	return -1
+}
+
+var re = regexp.MustCompile(`\s+`)
+
+// NormalizeSQL normalizes a SQL query string.
+//
+// It removes leading/trailing whitespace, and replaces all other whitespace
+// sequences with a single space.
+func NormalizeSQL(s string) string {
+	s = strings.TrimSpace(re.ReplaceAllString(s, " "))
+	return strings.ReplaceAll(s, " ;", ";")
 }

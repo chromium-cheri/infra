@@ -34,6 +34,7 @@ type QueryBuilder struct {
 	fromClause    string
 	whereClause   string
 	orderByClause string
+	groupByClause string
 
 	// Pagination
 	paginationClause string
@@ -139,8 +140,20 @@ func (q *QueryBuilder) WithRawSelectClause(selectClause string) *QueryBuilder {
 	return q
 }
 
+// WithRawFromClause adds a raw SQL from clause to the query.
+func (q *QueryBuilder) WithRawFromClause(fromClause string) *QueryBuilder {
+	q.fromClause = fromClause
+	return q
+}
+
 // WithFromClause currently does nothing and was left for backwards compatibility. TODO: remove it
 func (q *QueryBuilder) WithFromClause() *QueryBuilder {
+	return q
+}
+
+// WithGroupByClause adds a group by clause to the query
+func (q *QueryBuilder) WithGroupByClause(columns string) *QueryBuilder {
+	q.groupByClause = fmt.Sprintf("GROUP BY %s", columns)
 	return q
 }
 
@@ -167,10 +180,12 @@ func (q *QueryBuilder) Build(realms []string) (*Query, error) {
 		}
 	}
 
-	if q.sqlLangType == BigQueryLangType {
-		q.fromClause = fmt.Sprintf("FROM `%s`", q.table.name)
-	} else {
-		q.fromClause = fmt.Sprintf("FROM \"%s\"", q.table.name)
+	if q.fromClause == "" {
+		if q.sqlLangType == BigQueryLangType {
+			q.fromClause = fmt.Sprintf("FROM `%s`", q.table.name)
+		} else {
+			q.fromClause = fmt.Sprintf("FROM \"%s\"", q.table.name)
+		}
 	}
 
 	parametersStrings := make([]any, len(q.parameters.values))
@@ -179,7 +194,7 @@ func (q *QueryBuilder) Build(realms []string) (*Query, error) {
 	}
 
 	return &Query{
-		Statement:  fmt.Sprintf("%s\n%s\n%s\n%s\n%s;", q.selectClause.selectClause, q.fromClause, q.whereClause, q.orderByClause, q.paginationClause),
+		Statement:  fmt.Sprintf("%s\n%s\n%s\n%s\n%s\n%s;", q.selectClause.selectClause, q.fromClause, q.whereClause, q.groupByClause, q.orderByClause, q.paginationClause),
 		Parameters: parametersStrings,
 	}, nil
 }
