@@ -20,7 +20,7 @@ func TestValidateVmLeaserBackend(t *testing.T) {
 	ftt.Run("CreateVmInstanceRequest Validate", t, func(t *ftt.Test) {
 		t.Run("Valid request - successful path", func(t *ftt.Test) {
 			d, err := time.ParseDuration("60s")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &CreateVmInstanceRequest{
 				Config: &Config{
@@ -40,7 +40,7 @@ func TestValidateVmLeaserBackend(t *testing.T) {
 				},
 			}
 			err = req.ValidateVmLeaserBackend()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - empty request", func(t *ftt.Test) {
 			req := &CreateVmInstanceRequest{}
