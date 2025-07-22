@@ -76,7 +76,7 @@ func TestCreateFileLogger(t *testing.T) {
 
 				nfs, err := l.createFileLogger(ctx, fc, fs, entry.L)
 				assert.Loosely(t, nfs, should.NotBeNil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(nfs), should.Equal(1))
 				assert.Loosely(t, nfs[0].Factory, should.NotBeNil)
 				assert.Loosely(t, nfs[0].Level, should.Equal(entry.L))
