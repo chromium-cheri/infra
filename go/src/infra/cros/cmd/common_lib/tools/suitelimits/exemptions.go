@@ -19,6 +19,13 @@ var (
 
 // exemptions stores all granted exemptions from the SuiteLimits project. go/sl-tracking-sheet for more information.
 var exemptions = []suiteFilter{
+	// In CTPv2 suite name adhoc is used for single tests ran via crosfleet.
+	// Adding adhoc to this lists allows single tests to be exempted from the
+	// rules.
+	{
+		suiteName:  "adhoc",
+		expiration: permanentExemption,
+	},
 	{
 		suiteName:  "arc-cts-long",
 		expiration: permanentExemption,
