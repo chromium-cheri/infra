@@ -407,7 +407,7 @@ func (fws *FirmwareService) ServodDockerContainerName() string {
 //
 // If flashing over ssh, simply calls runFutilityViaSSH().
 // If flashing over servo, also runs pre- and post-flashing dut-controls.
-func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, futilityImageArgs []string, apImagePath, ecImagePath string) error {
+func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, futilityImageArgs []string, apImagePath, ecImagePath string) (api.InstallResponse_Status, error) {
 	err := fws.runFutilityViaSSH(ctx, rwOnly, futilityImageArgs, ecImagePath)
 	if err != nil && strings.Contains(err.Error(), "CSME_LOCKED") {
 		if fws.servoClient != nil {
@@ -421,20 +421,20 @@ func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, 
 				Model:                     fws.model,
 			})
 			if err != nil {
-				return errors.Wrap(err, "failed to start servod")
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod")
 			}
 			waitCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 			defer cancel()
 			opAny, err := commonutils.WaitLongRunningOp(waitCtx, log.Default(), op)
 			if err != nil {
-				return errors.Wrap(err, "failed to start servod (lro)")
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod (lro)")
 			}
 			startResponse := new(api.StartServodResponse)
 			if err := opAny.UnmarshalTo(startResponse); err != nil {
-				return errors.Wrap(err, "failed to start servod (anypb)")
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "failed to start servod (anypb)")
 			}
 			if startResponse.GetFailure() != nil {
-				return errors.Wrapf(err, "failed to start servod: %s", startResponse.GetFailure().GetErrorMessage())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "failed to start servod: %s", startResponse.GetFailure().GetErrorMessage())
 			}
 			tmpName := fmt.Sprintf("/var/tmp/bios_%d.bin", fws.servoConfig.GetServodAddress().GetPort())
 			defer func() {
@@ -456,9 +456,9 @@ func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, 
 				Command:                   fmt.Sprintf("futility read --servo_port=%d %s", fws.servoConfig.GetServodAddress().GetPort(), tmpName),
 			})
 			if err != nil {
-				return errors.Wrapf(err, "backup fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "backup fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
 			} else if out.GetExitInfo().GetStatus() != 0 {
-				return errors.Errorf("backup fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Errorf("backup fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
 			}
 			log.Printf("Writing BIOS")
 			out, err = fws.servoClient.ExecCmd(ctx, &api.ExecCmdRequest{
@@ -467,18 +467,18 @@ func (fws *FirmwareService) FlashWithFutility(ctx context.Context, rwOnly bool, 
 				Command:                   fmt.Sprintf("futility update --servo_port=%d --quirks=unlock_csme -i %s --mode=recovery --wp=0", fws.servoConfig.GetServodAddress().GetPort(), tmpName),
 			})
 			if err != nil {
-				return errors.Wrapf(err, "update fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrapf(err, "update fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
 			} else if out.GetExitInfo().GetStatus() != 0 {
-				return errors.Errorf("update fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Errorf("update fw failed, exit code %d: %s", out.GetExitInfo().GetStatus(), out.GetStderr())
 			}
 			if err := fws.WaitForReconnect(ctx); err != nil {
-				return errors.Wrap(err, "DUT not avaliable after CSME unlock")
+				return api.InstallResponse_STATUS_FIRMWARE_CSME_LOCKED, errors.Wrap(err, "DUT not avaliable after CSME unlock")
 			}
 			// Try the ssh flash again
-			return fws.runFutilityViaSSH(ctx, rwOnly, futilityImageArgs, ecImagePath)
+			return api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, fws.runFutilityViaSSH(ctx, rwOnly, futilityImageArgs, ecImagePath)
 		}
 	}
-	return err
+	return api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
 }
 
 // ExtractFirmwareVersions uses futility to get the version numbers from the images.
