@@ -71,9 +71,9 @@ func (frontend *FleetConsoleFrontend) UpdateAndroidMetrics(ctx context.Context, 
 func getAllRunTargetsLabNamesHostGroups(ctx context.Context, tx *sql.Tx) ([]updateandroiddevices.RunTargetsLabNamesHostGroups, error) {
 	rows, err := tx.QueryContext(ctx, `
 		SELECT DISTINCT
-			run_target,
 			lab_name,
 			host_group
+			run_target,
 		FROM
 			android_devices;
 	`)
