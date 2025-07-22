@@ -72,8 +72,8 @@ func getAllRunTargetsLabNamesHostGroups(ctx context.Context, tx *sql.Tx) ([]upda
 	rows, err := tx.QueryContext(ctx, `
 		SELECT DISTINCT
 			lab_name,
-			host_group
-			run_target,
+			host_group,
+			run_target
 		FROM
 			android_devices;
 	`)
