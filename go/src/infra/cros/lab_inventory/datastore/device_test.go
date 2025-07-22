@@ -19,7 +19,7 @@ func TestGetDevices(t *testing.T) {
 		t.Run("Get all", func(t *ftt.Test) {
 			devs, err := GetAllDevices(ctx)
 			assert.Loosely(t, devs, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Get by hostnames", func(t *ftt.Test) {
 			result := GetDevicesByHostnames(ctx, []string{"dut1", "labstation2"})

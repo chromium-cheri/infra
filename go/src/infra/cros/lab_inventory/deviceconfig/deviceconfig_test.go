@@ -91,12 +91,12 @@ func TestUpdateDatastore(t *testing.T) {
 		)
 
 		err := UpdateDatastore(ctx, gitilesMock, "", "", "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// There should be 2 entities created in datastore.
 		var cfgs []*devcfgEntity
 		datastore.GetTestable(ctx).Consistent(true)
 		err = datastore.GetAll(ctx, datastore.NewQuery(entityKind), &cfgs)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cfgs, should.HaveLength(2))
 	})
 }
@@ -113,7 +113,7 @@ func TestGetCachedDeviceConfig(t *testing.T) {
 				DevConfig: []byte("bad data"),
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Happy path", func(t *ftt.Test) {
 			devcfg, err := GetCachedConfig(ctx, []*device.ConfigId{
@@ -130,7 +130,7 @@ func TestGetCachedDeviceConfig(t *testing.T) {
 					BrandId:    &device.BrandId{Value: "brand2"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, devcfg, should.HaveLength(2))
 		})
 
@@ -143,7 +143,7 @@ func TestGetCachedDeviceConfig(t *testing.T) {
 					BrandId:    &device.BrandId{Value: "brand1"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, devcfg, should.HaveLength(1))
 		})
 
@@ -207,10 +207,10 @@ func TestGetAllCachedConfig(t *testing.T) {
 				DevConfig: []byte("bad data"),
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		devConfigs, err := GetAllCachedConfig(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, devConfigs, should.HaveLength(2))
 		for dc := range devConfigs {
 			assert.Loosely(t, dc.GetId(), should.BeNil)
@@ -230,7 +230,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 				DevConfig: []byte("bad data"),
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Happy path", func(t *ftt.Test) {
 			exists, err := DeviceConfigsExists(ctx, []*device.ConfigId{
@@ -245,7 +245,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 					VariantId:  &device.VariantId{Value: "variant2"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, exists[0], should.BeTrue)
 			assert.Loosely(t, exists[1], should.BeTrue)
 		})
@@ -259,7 +259,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 					BrandId:    &device.BrandId{Value: "nonexisting"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, exists[0], should.BeFalse)
 		})
 
@@ -276,7 +276,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 					VariantId:  &device.VariantId{Value: "variant2"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, exists[0], should.BeFalse)
 			assert.Loosely(t, exists[1], should.BeTrue)
 		})
@@ -319,14 +319,14 @@ func TestUpdateDatastoreFromBoxter(t *testing.T) {
 		gitilesMock := &fakeGitClient{}
 		t.Run("Happy path", func(t *ftt.Test) {
 			err := UpdateDatastoreFromBoxster(ctx, gitilesMock, "generated/configs.jsonproto", nil, "", "", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// There should be 7 entities created in datastore as
 			// test_device_config_v2.jsonproto contains 13 device configs:
 			// 6 sku-less device configs & 7 real device configs.
 			var cfgs []*devcfgEntity
 			datastore.GetTestable(ctx).Consistent(true)
 			err = datastore.GetAll(ctx, datastore.NewQuery(entityKind), &cfgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cfgs, should.HaveLength(13))
 		})
 	})

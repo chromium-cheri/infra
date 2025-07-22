@@ -22,9 +22,9 @@ func TestParseConfigBundle(t *testing.T) {
 		var payloads payload.ConfigBundleList
 		// Refer to https://chromium.googlesource.com/chromiumos/config/+/refs/heads/master/test/project/fake/fake/config.star for unittest check
 		b, err := os.ReadFile("test_device_config_v2.jsonproto")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = luciproto.UnmarshalJSONWithNonStandardFieldMasks([]byte(b), &payloads)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("Happy path", func(t *ftt.Test) {
 			assert.Loosely(t, payloads.GetValues(), should.HaveLength(1))
 			dcs := parseConfigBundle(payloads.GetValues()[0])
