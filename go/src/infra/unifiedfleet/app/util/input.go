@@ -357,7 +357,6 @@ var StrToUFSState = map[string]string{
 	"reserved":             "STATE_RESERVED",
 	"decommissioned":       "STATE_DECOMMISSIONED",
 	"deploying":            "STATE_DEPLOYING",
-	"ready":                "STATE_READY",
 	"build":                "STATE_BUILD",
 	"missing":              "STATE_MISSING",
 }
@@ -375,7 +374,6 @@ var StateToDescription = map[string]string{
 	"reserved":             "Deployed to the prod, but reserved (e.g. locked)",
 	"decommissioned":       "Decommissioned from the prod, but still lives in UFS record",
 	"deploying":            "Deploying the resource with required configs just before it is READY",
-	"ready":                "Resource is ready for use or free to use",
 	"build":                "Resource is in the process of being built out or assembled",
 	"missing":              "Resource is not detected and has gone missing",
 }
