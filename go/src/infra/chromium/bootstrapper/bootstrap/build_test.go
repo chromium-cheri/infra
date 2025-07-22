@@ -260,7 +260,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 				config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, config.buildProperties, should.Match(&structpb.Struct{
 					Fields: map[string]*structpb.Value{
 						"test_property": structpb.NewStringValue("foo"),
@@ -297,7 +297,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 				config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, config.preferBuildProperties, should.BeTrue)
 			})
 
@@ -309,7 +309,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 				config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, config.configCommit, should.BeNil)
 				assert.Loosely(t, config.change, should.BeNil)
 				assert.Loosely(t, config.builderProperties, should.BeNil)
@@ -344,7 +344,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "top/level",
@@ -386,7 +386,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "top/level",
@@ -419,7 +419,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "top/level",
@@ -488,7 +488,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "top/level",
@@ -556,7 +556,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -597,7 +597,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -635,7 +635,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -668,7 +668,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -708,7 +708,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -753,7 +753,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -827,7 +827,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -913,7 +913,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1004,7 +1004,7 @@ func TestGetBootstrapConfig(t *testing.T) {
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1090,7 +1090,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1128,7 +1128,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1161,7 +1161,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1199,7 +1199,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1242,7 +1242,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1316,7 +1316,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1393,7 +1393,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1466,7 +1466,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.configCommit.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 						Host:    "chromium.googlesource.com",
 						Project: "dependency",
@@ -1542,7 +1542,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.builderProperties, should.Match(&structpb.Struct{
 						Fields: map[string]*structpb.Value{
 							"test_property": structpb.NewStringValue("non-shadow-value"),
@@ -1571,7 +1571,7 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 
 					config, err := bootstrapper.GetBootstrapConfig(ctx, input)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.That(t, config.builderProperties, should.Match(&structpb.Struct{
 						Fields: map[string]*structpb.Value{
 							"test_property": structpb.NewStringValue("shadow-value"),
@@ -1656,7 +1656,7 @@ func TestUpdateBuild(t *testing.T) {
 			t.Run("preferring builder properties by default", func(t *ftt.Test) {
 				err := config.UpdateBuild(build, exe)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, build, should.Match(&buildbucketpb.Build{
 					Input: &buildbucketpb.Build_Input{
 						GitilesCommit: &buildbucketpb.GitilesCommit{
@@ -1740,7 +1740,7 @@ func TestUpdateBuild(t *testing.T) {
 
 				err := config.UpdateBuild(build, exe)
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.That(t, build, should.Match(mustParseBBProto(`{
 					"input": {
 						"gitiles_commit": {
@@ -1823,7 +1823,7 @@ func TestUpdateBuild(t *testing.T) {
 
 			err := config.UpdateBuild(build, exe)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, build, should.Match(mustParseBBProto(`{
 				"input": {
 					"properties": {
@@ -1878,7 +1878,7 @@ func TestUpdateBuild(t *testing.T) {
 
 			err := config.UpdateBuild(build, exe)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, build.Input.GitilesCommit, should.Match(&buildbucketpb.GitilesCommit{
 				Host:    "fake-host",
 				Project: "fake-other-project",
@@ -1923,7 +1923,7 @@ func TestUpdateBuild(t *testing.T) {
 
 			err := config.UpdateBuild(build, exe)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.That(t, build.Input.Properties.Fields["foo"].GetStringValue(), should.Equal("led-foo-value"))
 			assert.That(t, build.Input.Properties.Fields["bar"].GetStringValue(), should.Equal("led-bar-value"))
 			assert.That(t, build.Input.Properties.Fields["baz"].GetStringValue(), should.Equal("led-baz-value"))
@@ -1961,7 +1961,7 @@ func TestUpdateBuild(t *testing.T) {
 
 			err := config.UpdateBuild(build, exe)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, build.Input.Properties.Fields, should.NotContainKey("foo"))
 			assert.Loosely(t, build.Input.Properties.Fields, should.NotContainKey("bar"))
 			assert.Loosely(t, build.Input.Properties.Fields, should.NotContainKey("baz"))
