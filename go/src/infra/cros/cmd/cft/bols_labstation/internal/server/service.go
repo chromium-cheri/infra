@@ -374,10 +374,12 @@ func (s *service) RunUMount(ctx context.Context, req *bols.RunUMountRequest) (*b
 func (s *service) StartServod(ctx context.Context, req *bols.StartServodRequest) (*bols.StartServodResponse, error) {
 	s.logger.Println("Receive StartServod Request")
 	port := req.GetStationId().GetServodPort()
-	if err := markInUseFile(port); err != nil {
-		return nil, s.logAndReturnErr(
-			fmt.Errorf("failed to mark in use file: %w", err))
-	}
+	defer func() {
+		if err := markInUseFile(port); err != nil {
+			s.logger.Println("Failed to mark in use file: %w", err)
+		}
+	}()
+
 	// 1. Check if servod process is running.
 	if getServodStatus(ctx, port) == bols.ServodStatus_SERVOD_RUNNING {
 		// 2. If it is running and StartServodRequest.ReuseExisting is true, just return.
