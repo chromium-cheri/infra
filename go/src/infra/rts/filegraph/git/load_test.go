@@ -15,7 +15,6 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/convey"
-	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestGraphCache(t *testing.T) {
@@ -27,16 +26,16 @@ func TestGraphCache(t *testing.T) {
 
 		t.Run(`empty file is cache-miss`, func(t *ftt.Test) {
 			tmpd, err := os.MkdirTemp("", "filegraph_git")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll(tmpd)
 
 			var cache graphCache
 			cache.File, err = os.Create(filepath.Join(tmpd, "empty"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer cache.Close()
 
 			_, err = cache.tryReading(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			log := logging.Get(ctx).(*memlogger.MemLogger)
 			assert.Loosely(t, log, convey.Adapt(memlogger.ShouldHaveLog)(logging.Info, "populating cache"))

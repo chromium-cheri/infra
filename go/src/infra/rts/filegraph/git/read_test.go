@@ -35,7 +35,7 @@ func TestRead(t *testing.T) {
 				textMode: true,
 			}
 			err := r.readGraph(g)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return g
 		}
 

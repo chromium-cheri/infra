@@ -99,7 +99,7 @@ func TestMostAffected(t *testing.T) {
 					{Distance: 1},
 					{Distance: 0},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, most, should.Resemble(rts.Affectedness{Distance: 0}))
 			})
 
@@ -110,7 +110,7 @@ func TestMostAffected(t *testing.T) {
 
 			t.Run(`Single`, func(t *ftt.Test) {
 				most, err := mostAffected([]rts.Affectedness{{Distance: 0}})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, most, should.Resemble(rts.Affectedness{Distance: 0}))
 			})
 		})
