@@ -100,7 +100,7 @@ WHERE (realm IN ($1) OR realm IS NULL) GROUP BY key, value` + `
 			testutils.MockSQLRowsFromCSVForCol(t, csvFilePath, true, "state"))
 
 		response, err := consoleFrontend.GetDeviceDimensions(ctx, &emptypb.Empty{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response, should.Match(&fleetconsolerpc.GetDeviceDimensionsResponse{
 			BaseDimensions: map[string]*fleetconsolerpc.LabelValues{
 				"id": {

@@ -28,7 +28,7 @@ func Test_buildListResourceRequestsQuery(t *testing.T) {
 			PageSize: 10,
 		}
 		query, err := buildListResourceRequestsQuery(ctx, &bigquery.Client{}, req, 0, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, testutils.NormalizeSQL(query.Q), should.Equal(
 			testutils.NormalizeSQL(`SELECT rr_id, resource_details, resource_request_actual_delivery_date, resource_request_target_delivery_date, fulfillment_status, material_sourcing_target_start_date, material_sourcing_actual_start_date, material_sourcing_target_delivery_date, material_sourcing_actual_delivery_date, build_target_start_date, build_actual_start_date, build_target_delivery_date, build_actual_delivery_date, qa_target_start_date, qa_actual_start_date, qa_target_delivery_date, qa_actual_delivery_date, config_target_start_date, config_actual_start_date, config_target_delivery_date, config_actual_delivery_date, material_sourcing_status, build_status, qa_status, config_status, customer, resource_group, resource_name, accepted_quantity, criticality, request_approval, resource_pm, fulfillment_channel, execution_status, resource_groups, resource_request_bug_id, resource_request_status, rr_bug_status
 FROM `+

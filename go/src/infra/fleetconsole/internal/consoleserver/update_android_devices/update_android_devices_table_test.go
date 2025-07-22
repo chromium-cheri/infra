@@ -25,7 +25,7 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 
 	t.Run("Insert new devices", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
 		mock.ExpectExec(regexp.QuoteMeta(`
@@ -40,7 +40,7 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 		`)).WithArgs("device1", "lab1", "hostgroup1", "runtarget1", "state1").WillReturnResult(sqlmock.NewResult(0, 1))
 
 		tx, err := db.BeginTx(ctx, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		mockDevices := []device{
 			{
 				id:        "device1",
@@ -51,9 +51,9 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 			},
 		}
 		err = updateAndroidDevicesTable(ctx, tx, mockDevices)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
