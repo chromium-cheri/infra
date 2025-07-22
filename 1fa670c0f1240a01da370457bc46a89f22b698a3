@@ -157,6 +157,30 @@
       },
       "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c5504b_388e3d96",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-22T02:42:32Z",
+      "side": 1,
+      "message": "Ah, I missed the other switch case. Ack.",
+      "parentUuid": "b733e19b_ec68bd28",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "1fa670c0f1240a01da370457bc46a89f22b698a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
