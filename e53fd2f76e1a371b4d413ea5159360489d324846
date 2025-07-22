@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380cc99e_f483a879",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/get_device_dimensions.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-22T08:49:13Z",
+      "side": 1,
+      "message": "Okay, Acknowledged.",
+      "parentUuid": "3912611e_4bebb12e",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d222d25a_afa090be",
@@ -123,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72d1ee5_921d9e19",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-22T08:49:13Z",
+      "side": 1,
+      "message": "Okay, interesting. Good to know next time )). LGTM.",
+      "parentUuid": "d5879600_8e918b1b",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0212401c_7c03eedb",
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "Great call! I ended up updating the code to use the query builder - PTAL again and LMK what you think.",
       "parentUuid": "0212401c_7c03eedb",
+      "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "233109a1_4e335be7",
+        "filename": "go/src/infra/fleetconsole/internal/database/devicesdb/queries.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-22T08:49:13Z",
+      "side": 1,
+      "message": "Thanks for addressing that. LGTM",
+      "parentUuid": "ab73a5f5_bb1be507",
       "revId": "e53fd2f76e1a371b4d413ea5159360489d324846",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
