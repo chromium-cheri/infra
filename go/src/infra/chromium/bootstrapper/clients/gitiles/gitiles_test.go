@@ -59,7 +59,7 @@ func TestClient(t *testing.T) {
 				client := NewClient(ctx)
 				gitilesClient, err := client.gitilesClientForHost(ctx, "fake-host")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, gitilesClient, should.Equal(mockGitilesClient))
 			})
 
@@ -147,7 +147,7 @@ func TestClient(t *testing.T) {
 				client := NewClient(ctx)
 				revision, err := client.FetchLatestRevision(ctx, "fake-host", "fake/project", "refs/heads/fake-branch")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-revision"))
 			})
 
@@ -218,7 +218,7 @@ func TestClient(t *testing.T) {
 				client := NewClient(ctx)
 				revision, err := client.FetchLatestRevisionForPath(ctx, "fake-host", "fake/project", "refs/heads/fake-branch", "fake-path")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-revision"))
 			})
 
@@ -289,7 +289,7 @@ func TestClient(t *testing.T) {
 				client := NewClient(ctx)
 				revision, err := client.GetParentRevision(ctx, "fake-host", "fake/project", "fake-revision")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-parent-revision"))
 			})
 
@@ -392,7 +392,7 @@ func TestClient(t *testing.T) {
 				client := NewClient(ctx)
 				revision, err := client.GetSubmoduleRevision(ctx, "fake-host", "fake/project", "fake-revision", "fake/submodule/path")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-submodule-revision"))
 			})
 
@@ -461,7 +461,7 @@ func TestClient(t *testing.T) {
 				client := NewClient(ctx)
 				contents, err := client.DownloadFile(ctx, "fake-host", "fake/project", "fake-revision", "fake-file")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.Equal("fake-contents"))
 			})
 

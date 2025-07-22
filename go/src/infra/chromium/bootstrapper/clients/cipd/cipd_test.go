@@ -145,7 +145,7 @@ func TestEnsure(t *testing.T) {
 				},
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resolvedPackages, should.Resemble(map[string]*ResolvedPackage{
 				"fake-subdir": {
 					Name:             "fake-package",
@@ -174,7 +174,7 @@ func TestUnmarshalEnsureJsonOut(t *testing.T) {
 
 		out, err := unmarshalEnsureJsonOut(jsonOutContents)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Resemble(&jsonOut{
 			Result: map[string][]jsonPackage{
 				"exe": {

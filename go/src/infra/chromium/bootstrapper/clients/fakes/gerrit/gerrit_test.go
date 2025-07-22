@@ -30,7 +30,7 @@ func TestFactory(t *testing.T) {
 
 			client, err := factory(ctx, "fake-host")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.NotBeNil)
 		})
 
@@ -53,7 +53,7 @@ func TestFactory(t *testing.T) {
 
 			client, err := factory(ctx, "fake-host")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.Resemble(&Client{
 				hostname: "fake-host",
 				gerrit:   host,
@@ -82,7 +82,7 @@ func TestGetChange(t *testing.T) {
 
 			changeInfo, err := client.GetChange(ctx, getChangeRequest("fake/project", 123))
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changeInfo, should.NotBeNil)
 			assert.Loosely(t, changeInfo.Project, should.Equal("fake/project"))
 			assert.Loosely(t, changeInfo.Number, should.Equal(123))
@@ -144,7 +144,7 @@ func TestGetChange(t *testing.T) {
 
 			changeInfo, err := client.GetChange(ctx, getChangeRequest("fake/project", 123))
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changeInfo, should.NotBeNil)
 			assert.Loosely(t, changeInfo.Project, should.Equal("fake/project"))
 			assert.Loosely(t, changeInfo.Number, should.Equal(123))
@@ -176,7 +176,7 @@ func TestGetChange(t *testing.T) {
 
 			changeInfo, err := client.GetChange(ctx, getChangeRequest("fake/project", 123))
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changeInfo, should.NotBeNil)
 			assert.Loosely(t, changeInfo.Project, should.Equal("fake/project"))
 			assert.Loosely(t, changeInfo.Number, should.Equal(123))
@@ -217,7 +217,7 @@ func TestIntegration(t *testing.T) {
 
 			info, err := client.GetChangeInfo(ctx, "fake-host", "fake/project", 234, 1)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.NotBeNil)
 		})
 
