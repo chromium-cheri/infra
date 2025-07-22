@@ -109,7 +109,7 @@ func TestExec(t *testing.T) {
 
 		t.Run("RunCommand works for succeeding command", func(t *ftt.Test) {
 			err := RunCommand(ctx, "test-run", "arg")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("test-run"))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{"arg"}))
 		})
@@ -122,7 +122,7 @@ func TestExec(t *testing.T) {
 
 		t.Run("RunWithStdin works", func(t *ftt.Test) {
 			err := RunWithStdin(ctx, "test input", "test-exec")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls[0].ConsumedStdin, should.Equal("test input"))
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("test-exec"))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string(nil)))
@@ -131,11 +131,11 @@ func TestExec(t *testing.T) {
 		t.Run("RunOutput works", func(t *ftt.Test) {
 			s.ReturnOutput = []string{"test output 1", "out2"}
 			out, err := RunOutput(ctx, "cmd1", "b1", "b2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Equal("test output 1"))
 
 			out, err = RunOutput(ctx, "cmd2", "c1", "c2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Equal("out2"))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cmd1"))

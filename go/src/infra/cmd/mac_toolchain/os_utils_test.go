@@ -26,7 +26,7 @@ func TestParseOSVersion(t *testing.T) {
 				"13.0.1",
 			}
 			os13OrLater, err := isMacOSVersionOrLater(ctx, "13")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, os13OrLater, should.Equal(true))
 		})
 
@@ -35,7 +35,7 @@ func TestParseOSVersion(t *testing.T) {
 				"13.0.0",
 			}
 			os13OrLater, err := isMacOSVersionOrLater(ctx, "13")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, os13OrLater, should.Equal(true))
 		})
 
@@ -44,7 +44,7 @@ func TestParseOSVersion(t *testing.T) {
 				"12.1.2",
 			}
 			os13OrLater, err := isMacOSVersionOrLater(ctx, "13")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, os13OrLater, should.Equal(false))
 		})
 

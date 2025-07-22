@@ -110,7 +110,7 @@ func TestInstallXcode(t *testing.T) {
 			callCounter := 0
 			// skip MacOS version check calls
 			callCounter++
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(13))
 			assert.Loosely(t, s.Calls[callCounter].Executable, should.Equal("cipd"))
 			assert.Loosely(t, s.Calls[callCounter].Args, should.Resemble([]string{
@@ -185,7 +185,7 @@ func TestInstallXcode(t *testing.T) {
 				"Developer mode is currently enabled.\n",
 			}
 			err := installXcode(ctx, installArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(12))
 			callCounter := 0
 			// skip MacOS version check calls
@@ -324,7 +324,7 @@ func TestInstallXcode(t *testing.T) {
 			}
 			installArgs.serviceAccountJSON = "test/service-account.json"
 			err := installXcode(ctx, installArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(13))
 			callCounter := 0
 			// skip MacOS version check calls
@@ -411,7 +411,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgsForIOS.xcodeAppPath = "testdata/Xcode-new.app"
 			installArgsForIOS.kind = iosKind
 			err := installXcode(ctx, installArgsForIOS)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(s.Calls), should.Equal(14))
 			callCounter := 0
 			// skip MacOS version check calls
@@ -509,7 +509,7 @@ func TestInstallXcode(t *testing.T) {
 			// Clean up the added runtime dir.
 			defer os.RemoveAll("testdata/Xcode-old.app/Contents/Developer/Platforms")
 			err := installXcode(ctx, installArgsForTest)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(18))
 			callCounter := 0
 			// skip MacOS version check calls
@@ -618,7 +618,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgsForTest.withRuntime = true
 			installArgsForTest.xcodeAppPath = "testdata/Xcode-with-runtime.app"
 			err := installXcode(ctx, installArgsForTest)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(14))
 			callCounter := 0
 			// skip MacOS version check calls
@@ -698,7 +698,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgsForTest.withRuntime = false
 			installArgsForTest.xcodeAppPath = "testdata/Xcode-old.app"
 			err := installXcode(ctx, installArgsForTest)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(14))
 			callCounter := 0
 			// skip MacOS version check calls
@@ -794,7 +794,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgsForIOS := installArgs
 			installArgsForIOS.kind = iosKind
 			err := installXcode(ctx, installArgsForIOS)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(16))
 		})
 
@@ -1099,7 +1099,7 @@ func TestInstallXcode(t *testing.T) {
 			installArgsForTest.xcodeAppPath = "testdata/Xcode-without-runtime.app"
 			installArgsForTest.xcodeVersion = "TESTBUILDVERSION"
 			err := installXcode(ctx, installArgsForTest)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			callCounter := 0
 			// skip MacOS version check calls
 			callCounter++
@@ -1197,7 +1197,7 @@ func TestInstallXcode(t *testing.T) {
 				"Package:       test/prefix/mac",
 			}
 			output, err := describeRef(ctx, "test/prefix/mac", "testXcodeVersion")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, output, should.NotEqual(""))
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
@@ -1228,13 +1228,13 @@ func TestInstallXcode(t *testing.T) {
 		t.Run("Xcode exists but expected version is different so it needs to be re-intalled", func(t *ftt.Test) {
 			result, err := shouldReInstallXcode(ctx, "testdata/Xcode-new.app", "testXcodeVersion")
 			assert.Loosely(t, result, should.Equal(true))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Xcode exists and expected version is the same so it doesn't need to be re-intalled", func(t *ftt.Test) {
 			result, err := shouldReInstallXcode(ctx, "testdata/Xcode-new.app", "TESTBUILDVERSION")
 			assert.Loosely(t, result, should.Equal(false))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})
@@ -1244,7 +1244,7 @@ func TestInstallXcode(t *testing.T) {
 		ctx := useMockCmd(context.Background(), &s)
 		t.Run("ref exists", func(t *ftt.Test) {
 			err := resolveRef(ctx, "test/prefix/ios_runtime", "testXcodeVersion", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"resolve", "test/prefix/ios_runtime", "-version", "testXcodeVersion",
@@ -1272,7 +1272,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			ver, err := resolveRuntimeRef(ctx, resolveRuntimeRefArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"resolve", "test/prefix/ios_runtime", "-version", "testXcodeVersion",
@@ -1287,7 +1287,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			ver, err := resolveRuntimeRef(ctx, resolveRuntimeRefArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"resolve", "test/prefix/ios_runtime", "-version", "testSimVersion",
@@ -1302,7 +1302,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			ver, err := resolveRuntimeRef(ctx, resolveRuntimeRefArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"resolve", "test/prefix/ios_runtime", "-version", "testSimVersion_testXcodeVersion",
@@ -1318,7 +1318,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			ver, err := resolveRuntimeRef(ctx, resolveRuntimeRefArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(2))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"resolve", "test/prefix/ios_runtime", "-version", "testSimVersion_testXcodeVersion",
@@ -1340,7 +1340,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			ver, err := resolveRuntimeRef(ctx, resolveRuntimeRefArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(3))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"resolve", "test/prefix/ios_runtime", "-version", "testSimVersion_testXcodeVersion",
@@ -1387,13 +1387,13 @@ func TestInstallXcode(t *testing.T) {
 		ctx := useMockCmd(context.Background(), &s)
 		t.Run("unzipXcodeArchive should unzip xocde", func(t *ftt.Test) {
 			err := os.MkdirAll("test-Xcode.app", 0700)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = os.MkdirAll("./testdata/Xcode-unarchive.app", 0700)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll("./test-Xcode.app")
 			defer os.RemoveAll("./testdata/Xcode-unarchive.app")
 			err = unzipXcodeArchive(ctx, "./testdata/xcode-archive/", "./testdata/Xcode-unarchive.app")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
 				"--expand", filepath.Join("./testdata/xcode-archive/", "xcode.xip"),
@@ -1414,7 +1414,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			err := installRuntime(ctx, runtimeInstallArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(4))
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
@@ -1448,7 +1448,7 @@ func TestInstallXcode(t *testing.T) {
 				serviceAccountJSON: "",
 			}
 			err := installRuntime(ctx, runtimeInstallArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(4))
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
 			assert.Loosely(t, s.Calls[0].Args, should.Resemble([]string{
@@ -1493,7 +1493,7 @@ func TestInstallXcode(t *testing.T) {
 				runtimeType:        "ios",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(4))
 
 			callCounter := 0
@@ -1539,7 +1539,7 @@ func TestInstallXcode(t *testing.T) {
 				runtimeType:        "ios",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(4))
 
 			callCounter := 0
@@ -1585,7 +1585,7 @@ func TestInstallXcode(t *testing.T) {
 				runtimeType:        "tvos",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(4))
 
 			callCounter := 0
@@ -1632,7 +1632,7 @@ func TestInstallXcode(t *testing.T) {
 				runtimeType:        "ios",
 			}
 			err := installRuntimeDMG(ctx, runtimeDMGInstallArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(5))
 
 			callCounter := 0
@@ -1683,7 +1683,7 @@ func TestInstallXcode(t *testing.T) {
 				"xcode-select -s prints nothing",
 			}
 			err := addRuntimeDMG(ctx, "testdata/Xcode-old.app", "random-path/runtime.dmg", IosPackageName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(7))
 
 			callCounter := 0
@@ -1753,23 +1753,23 @@ func TestInstallXcode(t *testing.T) {
 		t.Run("remove cipd files whether it exists or not", func(t *ftt.Test) {
 			srcPath := "testdata/"
 			tmpCipdPath, err := os.MkdirTemp(srcPath, "tmp")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll(tmpCipdPath)
 
 			// folder is empty but it should still succeed
 			err = removeCipdFiles(tmpCipdPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// create cipd files so they can be removed
 			dotCipdPath := filepath.Join(tmpCipdPath, ".cipd")
 			dotXcodeVersionPath := filepath.Join(tmpCipdPath, ".xcode_versions")
 			err = os.MkdirAll(dotCipdPath, 0700)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = os.MkdirAll(dotXcodeVersionPath, 0700)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = removeCipdFiles(tmpCipdPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// files should not exist after removing
 			_, err = os.Stat(dotCipdPath)
