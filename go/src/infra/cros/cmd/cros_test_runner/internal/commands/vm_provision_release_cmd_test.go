@@ -68,7 +68,7 @@ func TestVMProvisionReleaseCmd_Updates(t *testing.T) {
 		cmd := commands.NewVMProvisionReleaseCmd(exec)
 		sk := &data.HwTestStateKeeper{LeaseVMResponse: &api.LeaseVMResponse{LeaseId: "xyz", Vm: &api.VM{GceRegion: "region1"}}}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutTopology, should.BeNil)
 	})
 }

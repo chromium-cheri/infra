@@ -164,7 +164,7 @@ func TestPublishServicePublishResults(t *testing.T) {
 			Result: &longrunning.Operation_Response{Response: wantRespAnypb}},
 			nil)
 		resp, err := exec.Publish(ctx, &testapi.PublishRequest{}, mocked_client)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.NotBeNil)
 		assert.Loosely(t, proto.Equal(resp, wantResp), should.BeTrue)
 	})

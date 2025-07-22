@@ -51,7 +51,7 @@ func TestUpdateContainerImagesLocallyCmd_UpdateSK(t *testing.T) {
 			},
 		}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.ContainerImages, should.Match(cmd.Containers))
 	})
 }

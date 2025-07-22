@@ -62,7 +62,7 @@ func TestDutServiceStartCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewCrosDutExecutor(cont)
 		cmd := commands.NewDutServiceStartCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -95,7 +95,7 @@ func TestDutServiceStartCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -114,7 +114,7 @@ func TestDutServiceStartCmd_UpdateSKSuccess(t *testing.T) {
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutServerAddress, should.NotBeNil)
 	})
 }

@@ -46,7 +46,7 @@ func TestParseArgsCmd_UpdateSK(t *testing.T) {
 		cmd := commands.NewParseArgsCmd()
 		cmd.Tests = []string{"test"}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.Tests, should.Resemble(cmd.Tests))
 	})
 }
@@ -59,15 +59,15 @@ func TestParseArgsCmd_Execute(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Execute cmd
 		err = cmd.Execute(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update SK
 		err = cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check if SK data is expected
 		assert.Loosely(t, sk.Tests, should.Resemble([]string{"test1", "test2"}))

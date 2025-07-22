@@ -44,34 +44,34 @@ func TestGetExecutor_SupportedExecutorType(t *testing.T) {
 
 		executor, err = execConfig.GetExecutor(executors.InvServiceExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(commonexecutors.CtrExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(executors.CrosDutExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(executors.CrosDutVmExecutorType)
 		assert.Loosely(t, executor.GetExecutorType(), should.Equal(executors.CrosDutVmExecutorType))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(executors.CrosProvisionExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(executors.CrosTestFinderExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(executors.CacheServerExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		executor, err = execConfig.GetExecutor(executors.SshTunnelExecutorType)
 		assert.Loosely(t, executor, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

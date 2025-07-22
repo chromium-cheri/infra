@@ -10,7 +10,6 @@ import (
 
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/infra/cros/cmd/common_lib/containers"
 	"go.chromium.org/infra/cros/cmd/common_lib/tools/crostoolrunner"
@@ -30,7 +29,7 @@ func TestTestFinderServiceStartCmd_NoDeps(t *testing.T) {
 		cmd := commands.NewTestFinderServiceStartCmd(exec)
 		sk := &data.LocalTestStateKeeper{}
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -45,6 +44,6 @@ func TestTestFinderServiceStartCmd_NoUpdates(t *testing.T) {
 		cmd := commands.NewTestFinderServiceStartCmd(exec)
 		sk := &data.LocalTestStateKeeper{}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

@@ -50,7 +50,7 @@ func TestGenerateConfig_SupportedConfig(t *testing.T) {
 		sk := &data.HwTestStateKeeper{}
 		testExecConfig := NewTrv2ExecutionConfig(HwTestExecutionConfigType, cmdConfig, sk, nil)
 		err := testExecConfig.GenerateConfig(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -84,7 +84,7 @@ func TestExecute_UnsuccesfulHwTestsExecution(t *testing.T) {
 
 		// Generate configs first
 		err := testExecConfig.GenerateConfig(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Execute configs
 		err = testExecConfig.Execute(ctx)
@@ -114,7 +114,7 @@ func TestExecute_SuccesfulHwTestsExecution(t *testing.T) {
 
 		// Execute configs
 		err := testExecConfig.Execute(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
