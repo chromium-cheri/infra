@@ -165,7 +165,7 @@ func TestLeaseDevice(t *testing.T) {
 			},
 		}
 		for _, tc := range testcases {
-			query := fmt.Sprintf(`select dut_id from "Devices" where is_active=%t and dut_state='DEVICE_STATE_%s' limit 1;`, tc.isActive, tc.state)
+			query := fmt.Sprintf(`select dut_id from "Devices" where is_active=%t and device_state='DEVICE_STATE_%s' and dut_id>'' limit 1;`, tc.isActive, tc.state)
 			var dutID string
 			_ = s.ServiceClients.DBClient.Conn.QueryRow(query).Scan(&dutID)
 			rsp, err := s.LeaseDevice(ctx, &api.LeaseDeviceRequest{
@@ -176,10 +176,110 @@ func TestLeaseDevice(t *testing.T) {
 					},
 				},
 			})
-			t.Logf("rsp %v", rsp)
+			t.Logf("rsp %v; err %v", rsp, err)
 			if tc.wantError && err == nil {
 				t.Errorf("LeaseDevice(is_active:%t,state:%s) error nil, want error", tc.isActive, tc.state)
 			}
+		}
+	})
+	t.Run("Lease and release twice to test pagination and payload", func(t *testing.T) {
+		// Find an available device
+		var dutID string
+		query := `select dut_id from "Devices" where is_active=true and device_state='DEVICE_STATE_AVAILABLE' and dut_id>'' limit 1;`
+		err := s.ServiceClients.DBClient.Conn.QueryRow(query).Scan(&dutID)
+		if err != nil {
+			t.Fatalf("failed to find an available device: %v", err)
+		}
+
+		payload1 := map[string]string{"test-key-1": "test-value-1"}
+		payload2 := map[string]string{"test-key-2": "test-value-2"}
+
+		// Lease and release the device for the first time
+		leaseRsp1, err := s.LeaseDevice(ctx, &api.LeaseDeviceRequest{
+			IdempotencyKey: "3e209e17-4527-484e-ad03-058b76ad5c91",
+			HardwareDeviceReqs: &api.HardwareRequirements{
+				SchedulableLabels: map[string]*api.HardwareRequirements_LabelValues{
+					"dut_id": {Values: []string{dutID}},
+				},
+			},
+			UserPayload: payload1,
+		})
+		if err != nil {
+			t.Fatalf("LeaseDevice failed for the first time: %v", err)
+		}
+		_, err = s.ReleaseDevice(ctx, &api.ReleaseDeviceRequest{LeaseId: leaseRsp1.GetDeviceLease().GetId()})
+		if err != nil {
+			t.Fatalf("ReleaseDevice failed for the first time: %v", err)
+		}
+
+		time.Sleep(1 * time.Second)
+
+		// Lease and release the device for the second time
+		leaseRsp2, err := s.LeaseDevice(ctx, &api.LeaseDeviceRequest{
+			IdempotencyKey: "de12b045-c82d-46d4-9fb4-0018041e78cd",
+			HardwareDeviceReqs: &api.HardwareRequirements{
+				SchedulableLabels: map[string]*api.HardwareRequirements_LabelValues{
+					"dut_id": {Values: []string{dutID}},
+				},
+			},
+			UserPayload: payload2,
+		})
+		if err != nil {
+			t.Fatalf("LeaseDevice failed for the second time: %v", err)
+		}
+		_, err = s.ReleaseDevice(ctx, &api.ReleaseDeviceRequest{LeaseId: leaseRsp2.GetDeviceLease().GetId()})
+		if err != nil {
+			t.Fatalf("ReleaseDevice failed for the second time: %v", err)
+		}
+
+		// List leases with page size 1
+		listRsp1, err := s.ListDeviceLeases(ctx, &api.ListDeviceLeasesRequest{
+			Id: &api.ListDeviceLeasesRequest_DutId{
+				DutId: dutID,
+			},
+			PageSize: 1,
+		})
+		if err != nil {
+			t.Fatalf("ListDeviceLeases failed for the first page: %v", err)
+		}
+		if listRsp1 == nil || len(listRsp1.GetLeaseRecords()) != 1 {
+			t.Fatalf("ListDeviceLeases returned %d leases, want 1", len(listRsp1.GetLeaseRecords()))
+		}
+		if listRsp1.GetNextPageToken() == "" {
+			t.Fatal("ListDeviceLeases did not return a next page token for the first page")
+		}
+
+		// List leases with page token
+		listRsp2, err := s.ListDeviceLeases(ctx, &api.ListDeviceLeasesRequest{
+			Id: &api.ListDeviceLeasesRequest_DutId{
+				DutId: dutID,
+			},
+			PageSize:  1,
+			PageToken: listRsp1.GetNextPageToken(),
+		})
+		if err != nil {
+			t.Fatalf("ListDeviceLeases failed for the second page: %v", err)
+		}
+		if listRsp2 == nil || len(listRsp2.GetLeaseRecords()) != 1 {
+			t.Fatalf("ListDeviceLeases returned %d leases for the second page, want 1", len(listRsp2.GetLeaseRecords()))
+		}
+		if listRsp2.GetNextPageToken() != "" {
+			t.Fatalf("ListDeviceLeases returned a next page token for the second page, want empty. Token: %s", listRsp2.GetNextPageToken())
+		}
+
+		// Verify the lease IDs and payloads are correct and in descending order of creation
+		if listRsp1.GetLeaseRecords()[0].GetId() != leaseRsp2.GetDeviceLease().GetId() {
+			t.Errorf("First page lease ID is %s, want %s", listRsp1.GetLeaseRecords()[0].GetId(), leaseRsp2.GetDeviceLease().GetId())
+		}
+		if val, ok := listRsp1.GetLeaseRecords()[0].GetUserPayload()["test-key-2"]; !ok || val != "test-value-2" {
+			t.Errorf("First page lease payload is %v, want %v", listRsp1.GetLeaseRecords()[0].GetUserPayload(), payload2)
+		}
+
+		if listRsp2.GetLeaseRecords()[0].GetId() != leaseRsp1.GetDeviceLease().GetId() {
+			t.Errorf("Second page lease ID is %s, want %s", listRsp2.GetLeaseRecords()[0].GetId(), leaseRsp1.GetDeviceLease().GetId())
+		}
+		if val, ok := listRsp2.GetLeaseRecords()[0].GetUserPayload()["test-key-1"]; !ok || val != "test-value-1" {
+			t.Errorf("Second page lease payload is %v, want %v", listRsp2.GetLeaseRecords()[0].GetUserPayload(), payload1)
 		}
 	})
 }

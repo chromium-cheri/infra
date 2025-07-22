@@ -22,6 +22,7 @@ import (
 	lucierr "go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 
+	"go.chromium.org/infra/device_manager/internal/database"
 	"go.chromium.org/infra/device_manager/internal/external"
 	"go.chromium.org/infra/device_manager/internal/model"
 	"go.chromium.org/infra/libs/fleet/device"
@@ -277,6 +278,61 @@ func allDevicesHaveErrors(resps []*api.LeaseDeviceResponse) bool {
 		}
 	}
 	return true
+}
+
+// ListDeviceLeases lists device leases based on the request.
+func ListDeviceLeases(ctx context.Context, db *sql.DB, r *api.ListDeviceLeasesRequest) (*api.ListDeviceLeasesResponse, error) {
+	var (
+		idType model.DeviceIDType
+		id     string
+	)
+	if r.GetDeviceId() != "" {
+		idType = model.IDTypeHostname
+		id = r.GetDeviceId()
+	} else {
+		idType = model.IDTypeDutID
+		id = r.GetDutId()
+	}
+
+	records, nextPageToken, err := model.ListLeases(ctx, db, database.PageToken(r.GetPageToken()), int(r.GetPageSize()), "", idType, id)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "ListDeviceLeases: failed to list device lease records: %s", err)
+	}
+
+	var leaseRecords []*api.DeviceLeaseRecord
+	for _, record := range records {
+		userPayload := make(map[string]string)
+		if record.UserPayload != nil {
+			var p map[string]interface{}
+			if err := json.Unmarshal(record.UserPayload, &p); err != nil {
+				logging.Warningf(ctx, "ListDeviceLeases: failed to unmarshal user payload for lease %q: %s", record.ID, err)
+			} else {
+				for k, v := range p {
+					userPayload[k] = fmt.Sprintf("%v", v)
+				}
+			}
+		}
+
+		leaseRecords = append(leaseRecords, &api.DeviceLeaseRecord{
+			Id:       record.ID,
+			DutId:    record.DutID,
+			DeviceId: record.DeviceID,
+			DeviceAddress: &api.DeviceAddress{
+				Host: record.DeviceAddress,
+			},
+			DeviceType:      stringToDeviceType(ctx, record.DeviceType),
+			LeasedTime:      timestamppb.New(record.LeasedTime),
+			ReleasedTime:    timestamppb.New(record.ReleasedTime),
+			ExpirationTime:  timestamppb.New(record.ExpirationTime),
+			LastUpdatedTime: timestamppb.New(record.LastUpdatedTime),
+			UserPayload:     userPayload,
+		})
+	}
+
+	return &api.ListDeviceLeasesResponse{
+		LeaseRecords:  leaseRecords,
+		NextPageToken: string(nextPageToken),
+	}, nil
 }
 
 // ExtendLease attempts to extend the lease on a device.

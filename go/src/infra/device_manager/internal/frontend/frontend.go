@@ -190,6 +190,15 @@ func (s *Server) ExtendLease(ctx context.Context, r *api.ExtendLeaseRequest) (*a
 	return controller.ExtendLease(ctx, s.ServiceClients.DBClient.Conn, r)
 }
 
+// ListDeviceLeases takes a ListDeviceLeasesRequest and returns a list of corresponding device leases.
+func (s *Server) ListDeviceLeases(ctx context.Context, r *api.ListDeviceLeasesRequest) (*api.ListDeviceLeasesResponse, error) {
+	logging.Debugf(ctx, "ListDeviceLeases: received request %v", r)
+	if r.GetDeviceId() == "" && r.GetDutId() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "ListDeviceLeases: no device id or dut id provided")
+	}
+	return controller.ListDeviceLeases(ctx, s.ServiceClients.DBClient.Conn, r)
+}
+
 // GetDevice takes a GetDeviceRequest and returns a corresponding device.
 func (s *Server) GetDevice(ctx context.Context, r *api.GetDeviceRequest) (*api.Device, error) {
 	logging.Debugf(ctx, "GetDevice: received GetDeviceRequest %v", r)
