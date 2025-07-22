@@ -26,15 +26,15 @@ func TestGetLastScannedTime(t *testing.T) {
 				LastScanned: lastScannedTime,
 			}
 			err := datastore.Put(ctx, e)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := GetLastScannedTime(ctx)
 			assert.That(t, res.LastScanned, should.Match(e.LastScanned))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Clean up test
 			err = datastore.Delete(ctx, e)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("No metadata entity exists in datastore", func(t *ftt.Test) {
 			_, err := GetLastScannedTime(ctx)
@@ -52,25 +52,25 @@ func TestSaveLastScannedTime(t *testing.T) {
 		t.Run("Save new metadata entity", func(t *ftt.Test) {
 			lastScannedTime := time.Date(2020, 01, 01, 12, 34, 56, 0, time.UTC)
 			err := SaveLastScannedTime(ctx, lastScannedTime)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := GetLastScannedTime(ctx)
 			assert.That(t, res.LastScanned, should.Match(lastScannedTime))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Update metadata entity", func(t *ftt.Test) {
 			oldScannedTime := time.Date(2020, 01, 01, 12, 34, 56, 0, time.UTC)
 			res, err := GetLastScannedTime(ctx)
 			assert.That(t, res.LastScanned, should.Match(oldScannedTime))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			newScannedTime := time.Date(2020, 01, 01, 01, 00, 00, 0, time.UTC)
 			err = SaveLastScannedTime(ctx, newScannedTime)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err = GetLastScannedTime(ctx)
 			assert.That(t, res.LastScanned, should.Match(newScannedTime))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

@@ -94,7 +94,7 @@ func TestAddRecord(t *testing.T) {
 		t.Run("Add multiple device manual repair records to datastore", func(t *ftt.Test) {
 			records := []*invlibs.DeviceManualRepairRecord{record1, record2}
 			res, err := AddDeviceManualRepairRecords(ctx, records)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(2))
 
 			// Put and Get order should be the same as the order in which the records
@@ -124,14 +124,14 @@ func TestAddRecord(t *testing.T) {
 		t.Run("Add existing record to datastore", func(t *ftt.Test) {
 			req := []*invlibs.DeviceManualRepairRecord{record3}
 			res, err := AddDeviceManualRepairRecords(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(1))
 			assert.Loosely(t, res[0].Err, should.BeNil)
 
 			// Verify adding existing record.
 			req = []*invlibs.DeviceManualRepairRecord{record3, record4}
 			res, err = AddDeviceManualRepairRecords(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, res, should.HaveLength(2))
 			assert.Loosely(t, res[0].Err, should.NotBeNil)
@@ -155,7 +155,7 @@ func TestAddRecord(t *testing.T) {
 		t.Run("Add record without hostname to datastore", func(t *ftt.Test) {
 			req := []*invlibs.DeviceManualRepairRecord{record5}
 			res, err := AddDeviceManualRepairRecords(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(1))
 			assert.Loosely(t, res[0].Err, should.NotBeNil)
 			assert.Loosely(t, res[0].Err.Error(), should.ContainSubstring("Hostname cannot be empty"))
@@ -175,7 +175,7 @@ func TestGetRecord(t *testing.T) {
 		t.Run("Get non-existent device manual repair record from datastore", func(t *ftt.Test) {
 			records := []*invlibs.DeviceManualRepairRecord{record1}
 			res, err := AddDeviceManualRepairRecords(ctx, records)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(1))
 
 			res = GetDeviceManualRepairRecords(ctx, ids1)
@@ -214,7 +214,7 @@ func TestGetRecordByPropertyName(t *testing.T) {
 			// Query should return record1, record2, record3
 			res, err := GetRepairRecordByPropertyName(ctx, map[string]string{"hostname": "chromeos-getByProp-aa"}, -1, 0, []string{})
 			assert.Loosely(t, res, should.HaveLength(3))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			for _, r := range res {
 				assert.Loosely(t, r.Err, should.BeNil)
 				assert.Loosely(t, r.Entity.Hostname, should.Equal("chromeos-getByProp-aa"))
@@ -229,7 +229,7 @@ func TestGetRecordByPropertyName(t *testing.T) {
 			// Query should return record1
 			res, err := GetRepairRecordByPropertyName(ctx, map[string]string{"hostname": "chromeos-getByProp-aa"}, 1, 0, []string{})
 			assert.Loosely(t, res, should.HaveLength(1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			r := res[0]
 			assert.Loosely(t, r.Err, should.BeNil)
 			assert.Loosely(t, r.Entity.Hostname, should.Equal("chromeos-getByProp-aa"))
@@ -243,7 +243,7 @@ func TestGetRecordByPropertyName(t *testing.T) {
 			// Query should return record1, record2
 			res, err := GetRepairRecordByPropertyName(ctx, map[string]string{"asset_tag": "getByProp-111"}, -1, 0, []string{})
 			assert.Loosely(t, res, should.HaveLength(2))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			for _, r := range res {
 				assert.Loosely(t, r.Err, should.BeNil)
 				assert.Loosely(t, r.Entity.Hostname, should.Equal("chromeos-getByProp-aa"))
@@ -258,7 +258,7 @@ func TestGetRecordByPropertyName(t *testing.T) {
 			// Query should return record2
 			res, err := GetRepairRecordByPropertyName(ctx, map[string]string{"repair_state": "STATE_COMPLETED"}, -1, 0, []string{})
 			assert.Loosely(t, res, should.HaveLength(1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res[0].Err, should.BeNil)
 			assert.Loosely(t, res[0].Entity.Hostname, should.Equal("chromeos-getByProp-aa"))
 			assert.Loosely(t, res[0].Record.GetHostname(), should.Equal("chromeos-getByProp-aa"))
@@ -275,7 +275,7 @@ func TestGetRecordByPropertyName(t *testing.T) {
 					"asset_tag": "getByProp-111",
 				}, -1, 0, []string{})
 			assert.Loosely(t, res, should.HaveLength(2))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			for _, r := range res {
 				assert.Loosely(t, r.Err, should.BeNil)
 				assert.Loosely(t, r.Entity.Hostname, should.Equal("chromeos-getByProp-aa"))
@@ -294,7 +294,7 @@ func TestGetRecordByPropertyName(t *testing.T) {
 					"asset_tag": "getByProp-111",
 				}, -1, 1, []string{})
 			assert.Loosely(t, res, should.HaveLength(1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res[0].Err, should.BeNil)
 			assert.Loosely(t, res[0].Entity.Hostname, should.Equal("chromeos-getByProp-aa"))
 			assert.Loosely(t, res[0].Record.GetHostname(), should.Equal("chromeos-getByProp-aa"))
@@ -324,7 +324,7 @@ func TestUpdateRecord(t *testing.T) {
 			rec1ID, _ := GenerateRepairRecordID(record1.Hostname, record1.AssetTag, ptypes.TimestampString(record1.CreatedTime))
 			req := []*invlibs.DeviceManualRepairRecord{record1}
 			res, err := AddDeviceManualRepairRecords(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, res, should.HaveLength(1))
 			assert.Loosely(t, res[0].Err, should.BeNil)
@@ -340,7 +340,7 @@ func TestUpdateRecord(t *testing.T) {
 			// Update and check
 			reqUpdate := map[string]*invlibs.DeviceManualRepairRecord{rec1ID: record1Update}
 			res, err = UpdateDeviceManualRepairRecords(ctx, reqUpdate)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(1))
 			assert.Loosely(t, res[0].Err, should.BeNil)
 
@@ -356,7 +356,7 @@ func TestUpdateRecord(t *testing.T) {
 			rec2ID, _ := GenerateRepairRecordID(record2.Hostname, record2.AssetTag, ptypes.TimestampString(record2.CreatedTime))
 			reqUpdate := map[string]*invlibs.DeviceManualRepairRecord{rec2ID: record2}
 			res, err := UpdateDeviceManualRepairRecords(ctx, reqUpdate)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(1))
 			assert.Loosely(t, res[0].Err, should.NotBeNil)
 			assert.Loosely(t, res[0].Err.Error(), should.ContainSubstring("datastore: no such entity"))
@@ -370,7 +370,7 @@ func TestUpdateRecord(t *testing.T) {
 			rec4ID, _ := GenerateRepairRecordID(record4.Hostname, record4.AssetTag, ptypes.TimestampString(record4.CreatedTime))
 			req := []*invlibs.DeviceManualRepairRecord{record3, record4}
 			res, err := AddDeviceManualRepairRecords(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, res, should.HaveLength(2))
 			assert.Loosely(t, res[0].Err, should.BeNil)
@@ -381,7 +381,7 @@ func TestUpdateRecord(t *testing.T) {
 				rec4ID: record4,
 			}
 			res, err = UpdateDeviceManualRepairRecords(ctx, reqUpdate)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(2))
 			assert.Loosely(t, res[0].Err, should.BeNil)
 			assert.Loosely(t, res[1].Err, should.BeNil)
@@ -403,7 +403,7 @@ func TestUpdateRecord(t *testing.T) {
 			rec5ID, _ := GenerateRepairRecordID(record5.Hostname, record5.AssetTag, ptypes.TimestampString(record5.CreatedTime))
 			reqUpdate := map[string]*invlibs.DeviceManualRepairRecord{rec5ID: record5}
 			res, err := UpdateDeviceManualRepairRecords(ctx, reqUpdate)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.HaveLength(1))
 
 			// Error should occur when trying to get old entity from datastore
@@ -439,7 +439,7 @@ func TestManualRepairIndexes(t *testing.T) {
 			var entities []*DeviceManualRepairRecordEntity
 			err := datastore.GetAll(ctx, q, &entities)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(3))
 		})
 		t.Run("Query by updated_time", func(t *ftt.Test) {
@@ -449,14 +449,14 @@ func TestManualRepairIndexes(t *testing.T) {
 			rec4ID, _ := GenerateRepairRecordID(rec4Update.Hostname, rec4Update.AssetTag, ptypes.TimestampString(rec4Update.CreatedTime))
 			reqUpdate := map[string]*invlibs.DeviceManualRepairRecord{rec4ID: rec4Update}
 			_, err := UpdateDeviceManualRepairRecords(ctx, reqUpdate)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			q := datastore.NewQuery(DeviceManualRepairRecordEntityKind).
 				Gte("updated_time", time.Unix(500, 0).UTC())
 
 			var entities []*DeviceManualRepairRecordEntity
 			err = datastore.GetAll(ctx, q, &entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entities, should.HaveLength(1))
 			assert.Loosely(t, entities[0].ID, should.Equal(rec4ID))
 		})
