@@ -66,7 +66,7 @@ func TestGTestJsonConversions(t *testing.T) {
 
 		results := &GTestJsonResults{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, results.TestSuites, should.Resemble([]*GTestJsonTestSuites{
 			{
 				TestSuite: []*GTestJsonTestSuite{
@@ -114,7 +114,7 @@ func TestGTestJsonConversions(t *testing.T) {
 			r := &GTestJsonResults{}
 			buf := &bytes.Buffer{}
 			tr, err := r.convertTestResult(ctx, buf, "testId", result)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return tr
 		}
 
@@ -205,7 +205,7 @@ func TestGTestJsonConversions(t *testing.T) {
 			}
 
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{

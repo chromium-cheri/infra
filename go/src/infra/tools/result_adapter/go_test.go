@@ -36,19 +36,19 @@ func TestEnsureArgsValid(t *testing.T) {
 	ftt.Run(`does not alter correct command`, t, func(t *ftt.Test) {
 		args := strings.Split("go test -json infra/tools/result_adapter", " ")
 		validArgs, err := r.ensureArgsValid(args)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, validArgs, should.Match(args))
 	})
 	ftt.Run(`adds -json flag`, t, func(t *ftt.Test) {
 		args := strings.Split("go test infra/tools/result_adapter", " ")
 		validArgs, err := r.ensureArgsValid(args)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, validArgs, should.Match(strings.Split("go test -json infra/tools/result_adapter", " ")))
 	})
 	ftt.Run(`passes plausible command through as is`, t, func(t *ftt.Test) {
 		args := strings.Split("GOROOT/src/run.bash -json", " ")
 		plausibleArgs, err := r.ensureArgsValid(args)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, plausibleArgs, should.Match(args))
 	})
 	ftt.Run(`reports unlikely command`, t, func(t *ftt.Test) {
@@ -79,7 +79,7 @@ func TestGenerateTestResults(t *testing.T) {
 			{"Time":"2021-06-17T15:59:10.541301-07:00","Action":"output","Package":"go.chromium.org/infra/tools/result_adapter","Output":"ok  \tinfra/tools/result_adapter\t0.143s\n"}
 			{"Time":"2021-06-17T15:59:10.541324-07:00","Action":"pass","Package":"go.chromium.org/infra/tools/result_adapter","Elapsed":0.143}`),
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(2))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id:  "go.chromium.org/infra/tools/result_adapter"
@@ -189,7 +189,7 @@ func TestGenerateTestResults(t *testing.T) {
 {"Time":"2023-04-03T12:44:58.73966-04:00","Action":"output","Package":"example/pkg","Output":"ok  \texample/pkg\t0.228s\n"}
 {"Time":"2023-04-03T12:44:58.739667-04:00","Action":"pass","Package":"example/pkg","Elapsed":0.228}`),
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(4))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id: "example/pkg"
@@ -273,7 +273,7 @@ func TestGenerateTestResults(t *testing.T) {
 
 	ftt.Run("test JSON build errors", t, func(t *ftt.Test) {
 		trs, err := r.generateTestResults(context.Background(), []byte(goTestJSONBuildError))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(7))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id: "test/a"
@@ -424,7 +424,7 @@ func TestGenerateTestResults(t *testing.T) {
 	})
 	ftt.Run("test JSON build errors (Go 1.23 and older)", t, func(t *ftt.Test) {
 		trs, err := r.generateTestResults(context.Background(), []byte(goTestJSONBuildErrorGo123))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(7))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id: "test/a"
@@ -576,7 +576,7 @@ func TestGenerateTestResults(t *testing.T) {
 
 	ftt.Run("test JSON build warnings", t, func(t *ftt.Test) {
 		trs, err := r.generateTestResults(context.Background(), []byte(goTestJSONBuildWarning))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(2))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id: "test"
@@ -617,7 +617,7 @@ func TestGenerateTestResults(t *testing.T) {
 	})
 	ftt.Run("test JSON build warnings (Go 1.23 and older)", t, func(t *ftt.Test) {
 		trs, err := r.generateTestResults(context.Background(), []byte(goTestJSONBuildWarningGo123))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(1))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id: "test"
@@ -647,7 +647,7 @@ func TestGenerateTestResults(t *testing.T) {
 			[]byte(`{"Time":"2021-06-17T16:11:01.086366-07:00","Action":"output","Package":"go.chromium.org/luci/resultdb/internal/permissions","Output":"?   \tgo.chromium.org/luci/resultdb/internal/permissions\t[no test files]\n"}
 			{"Time":"2021-06-17T16:11:01.086381-07:00","Action":"skip","Package":"go.chromium.org/luci/resultdb/internal/permissions","Elapsed":0}`),
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, trs, should.HaveLength(1))
 		assert.That(t, trs[0], should.Match(mustParseTestResult(
 			`test_id: "go.chromium.org/luci/resultdb/internal/permissions"

@@ -107,7 +107,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 
 		results := &TestRunnerResult{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, results.Autotest.TestCases, should.Match(tc))
 	})
 
@@ -117,7 +117,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 		t.Run("test passes", func(t *ftt.Test) {
 
 			testResults, err := results.ToProtos(ctx, "", artBaseDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -211,7 +211,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 				TestCases: testCases,
 			}}
 			testResults, err := results.ToProtos(ctx, "./test_data/skylab_test_runner/test_metadata.json", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -379,7 +379,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 			testResults, err := results.ToProtos(ctx, "", "")
 
 			// Checks if the test result conversion succeeded and size limitation was set properly.
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, testResults, should.HaveLength(1))
 			assert.Loosely(t, len(testResults[0].SummaryHtml), should.BeLessThanOrEqual(maxSummaryHtmlBytes))
 			assert.Loosely(t, len(testResults[0].FailureReason.PrimaryErrorMessage), should.BeLessThanOrEqual(maxErrorMessageBytes))
@@ -402,7 +402,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 			results.ConvertFromJSON(strings.NewReader(str))
 			testResults, err := results.ToProtos(ctx, "", "")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, testResults, should.HaveLength(1))
 			assert.Loosely(t, testResults[0].Status, should.Match(pb.TestStatus_SKIP))
 			assert.Loosely(t, testResults[0].Expected, should.Match(true))
@@ -433,7 +433,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 
 			gotTestResults, err := results.ToProtos(ctx, "", artBaseDir)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gotTestResults, should.HaveLength(1))
 			assert.Loosely(t, gotTestResults[0].GetArtifacts(), should.Match(wantArtifacts))
 		})
@@ -453,7 +453,7 @@ func TestSkylabTestRunnerConversions(t *testing.T) {
 
 			gotTestResults, err := results.ToProtos(ctx, "", "invalid_dir")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gotTestResults, should.HaveLength(1))
 			assert.Loosely(t, gotTestResults[0].GetArtifacts(), should.BeEmpty)
 		})

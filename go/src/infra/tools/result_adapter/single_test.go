@@ -30,7 +30,7 @@ func TestSingleConversions(t *testing.T) {
 
 		results := &SingleResult{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, results.Failures, should.Resemble([]string{"Failed to run content_shell."}))
 		assert.Loosely(t, results.Valid, should.BeTrue)
 	})
@@ -43,7 +43,7 @@ func TestSingleConversions(t *testing.T) {
 			}
 
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := &sinkpb.TestResult{
 				TestId: "",
@@ -63,7 +63,7 @@ func TestSingleConversions(t *testing.T) {
 			}
 
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := &sinkpb.TestResult{
 				TestId: "",
@@ -90,7 +90,7 @@ func TestSingleConversions(t *testing.T) {
 			}
 
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := &sinkpb.TestResult{
 				TestId: "",
