@@ -30,7 +30,7 @@ func TestCreateActionWithClock(t *testing.T) {
 		action, err := k.CreateAction(ctx, &kartepb.CreateActionRequest{
 			Action: &kartepb.Action{},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, action.Name[0:10], should.Match("zzzzUzzzzz"))
 		action.Name = ""
 		assert.Loosely(t, action, should.Match(&kartepb.Action{
