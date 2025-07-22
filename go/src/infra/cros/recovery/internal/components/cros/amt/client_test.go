@@ -9,10 +9,15 @@ package amt
 
 import (
 	"context"
+	"errors"
+	"os/exec"
 	"strconv"
 	"testing"
 
-	"go.chromium.org/luci/common/testing/citest"
+	"github.com/golang/mock/gomock"
+
+	"go.chromium.org/infra/cros/recovery/internal/components"
+	"go.chromium.org/infra/cros/recovery/internal/components/mocks"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
 )
@@ -52,6 +57,8 @@ func TestNewAmtClient(t *testing.T) {
 			t.Parallel()
 			amt := NewAMTClient(ctx, "192.168.231.123", "admin", "P@ssword123", tt.useTLSValue)
 			assert.That(t, amt.uri(), should.Equal(tt.expectedURI))
+			// Ensure that the PingExecutor is valid.
+			assert.Loosely(t, amt.cmd, should.HaveType[*components.DefaultCMDExecutor])
 		})
 	}
 }
@@ -85,13 +92,29 @@ func TestParseURI(t *testing.T) {
 
 }
 
-func TestPing(t *testing.T) {
-	citest.LocalOnlyBecause(t, "b/415142638")
-	ctx := context.Background()
-	// Success case.
-	amt := NewAMTClient(ctx, "127.0.0.1", "admin", "P@ssword123", false)
-	assert.NoErr(t, amt.Ping(1))
-	// 192.0.2.0/24 is TEST-NET-1.
-	amt = NewAMTClient(ctx, "192.0.2.1", "admin", "P@ssword123", false)
-	assert.That(t, amt.Ping(1), should.ErrLike("failed to ping AMT"))
+func TestPingSuccess(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	cmdExec := mocks.NewMockCMDExecutor(ctrl)
+	cmdExec.EXPECT().Create("ping", "127.0.0.1", "-c", "1", "-W", "1").Return(&exec.Cmd{})
+
+	cmdExec.EXPECT().Run(gomock.Any()).Times(1).Return(nil)
+
+	amt := AMTClient{hostname: "127.0.0.1", username: "admin", password: "P@ssword123", useTLS: false, nc: 0, cmd: cmdExec}
+	amt.Ping(1)
+}
+
+func TestPingFailure(t *testing.T) {
+	ctrl := gomock.NewController(t)
+	defer ctrl.Finish()
+
+	cmdExec := mocks.NewMockCMDExecutor(ctrl)
+	cmdExec.EXPECT().Create("ping", "127.0.0.1", "-c", "1", "-W", "1").Return(&exec.Cmd{})
+
+	expectedErr := errors.New("failed to ping AMT")
+	cmdExec.EXPECT().Run(gomock.Any()).Times(1).Return(expectedErr)
+
+	amt := AMTClient{hostname: "127.0.0.1", username: "admin", password: "P@ssword123", useTLS: false, nc: 0, cmd: cmdExec}
+	amt.Ping(1)
 }
