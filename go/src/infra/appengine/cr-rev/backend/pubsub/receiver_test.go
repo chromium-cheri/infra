@@ -65,7 +65,7 @@ func TestPubsubSubscribe(t *testing.T) {
 		mProcess := &mockProcessMessage{}
 
 		err := Subscribe(ctx, mReceiver, mProcess.processPubsubMessage)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, psmo.acked, should.BeZero)
 		assert.Loosely(t, psmo.nacked, should.BeZero)
 	})
@@ -83,7 +83,7 @@ func TestPubsubSubscribe(t *testing.T) {
 		mProcess := &mockProcessMessage{}
 
 		err := Subscribe(ctx, mReceiver, mProcess.processPubsubMessage)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, psmo.acked, should.BeZero)
 		assert.Loosely(t, psmo.nacked, should.Equal(1))
 	})
@@ -116,7 +116,7 @@ func TestPubsubSubscribe(t *testing.T) {
 		mProcess := &mockProcessMessage{}
 
 		err := Subscribe(ctx, mReceiver, mProcess.processPubsubMessage)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, psmo.acked, should.Equal(1))
 		assert.Loosely(t, psmo.nacked, should.BeZero)
 		assert.Loosely(t, mProcess.calls, should.Equal(1))

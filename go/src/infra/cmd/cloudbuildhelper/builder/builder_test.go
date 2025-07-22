@@ -38,14 +38,14 @@ func TestBuilder(t *testing.T) {
 
 	ftt.Run("With temp dir", t, func(t *ftt.Test) {
 		srcDir, err := filepath.Abs("testdata")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		tmpDir, err := os.MkdirTemp("", "builder_test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Cleanup(func() { os.RemoveAll(tmpDir) })
 
 		b, err := New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer b.Close()
 
 		put := func(path, body string) {
@@ -58,7 +58,7 @@ func TestBuilder(t *testing.T) {
 			manifestPath := filepath.Join(tmpDir, "manifest.yaml")
 			assert.Loosely(t, os.WriteFile(manifestPath, []byte(manifestBody), 0600), should.BeNil)
 			loaded, err := manifest.Load(manifestPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, loaded.Finalize(), should.BeNil)
 			return b.Build(ctx, loaded)
 		}
@@ -71,7 +71,7 @@ func TestBuilder(t *testing.T) {
 				"name": "test",
 				"contextdir": "ctx"
 			}`)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out.Files(), should.HaveLength(2))
 
 			assert.Loosely(t, b.Close(), should.BeNil)
@@ -109,7 +109,7 @@ func TestBuilder(t *testing.T) {
 					}
 				]
 			}`, filepath.Join(srcDir, "src", "testpkg")))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			names := make([]string, out.Len())
 			byName := make(map[string]fileset.File, out.Len())
@@ -122,9 +122,9 @@ func TestBuilder(t *testing.T) {
 			}))
 
 			r, err := byName["f1"].Body()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			blob, err := io.ReadAll(r)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(blob), should.Equal("overridden"))
 		})
 
@@ -132,16 +132,16 @@ func TestBuilder(t *testing.T) {
 			// To test .gitignore handling, create a gitignored file manually, since
 			// we can't check it in.
 			err := os.WriteFile(filepath.FromSlash("testdata/src/testpkg/helloworld/static/ignored"), nil, 0600)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			buildBundle := func(manifestPath string) ([]string, map[string]*fileset.File) {
 				m, err := manifest.Load(manifestPath)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				m.ContextDir = tmpDir
 				assert.Loosely(t, m.Finalize(), should.BeNil)
 
 				out, err := b.Build(ctx, m)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				files := make([]string, 0, out.Len())
 				byName := make(map[string]*fileset.File, out.Len())
@@ -188,7 +188,7 @@ func TestBuilder(t *testing.T) {
 				}))
 
 				desc, err := byName[".cloudbuildhelper.json"].ReadAll()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(desc), should.Equal(fmt.Sprintf(`{
   "format_version": "%s",
   "go_gae_bundles": [
@@ -234,7 +234,7 @@ func TestBuilder(t *testing.T) {
 				}))
 
 				desc, err := byName[".cloudbuildhelper.json"].ReadAll()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(desc), should.Equal(fmt.Sprintf(`{
   "format_version": "%s",
   "go_gae_bundles": [
@@ -245,7 +245,7 @@ func TestBuilder(t *testing.T) {
 }`, bundledesc.FormatVersion)))
 
 				appYaml, err := byName["_gomod/helloworld/fake-app.yaml"].ReadAll()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(appYaml), should.Equal(`entrypoint: |
     cd helloworld && main -auth-service-host ${AUTH_SERVICE_HOST}
 handlers:
@@ -270,7 +270,7 @@ runtime: go111
 `))
 
 				goMod, err := byName["_gomod/go.mod"].ReadAll()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(goMod), should.Equal(`module testpkg
 
 go 1.21

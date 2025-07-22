@@ -61,7 +61,7 @@ func TestServer(t *testing.T) {
 			resp, err := s.Redirect(ctx, &RedirectRequest{
 				Query: "/1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expected := &RedirectResponse{
 				GitHash:     "0000000000000000000000000000000000000001",
 				Host:        "chromium",
@@ -105,7 +105,7 @@ func TestServer(t *testing.T) {
 				Repository:     "chromium/src",
 				PositionRef:    "svn://svn.chromium.org/chrome",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expected := &NumberingResponse{
 				GitHash:        "0000000000000000000000000000000000000001",
 				PositionNumber: 1,
@@ -121,7 +121,7 @@ func TestServer(t *testing.T) {
 				Repository:     "foo",
 				PositionRef:    "refs/heads/main",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expected := &NumberingResponse{
 				GitHash:        "0000000000000000000000000000000000000003",
 				PositionNumber: 3,
@@ -151,7 +151,7 @@ func TestServer(t *testing.T) {
 			resp, err := s.Commit(ctx, &CommitRequest{
 				GitHash: "0000000000000000000000000000000000000001",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expected := &CommitResponse{
 				GitHash:        "0000000000000000000000000000000000000001",
 				PositionNumber: 1,

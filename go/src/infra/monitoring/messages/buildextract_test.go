@@ -53,7 +53,7 @@ Cr-Commit-Position: refs/heads/main@{#500363}`
 			}
 
 			branch, pos, err := c.CommitPosition()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, branch, should.Match("refs/heads/main"))
 			assert.Loosely(t, pos, should.Match(500363))
 		})

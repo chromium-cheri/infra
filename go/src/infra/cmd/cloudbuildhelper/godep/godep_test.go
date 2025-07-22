@@ -114,7 +114,7 @@ indirect/dep1/pkg1
 		deps := prepTestDeps()
 
 		saved, err := deps.Save()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, string(saved.GoMod), should.Equal(string(expectedSavedDeps.GoMod)))
 		assert.Loosely(t, string(saved.ModulesTxt), should.Equal(string(expectedSavedDeps.ModulesTxt)))
@@ -125,7 +125,7 @@ indirect/dep1/pkg1
 		assert.Loosely(t, deps.Load(expectedSavedDeps), should.BeNil)
 
 		saved, err := deps.Save()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, string(saved.GoMod), should.Equal(string(expectedSavedDeps.GoMod)))
 		assert.Loosely(t, string(saved.ModulesTxt), should.Equal(string(expectedSavedDeps.ModulesTxt)))

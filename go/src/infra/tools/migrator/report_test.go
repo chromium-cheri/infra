@@ -80,7 +80,7 @@ func TestReport(t *testing.T) {
 					"checkout", "proj-foo", "config.file", "SOME_TAG", "This is a problem.",
 					"true", "meta:value", "meta:other_value", "other_meta:1",
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, report.ReportID, should.Resemble(ReportID{"checkout", "proj-foo", "config.file"}))
 				assert.Loosely(t, report.Tag, should.Match("SOME_TAG"))
 				assert.Loosely(t, report.Problem, should.Match("This is a problem."))
@@ -137,7 +137,7 @@ func TestReport(t *testing.T) {
 					assert.Loosely(t, err, should.ErrLike("Actionable field"))
 
 					_, err = NewReportFromCSVRow([]string{"checkout", "proj-foo", "", "TAG", "", "true"})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 
 				t.Run(`bad metadata`, func(t *ftt.Test) {
@@ -145,7 +145,7 @@ func TestReport(t *testing.T) {
 					assert.Loosely(t, err, should.ErrLike("Malformed metadata"))
 
 					_, err = NewReportFromCSVRow([]string{"checkout", "proj-foo", "", "TAG", "", "true", "ok:value"})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 		})

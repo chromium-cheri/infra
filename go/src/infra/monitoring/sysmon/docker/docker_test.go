@@ -63,7 +63,7 @@ func TestMetrics(t *testing.T) {
 	ftt.Run("Test All Metrics", t, func(t *ftt.Test) {
 		err := updateContainerMetrics(c, container, containerInfo,
 			containerStatsJSON)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, statusMetric.Get(c, "container_name", "hostname123"), should.Equal("running"))
 		assert.Loosely(t, uptimeMetric.Get(c, "container_name"), should.Equal(10.))

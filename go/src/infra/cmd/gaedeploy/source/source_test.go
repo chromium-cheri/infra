@@ -24,7 +24,7 @@ func TestSource(t *testing.T) {
 	ftt.Run("gs://...", t, func(t *ftt.Test) {
 		t.Run("Works", func(t *ftt.Test) {
 			src, err := New("gs://stuff", strings.Repeat("a", 64))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, src, should.Resemble(&gsSource{path: "gs://stuff", sha256: bytes.Repeat([]byte{170}, 32)}))
 			assert.Loosely(t, src.SHA256(), should.Resemble(bytes.Repeat([]byte{170}, 32)))
 		})
@@ -51,18 +51,18 @@ func TestSource(t *testing.T) {
 
 		t.Run("Present", func(t *ftt.Test) {
 			f, err := os.CreateTemp("", "gaedeploy_test")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.Remove(f.Name())
 
 			_, err = f.Write([]byte("boo"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, f.Close(), should.BeNil)
 
 			expected := sha256.New()
 			expected.Write([]byte("boo"))
 
 			fs, err := New(f.Name(), "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, fs, should.Resemble(&fileSource{
 				path:   f.Name(),
 				sha256: expected.Sum(nil),
@@ -70,9 +70,9 @@ func TestSource(t *testing.T) {
 			assert.Loosely(t, fs.SHA256(), should.Resemble(expected.Sum(nil)))
 
 			rc, err := fs.Open(context.Background(), "unused")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			blob, err := io.ReadAll(rc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, blob, should.Resemble([]byte("boo")))
 			assert.Loosely(t, rc.Close(), should.BeNil)
 		})

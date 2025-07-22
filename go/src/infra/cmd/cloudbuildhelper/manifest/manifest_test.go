@@ -31,7 +31,7 @@ func TestManifest(t *testing.T) {
 
 	ftt.Run("Minimal", t, func(t *ftt.Test) {
 		m, err := load("name: zzz\ncontextdir: ../../../blarg/", "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m, should.Resemble(&Manifest{
 			Name:        "zzz",
 			ManifestDir: filepath.FromSlash("root/1/2/3/4"),
@@ -58,7 +58,7 @@ func TestManifest(t *testing.T) {
 
 	ftt.Run("Deriving contextdir from dockerfile", t, func(t *ftt.Test) {
 		m, err := load("name: zzz\ndockerfile: ../../../blarg/Dockerfile", "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m, should.Resemble(&Manifest{
 			Name:        "zzz",
 			ManifestDir: filepath.FromSlash("root/1/2/3/4"),
@@ -71,7 +71,7 @@ func TestManifest(t *testing.T) {
 
 	ftt.Run("Resolving imagepins", t, func(t *ftt.Test) {
 		m, err := load("name: zzz\ncontextdir: .\nimagepins: ../../../blarg/pins.yaml", "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m, should.Resemble(&Manifest{
 			Name:        "zzz",
 			ManifestDir: filepath.FromSlash("root/1/2/3/4"),
@@ -100,7 +100,7 @@ func TestManifest(t *testing.T) {
 		m, err := load(`{"name": "zzz", "contextdir": "ctx", "build": [
 				{"copy": "${manifestdir}/../../../blarg/zzz"}
 			]}`, "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Build, should.HaveLength(1))
 		assert.Loosely(t, m.Build[0].Dest, should.Equal(filepath.FromSlash("root/1/2/3/4/ctx/zzz")))
 		assert.Loosely(t, m.Build[0].Concrete(), should.Resemble(&CopyBuildStep{
@@ -112,7 +112,7 @@ func TestManifest(t *testing.T) {
 		m, err := load(`{"name": "zzz", "contextdir": "ctx", "build": [
 				{"go_binary": "go.pkg/some/tool"}
 			]}`, "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Build, should.HaveLength(1))
 		assert.Loosely(t, m.Build[0].Dest, should.Equal(filepath.FromSlash("root/1/2/3/4/ctx/tool")))
 		assert.Loosely(t, m.Build[0].Cwd, should.Equal(filepath.FromSlash("root/1/2/3/4/ctx")))
@@ -125,7 +125,7 @@ func TestManifest(t *testing.T) {
 		m, err := load(`{"name": "zzz", "contextdir": "ctx", "build": [
 				{"run": ["a", "b"]}
 			]}`, "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Build, should.HaveLength(1))
 		assert.Loosely(t, m.Build[0].Cwd, should.Equal(filepath.FromSlash("root/1/2/3/4/ctx")))
 		assert.Loosely(t, m.Build[0].Concrete(), should.Resemble(&RunBuildStep{
@@ -137,7 +137,7 @@ func TestManifest(t *testing.T) {
 		m, err := load(`{"name": "zzz", "contextdir": "ctx", "inputsdir": "in", "build": [
 				{"go_gae_bundle": "${inputsdir}/pkg", "dest": "${contextdir}/pkg"}
 			]}`, "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Build, should.HaveLength(1))
 		assert.Loosely(t, m.Build[0].Concrete(), should.Resemble(&GoGAEBundleBuildStep{
 			GoGAEBundle: filepath.FromSlash("root/1/2/3/4/in/pkg"),
@@ -161,7 +161,7 @@ func TestManifest(t *testing.T) {
 				"storage": "gs://bucket/path"
 			}
 		}}`, "root/1/2/3/4")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Infra, should.Resemble(map[string]Infra{
 			"infra1": {
 				Storage: "gs://bucket",
@@ -229,12 +229,12 @@ func TestExtends(t *testing.T) {
 
 	ftt.Run("With temp dir", t, func(t *ftt.Test) {
 		dir, err := os.MkdirTemp("", "cloudbuildhelper")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Cleanup(func() { os.RemoveAll(dir) })
 
 		write := func(path string, m Manifest) {
 			blob, err := yaml.Marshal(&m)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			p := filepath.Join(dir, filepath.FromSlash(path))
 			assert.Loosely(t, os.MkdirAll(filepath.Dir(p), 0777), should.BeNil)
 			assert.Loosely(t, os.WriteFile(p, blob, 0666), should.BeNil)
@@ -242,7 +242,7 @@ func TestExtends(t *testing.T) {
 
 		abs := func(path string) string {
 			p, err := filepath.Abs(filepath.Join(dir, filepath.FromSlash(path)))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return p
 		}
 
@@ -321,7 +321,7 @@ func TestExtends(t *testing.T) {
 			})
 
 			m, err := Load(filepath.Join(dir, "deeper", "leaf.yaml"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Finalize(), should.BeNil)
 
 			// We'll deal with them separately below.
@@ -404,19 +404,19 @@ func TestRenderPath(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		out, err := renderPath("var", "${a}", map[string]string{"a": "zzz"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Equal("zzz"))
 
 		out, err = renderPath("var", "${a}/", map[string]string{"a": "zzz"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Equal("zzz"))
 
 		out, err = renderPath("var", "${a}/.", map[string]string{"a": "zzz"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Equal("zzz"))
 
 		out, err = renderPath("var", "${a}/b/c", map[string]string{"a": "zzz"})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Equal(filepath.FromSlash("zzz/b/c")))
 	})
 

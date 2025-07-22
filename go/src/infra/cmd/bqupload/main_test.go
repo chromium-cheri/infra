@@ -73,19 +73,19 @@ func TestReadInput(t *testing.T) {
 
 	ftt.Run("Empty", t, func(t *ftt.Test) {
 		vals, err := doReadInput("", false, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.HaveLength(0))
 	})
 
 	ftt.Run("Whitespace only", t, func(t *ftt.Test) {
 		vals, err := doReadInput("\n  \n\n  \n  ", false, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.HaveLength(0))
 	})
 
 	ftt.Run("One line", t, func(t *ftt.Test) {
 		vals, err := doReadInput(`{"k": "v"}`, false, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k": "v"}`),
 		}))
@@ -99,7 +99,7 @@ func TestReadInput(t *testing.T) {
 			{"k": "v3"}
 
 		`, false, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k": "v1"}`),
 			value(t, "seed:1", `{"k": "v2"}`),
@@ -123,7 +123,7 @@ func TestReadInput(t *testing.T) {
 			{"k": "v2"},
 			{"k": "v2"}
 		]`, true, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k": "v1"}`),
 			value(t, "seed:1", `{"k": "v2"}`),
@@ -137,7 +137,7 @@ func TestReadInput(t *testing.T) {
 			{"k1": "v2"},
 			{"k1": "v2", "k4":"v5"}
 		]`, true, `{"k1": "v3", "k3": "v4"}`)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k1": "v3", "k3": "v4"}`),
 			value(t, "seed:1", `{"k1": "v3", "k3": "v4"}`),
@@ -151,7 +151,7 @@ func TestReadInput(t *testing.T) {
 			{"k1": "v2"}
 			{"k1": "v2", "k4":"v5"}
 		`, false, `{"k1": "v3", "k3": "v4"}`)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k1": "v3", "k3": "v4"}`),
 			value(t, "seed:1", `{"k1": "v3", "k3": "v4"}`),
@@ -163,7 +163,7 @@ func TestReadInput(t *testing.T) {
 		// Note: this breaks bufio.Scanner with "token too long" error.
 		huge := fmt.Sprintf(`{"k": %q}`, strings.Repeat("x", 100000))
 		vals, err := doReadInput(huge, false, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.Resemble([]savedValue{
 			value(t, "seed:0", huge),
 		}))
@@ -171,7 +171,7 @@ func TestReadInput(t *testing.T) {
 
 	ftt.Run("Large number", t, func(t *ftt.Test) {
 		vals, err := doReadInput(`{"k": 8771020063101878816}`, false, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k": 8771020063101878816}`),
 		}))
@@ -181,7 +181,7 @@ func TestReadInput(t *testing.T) {
 		out, err := doReadInput(`[
 			{"k": 8771020063101878816}
 		]`, true, "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, out, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k": 8771020063101878816}`),
 		}))
@@ -190,7 +190,7 @@ func TestReadInput(t *testing.T) {
 	ftt.Run("Large number in extra columns", t, func(t *ftt.Test) {
 		vals, err := doReadInput(`{"k1": 8771020063101878816, "k2": 8726173464556272737}`,
 			false, `{"k1": 8726180848108507009}`)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, vals, should.Resemble([]savedValue{
 			value(t, "seed:0", `{"k1": 8726180848108507009, "k2": 8726173464556272737}`),
 		}))
@@ -238,7 +238,7 @@ func TestDoInsert(t *testing.T) {
 		}
 		var ins fakeInserter
 		err := doInsert(ctx, io.Discard, &opts, &ins, rows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, ins.calls, shouldMatchUnsorted([][]*tableRow{rows}))
 	})
 
@@ -254,7 +254,7 @@ func TestDoInsert(t *testing.T) {
 		}
 		var ins fakeInserter
 		err := doInsert(ctx, io.Discard, &opts, &ins, rows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, ins.calls, shouldMatchUnsorted([][]*tableRow{
 			rows[0:3],
 			rows[3:6],

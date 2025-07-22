@@ -23,7 +23,7 @@ func TestMetadata(t *testing.T) {
 
 	ftt.Run("modifyMetadata Works", t, func(t *ftt.Test) {
 		tmp, err := os.MkdirTemp("", "gaedeploy_test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmp)
 
 		// Creates new file.
@@ -33,7 +33,7 @@ func TestMetadata(t *testing.T) {
 			m.Created = ts
 			m.Touched = ts
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Reads the existing file, writes back modifications.
 		err = modifyMetadata(ctx, tmp, func(m *cacheMetadata) {
@@ -41,11 +41,11 @@ func TestMetadata(t *testing.T) {
 			assert.Loosely(t, m.Touched.Equal(ts), should.BeTrue)
 			m.Touched = ts.Add(10 * time.Second)
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Verify it is updated.
 		m, err := readMetadata(ctx, tmp)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Created.Equal(ts), should.BeTrue)
 		assert.Loosely(t, m.Touched.Equal(ts.Add(10*time.Second)), should.BeTrue)
 	})

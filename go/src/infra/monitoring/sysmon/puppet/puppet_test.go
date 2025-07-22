@@ -41,7 +41,7 @@ func TestMetrics(t *testing.T) {
 
 	ftt.Run("Puppet last_run_summary.yaml metrics", t, func(t *ftt.Test) {
 		file, err := os.CreateTemp("", "sysmon-puppet-test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		defer file.Close()
 		defer os.Remove(file.Name())
@@ -141,7 +141,7 @@ func TestMetrics(t *testing.T) {
     failed: 0
     failed_to_restart: 0
     out_of_sync: 4`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file.Sync(), should.BeNil)
 			assert.Loosely(t, updateLastRunStats(c, file.Name()), should.BeNil)
 			assert.Loosely(t, failure.Get(c), should.BeTrue)
@@ -152,7 +152,7 @@ func TestMetrics(t *testing.T) {
     failure: 0
     success: 2
     total: 2`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file.Sync(), should.BeNil)
 			assert.Loosely(t, updateLastRunStats(c, file.Name()), should.BeNil)
 			assert.Loosely(t, failure.Get(c), should.BeFalse)
@@ -167,7 +167,7 @@ func TestMetrics(t *testing.T) {
     failure: 0
     success: 1
     total: 1`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file.Sync(), should.BeNil)
 			assert.Loosely(t, updateLastRunStats(c, file.Name()), should.BeNil)
 			assert.Loosely(t, failure.Get(c), should.BeTrue)
@@ -175,7 +175,7 @@ func TestMetrics(t *testing.T) {
 
 		t.Run("metrics with completely failed run", func(t *ftt.Test) {
 			_, err := file.Write([]byte(`---`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, file.Sync(), should.BeNil)
 			assert.Loosely(t, updateLastRunStats(c, file.Name()), should.BeNil)
 			assert.Loosely(t, failure.Get(c), should.BeTrue)
@@ -191,11 +191,11 @@ func TestMetrics(t *testing.T) {
 
 		t.Run("with a present file", func(t *ftt.Test) {
 			file, err := os.CreateTemp("", "sysmon-puppet-test")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("with environment=canary", func(t *ftt.Test) {
 				_, err := file.Write([]byte("foo=bar\nenvironment=canary\nblah=blah\n"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, file.Sync(), should.BeNil)
 				assert.Loosely(t, updateIsCanary(c, file.Name()), should.BeNil)
 				assert.Loosely(t, isCanary.Get(c), should.BeTrue)
@@ -211,7 +211,7 @@ func TestMetrics(t *testing.T) {
 
 		t.Run("with a present file", func(t *ftt.Test) {
 			file, err := os.CreateTemp("", "sysmon-puppet-test")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("containing a valid number", func(t *ftt.Test) {
 				file.Write([]byte("42"))
@@ -250,19 +250,19 @@ func TestMetrics(t *testing.T) {
 
 		t.Run("with valid and invalid cert contents", func(t *ftt.Test) {
 			dir, err := os.MkdirTemp("", "test_cert_expiry")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll(dir)
 			fqdnHost, _ := os.Hostname()
 
 			t.Run("with invalid certificate, parsing err", func(t *ftt.Test) {
 				testCertInvalid := filepath.Join(dir, fqdnHost+".pem")
 				f, err := os.Create(testCertInvalid)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				_, err = f.WriteString("invalid cert contents")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				err = f.Sync()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, updateCertExpiry(c, dir), should.ErrLike("error parsing certificate"))
 				assert.Loosely(t, certExpiry.Get(c), should.BeZero)
@@ -271,12 +271,12 @@ func TestMetrics(t *testing.T) {
 			t.Run("with valid certificate", func(t *ftt.Test) {
 				testCert := filepath.Join(dir, fqdnHost+".pem")
 				f, err := os.Create(testCert)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				_, err = f.WriteString(validCert)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				err = f.Sync()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, updateCertExpiry(c, dir), should.BeNil)
 				// Clock time 2015-08-21, certificate notAfter 2023-02-23

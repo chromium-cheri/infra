@@ -59,7 +59,7 @@ func TestPubsubProcessor(t *testing.T) {
 		// We don't expect any gitiles calls, therefore we are not
 		// setting gitiles fake to return anything.
 		err := processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("non update events", t, func(t *ftt.Test) {
@@ -72,7 +72,7 @@ func TestPubsubProcessor(t *testing.T) {
 		// We don't expect any gitiles calls, therefore we are not
 		// setting gitiles fake to return anything.
 		err := processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("valid events", t, func(t *ftt.Test) {
@@ -117,7 +117,7 @@ func TestPubsubProcessor(t *testing.T) {
 		c.SetRepository("bar", nil, commits)
 		ctx := gitiles.SetClient(ctx, c)
 		err := processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		datastoreCommits := []*models.Commit{}
 		q := datastore.NewQuery("Commit").Eq("Repository", "bar")
@@ -174,7 +174,7 @@ func TestPubsubProcessor(t *testing.T) {
 		c.SetRepository("custom-refs", nil, commits)
 		ctx := gitiles.SetClient(ctx, c)
 		err := processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		datastoreCommits := []*models.Commit{}
 		q := datastore.NewQuery("Commit").Eq("Repository", "custom-refs")
@@ -212,7 +212,7 @@ func TestPubsubProcessor(t *testing.T) {
 			},
 		}
 		err := processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		datastoreCommits := []*models.Commit{}
 		q := datastore.NewQuery("Commit").Eq("Repository", "createref")
@@ -224,7 +224,7 @@ func TestPubsubProcessor(t *testing.T) {
 
 		// Re-run indexing, we expect only one call to gitiles
 		err = processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		datastoreCommits = []*models.Commit{}
 		datastore.GetAll(ctx, q, &datastoreCommits)
@@ -262,7 +262,7 @@ func TestPubsubProcessor(t *testing.T) {
 		c.SetRepository("deleted_branch", nil, commits)
 		ctx := gitiles.SetClient(ctx, c)
 		err := processor(ctx, m)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		datastoreCommits := []*models.Commit{}
 		q := datastore.NewQuery("Commit").Eq("Repository", "deleted_branch")

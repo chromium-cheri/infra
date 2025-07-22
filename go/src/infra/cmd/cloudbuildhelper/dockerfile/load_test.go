@@ -19,7 +19,7 @@ func TestLoadAndResolve(t *testing.T) {
 
 	ftt.Run("With temp dir", t, func(t *ftt.Test) {
 		tmpDir, err := os.MkdirTemp("", "builder_test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Cleanup(func() { os.RemoveAll(tmpDir) })
 
 		put := func(path, body string) string {
@@ -44,7 +44,7 @@ FROM ubuntu:xenial
   digest: sha256:456
 `),
 			)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal(`
 FROM ubuntu@sha256:123 AS builder # blah
 FROM scratch
@@ -61,7 +61,7 @@ FROM ubuntu@sha256:456
 `),
 				"",
 			)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(body), should.Equal(`
 FROM ubuntu@sha256:123 AS builder # blah
 FROM scratch

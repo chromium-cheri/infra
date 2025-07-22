@@ -181,7 +181,7 @@ func TestLuciEXEMain(t *testing.T) {
 				[]bb.FakeGetBuildResponse{{Build: compBuild}})
 			err := luciEXEMain(ctx, input, userArgs, sender)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_FAILURE))
 			assert.Loosely(t, input.SummaryMarkdown, should.Match("Compile failure"))
 
@@ -208,7 +208,7 @@ func TestLuciEXEMain(t *testing.T) {
 
 			err := luciEXEMain(ctx, input, userArgs, sender)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, input.GetOutput(), should.Resemble(&buildbucket_pb.Build_Output{
 				Properties:    expectedSubBuildOutputProps,
 				GitilesCommit: genericGitilesCommit,
@@ -241,7 +241,7 @@ func TestLuciEXEMain(t *testing.T) {
 			cancel()
 			err := <-errC
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_CANCELED))
 		})
 
@@ -265,7 +265,7 @@ func TestLuciEXEMain(t *testing.T) {
 				[]bb.FakeGetBuildResponse{{Build: compBuild}})
 			err := luciEXEMain(ctx, input, userArgs, sender)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_SUCCESS))
 			assert.Loosely(t, input.GetOutput(), should.Resemble(&buildbucket_pb.Build_Output{
 				Properties:    expectedSubBuildOutputProps,
@@ -291,7 +291,7 @@ func TestLuciEXEMain(t *testing.T) {
 				[]bb.FakeGetBuildResponse{{Build: compBuild}})
 			err := luciEXEMain(ctx, input, userArgs, sender)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_FAILURE))
 		})
 
@@ -313,7 +313,7 @@ func TestLuciEXEMain(t *testing.T) {
 				[]bb.FakeGetBuildResponse{{Build: compBuild}})
 			err := luciEXEMain(ctx, input, userArgs, sender)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_SUCCESS))
 
 			assert.Loosely(t, input.GetOutput(), should.Resemble(&buildbucket_pb.Build_Output{
@@ -351,7 +351,7 @@ func TestLuciEXEMain(t *testing.T) {
 				compBuilds)
 			userArgs := []string{"-compilator-id", "12345"}
 			err := luciEXEMain(ctx, input, userArgs, sender)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			expectedSteps := getSteps([]stepNameStatusTags{
 				{
 					stepName: "lookup GN args",
@@ -470,7 +470,7 @@ func TestLuciEXEMain(t *testing.T) {
 			t.Run("with end-step-tag", func(t *ftt.Test) {
 				userArgs := []string{"-compilator-id", "12345", "-end-step-tag", fakeTagName}
 				err := luciEXEMain(ctx, input, userArgs, sender)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_SUCCESS))
 				expectedSteps := getSteps([]stepNameStatusTags{
 					{
@@ -514,7 +514,7 @@ func TestLuciEXEMain(t *testing.T) {
 			t.Run("with start-step-tag", func(t *ftt.Test) {
 				userArgs := []string{"-compilator-id", "12345", "-start-step-tag", fakeTagName}
 				err := luciEXEMain(ctx, input, userArgs, sender)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_SUCCESS))
 				expectedSteps := getSteps([]stepNameStatusTags{
 					{
@@ -553,7 +553,7 @@ func TestLuciEXEMain(t *testing.T) {
 			t.Run("with both start-step-tag and end-step-tag", func(t *ftt.Test) {
 				userArgs := []string{"-compilator-id", "12345", "-start-step-tag", fakeTagName, "-end-step-tag", "other_fake_tag_name"}
 				err := luciEXEMain(ctx, input, userArgs, sender)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_SUCCESS))
 				expectedSteps := getSteps([]stepNameStatusTags{
 					{
@@ -584,7 +584,7 @@ func TestLuciEXEMain(t *testing.T) {
 			t.Run("with neither start-step-tag nor end-step-tag", func(t *ftt.Test) {
 				userArgs := []string{"-compilator-id", "12345"}
 				err := luciEXEMain(ctx, input, userArgs, sender)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_SUCCESS))
 				expectedSteps := getSteps([]stepNameStatusTags{
 					{
@@ -702,7 +702,7 @@ func TestLuciEXEMain(t *testing.T) {
 						bb.FakeBuildsContextKey,
 						compBuilds)
 					err := luciEXEMain(ctx, input, userArgs, sender)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					expectedSteps := getSteps([]stepNameStatusTags{
 						{
 							stepName: "report builders",
@@ -757,7 +757,7 @@ func TestLuciEXEMain(t *testing.T) {
 						bb.FakeBuildsContextKey,
 						compBuilds)
 					err := luciEXEMain(ctx, input, userArgs, sender)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					expectedSteps := getSteps([]stepNameStatusTags{
 						{
 							stepName: "report builders",

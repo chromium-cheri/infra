@@ -79,7 +79,7 @@ func TestGitilesImporter(t *testing.T) {
 
 			client.SetRepository("bar", map[string]string{}, []*git.Commit{})
 			err := importer.Run(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Datastore should not have lock anymore, and last run should be set
 			datastore.Get(ctx, doc)
@@ -96,7 +96,7 @@ func TestGitilesImporter(t *testing.T) {
 			commits := []*git.Commit{}
 			client.SetRepository("bar", refs, commits)
 			err := importer.Run(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Datastore should not have lock anymore, and last run should be set
 			datastore.Get(ctx, doc)
 			assert.Loosely(t, doc.FullScanLeaseStartTime, should.Match(time.Time{}))
@@ -123,7 +123,7 @@ Cr-Commit-Position: refs/heads/main@{#1}`,
 			}
 			client.SetRepository("bar", refs, commits)
 			err := importer.Run(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			datastore.Get(ctx, doc)
 			assert.Loosely(t, doc.FullScanLeaseStartTime, should.Match(time.Time{}))
@@ -151,7 +151,7 @@ Cr-Commit-Position: refs/heads/main@{#1}`,
 			}
 			client.SetRepository("bar", refs, commits)
 			err := importer.Run(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			datastore.Get(ctx, doc)
 			assert.Loosely(t, doc.FullScanLeaseStartTime, should.Match(time.Time{}))
@@ -177,7 +177,7 @@ Cr-Commit-Position: refs/heads/main@{#1}`,
 			}
 			client.SetRepository("bar", refs, commits)
 			err := importer.Run(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			datastore.Get(ctx, doc)
 			assert.Loosely(t, doc.FullScanLeaseStartTime, should.Match(time.Time{}))
@@ -204,7 +204,7 @@ Cr-Commit-Position: refs/heads/main@{#1}`,
 			}
 			client.SetRepository("bar", refs, commits)
 			err := importer.Run(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			datastore.Get(ctx, doc)
 			assert.Loosely(t, doc.FullScanLeaseStartTime, should.Match(time.Time{}))

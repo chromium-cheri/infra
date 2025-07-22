@@ -42,7 +42,7 @@ func TestCook(t *testing.T) {
 
 		t.Run("updateEnv", func(t *ftt.Test) {
 			tdir, err := os.MkdirTemp("", "kitchen-test-")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll(tdir)
 
 			cook.TempDir = tdir
@@ -85,18 +85,18 @@ func TestCook(t *testing.T) {
 				DefaultAccountID: "recipe_acc",
 			}
 			la, err := fakeAuth.Start(c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer fakeAuth.Stop(c)
 			c = lucictx.SetLocalAuth(c, la)
 
 			// Setup tempdir.
 			tdir, err := os.MkdirTemp("", "kitchen-test-")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer os.RemoveAll(tdir)
 
 			// OS X has symlinks in its TempDir return values by default.
 			tdir, err = filepath.EvalSymlinks(tdir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Prepare paths
 			recipeRepoDir := filepath.Join(tdir, "recipe_repo")
@@ -111,7 +111,7 @@ func TestCook(t *testing.T) {
 
 				// Kitchen works relative to its cwd
 				cwd, err := os.Getwd()
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, os.Chdir(tdir), should.BeNil)
 				defer os.Chdir(cwd)
 
@@ -131,10 +131,10 @@ func TestCook(t *testing.T) {
 				mockedRecipeResultPath := filepath.Join(tdir, "expected_result.json")
 				m := jsonpb.Marshaler{}
 				f, err := os.Create(mockedRecipeResultPath)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				defer f.Close()
 				err = m.Marshal(f, mockRecipeResult)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Prepare arguments
 				recipeInputPath := filepath.Join(tdir, "recipe_input.json")
@@ -184,7 +184,7 @@ func TestCook(t *testing.T) {
 
 				// Cook.
 				err = cook.Flags.Parse(args)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				result, outputExitCode := cook.run(ctx, nil, env)
 
 				// Log results
@@ -200,14 +200,14 @@ func TestCook(t *testing.T) {
 
 				// Check recipes.py input.
 				recipeInputFile, err := os.ReadFile(recipeInputPath)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				type recipeInput struct {
 					Args       []string
 					Properties map[string]any
 				}
 				var actualRecipeInput recipeInput
 				err = json.Unmarshal(recipeInputFile, &actualRecipeInput)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				expectedInputProperties := map[string]any{
 					"bot_id":      "bot",
 					"path_config": "generic",

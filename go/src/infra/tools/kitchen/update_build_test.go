@@ -383,7 +383,7 @@ func TestReadBuildSecrets(t *testing.T) {
 
 		t.Run("empty", func(t *ftt.Test) {
 			secrets, err := readBuildSecrets(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, secrets, should.Resemble(&buildbucketpb.BuildSecrets{}))
 		})
 
@@ -391,12 +391,12 @@ func TestReadBuildSecrets(t *testing.T) {
 			secretBytes, err := proto.Marshal(&buildbucketpb.BuildSecrets{
 				BuildToken: "build token",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx = lucictx.SetSwarming(ctx, &lucictx.Swarming{SecretBytes: secretBytes})
 
 			secrets, err := readBuildSecrets(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(secrets.BuildToken), should.Equal("build token"))
 		})
 	})
@@ -408,7 +408,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 	parse := func(propJSON string) (*buildbucketpb.GitilesCommit, error) {
 		propStruct := &structpb.Struct{}
 		err := jsonpb.UnmarshalString(propJSON, propStruct)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		return outputCommitFromLegacyProperties(propStruct)
 	}
@@ -416,7 +416,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 	ftt.Run("TestOutputCommitFromLegacyProperties", t, func(t *ftt.Test) {
 		t.Run("no properties", func(t *ftt.Test) {
 			actual, err := parse(`{}`)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.BeNil)
 		})
 
@@ -435,7 +435,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 				},
 				"got_revision": "e57f4e87022d765b45e741e478a8351d9789bc37"
 			}`)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(&buildbucketpb.GitilesCommit{
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
@@ -459,7 +459,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 				},
 				"got_revision": "e57f4e87022d765b45e741e478a8351d9789bc37"
 			}`)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(&buildbucketpb.GitilesCommit{
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
@@ -484,7 +484,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 				},
 				"got_revision": "e57f4e87022d765b45e741e478a8351d9789bc37"
 			}`)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(&buildbucketpb.GitilesCommit{
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
@@ -507,7 +507,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 				},
 				"got_revision": "refs/heads/master"
 			}`)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(&buildbucketpb.GitilesCommit{
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
@@ -531,7 +531,7 @@ func TestOutputCommitFromLegacyProperties(t *testing.T) {
 				"got_revision_cp": "refs/heads/master@{#673406}"
 			}`)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Resemble(&buildbucketpb.GitilesCommit{
 				Host:     "chromium.googlesource.com",
 				Project:  "chromium/src",
