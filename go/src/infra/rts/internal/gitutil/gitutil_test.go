@@ -30,13 +30,13 @@ func TestGit(t *testing.T) {
 
 	ftt.Run(`Git`, t, func(t *ftt.Test) {
 		tmpd, err := os.MkdirTemp("", "filegraph_git")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmpd)
 
 		git := func(context string) func(args ...string) string {
 			return func(args ...string) string {
 				out, err := Exec(context)(args...)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				return out
 			}
 		}
@@ -45,7 +45,7 @@ func TestGit(t *testing.T) {
 
 		fooPath := filepath.Join(tmpd, "foo")
 		err = os.WriteFile(fooPath, []byte("hello"), 0777)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Run in fooBar context.
 		git(fooPath)("add", fooPath)
@@ -55,7 +55,7 @@ func TestGit(t *testing.T) {
 		assert.Loosely(t, out, should.ContainSubstring("working tree clean"))
 
 		repoDir, err := EnsureSameRepo(tmpd, fooPath)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, repoDir, should.Equal(tmpd))
 	})
 }

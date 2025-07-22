@@ -30,7 +30,7 @@ func TestEvalStrategy(t *testing.T) {
 
 		applyChanges := func(changes []fileChange) {
 			err := s.Graph.apply(changes, 100)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		applyChanges([]fileChange{
@@ -126,7 +126,7 @@ func TestEvalStrategy(t *testing.T) {
 				TestVariantAffectedness: make([]rts.Affectedness, 2),
 			}
 			err := s.SelectEval(ctx, in, out)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out.TestVariantAffectedness[0].Distance, should.AlmostEqual(
 				-math.Log(0.5), 0.00000000000001,
 			))

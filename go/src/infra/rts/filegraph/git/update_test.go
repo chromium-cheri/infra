@@ -22,7 +22,7 @@ func TestApply(t *testing.T) {
 
 		applyChanges := func(changes []fileChange) {
 			err := g.apply(changes, 100)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		t.Run(`Empty change`, func(t *ftt.Test) {

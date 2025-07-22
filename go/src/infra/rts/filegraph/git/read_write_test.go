@@ -24,13 +24,13 @@ func TestReadWrite(t *testing.T) {
 			buf := &bytes.Buffer{}
 			w := writer{w: buf}
 			err := w.writeGraph(g)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			r := reader{r: bufio.NewReader(buf)}
 			g2 := &Graph{}
 			g2.ensureInitialized()
 			err = r.readGraph(g2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			g2.root.visit(func(n *node) bool {
 				n.copyEdgesOnAppend = false

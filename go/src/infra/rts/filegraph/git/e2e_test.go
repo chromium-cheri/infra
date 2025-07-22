@@ -103,7 +103,7 @@ func TestE2E(t *testing.T) {
 		// Build the graph from scratch.
 		g := &Graph{}
 		err := g.Update(ctx, repoDir, "refs/remotes/origin/main", UpdateOptions{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Ensure each file in the repo is also present in the graph.
 		gitListFiles(ctx, t, repoDir, "origin/main", func(file string) {
@@ -117,7 +117,7 @@ func TestE2E(t *testing.T) {
 func gitListFiles(ctx context.Context, t *ftt.Test, dir, ref string, callback func(file string)) {
 	cmd := exec.CommandContext(ctx, "git", "-C", dir, "ls-files", ref)
 	stdout, err := cmd.StdoutPipe()
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, cmd.Start(), should.BeNil)
 
 	scan := bufio.NewScanner(stdout)

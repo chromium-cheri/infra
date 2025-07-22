@@ -26,7 +26,7 @@ func TestWrite(t *testing.T) {
 
 		test := func(g *Graph, expected ...string) {
 			err := w.writeGraph(g)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			actual := strings.Split(strings.TrimSuffix(buf.String(), "\n"), "\n")
 			assert.Loosely(t, actual, should.Resemble(expected))
 		}

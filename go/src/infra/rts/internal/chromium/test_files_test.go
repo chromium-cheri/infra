@@ -41,7 +41,7 @@ func TestTestFileSet(t *testing.T) {
 			remaining = remaining[1:]
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Read protos.
 		var actual []*TestFile

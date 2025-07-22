@@ -25,7 +25,7 @@ func TestLogReader(t *testing.T) {
 				commits = append(commits, c)
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return commits
 		}
 
