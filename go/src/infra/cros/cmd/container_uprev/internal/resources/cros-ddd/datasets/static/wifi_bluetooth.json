@@ -1232,6 +1232,12 @@
                                     },
                                     {
                                         "name": "Common:Not_Raptorlake_Refresh_Cpu"
+                                    },
+                                    {
+                                        "name": "Common:Not_Raptorlake_U_Cpu"
+                                    },
+                                    {
+                                        "name": "Common:Not_Alderlake_U_Cpu"
                                     }
                                 ]
                             }
@@ -1248,6 +1254,9 @@
                     },
                     {
                         "name": "Common:Raptorlake_Refresh_Cpu"
+                    },
+                    {
+                        "name": "Common:Alderlake_Raptorlake_U_Cpu"
                     }
                 ]
             },
@@ -2600,8 +2609,13 @@
                             },
                             {
                                 "property": "cpu_field",
-                                "match": "avl:(5597|5758|5759|5897|5898|5920|5963)",
+                                "match": "avl:(5597|5758|5759|5897|5898|5920|5963|6504|6505)",
                                 "replace": "Raptor Lake Refresh"
+                            },
+                            {
+                                "property": "cpu_field",
+                                "match": "avl:(5411|5339|5558|5316|5317|5566|5337|5338|5375|5565|5318|5319|5336|4507|5396|4848|5575|4795|4283|5408|5394|4308|4485|4052|4482|4852|4980|5398|4670|6815|4794|4506|4594|4422|5403|4935|4608|5399|4741|4479|4505|5397|5402|5400|4462|4483|4853|5395|6404|5576|5404|4285|4709|4797)",
+                                "replace": "Alderlake-U/P/Raptorlake-U/P"
                             }
                         ]
                     }
