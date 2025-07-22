@@ -33,6 +33,24 @@
       "message": "i think we need check if servod started or not. also why do we do it in defer and not after servod started?",
       "revId": "1f20623329b6378c254c8f42c09f09ba9aeef8bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a920c1e_f4a33faa",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-22T23:43:43Z",
+      "side": 1,
+      "message": "If the servod already running, we will not start servod but we still want to mark the in use file. Using defer is the most economic way to do it.",
+      "parentUuid": "b166fee7_99311d01",
+      "revId": "1f20623329b6378c254c8f42c09f09ba9aeef8bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
