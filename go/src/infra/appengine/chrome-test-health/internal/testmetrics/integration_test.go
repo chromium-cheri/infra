@@ -88,7 +88,7 @@ func TestIntegrationTest(t *testing.T) {
 
 		// Check the rolled up tables
 		err := checkForDuplicateRows(ctx, bqClient)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("fetch", t, func(t *ftt.Test) {
@@ -123,7 +123,7 @@ func TestIntegrationTest(t *testing.T) {
 			},
 		)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Check the test_id rollup is correct
 		testSummary := getTestIdFromResponse(resp, defaultTestId)
@@ -178,11 +178,11 @@ func TestIntegrationTest(t *testing.T) {
 				PageSize: 10,
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary := getTestIdFromResponse(testResp, defaultTestId)
 		metric, err := getMetric(testSummary.Metrics[testPartition], api.MetricType_TOTAL_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Each test is 1 second, 5 tests on this day should be 5 total runtime
 		assert.Loosely(t, metric, should.Equal(5))
 
@@ -198,11 +198,11 @@ func TestIntegrationTest(t *testing.T) {
 				PageSize: 10,
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary = getTestIdFromResponse(testResp, defaultTestId)
 		metric, err = getMetric(testSummary.Metrics[testPartition], api.MetricType_TOTAL_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Each test is 1 second, only 2 tests on this day use
 		// "different_builder" should be 2 total runtime
 		assert.Loosely(t, metric, should.Equal(2))
@@ -219,10 +219,10 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{"/"},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_TOTAL_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Each test is 1 second, 5 tests on this day should be 5 total runtime
 		assert.Loosely(t, metric, should.Equal(5))
 
@@ -238,10 +238,10 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:    "different_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_TOTAL_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Each test is 1 second, only 2 tests on this day use
 		// "different_builder" should be 2 total runtime
 		assert.Loosely(t, metric, should.Equal(2))
@@ -301,15 +301,15 @@ func TestIntegrationTest(t *testing.T) {
 				PageSize: 10,
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary := getTestIdFromResponse(testResp, defaultTestId)
 		metric, err := getMetric(testSummary.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The test ran for 24 hours on the Sunday consuming 1 core the whole time
 		assert.Loosely(t, metric, should.Equal(1))
 		metric, err = getMetric(testSummary.Metrics["2023-04-08"], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The test ran for 1 + 7 days on the Saturday over 2 results
 		assert.Loosely(t, metric, should.Equal(8))
 
@@ -325,11 +325,11 @@ func TestIntegrationTest(t *testing.T) {
 				PageSize: 10,
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary = getTestIdFromResponse(testResp, defaultTestId)
 		metric, err = getMetric(testSummary.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The total runtime should be 14 days which over 7 days is 2 cores
 		assert.Loosely(t, metric, should.Equal(2))
 
@@ -344,14 +344,14 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{"/"},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The test ran for 24 hours on the Sunday consuming 1 core the whole time
 		assert.Loosely(t, metric, should.Equal(1))
 		metric, err = getMetric(dirResp.Nodes[0].Metrics["2023-04-08"], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The test ran for 1 + 7 days on the Saturday over 2 results
 		assert.Loosely(t, metric, should.Equal(8))
 
@@ -366,10 +366,10 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{"/"},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The total runtime should be 14 days which over 7 days is 2 cores
 		assert.Loosely(t, metric, should.Equal(2))
 	})
@@ -417,13 +417,13 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:   "other_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary := getTestIdFromResponse(testResp, defaultTestId)
 		// other_builder variant did not run Sunday, we shouldn't get anything for this day
 		assert.Loosely(t, testSummary.Metrics, should.NotContainKey(testPartition))
 		metric, err := getMetric(testSummary.Metrics["2023-03-25"], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The other_builder test ran for 7 days on the Saturday over 1 day is 7 cores
 		assert.Loosely(t, metric, should.Equal(7))
 
@@ -440,11 +440,11 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:   "other_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary = getTestIdFromResponse(testResp, defaultTestId)
 		metric, err = getMetric(testSummary.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The total runtime for other_builder should be 7 days over 7 days which is 1 core
 		assert.Loosely(t, metric, should.Equal(1))
 
@@ -460,11 +460,11 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:    "other_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// other_builder variant did not run Sunday, we shouldn't get anything for this day
 		assert.Loosely(t, dirResp.Nodes[0].Metrics, should.NotContainKey(testPartition))
 		metric, err = getMetric(dirResp.Nodes[0].Metrics["2023-03-25"], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The other_builder test ran for 7 days on the Saturday over 1 day is 7 cores
 		assert.Loosely(t, metric, should.Equal(7))
 
@@ -480,9 +480,9 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:    "other_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The total runtime for other_builder should be 7 days over 7 days which is 1 core
 		assert.Loosely(t, metric, should.Equal(1))
 	})
@@ -542,43 +542,43 @@ func TestIntegrationTest(t *testing.T) {
 				PageSize: 10,
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		testSummary := getTestIdFromResponse(testResp, defaultTestId)
 		cores, err := getMetric(testSummary.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The total core-swarming time is the sum of the variants. 7.5 cores
 		// would be busy this whole day to run the variants of this test
 		assert.Loosely(t, cores, should.Equal(7.5))
 
 		variant1 := getBuilderVariantFromTest(testSummary, "builder1")
 		cores, err = getMetric(variant1.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cores, should.Equal(1))
 
 		variant2 := getBuilderVariantFromTest(testSummary, "builder2")
 		cores, err = getMetric(variant2.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// builder2 had twice the cores but consumed the same swarming time so
 		// it used twice the cores
 		assert.Loosely(t, cores, should.Equal(2))
 
 		variant3 := getBuilderVariantFromTest(testSummary, "builder3")
 		cores, err = getMetric(variant3.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// builder3 reported the same time to rdb but actually used three times
 		// the swarming time and should also be 3
 		assert.Loosely(t, cores, should.Equal(3))
 
 		variant4 := getBuilderVariantFromTest(testSummary, "builder4")
 		cores, err = getMetric(variant4.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// builder4 had 2x the swarming task but split between 2 test ids
 		assert.Loosely(t, cores, should.Equal(1))
 
 		variant5 := getBuilderVariantFromTest(testSummary, "builder5")
 		cores, err = getMetric(variant5.Metrics[testPartition], api.MetricType_AVG_CORES)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// builder5 over reported rdb time, it actually used .5
 		assert.Loosely(t, cores, should.Equal(.5))
 	})
@@ -620,10 +620,10 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{"/"},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err := getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// 3 tests in the same file on the first day make the avg runtime of
 		// the file the sum of those 3 tests (1 + 5 + 10)
 		assert.Loosely(t, metric, should.Equal((time.Minute * 16).Seconds()))
@@ -640,13 +640,13 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{"/"},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The first day should not be affected by fetching the second
 		assert.Loosely(t, metric, should.Equal((time.Minute * 16).Seconds()))
 		metric, err = getMetric(dirResp.Nodes[0].Metrics["2023-03-13"], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, metric, should.Equal((time.Hour * 2).Seconds()))
 
 		dirResp, err = client.FetchDirectoryMetrics(ctx,
@@ -661,10 +661,10 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:    "other_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// 2 tests belong to other_builder on the first day (5 + 10)
 		assert.Loosely(t, metric, should.Equal((time.Minute * 15).Seconds()))
 
@@ -681,13 +681,13 @@ func TestIntegrationTest(t *testing.T) {
 				Filter:    "other_builder",
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// The first day should not be affected by fetching the second
 		assert.Loosely(t, metric, should.Equal((time.Minute * 15).Seconds()))
 		metric, err = getMetric(dirResp.Nodes[0].Metrics["2023-03-13"], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Only 1 test on the 2nd day for other_builder
 		assert.Loosely(t, metric, should.Equal((time.Hour).Seconds()))
 
@@ -702,15 +702,15 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{"/"},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		metric, err = getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// 2 tests have component1 on the first day make the avg runtime of
 		// the file the sum of those 2 tests (1 + 5)
 		assert.Loosely(t, metric, should.Equal((time.Minute * 6).Seconds()))
 		metric, err = getMetric(dirResp.Nodes[0].Metrics["2023-03-13"], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Only 1 test on the 2nd day for component1
 		assert.Loosely(t, metric, should.Equal((time.Hour).Seconds()))
 	})
@@ -749,11 +749,11 @@ func TestIntegrationTest(t *testing.T) {
 				ParentIds: []string{""},
 			},
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, len(dirResp.Nodes), should.Equal(1))
 		metric, err := getMetric(dirResp.Nodes[0].Metrics[testPartition], api.MetricType_AVG_RUNTIME)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Only test2 and test3 with "Unknown File" should appear
 		assert.Loosely(t, metric, should.Equal((time.Minute * 10).Seconds()))
 	})
