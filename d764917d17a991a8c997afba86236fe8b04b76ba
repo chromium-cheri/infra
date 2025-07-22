@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fb62e3_125ac7bc",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-22T10:15:14Z",
+      "side": 1,
+      "message": "This is a nasty one! I think we should look into having a setup where there is less room for this kind of error to happen. I also remember someone in the team mentioning that we are practicaaly rewriting an ORM at this point. I\u0027d suggest, as a team, to maybe look into `sqlc` in the future.",
+      "revId": "d764917d17a991a8c997afba86236fe8b04b76ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
