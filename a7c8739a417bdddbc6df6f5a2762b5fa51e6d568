@@ -80,6 +80,30 @@
       },
       "revId": "a7c8739a417bdddbc6df6f5a2762b5fa51e6d568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3584af80_8aa9c6d5",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 14
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-22T20:45:59Z",
+      "side": 1,
+      "message": "for now keep logic with dut_state but support both values. later we can switch to ufs-state or make dut-state reflect serving. it will be decided later.",
+      "parentUuid": "9e7fff37_d3098db7",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "a7c8739a417bdddbc6df6f5a2762b5fa51e6d568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
