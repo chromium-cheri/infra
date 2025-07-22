@@ -41,7 +41,7 @@ func TestRepoID(t *testing.T) {
 				Repository: "b",
 			}
 			ret, err := rID.ToProperty()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ret.Value(), should.Equal("f/b"))
 		})
 		t.Run("with subrepos", func(t *ftt.Test) {
@@ -50,7 +50,7 @@ func TestRepoID(t *testing.T) {
 				Repository: "bar/baz/qux",
 			}
 			ret, err := rID.ToProperty()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ret.Value(), should.Equal("foo.example.org/bar/baz/qux"))
 		})
 	})
@@ -98,7 +98,7 @@ func TestRepoID(t *testing.T) {
 			rID := &RepoID{}
 			err := rID.FromProperty(p)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rID.Host, should.Equal("f"))
 			assert.Loosely(t, rID.Repository, should.Equal("b"))
 		})
@@ -107,7 +107,7 @@ func TestRepoID(t *testing.T) {
 			rID := &RepoID{}
 			err := rID.FromProperty(p)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rID.Host, should.Equal("foo.example.org"))
 			assert.Loosely(t, rID.Repository, should.Equal("bar/baz/qux"))
 		})

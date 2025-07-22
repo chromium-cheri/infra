@@ -18,12 +18,12 @@ import (
 func TestListFiles(t *testing.T) {
 	ftt.Run("In a temporary directory", t, func(t *ftt.Test) {
 		path, err := os.MkdirTemp("", "cipd-test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(path)
 
 		t.Run("finds a file called CIPD_VERSION.json", func(t *ftt.Test) {
 			err := os.WriteFile(filepath.Join(path, "CIPD_VERSION.json"), []byte{}, 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, listCIPDVersionFiles(path), should.Match([]string{
 				filepath.Join(path, "CIPD_VERSION.json"),
@@ -32,7 +32,7 @@ func TestListFiles(t *testing.T) {
 
 		t.Run("finds a file called foo.cipd_version", func(t *ftt.Test) {
 			err := os.WriteFile(filepath.Join(path, "foo.cipd_version"), []byte{}, 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, listCIPDVersionFiles(path), should.Match([]string{
 				filepath.Join(path, "foo.cipd_version"),
@@ -46,10 +46,10 @@ func TestListFiles(t *testing.T) {
           "instance_id": "World"
         }
       `), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			f, err := readCIPDVersionFile(filepath.Join(path, "foo.cipd_version"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, f, should.Match(cipdpkg.VersionFile{
 				PackageName: "Hello",
 				InstanceID:  "World",
@@ -58,7 +58,7 @@ func TestListFiles(t *testing.T) {
 
 		t.Run("file doesn't exist", func(t *ftt.Test) {
 			f, err := readCIPDVersionFile(filepath.Join(path, "does not exist"))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, f, should.Match(cipdpkg.VersionFile{}))
 		})
 	})

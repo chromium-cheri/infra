@@ -38,10 +38,10 @@ func TestClient(t *testing.T) {
 		}
 
 		ts, err := time.Parse(time.RFC3339, "2015-10-02T15:00:00Z")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		c, err := clientWithMockWrite(opts, writeFunc)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = c.PushEntries(ctx, []*Entry{
 			{
 				InsertID:    "insert-id",
@@ -50,7 +50,7 @@ func TestClient(t *testing.T) {
 				TextPayload: "hi",
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(requests), should.Equal(1))
 		assert.Loosely(t, requests[0].LogName, should.Equal("projects/proj-id/logs/log-id"))
 		assert.Loosely(t, requests[0].Labels, should.Resemble(map[string]string{

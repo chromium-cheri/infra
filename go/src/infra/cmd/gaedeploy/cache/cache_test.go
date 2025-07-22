@@ -30,7 +30,7 @@ func TestCache(t *testing.T) {
 
 	ftt.Run("With temp dir", t, func(t *ftt.Test) {
 		tmp, err := os.MkdirTemp("", "gaedeploy_test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Cleanup(func() { os.RemoveAll(tmp) })
 
 		testTime := testclock.TestRecentTimeLocal.Round(time.Second)
@@ -40,7 +40,7 @@ func TestCache(t *testing.T) {
 
 		scan := func() []string {
 			files, err := os.ReadDir(cache.Root)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			names := make([]string, len(files))
 			for i, f := range files {
 				names[i] = f.Name()
@@ -58,31 +58,31 @@ func TestCache(t *testing.T) {
 
 			callback := func(path string) error {
 				blob, err := os.ReadFile(filepath.Join(path, "dir", "file"))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, string(blob), should.Match("hi"))
 				return nil
 			}
 
 			err := cache.WithTarball(ctx, &src, callback)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, src.calls, should.Equal(1))
 
 			// Updated the metadata
 			entryDir := filepath.Join(cache.Root, hex.EncodeToString(src.SHA256()))
 			m, err := readMetadata(ctx, entryDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Created.Equal(testTime), should.BeTrue)
 			assert.Loosely(t, m.Touched.Equal(testTime), should.BeTrue)
 
 			tc.Add(time.Minute)
 
 			err = cache.WithTarball(ctx, &src, callback)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, src.calls, should.Equal(1)) // didn't touch the source
 
 			// Updated the metadata
 			m, err = readMetadata(ctx, entryDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Created.Equal(testTime), should.BeTrue)
 			assert.Loosely(t, m.Touched.Equal(testTime.Add(time.Minute)), should.BeTrue)
 		})
@@ -109,7 +109,7 @@ func TestCache(t *testing.T) {
 				}
 				created = append(created, hex.EncodeToString(src.SHA256()))
 				err := cache.WithTarball(ctx, &src, func(path string) error { return nil })
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				tc.Add(time.Minute)
 			}
 

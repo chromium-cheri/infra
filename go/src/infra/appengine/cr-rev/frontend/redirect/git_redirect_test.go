@@ -24,7 +24,7 @@ func TestGitilesRedirect(t *testing.T) {
 	ftt.Run("Commit redirect", t, func(t *ftt.Test) {
 		t.Run("no path provided", func(t *ftt.Test) {
 			url, err := redirect.Commit(commit, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(
@@ -34,7 +34,7 @@ func TestGitilesRedirect(t *testing.T) {
 
 		t.Run("path provided", func(t *ftt.Test) {
 			url, err := redirect.Commit(commit, "README.md")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(
@@ -51,7 +51,7 @@ func TestGitilesRedirect(t *testing.T) {
 				CommitHash: "0000000000000000000000000000000000000000",
 			}
 			url, err := redirect.Diff(commit, commit2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(
@@ -88,7 +88,7 @@ func TestGitilesRedirect(t *testing.T) {
 				CommitHash: "0000000000000000000000000000000000000000",
 			}
 			url, err := redirect.Log(commit, commit2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(
@@ -128,7 +128,7 @@ func TestCodesearchRedirect(t *testing.T) {
 		}
 		t.Run("no path provided", func(t *ftt.Test) {
 			url, err := redirect.Commit(commit, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(
@@ -138,7 +138,7 @@ func TestCodesearchRedirect(t *testing.T) {
 
 		t.Run("path provided", func(t *ftt.Test) {
 			url, err := redirect.Commit(commit, "README.md")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(
@@ -160,7 +160,7 @@ func TestCodesearchRedirect(t *testing.T) {
 				CommitHash: "0000000000000000000000000000000000000000",
 			}
 			url, err := redirect.Diff(commit, commit2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t,
 				url,
 				should.Equal(

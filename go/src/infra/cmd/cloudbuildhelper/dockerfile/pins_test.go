@@ -26,30 +26,30 @@ func TestPins(t *testing.T) {
 
 	ftt.Run("Works", t, func(t *ftt.Test) {
 		p, err := ReadPins(strings.NewReader(pinsYAML))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		r := p.Resolver()
 
 		d, err := r.ResolveTag("xxx", "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, d, should.Equal("sha256:123"))
 
 		// The same exact pin.
 		d, err = r.ResolveTag("library/xxx", "latest")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, d, should.Equal("sha256:123"))
 
 		// And this one too.
 		d, err = r.ResolveTag("docker.io/library/xxx", "latest")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, d, should.Equal("sha256:123"))
 
 		d, err = r.ResolveTag("yyy", "old")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, d, should.Equal("sha256:456"))
 
 		d, err = r.ResolveTag("gcr.io/example/zzz", "1.2.3")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, d, should.Equal("sha256:789"))
 
 		// Missing image.
@@ -98,7 +98,7 @@ func TestPins(t *testing.T) {
 
 	ftt.Run("WritePins", t, func(t *ftt.Test) {
 		p, err := ReadPins(strings.NewReader(pinsYAML))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		out := bytes.Buffer{}
 		assert.Loosely(t, WritePins(&out, p), should.BeNil)
@@ -164,7 +164,7 @@ pins:
 			p.Digest += "_new"
 			return nil
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, p.Pins, should.Resemble([]Pin{
 			{Image: "example.com/repo/img1", Tag: "t1", Digest: "d1_new"},

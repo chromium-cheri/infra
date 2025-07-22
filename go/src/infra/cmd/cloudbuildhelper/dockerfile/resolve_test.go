@@ -23,7 +23,7 @@ func TestResolve(t *testing.T) {
 
 	call := func(in string) string {
 		out, err := Resolve([]byte(in), res)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		return string(out)
 	}
 

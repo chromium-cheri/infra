@@ -68,7 +68,7 @@ func TestConfig(t *testing.T) {
 			assert.Loosely(t, Set(ctx), should.BeNil)
 
 			cfg, err := Get(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cfg, should.Match(&Config{
 				Hosts: []*Host{
 					{

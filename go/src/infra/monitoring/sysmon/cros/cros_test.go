@@ -22,7 +22,7 @@ func TestUpdate(t *testing.T) {
 	c, _ = testclock.UseTime(c, now)
 	ftt.Run("In a temporary directory", t, func(t *ftt.Test) {
 		tmpPath, err := os.MkdirTemp("", "cros-devicefile-test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer func() {
 			assert.Loosely(t, os.RemoveAll(tmpPath), should.BeNil)
 		}()

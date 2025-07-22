@@ -51,15 +51,15 @@ func TestLeaser(t *testing.T) {
 		t.Run("valid renew", func(t *ftt.Test) {
 			ctx, leaser := prepareEnvironment()
 			err := leaser.acquireLease(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = leaser.refreshLease(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("lock claimed by another process", func(t *ftt.Test) {
 			ctx, leaser := prepareEnvironment()
 			err := leaser.acquireLease(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Override lock
 			datastore.Put(ctx, doc)

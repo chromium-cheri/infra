@@ -24,7 +24,7 @@ func TestLoadFile(t *testing.T) {
 
 	ftt.Run("In a temporary directory", t, func(t *ftt.Test) {
 		path, err := os.MkdirTemp("", "android-devicefile-test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(path)
 
 		fileName := filepath.Join(path, "file.json")
@@ -98,10 +98,10 @@ func TestLoadFile(t *testing.T) {
           }
         }
       `), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			f, st, _, err := loadFile(ctx, fileName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, st, should.Equal(status("good")))
 			var cpu float64 = 25
 			assert.Loosely(t, f, should.Match(deviceStatusFile{
@@ -150,10 +150,10 @@ func TestLoadFile(t *testing.T) {
           }
         }
       `), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			f, st, _, err := loadFile(ctx, fileName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, st, should.Equal(status("good")))
 			assert.Loosely(t, f, should.Match(deviceStatusFile{
 				Devices: map[string]deviceStatus{
@@ -179,7 +179,7 @@ func TestLoadFile(t *testing.T) {
 
 		t.Run("invalid json", func(t *ftt.Test) {
 			err := os.WriteFile(fileName, []byte(`not valid json`), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, st, _, err := loadFile(ctx, fileName)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -192,10 +192,10 @@ func TestLoadFile(t *testing.T) {
           "version": 42
         }
       `), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, st, _, err := loadFile(ctx, fileName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, st, should.Equal(status("invalid_version")))
 		})
 
@@ -206,10 +206,10 @@ func TestLoadFile(t *testing.T) {
           "timestamp": 946782245
         }
       `), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, st, _, err := loadFile(ctx, fileName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, st, should.Equal(status("good")))
 		})
 
@@ -221,10 +221,10 @@ func TestLoadFile(t *testing.T) {
           "timestamp": 946782084
         }
       `), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, st, staleness, err := loadFile(ctx, fileName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, staleness, should.Equal(161.))
 			assert.Loosely(t, st, should.Equal(status("stale_file")))
 		})

@@ -67,7 +67,7 @@ func TestComputeInsertID(t *testing.T) {
 			Timestamp:   time.Unix(1435788505, 12345),
 			TextPayload: "Hi",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, id, should.Equal("1435788505000012345:lN2eCMEpx4X38lbo"))
 	})
 
@@ -75,7 +75,7 @@ func TestComputeInsertID(t *testing.T) {
 		id, err := computeInsertID(&Entry{
 			TextPayload: "Hi",
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, id, should.Equal(":lN2eCMEpx4X38lbo"))
 	})
 
@@ -86,7 +86,7 @@ func TestComputeInsertID(t *testing.T) {
 				B int
 			}{10, 20},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, id, should.Equal(":dJ9ZWHLGN9BWUyLG"))
 	})
 }

@@ -95,11 +95,11 @@ func TestBuild(t *testing.T) {
 				Registry:     registry,
 				Output:       testBaseOutput,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Uploaded the file.
 			obj, err := store.Check(ctx, testTarballPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, obj.String(), should.Equal(testTarballURL+"#1")) // uploaded the first gen
 
 			// Used Cloud Build.
@@ -116,12 +116,12 @@ func TestBuild(t *testing.T) {
 
 			// Tagged it with canonical tag.
 			img, err := registry.GetImage(ctx, fmt.Sprintf("%s:%s", testImageName, testTagName))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, img.Digest, should.Equal(testDigest))
 
 			// And moved "latest" tag.
 			img, err = registry.GetImage(ctx, testImageName+":latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, img.Digest, should.Equal(testDigest))
 
 			// Now we build this exact tarball again using different canonical tag.
@@ -149,7 +149,7 @@ func TestBuild(t *testing.T) {
 					Registry:     registry,
 					Output:       testBaseOutput,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Reused the existing image.
 				assert.Loosely(t, res, should.Resemble(buildResult{
@@ -165,12 +165,12 @@ func TestBuild(t *testing.T) {
 
 				// And moved "pushed" tag, even through no new image was built.
 				img, err := registry.GetImage(ctx, testImageName+":pushed")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, img.Digest, should.Equal(testDigest))
 
 				// Both builds are associated with the tarball via its metadata now.
 				tarball, err := store.Check(ctx, testTarballPath)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				md := tarball.Metadata.Values(buildRefMetaKey)
 				assert.Loosely(t, md, should.HaveLength(2))
 				assert.Loosely(t, md[0].Value, should.Equal(`{"build_id":"b2","tag":"another-tag"}`))
@@ -204,7 +204,7 @@ func TestBuild(t *testing.T) {
 					Registry:     registry,
 					Output:       testBaseOutput,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Built the new image.
 				assert.Loosely(t, res, should.Resemble(buildResult{
@@ -220,12 +220,12 @@ func TestBuild(t *testing.T) {
 
 				// And moved "latest" tag.
 				img, err = registry.GetImage(ctx, testImageName+":latest")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, img.Digest, should.Equal("sha256:new-totally-legit-hash"))
 
 				// Both builds are associated with the tarball via its metadata now.
 				tarball, err := store.Check(ctx, testTarballPath)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				md := tarball.Metadata.Values(buildRefMetaKey)
 				assert.Loosely(t, md, should.HaveLength(2))
 				assert.Loosely(t, md[0].Value, should.Equal(`{"build_id":"b2","tag":"another-tag"}`))
@@ -251,11 +251,11 @@ func TestBuild(t *testing.T) {
 				Registry:     registry,
 				Output:       testBaseOutput,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Uploaded the file.
 			obj, err := store.Check(ctx, testTarballPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, obj.String(), should.Equal(testTarballURL+"#1")) // uploaded the first gen
 
 			// Used Cloud Build.
@@ -272,12 +272,12 @@ func TestBuild(t *testing.T) {
 
 			// Tagged it with canonical tag.
 			img, err := registry.GetImage(ctx, fmt.Sprintf("%s:%s", testImageName, testTagName))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, img.Digest, should.Equal(testDigest))
 
 			// And moved "latest" tag.
 			img, err = registry.GetImage(ctx, testImageName+":latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, img.Digest, should.Equal(testDigest))
 		})
 
@@ -292,7 +292,7 @@ func TestBuild(t *testing.T) {
 				Registry:     registry,
 				Output:       testBaseOutput,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Reused the existing image.
 			assert.Loosely(t, res, should.Resemble(buildResult{
@@ -306,7 +306,7 @@ func TestBuild(t *testing.T) {
 
 			// And moved "latest" tag.
 			img, err := registry.GetImage(ctx, testImageName+":latest")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, img.Digest, should.Equal(testDigest))
 		})
 
@@ -329,11 +329,11 @@ func TestBuild(t *testing.T) {
 				Output:       testBaseOutput,
 			}
 			res, err := runBuild(ctx, params)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Uploaded the file.
 			obj, err := store.Check(ctx, testTarballPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, obj.String(), should.Equal(testTarballURL+"#1")) // uploaded the first gen
 
 			// Used Cloud Build.
@@ -350,14 +350,14 @@ func TestBuild(t *testing.T) {
 
 			// Tagged it with canonical tag.
 			img, err := registry.GetImage(ctx, fmt.Sprintf("%s:%s", testImageName, expectedTag))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, img.Digest, should.Equal(testDigest))
 
 			// Repeating the build reuses the existing image since inputs hash didn't
 			// change (and thus its canonical tag also didn't change and we already
 			// have an image with this canonical tag).
 			res, err = runBuild(ctx, params)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Resemble(buildResult{
 				baseOutput: testBaseOutput,
 				Image: &imageRef{

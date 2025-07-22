@@ -84,7 +84,7 @@ func TestFlags(t *testing.T) {
 							if tc.errValidate == nil {
 								assert.Loosely(t, cf.Dump(), should.Match(tc.flags))
 								data, err := json.Marshal(cf)
-								assert.Loosely(t, err, should.BeNil)
+								assert.NoErr(t, err)
 								cf2 := &CookFlags{}
 								assert.Loosely(t, json.Unmarshal(data, cf2), should.BeNil)
 								assert.Loosely(t, &cf, should.Match(cf2))

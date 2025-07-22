@@ -17,7 +17,7 @@ import (
 
 func mkReport(t *ftt.Test, row ...string) *Report {
 	ret, err := NewReportFromCSVRow(row)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return ret
 }
 
@@ -107,7 +107,7 @@ func TestReportCSV(t *testing.T) {
 			csvRead := csv.NewReader(buf)
 			csvRead.FieldsPerRecord = -1 // variable
 			lines, err := csvRead.ReadAll()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lines, should.Resemble([][]string{
 				csvHeader,
 				{"checkout", "a-third-prog", "", "TAG", "problem", "true"},
@@ -133,7 +133,7 @@ func TestReportCSV(t *testing.T) {
 				csvWrite.Flush()
 
 				rd, err := NewReportDumpFromCSV(buf)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, rd.data, should.Resemble(map[ReportID][]*Report{
 					{"checkout", "proj-foo", ""}: {
 						mkReport(t, "checkout", "proj-foo", "", "TAG", "problem", "true", "meta:data", "a:value"),

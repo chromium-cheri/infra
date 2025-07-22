@@ -126,21 +126,21 @@ func TestRedirects(t *testing.T) {
 		t.Run("svn position style", func(t *ftt.Test) {
 			t.Run("release ", func(t *ftt.Test) {
 				url, commit, err := r.FindRedirectURL(ctx, "/1")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commit, should.Match(commits[0]))
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000000001"))
 			})
 
 			t.Run("trunk", func(t *ftt.Test) {
 				url, commit, err := r.FindRedirectURL(ctx, "/2")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commit, should.Match(commits[1]))
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000000002"))
 			})
 
 			t.Run("trunk src", func(t *ftt.Test) {
 				url, commit, err := r.FindRedirectURL(ctx, "/288197")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commit, should.Match(commits[5]))
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000288197"))
 			})
@@ -154,34 +154,34 @@ func TestRedirects(t *testing.T) {
 		t.Run("git numberer", func(t *ftt.Test) {
 			t.Run("with mirror", func(t *ftt.Test) {
 				url, commit, err := r.FindRedirectURL(ctx, "/291560")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commit, should.Match(commits[6]))
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000291560"))
 			})
 
 			t.Run("not chromium repo, redirect to short hash", func(t *ftt.Test) {
 				url, _, err := r.FindRedirectURL(ctx, "/291561")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/291561"))
 			})
 
 			t.Run("main branch", func(t *ftt.Test) {
 				url, commit, err := r.FindRedirectURL(ctx, "/291562")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, commit, should.Match(commits[9]))
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000291562"))
 			})
 
 			t.Run("non default branch, redirect to short hash", func(t *ftt.Test) {
 				url, _, err := r.FindRedirectURL(ctx, "/291563")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/291563"))
 			})
 		})
 		t.Run("git numberer log", func(t *ftt.Test) {
 			t.Run("existing commits", func(t *ftt.Test) {
 				url, _, err := r.FindRedirectURL(ctx, "/291560..291562")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562"))
 			})
 
@@ -192,20 +192,20 @@ func TestRedirects(t *testing.T) {
 		})
 		t.Run("with path", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(ctx, "/291560/foo/bar")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/0000000000000000000000000000000000291560/foo/bar"))
 		})
 
 		t.Run("full diff", func(t *ftt.Test) {
 			t.Run("existing commits", func(t *ftt.Test) {
 				url, _, err := r.FindRedirectURL(ctx, "/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562"))
 			})
 
 			t.Run("existing commits with 3 dots", func(t *ftt.Test) {
 				url, _, err := r.FindRedirectURL(ctx, "/0000000000000000000000000000000000291560...0000000000000000000000000000000000291562")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291562"))
 			})
 
@@ -282,7 +282,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("respect priority", func(t *ftt.Test) {
 			url, commit, err := r.FindRedirectURL(
 				ctx, "/0000000000000000000000000000000000000000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commit, should.Match(commits[0]))
 			assert.Loosely(t, url, should.Equal("https://foo.googlesource.com/bar/+/0000000000000000000000000000000000000000"))
 		})
@@ -290,7 +290,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("avoid not indexed", func(t *ftt.Test) {
 			url, commit, err := r.FindRedirectURL(
 				ctx, "/0000000000000000000000000000000000000001")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commit, should.Match(commits[2]))
 			assert.Loosely(t, url, should.Equal("https://foo.googlesource.com/baz/+/0000000000000000000000000000000000000001"))
 		})
@@ -298,7 +298,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("redirect to not indexed if only one", func(t *ftt.Test) {
 			url, commit, err := r.FindRedirectURL(
 				ctx, "/0000000000000000000000000000000000000002")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commit, should.Match(commits[4]))
 			assert.Loosely(t, url, should.Equal("https://foo.googlesource.com/baz/not/indexed/+/0000000000000000000000000000000000000002"))
 		})
@@ -306,7 +306,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("with path", func(t *ftt.Test) {
 			url, commit, err := r.FindRedirectURL(
 				ctx, "/0000000000000000000000000000000000000000/foo/bar")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, commit, should.Match(commits[0]))
 			assert.Loosely(t, url, should.Equal("https://foo.googlesource.com/bar/+/0000000000000000000000000000000000000000/foo/bar"))
 		})
@@ -314,7 +314,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("commit not found", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF"))
 		})
 	})
@@ -324,7 +324,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("without path", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/000000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/000000"))
 		})
 		t.Run("without path, max int", func(t *ftt.Test) {
@@ -332,13 +332,13 @@ func TestRedirects(t *testing.T) {
 			// rietveld IDs
 			url, _, err := r.FindRedirectURL(
 				ctx, "/99999999")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/99999999"))
 		})
 		t.Run("with path", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/000fff/foo/bar")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+/000fff/foo/bar"))
 		})
 	})
@@ -348,7 +348,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("without path", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/000000..000001")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/000000..000001"))
 		})
 	})
@@ -370,52 +370,52 @@ func TestRedirects(t *testing.T) {
 		t.Run("short hash and full hash", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/000000..0000000000000000000000000000000000291560")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/000000..0000000000000000000000000000000000291560"))
 		})
 
 		t.Run("full hash and short hash", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/0000000000000000000000000000000000291560..000000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..000000"))
 		})
 
 		t.Run("position and full hash", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/291560..0000000000000000000000000000000000291560")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291560"))
 		})
 
 		t.Run("full hash and position", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/0000000000000000000000000000000000291560..291560")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..0000000000000000000000000000000000291560"))
 		})
 
 		t.Run("position and short hash", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(ctx, "/291560..000000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..000000"))
 		})
 
 		t.Run("short hash and position", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(ctx, "/000000..291560")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/000000..0000000000000000000000000000000000291560"))
 		})
 
 		t.Run("tag and position", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(ctx, "/138.0.7166.1..291560")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/138.0.7166.1..0000000000000000000000000000000000291560"))
 		})
 
 		t.Run("position and branch", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(ctx, "/291560..main")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://chromium.googlesource.com/chromium/src/+log/0000000000000000000000000000000000291560..main"))
 		})
 
@@ -432,7 +432,7 @@ func TestRedirects(t *testing.T) {
 		t.Run("without path", func(t *ftt.Test) {
 			url, _, err := r.FindRedirectURL(
 				ctx, "/784093002")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("https://codereview.chromium.org/784093002"))
 		})
 	})

@@ -100,7 +100,7 @@ func TestRepoInputParsing(t *testing.T) {
 		for _, tc := range goodCases {
 			t.Run(tc.name, func(t *ftt.Test) {
 				ret, err := parseRepoInput(tc.input)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, ret, should.Resemble(tc.expect))
 			})
 		}

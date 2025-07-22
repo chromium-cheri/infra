@@ -25,7 +25,7 @@ func TestLoadfile(t *testing.T) {
 	ftt.Run("Using tmp directory", t, func(t *ftt.Test) {
 		// Use tmp dir to create a mock file
 		path, err := os.MkdirTemp("", "cros-devicefile-test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(path)
 
 		fileName := filepath.Join(path, "file.json")
@@ -36,9 +36,9 @@ func TestLoadfile(t *testing.T) {
 			  "status": "online",
 			  "timestamp": 1559855998.093489
 			}`), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			f, err := loadfile(c, fileName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, f, should.Match(deviceStatusFile{
 				ContainerHostname: "b1_b2",
 				Timestamp:         1559855998.093489,
@@ -54,7 +54,7 @@ func TestLoadfile(t *testing.T) {
 		t.Run("invalid json", func(t *ftt.Test) {
 			err := os.WriteFile(fileName,
 				[]byte(`not valid json`), 0644)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = loadfile(c, fileName)
 			assert.Loosely(t, err, should.NotBeNil)

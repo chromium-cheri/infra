@@ -26,10 +26,10 @@ func TestFileGlobbing(t *testing.T) {
 
 	ftt.Run("In a temporary directory", t, func(t *ftt.Test) {
 		tmpPath, err := os.MkdirTemp("", "android-devicefile-test")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer os.RemoveAll(tmpPath)
 		err = os.Mkdir(filepath.Join(tmpPath, ".android"), 0777)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		path := filepath.Join(tmpPath, ".android")
 		fileNames := []string{
 			strings.Replace(fileGlob, "*", "file1", 1),

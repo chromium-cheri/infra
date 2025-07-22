@@ -18,15 +18,15 @@ func TestModule(t *testing.T) {
 
 	ftt.Run("Extracts name", t, func(t *ftt.Test) {
 		m, err := parseYAML([]byte(`service: zzz`))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Name, should.Equal("zzz"))
 
 		m, err = parseYAML([]byte(`module: zzz`))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Name, should.Equal("zzz"))
 
 		m, err = parseYAML([]byte(`stuff: blah`))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, m.Name, should.Equal("default"))
 
 		m, err = parseYAML([]byte(`module: 123`))
@@ -40,12 +40,12 @@ func TestModule(t *testing.T) {
 			"module": "zzz",
 			"luci_gae_vars": {"app-id": {"ZZZ": 123}}
 		}`))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = m.Process("app-id", nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		blob, err := m.DumpYAML()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal("service: zzz\n"))
 	})
 
@@ -59,7 +59,7 @@ func TestModule(t *testing.T) {
 		for _, body := range cases {
 			t.Run(fmt.Sprintf("Case %q", body), func(t *ftt.Test) {
 				m, err := parseYAML([]byte(body))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				_, err = m.Process("app-id", nil)
 				assert.Loosely(t, err, should.ErrLike("should"))
 			})
@@ -129,7 +129,7 @@ func TestModule(t *testing.T) {
 				"ANOTHER_VAR": "zzz",
 				"UNUSED_TOO":  "!!!",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Match(map[string]any{
 				"str_key1": "blah blah-1",
 				"str_key2": "blah 42",
@@ -157,7 +157,7 @@ func TestModule(t *testing.T) {
 				"VAR1": "zzz",
 				"VAR2": "42",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Match(map[string]any{
 				"key1": "blah zzz",
 				"key2": "42",               // undeclared variables are assumed to be strings
@@ -186,7 +186,7 @@ func TestModule(t *testing.T) {
 				"null": nil,
 			}
 			out, _, err := renderVars(v, "app-id", nil, map[string]string{"VAR": "zzz"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, out, should.Match(map[string]any{
 				"top": "zzz",
 				"dict": map[any]any{

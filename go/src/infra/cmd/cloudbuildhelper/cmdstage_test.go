@@ -40,7 +40,7 @@ func TestStage(t *testing.T) {
 		}
 		read := func(root, path string) string {
 			blob, err := os.ReadFile(filepath.Join(root, path))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return string(blob)
 		}
 
@@ -60,7 +60,7 @@ func TestStage(t *testing.T) {
 				},
 			)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, read(outDir, "a"), should.Equal("file a"))
 			assert.Loosely(t, read(outDir, "b"), should.Equal("file b"))
 		})
@@ -82,7 +82,7 @@ func TestStage(t *testing.T) {
 				},
 			)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, read(outDir, "Dockerfile"), should.Equal(
 				"FROM example.com/some/image@sha256:431d3cca5e6a1f043b48ec556a9c60876e7ae1db18e20d0b860cb9c77e4c0b1b"))
 		})
@@ -103,7 +103,7 @@ func TestStage(t *testing.T) {
 				},
 			)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, read(outDir, "Dockerfile"), should.Equal(
 				"FROM example.com/some/image@sha256:431d3cca5e6a1f043b48ec556a9c60876e7ae1db18e20d0b860cb9c77e4c0b1b"))
 		})
@@ -144,7 +144,7 @@ func TestStage(t *testing.T) {
 					}
 				]
 			}`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			m.ContextDir = ctxDir
 			m.InputsDir = inpDir
 			assert.Loosely(t, m.Finalize(), should.BeNil)
@@ -153,7 +153,7 @@ func TestStage(t *testing.T) {
 				return fs.Materialize(outDir)
 			})
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, read(outDir, "a"), should.Equal("file a"))
 			assert.Loosely(t, read(outDir, "b"), should.Equal("file b"))
 		})

@@ -90,30 +90,30 @@ func TestApp(t *testing.T) {
 
 	ftt.Run("Marshaling", t, func(t *ftt.Test) {
 		app, err := LoadAppYAML([]byte(input))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		out, err := app.Save()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		fmt.Printf("%s\n", string(out))
 		assert.Loosely(t, string(out), should.Equal(output))
 	})
 
 	ftt.Run("Replacing string", t, func(t *ftt.Test) {
 		app, err := LoadAppYAML([]byte("entrypoint: abc"))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, app.Entrypoint, should.Equal("abc"))
 		app.Entrypoint = "def"
 		blob, err := app.Save()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal("entrypoint: def\n"))
 	})
 
 	ftt.Run("Removing string", t, func(t *ftt.Test) {
 		app, err := LoadAppYAML([]byte("entrypoint: abc"))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, app.Entrypoint, should.Equal("abc"))
 		app.Entrypoint = ""
 		blob, err := app.Save()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal("{}\n"))
 	})
 
@@ -128,7 +128,7 @@ func TestApp(t *testing.T) {
         static_files: static_files
         upload: upload
     `))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		for _, h := range app.Handlers {
 			if h.StaticDir != "" {
@@ -143,7 +143,7 @@ func TestApp(t *testing.T) {
 		}
 
 		blob, err := app.Save()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(blob), should.Equal(`handlers:
     - script: auto
       secure: always

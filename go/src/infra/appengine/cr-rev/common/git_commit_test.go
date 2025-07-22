@@ -67,7 +67,7 @@ func TestGitCommit(t *testing.T) {
 				CommitMessage: "foo\n\nCr-Commit-Position: refs/heads/main@{#42}",
 			}
 			position, err := commit.GetPositionNumber()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, position.Number, should.Equal(42))
 			assert.Loosely(t, position.Name, should.Equal("refs/heads/main"))
 		})
@@ -77,7 +77,7 @@ func TestGitCommit(t *testing.T) {
 				CommitMessage: "foo\n\ngit-svn-id: svn://svn.chromium.org/chrome/trunk/src@42 00000000-0000-0000-0000-000000000000",
 			}
 			position, err := commit.GetPositionNumber()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, position.Number, should.Equal(42))
 			assert.Loosely(t, position.Name, should.Equal("svn://svn.chromium.org/chrome/trunk/src"))
 		})
@@ -95,7 +95,7 @@ func TestGitCommit(t *testing.T) {
 				CommitMessage: "foo\n\n>Cr-Commit-Position: refs/heads/foo@{#42}\nCr-Commit-Position: refs/heads/main@{#43}",
 			}
 			position, err := commit.GetPositionNumber()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, position.Number, should.Equal(43))
 			assert.Loosely(t, position.Name, should.Equal("refs/heads/main"))
 		})
@@ -105,7 +105,7 @@ func TestGitCommit(t *testing.T) {
 				CommitMessage: "foo\n\nCr-Commit-Position: refs/heads/foo@{#42}\n>Cr-Commit-Position: refs/heads/main@{#43}",
 			}
 			position, err := commit.GetPositionNumber()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, position.Number, should.Equal(42))
 			assert.Loosely(t, position.Name, should.Equal("refs/heads/foo"))
 		})
@@ -115,7 +115,7 @@ func TestGitCommit(t *testing.T) {
 				CommitMessage: "foo\n\nCr-Commit-Position: refs/heads/foo@{#42}\nCr-Commit-Position: refs/heads/main@{#43}",
 			}
 			position, err := commit.GetPositionNumber()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, position.Number, should.Equal(42))
 		})
 
