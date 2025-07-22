@@ -158,9 +158,9 @@ func (s FirmwareUpdateRoState) Execute(ctx context.Context, log *log.Logger) (*a
 	}
 
 	log.Printf("[FW Provisioning: Update RO] flashing RO/RW firmware with futility")
-	err = s.service.FlashWithFutility(ctx, false /* WP */, futilityImageArgs, mainRoPath, ecRoPath)
+	status, err := s.service.FlashWithFutility(ctx, false /* WP */, futilityImageArgs, mainRoPath, ecRoPath)
 	if err != nil {
-		return nil, api.InstallResponse_STATUS_UPDATE_FIRMWARE_FAILED, err
+		return nil, status, err
 	}
 
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
