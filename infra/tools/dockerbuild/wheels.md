@@ -1290,6 +1290,20 @@ wheel: <
 
 * *universal*
 
+## **asttokens-py3**
+
+### 3.0.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/asttokens-py3"
+  version: "version:3.0.0"
+>
+```
+
+
+* *universal*
+
 ## **astunparse**
 
 ### 1.5.0
@@ -2310,6 +2324,18 @@ wheel: <
 
 * *universal*
 
+### 5.2.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/decorator-py3"
+  version: "version:5.2.1"
+>
+```
+
+
+* *universal*
+
 ## **deprecated-py3**
 
 ### 1.2.13
@@ -2384,6 +2410,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/distlib-py3"
   version: "version:0.3.7"
+>
+```
+
+
+* *universal*
+
+## **distro-py3**
+
+### 1.9.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/distro-py3"
+  version: "version:1.9.0"
 >
 ```
 
@@ -2536,6 +2576,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/execnet-py3"
   version: "version:2.0.2"
+>
+```
+
+
+* *universal*
+
+## **executing**
+
+### 2.2.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/executing-py2_py3"
+  version: "version:2.2.0"
 >
 ```
 
@@ -5313,6 +5367,20 @@ wheel: <
 
 * *universal*
 
+## **jiter**
+
+### 0.10.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/jiter/${vpython_platform}"
+  version: "version:0.10.0"
+>
+```
+
+
+* *manylinux-x64-py3.11*
+
 ## **json5**
 
 ### 0.6.0
@@ -7007,6 +7075,20 @@ wheel: <
 
 * *universal*
 
+## **parso**
+
+### 0.8.4
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/parso-py2_py3"
+  version: "version:0.8.4"
+>
+```
+
+
+* *universal*
+
 ## **pathlib2**
 
 ### 2.3.3
@@ -7973,6 +8055,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/ptyprocess-py2_py3"
   version: "version:0.7.0"
+>
+```
+
+
+* *universal*
+
+## **pure_eval-py3**
+
+### 0.2.3
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/pure_eval-py3"
+  version: "version:0.2.3"
 >
 ```
 
@@ -11058,6 +11154,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/tox-py2_py3"
   version: "version:4.4.4"
+>
+```
+
+
+* *universal*
+
+## **tqdm-py3**
+
+### 4.67.1
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/tqdm-py3"
+  version: "version:4.67.1"
 >
 ```
 
