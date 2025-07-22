@@ -116,7 +116,7 @@ func TestName(t *testing.T) {
 		for _, tc := range successes {
 			t.Run(fmt.Sprintf(`Success: %s`, tc.v), func(t *ftt.Test) {
 				wn, err := ParseName(tc.v)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, wn, should.Resemble(tc.exp))
 				assert.Loosely(t, wn.String(), should.Equal(tc.v))
 			})
@@ -152,7 +152,7 @@ func TestScanDir(t *testing.T) {
 
 		t.Run(`With no malformed wheels, picks up wheel names.`, func(t *ftt.Test) {
 			wheels, err := ScanDir(tdir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, wheels, should.Resemble([]Name{wheelMarkupSafe, wheelSimpleJSON}))
 		})
 
@@ -181,10 +181,10 @@ func TestWriteRequirementsFile(t *testing.T) {
 			wheelSimpleJSON,
 			similarSimpleJSON,
 			wheelCryptography})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		content, err := os.ReadFile(req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, content, should.Resemble([]byte(""+
 			"MarkupSafe==0.23\n"+
 			"simplejson==3.6.5\n"+

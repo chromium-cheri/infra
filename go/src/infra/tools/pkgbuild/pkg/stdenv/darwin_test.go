@@ -34,7 +34,7 @@ func TestImportDarwin(t *testing.T) {
 			},
 			BuildPlatform: generators.NewPlatform("darwin", "arm64"),
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, xcodeSelectUses.Snapshot(), should.HaveLength(1))
 		assert.Loosely(t, xcodeBuildUses.Snapshot(), should.HaveLength(1))
 		assert.Loosely(t, gs, should.ContainMatch[generators.Generator](&generators.ImportTargets{

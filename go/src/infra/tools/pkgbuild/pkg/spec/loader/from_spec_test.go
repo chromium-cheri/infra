@@ -45,7 +45,7 @@ func TestCreateParser(t *testing.T) {
 				Build: &spec.Spec_Create_Build{},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.create, should.Match(&spec.Spec_Create{
 			Source: &spec.Spec_Create_Source{
 				Method: &spec.Spec_Create_Source_Url{
@@ -85,7 +85,7 @@ func TestCreateParser(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.create, should.Match(&spec.Spec_Create{
 			Source: &spec.Spec_Create_Source{
 				Method: &spec.Spec_Create_Source_Url{
@@ -122,7 +122,7 @@ func TestCreateParser(t *testing.T) {
 				Unsupported: true,
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.create, should.Match(&spec.Spec_Create{
 			Source: &spec.Spec_Create_Source{
 				Method: &spec.Spec_Create_Source_Url{
@@ -203,7 +203,7 @@ func TestCreateParser(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.create, should.Match(&spec.Spec_Create{
 			Source: &spec.Spec_Create_Source{
 				Method: &spec.Spec_Create_Source_Url{
@@ -227,11 +227,11 @@ func TestParseSource(t *testing.T) {
 
 		r := &MockSourceResolver{}
 		sinfo, err := r.Resolve(ctx, "linux-amd64", "", def.Spec.Create[0].Source)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		p, err := newCreateParser("linux-amd64", def.Spec.Create)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParseSource(def, sinfo, "pkg_prefix/src_prefix")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		return p
 	}
 
@@ -416,9 +416,9 @@ func TestFindPatch(t *testing.T) {
 				Build: &spec.Spec_Create_Build{},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.FindPatches("something", dir)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Patches, should.Match([]string{
 			filepath.Join("{{.something}}", "patches1", "01-file2"),
 			filepath.Join("{{.something}}", "patches1", "02-file1"),
@@ -434,9 +434,9 @@ func TestFindPatch(t *testing.T) {
 				Build: &spec.Spec_Create_Build{},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.FindPatches("something", dir)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Patches, should.Match([]string{
 			filepath.Join("{{.something}}", "patches1", "01-file2"),
 			filepath.Join("{{.something}}", "patches1", "02-file1"),
@@ -453,9 +453,9 @@ func TestParseBuilder(t *testing.T) {
 				Build: &spec.Spec_Create_Build{},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParseBuilder()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Installer, should.Equal(`["install.sh"]`))
 	})
 	ftt.Run("customize", t, func(t *ftt.Test) {
@@ -466,9 +466,9 @@ func TestParseBuilder(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParseBuilder()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Installer, should.Equal(`["install.py"]`))
 	})
 }
@@ -479,13 +479,13 @@ func TestParsePackage(t *testing.T) {
 
 		r := &MockSourceResolver{}
 		sinfo, err := r.Resolve(ctx, "linux-amd64", "", def.Spec.Create[0].Source)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		p, err := newCreateParser("linux-amd64", def.Spec.Create)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParseSource(def, sinfo, "pkg_prefix/src_prefix")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParsePackage()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		return p
 	}
 
@@ -581,11 +581,11 @@ func TestLoadDependencies(t *testing.T) {
 		cfg := DefaultSpecLoaderConfig("linux-amd64")
 		cfg.SourceResolver = &MockSourceResolver{}
 		root, err := filepath.Abs("testdata")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		l, err := NewSpecLoader(root, cfg)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = l.LoadSourceInfos(ctx, []string{"linux-amd64", "linux-arm64"}, true, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assert.Loosely(t, l.ListAllByFullName(), should.Match([]string{
 			"tests/unavailable_arm64",
@@ -602,9 +602,9 @@ func TestLoadDependencies(t *testing.T) {
 
 		t.Run("no install", func(t *ftt.Test) {
 			p, err := newCreateParser("linux-amd64", []*spec.Spec_Create{{}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = p.ParseBuilder()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p.Enviroments.Get("_3PP_NO_INSTALL"), should.Equal("1"))
 		})
 		t.Run("tool", func(t *ftt.Test) {
@@ -615,12 +615,12 @@ func TestLoadDependencies(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = p.LoadDependencies("linux-amd64", l)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			a, err := p.Dependencies[0].Generate(context.Background(), plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, a.Name, should.Equal("ninja"))
 			assert.Loosely(t, a.Metadata.Cipd, should.Match(&core.Action_Metadata_CIPD{
 				Name:    "tools/ninja/linux-amd64",
@@ -636,12 +636,12 @@ func TestLoadDependencies(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = p.LoadDependencies("linux-amd64", l)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			a, err := p.Dependencies[0].Generate(context.Background(), plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, a.Name, should.Equal("ninja"))
 			assert.Loosely(t, a.Metadata.Cipd, should.Match(&core.Action_Metadata_CIPD{
 				Name:    "tools/ninja/linux-arm64",
@@ -661,12 +661,12 @@ func TestLoadDependencies(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = p.LoadDependencies("linux-amd64", l)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			a, err := p.Dependencies[0].Generate(context.Background(), plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, a.Name, should.Equal("ninja"))
 			assert.Loosely(t, a.Spec, should.Match(&core.Action_Cipd{
 				Cipd: &core.ActionCIPDExport{
@@ -674,7 +674,7 @@ func TestLoadDependencies(t *testing.T) {
 				},
 			}))
 			a, err = p.Dependencies[1].Generate(context.Background(), plats)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, a.Name, should.Equal("ninja"))
 			assert.Loosely(t, a.Spec, should.Match(&core.Action_Cipd{
 				Cipd: &core.ActionCIPDExport{
@@ -690,7 +690,7 @@ func TestLoadDependencies(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = p.LoadDependencies("linux-amd64", l)
 			assert.Loosely(t, errors.Is(err, spec.ErrPackageNotAvailable), should.BeTrue)
 		})
@@ -706,9 +706,9 @@ func TestParseExternalDependencies(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParseExternalDependencies("something", "linux-amd64")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Dependencies, should.HaveLength(1))
 		assert.Loosely(t, p.Dependencies[0], should.Match(generators.Dependency{
 			Type: generators.DepsBuildHost,
@@ -738,9 +738,9 @@ func TestParseExternalDependencies(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = p.ParseExternalDependencies("something", "linux-amd64")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, p.Dependencies, should.HaveLength(1))
 		assert.Loosely(t, p.Dependencies[0], should.Match(generators.Dependency{
 			Type: generators.DepsHostTarget,

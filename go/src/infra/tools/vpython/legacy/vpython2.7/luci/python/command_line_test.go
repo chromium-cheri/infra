@@ -219,7 +219,7 @@ func TestParseCommandLine(t *testing.T) {
 		for i, tc := range successes {
 			t.Run(fmt.Sprintf(`Success case #%d: %v`, i, tc.args), func(t *ftt.Test) {
 				cmd, err := ParseCommandLine(tc.args)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				builtArgs := cmd.BuildArgs()
 				assert.Loosely(t, cmd, should.Resemble(&tc.cmd))
@@ -228,7 +228,7 @@ func TestParseCommandLine(t *testing.T) {
 				// Round-trip!
 				roundTripBuiltArgs := cmd.BuildArgs()
 				cmd, err = ParseCommandLine(builtArgs)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cmd, should.Resemble(&tc.cmd))
 				assert.Loosely(t, roundTripBuiltArgs, should.Resemble(tc.build))
 				assert.Loosely(t, roundTripBuiltArgs, should.Resemble(builtArgs))
@@ -326,7 +326,7 @@ func TestCommandLine(t *testing.T) {
 
 		t.Run(`Adding a flag to a command-line with a flag separator`, func(t *ftt.Test) {
 			cl, err := ParseCommandLine([]string{"--", "foo", "bar"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			cl.AddSingleFlag("B")
 			cl.AddSingleFlag("E")

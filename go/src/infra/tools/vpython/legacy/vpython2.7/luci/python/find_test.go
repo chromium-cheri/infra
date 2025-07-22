@@ -98,11 +98,11 @@ func TestFind(t *testing.T) {
 				lookPathVersion = tc.foundVersion
 				interp, err := Find(c, tc.version, testLookPath)
 				if tc.err == "" {
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 
 					// Success case. Version will be cached.
 					version, err := interp.GetVersion(c)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, filepath.Base(interp.Python), should.Equal(tc.found))
 					assert.Loosely(t, tc.version.IsSatisfiedBy(version), should.BeTrue)
 				} else {

@@ -79,7 +79,7 @@ func TestLoadForScript(t *testing.T) {
 				"foo/bar.vpython":         goodSpecData,
 			})
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz"), true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("foo/bar.vpython")))
 		})
@@ -103,7 +103,7 @@ func TestLoadForScript(t *testing.T) {
 				"foo/__init__.py":         "",
 			})
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz"), true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.BeNil)
 			assert.Loosely(t, path, should.BeEmpty)
 		})
@@ -114,7 +114,7 @@ func TestLoadForScript(t *testing.T) {
 				"pants.py.vpython": goodSpecData,
 			})
 			spec, path, err := l.LoadForScript(c, makePath("pants.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("pants.py.vpython")))
 		})
@@ -133,7 +133,7 @@ func TestLoadForScript(t *testing.T) {
 				"pants.py": "PANTS!",
 			})
 			spec, path, err := l.LoadForScript(c, makePath("pants.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.BeNil)
 			assert.Loosely(t, path, should.BeEmpty)
 		})
@@ -155,7 +155,7 @@ func TestLoadForScript(t *testing.T) {
 				}, "\n"),
 			})
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz"), true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("foo/bar/baz/__main__.py")))
 		})
@@ -177,7 +177,7 @@ func TestLoadForScript(t *testing.T) {
 				}, "\n"),
 			})
 			spec, path, err := l.LoadForScript(c, makePath("pants.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("pants.py")))
 		})
@@ -203,7 +203,7 @@ func TestLoadForScript(t *testing.T) {
 			})
 
 			spec, path, err := l.LoadForScript(c, makePath("pants.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("pants.py")))
 		})
@@ -257,7 +257,7 @@ func TestLoadForScript(t *testing.T) {
 			})
 
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("common.vpython")))
 		})
@@ -273,7 +273,7 @@ func TestLoadForScript(t *testing.T) {
 			})
 
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("ohaithere.friend")))
 		})
@@ -287,7 +287,7 @@ func TestLoadForScript(t *testing.T) {
 			})
 
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.BeNil)
 			assert.Loosely(t, path, should.BeEmpty)
 		})
@@ -301,7 +301,7 @@ func TestLoadForScript(t *testing.T) {
 			})
 
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz.py"), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("common.vpython")))
 		})
@@ -315,7 +315,7 @@ func TestLoadForScript(t *testing.T) {
 			})
 
 			spec, path, err := l.LoadForScript(c, makePath("foo/bar/baz"), true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, spec, should.Match(goodSpec))
 			assert.Loosely(t, path, should.Equal(makePath("common.vpython")))
 		})

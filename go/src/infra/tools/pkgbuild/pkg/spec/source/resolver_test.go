@@ -34,7 +34,7 @@ func TestResolveSourceSpec(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.Match(&SourceInfo{
 				Version: "1.5.6",
 				Source: &SourceInfo_Git_{
@@ -47,7 +47,7 @@ func TestResolveSourceSpec(t *testing.T) {
 		})
 		t.Run("script", func(t *ftt.Test) {
 			f, err := os.CreateTemp(t.TempDir(), "*.py")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, f.Close(), should.BeNil)
 
 			execmock.Simple.WithArgs("=latest").Mock(ctx, execmock.SimpleInput{
@@ -67,7 +67,7 @@ func TestResolveSourceSpec(t *testing.T) {
 
 			t.Run("ok", func(t *ftt.Test) {
 				info, err := r.Resolve(ctx, "windows-amd64", "", src)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, info, should.Match(&SourceInfo{
 					Version: "3.11.9",
 					Source: &SourceInfo_Http{
@@ -87,7 +87,7 @@ func TestResolveSourceSpec(t *testing.T) {
 			t.Run("fetch checkout", func(t *ftt.Test) {
 				src.GetScript().UseFetchCheckoutWorkflow = true
 				info, err := r.Resolve(ctx, "windows-amd64", "", src)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, info, should.Match(&SourceInfo{
 					Version: "3.11.9",
 				}))
@@ -104,7 +104,7 @@ func TestResolveSourceSpec(t *testing.T) {
 				UnpackArchive:  true,
 				CpeBaseAddress: "cpe:/a:zlib:zlib",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.Match(&SourceInfo{
 				Version: "1.2.12",
 				Source: &SourceInfo_Http{

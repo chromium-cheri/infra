@@ -72,14 +72,14 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 		cipdPlatform := platform.CurrentPlatform()
 
 		loader, err := loader.NewSpecLoader(specs, MockSpecLoaderConfig(cipdPlatform))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = loader.LoadSourceInfos(ctx, []string{cipdPlatform}, true, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		initStdenv(t, buildPlatform)
 
 		pm, err := workflow.NewLocalPackageManager(storeTemp)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		plats := generators.Platforms{
 			Build:  buildPlatform,
@@ -100,9 +100,9 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 		t.Run("build ninja", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/ninja")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			pkg := pkgs[len(pkgs)-1]
 			env := environ.New(pkg.Derivation.Env)
@@ -113,9 +113,9 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 		t.Run("Build go", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/go")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			pkg := pkgs[len(pkgs)-1]
 			env := environ.New(pkg.Derivation.Env)
@@ -126,9 +126,9 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 		t.Run("Build virtualenv (universal)", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/virtualenv")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			pkg := pkgs[len(pkgs)-1]
 			env := environ.New(pkg.Derivation.Env)
@@ -156,14 +156,14 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 		cipdTarget := "linux-arm64"
 
 		loader, err := loader.NewSpecLoader(specs, MockSpecLoaderConfig(cipdTarget))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = loader.LoadSourceInfos(ctx, []string{cipdHost, cipdTarget}, true, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		initStdenv(t, buildPlatform)
 
 		pm, err := workflow.NewLocalPackageManager(storeTemp)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		plats := generators.Platforms{
 			Build:  buildPlatform,
@@ -184,9 +184,9 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 		t.Run("build packages", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/ninja")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			pkg := pkgs[len(pkgs)-1]
 			env := environ.New(pkg.Derivation.Env)
@@ -197,9 +197,9 @@ func TestBuildPackagesFromSpec(t *testing.T) {
 
 		t.Run("Build virtualenv (universal)", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/virtualenv")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			pkg := pkgs[len(pkgs)-1]
 			env := environ.New(pkg.Derivation.Env)
@@ -246,14 +246,14 @@ func TestRootPackges(t *testing.T) {
 		cipdPlatform := "linux-amd64"
 
 		loader, err := loader.NewSpecLoader(specs, MockSpecLoaderConfig(cipdPlatform))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = loader.LoadSourceInfos(ctx, []string{cipdPlatform}, true, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		initStdenv(t, buildPlatform)
 
 		pm, err := workflow.NewLocalPackageManager(storeTemp)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		plats := generators.Platforms{
 			Build:  buildPlatform,
@@ -266,7 +266,7 @@ func TestRootPackges(t *testing.T) {
 		var loaded []generators.Generator
 		load := func(name string) {
 			g, err := loader.FromSpec(name, cipdPlatform, cipdPlatform)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			loaded = append(loaded, g)
 		}
 
@@ -276,12 +276,12 @@ func TestRootPackges(t *testing.T) {
 
 			builder := workflow.NewBuilder(plats, pm, actions.NewActionProcessor())
 			pkgs, err := builder.GeneratePackages(ctx, loaded)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rootSteps := NewRootSteps()
 			for _, pkg := range pkgs {
 				_, err = rootSteps.UpdateRoot(ctx, pkg)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 			var roots []string
 			for id, s := range rootSteps {
@@ -315,14 +315,14 @@ func TestRootPackges(t *testing.T) {
 		cipdTarget := "linux-arm64"
 
 		loader, err := loader.NewSpecLoader(specs, MockSpecLoaderConfig(cipdTarget))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = loader.LoadSourceInfos(ctx, []string{cipdHost, cipdTarget}, true, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		initStdenv(t, buildPlatform)
 
 		pm, err := workflow.NewLocalPackageManager(storeTemp)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		plats := generators.Platforms{
 			Build:  buildPlatform,
@@ -335,7 +335,7 @@ func TestRootPackges(t *testing.T) {
 		var loaded []generators.Generator
 		load := func(name string) {
 			g, err := loader.FromSpec(name, cipdHost, cipdTarget)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			loaded = append(loaded, g)
 		}
 
@@ -344,12 +344,12 @@ func TestRootPackges(t *testing.T) {
 
 			builder := workflow.NewBuilder(plats, pm, actions.NewActionProcessor())
 			pkgs, err := builder.GeneratePackages(ctx, loaded)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rootSteps := NewRootSteps()
 			for _, pkg := range pkgs {
 				_, err = rootSteps.UpdateRoot(ctx, pkg)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 			var roots []string
 			for id, s := range rootSteps {
@@ -390,14 +390,14 @@ func TestPackageSources(t *testing.T) {
 		cipdPlatform := "linux-amd64"
 
 		loader, err := loader.NewSpecLoader(specs, MockSpecLoaderConfig(cipdPlatform))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		err = loader.LoadSourceInfos(ctx, []string{cipdPlatform}, true, false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		initStdenv(t, buildPlatform)
 
 		pm, err := workflow.NewLocalPackageManager(storeTemp)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		plats := generators.Platforms{
 			Build:  buildPlatform,
@@ -418,9 +418,9 @@ func TestPackageSources(t *testing.T) {
 
 		t.Run("git source", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/ninja")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			verifySource(t, pkgs, &core.Action_Metadata{
 				Cipd: &core.Action_Metadata_CIPD{
@@ -433,9 +433,9 @@ func TestPackageSources(t *testing.T) {
 
 		t.Run("url source", func(t *ftt.Test) {
 			err := b.Load(ctx, "static_libs/curl")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			verifySource(t, pkgs, &core.Action_Metadata{
 				Cipd: &core.Action_Metadata_CIPD{
@@ -448,9 +448,9 @@ func TestPackageSources(t *testing.T) {
 
 		t.Run("script source", func(t *ftt.Test) {
 			err := b.Load(ctx, "tools/go")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pkgs, err := b.BuildAll(ctx, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			verifySource(t, pkgs, &core.Action_Metadata{
 				Cipd: &core.Action_Metadata_CIPD{

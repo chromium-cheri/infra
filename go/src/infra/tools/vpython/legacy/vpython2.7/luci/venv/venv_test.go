@@ -96,13 +96,13 @@ func TestResolvePythonInterpreter(t *testing.T) {
 			assert.Loosely(t, cfg.si.Python, should.Equal(ri.py.Python))
 
 			vers, err := python.ParseVersion(s.PythonVersion)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, vers.IsSatisfiedBy(ri.version), should.BeTrue)
 		})
 
 		t.Run(`Can resolve Runtime information`, func(t *ftt.Test) {
 			r, err := ri.py.GetRuntime(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.Path, should.NotEqual(""))
 			assert.Loosely(t, r.Prefix, should.NotEqual(""))
 			assert.Loosely(t, r.Hash, should.NotEqual(""))
@@ -136,7 +136,7 @@ func TestResolvePythonInterpreter(t *testing.T) {
 				assert.Loosely(t, cfg.si.Python, should.Equal(pythonGeneric.py.Python))
 
 				vers, err := python.ParseVersion(s.PythonVersion)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, vers.IsSatisfiedBy(pythonGeneric.version), should.BeTrue)
 			})
 		}
@@ -293,11 +293,11 @@ func testVirtualEnvWith(t *testing.T, ri *resolvedInterpreter) {
 
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// We should be able to delete it.
 			v, err := config.makeEnv(c, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, v.Delete(c), should.BeNil)
 			assert.Loosely(t, v.Root, convey.Adapt(shouldNotExist)())
@@ -324,7 +324,7 @@ func testVirtualEnvWith(t *testing.T, ri *resolvedInterpreter) {
 					}
 				}
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// All Environments must be equal.
 			var archetype *vpython.Environment

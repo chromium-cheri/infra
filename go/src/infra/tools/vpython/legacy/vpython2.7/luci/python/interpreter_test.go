@@ -112,11 +112,11 @@ func TestInterpreterGetVersion(t *testing.T) {
 				versionString = tc.output
 
 				vers, err := i.GetVersion(c)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, vers, should.Resemble(tc.vers))
 
 				cachedVers, err := i.GetVersion(c)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, cachedVers, should.Resemble(vers))
 			})
 		}
