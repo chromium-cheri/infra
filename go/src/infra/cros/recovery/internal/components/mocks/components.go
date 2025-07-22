@@ -6,12 +6,13 @@ package mocks
 
 import (
 	context "context"
-	components "go.chromium.org/infra/cros/recovery/internal/components"
+	exec "os/exec"
 	reflect "reflect"
 	time "time"
 
 	gomock "github.com/golang/mock/gomock"
 	xmlrpc "go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
+	components "go.chromium.org/infra/cros/recovery/internal/components"
 )
 
 // MockSSHRunResponse is a mock of SSHRunResponse interface.
@@ -180,7 +181,7 @@ func (m *MockServod) EXPECT() *MockServodMockRecorder {
 }
 
 // Call mocks base method.
-func (m *MockServod) Call(ctx context.Context, method string, timeout time.Duration, args ...interface{}) (*xmlrpc.Value, error) {
+func (m *MockServod) Call(ctx context.Context, method string, timeout time.Duration, args ...any) (*xmlrpc.Value, error) {
 	m.ctrl.T.Helper()
 	varargs := []interface{}{ctx, method, timeout}
 	for _, a := range args {
@@ -243,7 +244,7 @@ func (mr *MockServodMockRecorder) Port() *gomock.Call {
 }
 
 // Set mocks base method.
-func (m *MockServod) Set(ctx context.Context, cmd string, val interface{}) error {
+func (m *MockServod) Set(ctx context.Context, cmd string, val any) error {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "Set", ctx, cmd, val)
 	ret0, _ := ret[0].(error)
@@ -254,4 +255,60 @@ func (m *MockServod) Set(ctx context.Context, cmd string, val interface{}) error
 func (mr *MockServodMockRecorder) Set(ctx, cmd, val interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Set", reflect.TypeOf((*MockServod)(nil).Set), ctx, cmd, val)
+}
+
+// MockCMDExecutor is a mock of CMDExecutor interface.
+type MockCMDExecutor struct {
+	ctrl     *gomock.Controller
+	recorder *MockCMDExecutorMockRecorder
+}
+
+// MockCMDExecutorMockRecorder is the mock recorder for MockCMDExecutor.
+type MockCMDExecutorMockRecorder struct {
+	mock *MockCMDExecutor
+}
+
+// NewMockCMDExecutor creates a new mock instance.
+func NewMockCMDExecutor(ctrl *gomock.Controller) *MockCMDExecutor {
+	mock := &MockCMDExecutor{ctrl: ctrl}
+	mock.recorder = &MockCMDExecutorMockRecorder{mock}
+	return mock
+}
+
+// EXPECT returns an object that allows the caller to indicate expected use.
+func (m *MockCMDExecutor) EXPECT() *MockCMDExecutorMockRecorder {
+	return m.recorder
+}
+
+// Create mocks base method.
+func (m *MockCMDExecutor) Create(name string, arg ...string) *exec.Cmd {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{name}
+	for _, a := range arg {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "Create", varargs...)
+	ret0, _ := ret[0].(*exec.Cmd)
+	return ret0
+}
+
+// Create indicates an expected call of Create.
+func (mr *MockCMDExecutorMockRecorder) Create(name interface{}, arg ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{name}, arg...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Create", reflect.TypeOf((*MockCMDExecutor)(nil).Create), varargs...)
+}
+
+// Run mocks base method.
+func (m *MockCMDExecutor) Run(cmd *exec.Cmd) error {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "Run", cmd)
+	ret0, _ := ret[0].(error)
+	return ret0
+}
+
+// Run indicates an expected call of Run.
+func (mr *MockCMDExecutorMockRecorder) Run(cmd interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Run", reflect.TypeOf((*MockCMDExecutor)(nil).Run), cmd)
 }

@@ -12,7 +12,6 @@ import (
 	"io"
 	"net/http"
 	"net/url"
-	"os/exec"
 	"strconv"
 	"strings"
 
@@ -20,6 +19,7 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	"go.chromium.org/infra/cros/recovery/internal/components"
 	"go.chromium.org/infra/cros/recovery/internal/log"
 )
 
@@ -60,7 +60,8 @@ type AMTClient struct {
 	// The "nonce count" tracks the number of requests sent in
 	// response to a given nonce value. Required when using "auth"
 	// or "auth-int" modes.
-	nc int
+	nc  int
+	cmd components.CMDExecutor
 }
 
 // NewAMTClient returns a new AMTClient instance.
@@ -72,7 +73,8 @@ func NewAMTClient(ctx context.Context, hostname string, username string, passwor
 			TLSClientConfig: &tlsConfig,
 		}
 	}
-	return &AMTClient{hostname, username, password, useTLS, &t, 0}
+	cmd := components.DefaultCMDExecutor{}
+	return &AMTClient{hostname, username, password, useTLS, &t, 0, &cmd}
 }
 
 // uri returns the WS-Management endpoint URI.
@@ -206,12 +208,12 @@ func (c AMTClient) SetPowerState(ctx context.Context, state string) error {
 
 // Ping the AMT interface count times or until it responds.
 func (c AMTClient) Ping(count int) error {
+	// Ping once with a timeout of one second.
+	cmd := c.cmd.Create("ping", c.hostname, "-c", "1", "-W", "1")
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
 	for range count {
-		// Ping once with a timeout of one second.
-		cmd := exec.Command("ping", c.hostname, "-c", "1", "-W", "1")
-		var stderr bytes.Buffer
-		cmd.Stderr = &stderr
-		if err := cmd.Run(); err == nil {
+		if err := c.cmd.Run(cmd); err == nil {
 			return nil
 		}
 	}

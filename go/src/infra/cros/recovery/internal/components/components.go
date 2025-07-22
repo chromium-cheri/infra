@@ -9,6 +9,7 @@ package components
 
 import (
 	"context"
+	"os/exec"
 	"time"
 
 	"go.chromium.org/chromiumos/config/go/api/test/xmlrpc"
@@ -74,4 +75,24 @@ type Servod interface {
 	Has(ctx context.Context, command string) error
 	// Port provides port used for running servod daemon.
 	Port() int
+}
+
+// CMDExecutor is a wrapper that allows os/exec calls to be mocked.
+//
+// exec.Command does not provide an interface for easy replacement.
+type CMDExecutor interface {
+	Run(cmd *exec.Cmd) error
+	Create(name string, arg ...string) *exec.Cmd
+}
+
+// DefaultCMDExecutor is a concrete implementation of CMDExecutor
+// that uses the standard os/exec package.
+type DefaultCMDExecutor struct{}
+
+func (d *DefaultCMDExecutor) Run(cmd *exec.Cmd) error {
+	return cmd.Run()
+}
+
+func (d *DefaultCMDExecutor) Create(name string, arg ...string) *exec.Cmd {
+	return exec.Command(name, arg...)
 }
