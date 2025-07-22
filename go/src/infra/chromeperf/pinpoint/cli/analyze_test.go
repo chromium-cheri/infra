@@ -34,12 +34,12 @@ func TestAnalyzeTelemetryExperiment(t *testing.T) {
 	// structures without requiring files
 	m, err := loadManifestFromPath("testdata/11ac8128320000/manifest.yaml")
 	ftt.Run("Given a telemetry experiment manifest with known significant differences", t, func(t *ftt.Test) {
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("When we analyze the artifacts", func(t *ftt.Test) {
 			rootDir, err := filepath.Abs("testdata/11ac8128320000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			r, err := analyzeExperiment(m, rootDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r, should.NotBeNil)
 			assert.Loosely(t, len(r.Reports), should.Equal(2))
 			t.Run("Then we verify the overall p-value", func(t *ftt.Test) {
@@ -69,10 +69,10 @@ func TestAnalyzeTelemetryExperiment(t *testing.T) {
 				},
 			}
 			wd, err := filepath.Abs("testdata")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			r, err := m.doAnalyzeExperiment(ctx, wd, j)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r, should.NotBeNil)
 			assert.Loosely(t, r.OverallPValue, should.NotEqual(0.0))
 			assert.Loosely(t, r.Reports, should.NotBeNil)
@@ -81,18 +81,18 @@ func TestAnalyzeTelemetryExperiment(t *testing.T) {
 
 	ftt.Run("Report serializes to JSON", t, func(t *ftt.Test) {
 		m, err := loadManifestFromPath("testdata/11ac8128320000/manifest.yaml")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("When we analyze the artifacts", func(t *ftt.Test) {
 			rootDir, err := filepath.Abs("testdata/11ac8128320000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			r, err := analyzeExperiment(m, rootDir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r, should.NotBeNil)
 			t.Run("The report struct should encode to JSON without errors", func(t *ftt.Test) {
 				buf := &bytes.Buffer{}
 				enc := json.NewEncoder(buf)
 				err := enc.Encode(r)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, len(buf.Bytes()), should.BeGreaterThan(0))
 			})
 		})

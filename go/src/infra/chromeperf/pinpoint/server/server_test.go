@@ -110,7 +110,7 @@ func TestServerService(t *testing.T) {
 
 		t.Run("When we connect to the Pinpoint service", func(t *ftt.Test) {
 			conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Cleanup(func() { conn.Close() })
 			client := proto.NewPinpointClient(conn)
 
@@ -130,7 +130,7 @@ func TestServerService(t *testing.T) {
 
 		t.Run("When we connect to the Pinpoint service", func(t *ftt.Test) {
 			conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer conn.Close()
 			client := proto.NewPinpointClient(conn)
 			t.Run("Then requests to ScheduleJob will fail with 'missing required auth header'", func(t *ftt.Test) {
@@ -164,7 +164,7 @@ func TestGetJob(t *testing.T) {
 		dialer := registerPinpointServer(t, &pinpointServer{legacyPinpointService: ts.URL, LegacyClient: &http.Client{}})
 
 		conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer conn.Close()
 		client := proto.NewPinpointClient(conn)
 
@@ -174,7 +174,7 @@ func TestGetJob(t *testing.T) {
 			})
 
 			t.Run("Then we find details in the response proto", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, j.Name, should.Equal(definedJobName))
 			})
 		})
@@ -203,7 +203,7 @@ func TestGetJob(t *testing.T) {
 				Name: definedJobName,
 			})
 			t.Run("Then we find the results in the response", func(t *ftt.Test) {
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				exp := j.JobSpec.GetExperiment()
 				assert.Loosely(t, exp, should.NotBeNil)
 				assert.Loosely(t, exp.BaseCommit.GitHash, should.Equal("0d8952cfc50b039bf50320c9d3db82b164f3e549"))
@@ -242,7 +242,7 @@ func TestCancelJob(t *testing.T) {
 		dialer := registerPinpointServer(t, &pinpointServer{legacyPinpointService: ts.URL, LegacyClient: &http.Client{}})
 
 		conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer conn.Close()
 		client := proto.NewPinpointClient(conn)
 
@@ -266,7 +266,7 @@ func TestCancelJob(t *testing.T) {
 				})
 				t.Run("We can cancel a job with name and reason", func(t *ftt.Test) {
 					j, err := client.CancelJob(ctx, &proto.CancelJobRequest{Name: definedJobName, Reason: "because"})
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, j.Name, should.Equal(definedJobName))
 				})
 				t.Run("We fail to cancel a missing job", func(t *ftt.Test) {
@@ -295,13 +295,13 @@ func TestListJob(t *testing.T) {
 		dialer := registerPinpointServer(t, &pinpointServer{legacyPinpointService: ts.URL, LegacyClient: &http.Client{}})
 
 		conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer conn.Close()
 		client := proto.NewPinpointClient(conn)
 
 		t.Run("listing results is successful", func(t *ftt.Test) {
 			_, err := client.ListJobs(ctx, &proto.ListJobsRequest{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("filters in the RPC request make it to the legacy service", func(t *ftt.Test) {
 			const filter = "THE FILTER"
@@ -309,7 +309,7 @@ func TestListJob(t *testing.T) {
 			getURLs := ts.startRecord()
 			_, err := client.ListJobs(ctx, &proto.ListJobsRequest{Filter: filter})
 			urls := getURLs()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(urls), should.Equal(1))
 			assert.Loosely(t, urls[0].String(), should.ContainSubstring(url.QueryEscape(filter)))
 		})
@@ -336,7 +336,7 @@ func TestScheduleJob(t *testing.T) {
 		dialer := registerPinpointServer(t, &pinpointServer{legacyPinpointService: ts.URL, LegacyClient: &http.Client{}})
 
 		conn, err := grpc.DialContext(ctx, "bufnet", grpc.WithContextDialer(dialer), grpc.WithInsecure())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer conn.Close()
 		client := proto.NewPinpointClient(conn)
 
@@ -366,7 +366,7 @@ func TestScheduleJob(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, j.Name, should.Equal(jobName))
 			})
 
@@ -387,7 +387,7 @@ func TestScheduleJob(t *testing.T) {
 						},
 					},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, j.Name, should.Equal(jobName))
 			})
 		})

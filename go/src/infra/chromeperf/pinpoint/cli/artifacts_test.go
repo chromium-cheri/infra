@@ -24,7 +24,7 @@ import (
 func TestCasHandling(t *testing.T) {
 	ftt.Run("Parse components from CAS URL", t, func(t *ftt.Test) {
 		instance, hash, bytes, err := extractCasParamsFromURL("https://cas-viewer.appspot.com/projects/chrome-swarming/instances/default_instance/blobs/327d759be13ebe68392ab8deec4fba29243b96eea2cdc10a2a3b7eac44088123/176/tree")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, string(instance), should.Equal("projects/chrome-swarming/instances/default_instance"))
 		assert.Loosely(t, string(hash), should.Equal("327d759be13ebe68392ab8deec4fba29243b96eea2cdc10a2a3b7eac44088123"))
 		assert.Loosely(t, int64(bytes), should.Equal(176))

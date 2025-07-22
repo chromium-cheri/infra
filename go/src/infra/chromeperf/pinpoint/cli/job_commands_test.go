@@ -39,7 +39,7 @@ func TestFilter(t *testing.T) {
 		ctx := context.Background()
 		actual, err := filter(ctx, &lj, generateMockGetEmail(testEmail, nil))
 		expected := "user=email@example.com"
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Equal(expected))
 	})
 	ftt.Run("filter should return 'user=email@example.com' if it's empty.", t, func(t *ftt.Test) {
@@ -49,7 +49,7 @@ func TestFilter(t *testing.T) {
 		ctx := context.Background()
 		actual, err := filter(ctx, &lj, generateMockGetEmail(testEmail, nil))
 		expected := "user=email@example.com"
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Equal(expected))
 	})
 	ftt.Run("filter should return the empty string if getEmail returns an error.", t, func(t *ftt.Test) {
@@ -59,7 +59,7 @@ func TestFilter(t *testing.T) {
 		ctx := context.Background()
 		actual, err := filter(ctx, &lj, generateMockGetEmail(testEmail, errors.New("Mock")))
 		expected := ""
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, actual, should.Equal(expected))
 	})
 }

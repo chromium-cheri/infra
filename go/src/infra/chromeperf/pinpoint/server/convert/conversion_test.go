@@ -83,7 +83,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we have the user agent.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -135,7 +135,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"priority": fmt.Sprintf("%d", testPriority)}))
@@ -157,7 +157,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -196,7 +196,7 @@ func TestSimpleConversions(t *testing.T) {
 							Test:        "some-test"}}}
 				proto.Merge(gtestJob, job)
 				v, err := JobToValues(gtestJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -242,7 +242,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -287,7 +287,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -326,7 +326,7 @@ func TestSimpleConversions(t *testing.T) {
 							Test:        "some-test"}}}
 				proto.Merge(gtestJob, job)
 				v, err := JobToValues(gtestJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -389,7 +389,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -436,7 +436,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -477,7 +477,7 @@ func TestSimpleConversions(t *testing.T) {
 							Test:        "some-test"}}}
 				proto.Merge(gtestJob, job)
 				v, err := JobToValues(gtestJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -526,7 +526,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -574,7 +574,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -617,7 +617,7 @@ func TestSimpleConversions(t *testing.T) {
 							Test:        "some-test"}}}
 				proto.Merge(gtestJob, job)
 				v, err := JobToValues(gtestJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -727,7 +727,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -773,7 +773,7 @@ func TestSimpleConversions(t *testing.T) {
 							Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"end_git_hash": "60061ec0de",
 				}))
@@ -794,7 +794,7 @@ func TestSimpleConversions(t *testing.T) {
 								Statistic:     pinpoint_proto.TelemetryBenchmark_NONE}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -839,7 +839,7 @@ func TestSimpleConversions(t *testing.T) {
 							}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -888,7 +888,7 @@ func TestSimpleConversions(t *testing.T) {
 							}}}
 				proto.Merge(telemetryJob, job)
 				v, err := JobToValues(telemetryJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -931,7 +931,7 @@ func TestSimpleConversions(t *testing.T) {
 							Test:        "some-test"}}}
 				proto.Merge(gtestJob, job)
 				v, err := JobToValues(gtestJob, "user@example.com")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				// Check that we support the required fields for all Pinpoint jobs.
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
@@ -1008,14 +1008,14 @@ func TestGerritChangeToURL(t *testing.T) {
 			c.Patchset = 1
 			t.Run("Then we see the patchset in the URL", func(t *ftt.Test) {
 				u, err := gerritChangeToURL(c)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, u, should.Equal("https://host/c/123456/1"))
 			})
 		})
 		t.Run("When the patset is not provided", func(t *ftt.Test) {
 			t.Run("Then we see no patchset in the URL", func(t *ftt.Test) {
 				u, err := gerritChangeToURL(c)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, u, should.NotHaveSuffix("/1"))
 				assert.Loosely(t, u, should.Equal("https://host/c/123456"))
 			})
@@ -1052,10 +1052,10 @@ func TestJobToProto(t *testing.T) {
 	t.Parallel()
 	ftt.Run("Given a defined experiment", t, func(t *ftt.Test) {
 		lj, err := os.ReadFile("../testdata/defined-job-experiment.json")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("When we convert the legacy JSON", func(t *ftt.Test) {
 			p, err := JobToProto(strings.NewReader(string(lj)))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p, should.NotBeNil)
 			t.Run("Then we find the experiment URLs", func(t *ftt.Test) {
 				results := p.GetAbExperimentResults()
@@ -1085,10 +1085,10 @@ func TestJobToProto(t *testing.T) {
 	})
 	ftt.Run("Given an experiment with a batch id", t, func(t *ftt.Test) {
 		lj, err := os.ReadFile("../testdata/defined-job-experiment-with-batch-id.json")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("When we convert the legacy JSON", func(t *ftt.Test) {
 			p, err := JobToProto(strings.NewReader(string(lj)))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p, should.NotBeNil)
 			t.Run("Then we find the batch ID", func(t *ftt.Test) {
 				assert.Loosely(t, p.JobSpec.BatchId, should.Equal("batch-id-in-file"))
