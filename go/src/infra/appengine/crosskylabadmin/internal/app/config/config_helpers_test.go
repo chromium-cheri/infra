@@ -169,7 +169,7 @@ func TestChooseImplementation(t *testing.T) {
 			var pd *PermilleData
 			impl, err := pd.ChooseImplementation(ctx, 0.0)
 			assert.Loosely(t, impl, should.Equal(heuristics.ProdTaskType))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("zeroes", func(t *ftt.Test) {
 			pd := &PermilleData{Prod: 0.0, Latest: 0.0}

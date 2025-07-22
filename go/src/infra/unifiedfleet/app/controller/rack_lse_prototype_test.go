@@ -83,7 +83,7 @@ func TestDeleteRackLSEPrototype(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype2))
 
 			err := DeleteRackLSEPrototype(ctx, "rackLSEPrototype-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = configuration.GetRackLSEPrototype(ctx, "rackLSEPrototype-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -105,9 +105,9 @@ func TestBatchGetRackLSEPrototypes(t *testing.T) {
 				}
 			}
 			_, err := configuration.BatchUpdateRackLSEPrototypes(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := configuration.BatchGetRackLSEPrototypes(ctx, []string{"racklseprototype-batchGet-0", "racklseprototype-batchGet-1", "racklseprototype-batchGet-2", "racklseprototype-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -119,12 +119,12 @@ func TestBatchGetRackLSEPrototypes(t *testing.T) {
 		})
 		t.Run("Batch get rack lse prototypes  - empty input", func(t *ftt.Test) {
 			resp, err := configuration.BatchGetRackLSEPrototypes(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = configuration.BatchGetRackLSEPrototypes(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})

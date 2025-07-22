@@ -53,7 +53,7 @@ func TestCreateAsset(t *testing.T) {
 	ftt.Run("CreateAsset", t, func(t *ftt.Test) {
 		t.Run("Create new asset", func(t *ftt.Test) {
 			resp, err := CreateAsset(ctx, asset1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertAssetEqual(t, asset1, resp)
 		})
 		t.Run("Create existing asset", func(t *ftt.Test) {
@@ -86,10 +86,10 @@ func TestUpdateAsset(t *testing.T) {
 	ftt.Run("UpdateAsset", t, func(t *ftt.Test) {
 		t.Run("Update existing Asset", func(t *ftt.Test) {
 			resp, err := CreateAsset(ctx, asset1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertAssetEqual(t, asset1, resp)
 			resp, err = UpdateAsset(ctx, asset2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertAssetEqual(t, asset2, resp)
 		})
 		t.Run("Update non-existinent asset", func(t *ftt.Test) {
@@ -112,10 +112,10 @@ func TestGetAsset(t *testing.T) {
 	ftt.Run("GetAsset", t, func(t *ftt.Test) {
 		t.Run("Get asset by existing name", func(t *ftt.Test) {
 			resp, err := CreateAsset(ctx, asset1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertAssetEqual(t, resp, asset1)
 			resp, err = GetAsset(ctx, asset1.GetName())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertAssetEqual(t, resp, asset1)
 		})
 		t.Run("Get asset by non-existent name", func(t *ftt.Test) {
@@ -146,7 +146,7 @@ func TestGetAssetACL(t *testing.T) {
 			userCtx := mockUser(ctx, "chromo@chromium.org")
 			mockRealmPerms(userCtx, ufsutil.AtlLabAdminRealm, ufsutil.RegistrationsGet)
 			resp, err := GetAssetACL(userCtx, asset1.GetName())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertAssetEqual(t, resp, asset1)
 		})
 		t.Run("GetAssetACL - No user", func(t *ftt.Test) {
@@ -196,7 +196,7 @@ func TestDeleteAsset(t *testing.T) {
 			assert.Loosely(t, cerr, should.BeNil)
 			assertAssetEqual(t, resp, asset1)
 			err := DeleteAsset(ctx, asset1.GetName())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			res, err := GetAsset(ctx, asset1.GetName())
 			assert.Loosely(t, res, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -233,7 +233,7 @@ func TestListAssets(t *testing.T) {
 			resp, nextPageToken, err := ListAssets(ctx, 10, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets))
 		})
 
@@ -241,12 +241,12 @@ func TestListAssets(t *testing.T) {
 			resp, nextPageToken, err := ListAssets(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets[:3]))
 
 			resp, _, err = ListAssets(ctx, 7, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets[3:]))
 		})
 	})
@@ -300,7 +300,7 @@ func TestListAssetsACL(t *testing.T) {
 		t.Run("List assets - AnonymousUser", func(t *ftt.Test) {
 			// User anonymous sees nothing
 			resp, nextPageToken, err := ListAssetsACL(ctx, 100, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
@@ -314,62 +314,62 @@ func TestListAssetsACL(t *testing.T) {
 		t.Run("List assets - happy path, no permissions", func(t *ftt.Test) {
 			// User mermaid has no permissions, sees nothing
 			resp, nextPageToken, err := ListAssetsACL(ctxMermaid, 100, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List assets - happy path, single realm", func(t *ftt.Test) {
 			// User bat has permissions only for ATL and sees only those assets
 			resp, nextPageToken, err := ListAssetsACL(ctxBat, 3, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(assets[:3]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListAssetsACL(ctxBat, 100, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets[3:10]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List assets - happy path, two realms", func(t *ftt.Test) {
 			// User spider has permissions for both ATL and ACS. sees all the assets
 			resp, nextPageToken, err := ListAssetsACL(ctxSpider, 3, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(assets[:3]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListAssetsACL(ctxSpider, 7, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets[3:10]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListAssetsACL(ctxSpider, 100, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets[10:]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List assets - happy path, two realms, zone filter", func(t *ftt.Test) {
 			// User spider has permissions for both ATL and ACS. But filters for chromeos4 so sees only those assets
 			resp, nextPageToken, err := ListAssetsACL(ctxSpider, 3, "", map[string][]any{"zone": {"ZONE_CHROMEOS4"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(assets[:3]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListAssetsACL(ctxSpider, 100, nextPageToken, map[string][]any{"zone": {"ZONE_CHROMEOS4"}}, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets[3:10]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List assets - happy path, one realms, wrong zone filter", func(t *ftt.Test) {
 			// User bat has permissions for ATL. Attempts to filter on zone chromeos5
 			resp, nextPageToken, err := ListAssetsACL(ctxBat, 100, "", map[string][]any{"zone": {"ZONE_CHROMEOS5"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
@@ -385,14 +385,14 @@ func TestBatchUpdateAssets(t *testing.T) {
 		for i := range 4 {
 			asset := mockAsset(fmt.Sprintf("C0000%d0", i), "eve", fmt.Sprintf("cros4-row3-rack5-host%d", i), ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS4)
 			resp, err := CreateAsset(ctx, asset)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(asset))
 			asset.Model = "krane"
 			assets = append(assets, resp)
 		}
 		t.Run("BatchUpdate all assets", func(t *ftt.Test) {
 			resp, err := BatchUpdateAssets(ctx, assets)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(assets))
 		})
 		t.Run("BatchUpdate existing and invalid assets", func(t *ftt.Test) {
@@ -413,21 +413,21 @@ func TestGetAllAssets(t *testing.T) {
 		t.Run("GetAllAssets - Emtpy database", func(t *ftt.Test) {
 			resp, err := GetAllAssets(ctx)
 			assert.Loosely(t, len(resp), should.BeZero)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("GetAllAssets - non-empty database", func(t *ftt.Test) {
 			assets := make([]*ufspb.Asset, 0, 10)
 			for i := range 10 {
 				asset := mockAsset(fmt.Sprintf("C000300%d", i), "eve", fmt.Sprintf("cros6-row7-rack5-host%d", i), ufspb.AssetType_DUT, ufspb.Zone_ZONE_CHROMEOS4)
 				resp, err := CreateAsset(ctx, asset)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assets = append(assets, resp)
 			}
 			resp, err := GetAllAssets(ctx)
 			assert.Loosely(t, len(resp), should.Equal(10))
 			assert.Loosely(t, len(assets), should.Equal(10))
 			assert.Loosely(t, assets, should.Match(resp))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -523,19 +523,19 @@ func TestQueryAssetByPropertyName(t *testing.T) {
 	ftt.Run("QueryAssetByPropertyName", t, func(t *ftt.Test) {
 		t.Run("QueryAssetByPropertyName - NotFound", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "rack", "chromeosπ-rowk-rackh", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("QueryAssetByPropertyName - type; keys only", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "type", "LABSTATION", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0].Name, should.Equal("B1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("B2"))
 		})
 		t.Run("QueryAssetByPropertyName - zone; keys only", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "zone", "ZONE_CHROMEOS6", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(3))
 			assert.Loosely(t, resp[0].Name, should.Equal("A1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("B1"))
@@ -543,42 +543,42 @@ func TestQueryAssetByPropertyName(t *testing.T) {
 		})
 		t.Run("QueryAssetByPropertyName - phase; keys only", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "phase", "14", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0].Name, should.Equal("A1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("A2"))
 		})
 		t.Run("QueryAssetByPropertyName - tags; keys only", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "tags", "servo v4", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0].Name, should.Equal("S1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("S2"))
 		})
 		t.Run("QueryAssetByPropertyName - model; keys only", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "model", "test", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0].Name, should.Equal("A1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("A2"))
 		})
 		t.Run("QueryAssetByPropertyName - build_target; keys only", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "build_target", "labnotest", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0].Name, should.Equal("B1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("B2"))
 		})
 		t.Run("QueryAssetByPropertyName - type", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "type", "LABSTATION", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0].Name, should.Equal("B1"))
 			assert.Loosely(t, resp[1].Name, should.Equal("B2"))
 		})
 		t.Run("QueryAssetByPropertyName - zone", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "zone", "ZONE_CHROMEOS6", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(3))
 			assert.Loosely(t, resp[0], should.Match(assets[0])) // DUT A1
 			assert.Loosely(t, resp[1], should.Match(assets[1])) // Labstation B1
@@ -586,28 +586,28 @@ func TestQueryAssetByPropertyName(t *testing.T) {
 		})
 		t.Run("QueryAssetByPropertyName - phase", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "phase", "14", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0], should.Match(assets[0])) // DUT A1
 			assert.Loosely(t, resp[1], should.Match(assets[3])) // DUT A2
 		})
 		t.Run("QueryAssetByPropertyName - tags", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "tags", "servo v4", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0], should.Match(assets[2])) // Servo S1
 			assert.Loosely(t, resp[1], should.Match(assets[5])) // Servo S2
 		})
 		t.Run("QueryAssetByPropertyName - model", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "model", "test", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0], should.Match(assets[0])) // DUT A1
 			assert.Loosely(t, resp[1], should.Match(assets[3])) // DUT A2
 		})
 		t.Run("QueryAssetByPropertyName - build_target", func(t *ftt.Test) {
 			resp, err := QueryAssetByPropertyName(ctx, "build_target", "labnotest", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			assert.Loosely(t, resp[0], should.Match(assets[1])) // Labstation B1
 			assert.Loosely(t, resp[1], should.Match(assets[4])) // Labstation B2

@@ -41,7 +41,7 @@ func TestCreateCachingService(t *testing.T) {
 				CachingServiceId: "127.0.0.1",
 			}
 			resp, err := tf.Fleet.CreateCachingService(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cs))
 		})
 
@@ -127,7 +127,7 @@ func TestUpdateCachingService(t *testing.T) {
 				CachingService: cs1,
 			}
 			resp, err := tf.Fleet.UpdateCachingService(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cs1))
 		})
 
@@ -244,7 +244,7 @@ func TestDeleteCachingService(t *testing.T) {
 				Name: util.AddPrefix(util.CachingServiceCollection, "127.0.0.1"),
 			}
 			_, err := tf.Fleet.DeleteCachingService(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := caching.GetCachingService(tf.C, "127.0.0.1")
 			assert.Loosely(t, res, should.BeNil)
@@ -302,7 +302,7 @@ func TestListCachingServices(t *testing.T) {
 			req := &ufsAPI.ListCachingServicesRequest{}
 			resp, err := tf.Fleet.ListCachingServices(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.CachingServices, should.Match(cachingServices))
 		})
 

@@ -21,11 +21,11 @@ func TestParseGoldenEyeJsonData(t *testing.T) {
 	ftt.Run("Parse Data", t, func(t *ftt.Test) {
 		t.Run("happy path", func(t *ftt.Test) {
 			file, err := os.Open("test.json")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			reader := bufio.NewReader(file)
 
 			devices, err := parseGoldenEyeData(context.Background(), reader)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, devices.Devices, should.NotBeNil)
 		})
 		t.Run("parse for non existent file", func(t *ftt.Test) {

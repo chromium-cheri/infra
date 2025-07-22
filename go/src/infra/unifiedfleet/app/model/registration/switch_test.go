@@ -27,7 +27,7 @@ func TestCreateSwitch(t *testing.T) {
 	ftt.Run("CreateSwitch", t, func(t *ftt.Test) {
 		t.Run("Create new switch", func(t *ftt.Test) {
 			resp, err := CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 		})
 		t.Run("Create existing switch", func(t *ftt.Test) {
@@ -55,11 +55,11 @@ func TestUpdateSwitch(t *testing.T) {
 	ftt.Run("UpdateSwitch", t, func(t *ftt.Test) {
 		t.Run("Update existing switch", func(t *ftt.Test) {
 			resp, err := CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 
 			resp, err = UpdateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch2))
 		})
 		t.Run("Update non-existing switch", func(t *ftt.Test) {
@@ -84,10 +84,10 @@ func TestGetSwitch(t *testing.T) {
 	ftt.Run("GetSwitch", t, func(t *ftt.Test) {
 		t.Run("Get switch by existing ID", func(t *ftt.Test) {
 			resp, err := CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 			resp, err = GetSwitch(ctx, "Switch-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 		})
 		t.Run("Get switch by non-existing ID", func(t *ftt.Test) {
@@ -128,7 +128,7 @@ func TestListSwitches(t *testing.T) {
 			resp, nextPageToken, err := ListSwitches(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switches))
 		})
 
@@ -136,12 +136,12 @@ func TestListSwitches(t *testing.T) {
 			resp, nextPageToken, err := ListSwitches(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switches[:3]))
 
 			resp, _, err = ListSwitches(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switches[3:]))
 		})
 	})
@@ -159,7 +159,7 @@ func TestDeleteSwitch(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(switch2))
 
 			err := DeleteSwitch(ctx, "switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetSwitch(ctx, "switch-2")
 			assert.Loosely(t, resp, should.BeNil)

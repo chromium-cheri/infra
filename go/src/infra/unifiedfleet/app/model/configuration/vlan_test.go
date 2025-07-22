@@ -33,7 +33,7 @@ func TestCreateVlan(t *testing.T) {
 	ftt.Run("CreateVlan", t, func(t *ftt.Test) {
 		t.Run("Create new vlan", func(t *ftt.Test) {
 			resp, err := CreateVlan(ctx, vlan1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 		})
 		t.Run("Create existing vlan", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateVlan(t *testing.T) {
 	ftt.Run("UpdateVlan", t, func(t *ftt.Test) {
 		t.Run("Update existing vlan", func(t *ftt.Test) {
 			resp, err := CreateVlan(ctx, vlan1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 
 			resp, err = UpdateVlan(ctx, vlan2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan2))
 		})
 		t.Run("Update non-existing vlan", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetVlan(t *testing.T) {
 	ftt.Run("GetVlan", t, func(t *ftt.Test) {
 		t.Run("Get vlan by existing ID", func(t *ftt.Test) {
 			resp, err := CreateVlan(ctx, vlan1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 			resp, err = GetVlan(ctx, "Vlan-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 		})
 		t.Run("Get vlan by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListVlans(t *testing.T) {
 			resp, nextPageToken, err := ListVlans(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlans))
 		})
 
@@ -142,12 +142,12 @@ func TestListVlans(t *testing.T) {
 			resp, nextPageToken, err := ListVlans(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlans[:3]))
 
 			resp, _, err = ListVlans(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlans[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteVlan(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(vlan2))
 
 			err := DeleteVlan(ctx, "vlan-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetVlan(ctx, "vlan-2")
 			assert.Loosely(t, resp, should.BeNil)

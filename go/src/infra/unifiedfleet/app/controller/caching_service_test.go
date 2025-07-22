@@ -35,23 +35,23 @@ func TestCreateCachingService(t *testing.T) {
 			cs := mockCachingService("127.0.0.1")
 			cs.State = ufspb.State_STATE_SERVING
 			resp, err := CreateCachingService(ctx, cs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(cs))
 
 			s, err := state.GetStateRecord(ctx, "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("cachingservice"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -66,11 +66,11 @@ func TestCreateCachingService(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("already exists"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "cachingservices/128.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "cachingservices/128.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 	})
@@ -92,14 +92,14 @@ func TestUpdateCachingService(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(cs2))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("cachingservice.port"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("43560"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("25653"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -112,7 +112,7 @@ func TestUpdateCachingService(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "cachingservices/128.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -133,18 +133,18 @@ func TestUpdateCachingService(t *testing.T) {
 			assert.Loosely(t, resp.GetState(), should.Equal(ufspb.State_STATE_DISABLED))
 
 			s, err := state.GetStateRecord(ctx, "cachingservices/129.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_DISABLED))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "cachingservices/129.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("cachingservice.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_DISABLED.String()))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "cachingservices/129.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -181,7 +181,7 @@ func TestDeleteCachingService(t *testing.T) {
 	ftt.Run("DeleteCachingService", t, func(t *ftt.Test) {
 		t.Run("Delete CachingService by existing ID - happy path", func(t *ftt.Test) {
 			err := DeleteCachingService(ctx, "127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := caching.GetCachingService(ctx, "127.0.0.1")
 			assert.Loosely(t, res, should.BeNil)
@@ -192,14 +192,14 @@ func TestDeleteCachingService(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("cachingservice"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "cachingservices/127.0.0.1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})

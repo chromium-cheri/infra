@@ -67,7 +67,7 @@ func TestCreateExtendLeaseRequest(t *testing.T) {
 				ExtendDuration: 600,
 				ExpirationTime: timeNow,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -121,7 +121,7 @@ func TestGetExtendLeaseRequestByIdemKey(t *testing.T) {
 				WillReturnRows(rows)
 
 			record, err := GetExtendLeaseRequestByIdemKey(ctx, db, "fe20140c-b1aa-4953-90fc-d15677df0c6a")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, record, should.Equal(ExtendLeaseRequest{
 				ID:             "test-extend-record-1",
 				LeaseID:        "test-lease-record-1",

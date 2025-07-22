@@ -39,7 +39,7 @@ func TestFlattenAndDuplicateBots(t *testing.T) {
 		).AnyTimes().Return([]*swarmingv2.BotInfo{}, nil)
 
 		bots, err := tf.MockSwarming.ListAliveBotsInPool(tf.C, config.Get(tf.C).Swarming.BotPool, strpair.Map{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		bots = flattenAndDedpulicateBots([][]*swarmingv2.BotInfo{bots})
 		assert.Loosely(t, bots, should.BeEmpty)
 	})
@@ -57,7 +57,7 @@ func TestFlattenAndDuplicateBots(t *testing.T) {
 		).AnyTimes().Return(sbots, nil)
 
 		bots, err := tf.MockSwarming.ListAliveBotsInPool(tf.C, config.Get(tf.C).Swarming.BotPool, strpair.Map{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		bots = flattenAndDedpulicateBots([][]*swarmingv2.BotInfo{bots})
 		assert.Loosely(t, bots, should.HaveLength(2))
 	})
@@ -75,7 +75,7 @@ func TestFlattenAndDuplicateBots(t *testing.T) {
 		).AnyTimes().Return(sbots, nil)
 
 		bots, err := tf.MockSwarming.ListAliveBotsInPool(tf.C, config.Get(tf.C).Swarming.BotPool, strpair.Map{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		bots = flattenAndDedpulicateBots([][]*swarmingv2.BotInfo{bots})
 		assert.Loosely(t, bots, should.HaveLength(1))
 	})
@@ -131,7 +131,7 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 				TargetDutState: fleet.DutState_NeedsRepair,
 			}
 			res, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
@@ -149,7 +149,7 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 				TargetDutState: fleet.DutState_RepairFailed,
 			}
 			res, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
@@ -167,7 +167,7 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 				TargetDutState: fleet.DutState_NeedsManualRepair,
 			}
 			res, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
@@ -185,7 +185,7 @@ func TestPushBotsForAdminTasks(t *testing.T) {
 				TargetDutState: fleet.DutState_NeedsReplacement,
 			}
 			res, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
@@ -249,7 +249,7 @@ func TestPushBotsForAdminAuditTasks(t *testing.T) {
 				Task: fleet.AuditTask_ServoUSBKey,
 			}
 			res, err := tf.Tracker.PushBotsForAdminAuditTasks(tf.C, &request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 
 			tasks := tqt.GetScheduledTasks()
@@ -273,7 +273,7 @@ func TestPushLabstationsForRepair(t *testing.T) {
 		).AnyTimes().Return(bots, nil)
 		expectDefaultPerBotRefresh(tf)
 		_, err := tf.Tracker.PushRepairJobsForLabstations(tf.C, &fleet.PushRepairJobsForLabstationsRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		tasks := tqt.GetScheduledTasks()
 		repairTasks, ok := tasks[repairLabstationQ]
@@ -302,7 +302,7 @@ func TestPushLabstationsForRepair(t *testing.T) {
 		).AnyTimes().Return(bots, nil)
 		expectDefaultPerBotRefresh(tf)
 		_, err := tf.Tracker.PushRepairJobsForLabstations(tf.C, &fleet.PushRepairJobsForLabstationsRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		tasks := tqt.GetScheduledTasks()
 		repairTasks, ok := tasks[repairLabstationQ]

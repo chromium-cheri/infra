@@ -52,11 +52,11 @@ func TestVersions(t *testing.T) {
 			assert.Loosely(t, item, should.BeNil)
 
 			err = WriteVersions(ctx, []*lab_platform.StableVersion{version1, version2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Find version1 without pools.
 			item, err = FindVersion(ctx, deviceType, board, model, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, item.OsVersion, should.Equal(version1.OsVersion))
 			assert.Loosely(t, item.OsVersion, should.NotEqual(version2.OsVersion))
 			assert.Loosely(t, item.OsImagePath, should.Equal(version1.OsImagePath))
@@ -65,7 +65,7 @@ func TestVersions(t *testing.T) {
 
 			// Find version1 as default when request with pools.
 			item, err = FindVersion(ctx, deviceType, board, model, pools)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, item.OsVersion, should.Equal(version1.OsVersion))
 			assert.Loosely(t, item.OsVersion, should.NotEqual(version2.OsVersion))
 			assert.Loosely(t, item.OsImagePath, should.Equal(version1.OsImagePath))
@@ -74,7 +74,7 @@ func TestVersions(t *testing.T) {
 
 			// Find version2 with by a pool.
 			item, err = FindVersion(ctx, deviceType, board2, model2, pools)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, item.OsVersion, should.NotEqual(version1.OsVersion))
 			assert.Loosely(t, item.OsVersion, should.Equal(version2.OsVersion))
 			assert.Loosely(t, item.OsImagePath, should.Equal(version2.OsImagePath))
@@ -92,11 +92,11 @@ func TestVersions(t *testing.T) {
 			assert.Loosely(t, item, should.BeNil)
 
 			err = WriteVersions(ctx, []*lab_platform.StableVersion{version})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Find version1 without pools.
 			item, err = FindVersion(ctx, deviceType, board, model, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, item.OsVersion, should.Equal(version.OsVersion))
 			assert.Loosely(t, item.OsImagePath, should.Equal(version.OsImagePath))
 			assert.Loosely(t, item.FirmwareRoVersion, should.Equal(version.FirmwareRoVersion))

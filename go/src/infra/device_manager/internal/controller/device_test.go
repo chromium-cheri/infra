@@ -249,7 +249,7 @@ func TestListDevices(t *testing.T) {
 			)
 
 			createdTime, err := time.Parse("2006-01-02 15:04:05", "2024-01-01 12:00:00")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rows := sqlmock.NewRows([]string{
 				"id",
@@ -302,7 +302,7 @@ func TestListDevices(t *testing.T) {
 			devices, err := ListDevices(ctx, db, &api.ListDevicesRequest{
 				PageSize: pageSize,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, devices, should.Match(&api.ListDevicesResponse{
 				Devices: []*api.Device{
 					{
@@ -330,7 +330,7 @@ func TestListDevices(t *testing.T) {
 			}))
 
 			decodedToken, err := database.DecodePageToken(ctx, database.PageToken(devices.GetNextPageToken()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, decodedToken, should.Equal(createdTime.Format(time.RFC3339Nano)))
 		})
 		t.Run("ListDevices: valid return; no page token returned", func(t *ftt.Test) {
@@ -352,7 +352,7 @@ func TestListDevices(t *testing.T) {
 			)
 
 			createdTime, err := time.Parse("2006-01-02 15:04:05", "2024-01-01 12:00:00")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rows := sqlmock.NewRows([]string{
 				"id",
@@ -405,7 +405,7 @@ func TestListDevices(t *testing.T) {
 			devices, err := ListDevices(ctx, db, &api.ListDevicesRequest{
 				PageSize: pageSize,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, devices.GetNextPageToken(), should.BeEmpty)
 			assert.Loosely(t, devices, should.Match(&api.ListDevicesResponse{
 				Devices: []*api.Device{
@@ -472,7 +472,7 @@ func TestListDevices(t *testing.T) {
 			)
 
 			createdTime, err := time.Parse("2006-01-02 15:04:05", "2024-01-01 12:00:00")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// only add rows after test-device-1
 			rows := sqlmock.NewRows([]string{
@@ -518,7 +518,7 @@ func TestListDevices(t *testing.T) {
 				PageSize:  pageSize,
 				PageToken: pageToken,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, devices.GetNextPageToken(), should.BeEmpty)
 			assert.Loosely(t, devices, should.Match(&api.ListDevicesResponse{
 				Devices: []*api.Device{
@@ -571,7 +571,7 @@ func Test_stringToDeviceAddress(t *testing.T) {
 	ftt.Run("stringToDeviceAddress", t, func(t *ftt.Test) {
 		t.Run("stringToDeviceAddress: valid address", func(t *ftt.Test) {
 			addr, err := stringToDeviceAddress(ctx, "1.1.1.1:1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, addr, should.Match(&api.DeviceAddress{
 				Host: "1.1.1.1",
 				Port: 1,
@@ -818,7 +818,7 @@ func TestExtractSingleValuedDimension(t *testing.T) {
 				},
 			}
 			res, err := ExtractSingleValuedDimension(ctx, dims, "dut_id")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("test-id"))
 		})
 		t.Run("fail: too many dims", func(t *ftt.Test) {

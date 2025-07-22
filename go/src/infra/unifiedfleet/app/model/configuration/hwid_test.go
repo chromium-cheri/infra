@@ -539,7 +539,7 @@ func TestListHwidData(t *testing.T) {
 			resp, nextPageToken, err := ListHwidData(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(hds))
 		})
 
@@ -547,12 +547,12 @@ func TestListHwidData(t *testing.T) {
 			resp, nextPageToken, err := ListHwidData(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(hds[:3]))
 
 			resp, _, err = ListHwidData(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(hds[3:]))
 		})
 	})

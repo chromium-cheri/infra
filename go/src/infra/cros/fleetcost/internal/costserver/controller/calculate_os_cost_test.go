@@ -95,6 +95,6 @@ func TestCalculateCostForOsResource_NoUfs(t *testing.T) {
 	}
 
 	result, err := controller.CalculateCostForOsResource(tf.Ctx, nil, nil, req)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, result, should.NotBeNil)
 }

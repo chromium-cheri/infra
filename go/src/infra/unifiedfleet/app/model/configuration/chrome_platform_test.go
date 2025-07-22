@@ -34,7 +34,7 @@ func TestCreateChromePlatform(t *testing.T) {
 	ftt.Run("CreateChromePlatform", t, func(t *ftt.Test) {
 		t.Run("Create new chromePlatform", func(t *ftt.Test) {
 			resp, err := CreateChromePlatform(ctx, chromePlatform1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 		})
 		t.Run("Create existing chromePlatform", func(t *ftt.Test) {
@@ -62,11 +62,11 @@ func TestUpdateChromePlatform(t *testing.T) {
 	ftt.Run("UpdateChromePlatform", t, func(t *ftt.Test) {
 		t.Run("Update existing chromePlatform", func(t *ftt.Test) {
 			resp, err := CreateChromePlatform(ctx, chromePlatform1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 
 			resp, err = UpdateChromePlatform(ctx, chromePlatform2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform2))
 		})
 		t.Run("Update non-existing chromePlatform", func(t *ftt.Test) {
@@ -91,10 +91,10 @@ func TestGetChromePlatform(t *testing.T) {
 	ftt.Run("GetChromePlatform", t, func(t *ftt.Test) {
 		t.Run("Get chromePlatform by existing ID", func(t *ftt.Test) {
 			resp, err := CreateChromePlatform(ctx, chromePlatform1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 			resp, err = GetChromePlatform(ctx, "ChromePlatform-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 		})
 		t.Run("Get chromePlatform by non-existing ID", func(t *ftt.Test) {
@@ -135,7 +135,7 @@ func TestListChromePlatforms(t *testing.T) {
 			resp, nextPageToken, err := ListChromePlatforms(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatforms))
 		})
 
@@ -143,12 +143,12 @@ func TestListChromePlatforms(t *testing.T) {
 			resp, nextPageToken, err := ListChromePlatforms(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatforms[:3]))
 
 			resp, _, err = ListChromePlatforms(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatforms[3:]))
 		})
 	})
@@ -166,7 +166,7 @@ func TestDeleteChromePlatform(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(chromePlatform2))
 
 			err := DeleteChromePlatform(ctx, "chromePlatform-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetChromePlatform(ctx, "chromePlatform-2")
 			assert.Loosely(t, resp, should.BeNil)

@@ -112,7 +112,7 @@ func TestDeleteChromePlatform(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(chromePlatform2))
 
 			err := DeleteChromePlatform(ctx, "chromePlatform-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = configuration.GetChromePlatform(ctx, "chromePlatform-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -135,7 +135,7 @@ func TestUpdateChromePlatforms(t *testing.T) {
 			p2 := mockChromePlatform("chromePlatform-update", "Camera")
 			p2.Manufacturer = "non-fake"
 			newP, err := UpdateChromePlatform(ctx, p2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newP, should.Match(p2))
 		})
 
@@ -157,11 +157,11 @@ func TestUpdateChromePlatforms(t *testing.T) {
 			p2 := mockChromePlatform("chromePlatform-update-2", "Camera")
 			p2.Manufacturer = "dell"
 			newP, err := UpdateChromePlatform(ctx, p2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newP, should.Match(p2))
 
 			lse, err := inventory.GetMachineLSE(ctx, "platform-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lse.GetManufacturer(), should.Equal("dell"))
 		})
 	})
@@ -179,9 +179,9 @@ func TestBatchGetChromePlatforms(t *testing.T) {
 				}
 			}
 			_, err := configuration.BatchUpdateChromePlatforms(ctx, platforms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := configuration.BatchGetChromePlatforms(ctx, []string{"platform-batchGet-0", "platform-batchGet-1", "platform-batchGet-2", "platform-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(platforms))
 		})
@@ -193,12 +193,12 @@ func TestBatchGetChromePlatforms(t *testing.T) {
 		})
 		t.Run("Batch get chrome platforms  - empty input", func(t *ftt.Test) {
 			resp, err := configuration.BatchGetChromePlatforms(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = configuration.BatchGetChromePlatforms(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})

@@ -57,7 +57,7 @@ func TestCreateRPM(t *testing.T) {
 				Rack: "rack-5",
 			}
 			_, err := registration.CreateRPM(ctx, rpm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := CreateRPM(ctx, rpm1)
 			assert.Loosely(t, resp, should.BeNil)
@@ -65,7 +65,7 @@ func TestCreateRPM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("RPM rpm-1 already exists in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -75,7 +75,7 @@ func TestCreateRPM(t *testing.T) {
 				MacAddress: "rpm-2-address",
 			}
 			_, err := registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			rpm2 := &ufspb.RPM{
 				Name:       "rpm-2-mac2",
 				MacAddress: "rpm-2-address",
@@ -94,28 +94,28 @@ func TestCreateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-20",
 				Rack: "rack-10",
 			}
 			resp, err := CreateRPM(ctx, rpm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rpm1))
 
 			s, err := state.GetStateRecord(ctx, "rpms/rpm-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rpm"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "rpms/rpm-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -131,7 +131,7 @@ func TestCreateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-20",
@@ -154,7 +154,7 @@ func TestCreateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-21",
@@ -177,7 +177,7 @@ func TestUpdateRPM(t *testing.T) {
 				Name: "rack-1",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-1",
@@ -189,7 +189,7 @@ func TestUpdateRPM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -204,7 +204,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-4",
@@ -216,7 +216,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm3 := &ufspb.RPM{
 				Name: "rpm-3",
@@ -227,23 +227,23 @@ func TestUpdateRPM(t *testing.T) {
 				Zone: "ZONE_SFO36_BROWSER",
 			}
 			_, err = registration.CreateRPM(ctx, rpm3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm3.Rack = "rack-4"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateRPM(ctx, rpm3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(rpm3))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rpm.rack"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("rack-3"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("rack-4"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "rpms/rpm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -259,7 +259,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name:       "rpm-5",
@@ -267,20 +267,20 @@ func TestUpdateRPM(t *testing.T) {
 				MacAddress: "rpm-10-address",
 			}
 			_, err = registration.CreateRPM(ctx, rpm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateRPM(ctx, rpm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(rpm1))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Nothing is changed for rpm-5
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "rpms/rpm-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -290,14 +290,14 @@ func TestUpdateRPM(t *testing.T) {
 				Name: "rack-6.1",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-6",
 				Rack: "rack-6.1",
 			}
 			_, err = registration.CreateRPM(ctx, rpm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1.Rack = "rack-6"
 			resp, err := UpdateRPM(ctx, rpm1, nil)
@@ -306,7 +306,7 @@ func TestUpdateRPM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Rack with RackID rack-6 in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -315,7 +315,7 @@ func TestUpdateRPM(t *testing.T) {
 				Name: "rack-8",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm := &ufspb.RPM{
 				Name:       "rpm-8",
@@ -323,7 +323,7 @@ func TestUpdateRPM(t *testing.T) {
 				MacAddress: "rpm-8-address",
 			}
 			_, err = registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm2 := &ufspb.RPM{
 				Name:       "rpm-8.2",
@@ -331,7 +331,7 @@ func TestUpdateRPM(t *testing.T) {
 				MacAddress: "rpm-8.2-address",
 			}
 			_, err = registration.CreateRPM(ctx, rpm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name:       "rpm-8",
@@ -347,7 +347,7 @@ func TestUpdateRPM(t *testing.T) {
 				Name: "rack-9",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm := &ufspb.RPM{
 				Name:       "rpm-9",
@@ -355,14 +355,14 @@ func TestUpdateRPM(t *testing.T) {
 				MacAddress: "rpm-9-address",
 			}
 			_, err = registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			rpm2 := &ufspb.RPM{
 				Name:       "rpm-9.2",
 				Rack:       "rack-9",
 				MacAddress: "rpm-9.2-address",
 			}
 			_, err = registration.CreateRPM(ctx, rpm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name:       "rpm-9",
@@ -384,14 +384,14 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-51",
 				Rack: "rack-51",
 			}
 			_, err = registration.CreateRPM(ctx, rpm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			_, err = UpdateRPM(ctx, rpm1, nil)
@@ -410,14 +410,14 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm1 := &ufspb.RPM{
 				Name: "rpm-52",
 				Rack: "rack-52",
 			}
 			_, err = registration.CreateRPM(ctx, rpm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
 			_, err = UpdateRPM(ctx, rpm1, nil)
@@ -436,7 +436,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-54",
@@ -448,14 +448,14 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm3 := &ufspb.RPM{
 				Name: "rpm-53",
 				Rack: "rack-53",
 			}
 			_, err = registration.CreateRPM(ctx, rpm3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm3.Rack = "rack-54"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -475,7 +475,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-56",
@@ -487,7 +487,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm3 := &ufspb.RPM{
 				Name: "rpm-55",
@@ -498,7 +498,7 @@ func TestUpdateRPM(t *testing.T) {
 				Zone: "ZONE_SFO36_BROWSER",
 			}
 			_, err = registration.CreateRPM(ctx, rpm3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm3.Rack = "rack-56"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -510,12 +510,12 @@ func TestUpdateRPM(t *testing.T) {
 				),
 			})
 			resp, err := UpdateRPM(ctx, rpm3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(rpm3))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-55")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rpm.zone"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("ZONE_SFO36_BROWSER"))
@@ -524,7 +524,7 @@ func TestUpdateRPM(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("rack-55"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("rack-56"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "rpms/rpm-55")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -540,14 +540,14 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.RPM{
 				Name: "rpm-57",
 				Rack: "rack-57",
 			}
 			_, err = registration.CreateRPM(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-58",
@@ -559,12 +559,12 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-58"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateRPM(ctx, s, &field_mask.FieldMask{Paths: []string{"rack"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetRack(), should.Match("rack-58"))
 		})
@@ -580,14 +580,14 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.RPM{
 				Name: "rpm-59",
 				Rack: "rack-59",
 			}
 			_, err = registration.CreateRPM(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-60",
@@ -599,7 +599,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-60"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -611,7 +611,7 @@ func TestUpdateRPM(t *testing.T) {
 				),
 			})
 			resp, err := UpdateRPM(ctx, s, &field_mask.FieldMask{Paths: []string{"rack"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetRack(), should.Match("rack-60"))
 		})
@@ -627,14 +627,14 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.RPM{
 				Name: "rpm-61",
 				Rack: "rack-61",
 			}
 			_, err = registration.CreateRPM(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-62",
@@ -646,7 +646,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-62"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -664,7 +664,7 @@ func TestUpdateRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm := &ufspb.RPM{
 				Name:       "rpm-test-update-time",
@@ -672,12 +672,12 @@ func TestUpdateRPM(t *testing.T) {
 				MacAddress: "00:14:3d:14:c4:04",
 			}
 			resp, err := CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 
 			// Get the initial update time
 			rpm, err = registration.GetRPM(ctx, "rpm-test-update-time")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			initialUpdateTime := rpm.GetUpdateTime().AsTime()
 
 			// Update the IP
@@ -686,22 +686,22 @@ func TestUpdateRPM(t *testing.T) {
 				VlanAddress: "192.168.42.0/22",
 			}
 			_, err = configuration.CreateVlan(ctx, vlan)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateRPMHost(ctx, rpm, &ufsAPI.NetworkOption{
 				Vlan: "vlan-3",
 				Ip:   "192.168.42.12",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Get the rpm again and check the update time
 			rpm, err = registration.GetRPM(ctx, "rpm-test-update-time")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			newUpdateTime := rpm.GetUpdateTime().AsTime()
 
 			assert.Loosely(t, newUpdateTime.After(initialUpdateTime), should.BeTrue)
@@ -719,7 +719,7 @@ func TestDeleteRPM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -737,7 +737,7 @@ func TestDeleteRPM(t *testing.T) {
 				Rack: "rack-1",
 			}
 			_, err := registration.CreateRPM(ctx, RPM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			chromeBrowserMachine1 := &ufspb.Machine{
 				Name: "machine-1",
@@ -750,7 +750,7 @@ func TestDeleteRPM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, chromeBrowserMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteRPM(ctx, "RPM-1")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -758,11 +758,11 @@ func TestDeleteRPM(t *testing.T) {
 
 			resp, err := registration.GetRPM(ctx, "RPM-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/RPM-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -778,17 +778,17 @@ func TestDeleteRPM(t *testing.T) {
 			rpm2 := mockRPM("rpm-2")
 			rpm2.Rack = "rack-2"
 			_, err := registration.CreateRPM(ctx, rpm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
 					ResourceName: "rpms/rpm-2",
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteRPM(ctx, "rpm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := registration.GetRPM(ctx, "rpm-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -799,7 +799,7 @@ func TestDeleteRPM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
@@ -818,21 +818,21 @@ func TestDeleteRPM(t *testing.T) {
 			rpm2 := mockRPM("rpm-ip2")
 			rpm2.Rack = "rack-ip2"
 			_, err := registration.CreateRPM(ctx, rpm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
 					ResourceName: "rpms/rpm-ip2",
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
 				{
 					Hostname: "rpm-ip2",
 					Ip:       "1.2.3.4",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.ImportIPs(ctx, []*ufspb.IP{
 				{
 					Id:       "vlan-1:123",
@@ -842,12 +842,12 @@ func TestDeleteRPM(t *testing.T) {
 					Ipv4:     123,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteRPM(ctx, "rpm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.4"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeFalse)
 			_, err = configuration.GetDHCPConfig(ctx, "rpm-ip2")
@@ -863,21 +863,21 @@ func TestDeleteRPM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "rpms/rpm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rpm"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "rpms/rpm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/rpm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/rpms/rpm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
@@ -893,12 +893,12 @@ func TestDeleteRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm2 := mockRPM("rpm-53")
 			rpm2.Rack = "rack-53"
 			_, err = registration.CreateRPM(ctx, rpm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			err = DeleteRPM(ctx, "rpm-53")
@@ -917,12 +917,12 @@ func TestDeleteRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rpm2 := mockRPM("rpm-54")
 			rpm2.Rack = "rack-54"
 			_, err = registration.CreateRPM(ctx, rpm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteRPM(ctx, "rpm-54")
@@ -968,9 +968,9 @@ func TestBatchGetRPMs(t *testing.T) {
 				}
 			}
 			_, err := registration.BatchUpdateRPMs(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.BatchGetRPMs(ctx, []string{"rpm-batchGet-0", "rpm-batchGet-1", "rpm-batchGet-2", "rpm-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -982,12 +982,12 @@ func TestBatchGetRPMs(t *testing.T) {
 		})
 		t.Run("Batch get rpms  - empty input", func(t *ftt.Test) {
 			resp, err := registration.BatchGetRPMs(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = registration.BatchGetRPMs(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -1011,15 +1011,15 @@ func TestUpdateRPMIP(t *testing.T) {
 				MacAddress: "old_mac_address",
 			}
 			_, err := registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
 			}
 			_, err = configuration.CreateVlan(ctx, vlan)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ips, _, startFreeIP, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
 			var assignedIP *ufspb.IP
 			for _, ip := range ips {
@@ -1027,45 +1027,45 @@ func TestUpdateRPMIP(t *testing.T) {
 					assignedIP = ip
 				}
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateRPMHost(ctx, rpm, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp, err := configuration.GetDHCPConfig(ctx, "rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "states/rpms/rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_DEPLOYING.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", assignedIP.GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("true"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/rpms/rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/rpm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -1076,9 +1076,9 @@ func TestUpdateRPMIP(t *testing.T) {
 				MacAddress: "old_mac_address",
 			}
 			_, err := registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
@@ -1087,32 +1087,32 @@ func TestUpdateRPMIP(t *testing.T) {
 			// TODO(gregorynisbet): Fix this test.
 			assert.Loosely(t, err, should.NotBeNil)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateRPMHost(ctx, rpm, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.12",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.12"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			err = DeleteRPMHost(ctx, rpm.Name)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.GetDHCPConfig(ctx, "rpm-2")
 			// Not found error
 			assert.Loosely(t, err, should.NotBeNil)
 			ip2, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.12"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip2, should.HaveLength(1))
 			assert.Loosely(t, ip2[0].GetOccupied(), should.BeFalse)
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "states/rpms/rpm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
@@ -1121,7 +1121,7 @@ func TestUpdateRPMIP(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(ufspb.State_STATE_DEPLOYING.String()))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/rpm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
@@ -1130,7 +1130,7 @@ func TestUpdateRPMIP(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("192.168.40.12"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ip[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
@@ -1139,10 +1139,10 @@ func TestUpdateRPMIP(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("true"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("false"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/rpms/rpm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/rpm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 		})
@@ -1154,9 +1154,9 @@ func TestUpdateRPMIP(t *testing.T) {
 				MacAddress: "old_mac_address",
 			}
 			_, err := registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
@@ -1165,38 +1165,38 @@ func TestUpdateRPMIP(t *testing.T) {
 			// TODO(gregorynisbet): Fix this test.
 			assert.Loosely(t, err, should.NotBeNil)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateRPMHost(ctx, rpm, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.19",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp, err := configuration.GetDHCPConfig(ctx, "rpm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetIp(), should.Equal("192.168.40.19"))
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.19"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "states/rpms/rpm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("STATE_UNSPECIFIED"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("STATE_DEPLOYING"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/rpm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ip[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))

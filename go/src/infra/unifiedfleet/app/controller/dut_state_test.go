@@ -55,12 +55,12 @@ func TestUpdateDutState(t *testing.T) {
 				},
 				Realm: util.AtlLabAdminRealm,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = state.UpdateDutStates(osCtx, []*chromeosLab.DutState{ds1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			oldDS, err := state.GetDutState(osCtx, "update-dutstate-id2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, oldDS.GetServo(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, oldDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, oldDS.GetStorageState(), should.Equal(chromeosLab.HardwareState_HARDWARE_ACCEPTABLE))
@@ -71,17 +71,17 @@ func TestUpdateDutState(t *testing.T) {
 			ds2.Chameleon = chromeosLab.PeripheralState_BROKEN
 			ds2.StorageState = chromeosLab.HardwareState_HARDWARE_NEED_REPLACEMENT
 			_, err = UpdateDutState(osCtx, ds2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify with osCtx
 			newDS, err := state.GetDutState(osCtx, "update-dutstate-id2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newDS.GetServo(), should.Equal(chromeosLab.PeripheralState_BROKEN))
 			assert.Loosely(t, newDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_BROKEN))
 			assert.Loosely(t, newDS.GetStorageState(), should.Equal(chromeosLab.HardwareState_HARDWARE_NEED_REPLACEMENT))
 			// Verify changes
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", "dutstates/update-dutstate-id2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(4))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dut_state.servo"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(chromeosLab.PeripheralState_WORKING.String()))
@@ -93,7 +93,7 @@ func TestUpdateDutState(t *testing.T) {
 			assert.Loosely(t, changes[2].GetOldValue(), should.Equal(chromeosLab.HardwareState_HARDWARE_ACCEPTABLE.String()))
 			assert.Loosely(t, changes[2].GetNewValue(), should.Equal(chromeosLab.HardwareState_HARDWARE_NEED_REPLACEMENT.String()))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", "dutstates/update-dutstate-id2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -112,7 +112,7 @@ func TestUpdateDutState(t *testing.T) {
 				},
 				Realm: util.AtlLabAdminRealm,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = UpdateDutState(noPermsCtx, ds3)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -225,11 +225,11 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 				ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = state.UpdateDutStates(osCtx, []*chromeosLab.DutState{ds1})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		oldDS, err := state.GetDutState(osCtx, idString)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, oldDS.GetDutStateReason(), should.Equal("Haha"))
 		assert.Loosely(t, oldDS.GetServo(), should.Equal(chromeosLab.PeripheralState_WORKING))
 		assert.Loosely(t, oldDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
@@ -264,11 +264,11 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 			}
 			var maskSet map[string]bool
 			_, err := UpdateDutStateWithMasks(osCtx, maskSet, ds2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify with osCtx
 			newDS, err := state.GetDutState(osCtx, id)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newDS.GetDutStateReason(), should.Equal("Haha"))
 			assert.Loosely(t, newDS.GetServo(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, newDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
@@ -278,10 +278,10 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 			}))
 			// Verify changes
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", fmt.Sprintf("dutstates/%s", id))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", fmt.Sprintf("dutstates/%s", id))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -300,11 +300,11 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 				"dut_state.servo": true,
 			}
 			_, err := UpdateDutStateWithMasks(osCtx, maskSet, ds2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify with osCtx
 			newDS, err := state.GetDutState(osCtx, id)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newDS.GetDutStateReason(), should.Equal("Haha"))
 			assert.Loosely(t, newDS.GetServo(), should.Equal(chromeosLab.PeripheralState_BROKEN)) // only value to apply
 			assert.Loosely(t, newDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
@@ -314,13 +314,13 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 			}))
 			// Verify changes
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", fmt.Sprintf("dutstates/%s", id))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dut_state.servo"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(chromeosLab.PeripheralState_WORKING.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(chromeosLab.PeripheralState_BROKEN.String()))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", fmt.Sprintf("dutstates/%s", id))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -341,11 +341,11 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 				"dut_state.repair_requests": true,
 			}
 			_, err := UpdateDutStateWithMasks(osCtx, maskSet, ds2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify with osCtx
 			newDS, err := state.GetDutState(osCtx, id)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newDS.GetDutStateReason(), should.Equal("new-reason"))
 			assert.Loosely(t, newDS.GetServo(), should.Equal(chromeosLab.PeripheralState_WORKING)) // only value to apply
 			assert.Loosely(t, newDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
@@ -356,7 +356,7 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 			}))
 			// Verify changes
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", fmt.Sprintf("dutstates/%s", id))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dut_state.reason"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("Haha"))
@@ -366,7 +366,7 @@ func TestUpdateDutStateWithMasks(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("[REPAIR_REQUEST_REIMAGE_BY_USBKEY REPAIR_REQUEST_UPDATE_USBKEY_IMAGE]"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", fmt.Sprintf("dutstates/%s", id))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -397,10 +397,10 @@ func TestGetDutState(t *testing.T) {
 			ds1.StorageState = chromeosLab.HardwareState_HARDWARE_ACCEPTABLE
 
 			_, err := state.UpdateDutStates(osCtx, []*chromeosLab.DutState{ds1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			oldDS, err := GetDutState(osCtx, "update-dutstate-id2", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, oldDS.GetServo(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, oldDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, oldDS.GetStorageState(), should.Equal(chromeosLab.HardwareState_HARDWARE_ACCEPTABLE))
@@ -413,10 +413,10 @@ func TestGetDutState(t *testing.T) {
 			ds1.StorageState = chromeosLab.HardwareState_HARDWARE_ACCEPTABLE
 
 			_, err := state.UpdateDutStates(osCtx, []*chromeosLab.DutState{ds1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			oldDS, err := GetDutState(osCtx, "", "update-dutstate-hostname3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, oldDS.GetServo(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, oldDS.GetChameleon(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, oldDS.GetStorageState(), should.Equal(chromeosLab.HardwareState_HARDWARE_ACCEPTABLE))

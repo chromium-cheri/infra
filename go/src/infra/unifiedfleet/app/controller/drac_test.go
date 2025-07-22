@@ -54,7 +54,7 @@ func TestCreateDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -67,12 +67,12 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			switch1 := &ufspb.Switch{
 				Name: "drac-create-switch-1",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac2 := &ufspb.Drac{
 				Name:    "drac-create-2",
@@ -98,13 +98,13 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateDrac(ctx, &ufspb.Drac{
 				Name:    "drac-5",
 				Machine: "machine-10",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-20",
@@ -116,7 +116,7 @@ func TestCreateDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is already a drac drac-5 associated with machine machine-10"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -128,18 +128,18 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-25",
 				Machine: "machine-15",
 			}
 			resp, err := CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-25")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -160,7 +160,7 @@ func TestCreateDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Switch with SwitchID switch-1"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -169,7 +169,7 @@ func TestCreateDrac(t *testing.T) {
 				Name: "switch-2",
 			}
 			_, err := registration.CreateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac2 := &ufspb.Drac{
 				Name:    "drac-2",
@@ -179,11 +179,11 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			resp, err := CreateDrac(ctx, drac2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac2))
 
 			s, err := state.GetStateRecord(ctx, "dracs/drac-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 		})
 
@@ -198,7 +198,7 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac2 := &ufspb.Drac{
 				Name:    "drac-16",
@@ -221,7 +221,7 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac2 := &ufspb.Drac{
 				Name:    "drac-17",
@@ -254,7 +254,7 @@ func TestUpdateDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -268,7 +268,7 @@ func TestUpdateDrac(t *testing.T) {
 				Machine: "machine-2",
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac2 := &ufspb.Drac{
 				Name:    "drac-2",
@@ -283,7 +283,7 @@ func TestUpdateDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Switch with SwitchID switch-1"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -295,7 +295,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-4",
@@ -304,20 +304,20 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-3",
 				Machine: "machine-3",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateDrac(ctx, &ufspb.Drac{
 				Name:    "drac-4",
 				Machine: "machine-4",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac.Machine = "machine-4"
 			_, err = UpdateDrac(ctx, drac, nil)
@@ -326,7 +326,7 @@ func TestUpdateDrac(t *testing.T) {
 
 			// Verify the changes - update fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -341,14 +341,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-5",
 				Machine: "machine-5",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac = &ufspb.Drac{
 				Name:       "drac-5",
@@ -357,13 +357,13 @@ func TestUpdateDrac(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateDrac(ctx, drac, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(drac))
 
 			// Verify the changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("ab:cd:ef"))
@@ -380,7 +380,7 @@ func TestUpdateDrac(t *testing.T) {
 				Machine: "machine-6.1",
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac = &ufspb.Drac{
 				Name:    "drac-6",
@@ -392,7 +392,7 @@ func TestUpdateDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Machine with MachineID machine-6 in the system."))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -451,7 +451,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine1 = &ufspb.Machine{
 				Name: "machine-8.1-1",
@@ -470,7 +470,7 @@ func TestUpdateDrac(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			drac, err = UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"macAddress", "machine"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, drac.GetMacAddress(), should.Equal("drac-8-address"))
 			assert.Loosely(t, drac.GetMachine(), should.Equal("machine-8.1-1"))
 		})
@@ -490,7 +490,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			drac2 := &ufspb.Drac{
 				Name:       "drac-8.2",
 				MacAddress: "drac-8.2-address",
@@ -500,7 +500,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateDrac(ctx, drac2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac1 := &ufspb.Drac{
 				Name:       "drac-8.1",
@@ -526,14 +526,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac1 := &ufspb.Drac{
 				Name:       "drac-9",
 				MacAddress: "drac-9-address",
 			}
 			_, err = UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"macAddress"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Fully Update drac mac address - duplicated mac address", func(t *ftt.Test) {
@@ -551,7 +551,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine2 := &ufspb.Machine{
 				Name: "machine-11",
 			}
@@ -566,7 +566,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateDrac(ctx, drac2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac1 := &ufspb.Drac{
 				Name:       "drac-full",
@@ -588,14 +588,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-12",
 				Machine: "machine-12",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac = &ufspb.Drac{
 				Name:       "drac-12",
@@ -619,14 +619,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-13",
 				Machine: "machine-13",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac = &ufspb.Drac{
 				Name:       "drac-13",
@@ -650,7 +650,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-15",
@@ -662,24 +662,24 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-14",
 				Machine: "machine-14",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac.Machine = "machine-15"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateDrac(ctx, drac, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac))
 
 			// Verify the changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-14")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("machine-14"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("machine-15"))
@@ -697,7 +697,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-17",
@@ -709,14 +709,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-16",
 				Machine: "machine-16",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac.Machine = "machine-17"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -726,7 +726,7 @@ func TestUpdateDrac(t *testing.T) {
 
 			// Verify the changes - update fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-16")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -746,7 +746,7 @@ func TestUpdateDrac(t *testing.T) {
 				Machine: "machine-18",
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine1 = &ufspb.Machine{
 				Name: "machine-19",
@@ -779,7 +779,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-21",
@@ -791,14 +791,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:    "drac-20",
 				Machine: "machine-20",
 			}
 			_, err = registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac.Machine = "machine-21"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -810,7 +810,7 @@ func TestUpdateDrac(t *testing.T) {
 				),
 			})
 			resp, err := UpdateDrac(ctx, drac, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetMachine(), should.Equal("machine-21"))
 		})
@@ -831,7 +831,7 @@ func TestUpdateDrac(t *testing.T) {
 				Machine: "machine-22",
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine1 = &ufspb.Machine{
 				Name: "machine-23",
@@ -857,7 +857,7 @@ func TestUpdateDrac(t *testing.T) {
 				),
 			})
 			resp, err := UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"machine"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetMachine(), should.Equal("machine-23"))
 		})
@@ -876,14 +876,14 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac1 := &ufspb.Drac{
 				Name:          "drac-24",
 				ResourceState: ufspb.State_STATE_SERVING,
 			}
 			resp, err := UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"resourceState"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 		})
@@ -903,7 +903,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			d, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d, should.NotBeNil)
 			assert.Loosely(t, d.GetDisplayName(), should.Equal("64d1c223-afe6-45a0-b2d9-96c6f8884181"))
 
@@ -912,7 +912,7 @@ func TestUpdateDrac(t *testing.T) {
 				DisplayName: "e08c1cf7-020c-4ca1-874b-4d41e65f85d5",
 			}
 			resp, err := UpdateDrac(ctx, drac1, &field_mask.FieldMask{Paths: []string{"displayName"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetDisplayName(), should.Equal("e08c1cf7-020c-4ca1-874b-4d41e65f85d5"))
 		})
@@ -926,7 +926,7 @@ func TestUpdateDrac(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac := &ufspb.Drac{
 				Name:       "drac-27",
@@ -934,12 +934,12 @@ func TestUpdateDrac(t *testing.T) {
 				MacAddress: "00:14:3d:14:c4:02",
 			}
 			resp, err := CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 
 			// Get the initial update time
 			drac, err = registration.GetDrac(ctx, "drac-27")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			initialUpdateTime := drac.GetUpdateTime().AsTime()
 
 			// Update the IP
@@ -948,22 +948,22 @@ func TestUpdateDrac(t *testing.T) {
 				VlanAddress: "192.168.40.0/22",
 			}
 			_, err = configuration.CreateVlan(ctx, vlan)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateDracHost(ctx, drac, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.12",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Get the drac again and check the update time
 			drac, err = registration.GetDrac(ctx, "drac-27")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			newUpdateTime := drac.GetUpdateTime().AsTime()
 
 			assert.Loosely(t, newUpdateTime.After(initialUpdateTime), should.BeTrue)
@@ -981,7 +981,7 @@ func TestDeleteDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -997,18 +997,18 @@ func TestDeleteDrac(t *testing.T) {
 			drac := mockDrac("drac-2")
 			drac.Machine = "machine-2"
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
 					ResourceName: "dracs/drac-2",
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteDrac(ctx, "drac-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := registration.GetDrac(ctx, "drac-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -1019,7 +1019,7 @@ func TestDeleteDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
@@ -1034,14 +1034,14 @@ func TestDeleteDrac(t *testing.T) {
 			drac := mockDrac("drac-ip")
 			drac.Machine = "machine-3"
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
 				{
 					Hostname: "drac-ip",
 					Ip:       "1.2.3.4",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.ImportIPs(ctx, []*ufspb.IP{
 				{
 					Id:       "vlan-1:123",
@@ -1051,12 +1051,12 @@ func TestDeleteDrac(t *testing.T) {
 					Ipv4:     123,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteDrac(ctx, "drac-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.4"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeFalse)
 			_, err = configuration.GetDHCPConfig(ctx, "drac-ip")
@@ -1069,17 +1069,17 @@ func TestDeleteDrac(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("drac"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dracs/drac-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/drac-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
@@ -1096,7 +1096,7 @@ func TestDeleteDrac(t *testing.T) {
 			drac := mockDrac("drac-4")
 			drac.Machine = "machine-4"
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.AtlLabAdminRealm)
 			err = DeleteDrac(ctx, "drac-4")
@@ -1116,7 +1116,7 @@ func TestDeleteDrac(t *testing.T) {
 			drac := mockDrac("drac-5")
 			drac.Machine = "machine-5"
 			_, err := registration.CreateDrac(ctx, drac)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
 			err = DeleteDrac(ctx, "drac-5")
@@ -1175,9 +1175,9 @@ func TestBatchGetDracs(t *testing.T) {
 				}
 			}
 			_, err := registration.BatchUpdateDracs(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.BatchGetDracs(ctx, []string{"drac-batchGet-0", "drac-batchGet-1", "drac-batchGet-2", "drac-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -1189,12 +1189,12 @@ func TestBatchGetDracs(t *testing.T) {
 		})
 		t.Run("Batch get dracs  - empty input", func(t *ftt.Test) {
 			resp, err := registration.BatchGetDracs(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = registration.BatchGetDracs(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})

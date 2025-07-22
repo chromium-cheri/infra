@@ -108,31 +108,31 @@ func TestImportBotConfigs(t *testing.T) {
 		t.Run("happy path", func(t *ftt.Test) {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = registration.GetMachine(ctx, "test1-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 
 			botResp, err := inventory.GetOwnershipData(ctx, "test1-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, botResp, should.NotBeNil)
 			assert.Loosely(t, botResp.OwnershipData, should.NotBeNil)
 			p, err := botResp.GetProto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pm := p.(*ufspb.OwnershipData)
 			assert.Loosely(t, pm, should.Match(resp.Ownership))
 
 			// Import Again, should not update the Asset
 			err = ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp2, err := registration.GetMachine(ctx, "test1-1")
 			assert.Loosely(t, resp2, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp2.Ownership, should.NotBeNil)
 			assert.Loosely(t, resp2.GetUpdateTime(), should.Match(resp.GetUpdateTime()))
 		})
@@ -148,7 +148,7 @@ func TestGetBotConfigsForCommitSh(t *testing.T) {
 		ctx = config.Use(ctx, contextConfig)
 		t.Run("happy path", func(t *ftt.Test) {
 			ownerships, err := GetBotConfigsForCommitSh(ctx, "5201756875e0405c5c44d0e6d97de653b0d6cfca")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownerships, should.NotBeNil)
 			assert.Loosely(t, len(ownerships), should.NotEqual(0))
 		})
@@ -175,13 +175,13 @@ func TestGetConfigAndGitClient(t *testing.T) {
 		ctx = config.Use(ctx, contextConfig)
 		t.Run("happy path", func(t *ftt.Test) {
 			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownershipConfig, should.NotBeNil)
 			assert.Loosely(t, gitClient, should.NotBeNil)
 
 			// Fetch Again, should not return ownership config
 			ownershipConfig, gitClient, err = GetConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownershipConfig, should.BeNil)
 			assert.Loosely(t, gitClient, should.BeNil)
 		})
@@ -203,12 +203,12 @@ func TestGetAllOwnershipConfigs(t *testing.T) {
 		contextConfig := mockOwnershipConfig()
 		ctx = config.Use(ctx, contextConfig)
 		ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("happy path", func(t *ftt.Test) {
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ownerships, _, err := ListOwnershipConfigs(ctx, 20, "", "", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownerships, should.NotBeNil)
 			assert.Loosely(t, len(ownerships), should.Equal(14))
 		})
@@ -224,25 +224,25 @@ func TestImportSecurityConfig(t *testing.T) {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
 			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = registration.GetMachine(ctx, "test1-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 
 			botResp, err := inventory.GetOwnershipData(ctx, "test1-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, botResp, should.NotBeNil)
 			assert.Loosely(t, botResp.OwnershipData, should.NotBeNil)
 			p, err := botResp.GetProto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pm := p.(*ufspb.OwnershipData)
 			assert.Loosely(t, pm, should.Match(resp.Ownership))
 			assert.Loosely(t, pm.GetPools(), should.Match([]string{"abc"}))
@@ -251,18 +251,18 @@ func TestImportSecurityConfig(t *testing.T) {
 			pm.Pools = []string{"dummy"}
 			registration.UpdateMachineOwnership(ctx, "test1-1", pm)
 			entity, err := inventory.PutOwnershipData(ctx, pm, "test1-1", inventory.AssetTypeMachine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			p, err = entity.GetProto()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			pm = p.(*ufspb.OwnershipData)
 			assert.Loosely(t, strings.Join(pm.Pools, ";"), should.NotEqual(strings.Join(resp.Ownership.Pools, ";")))
 
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp2, err := registration.GetMachine(ctx, "test1-1")
 
 			assert.Loosely(t, resp2, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp2.Ownership, should.NotBeNil)
 			assert.Loosely(t, resp2.Ownership, should.Match(resp.Ownership))
 		})
@@ -270,51 +270,51 @@ func TestImportSecurityConfig(t *testing.T) {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
 			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("testing-1", "testing1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = registration.CreateMachine(ctx, mockChromeBrowserMachine("tester-1", "tester1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = registration.GetMachine(ctx, "testing-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 
 			resp, err = registration.GetMachine(ctx, "tester-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.BeNil)
 		})
 		t.Run("happy path - Bot ID Prefix for MachineLSE", func(t *ftt.Test) {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
 			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := inventory.CreateMachineLSE(ctx, MockMachineLSE("testLSE1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = inventory.GetMachineLSE(ctx, "testLSE1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 
 			// Import Again, should not update the Asset
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp2, err := inventory.GetMachineLSE(ctx, "testLSE1")
 			assert.Loosely(t, resp2, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp2.Ownership, should.NotBeNil)
 			assert.Loosely(t, resp2.GetUpdateTime(), should.Match(resp.GetUpdateTime()))
 		})
@@ -322,27 +322,27 @@ func TestImportSecurityConfig(t *testing.T) {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
 			ownershipConfig, gitClient, err := GetConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vm1 := &ufspb.VM{
 				Name: "vm-1",
 			}
 			_, err = inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := inventory.GetVM(ctx, "vm-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 
 			// Import Again, should not update the Asset
 			err = ImportSecurityConfig(ctx, ownershipConfig, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp2, err := inventory.GetVM(ctx, "vm-1")
 			assert.Loosely(t, resp2, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp2.Ownership, should.NotBeNil)
 			assert.Loosely(t, resp2.GetUpdateTime(), should.Match(resp.GetUpdateTime()))
 		})
@@ -359,13 +359,13 @@ func TestParseSecurityConfig(t *testing.T) {
 		t.Run("happy path", func(t *ftt.Test) {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test1-1", "test1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ParseSecurityConfig(ctx, mockSecurityConfig("test{1,2}-1", "abc", "testSwarming", "customer", "trusted", "builder"))
 
 			resp, err = registration.GetMachine(ctx, "test1-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 			assert.Loosely(t, resp.Ownership.Pools, should.Contain("abc"))
 			assert.Loosely(t, resp.Ownership.SwarmingInstance, should.Equal("testSwarming"))
@@ -386,15 +386,15 @@ func TestParseSecurityConfig(t *testing.T) {
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test10-1", "test1"))
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Ownership, should.BeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = registration.UpdateMachineOwnership(ctx, "test10-1", ownership)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 
 			_, err = inventory.PutOwnershipData(ctx, ownership, "test10-1", inventory.AssetTypeMachine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ParseSecurityConfig(ctx, mockSecurityConfig("test{5,6}-1", "abc", "testSwarming", "customer", "trusted", "builder"))
 
@@ -404,7 +404,7 @@ func TestParseSecurityConfig(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("NotFound"))
 			resp, err = registration.GetMachine(ctx, "test10-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.BeNil)
 		})
 		t.Run("updates asset tables on subsequent runs", func(t *ftt.Test) {
@@ -414,12 +414,12 @@ func TestParseSecurityConfig(t *testing.T) {
 			// Add a machine entry after parsing security configs
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("test100-1", "test100"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Machine entry should not have ownership data
 			resp, err = registration.GetMachine(ctx, "test100-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.BeNil)
 
 			// Prase security configs again as a subsequent dumper job
@@ -428,7 +428,7 @@ func TestParseSecurityConfig(t *testing.T) {
 			// Machine entry should now have ownership data
 			resp, err = registration.GetMachine(ctx, "test100-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 			assert.Loosely(t, resp.Ownership.Pools, should.Contain("abc"))
 			assert.Loosely(t, resp.Ownership.SwarmingInstance, should.Equal("testSwarming"))
@@ -440,7 +440,7 @@ func TestParseSecurityConfig(t *testing.T) {
 			registration.UpdateMachineOwnership(ctx, "test100-1", nil)
 			resp, err = registration.GetMachine(ctx, "test100-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.BeNil)
 
 			// Prase security configs again as a subsequent dumper job
@@ -449,7 +449,7 @@ func TestParseSecurityConfig(t *testing.T) {
 			// Machine entry should again have ownership data
 			resp, err = registration.GetMachine(ctx, "test100-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Ownership, should.NotBeNil)
 		})
 	})
@@ -492,13 +492,13 @@ func TestGetOwnershipData(t *testing.T) {
 			ctx = config.Use(ctx, contextConfig)
 			resp, err := registration.CreateMachine(ctx, mockChromeBrowserMachine("testing-1", "testing1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ownership, err := GetOwnershipData(ctx, "testing-1")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownership, should.NotBeNil)
 			assert.Loosely(t, ownership.Pools, should.Contain("test"))
 			assert.Loosely(t, ownership.SwarmingInstance, should.Equal("testSwarming"))
@@ -510,14 +510,14 @@ func TestGetOwnershipData(t *testing.T) {
 				Name: "vm-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ownership, err := GetOwnershipData(ctx, "vm-1")
 
 			assert.Loosely(t, ownership, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownership.Pools, should.Contain("test"))
 			assert.Loosely(t, ownership.SwarmingInstance, should.Equal("testSwarming"))
 		})
@@ -526,14 +526,14 @@ func TestGetOwnershipData(t *testing.T) {
 			ctx = config.Use(ctx, contextConfig)
 			resp, err := inventory.CreateMachineLSE(ctx, MockMachineLSE("testLSE1"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ownership, err := GetOwnershipData(ctx, "testLSE1")
 
 			assert.Loosely(t, ownership, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ownership.Pools, should.Contain("test"))
 			assert.Loosely(t, ownership.SwarmingInstance, should.Equal("testSwarming"))
 		})

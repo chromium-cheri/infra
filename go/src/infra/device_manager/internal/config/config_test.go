@@ -27,7 +27,7 @@ func TestGetSecret(t *testing.T) {
 	ftt.Run("Test GetSecret", t, func(t *ftt.Test) {
 		t.Run("success - valid secret location in base64", func(t *ftt.Test) {
 			secret, err := GetSecret(ctx, "devsecret://cGFzc3dvcmQ")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, secret, should.Equal("password"))
 		})
 		t.Run("fail - invalid secret location with padding", func(t *ftt.Test) {
@@ -47,14 +47,14 @@ func TestGetEnvVar(t *testing.T) {
 	ftt.Run("Test GetEnvVar", t, func(t *ftt.Test) {
 		t.Run("success - env var found", func(t *ftt.Test) {
 			err := os.Setenv("FOO", "BAR")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			v, err := GetEnvVar(ctx, "FOO")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, v, should.Equal("BAR"))
 
 			err = os.Setenv("FOO", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("fail - env var not found", func(t *ftt.Test) {
 			v, err := GetEnvVar(ctx, "NO_FOO")

@@ -106,12 +106,12 @@ func TestCreateMachine(t *testing.T) {
 	ftt.Run("CreateMachine", t, func(t *ftt.Test) {
 		t.Run("Create new os machine", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeOSMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeOSMachine1)
 		})
 		t.Run("Create new attached device", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, attchedDevice1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, attchedDevice1)
 		})
 		t.Run("Create existing machine", func(t *ftt.Test) {
@@ -128,7 +128,7 @@ func TestCreateMachine(t *testing.T) {
 		})
 		t.Run("Create new browser machine with ownership data - ownership is not saved", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeBrowserMachineWithOwnership)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachine1)
 		})
 	})
@@ -152,11 +152,11 @@ func TestUpdateMachine(t *testing.T) {
 	ftt.Run("UpdateMachine", t, func(t *ftt.Test) {
 		t.Run("Update existing machine", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeOSMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeOSMachine1)
 
 			resp, err = UpdateMachine(ctx, chromeOSMachine2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeOSMachine2)
 		})
 		t.Run("Update non-existing machine", func(t *ftt.Test) {
@@ -173,11 +173,11 @@ func TestUpdateMachine(t *testing.T) {
 		})
 		t.Run("Update existing machine - does not update ownership", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeBrowserMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeBrowserMachine1)
 
 			resp, err = UpdateMachine(ctx, chromeBrowserMachineWithOwnership)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachine1)
 			assert.Loosely(t, resp.GetOwnership(), should.BeNil)
 		})
@@ -208,21 +208,21 @@ func TestUpdateMachineOwnership(t *testing.T) {
 	ftt.Run("UpdateMachine", t, func(t *ftt.Test) {
 		t.Run("Update existing machine with ownership data", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeBrowserMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeBrowserMachine1)
 
 			// Ownership data should be updated
 			resp, err = UpdateMachineOwnership(ctx, resp.Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachine1copy)
 
 			// Regular Update calls should not override ownership data
 			resp, err = UpdateMachine(ctx, chromeBrowserMachine2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeBrowserMachine2)
 
 			resp, err = GetMachine(ctx, "chrome-asset-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachine2_oldOwnership)
 		})
 		t.Run("Update non-existing machine with ownership", func(t *ftt.Test) {
@@ -256,10 +256,10 @@ func TestGetMachine(t *testing.T) {
 	ftt.Run("GetMachine", t, func(t *ftt.Test) {
 		t.Run("Get machine by existing ID", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeOSMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeOSMachine1)
 			resp, err = GetMachine(ctx, "chromeos-asset-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeOSMachine1)
 		})
 		t.Run("Get machine by non-existing ID", func(t *ftt.Test) {
@@ -276,17 +276,17 @@ func TestGetMachine(t *testing.T) {
 		})
 		t.Run("Get machine with ownership by existing ID", func(t *ftt.Test) {
 			resp, err := CreateMachine(ctx, chromeBrowserMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeBrowserMachine1)
 			assert.Loosely(t, resp.GetOwnership(), should.BeNil)
 
 			// Ownership data should be updated
 			resp, err = UpdateMachineOwnership(ctx, resp.Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachinecopy)
 
 			resp, err = GetMachine(ctx, "chrome-asset-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachinecopy)
 		})
 	})
@@ -336,11 +336,11 @@ func TestGetMachineACL(t *testing.T) {
 	ftt.Run("GetMachine", t, func(t *ftt.Test) {
 		t.Run("User with correct perms sees both", func(t *ftt.Test) {
 			resp, err := GetMachineACL(ctxSuperuser, "chromeos-asset-zone4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(chromeOSMachineZone4))
 			resp, err = GetMachineACL(ctxSuperuser, "chromeos-asset-zone5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(chromeOSMachineZone5))
 		})
@@ -349,7 +349,7 @@ func TestGetMachineACL(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, resp, should.BeNil)
 			resp, err = GetMachineACL(ctxACSLab, "chromeos-asset-zone5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(chromeOSMachineZone5))
 		})
@@ -408,7 +408,7 @@ func TestBatchGetMachineACL(t *testing.T) {
 	ftt.Run("GetMachine", t, func(t *ftt.Test) {
 		t.Run("User with correct perms sees both", func(t *ftt.Test) {
 			resp, err := BatchGetMachinesACL(ctxSuperuser, []string{"chromeos-asset-zone4", "chromeos-asset-zone5"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.Machine{chromeOSMachineZone4, chromeOSMachineZone5}))
 		})
@@ -417,7 +417,7 @@ func TestBatchGetMachineACL(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, resp, should.BeNil)
 			resp, err = BatchGetMachinesACL(ctxACSLab, []string{"chromeos-asset-zone5"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.Machine{chromeOSMachineZone5}))
 		})
@@ -452,7 +452,7 @@ func TestListMachines(t *testing.T) {
 			resp, nextPageToken, err := ListMachines(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines))
 		})
 
@@ -460,12 +460,12 @@ func TestListMachines(t *testing.T) {
 			resp, nextPageToken, err := ListMachines(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[:3]))
 
 			resp, _, err = ListMachines(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:]))
 		})
 	})
@@ -517,7 +517,7 @@ func TestListMachinesACL(t *testing.T) {
 		t.Run("List machines - happy path, no perms", func(t *ftt.Test) {
 			// Can't filter on realm
 			resp, nextPageToken, err := ListMachinesACL(ctxNoPerms, 100, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 
@@ -525,12 +525,12 @@ func TestListMachinesACL(t *testing.T) {
 		t.Run("List machines - happy path, one realm", func(t *ftt.Test) {
 			// test pagination
 			resp, nextPageToken, err := ListMachinesACL(ctxACSLab, 3, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[0:3]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListMachinesACL(ctxACSLab, 100, nextPageToken, nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:10]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 
@@ -538,12 +538,12 @@ func TestListMachinesACL(t *testing.T) {
 		t.Run("List machines - happy path, all realms", func(t *ftt.Test) {
 			// test pagination
 			resp, nextPageToken, err := ListMachinesACL(ctxSuperuser, 3, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[0:3]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListMachinesACL(ctxSuperuser, 100, nextPageToken, nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:20]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 
@@ -551,18 +551,18 @@ func TestListMachinesACL(t *testing.T) {
 		t.Run("List machines - happy path, two realms, filter", func(t *ftt.Test) {
 			// test pagination
 			resp, nextPageToken, err := ListMachinesACL(ctxSuperuser, 3, "", map[string][]any{"zone": {"ZONE_CHROMEOS5"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[0:3]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
 			resp, nextPageToken, err = ListMachinesACL(ctxSuperuser, 100, nextPageToken, map[string][]any{"zone": {"ZONE_CHROMEOS5"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:10]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List machines - happy path, filter out all machines", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachinesACL(ctxSuperuser, 3, "", map[string][]any{"zone": {"ZONE_CHROMEOS3"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
@@ -594,7 +594,7 @@ func TestListMachinesByIdPrefixSearch(t *testing.T) {
 			resp, nextPageToken, err := ListMachinesByIdPrefixSearch(ctx, 4, "", "chromeos-", false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines))
 		})
 
@@ -602,19 +602,19 @@ func TestListMachinesByIdPrefixSearch(t *testing.T) {
 			resp, nextPageToken, err := ListMachinesByIdPrefixSearch(ctx, 4, "", "chromeos1-", false)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("List machines - listing with valid prefix and pagination", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachinesByIdPrefixSearch(ctx, 3, "", "chromeos-", false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[:3]))
 
 			resp, _, err = ListMachinesByIdPrefixSearch(ctx, 2, nextPageToken, "chromeos-", false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:]))
 		})
 	})
@@ -639,7 +639,7 @@ func TestDeleteMachine(t *testing.T) {
 			assert.Loosely(t, cerr, should.BeNil)
 			assertMachineEqual(t, resp, chromeOSMachine2)
 			err := DeleteMachine(ctx, "chromeos-asset-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			res, err := GetMachine(ctx, "chromeos-asset-2")
 			assert.Loosely(t, res, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -662,11 +662,11 @@ func TestDeleteMachine(t *testing.T) {
 
 			// Ownership data should be updated
 			resp, err := UpdateMachineOwnership(ctx, resp.Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineWithOwnershipEqual(t, resp, chromeBrowserMachinecopy)
 
 			err = DeleteMachine(ctx, "chrome-asset-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -680,13 +680,13 @@ func TestBatchUpdateMachines(t *testing.T) {
 		for i := range 4 {
 			chromeOSMachine1 := mockChromeOSMachine(fmt.Sprintf("chromeos-%d", i), "chromeoslab", "samus", ufspb.Zone_ZONE_CHROMEOS4)
 			resp, err := CreateMachine(ctx, chromeOSMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromeOSMachine1))
 			machines = append(machines, resp)
 		}
 		t.Run("BatchUpdate all machines", func(t *ftt.Test) {
 			resp, err := BatchUpdateMachines(ctx, machines)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines))
 		})
 		t.Run("BatchUpdate existing and non-existing machines", func(t *ftt.Test) {
@@ -733,32 +733,32 @@ func TestQueryMachineByPropertyName(t *testing.T) {
 		machines1 = append(machines1, machine1)
 		t.Run("Query By existing ChromePlatform", func(t *ftt.Test) {
 			resp, err := QueryMachineByPropertyName(ctx, "chrome_platform_id", "chromePlatform-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines))
 		})
 		t.Run("Query By non-existing ChromePlatform", func(t *ftt.Test) {
 			resp, err := QueryMachineByPropertyName(ctx, "chrome_platform_id", "chromePlatform-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing rpm", func(t *ftt.Test) {
 			resp, err := QueryMachineByPropertyName(ctx, "rpm_id", "rpm-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines1))
 		})
 		t.Run("Query By non-existing rpm", func(t *ftt.Test) {
 			resp, err := QueryMachineByPropertyName(ctx, "rpm_id", "rpm-2", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing kvm", func(t *ftt.Test) {
 			resp, err := QueryMachineByPropertyName(ctx, "kvm_id", "kvm-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines))
 		})
 		t.Run("Query By non-existing kvm", func(t *ftt.Test) {
 			resp, err := QueryMachineByPropertyName(ctx, "kvm_id", "kvm-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})

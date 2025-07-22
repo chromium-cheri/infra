@@ -120,7 +120,7 @@ func TestCreateDeviceLeaseRecord(t *testing.T) {
 				OwnerID:        "test-owner-id-1",
 				UserPayload:    nil,
 			}, time.Minute)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newRec, should.Match(DeviceLeaseRecord{
 				ID:              "test-lease-record-1",
 				IdempotencyKey:  "fe20140c-b1aa-4953-90fc-d15677df0c6a",
@@ -204,7 +204,7 @@ func TestGetDeviceLeaseRecordByID(t *testing.T) {
 				WillReturnRows(rows)
 
 			record, err := GetDeviceLeaseRecordByID(ctx, db, "test-lease-record-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *record, should.Match(DeviceLeaseRecord{
 				ID:              "test-lease-record-1",
 				IdempotencyKey:  "fe20140c-b1aa-4953-90fc-d15677df0c6a",
@@ -337,7 +337,7 @@ func TestGetDeviceLeaseRecordByIdemKey(t *testing.T) {
 				WillReturnRows(rows)
 
 			record, err := GetDeviceLeaseRecordByIdemKey(ctx, db, "fe20140c-b1aa-4953-90fc-d15677df0c6a")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, record, should.Match(DeviceLeaseRecord{
 				ID:              "test-lease-record-1",
 				IdempotencyKey:  "fe20140c-b1aa-4953-90fc-d15677df0c6a",
@@ -452,7 +452,7 @@ func TestExtendLease(t *testing.T) {
 				ExpirationTime: timeNow.Add(time.Second * 600),
 				UserPayload:    []byte(`{"key":"new-value"}`),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -496,7 +496,7 @@ func TestReleaseLease(t *testing.T) {
 				WillReturnResult(sqlmock.NewResult(1, 1))
 
 			err = ReleaseLease(ctx, tx, "test-lease-record-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

@@ -81,7 +81,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 				DevConfig: []byte("bad data"),
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Happy path", func(t *ftt.Test) {
 			resp, err := tf.Inventory.DeviceConfigsExists(ctx, &api.DeviceConfigsExistsRequest{
@@ -98,7 +98,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Exists[0], should.BeTrue)
 			assert.Loosely(t, resp.Exists[1], should.BeTrue)
 		})
@@ -113,7 +113,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Exists[0], should.BeFalse)
 		})
 
@@ -132,7 +132,7 @@ func TestDeviceConfigsExists(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Exists[0], should.BeFalse)
 			assert.Loosely(t, resp.Exists[1], should.BeTrue)
 		})
@@ -173,24 +173,24 @@ func TestListDeviceConfigs(t *testing.T) {
 
 		devCfg1 := mockDevCfg("board1", "model1", "variant1")
 		cfgEntity1, err := mockDevCfgEntity(devCfg1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		devCfg2 := mockDevCfg("board2", "model2", "variant2")
 		cfgEntity2, err := mockDevCfgEntity(devCfg2)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = ds.Put(ctx, []devcfgEntity{
 			*cfgEntity1,
 			*cfgEntity2,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("ListDeviceConfigs should return all configs", func(t *ftt.Test) {
 			expected := &api.ListDeviceConfigsResponse{
 				DeviceConfigs: []*device.Config{devCfg1, devCfg2},
 			}
 			resp2, err := tf.Inventory.ListDeviceConfigs(ctx, &api.ListDeviceConfigsRequest{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			if resp2 != nil {
 				sort.Slice(resp2.DeviceConfigs, func(i int, j int) bool {
 					// Id field is unique for device configs in real life, so we can use it to sort.

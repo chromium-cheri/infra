@@ -33,7 +33,7 @@ func TestCreateKVM(t *testing.T) {
 	ftt.Run("CreateKVM", t, func(t *ftt.Test) {
 		t.Run("Create new KVM", func(t *ftt.Test) {
 			resp, err := CreateKVM(ctx, KVM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 		})
 		t.Run("Create existing KVM", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateKVM(t *testing.T) {
 	ftt.Run("UpdateKVM", t, func(t *ftt.Test) {
 		t.Run("Update existing KVM", func(t *ftt.Test) {
 			resp, err := CreateKVM(ctx, KVM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 
 			resp, err = UpdateKVM(ctx, KVM2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM2))
 		})
 		t.Run("Update non-existing KVM", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetKVM(t *testing.T) {
 	ftt.Run("GetKVM", t, func(t *ftt.Test) {
 		t.Run("Get KVM by existing ID", func(t *ftt.Test) {
 			resp, err := CreateKVM(ctx, KVM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 			resp, err = GetKVM(ctx, "KVM-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 		})
 		t.Run("Get KVM by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListKVMs(t *testing.T) {
 			resp, nextPageToken, err := ListKVMs(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVMs))
 		})
 
@@ -142,12 +142,12 @@ func TestListKVMs(t *testing.T) {
 			resp, nextPageToken, err := ListKVMs(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVMs[:3]))
 
 			resp, _, err = ListKVMs(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVMs[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteKVM(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(KVM4))
 
 			err := DeleteKVM(ctx, "KVM-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetKVM(ctx, "KVM-4")
 			assert.Loosely(t, resp, should.BeNil)
@@ -195,13 +195,13 @@ func TestBatchUpdateKVMs(t *testing.T) {
 			kvm1 := mockKVM(fmt.Sprintf("kvm-%d", i))
 			kvm1.ChromePlatform = "chromePlatform-1"
 			resp, err := CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(kvm1))
 			kvms = append(kvms, resp)
 		}
 		t.Run("BatchUpdate all kvms", func(t *ftt.Test) {
 			resp, err := BatchUpdateKVMs(ctx, kvms)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(kvms))
 		})
 		t.Run("BatchUpdate existing and non-existing kvms", func(t *ftt.Test) {
@@ -236,17 +236,17 @@ func TestQueryKVMByPropertyName(t *testing.T) {
 		kvms1 = append(kvms1, dummyKVM)
 		t.Run("Query By existing ChromePlatform keysonly", func(t *ftt.Test) {
 			resp, err := QueryKVMByPropertyName(ctx, "chrome_platform_id", "chromePlatform-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(kvms1))
 		})
 		t.Run("Query By non-existing ChromePlatform", func(t *ftt.Test) {
 			resp, err := QueryKVMByPropertyName(ctx, "chrome_platform_id", "chromePlatform-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing ChromePlatform", func(t *ftt.Test) {
 			resp, err := QueryKVMByPropertyName(ctx, "chrome_platform_id", "chromePlatform-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(kvms))
 		})
 	})

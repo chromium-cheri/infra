@@ -220,5 +220,5 @@ func TestIPIterSmokeTest(t *testing.T) {
 	})
 
 	assert.That(t, tally, should.Equal(3))
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 }

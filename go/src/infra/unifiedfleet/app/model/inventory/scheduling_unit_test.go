@@ -32,7 +32,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 		t.Run("Create new SchedulingUnit", func(t *ftt.Test) {
 			su := mockSchedulingUnit("SU-X")
 			resp, err := CreateSchedulingUnit(ctx, su)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(su))
 		})
 		t.Run("Create existing SchedulingUnit", func(t *ftt.Test) {
@@ -55,7 +55,7 @@ func TestBatchUpdateSchedulingUnits(t *testing.T) {
 		t.Run("Create new SchedulingUnit", func(t *ftt.Test) {
 			su := mockSchedulingUnit("SU-A")
 			resp, err := BatchUpdateSchedulingUnits(ctx, []*ufspb.SchedulingUnit{su})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp[0], should.Match(su))
 		})
 	})
@@ -87,31 +87,31 @@ func TestQuerySchedulingUnitByPropertyNames(t *testing.T) {
 		ctx := gaetesting.TestingContextWithAppID("go-test")
 		datastore.GetTestable(ctx).Consistent(true)
 		_, err := BatchUpdateSchedulingUnits(ctx, schedulingUnits)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Query By existing MachineLSE", func(t *ftt.Test) {
 			resp, err := QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": "dut-1"}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.SchedulingUnit{schedulingUnit1}))
 		})
 		t.Run("Query By non-existing MachineLSE", func(t *ftt.Test) {
 			resp, err := QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": "dut-4"}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing pools and tags", func(t *ftt.Test) {
 			resp, err := QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"pools": "pool-3", "tags": "tags-3"}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(schedulingUnits))
 		})
 		t.Run("Query By existing pools and MachineLSEs", func(t *ftt.Test) {
 			resp, err := QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"pools": "pool-3", "machinelses": "dut-2"}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.SchedulingUnit{schedulingUnit2}))
 		})
 		t.Run("Query By existing pools and tags by keysonly", func(t *ftt.Test) {
 			resp, err := QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"pools": "pool-3", "tags": "tags-3"}, true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(keysOnlySchedulingUnits))
 		})
 	})
@@ -124,10 +124,10 @@ func TestGetSchedulingUnit(t *testing.T) {
 	ftt.Run("GetSchedulingUnit", t, func(t *ftt.Test) {
 		t.Run("Get SchedulingUnit by existing name/ID", func(t *ftt.Test) {
 			resp, err := CreateSchedulingUnit(ctx, su1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(su1))
 			resp, err = GetSchedulingUnit(ctx, "su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(su1))
 		})
 		t.Run("Get SchedulingUnit by non-existing name/ID", func(t *ftt.Test) {
@@ -154,7 +154,7 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 	ftt.Run("DeleteSchedulingUnit", t, func(t *ftt.Test) {
 		t.Run("Delete SchedulingUnit successfully by existing ID", func(t *ftt.Test) {
 			err := DeleteSchedulingUnit(ctx, "su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := GetSchedulingUnit(ctx, "su-1")
 			assert.Loosely(t, resp, should.BeNil)
@@ -197,7 +197,7 @@ func TestListSchedulingUnits(t *testing.T) {
 			resp, nextPageToken, err := ListSchedulingUnits(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(SchedulingUnits))
 		})
 
@@ -205,12 +205,12 @@ func TestListSchedulingUnits(t *testing.T) {
 			resp, nextPageToken, err := ListSchedulingUnits(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(SchedulingUnits[:3]))
 
 			resp, _, err = ListSchedulingUnits(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(SchedulingUnits[3:]))
 		})
 	})

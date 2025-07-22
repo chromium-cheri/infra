@@ -25,7 +25,7 @@ func TestSuccessfulPushDuts(t *testing.T) {
 		hosts := []string{"host1", "host2"}
 		swarmingPool := "pool-a"
 		err := PushRepairDUTs(ctx, hosts, "needs_repair", swarmingPool)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tasks := tqt.GetScheduledTasks()
 		ta, ok := tasks[qn]
 		assert.Loosely(t, ok, should.BeTrue)
@@ -51,7 +51,7 @@ func TestSuccessfulPushLabstations(t *testing.T) {
 		tqt.CreateQueue(qn)
 		hosts := []string{"host1", "host2"}
 		err := PushRepairLabstations(ctx, hosts, "my-pool2")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tasks := tqt.GetScheduledTasks()
 		ta, ok := tasks[qn]
 		assert.Loosely(t, ok, should.BeTrue)
@@ -78,7 +78,7 @@ func TestSuccessfulPushAuditTasks(t *testing.T) {
 		hosts := []string{"host1", "host2"}
 		actions := []string{"action1", "action2"}
 		err := PushAuditDUTs(ctx, hosts, actions, "Storage", "my-pool")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		tasks := tqt.GetScheduledTasks()
 		ta, ok := tasks[qn]
 		assert.Loosely(t, ok, should.BeTrue)

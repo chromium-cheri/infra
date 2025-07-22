@@ -44,26 +44,26 @@ func TestUpdateDutState(t *testing.T) {
 		t.Run("Update existing dut state", func(t *ftt.Test) {
 			dutState1 := mockDutState("existing-dut-id")
 			resp, err := UpdateDutStates(ctx, []*chromeosLab.DutState{dutState1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp[0], should.Match(dutState1))
 
 			dutState1.Servo = chromeosLab.PeripheralState_BAD_RIBBON_CABLE
 			resp, err = UpdateDutStates(ctx, []*chromeosLab.DutState{dutState1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp[0], should.Match(dutState1))
 
 			getRes, err := GetDutState(ctx, "existing-dut-id")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, getRes, should.Match(dutState1))
 		})
 		t.Run("Update non-existing dut state", func(t *ftt.Test) {
 			dutState1 := mockDutState("non-existing-dut-id")
 			resp, err := UpdateDutStates(ctx, []*chromeosLab.DutState{dutState1})
 			assert.Loosely(t, resp[0], should.Match(dutState1))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			getRes, err := GetDutState(ctx, "non-existing-dut-id")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, getRes, should.Match(dutState1))
 		})
 		t.Run("Update dut state - invalid ID", func(t *ftt.Test) {
@@ -86,17 +86,17 @@ func TestDeleteDutState(t *testing.T) {
 			dutState1 := mockDutState("delete-dut-id1")
 			dutState2 := mockDutState("delete-dut-id2")
 			_, err := UpdateDutStates(ctx, []*chromeosLab.DutState{dutState1, dutState2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := GetAllDutStates(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Passed(), should.HaveLength(2))
 
 			resp2 := DeleteDutStates(ctx, []string{"delete-dut-id2"})
 			assert.Loosely(t, resp2.Passed(), should.HaveLength(1))
 
 			resp, err = GetAllDutStates(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Passed(), should.HaveLength(1))
 			assert.Loosely(t, resp.Passed()[0].Data.(*chromeosLab.DutState).GetId().GetValue(), should.Equal("delete-dut-id1"))
 			assert.Loosely(t, resp.Passed()[0].Data.(*chromeosLab.DutState).GetHostname(), should.Equal("hostname-delete-dut-id1"))
@@ -179,14 +179,14 @@ func TestGetDutStateACL(t *testing.T) {
 			userCtx := mockUser(ctx, "nombre@chromium.org")
 			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.ConfigurationsGet)
 			resp, err := GetDutStateACL(userCtx, "dut-state-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(dutState1))
 			// 2nd dut-state of different realm
 			user2Ctx := mockUser(ctx, "name@chromium.org")
 			mockRealmPerms(user2Ctx, util.SatLabInternalUserRealm, util.ConfigurationsGet)
 			resp, err = GetDutStateACL(user2Ctx, "dut-state-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(dutState2))
 		})
@@ -233,13 +233,13 @@ func TestListDutStatesACL(t *testing.T) {
 		})
 		t.Run("List DutStates - happy path with no perms returns no results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListDutStatesACL(noPermUserCtx, 100, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List DutStates - happy path with partial perms returns partial results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListDutStatesACL(somePermUserCtx, 2, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dutStates[:2]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
@@ -250,7 +250,7 @@ func TestListDutStatesACL(t *testing.T) {
 		})
 		t.Run("List DutStates - happy path with all perms returns all results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListDutStatesACL(allPermUserCtx, 4, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dutStates[:4]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
@@ -261,7 +261,7 @@ func TestListDutStatesACL(t *testing.T) {
 		})
 		t.Run("List DutStates - happy path with all perms and filters with no matches returns no results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListDutStatesACL(allPermUserCtx, 100, "", map[string][]any{"hostname": {"fake"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})

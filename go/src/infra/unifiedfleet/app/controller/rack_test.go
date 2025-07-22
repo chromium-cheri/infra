@@ -40,23 +40,23 @@ func TestRackRegistration(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			resp, err := RackRegistration(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeBrowserRack().GetKvmObjects(), should.BeNil)
 			assert.Loosely(t, resp.GetChromeBrowserRack().GetRpmObjects(), should.BeNil)
 			assert.Loosely(t, resp.GetChromeBrowserRack().GetSwitchObjects(), should.BeNil)
 			s, err := state.GetStateRecord(ctx, "racks/rack-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rack"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "racks/rack-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 
@@ -75,18 +75,18 @@ func TestRackRegistration(t *testing.T) {
 				},
 			}
 			resp, err := RackRegistration(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeBrowserRack(), should.NotBeNil)
 
 			resp, _ = registration.GetRack(ctx, "rack-2")
 			assert.Loosely(t, resp.GetChromeBrowserRack(), should.NotBeNil)
 			s, err := state.GetStateRecord(ctx, "racks/rack-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -103,7 +103,7 @@ func TestRackRegistration(t *testing.T) {
 
 			// No changes are recorded as the creation fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -147,7 +147,7 @@ func TestRackRegistration(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			_, err := RackRegistration(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			rack2 := &ufspb.Rack{
 				Name:  "rack-14-duplicated",
 				Bbnum: 14,
@@ -186,7 +186,7 @@ func TestUpdateRack(t *testing.T) {
 				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name:  "rack-2",
@@ -199,11 +199,11 @@ func TestUpdateRack(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateRack(ctx, rack, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(rack))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "racks/rack-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -217,7 +217,7 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			rack2 := &ufspb.Rack{
 				Name:  "rack-bbnum2",
 				Bbnum: 102,
@@ -226,7 +226,7 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rackToUpdate := &ufspb.Rack{
 				Name:  "rack-bbnum1",
@@ -236,7 +236,7 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err = UpdateRack(ctx, rackToUpdate, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rackToUpdate.Bbnum = 102
 			_, err = UpdateRack(ctx, rackToUpdate, nil)
@@ -252,13 +252,13 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-3",
 			}
 			resp, err := UpdateRack(ctx, rack, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 		})
 
@@ -270,7 +270,7 @@ func TestUpdateRack(t *testing.T) {
 				Tags:       []string{"atl", "megarack"},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack1 := &ufspb.Rack{
 				Name:       "rack-4",
@@ -278,7 +278,7 @@ func TestUpdateRack(t *testing.T) {
 				Bbnum:      255,
 			}
 			resp, err := UpdateRack(ctx, rack1, &field_mask.FieldMask{Paths: []string{"capacity", "bbnum"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetCapacityRu(), should.Equal(100))
 			assert.Loosely(t, resp.GetBbnum(), should.Equal(255))
@@ -292,7 +292,7 @@ func TestUpdateRack(t *testing.T) {
 				Tags:  []string{"atl", "megarack"},
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			rack2 := &ufspb.Rack{
 				Name:  "rack-4-bbnum2",
 				Bbnum: 156,
@@ -301,7 +301,7 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rackToUpdate := &ufspb.Rack{
 				Name:  "rack-4-bbnum1",
@@ -327,7 +327,7 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack.Tags = []string{"tag-21"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
@@ -347,7 +347,7 @@ func TestUpdateRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack.Tags = []string{"tag-22"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
@@ -365,7 +365,7 @@ func TestUpdateRack(t *testing.T) {
 				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack.Realm = util.AtlLabAdminRealm
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -377,7 +377,7 @@ func TestUpdateRack(t *testing.T) {
 				),
 			})
 			resp, err := UpdateRack(ctx, rack, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack))
 		})
 
@@ -390,7 +390,7 @@ func TestUpdateRack(t *testing.T) {
 				Realm: util.BrowserLabAdminRealm,
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack.Realm = util.AtlLabAdminRealm
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -413,14 +413,14 @@ func TestDeleteRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rackLSE1 := &ufspb.RackLSE{
 				Name:  "racklse-1",
 				Racks: []string{"rack-3"},
 			}
 			_, err = inventory.CreateRackLSE(ctx, rackLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
 			err = DeleteRack(ctx, "rack-3")
@@ -429,12 +429,12 @@ func TestDeleteRack(t *testing.T) {
 
 			resp, err := registration.GetRack(ctx, "rack-3")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 
 			// No changes are recorded as the deletion fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -443,10 +443,10 @@ func TestDeleteRack(t *testing.T) {
 				Name: "rack-4",
 			}
 			_, err := registration.CreateRack(ctx, rack2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteRack(ctx, "rack-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := registration.GetRack(ctx, "rack-4")
 			assert.Loosely(t, resp, should.BeNil)
@@ -454,13 +454,13 @@ func TestDeleteRack(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(ufsds.NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rack"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "racks/rack-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
@@ -471,7 +471,7 @@ func TestDeleteRack(t *testing.T) {
 				Rack: "rack-6",
 			}
 			_, err := registration.CreateRPM(ctx, rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack := &ufspb.Rack{
 				Name: "rack-6",
@@ -480,7 +480,7 @@ func TestDeleteRack(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
@@ -488,14 +488,14 @@ func TestDeleteRack(t *testing.T) {
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
 				{
 					Hostname: "rpm-6",
 					Ip:       "1.2.3.6",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateIPs(ctx, []*ufspb.IP{
 				{
 					Id:       "ip2",
@@ -505,10 +505,10 @@ func TestDeleteRack(t *testing.T) {
 					Ipv4:     uint32(100),
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteRack(ctx, "rack-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.GetRack(ctx, "rack-6")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -521,7 +521,7 @@ func TestDeleteRack(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(ufsds.NotFound))
 			resIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.6"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resIPs, should.HaveLength(1))
 			assert.Loosely(t, resIPs[0].Occupied, should.BeFalse)
 
@@ -531,7 +531,7 @@ func TestDeleteRack(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(ufsds.NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
@@ -544,14 +544,14 @@ func TestDeleteRack(t *testing.T) {
 				Rack: "rack-5",
 			}
 			_, err := registration.CreateKVM(ctx, kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch5 := &ufspb.Switch{
 				Name: "switch-5",
 				Rack: "rack-5",
 			}
 			_, err = registration.CreateSwitch(ctx, switch5)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack := &ufspb.Rack{
 				Name: "rack-5",
@@ -560,7 +560,7 @@ func TestDeleteRack(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
@@ -576,14 +576,14 @@ func TestDeleteRack(t *testing.T) {
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
 				{
 					Hostname: "kvm-5",
 					Ip:       "1.2.3.4",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateIPs(ctx, []*ufspb.IP{
 				{
 					Id:       "ip1",
@@ -593,10 +593,10 @@ func TestDeleteRack(t *testing.T) {
 					Ipv4:     uint32(100),
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteRack(ctx, "rack-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.GetRack(ctx, "rack-5")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -609,7 +609,7 @@ func TestDeleteRack(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(ufsds.NotFound))
 			resIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.4"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resIPs, should.HaveLength(1))
 			assert.Loosely(t, resIPs[0].Occupied, should.BeFalse)
 
@@ -625,7 +625,7 @@ func TestDeleteRack(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(ufsds.NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
@@ -640,7 +640,7 @@ func TestDeleteRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			err = DeleteRack(ctx, "rack-31")
@@ -656,7 +656,7 @@ func TestDeleteRack(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteRack(ctx, "rack-32")
@@ -675,36 +675,36 @@ func TestReplaceRack(t *testing.T) {
 				Name: "rack-4",
 			}
 			_, err := registration.CreateRack(ctx, oldRack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rackLSE1 := &ufspb.RackLSE{
 				Name:  "racklse-1",
 				Racks: []string{"rack-0", "rack-50", "rack-4", "rack-7"},
 			}
 			_, err = inventory.CreateRackLSE(ctx, rackLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			newRack2 := &ufspb.Rack{
 				Name: "rack-100",
 			}
 			resp, err := ReplaceRack(ctx, oldRack1, newRack2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(newRack2))
 
 			rlse, err := inventory.GetRackLSE(ctx, "racklse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rlse, should.NotBeNil)
 			assert.Loosely(t, rlse.GetRacks(), should.Match([]string{"rack-0", "rack-50", "rack-100", "rack-7"}))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rack"))
 
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "racks/rack-100")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -716,13 +716,13 @@ func TestReplaceRack(t *testing.T) {
 				Name: "rack-105",
 			}
 			_, err := registration.CreateRack(ctx, existingRack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			oldRack1 := &ufspb.Rack{
 				Name: "rack-5",
 			}
 			_, err = registration.CreateRack(ctx, oldRack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			newRack2 := &ufspb.Rack{
 				Name: "rack-105",
@@ -734,10 +734,10 @@ func TestReplaceRack(t *testing.T) {
 
 			// No change are recorded as the replacement fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rack-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "racks/rack-105")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 	})
@@ -797,9 +797,9 @@ func TestBatchGetRacks(t *testing.T) {
 				}
 			}
 			_, err := registration.BatchUpdateRacks(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.BatchGetRacks(ctx, []string{"rack-batchGet-0", "rack-batchGet-1", "rack-batchGet-2", "rack-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -811,12 +811,12 @@ func TestBatchGetRacks(t *testing.T) {
 		})
 		t.Run("Batch get racks  - empty input", func(t *ftt.Test) {
 			resp, err := registration.BatchGetRacks(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = registration.BatchGetRacks(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -840,7 +840,7 @@ func TestRenameRack(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS4,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = AssetRegistration(ctx, &ufspb.Asset{
 				Name: "rename-asset-0",
 				Location: &ufspb.Location{
@@ -849,7 +849,7 @@ func TestRenameRack(t *testing.T) {
 				},
 				Realm: util.AtlLabAdminRealm,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = MachineRegistration(ctx, &ufspb.Machine{
 				Name: "rename-machine-0",
 				Location: &ufspb.Location{
@@ -858,7 +858,7 @@ func TestRenameRack(t *testing.T) {
 				},
 				Realm: util.AtlLabAdminRealm,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Hostname: "rename-host-0",
 				Machines: []string{"rename-machine-0"},
@@ -866,24 +866,24 @@ func TestRenameRack(t *testing.T) {
 					ChromeBrowserMachineLse: &ufspb.ChromeBrowserMachineLSE{},
 				},
 			}, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Test begins
 			_, err = RenameRack(ctx, "rename-rack-0-old", "rename-rack-0-new")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			asset, err := GetAsset(ctx, "rename-asset-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, asset.GetLocation().GetRack(), should.Equal("rename-rack-0-new"))
 			machine, err := GetMachine(ctx, "rename-machine-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, machine.GetLocation().GetRack(), should.Equal("rename-rack-0-new"))
 			lse, err := GetMachineLSE(ctx, "rename-host-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lse.GetRack(), should.Equal("rename-rack-0-new"))
 			// Verify change events
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "racks/rename-rack-0-new")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("rack"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRename))
@@ -893,7 +893,7 @@ func TestRenameRack(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("rename-rack-0-new"))
 
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "assets/rename-asset-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// The first is the registration of the asset, the second is the rack change.
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
@@ -903,7 +903,7 @@ func TestRenameRack(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.ContainSubstring("rename-rack-0-new"))
 
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "machines/rename-machine-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// The first is the registration of the machine, the second is the rack change.
 			assert.Loosely(t, changes, should.HaveLength(3))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
@@ -918,7 +918,7 @@ func TestRenameRack(t *testing.T) {
 			assert.Loosely(t, changes[2].GetNewValue(), should.ContainSubstring("rename-rack-0-new"))
 
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/rename-host-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// The first is the registration of the machineLSE, the second is the rack change.
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse"))
@@ -941,7 +941,7 @@ func TestRenameRack(t *testing.T) {
 		t.Run("RenameRack - it's ok that the new rack already exists", func(t *ftt.Test) {
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
 			_, err = RenameRack(ctx, "rename-rack", "rename-rack")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

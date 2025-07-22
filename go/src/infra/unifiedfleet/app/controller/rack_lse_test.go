@@ -42,7 +42,7 @@ func TestCreateRackLSE(t *testing.T) {
 				Racks: []string{"rack-1"},
 			}
 			resp, err := CreateRackLSE(ctx, rackLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE2))
 		})
 	})

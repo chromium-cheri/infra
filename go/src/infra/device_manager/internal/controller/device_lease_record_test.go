@@ -84,7 +84,7 @@ func TestCheckLeaseIdempotency(t *testing.T) {
 				WillReturnRows(rows)
 
 			rsp, err := CheckLeaseIdempotency(ctx, db, "fe20140c-b1aa-4953-90fc-d15677df0c6a")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rsp, should.Match(&api.LeaseDeviceResponse{
 				DeviceLease: &api.DeviceLeaseRecord{
 					Id:             "test-lease-record-1",
@@ -217,7 +217,7 @@ func TestCheckExtensionIdempotency(t *testing.T) {
 				WillReturnRows(rows)
 
 			rsp, err := CheckExtensionIdempotency(ctx, db, "fe20140c-b1aa-4953-90fc-d15677df0c6a")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rsp, should.Match(&api.ExtendLeaseResponse{
 				LeaseId:        "test-lease-record-1",
 				ExpirationTime: timestamppb.New(timeNow.Add(time.Minute * 10)),
@@ -282,7 +282,7 @@ func TestListDeviceLeases(t *testing.T) {
 				PageSize: 100,
 			}
 			rsp, err := ListDeviceLeases(ctx, db, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rsp.GetLeaseRecords(), should.HaveLength(1))
 		})
 	})
@@ -382,7 +382,7 @@ func TestExtendLease(t *testing.T) {
 			}
 
 			rsp, err := ExtendLease(ctx, db, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rsp.GetLeaseId(), should.Equal("test-lease-record-1"))
 		})
 	})

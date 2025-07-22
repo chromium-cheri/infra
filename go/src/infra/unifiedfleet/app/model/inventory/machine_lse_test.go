@@ -58,7 +58,7 @@ func TestCreateMachineLSE(t *testing.T) {
 	ftt.Run("CreateMachineLSE", t, func(t *ftt.Test) {
 		t.Run("Create new machineLSE", func(t *ftt.Test) {
 			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 		})
 		t.Run("Create existing machineLSE", func(t *ftt.Test) {
@@ -75,7 +75,7 @@ func TestCreateMachineLSE(t *testing.T) {
 		})
 		t.Run("Create machineLSE with ownership data - ownership is not saved", func(t *ftt.Test) {
 			resp, err := CreateMachineLSE(ctx, machineLSE3Ownership)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE3Ownership))
 			assert.Loosely(t, resp.Ownership, should.BeNil)
 		})
@@ -93,11 +93,11 @@ func TestUpdateMachineLSE(t *testing.T) {
 	ftt.Run("UpdateMachineLSE", t, func(t *ftt.Test) {
 		t.Run("Update existing machineLSE", func(t *ftt.Test) {
 			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 
 			resp, err = UpdateMachineLSE(ctx, machineLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE2))
 		})
 		t.Run("Update non-existing machineLSE", func(t *ftt.Test) {
@@ -137,21 +137,21 @@ func TestUpdateMachineOwnership(t *testing.T) {
 	ftt.Run("UpdateMachine", t, func(t *ftt.Test) {
 		t.Run("Update existing machine with ownership data", func(t *ftt.Test) {
 			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 
 			// Ownership data should be updated
 			resp, err = UpdateMachineLSEOwnership(ctx, resp.Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetOwnership(), should.Match(ownershipData))
 
 			// Regular Update calls should not override ownership data
 			resp, err = UpdateMachineLSE(ctx, machineLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE2))
 
 			resp, err = GetMachineLSE(ctx, "machineLSE-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetOwnership(), should.Match(ownershipData))
 		})
 		t.Run("Update non-existing machine with ownership", func(t *ftt.Test) {
@@ -176,10 +176,10 @@ func TestGetMachineLSE(t *testing.T) {
 	ftt.Run("GetMachineLSE", t, func(t *ftt.Test) {
 		t.Run("Get machineLSE by existing ID", func(t *ftt.Test) {
 			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 			resp, err = GetMachineLSE(ctx, "machineLSE-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 		})
 		t.Run("Get machineLSE by non-existing ID", func(t *ftt.Test) {
@@ -251,7 +251,7 @@ func TestGetMachineLSEACL(t *testing.T) {
 			userCtx := mockUser(ctx, "nombre@chromium.org")
 			mockRealmPerms(userCtx, util.BrowserLabAdminRealm, util.InventoriesGet)
 			resp, err := GetMachineLSEACL(userCtx, "machineLSE-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 		})
@@ -279,7 +279,7 @@ func TestListMachineLSEs(t *testing.T) {
 
 		t.Run("List machineLSEs - Full listing with no pagination", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachineLSEs(ctx, 4, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
@@ -289,12 +289,12 @@ func TestListMachineLSEs(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEs(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs[:3]))
 
 			resp, _, err = ListMachineLSEs(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs[3:]))
 		})
 	})
@@ -351,7 +351,7 @@ func TestListMachineLSEsACL(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEsACL(ctx, 5, "", nil, false)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("List machineLSEs ACLed - Filter on realm", func(t *ftt.Test) {
@@ -364,14 +364,14 @@ func TestListMachineLSEsACL(t *testing.T) {
 
 		t.Run("List machineLSEs ACLed - Happy path, no permissions", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachineLSEsACL(ctxMermaid, 4, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 
 		t.Run("List machineLSEs ACLed - Happy path, single realm", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachineLSEsACL(ctxBat, 10, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.Match(browserMachineLSEs))
@@ -379,13 +379,13 @@ func TestListMachineLSEsACL(t *testing.T) {
 
 		t.Run("List machineLSEs ACLed - Happy path, two realms", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachineLSEsACL(ctxSpider, 4, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 			assert.Loosely(t, resp, should.Match(browserMachineLSEs))
 			// Get the remaining machineLSEs
 			resp, nextPageToken, err = ListMachineLSEsACL(ctxSpider, 10, nextPageToken, nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.Match(acsMachineLSEs))
@@ -419,7 +419,7 @@ func TestListMachineLSEsByIdPrefixSearch(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEsByIdPrefixSearch(ctx, 4, "", "machineLSE-", false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
 		})
 
@@ -427,19 +427,19 @@ func TestListMachineLSEsByIdPrefixSearch(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEsByIdPrefixSearch(ctx, 4, "", "machineLSE1-", false)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("List machines - listing with valid prefix and pagination", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListMachineLSEsByIdPrefixSearch(ctx, 3, "", "machineLSE-", false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs[:3]))
 
 			resp, _, err = ListMachineLSEsByIdPrefixSearch(ctx, 2, nextPageToken, "machineLSE-", false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs[3:]))
 		})
 	})
@@ -460,7 +460,7 @@ func TestDeleteMachineLSE(t *testing.T) {
 			assert.Loosely(t, cerr, should.BeNil)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 			err := DeleteMachineLSE(ctx, "machineLSE-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			res, err := GetMachineLSE(ctx, "machineLSE-1")
 			assert.Loosely(t, res, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -483,11 +483,11 @@ func TestDeleteMachineLSE(t *testing.T) {
 
 			// Ownership data should be updated
 			resp, err := UpdateMachineLSEOwnership(ctx, resp.Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetOwnership(), should.Match(ownershipData))
 
 			err = DeleteMachineLSE(ctx, "machineLSE-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			res, err := GetMachineLSE(ctx, "machineLSE-2")
 			assert.Loosely(t, res, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -505,13 +505,13 @@ func TestDeleteMachineLSEs(t *testing.T) {
 		for i := range 4 {
 			machineLSE1 := mockMachineLSE(fmt.Sprintf("machineLSE-%d", i))
 			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 			machineLSEs = append(machineLSEs, resp)
 		}
 		t.Run("BatchDelete all machineLSEs without realm", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "realm", "", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
 
 			_ = DeleteMachineLSEs(ctx, []string{"machineLSE-1", "machineLSE-2"})
@@ -520,7 +520,7 @@ func TestDeleteMachineLSEs(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			lse, err := GetMachineLSE(ctx, "machineLSE-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lse, should.NotBeNil)
 
 		})
@@ -536,13 +536,13 @@ func TestBatchUpdateMachineLSEs(t *testing.T) {
 		for i := range 4 {
 			machineLSE1 := mockMachineLSE(fmt.Sprintf("machineLSE-%d", i))
 			resp, err := CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 			machineLSEs = append(machineLSEs, resp)
 		}
 		t.Run("BatchUpdate all machineLSEs", func(t *ftt.Test) {
 			resp, err := BatchUpdateMachineLSEs(ctx, machineLSEs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
 		})
 		t.Run("BatchUpdate existing and invalid machineLSEs", func(t *ftt.Test) {
@@ -591,37 +591,37 @@ func TestQueryMachineLSEByPropertyName(t *testing.T) {
 		dummymachineLSEs = append(dummymachineLSEs, dummymachineLSE)
 		t.Run("Query By existing Machine", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "machine_ids", "machine-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
 		})
 		t.Run("Query By non-existing Machine", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "machine_ids", "machine-5", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing MachineLsePrototype keysonly", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "machinelse_prototype_id", "machineLsePrototype-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dummymachineLSEs))
 		})
 		t.Run("Query By non-existing MachineLsePrototype", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "machinelse_prototype_id", "machineLsePrototype-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By LogicalZone", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "logical_zone", "LOGICAL_ZONE_DRILLZONE_SFO36", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
 		})
 		t.Run("Query By Realm - Valid Realm", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "realm", "realm-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEs))
 		})
 		t.Run("Query By Realm - Empty Realm", func(t *ftt.Test) {
 			resp, err := QueryMachineLSEByPropertyName(ctx, "realm", "", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.MachineLSE{dummymachineLSE2}))
 		})
 	})

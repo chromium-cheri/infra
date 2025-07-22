@@ -33,7 +33,7 @@ func TestCreateRackLSEPrototype(t *testing.T) {
 	ftt.Run("CreateRackLSEPrototype", t, func(t *ftt.Test) {
 		t.Run("Create new rackLSEPrototype", func(t *ftt.Test) {
 			resp, err := CreateRackLSEPrototype(ctx, rackLSEPrototype1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 		})
 		t.Run("Create existing rackLSEPrototype", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateRackLSEPrototype(t *testing.T) {
 	ftt.Run("UpdateRackLSEPrototype", t, func(t *ftt.Test) {
 		t.Run("Update existing rackLSEPrototype", func(t *ftt.Test) {
 			resp, err := CreateRackLSEPrototype(ctx, rackLSEPrototype1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 
 			resp, err = UpdateRackLSEPrototype(ctx, rackLSEPrototype2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype2))
 		})
 		t.Run("Update non-existing rackLSEPrototype", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetRackLSEPrototype(t *testing.T) {
 	ftt.Run("GetRackLSEPrototype", t, func(t *ftt.Test) {
 		t.Run("Get rackLSEPrototype by existing ID", func(t *ftt.Test) {
 			resp, err := CreateRackLSEPrototype(ctx, rackLSEPrototype1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 			resp, err = GetRackLSEPrototype(ctx, "RackLSEPrototype-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 		})
 		t.Run("Get rackLSEPrototype by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListRackLSEPrototypes(t *testing.T) {
 			resp, nextPageToken, err := ListRackLSEPrototypes(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototypes))
 		})
 
@@ -142,12 +142,12 @@ func TestListRackLSEPrototypes(t *testing.T) {
 			resp, nextPageToken, err := ListRackLSEPrototypes(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototypes[:3]))
 
 			resp, _, err = ListRackLSEPrototypes(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototypes[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteRackLSEPrototype(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype2))
 
 			err := DeleteRackLSEPrototype(ctx, "rackLSEPrototype-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetRackLSEPrototype(ctx, "rackLSEPrototype-2")
 			assert.Loosely(t, resp, should.BeNil)

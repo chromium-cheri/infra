@@ -33,7 +33,7 @@ func TestCreateDrac(t *testing.T) {
 	ftt.Run("CreateDrac", t, func(t *ftt.Test) {
 		t.Run("Create new drac", func(t *ftt.Test) {
 			resp, err := CreateDrac(ctx, drac1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac1))
 		})
 		t.Run("Create existing drac", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateDrac(t *testing.T) {
 	ftt.Run("UpdateDrac", t, func(t *ftt.Test) {
 		t.Run("Update existing drac", func(t *ftt.Test) {
 			resp, err := CreateDrac(ctx, drac1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac1))
 
 			resp, err = UpdateDrac(ctx, drac2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac2))
 		})
 		t.Run("Update non-existing drac", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetDrac(t *testing.T) {
 	ftt.Run("GetDrac", t, func(t *ftt.Test) {
 		t.Run("Get drac by existing ID", func(t *ftt.Test) {
 			resp, err := CreateDrac(ctx, drac1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac1))
 			resp, err = GetDrac(ctx, "Drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac1))
 		})
 		t.Run("Get drac by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListDracs(t *testing.T) {
 			resp, nextPageToken, err := ListDracs(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dracs))
 		})
 
@@ -142,12 +142,12 @@ func TestListDracs(t *testing.T) {
 			resp, nextPageToken, err := ListDracs(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dracs[:3]))
 
 			resp, _, err = ListDracs(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dracs[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteDrac(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(drac2))
 
 			err := DeleteDrac(ctx, "drac-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetDrac(ctx, "drac-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -194,13 +194,13 @@ func TestBatchUpdateDracs(t *testing.T) {
 		for i := range 4 {
 			drac1 := mockDrac(fmt.Sprintf("drac-%d", i))
 			resp, err := CreateDrac(ctx, drac1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac1))
 			dracs = append(dracs, resp)
 		}
 		t.Run("BatchUpdate all dracs", func(t *ftt.Test) {
 			resp, err := BatchUpdateDracs(ctx, dracs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dracs))
 		})
 		t.Run("BatchUpdate existing and non-existing dracs", func(t *ftt.Test) {
@@ -239,17 +239,17 @@ func TestQueryDracByPropertyName(t *testing.T) {
 		dracs1 = append(dracs1, dummyDrac)
 		t.Run("Query By existing Switch keysonly", func(t *ftt.Test) {
 			resp, err := QueryDracByPropertyName(ctx, "switch_id", "switch-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dracs1))
 		})
 		t.Run("Query By non-existing Switch", func(t *ftt.Test) {
 			resp, err := QueryDracByPropertyName(ctx, "switch_id", "switch-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing Switch", func(t *ftt.Test) {
 			resp, err := QueryDracByPropertyName(ctx, "switch_id", "switch-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dracs))
 		})
 	})

@@ -24,7 +24,7 @@ func TestCreateDefaultWifi(t *testing.T) {
 		t.Run("Create new DefaultWifi - happy path", func(t *ftt.Test) {
 			wifi := &ufspb.DefaultWifi{Name: "zone_sfo36_os"}
 			resp, err := CreateDefaultWifi(ctx, wifi)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(wifi))
 		})
@@ -47,7 +47,7 @@ func TestDeleteDefaultWifi(t *testing.T) {
 	ftt.Run("DeleteDefaultWifi", t, func(t *ftt.Test) {
 		t.Run("Delete DefaultWifi by existing ID - happy path", func(t *ftt.Test) {
 			err := DeleteDefaultWifi(ctx, "pool")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := GetDefaultWifi(ctx, "pool")
 			assert.Loosely(t, res, should.BeNil)
@@ -82,11 +82,11 @@ func TestUpdateDefaultWifi(t *testing.T) {
 					SecretName: "s2",
 				}}
 			resp, err := UpdateDefaultWifi(ctx, w2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(w2))
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "defaultwifis/zone_sfo36_os")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("defaultwifi.secret.secret_name"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("s1"))
@@ -100,7 +100,7 @@ func TestUpdateDefaultWifi(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "defaultwifis/pool3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 

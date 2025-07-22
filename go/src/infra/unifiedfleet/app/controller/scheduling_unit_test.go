@@ -36,34 +36,34 @@ func TestCreateSchedulingUnit(t *testing.T) {
 		t.Run("Create new SchedulingUnit - happy path", func(t *ftt.Test) {
 			su := mockSchedulingUnit("su-1")
 			resp, err := CreateSchedulingUnit(ctx, su)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(su))
 
 			res, err := inventory.GetDeviceLabels(ctx, "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, res.GetResourceType(), should.Equal(ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("schedulingunit"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -78,11 +78,11 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("already exists"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -90,7 +90,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su2 := mockSchedulingUnit("su-3")
 			su2.MachineLSEs = []string{"dut-1", "dut-2"}
@@ -99,11 +99,11 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no MachineLSE with MachineLSEID dut-2 in the system."))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -111,7 +111,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-2",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-4")
 			su1.MachineLSEs = []string{"dut-2"}
@@ -124,11 +124,11 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("already associated"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -136,7 +136,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-3",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-6")
 			su1.MachineLSEs = []string{"dut-3", "dut-3"}
@@ -145,11 +145,11 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("specified more than once"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -170,7 +170,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-5",
 				Lse: &ufspb.MachineLSE_ChromeosMachineLse{
@@ -187,7 +187,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-7")
 			su1.MachineLSEs = []string{"dut-4", "dut-5"}
@@ -196,11 +196,11 @@ func TestCreateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("have different hives"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-7")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-7")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 	})
@@ -222,14 +222,14 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(su2))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("schedulingunit.tags"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Match("[Dell]"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Match("[Apple]"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -242,7 +242,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -250,12 +250,12 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-3",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su := mockSchedulingUnit("su-3")
 			su.MachineLSEs = []string{"dut-3"}
 			_, err = inventory.CreateSchedulingUnit(ctx, su)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-3")
 			su1.MachineLSEs = []string{"dut-3", "dut-4"}
@@ -264,11 +264,11 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no MachineLSE with MachineLSEID dut-4 in the system."))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -276,7 +276,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-4",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-4")
 			su1.MachineLSEs = []string{"dut-4"}
@@ -284,7 +284,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 
 			su2 := mockSchedulingUnit("su-5")
 			_, err = inventory.CreateSchedulingUnit(ctx, su2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su3 := mockSchedulingUnit("su-5")
 			su3.MachineLSEs = []string{"dut-4"}
@@ -293,11 +293,11 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("already associated"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -305,11 +305,11 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-5",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-8")
 			_, err = inventory.CreateSchedulingUnit(ctx, su1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su2 := mockSchedulingUnit("su-8")
 			su2.MachineLSEs = []string{"dut-5", "dut-5"}
@@ -318,11 +318,11 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("specified more than once"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-8")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-8")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -343,7 +343,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-8",
 				Lse: &ufspb.MachineLSE_ChromeosMachineLse{
@@ -360,7 +360,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-9")
 			su1.MachineLSEs = []string{"dut-7", "dut-8"}
@@ -369,11 +369,11 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("have different hives"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-9")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-9")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -431,7 +431,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "dut-6",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su1 := mockSchedulingUnit("su-6")
 			su1.MachineLSEs = []string{"dut-6"}
@@ -440,19 +440,19 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			su2 := mockSchedulingUnit("su-6")
 			su2.MachineLSEs = []string{"dut-6"}
 			resp, err := UpdateSchedulingUnit(ctx, su2, &field_mask.FieldMask{Paths: []string{"machinelses.remove"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetName(), should.Equal(su2.GetName()))
 			assert.Loosely(t, resp.GetMachineLSEs(), should.Match([]string{}))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("schedulingunit.machinelses"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("[dut-6]"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("[]"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -461,31 +461,31 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 			su1 := mockSchedulingUnit("su-10")
 			su1.Pools = []string{"pool1"}
 			_, err := inventory.CreateSchedulingUnit(ctx, su1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			deviceLabels1 := &ufspb.DeviceLabels{
 				Name:         "schedulingunits/su10",
 				ResourceType: ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT,
 			}
 			_, err = inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			su2 := mockSchedulingUnit("su-10")
 			su2.Pools = []string{"pool2"}
 			resp, err := UpdateSchedulingUnit(ctx, su2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(su2))
 
 			res, err := inventory.GetDeviceLabels(ctx, "schedulingunits/su-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "devicelabels/schedulingunits/su-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/schedulingunits/su-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 	})
@@ -520,9 +520,9 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 			_, err := inventory.CreateSchedulingUnit(ctx, &ufspb.SchedulingUnit{
 				Name: "su-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			err = DeleteSchedulingUnit(ctx, "su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetSchedulingUnit(ctx, "su-1")
 			assert.Loosely(t, res, should.BeNil)
@@ -530,14 +530,14 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("schedulingunit"))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "schedulingunits/su-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
@@ -551,16 +551,16 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 		t.Run("Delete SchedulingUnit by existing ID with Devicelabels - happy path", func(t *ftt.Test) {
 			su1 := mockSchedulingUnit("su-3")
 			_, err := inventory.CreateSchedulingUnit(ctx, su1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			deviceLabels1 := &ufspb.DeviceLabels{
 				Name:         "schedulingunits/su-3",
 				ResourceType: ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT,
 			}
 			_, err = inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteSchedulingUnit(ctx, "su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetSchedulingUnit(ctx, "su-3")
 			assert.Loosely(t, res, should.BeNil)
@@ -572,13 +572,13 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "devicelabels/schedulingunits/su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/schedulingunits/su-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})

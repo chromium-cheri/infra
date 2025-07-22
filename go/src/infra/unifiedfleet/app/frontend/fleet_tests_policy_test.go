@@ -37,7 +37,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_OK))
 		})
 		t.Run("Private board", func(t *ftt.Test) {
@@ -49,7 +49,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_NOT_A_PUBLIC_BOARD))
 		})
 		t.Run("Private model", func(t *ftt.Test) {
@@ -61,7 +61,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_NOT_A_PUBLIC_MODEL))
 		})
 		t.Run("Non allowlisted image", func(t *ftt.Test) {
@@ -73,7 +73,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_NOT_A_PUBLIC_IMAGE))
 		})
 		t.Run("Private test name and public auth group member", func(t *ftt.Test) {
@@ -85,7 +85,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_NOT_A_PUBLIC_TEST))
 		})
 		t.Run("Public test name and not a public auth group member", func(t *ftt.Test) {
@@ -100,7 +100,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			})
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_OK))
 		})
 		t.Run("Private test name and not a public auth group member", func(t *ftt.Test) {
@@ -115,7 +115,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			})
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_OK))
 		})
 		t.Run("Missing Test names", func(t *ftt.Test) {
@@ -161,7 +161,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			_, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Missing Image", func(t *ftt.Test) {
 			req := &api.CheckFleetTestsPolicyRequest{
@@ -184,7 +184,7 @@ func TestGetPublicChromiumTestStatus(t *testing.T) {
 			}
 
 			res, err := tf.Fleet.CheckFleetTestsPolicy(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.TestStatus.Code, should.Equal(api.TestStatus_INVALID_QS_ACCOUNT))
 		})
 	})

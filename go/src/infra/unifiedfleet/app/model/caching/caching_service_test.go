@@ -32,7 +32,7 @@ func TestCreateCachingService(t *testing.T) {
 		t.Run("Create new CachingService", func(t *ftt.Test) {
 			cs := mockCachingService("127.0.0.1")
 			resp, err := CreateCachingService(ctx, cs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cs))
 		})
 		t.Run("Create existing CachingService", func(t *ftt.Test) {
@@ -55,7 +55,7 @@ func TestBatchCreateCachingServices(t *testing.T) {
 		t.Run("Create new CachingService", func(t *ftt.Test) {
 			cs := mockCachingService("128.0.0.1")
 			resp, err := BatchUpdateCachingServices(ctx, []*ufspb.CachingService{cs})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp[0], should.Match(cs))
 		})
 	})
@@ -68,10 +68,10 @@ func TestGetCachingService(t *testing.T) {
 	ftt.Run("GetCachingService", t, func(t *ftt.Test) {
 		t.Run("Get CachingService by existing name/ID", func(t *ftt.Test) {
 			resp, err := CreateCachingService(ctx, cs1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cs1))
 			resp, err = GetCachingService(ctx, "cs-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cs1))
 		})
 		t.Run("Get CachingService by non-existing name/ID", func(t *ftt.Test) {
@@ -98,7 +98,7 @@ func TestDeleteCachingService(t *testing.T) {
 	ftt.Run("DeleteCachingService", t, func(t *ftt.Test) {
 		t.Run("Delete CachingService successfully by existing ID", func(t *ftt.Test) {
 			err := DeleteCachingService(ctx, "cs-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := GetCachingService(ctx, "cs-1")
 			assert.Loosely(t, resp, should.BeNil)
@@ -141,7 +141,7 @@ func TestListCachingServices(t *testing.T) {
 			resp, nextPageToken, err := ListCachingServices(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cachingServices))
 		})
 
@@ -149,12 +149,12 @@ func TestListCachingServices(t *testing.T) {
 			resp, nextPageToken, err := ListCachingServices(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cachingServices[:3]))
 
 			resp, _, err = ListCachingServices(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(cachingServices[3:]))
 		})
 	})

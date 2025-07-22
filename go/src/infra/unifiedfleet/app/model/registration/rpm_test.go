@@ -33,7 +33,7 @@ func TestCreateRPM(t *testing.T) {
 	ftt.Run("CreateRPM", t, func(t *ftt.Test) {
 		t.Run("Create new RPM", func(t *ftt.Test) {
 			resp, err := CreateRPM(ctx, RPM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 		})
 		t.Run("Create existing RPM", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateRPM(t *testing.T) {
 	ftt.Run("UpdateRPM", t, func(t *ftt.Test) {
 		t.Run("Update existing RPM", func(t *ftt.Test) {
 			resp, err := CreateRPM(ctx, RPM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 
 			resp, err = UpdateRPM(ctx, RPM2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM2))
 		})
 		t.Run("Update non-existing RPM", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetRPM(t *testing.T) {
 	ftt.Run("GetRPM", t, func(t *ftt.Test) {
 		t.Run("Get RPM by existing ID", func(t *ftt.Test) {
 			resp, err := CreateRPM(ctx, RPM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 			resp, err = GetRPM(ctx, "RPM-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 		})
 		t.Run("Get RPM by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListRPMs(t *testing.T) {
 			resp, nextPageToken, err := ListRPMs(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPMs))
 		})
 
@@ -142,12 +142,12 @@ func TestListRPMs(t *testing.T) {
 			resp, nextPageToken, err := ListRPMs(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPMs[:3]))
 
 			resp, _, err = ListRPMs(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPMs[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteRPM(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(RPM4))
 
 			err := DeleteRPM(ctx, "RPM-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetRPM(ctx, "RPM-4")
 			assert.Loosely(t, resp, should.BeNil)

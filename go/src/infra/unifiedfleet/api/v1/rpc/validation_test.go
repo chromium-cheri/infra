@@ -20,7 +20,7 @@ func TestValidateHostnames(t *testing.T) {
 		t.Run("Different hostnames - successful path", func(t *ftt.Test) {
 			const h1, h2 = "h1", "h2"
 			err := validateHostnames([]string{h1, h2}, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Duplicated hostnames - returns error", func(t *ftt.Test) {
 			const h1, h2 = "h1", "h1"
@@ -34,7 +34,7 @@ func TestValidateHostnames(t *testing.T) {
 		})
 		t.Run("Nil input - successful path", func(t *ftt.Test) {
 			err := validateHostnames(nil, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -56,7 +56,7 @@ func TestValidateUpdateDeviceRecoveryDataRequest(t *testing.T) {
 				},
 			}
 			err := req.validateDutId()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("ChromeOS device - empty device Id - returns error", func(t *ftt.Test) {
 			req := &UpdateDeviceRecoveryDataRequest{
@@ -126,7 +126,7 @@ func TestValidateUpdateDeviceRecoveryDataRequest(t *testing.T) {
 				ResourceType: UpdateDeviceRecoveryDataRequest_RESOURCE_TYPE_ATTACHED_DEVICE,
 			}
 			err := req.validateDutId()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Attached device - invalid device Id - returns error", func(t *ftt.Test) {
 			req := &UpdateDeviceRecoveryDataRequest{
@@ -155,7 +155,7 @@ func TestValidateUpdateTestDataRequest(t *testing.T) {
 				},
 			}
 			err := req.Validate()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetDeviceId(), should.Equal(req.GetChromeosData().GetDutState().GetId().GetValue()))
 			assert.Loosely(t, req.GetHostname(), should.Equal(req.GetChromeosData().GetDutState().GetHostname()))
 
@@ -196,7 +196,7 @@ func TestValidateUpdateTestDataRequest(t *testing.T) {
 				},
 			}
 			err := req.Validate()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -214,7 +214,7 @@ func TestCreateAssetValidate(t *testing.T) {
 				},
 			}
 			err := req.Validate()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Empty asset - returns error", func(t *ftt.Test) {
 			req := &CreateAssetRequest{}

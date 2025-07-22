@@ -33,7 +33,7 @@ func TestCreateMachineLSEPrototype(t *testing.T) {
 	ftt.Run("CreateMachineLSEPrototype", t, func(t *ftt.Test) {
 		t.Run("Create new machineLSEPrototype", func(t *ftt.Test) {
 			resp, err := CreateMachineLSEPrototype(ctx, machineLSEPrototype1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 		})
 		t.Run("Create existing machineLSEPrototype", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateMachineLSEPrototype(t *testing.T) {
 	ftt.Run("UpdateMachineLSEPrototype", t, func(t *ftt.Test) {
 		t.Run("Update existing machineLSEPrototype", func(t *ftt.Test) {
 			resp, err := CreateMachineLSEPrototype(ctx, machineLSEPrototype1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 
 			resp, err = UpdateMachineLSEPrototype(ctx, machineLSEPrototype2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype2))
 		})
 		t.Run("Update non-existing machineLSEPrototype", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetMachineLSEPrototype(t *testing.T) {
 	ftt.Run("GetMachineLSEPrototype", t, func(t *ftt.Test) {
 		t.Run("Get machineLSEPrototype by existing ID", func(t *ftt.Test) {
 			resp, err := CreateMachineLSEPrototype(ctx, machineLSEPrototype1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 			resp, err = GetMachineLSEPrototype(ctx, "MachineLSEPrototype-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 		})
 		t.Run("Get machineLSEPrototype by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListMachineLSEPrototypes(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototypes))
 		})
 
@@ -142,12 +142,12 @@ func TestListMachineLSEPrototypes(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEPrototypes(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototypes[:3]))
 
 			resp, _, err = ListMachineLSEPrototypes(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototypes[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteMachineLSEPrototype(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype2))
 
 			err := DeleteMachineLSEPrototype(ctx, "machineLSEPrototype-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetMachineLSEPrototype(ctx, "machineLSEPrototype-2")
 			assert.Loosely(t, resp, should.BeNil)

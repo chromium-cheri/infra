@@ -39,7 +39,7 @@ func TestUpdateAssetInfoHelper(t *testing.T) {
 			}
 			// Create an asset.
 			_, err := registration.CreateAsset(ctx, a1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Update a dut asset without machine.
 			err = updateAssetInfoHelper(ctx, &ufspb.AssetInfo{
 				AssetTag:    "test-tag",
@@ -71,10 +71,10 @@ func TestUpdateAssetInfoHelper(t *testing.T) {
 			}
 			// Create an asset
 			_, err := registration.CreateAsset(ctx, a1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Create a corresponding machine
 			_, err = registration.CreateMachine(ctx, m1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Update buildtarget for the asset
 			err = updateAssetInfoHelper(ctx, &ufspb.AssetInfo{
 				AssetTag:      "test-tag1",
@@ -83,10 +83,10 @@ func TestUpdateAssetInfoHelper(t *testing.T) {
 				HasWifiBt:     true,
 				WifiBluetooth: "test-wifichip",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Machine should reflect the change
 			m2, err := registration.GetMachine(ctx, "test-tag1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m2.GetChromeosMachine().GetBuildTarget(), should.Equal("test-target"))
 			assert.Loosely(t, m2.GetChromeosMachine().GetWifiBluetooth(), should.Equal("test-wifichip"))
 			assert.Loosely(t, m2.GetChromeosMachine().GetHasWifiBt(), should.BeTrue)
@@ -117,10 +117,10 @@ func TestUpdateAssetInfoHelper(t *testing.T) {
 			}
 			// Create an asset
 			_, err := registration.CreateAsset(ctx, a1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Create a corresponding machine
 			_, err = registration.CreateMachine(ctx, m1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Update buildtarget for the asset
 			err = updateAssetInfoHelper(ctx, &ufspb.AssetInfo{
 				AssetTag:           "test-tag2",
@@ -130,17 +130,17 @@ func TestUpdateAssetInfoHelper(t *testing.T) {
 				Phase:              "EVT",
 				Hwid:               "NOTEST HWID124RFGG",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Machine should not reflect the change
 			m2, err := registration.GetMachine(ctx, "test-tag2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m2.GetChromeosMachine().GetSku(), should.Equal("21"))
 			assert.Loosely(t, m2.GetChromeosMachine().GetHwid(), should.Equal("TESTHWID 123FGHEASFG"))
 			assert.Loosely(t, m2.GetChromeosMachine().GetPhase(), should.Equal("PVT"))
 			assert.Loosely(t, m2.GetChromeosMachine().GetMacAddress(), should.Equal("FF:FF:FF:EE:EE:EE"))
 			// Asset should record the change
 			a2, err := registration.GetAsset(ctx, "test-tag2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, a2.GetInfo().GetPhase(), should.Equal("EVT"))
 			assert.Loosely(t, a2.GetInfo().GetEthernetMacAddress(), should.Equal("11:11:11:22:22:22"))
 			assert.Loosely(t, a2.GetInfo().GetHwid(), should.Equal("NOTEST HWID124RFGG"))

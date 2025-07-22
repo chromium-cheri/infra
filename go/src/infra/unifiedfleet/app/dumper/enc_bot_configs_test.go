@@ -70,11 +70,11 @@ func TestGetEncBotConfigs(t *testing.T) {
 	ftt.Run("Read Configs", t, func(t *ftt.Test) {
 		t.Run("Bot Configs - happy path", func(t *ftt.Test) {
 			err := getBotConfigs(encTestingContext())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Maintenance Configs - happy path", func(t *ftt.Test) {
 			err := getMaintenanceConfigs(encTestingContext())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

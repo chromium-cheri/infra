@@ -33,7 +33,7 @@ func TestCreateRackLSE(t *testing.T) {
 	ftt.Run("CreateRackLSE", t, func(t *ftt.Test) {
 		t.Run("Create new rackLSE", func(t *ftt.Test) {
 			resp, err := CreateRackLSE(ctx, rackLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 		})
 		t.Run("Create existing rackLSE", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateRackLSE(t *testing.T) {
 	ftt.Run("UpdateRackLSE", t, func(t *ftt.Test) {
 		t.Run("Update existing rackLSE", func(t *ftt.Test) {
 			resp, err := CreateRackLSE(ctx, rackLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 
 			resp, err = UpdateRackLSE(ctx, rackLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE2))
 		})
 		t.Run("Update non-existing rackLSE", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetRackLSE(t *testing.T) {
 	ftt.Run("GetRackLSE", t, func(t *ftt.Test) {
 		t.Run("Get rackLSE by existing ID", func(t *ftt.Test) {
 			resp, err := CreateRackLSE(ctx, rackLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 			resp, err = GetRackLSE(ctx, "rackLSE-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 		})
 		t.Run("Get rackLSE by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListRackLSEs(t *testing.T) {
 			resp, nextPageToken, err := ListRackLSEs(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEs))
 		})
 
@@ -142,12 +142,12 @@ func TestListRackLSEs(t *testing.T) {
 			resp, nextPageToken, err := ListRackLSEs(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEs[:3]))
 
 			resp, _, err = ListRackLSEs(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEs[3:]))
 		})
 	})
@@ -163,7 +163,7 @@ func TestDeleteRackLSE(t *testing.T) {
 			assert.Loosely(t, cerr, should.BeNil)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 			err := DeleteRackLSE(ctx, "rackLSE-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			res, err := GetRackLSE(ctx, "rackLSE-1")
 			assert.Loosely(t, res, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -191,13 +191,13 @@ func TestBatchUpdateRackLSEs(t *testing.T) {
 		for i := range 4 {
 			rackLSE1 := mockRackLSE(fmt.Sprintf("rackLSE-%d", i))
 			resp, err := CreateRackLSE(ctx, rackLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 			rackLSEs = append(rackLSEs, resp)
 		}
 		t.Run("BatchUpdate all rackLSEs", func(t *ftt.Test) {
 			resp, err := BatchUpdateRackLSEs(ctx, rackLSEs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEs))
 		})
 		t.Run("BatchUpdate existing and invalid rackLSEs", func(t *ftt.Test) {
@@ -235,22 +235,22 @@ func TestQueryRackLSEByPropertyName(t *testing.T) {
 		dummyrackLSEs = append(dummyrackLSEs, dummyrackLSE)
 		t.Run("Query By existing Rack", func(t *ftt.Test) {
 			resp, err := QueryRackLSEByPropertyName(ctx, "rack_ids", "rack-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEs))
 		})
 		t.Run("Query By non-existing Rack", func(t *ftt.Test) {
 			resp, err := QueryRackLSEByPropertyName(ctx, "rack_ids", "rack-5", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing RackLsePrototype keysonly", func(t *ftt.Test) {
 			resp, err := QueryRackLSEByPropertyName(ctx, "racklse_prototype_id", "rackLsePrototype-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dummyrackLSEs))
 		})
 		t.Run("Query By non-existing RackLsePrototype", func(t *ftt.Test) {
 			resp, err := QueryRackLSEByPropertyName(ctx, "racklse_prototype_id", "rackLsePrototype-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})

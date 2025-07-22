@@ -247,7 +247,7 @@ func TestListDevices(t *testing.T) {
 			)
 
 			createdTime, err := time.Parse("2006-01-02 15:04:05", "2024-01-01 12:00:00")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rows := sqlmock.NewRows([]string{
 				"id",
@@ -298,7 +298,7 @@ func TestListDevices(t *testing.T) {
 				WillReturnRows(rows)
 
 			devices, nextPageToken, err := ListDevices(ctx, db, "", pageSize, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.Match(database.PageToken("MjAyNC0wMS0wMVQxMjowMDowMFo=")))
 			assert.Loosely(t, devices, should.Match([]Device{
 				{
@@ -322,7 +322,7 @@ func TestListDevices(t *testing.T) {
 			}))
 
 			decodedToken, err := database.DecodePageToken(ctx, database.PageToken(nextPageToken))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, decodedToken, should.Match(createdTime.Format(time.RFC3339Nano)))
 		})
 		t.Run("ListDevices: valid return; no page token returned", func(t *ftt.Test) {
@@ -344,7 +344,7 @@ func TestListDevices(t *testing.T) {
 			)
 
 			createdTime, err := time.Parse("2006-01-02 15:04:05", "2024-01-01 12:00:00")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rows := sqlmock.NewRows([]string{
 				"id",
@@ -395,7 +395,7 @@ func TestListDevices(t *testing.T) {
 				WillReturnRows(rows)
 
 			devices, nextPageToken, err := ListDevices(ctx, db, "", pageSize, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.Equal(database.PageToken("")))
 			assert.Loosely(t, devices, should.Match([]Device{
 				{
@@ -456,7 +456,7 @@ func TestListDevices(t *testing.T) {
 			)
 
 			createdTime, err := time.Parse("2006-01-02 15:04:05", "2024-01-01 12:00:00")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// only add rows after test-device-1
 			rows := sqlmock.NewRows([]string{
@@ -499,7 +499,7 @@ func TestListDevices(t *testing.T) {
 				WillReturnRows(rows)
 
 			devices, nextPageToken, err := ListDevices(ctx, db, database.PageToken(pageToken), pageSize, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.Equal(database.PageToken("")))
 			assert.Loosely(t, devices, should.Match([]Device{
 				{
@@ -673,7 +673,7 @@ func TestUpdateDeviceToAvailable(t *testing.T) {
 					Values: []string{"test-value-1"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(labelBytes), should.Match(`{"dut_id":{"Values":["test-dut-id"]},"label-test":{"Values":["test-value-1"]}}`))
 
 			mock.ExpectQuery(regexp.QuoteMeta(`
@@ -721,7 +721,7 @@ func TestUpdateDeviceToAvailable(t *testing.T) {
 				},
 				IsActive: false,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *updatedDevice, should.Match(Device{
 				ID:            "test-device-1",
 				DutID:         "test-dut-id",
@@ -803,7 +803,7 @@ func TestUpdateDeviceToLeased(t *testing.T) {
 					Values: []string{"test-value-1"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(labelBytes), should.Match(`{"dut_id":{"Values":["test-dut-id"]},"label-test":{"Values":["test-value-1"]}}`))
 
 			mock.ExpectQuery(regexp.QuoteMeta(`
@@ -834,7 +834,7 @@ func TestUpdateDeviceToLeased(t *testing.T) {
 			updatedDevice, err := UpdateDeviceToLeased(ctx, tx, Device{
 				ID: "test-dut-id",
 			}, IDTypeDutID)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedDevice, should.Match(Device{
 				ID:            "test-device-1",
 				DutID:         "test-dut-id",
@@ -908,7 +908,7 @@ func TestUpdateDeviceToLeased(t *testing.T) {
 					Values: []string{"test-value-1"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(labelBytes), should.Match(`{"dut_id":{"Values":["test-dut-id"]},"label-test":{"Values":["test-value-1"]}}`))
 
 			mock.ExpectQuery(regexp.QuoteMeta(`
@@ -939,7 +939,7 @@ func TestUpdateDeviceToLeased(t *testing.T) {
 			updatedDevice, err := UpdateDeviceToLeased(ctx, tx, Device{
 				ID: "test-device-1",
 			}, IDTypeHostname)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, updatedDevice, should.Match(Device{
 				ID:            "test-device-1",
 				DutID:         "test-dut-id",
@@ -1026,7 +1026,7 @@ func TestUpsertDeviceFromUFS(t *testing.T) {
 				},
 				IsActive: false,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -1043,7 +1043,7 @@ func TestApplySwarmingDims(t *testing.T) {
 			}
 			d := Device{ID: "foo"}
 			err := d.ApplySwarmingDims(ctx, dims)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d.DutID, should.Match("bar"))
 		})
 		t.Run("ApplySwarmingDims: invalid dut_id; no labels", func(t *ftt.Test) {
