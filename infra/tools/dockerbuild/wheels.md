@@ -4256,6 +4256,20 @@ wheel: <
 
 * *universal*
 
+## **google_genai-py3**
+
+### 1.26.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/google_genai-py3"
+  version: "version:1.26.0"
+>
+```
+
+
+* *universal*
+
 ## **googleapis-common-protos**
 
 ### 1.5.3

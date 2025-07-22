@@ -1520,6 +1520,7 @@ SPECS.update({
         Universal('google-resumable-media', '1.2.0'),
         Universal('google-resumable-media', '2.2.1', pyversions=['py3']),
         Universal('google-resumable-media', '2.3.0', pyversions=['py3']),
+        Universal('google_genai', '1.26.0', pyversions=['py3']),
         Universal('googleapis-common-protos', '1.52.0'),
         Universal('googleapis-common-protos', '1.61.0'),
         Universal('googleapis-common-protos', '1.69.2'),
