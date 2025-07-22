@@ -25,7 +25,7 @@ func TestInvServiceStartCmd_NoDeps(t *testing.T) {
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewInvServiceStartCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -37,6 +37,6 @@ func TestInvServiceStartCmd_NoUpdates(t *testing.T) {
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewInvServiceStartCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

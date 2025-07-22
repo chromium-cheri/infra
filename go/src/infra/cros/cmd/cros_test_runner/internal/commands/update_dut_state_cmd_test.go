@@ -35,7 +35,7 @@ func TestUpdateDutStateCmd_UpdateSK(t *testing.T) {
 		sk := &data.HwTestStateKeeper{CurrentDutState: dutstate.Ready}
 		cmd := commands.NewUpdateDutStateCmd()
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.CurrentDutState, should.Equal(""))
 	})
 }
@@ -51,15 +51,15 @@ func TestUpdateDutStateCmd_Execute(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Execute cmd
 		err = cmd.Execute(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update SK
 		err = cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 }

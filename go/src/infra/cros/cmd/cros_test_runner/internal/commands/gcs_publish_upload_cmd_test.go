@@ -81,7 +81,7 @@ func TestGcsPublishPublishCmd_UpdateSK(t *testing.T) {
 			executors.CrosGcsPublishExecutorType)
 		cmd := commands.NewGcsPublishUploadCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -142,7 +142,7 @@ func TestGcsPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.GcsURL, should.Equal(wantGcsURL))
 		assert.Loosely(t, cmd.IsALRun, should.Equal(wantALRun))
 		assert.Loosely(t, cmd.Product, should.Equal(fmt.Sprintf("%s.%s", board, model)))

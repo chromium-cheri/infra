@@ -51,7 +51,7 @@ func TestCacheServerExecutor_StartCacheServer(t *testing.T) {
 
 		err := exec.ExecuteCommand(ctx, cmd)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.CacheServerAddress, should.Resemble(expected))
 	})
 
