@@ -185,7 +185,7 @@ func TestAnnotations(t *testing.T) {
 		w := httptest.NewRecorder()
 		c, cl := newContext()
 		tok, err := xsrf.Token(c)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		ah := &AnnotationHandler{}
 
@@ -197,7 +197,7 @@ func TestAnnotations(t *testing.T) {
 				}, nil)
 
 				r, err := io.ReadAll(w.Body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				body := string(r)
 				assert.Loosely(t, w.Code, should.Equal(200))
 				assert.Loosely(t, body, should.Equal("[]"))
@@ -221,7 +221,7 @@ func TestAnnotations(t *testing.T) {
 				}, map[string]any{ann.Key: nil})
 
 				r, err := io.ReadAll(w.Body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				body := string(r)
 				assert.Loosely(t, w.Code, should.Equal(200))
 				rslt := []*model.Annotation{}
@@ -237,7 +237,7 @@ func TestAnnotations(t *testing.T) {
 				}, nil)
 
 				r, err := io.ReadAll(w.Body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				body := string(r)
 				assert.Loosely(t, w.Code, should.Equal(200))
 				rslt := []*model.Annotation{}
@@ -251,7 +251,7 @@ func TestAnnotations(t *testing.T) {
 				"xsrf_token": tok,
 				"data":       data,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return string(change)
 		}
 

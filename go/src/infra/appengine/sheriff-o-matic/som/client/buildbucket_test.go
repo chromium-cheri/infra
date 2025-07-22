@@ -64,7 +64,7 @@ func TestListBuildersByBucket(t *testing.T) {
 
 	ftt.Run("no builder", t, func(t *ftt.Test) {
 		builders, err := ListBuildersByBucket(ctx, cl, "chromium", "ci")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(builders), should.Equal(3))
 		assert.Loosely(t, builders[0].Id.Builder, should.Equal("ci_1"))
 		assert.Loosely(t, builders[1].Id.Builder, should.Equal("ci_2"))

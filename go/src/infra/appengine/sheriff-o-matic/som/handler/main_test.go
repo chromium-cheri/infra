@@ -51,7 +51,7 @@ func TestMain(t *testing.T) {
 		monorailServer := httptest.NewServer(monorailMux)
 		defer monorailServer.Close()
 		tok, err := xsrf.Token(c)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("/api/v1", func(t *ftt.Test) {
 			alertIdx := datastore.IndexDefinition{
 				Kind:     "AlertJSONNonGrouping",
@@ -83,7 +83,7 @@ func TestMain(t *testing.T) {
 				t.Run("no trees yet", func(t *ftt.Test) {
 					trees, err := GetTrees(c)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, string(trees), should.Equal("[]"))
 				})
 
@@ -97,7 +97,7 @@ func TestMain(t *testing.T) {
 				t.Run("basic tree", func(t *ftt.Test) {
 					trees, err := GetTrees(c)
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, string(trees), should.Equal(`[{"name":"oak","display_name":"Oak","bb_project_filter":""}]`))
 				})
 			})
@@ -143,7 +143,7 @@ func TestMain(t *testing.T) {
 						})
 
 						_, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 					})
 
@@ -158,11 +158,11 @@ func TestMain(t *testing.T) {
 						})
 
 						r, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 						summary := &messages.AlertsSummary{}
 						err = json.Unmarshal(r, &summary)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, summary.Alerts, should.HaveLength(1))
 						assert.Loosely(t, summary.Alerts[0].Key, should.Equal("test"))
 						assert.Loosely(t, summary.Resolved, should.HaveLength(0))
@@ -181,11 +181,11 @@ func TestMain(t *testing.T) {
 						})
 
 						r, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 						summary := &messages.AlertsSummary{}
 						err = json.Unmarshal(r, &summary)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, summary.Alerts, should.HaveLength(1))
 						assert.Loosely(t, summary.Alerts[0].Key, should.Equal("test"))
 						assert.Loosely(t, summary.Resolved, should.HaveLength(1))
@@ -237,7 +237,7 @@ func TestMain(t *testing.T) {
 						})
 
 						_, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 					})
 
@@ -254,11 +254,11 @@ func TestMain(t *testing.T) {
 						})
 
 						r, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 						summary := &messages.AlertsSummary{}
 						err = json.Unmarshal(r, &summary)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, summary.Alerts, should.HaveLength(1))
 						assert.Loosely(t, summary.Alerts[0].Key, should.Equal("test"))
 						assert.Loosely(t, summary.Resolved, should.BeNil)
@@ -307,7 +307,7 @@ func TestMain(t *testing.T) {
 						})
 
 						_, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 					})
 
@@ -324,11 +324,11 @@ func TestMain(t *testing.T) {
 						})
 
 						r, err := io.ReadAll(w.Body)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, w.Code, should.Equal(200))
 						summary := &messages.AlertsSummary{}
 						err = json.Unmarshal(r, &summary)
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, summary.Alerts, should.BeNil)
 						assert.Loosely(t, summary.Resolved, should.HaveLength(1))
 						assert.Loosely(t, summary.Resolved[0].Key, should.Equal("test3"))
@@ -358,7 +358,7 @@ func TestMain(t *testing.T) {
 
 				t.Run("current not deleted", func(t *ftt.Test) {
 					num, err := flushOldAnnotations(c)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, num, should.BeZero)
 					assert.Loosely(t, getAllAnns(), should.Match([]*model.Annotation{ann}))
 				})
@@ -369,7 +369,7 @@ func TestMain(t *testing.T) {
 
 				t.Run("old deleted", func(t *ftt.Test) {
 					num, err := flushOldAnnotations(c)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, num, should.Equal(1))
 					assert.Loosely(t, getAllAnns(), should.Match([]*model.Annotation{}))
 				})
@@ -397,7 +397,7 @@ func TestMain(t *testing.T) {
 
 				t.Run("only delete old", func(t *ftt.Test) {
 					num, err := flushOldAnnotations(c)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, num, should.Equal(1))
 					assert.Loosely(t, getAllAnns(), should.Match(anns[:1]))
 				})
@@ -410,7 +410,7 @@ func TestMain(t *testing.T) {
 			t.Run("clientmon", func(t *ftt.Test) {
 				body := &eCatcherReq{XSRFToken: tok}
 				bodyBytes, err := json.Marshal(body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				ctx := &router.Context{
 					Writer:  w,
 					Request: makePostRequest(c, string(bodyBytes)),

@@ -25,7 +25,7 @@ func TestRenderSettingsPage(t *testing.T) {
 
 		t.Run("Title", func(t *ftt.Test) {
 			title, err := SettingsPage.Title(s, c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, title, should.Equal("Admin SOM settings"))
 		})
 
@@ -46,13 +46,13 @@ func TestRenderSettingsPage(t *testing.T) {
 
 		t.Run("Fields", func(t *ftt.Test) {
 			fields, err := SettingsPage.Fields(s, c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(fields), should.Equal(8))
 		})
 
 		t.Run("ReadSettings", func(t *ftt.Test) {
 			settings, err := SettingsPage.ReadSettings(s, c)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(settings), should.Equal(8))
 			assert.Loosely(t, settings["Trees"], should.Equal("oak:Great Oaakk"))
 			assert.Loosely(t, settings["BugQueueLabels"], should.Equal("oak:test"))
@@ -78,7 +78,7 @@ func TestWriteAllValues(t *testing.T) {
 					"Trees": "foo",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				tree := &model.Tree{
@@ -101,7 +101,7 @@ func TestWriteAllValues(t *testing.T) {
 					"Trees": "oak",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -113,7 +113,7 @@ func TestWriteAllValues(t *testing.T) {
 					"Trees": "oak:Oaakk",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -135,7 +135,7 @@ func TestWriteAllValues(t *testing.T) {
 					"AlertStreams-oak": "thing,hello",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -148,7 +148,7 @@ func TestWriteAllValues(t *testing.T) {
 					"AlertStreams-oak": "",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -160,14 +160,14 @@ func TestWriteAllValues(t *testing.T) {
 		t.Run("splitBugQueueLabels", func(t *ftt.Test) {
 			t.Run("single", func(t *ftt.Test) {
 				labelMap, err := splitBugQueueLabels(c, "oak:thing")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, labelMap["oak"], should.Equal("thing"))
 			})
 
 			t.Run("mutiple", func(t *ftt.Test) {
 				labelMap, err := splitBugQueueLabels(c, "oak:thing,maple:syrup,haha:haha")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, labelMap["oak"], should.Equal("thing"))
 				assert.Loosely(t, labelMap["maple"], should.Equal("syrup"))
@@ -190,7 +190,7 @@ func TestWriteAllValues(t *testing.T) {
 					"BugQueueLabels": "oak:thing",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -204,7 +204,7 @@ func TestWriteAllValues(t *testing.T) {
 					"BugQueueLabels": "oak:",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -230,7 +230,7 @@ func TestWriteAllValues(t *testing.T) {
 					"HelpLink-oak": "http://google.com",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)
@@ -244,7 +244,7 @@ func TestWriteAllValues(t *testing.T) {
 					"HelpLink-oak": "",
 				}
 				err := writeAllValues(c, values)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				datastore.GetTestable(c).CatchupIndexes()
 
 				assert.Loosely(t, datastore.Get(c, tree), should.BeNil)

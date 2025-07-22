@@ -19,7 +19,7 @@ func TestRetry(t *testing.T) {
 				i++
 				return false, nil
 			}, 3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, i, should.Equal(1))
 		})
 
@@ -32,7 +32,7 @@ func TestRetry(t *testing.T) {
 				}
 				return false, nil
 			}, 3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, i, should.Equal(3))
 		})
 
