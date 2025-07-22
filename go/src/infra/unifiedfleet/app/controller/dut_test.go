@@ -3929,7 +3929,7 @@ func TestUpdateRecoveryData(t *testing.T) {
 					LabData: &ufsAPI.ChromeOsRecoveryData_LabData{},
 				},
 			},
-			ResourceState: ufspb.State_STATE_READY,
+			ResourceState: ufspb.State_STATE_SERVING,
 		}
 		err := createValidDUTWithLabstation(ctx, t, dutName, dutMachine, labstationName, labstationMachine)
 		assert.Loosely(t, err, should.BeNil)
@@ -3967,7 +3967,7 @@ func TestUpdateRecoveryData(t *testing.T) {
 			assert.Loosely(t, machine.GetChromeosMachine().GetDlmSkuId(), should.Equal("12345"))
 			lse, err = GetMachineLSE(ctx, dutName)
 			assert.Loosely(t, err, should.BeNil)
-			assert.Loosely(t, lse.GetResourceState(), should.Equal(ufspb.State_STATE_READY))
+			assert.Loosely(t, lse.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 			asset, err = registration.GetAsset(ctx, dutMachine)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, asset.GetInfo().GetSerialNumber(), should.Equal("serialNumber"))
