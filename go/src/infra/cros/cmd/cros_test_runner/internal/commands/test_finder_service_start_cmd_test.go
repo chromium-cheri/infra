@@ -30,7 +30,7 @@ func TestTestFinderServiceStartCmd_NoDeps(t *testing.T) {
 		cmd := commands.NewTestFinderServiceStartCmd(exec)
 		sk := &data.LocalTestStateKeeper{}
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -45,6 +45,6 @@ func TestTestFinderServiceStartCmd_NoUpdates(t *testing.T) {
 		cmd := commands.NewTestFinderServiceStartCmd(exec)
 		sk := &data.LocalTestStateKeeper{}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

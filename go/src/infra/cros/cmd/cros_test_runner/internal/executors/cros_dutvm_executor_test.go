@@ -56,7 +56,7 @@ func TestCrosDutVmExecutor_GetImage(t *testing.T) {
 		err := exec.ExecuteCommand(ctx, cmd)
 
 		assert.Loosely(t, cmd.DutVmGceImage, should.Resemble(expected))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("GetImage error", t, func(t *ftt.Test) {
@@ -114,7 +114,7 @@ func TestCrosDutVmExecutor_StartCrosDut(t *testing.T) {
 
 		err := exec.ExecuteCommand(ctx, cmd)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.DutServerAddress, should.Resemble(expected))
 	})
 

@@ -38,7 +38,7 @@ func TestProcessResultsCmdDeps_MissingDeps(t *testing.T) {
 		sk := &data.HwTestStateKeeper{CftTestRequest: nil, BuildState: &build.State{}}
 		cmd := commands.NewProcessResultsCmd()
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -49,7 +49,7 @@ func TestProcessResultsCmdDeps_UpdateSK(t *testing.T) {
 		sk := &data.HwTestStateKeeper{CftTestRequest: nil}
 		cmd := commands.NewProcessResultsCmd()
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -80,15 +80,15 @@ func TestProcessResultsCmdDeps_Execute(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Execute cmd
 		err = cmd.Execute(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update SK
 		err = cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.SkylabResult, should.NotBeNil)
 	})
 
@@ -112,15 +112,15 @@ func TestProcessResultsCmdDeps_Execute(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Execute cmd
 		err = cmd.Execute(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update SK
 		err = cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.SkylabResult, should.NotBeNil)
 	})
 
@@ -157,15 +157,15 @@ func TestProcessResultsCmdDeps_Execute(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Execute cmd
 		err = cmd.Execute(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update SK
 		err = cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.SkylabResult, should.NotBeNil)
 	})
 }

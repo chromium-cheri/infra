@@ -30,7 +30,7 @@ func TestVMProvisionServiceStartCmd_NoDeps(t *testing.T) {
 		cmd := commands.NewVMProvisionServiceStartCmd(exec)
 		sk := &data.HwTestStateKeeper{}
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -45,6 +45,6 @@ func TestVMProvisionServiceStartCmd_NoUpdates(t *testing.T) {
 		cmd := commands.NewVMProvisionServiceStartCmd(exec)
 		sk := &data.HwTestStateKeeper{}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

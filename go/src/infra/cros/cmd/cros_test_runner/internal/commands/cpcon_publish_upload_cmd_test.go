@@ -82,7 +82,7 @@ func TestCpconPublishPublishCmd_UpdateSK(t *testing.T) {
 			executors.CrosPublishExecutorType)
 		cmd := commands.NewCpconPublishUploadCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -124,7 +124,7 @@ func TestCpconPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.CpconJobName, should.Equal(fmt.Sprintf("swarming-%s", wantSwarmingTaskId)))
 		assert.Loosely(t, cmd.GcsURL, should.Equal(wantGcsURL))
 		assert.Loosely(t, cmd.Build, should.Equal(wantBuild))

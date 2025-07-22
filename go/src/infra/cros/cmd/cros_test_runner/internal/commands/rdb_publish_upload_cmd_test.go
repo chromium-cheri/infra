@@ -95,7 +95,7 @@ func TestRdbPublishPublishCmd_UpdateSK(t *testing.T) {
 			executors.CrosRdbPublishExecutorType)
 		cmd := commands.NewRdbPublishUploadCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -120,7 +120,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 		}
 		t.Run("Base case", func(t *ftt.Test) {
 			sources, err := commands.SourcesFromCFTTestRequest(request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, sources, should.Resemble(expectedSources))
 		})
 		t.Run("Invalid input", func(t *ftt.Test) {
@@ -141,7 +141,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 				Path:     "/builds/build-12345",
 			}
 			sources, err := commands.SourcesFromCFTTestRequest(request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, sources, should.BeNil)
 		})
 		t.Run("Lacros testing", func(t *ftt.Test) {
@@ -153,7 +153,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 			expectedSources.IsDeploymentDirty = true
 
 			sources, err := commands.SourcesFromCFTTestRequest(request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, sources, should.Resemble(expectedSources))
 		})
 		t.Run("Firmware testing", func(t *ftt.Test) {
@@ -163,7 +163,7 @@ func TestRdbPublishPublishCmd_ExtractSources(t *testing.T) {
 			expectedSources.IsDeploymentDirty = true
 
 			sources, err := commands.SourcesFromCFTTestRequest(request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, sources, should.Resemble(expectedSources))
 		})
 	})
@@ -513,7 +513,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
 	})
 
@@ -723,7 +723,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
 	})
 
@@ -1095,7 +1095,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
 	})
 
@@ -1234,7 +1234,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err = cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.TestResultForRdb, should.Resemble(wantTestResult))
 	})
 
@@ -1269,7 +1269,7 @@ func TestRdbPublishPublishCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.CurrentInvocationId, should.Equal(wantInvId))
 		assert.Loosely(t, cmd.TesthausURL, should.Equal(wantTesthausURL))
 		assert.Loosely(t, cmd.Sources, should.Resemble(&metadata.PublishRdbMetadata_Sources{

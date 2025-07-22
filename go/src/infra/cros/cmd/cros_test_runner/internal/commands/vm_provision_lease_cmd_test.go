@@ -80,7 +80,7 @@ func TestVMProvisionLeaseCmd_Updates(t *testing.T) {
 			},
 		}
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutTopology, should.NotBeNil)
 	})
 }

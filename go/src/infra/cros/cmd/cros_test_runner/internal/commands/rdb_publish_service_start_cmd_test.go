@@ -35,7 +35,7 @@ func TestRdbPublishStartCmd(t *testing.T) {
 			executors.CrosRdbPublishExecutorType)
 		cmd := commands.NewRdbPublishServiceStartCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.RdbPublishSrcDir, should.BeEmpty)
 	})
 
@@ -51,7 +51,7 @@ func TestRdbPublishStartCmd(t *testing.T) {
 		cmd := commands.NewRdbPublishServiceStartCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.RdbPublishSrcDir, should.Equal(rdbPublishSrcDir))
 	})
 }
@@ -70,6 +70,6 @@ func TestRdbPublishStartCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewCrosPublishExecutor(cont, executors.CrosRdbPublishExecutorType)
 		cmd := commands.NewRdbPublishServiceStartCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

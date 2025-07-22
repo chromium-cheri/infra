@@ -137,7 +137,7 @@ func TestProvisionServiceInstall(t *testing.T) {
 		},
 			nil)
 		resp, err := exec.Install(ctx, &testapi.InstallRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.NotBeNil)
 		//So(resp, ShouldEqual, wantResp)
 		assert.Loosely(t, proto.Equal(resp, wantResp), should.BeTrue)

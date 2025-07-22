@@ -64,7 +64,7 @@ func TestTestsExecutionCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewCrosTestExecutor(cont)
 		cmd := commands.NewTestsExecutionCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -91,7 +91,7 @@ func TestTestsExecutionCmd_ExtractDepsSuccess(t *testing.T) {
 		cmd := commands.NewTestsExecutionCmd(exec)
 
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -122,7 +122,7 @@ func TestTestsExecutionCmd_UpdateSKSuccess(t *testing.T) {
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.TestResponses, should.NotBeNil)
 		assert.Loosely(t, sk.TkoPublishSrcDir, should.NotEqual(""))
 		assert.Loosely(t, sk.TestResultForRdb, should.NotBeNil)

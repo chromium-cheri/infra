@@ -65,7 +65,7 @@ func TestAndroidCompanionDutServiceStartCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewAndroidDutExecutor(cont)
 		cmd := commands.NewAndroidCompanionDutServiceStartCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -142,7 +142,7 @@ func TestAndroidCompanionDutServiceStartCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -160,7 +160,7 @@ func TestAndroidCompanionDutServiceStartCmd_UpdateSKSuccess(t *testing.T) {
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.AndroidDutServerAddress, should.NotBeNil)
 	})
 }

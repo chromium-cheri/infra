@@ -50,7 +50,7 @@ func TestCacheServerExecutor_StartCacheServerLocalhost(t *testing.T) {
 
 		err := exec.ExecuteCommand(ctx, cmd)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.CacheServerAddress.Address, should.NotEqual("localhost"))
 	})
 }

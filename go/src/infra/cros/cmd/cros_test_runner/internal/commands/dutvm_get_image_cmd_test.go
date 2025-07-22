@@ -61,7 +61,7 @@ func TestDutVmGetImageCmd_ExtractDepsSuccess(t *testing.T) {
 		}}
 		cmd := buildDutVmGetImageCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.DutVmGceImage, should.Equal(sk.DutVmGceImage))
 	})
 }
@@ -80,7 +80,7 @@ func TestDutVmGetImageCmd_UpdateSK(t *testing.T) {
 		}
 
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutVmGceImage, should.Equal(cmd.DutVmGceImage))
 	})
 }

@@ -42,7 +42,7 @@ func TestInvServiceStart(t *testing.T) {
 		exec := NewInvServiceExecutor("")
 		exec.InventoryServiceClient = mocked_services.NewMockInventoryServiceClient(ctrl)
 		err := exec.Start(ctx, exec.InventoryServiceAddress)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Inventory service start with empty server address", t, func(t *ftt.Test) {
@@ -62,7 +62,7 @@ func TestInvServiceStop(t *testing.T) {
 		ctx := context.Background()
 		exec := NewInvServiceExecutor("")
 		err := exec.Stop(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Inventory service stop with no grpc connection", t, func(t *ftt.Test) {
@@ -108,7 +108,7 @@ func TestInvServiceGetDutTopology(t *testing.T) {
 
 		dutTopology, err := exec.GetDUTTopology(ctx, hostName)
 		assert.Loosely(t, dutTopology, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("GetDutTopology_grpc_failure", t, func(t *ftt.Test) {

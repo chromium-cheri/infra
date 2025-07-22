@@ -38,19 +38,19 @@ func TestGetContainer_SupportedContainerType(t *testing.T) {
 
 		container, err := contConfig.GetContainer(containers.CrosDutTemplatedContainerType)
 		assert.Loosely(t, container, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		container, err = contConfig.GetContainer(containers.CrosProvisionTemplatedContainerType)
 		assert.Loosely(t, container, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		container, err = contConfig.GetContainer(containers.CrosTestFinderTemplatedContainerType)
 		assert.Loosely(t, container, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		container, err = contConfig.GetContainer(containers.CacheServerTemplatedContainerType)
 		assert.Loosely(t, container.GetContainerType(), should.Equal(containers.CacheServerTemplatedContainerType))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 

@@ -64,7 +64,7 @@ func TestProvisionInstallCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewCrosProvisionExecutor(cont)
 		cmd := commands.NewProvisionInstallCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Cmd with updates", t, func(t *ftt.Test) {
@@ -79,7 +79,7 @@ func TestProvisionInstallCmd_UpdateSK(t *testing.T) {
 		cmd := commands.NewProvisionInstallCmd(exec)
 		cmd.ProvisionResp = wantProvisionResp
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.ProvisionResponses[common.NewPrimaryDeviceIdentifier().ID][0], should.Equal(wantProvisionResp))
 	})
 }
@@ -108,6 +108,6 @@ func TestProvisionInstallCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

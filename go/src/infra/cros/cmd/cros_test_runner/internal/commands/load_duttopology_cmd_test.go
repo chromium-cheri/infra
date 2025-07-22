@@ -51,7 +51,7 @@ func TestLoadDutTopologyCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewLoadDutTopologyCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -68,7 +68,7 @@ func TestLoadDutTopologyCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.HostName, should.Equal(hostName))
 	})
 }
@@ -87,7 +87,7 @@ func TestLoadDutTopologyCmd_UpdateSKSuccess(t *testing.T) {
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutTopology, should.NotBeNil)
 	})
 }
