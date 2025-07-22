@@ -142,11 +142,11 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 		}
 		{ // The human release the LSE by setting the state to a very low state,
 			// i.e.READY
-			machineLSE1.ResourceState = ufspb.State_STATE_READY
+			machineLSE1.ResourceState = ufspb.State_STATE_SERVING
 			resp, err := UpdateMachineLSE(ctxHuman, machineLSE1, nil)
 			assert.Loosely(t, err, should.BeNil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_READY))
+			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 		}
 		{ // The lower service change the state after some time.
 			machineLSE1.ResourceState = ufspb.State_STATE_DISABLED
