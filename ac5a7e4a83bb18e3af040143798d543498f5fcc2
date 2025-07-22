@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aacdc5b_761d334e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-22T22:46:47Z",
+      "side": 1,
+      "message": "so the version info will in the scope only it task started with ready state? what is the play here?\n\nWonder if we ave conditions then why not to make it to action which will be used only when it needed? or example for repair only.",
+      "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
