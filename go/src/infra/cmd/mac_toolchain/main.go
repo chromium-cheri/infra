@@ -60,6 +60,9 @@ const MaxRuntimeKeepDays = "14"
 // Maximum time to wait for Xcode launch before failing the process.
 const MaxXcodeLaunchWaitTime = 5 * time.Minute
 
+// Timeout for waiting for runtimes to delete.
+const RuntimeDeletionTimeout = 30 * time.Second
+
 // KindType is the type for enum values for the -kind argument.
 type KindType string
 
@@ -170,6 +173,7 @@ type installRun struct {
 	kind               KindType
 	serviceAccountJSON string
 	withRuntime        bool
+	withMetalToolchain bool
 }
 
 type uploadRun struct {
@@ -314,6 +318,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 		serviceAccountJSON:     c.serviceAccountJSON,
 		packageInstallerOnBots: PackageInstallerOnBots,
 		withRuntime:            c.withRuntime && (c.kind == iosKind || c.kind == tvosKind),
+		withMetalToolchain:     c.withMetalToolchain,
 		tmpXcodePath:           xcodeTmpApp,
 	}
 	err := installXcode(ctx, installArgs)
@@ -655,6 +660,7 @@ func installFlagVars(c *installRun) {
 	c.Flags.StringVar(&c.serviceAccountJSON, "service-account-json", "", "Service account to use for authentication.")
 	c.Flags.Var(&c.kind, "kind", "Installation kind: "+KindTypeEnum.Choices()+". (default: \""+string(DefaultKind)+"\")")
 	c.Flags.BoolVar(&c.withRuntime, "with-runtime", true, "Whether to install the default iOS runtime to Xcode. Only works in ios kind.")
+	c.Flags.BoolVar(&c.withMetalToolchain, "with-metal-toolchain", false, "Whether to install the metal toolchain.")
 	c.kind = DefaultKind
 }
 
