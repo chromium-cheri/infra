@@ -239,7 +239,7 @@ func TestArchiveInfos(t *testing.T) {
 				if tc.wantErr != nil {
 					assert.Loosely(t, err, should.Resemble(tc.wantErr))
 				} else {
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, instr, should.Resemble(tc.wantInstr))
 				}
 			})
@@ -394,7 +394,7 @@ func TestArchiveInfoForTest(t *testing.T) {
 				if tc.wantError != nil {
 					assert.Loosely(t, err, should.Resemble(tc.wantError))
 				} else {
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, instr, should.Resemble(tc.wantInstr))
 				}
 			})
@@ -478,7 +478,7 @@ func TestApfeInfo(t *testing.T) {
 				if tc.wantError != nil {
 					assert.Loosely(t, err, should.Resemble(tc.wantError))
 				} else {
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, instr, should.Resemble(tc.wantInstr))
 				}
 			})
@@ -552,7 +552,7 @@ func TestResultsInfo(t *testing.T) {
 				if tc.wantError != nil {
 					assert.Loosely(t, err, should.Resemble(tc.wantError))
 				} else {
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, instr, should.Resemble(tc.wantInstr))
 				}
 			})
@@ -607,7 +607,7 @@ func TestParseJobResultsFilePath(t *testing.T) {
 				if tc.wantError != nil {
 					assert.Loosely(t, err, should.Resemble(tc.wantError))
 				} else {
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, harness, should.Equal(tc.wantHarness))
 					assert.Loosely(t, packageName, should.Equal(tc.wantPkg))
 					assert.Loosely(t, timestamp, should.Equal(tc.wantTs))
