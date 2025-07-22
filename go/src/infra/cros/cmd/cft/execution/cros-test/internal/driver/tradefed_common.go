@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -25,6 +26,9 @@ const (
 )
 
 var skipDownloadArtifacts = []string{"TESTS_ZIP", "DEVICE_IMAGE", "BASEBAND"}
+
+// These "driverArg" parameters are handled by the dedicated function.
+var csuiteReservedArguments = []string{"driverArg:packages", "driverArg:packages-file"}
 
 // TODO: find better way to discover or pass in board's architecture.
 var armBoards = []string{"corsola", "rauru"}
@@ -61,7 +65,7 @@ func generateDriverArgsCmds(metadata *api.ExecutionMetadata) []string {
 	cmd := []string{}
 	if metadata != nil && len(metadata.Args) > 0 {
 		for _, arg := range metadata.Args {
-			if strings.Contains(arg.Flag, "driverArg:") {
+			if strings.Contains(arg.Flag, "driverArg:") && !slices.Contains(csuiteReservedArguments, arg.Flag) {
 				parts := strings.SplitN(arg.Flag, "driverArg:", 2)
 				if len(parts) > 1 {
 					cmd = append(cmd, "--"+strings.TrimSpace(parts[1]), strings.TrimSpace(arg.Value))
