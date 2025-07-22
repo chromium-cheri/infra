@@ -49,7 +49,7 @@ my-board/ec.bin`},
 		}
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, fwBoard, err := extractECImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/EC/ec.bin"))
 		assert.Loosely(t, fwBoard, should.BeEmpty)
 	})
@@ -67,7 +67,7 @@ my-board/ec.bin`},
 		}
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, fwBoard, err := extractECImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/EC/my-board/ec.bin"))
 		assert.Loosely(t, fwBoard, should.Equal("my-board"))
 	})
@@ -86,7 +86,7 @@ npcx_monitor.bin`},
 		}
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, fwBoard, err := extractECImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/EC/my-board/ec.bin"))
 		assert.Loosely(t, fwBoard, should.Equal("my-board"))
 	})
@@ -102,7 +102,7 @@ npcx_monitor.bin`},
 		}
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, fwBoard, err := extractECImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/EC/my-board/ec.bin"))
 		assert.Loosely(t, fwBoard, should.Equal("my-board"))
 	})
@@ -118,7 +118,7 @@ npcx_monitor.bin`},
 		}
 		req.DutRunner = mockRunner(runRequest)
 		image, fwBoard, err := extractECImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/EC/my-board/ec.bin"))
 		assert.Loosely(t, fwBoard, should.Equal("my-board"))
 	})
@@ -144,7 +144,7 @@ image-my-model.bin`},
 		req.Servod = servod
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, err := extractAPImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/AP/image.bin"))
 	})
 	ftt.Run("Happy path with board file", t, func(t *ftt.Test) {
@@ -160,7 +160,7 @@ image-my-model.bin`},
 		req.Servod = servod
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, err := extractAPImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/AP/image-my-model.bin"))
 	})
 	ftt.Run("Happy path with serial", t, func(t *ftt.Test) {
@@ -177,7 +177,7 @@ image-my-model.serial.bin`},
 		req.Servod = servod
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, err := extractAPImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/AP/image-my-model.serial.bin"))
 	})
 	ftt.Run("Happy path without servod", t, func(t *ftt.Test) {
@@ -190,7 +190,7 @@ image-my-model.bin`},
 		}
 		req.ServoHostRunner = mockRunner(runRequest)
 		image, err := extractAPImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/AP/image-my-model.bin"))
 	})
 	ftt.Run("Happy path run from DUT", t, func(t *ftt.Test) {
@@ -203,7 +203,7 @@ image-my-model.bin`},
 		}
 		req.DutRunner = mockRunner(runRequest)
 		image, err := extractAPImage(ctx, req, tarballPath, logger)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, image, should.Equal("/some/folder/my_folder/AP/image-my-model.bin"))
 	})
 }

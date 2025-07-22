@@ -31,7 +31,7 @@ func TestFromSSHConfig(t *testing.T) {
 			sshConfig := `Host *`
 			c, err := fromSSHConfig(sshConfig, nil)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Returns SSH client config for empty hostname", func(t *ftt.Test) {
 				clientConfig := c.GetSSHConfig("")
 				assert.Loosely(t, clientConfig, should.NotBeNil)
@@ -51,7 +51,7 @@ func TestFromSSHConfig(t *testing.T) {
 			sshConfig := `Host cr-*`
 			c, err := fromSSHConfig(sshConfig, nil)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Returns nil for empty hostname", func(t *ftt.Test) {
 				assert.Loosely(t, c.GetSSHConfig(""), should.BeNil)
 			})
@@ -74,7 +74,7 @@ func TestFromSSHConfig(t *testing.T) {
 	ConnectTimeout 2`
 			c, err := fromSSHConfig(sshConfig, nil)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Returns SSH client config with populated values", func(t *ftt.Test) {
 				clientConfig := c.GetSSHConfig("")
 				assert.Loosely(t, clientConfig, should.NotBeNil)
@@ -93,7 +93,7 @@ func TestFromSSHConfig(t *testing.T) {
   ProxyCommand openssl s_client -connect 1.2.3.4:443 -servername %h`
 			c, err := fromSSHConfig(sshConfig, nil)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Returns default SSH client config", func(t *ftt.Test) {
 				clientConfig := c.GetSSHConfig("")
 				assert.Loosely(t, clientConfig, should.NotBeNil)
@@ -140,7 +140,7 @@ func TestFromSSHConfig(t *testing.T) {
   ProxyCommand openssl s_client -connect 1.2.3.4:443 -servername %h:%p`
 			c, err := fromSSHConfig(sshConfig, nil)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			t.Run("Given hostname - Returns ProxyConfig", func(t *ftt.Test) {
 				pc := c.GetProxy("test")
 				assert.Loosely(t, pc, should.NotBeNil)
@@ -181,7 +181,7 @@ func TestFromClientConfig(t *testing.T) {
 		}
 		c, err := fromClientConfig(originalClientConfig, nil)
 		t.Run("Returns SSH client config with populated values", func(t *ftt.Test) {
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			clientConfig := c.GetSSHConfig("")
 			assert.Loosely(t, clientConfig, should.NotBeNil)
 			assert.Loosely(t, reflect.TypeOf(clientConfig.HostKeyCallback), should.Equal(reflect.TypeOf(ssh.InsecureIgnoreHostKey())))
@@ -200,7 +200,7 @@ func TestNewDefaultConfig(t *testing.T) {
 	ftt.Run("NewDefaultConfig", t, func(t *ftt.Test) {
 		c, err := NewDefaultConfig(nil)
 		t.Run("Returns default SSH client config", func(t *ftt.Test) {
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			clientConfig := c.GetSSHConfig("")
 			assert.Loosely(t, reflect.TypeOf(clientConfig.HostKeyCallback), should.Equal(reflect.TypeOf(ssh.InsecureIgnoreHostKey())))
 			assert.Loosely(t, clientConfig.Timeout, should.Equal(2*time.Second))

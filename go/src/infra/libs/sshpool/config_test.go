@@ -28,7 +28,7 @@ func TestFromClientConfig(t *testing.T) {
 		}
 		c, err := FromClientConfig(originalClientConfig)
 		t.Run("Returns SSH client config with populated values", func(t *ftt.Test) {
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			clientConfig := c.GetSSHConfig("")
 			assert.Loosely(t, clientConfig, should.NotBeNil)
 			assert.Loosely(t, clientConfig.Auth, should.Match(c.(*config).auth))

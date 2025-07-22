@@ -52,17 +52,17 @@ func TestConvertToBytes(t *testing.T) {
 	ftt.Run("Test Byte String Conversion", t, func(t *ftt.Test) {
 		t.Run("Empty String", func(t *ftt.Test) {
 			bytes, err := ConvertToBytes("0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bytes, should.BeZero)
 		})
 		t.Run("Valid String with Unit Suffix", func(t *ftt.Test) {
 			bytes, err := ConvertToBytes("500KB")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bytes, should.Equal(500000))
 		})
 		t.Run("Valid String No Unit Suffix", func(t *ftt.Test) {
 			bytes, err := ConvertToBytes("1000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bytes, should.Equal(1000))
 		})
 		t.Run("Invalid Numeric", func(t *ftt.Test) {
@@ -87,7 +87,7 @@ func TestGetMultipleForByteUnit(t *testing.T) {
 		}
 		for k, v := range byteUnits {
 			multiple, err := GetMultipleForByteUnit(k)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, multiple, should.Equal(v))
 		}
 	})

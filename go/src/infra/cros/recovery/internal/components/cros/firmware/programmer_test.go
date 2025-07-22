@@ -54,7 +54,7 @@ func TestNewProgrammer(t *testing.T) {
 		run, runCounter := mockRunnerWithCheck(nil)
 		p, err := NewProgrammer(ctx, run, servod, logger)
 		assert.Loosely(t, p, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.BeZero)
 	})
 	ftt.Run("Creates programmer for servo_v4", t, func(t *ftt.Test) {
@@ -63,7 +63,7 @@ func TestNewProgrammer(t *testing.T) {
 		run, runCounter := mockRunnerWithCheck(nil)
 		p, err := NewProgrammer(ctx, run, servod, logger)
 		assert.Loosely(t, p, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, runCounter(), should.BeZero)
 	})
 }
