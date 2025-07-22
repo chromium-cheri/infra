@@ -32,7 +32,7 @@ func TestPing(t *testing.T) {
 		Modules: serverlib.Modules(),
 		Init:    serverlib.ServerMain,
 	})
-	assert.That(t, err, should.ErrLike(nil))
+	assert.NoErr(t, err)
 	assert.Loosely(t, testServer, should.NotBeNil)
 
 	clientCtx := lucictx.SetLocalAuth(ctx, testServer.FakeClientRPCAuth())

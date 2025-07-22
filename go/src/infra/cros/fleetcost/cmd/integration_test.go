@@ -29,7 +29,7 @@ func TestPing(t *testing.T) {
 		Init:    serverlib.ServerMain,
 	})
 
-	assert.That(t, err, should.ErrLike(nil))
+	assert.NoErr(t, err)
 	assert.Loosely(t, testServer, should.NotBeNil)
 
 	clitool := cli.GetApplication()

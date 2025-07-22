@@ -157,7 +157,7 @@ func TestTemps(t *testing.T) {
                 </OMA>
                 `)
 		temp, err := parsePowerEdgeTemps(out)
-		assert.That(t, err, should.ErrLike(nil))
+		assert.NoErr(t, err)
 		assert.That(t, *temp.Ambient, should.Equal(26.0))
 		assert.Loosely(t, temp.Battery, should.BeNil)
 		assert.That(t, len(temp.CPUs), should.Equal(2))
@@ -202,7 +202,7 @@ func TestTemps(t *testing.T) {
                 </OMA>
                 `)
 		temp, err := parsePowerEdgeTemps(out)
-		assert.That(t, err, should.ErrLike(nil))
+		assert.NoErr(t, err)
 		assert.That(t, *temp.Ambient, should.Equal(27.5))
 		assert.Loosely(t, temp.Battery, should.BeNil)
 		assert.Loosely(t, temp.CPUs, should.BeEmpty)
