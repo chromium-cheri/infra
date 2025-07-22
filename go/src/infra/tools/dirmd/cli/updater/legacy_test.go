@@ -28,7 +28,7 @@ func TestLegacy(t *testing.T) {
 	ftt.Run(`Legacy`, t, func(t *ftt.Test) {
 		ctx := context.Background()
 		m, err := dirmd.ReadMapping(ctx, dirmdpb.MappingForm_FULL, false, "testdata/root")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		actual := toLegacyFormat(m)
 		assert.Loosely(t, jsonIndent(t, actual), should.Equal(jsonIndent(t, []byte(`{
 			"AAA-README": [

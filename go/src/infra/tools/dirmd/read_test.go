@@ -43,7 +43,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Original`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_ORIGINAL, false, "testdata/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -121,7 +121,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Original with two dirs`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_ORIGINAL, false, "testdata/root/subdir", "testdata/root/subdir_with_owners")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -159,7 +159,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Original with two dirs metadata`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_ORIGINAL, false, "testdata/root/subdir", "testdata/root/subdir_with_files")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -230,7 +230,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Full`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_FULL, false, "testdata/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -303,7 +303,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Computed`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, false, "testdata/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -360,7 +360,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Computed, not from root`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, false, "testdata/root/subdir")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -388,7 +388,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Computed, only DIR_METADATA`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, true, "testdata/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -440,7 +440,7 @@ func TestRead(t *testing.T) {
 				return
 			}
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, false, "testdata/sym_root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -497,7 +497,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Computed, with mixin`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_COMPUTED, false, "testdata/mixins")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					mxKey: {
@@ -533,7 +533,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Sparse`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_SPARSE, false, "testdata/root/subdir")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey + "/subdir": {
@@ -557,7 +557,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Sparse, only DIR_METADATA`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_SPARSE, true, "testdata/root/subdir_with_owners/")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					// Include inherited metadata from root/DIR_METADATA, the content of
@@ -574,7 +574,7 @@ func TestRead(t *testing.T) {
 		t.Run(`Sparse, with mixins`, func(t *ftt.Test) {
 			mxKey := testDataKey + "/mixins"
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_SPARSE, false, "testdata/mixins/subdir")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					mxKey + "/subdir": {
@@ -610,7 +610,7 @@ func TestRead(t *testing.T) {
 				return
 			}
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_SPARSE, false, "testdata/sym_root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {
@@ -624,7 +624,7 @@ func TestRead(t *testing.T) {
 
 		t.Run(`Reduced`, func(t *ftt.Test) {
 			m, err := ReadMapping(ctx, dirmdpb.MappingForm_REDUCED, false, "testdata/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.Proto(), should.Resemble(&dirmdpb.Mapping{
 				Dirs: map[string]*dirmdpb.Metadata{
 					rootKey: {

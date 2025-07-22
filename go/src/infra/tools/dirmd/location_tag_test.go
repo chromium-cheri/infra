@@ -118,7 +118,7 @@ func TestLocationTag(t *testing.T) {
 			},
 		}
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, tags, should.Match(expected))
 	})
 }
