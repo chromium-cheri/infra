@@ -57,7 +57,7 @@ func TestGEQ(t *testing.T) {
 			}
 			// Run a test to figure out if it fails,
 			err := quick.Check(transitiveTest, &quick.Config{MaxCount: MaxCount})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
