@@ -27,7 +27,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateUptimeMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateUptimeMetrics(c))
 		assert.That(t, uptime.Get(c), should.BeGreaterThan[int64](0))
 	})
 
@@ -39,7 +39,7 @@ func TestMetrics(t *testing.T) {
 			t.Skip("Requires CGO_ENABLED=1 on Mac")
 		}
 
-		assert.That(t, updateCPUMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateCPUMetrics(c))
 		assert.That(t, cpuCount.Get(c), should.BeGreaterThan[int64](0))
 
 		// Small fudge factor because sometimes this isn't exact.
@@ -63,7 +63,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateDiskMetrics(c).AsError(), should.ErrLike(nil))
+		assert.NoErr(t, updateDiskMetrics(c).AsError())
 
 		// A disk mountpoint that should always be present.
 		path := "/"
@@ -108,7 +108,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateMemoryMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateMemoryMetrics(c))
 
 		free := memFree.Get(c)
 		total := memTotal.Get(c)
@@ -119,7 +119,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateNetworkMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateNetworkMetrics(c))
 
 		// A network interface that should always be present.
 		iface := "lo"
@@ -137,7 +137,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateProcessMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateProcessMetrics(c))
 		assert.That(t, procCount.Get(c), should.BeGreaterThan[int64](0))
 
 		if runtime.GOOS != "windows" {
@@ -151,7 +151,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateUnixTimeMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateUnixTimeMetrics(c))
 		assert.That(t, unixTime.Get(c), should.BeGreaterThan[int64](1257894000000))
 	})
 
@@ -159,7 +159,7 @@ func TestMetrics(t *testing.T) {
 		t.Parallel()
 
 		c, _ := tsmon.WithDummyInMemory(context.Background())
-		assert.That(t, updateOSInfoMetrics(c), should.ErrLike(nil))
+		assert.NoErr(t, updateOSInfoMetrics(c))
 
 		assert.That(t, osName.Get(c, ""), should.NotEqual(""))
 		assert.That(t, osVersion.Get(c, ""), should.NotEqual(""))

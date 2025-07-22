@@ -78,7 +78,7 @@ func TestParseURI(t *testing.T) {
 		t.Run(tt.testName, func(t *testing.T) {
 			t.Parallel()
 			uri, err := parseURI(tt.providedStr)
-			assert.That(t, err, should.ErrLike(nil))
+			assert.NoErr(t, err)
 			assert.That(t, uri, should.Equal(tt.expectedStr))
 		})
 	}
@@ -90,7 +90,7 @@ func TestPing(t *testing.T) {
 	ctx := context.Background()
 	// Success case.
 	amt := NewAMTClient(ctx, "127.0.0.1", "admin", "P@ssword123", false)
-	assert.That(t, amt.Ping(1), should.ErrLike(nil))
+	assert.NoErr(t, amt.Ping(1))
 	// 192.0.2.0/24 is TEST-NET-1.
 	amt = NewAMTClient(ctx, "192.0.2.1", "admin", "P@ssword123", false)
 	assert.That(t, amt.Ping(1), should.ErrLike("failed to ping AMT"))
