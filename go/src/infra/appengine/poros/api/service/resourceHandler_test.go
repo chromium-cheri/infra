@@ -38,7 +38,7 @@ func TestResourceCreateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		model, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{resourceRequest.GetName(), resourceRequest.GetDescription(), resourceRequest.GetType(), resourceRequest.GetImageProject(), resourceRequest.GetImageFamily()}
 		get := []string{model.GetName(), model.GetDescription(), model.GetType(), model.GetImageProject(), model.GetImageFamily()}
 		assert.Loosely(t, get, should.Match(want))
@@ -58,7 +58,7 @@ func TestResourceCreateWithInvalidName(t *testing.T) {
 
 		resourceRequest := mockCreateResourceRequest("Test Resource Name", "Test Resource description", "ad_joined_machine", "windows_machine", "image-project", "image-family")
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, entity.Name, should.Equal("Test Resource Name"))
 
 		// Creating another resource with duplicate name; the Create operation should fail
@@ -130,7 +130,7 @@ func TestResourceUpdateWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		// Update resource with some new value and the operation should not throw any error
 		entity.Name = "Test Resource Name Updated"
@@ -145,7 +145,7 @@ func TestResourceUpdateWithValidData(t *testing.T) {
 			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"name", "description", "type", "operating_system", "image_project", "image_family"}},
 		}
 		updatedEntity, err := handler.Update(ctx, updateRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want := []string{"Test Resource Name Updated", "Test Resource description Updated", "ad_joined_machine", "windows_system", "image-project-updated", "image-family-updated"}
 		get := []string{updatedEntity.GetName(), updatedEntity.GetDescription(), updatedEntity.GetType(), updatedEntity.GetOperatingSystem(), updatedEntity.GetImageProject(), updatedEntity.GetImageFamily()}
 		assert.Loosely(t, get, should.Match(want))
@@ -155,7 +155,7 @@ func TestResourceUpdateWithValidData(t *testing.T) {
 			ResourceId: entity.GetResourceId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		want = []string{"Test Resource Name Updated", "Test Resource description Updated", "ad_joined_machine", "windows_system", "image-project-updated", "image-family-updated"}
 		get = []string{readEntity.GetName(), readEntity.GetDescription(), readEntity.GetType(), readEntity.GetOperatingSystem(), readEntity.GetImageProject(), readEntity.GetImageFamily()}
 		assert.Loosely(t, get, should.Match(want))
@@ -169,7 +169,7 @@ func TestResourceUpdateWithInvalidName(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = ""
 		entity.Description = "Test Resource description Updated"
 		entity.Type = "ad_joined_machine"
@@ -196,9 +196,9 @@ func TestResourceUpdateWithDuplicateName(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, createRequest1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = handler.Create(ctx, createRequest2)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = "Test Resource Name2"
 
 		updateRequest := &proto.UpdateResourceRequest{
@@ -219,7 +219,7 @@ func TestResourceUpdateWithInvalidDescription(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = "Test Resource Name Updated"
 		entity.Description = ""
 		entity.Type = "ad_joined_machine"
@@ -244,7 +244,7 @@ func TestResourceUpdateWithInvalidType(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = "Test Resource Name Updated"
 		entity.Description = "Test Resource description"
 		entity.Type = ""
@@ -269,7 +269,7 @@ func TestResourceUpdateOfTypeMachineWithInvalidOperatingSystem(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = "Test Resource Name Updated"
 		entity.Description = "Test Resource description"
 		entity.Type = "ad_joined_machine"
@@ -294,7 +294,7 @@ func TestResourceUpdateOfTypeMachineWithInvalidImageProject(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = "Test Resource Name Updated"
 		entity.Description = "Test Resource description"
 		entity.Type = "ad_joined_machine"
@@ -319,7 +319,7 @@ func TestResourceUpdateOfTypeMachineWithInvalidImageFamily(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		entity.Name = "Test Resource Name Updated"
 		entity.Description = "Test Resource description"
 		entity.Type = "ad_joined_machine"
@@ -343,12 +343,12 @@ func TestGetResourceWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		entity, err := handler.Create(ctx, resourceRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		getRequest := &proto.GetResourceRequest{
 			ResourceId: entity.GetResourceId(),
 		}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		want := []string{entity.GetName(), entity.GetDescription(), entity.GetType(), entity.GetOperatingSystem(), entity.GetImageProject(), entity.GetImageFamily()}
 		get := []string{readEntity.GetName(), readEntity.GetDescription(), readEntity.GetType(), readEntity.GetOperatingSystem(), readEntity.GetImageProject(), readEntity.GetImageFamily()}
@@ -367,12 +367,12 @@ func TestListResources(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 		handler := &ResourceHandler{}
 		_, err := handler.Create(ctx, resourceRequest1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = handler.Create(ctx, resourceRequest2)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		// Verify
 		response, err := handler.List(ctx, &proto.ListResourcesRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response.GetResources(), should.HaveLength(2))
 		resources := response.GetResources()
 		want := []string{"Test Resource1", "Test Resource2"}
@@ -389,13 +389,13 @@ func TestResourceDeleteWithValidData(t *testing.T) {
 		ctx := memory.Use(context.Background())
 		handler := &ResourceHandler{}
 		model, err := handler.Create(ctx, createRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		deleteRequest := &proto.DeleteResourceRequest{ResourceId: model.ResourceId}
 		_, err = handler.Delete(ctx, deleteRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		getRequest := &proto.GetResourceRequest{ResourceId: model.ResourceId}
 		readEntity, err := handler.Get(ctx, getRequest)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, readEntity.Deleted, should.Equal(true))
 	})
 }
