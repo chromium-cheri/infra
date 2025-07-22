@@ -185,7 +185,6 @@ var stateToUFS = map[State]ufsProto.State{
 
 var stateFromUFS = map[ufsProto.State]State{
 	ufsProto.State_STATE_SERVING:              Ready,
-	ufsProto.State_STATE_READY:                Ready,
 	ufsProto.State_STATE_NEEDS_RESET:          NeedsReset,
 	ufsProto.State_STATE_NEEDS_REPAIR:         NeedsRepair,
 	ufsProto.State_STATE_REPAIR_FAILED:        RepairFailed,
