@@ -16,6 +16,23 @@
       "message": "This CL will make marking of in_use file after start_servod. Please review. Thanks.",
       "revId": "1f20623329b6378c254c8f42c09f09ba9aeef8bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b166fee7_99311d01",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-22T23:40:07Z",
+      "side": 1,
+      "message": "i think we need check if servod started or not. also why do we do it in defer and not after servod started?",
+      "revId": "1f20623329b6378c254c8f42c09f09ba9aeef8bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
