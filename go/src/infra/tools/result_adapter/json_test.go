@@ -88,7 +88,7 @@ func TestJSONConversions(t *testing.T) {
 		t.Run(`Works`, func(t *ftt.Test) {
 			results := &JSONTestResults{}
 			err := results.ConvertFromJSON(bytes.NewReader(buf))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, results, should.NotBeNil)
 			assert.Loosely(t, results.Version, should.Equal(3))
 			assert.Loosely(t, results.Interrupted, should.Equal(false))
@@ -133,7 +133,7 @@ func TestJSONConversions(t *testing.T) {
 				results.Tests = make(map[string]*TestFields)
 
 				err := results.convertTests("", results.TestsRaw)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, results, should.NotBeNil)
 
 				paths := make([]string, 0, len(results.Tests))
@@ -220,7 +220,7 @@ func TestJSONConversions(t *testing.T) {
 		}
 
 		testResults, err := results.ToProtos(ctx, normPathToFullPath, true)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		assertTestResultsResemble(t, testResults, []*sinkpb.TestResult{
 			// Test 1.

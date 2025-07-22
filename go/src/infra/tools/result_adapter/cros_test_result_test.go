@@ -169,7 +169,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 		t.Run("Basic", func(t *ftt.Test) {
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, results.TestResult, should.Match(testResult))
 		})
 
@@ -177,7 +177,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(simpleTestResultFileWithUnknownField)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, results.TestResult, should.Match(testResult))
 		})
 	})
@@ -186,9 +186,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 		t.Run("Basic", func(t *ftt.Test) {
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -249,7 +249,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 
 			for i, tr := range expected {
 				err := PopulateProperties(tr, results.TestResult.TestRuns[i])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 
 			assert.Loosely(t, testResults, should.HaveLength(2))
@@ -282,10 +282,10 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(testResultDirPathFile)
 			results := &CrosTestResult{testhausBaseURL: testhausBaseURL}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			gotTestResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gotTestResults, should.HaveLength(testCount))
 
 			gotArtifacts := make([]map[string]*sinkpb.Artifact, 0, testCount)
@@ -299,7 +299,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(testResultDirPathFile)
 			results := &CrosTestResult{testhausBaseURL: testhausBaseURL}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Update the test case result dir to an invalid path
 			for _, tr := range results.TestResult.TestRuns {
@@ -307,7 +307,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 			}
 
 			gotTestResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, gotTestResults, should.HaveLength(2))
 			for _, tr := range gotTestResults {
 				assert.Loosely(t, tr.GetArtifacts(), should.BeEmpty)
@@ -318,9 +318,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(skippedTestResultFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -355,7 +355,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 
 			for i, tr := range expected {
 				err := PopulateProperties(tr, results.TestResult.TestRuns[i])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 
 			assert.Loosely(t, testResults, should.HaveLength(2))
@@ -368,9 +368,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(warnTestResultFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -388,7 +388,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 
 			for i, tr := range expected {
 				err := PopulateProperties(tr, results.TestResult.TestRuns[i])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 
 			assert.Loosely(t, testResults, should.Match(expected))
@@ -400,9 +400,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(failedTestResultFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -439,7 +439,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 
 			for i, tr := range expected {
 				err := PopulateProperties(tr, results.TestResult.TestRuns[i])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 
 			assert.Loosely(t, testResults, should.Match(expected))
@@ -452,9 +452,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(fullTestResultFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -570,7 +570,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 				},
 			}
 			err = PopulateProperties(expected[0], results.TestResult.TestRuns[0])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, testResults, should.HaveLength(1))
 			assert.Loosely(t, testResults, should.Match(expected))
@@ -581,9 +581,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(multiDUTTestResultFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -619,7 +619,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 			}
 
 			err = PopulateProperties(expected[0], results.TestResult.TestRuns[0])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, testResults, should.HaveLength(1))
 			assert.Loosely(t, testResults, should.Match(expected))
@@ -635,7 +635,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(missingTestIdFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = results.ToProtos(ctx)
 			assert.Loosely(t, err, should.ErrLike("testId is unspecified due to the missing id in test case"))
 		})
@@ -644,9 +644,9 @@ func TestCrosTestResultConversions(t *testing.T) {
 			testResultsJSON := ReadJSONFileToString(warnTestResultWithLongReasonFile)
 			results := &CrosTestResult{}
 			err := results.ConvertFromJSON(ctx, strings.NewReader(testResultsJSON))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -664,7 +664,7 @@ func TestCrosTestResultConversions(t *testing.T) {
 
 			for i, tr := range expected {
 				err := PopulateProperties(tr, results.TestResult.TestRuns[i])
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 
 			assert.Loosely(t, testResults, should.Match(expected))
@@ -828,7 +828,7 @@ func TestPopulateProperties(t *testing.T) {
 
 			err := PopulateProperties(tc.input, testRun)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, tc.input, should.Match(wantTestResult))
 		})
 	}

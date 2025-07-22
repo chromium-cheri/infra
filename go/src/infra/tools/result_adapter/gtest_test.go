@@ -117,7 +117,7 @@ func TestGTestConversions(t *testing.T) {
 
 		results := &GTestResults{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, results.AllTests, should.Resemble([]string{"FooTest.TestDoBar", "FooTest.TestDoBaz"}))
 		assert.Loosely(t, results.DisabledTests, should.Resemble([]string{"FooTest.TestDoBarDisabled"}))
 		assert.Loosely(t, results.GlobalTags, should.Resemble([]string{"CPU_64_BITS", "MODE_RELEASE", "OS_WIN"}))
@@ -199,7 +199,7 @@ func TestGTestConversions(t *testing.T) {
 
 		results := &GTestResults{}
 		err := results.ConvertFromJSON(strings.NewReader(str))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(results.AllTests), should.BeZero)
 	})
 
@@ -213,7 +213,7 @@ func TestGTestConversions(t *testing.T) {
 				CaseNameComponents: []string{"MyTest"},
 			}
 			tr, err := r.convertTestResult(ctx, buf, "testId", "TestName", testIDStructured, result)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			return tr
 		}
 		t.Run("EXCESSIVE_OUTPUT", func(t *ftt.Test) {
@@ -303,7 +303,7 @@ func TestGTestConversions(t *testing.T) {
 					},
 				}
 				tr, err := results.convertTestResult(ctx, &buf, "testId", "TestName", testIDStructured, &GTestRunResult{Status: "SUCCESS"})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, tr.TestMetadata, should.Resemble(&pb.TestMetadata{
 					Name: "TestName",
 					Location: &pb.TestLocation{
@@ -323,7 +323,7 @@ func TestGTestConversions(t *testing.T) {
 					},
 				}
 				tr, err := results.convertTestResult(ctx, &buf, "testId", "TestName", testIDStructured, &GTestRunResult{Status: "SUCCESS"})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, tr.TestMetadata.Location, should.Resemble(&pb.TestLocation{
 					Repo:     chromiumSrcRepo,
 					FileName: "//TestFile",
@@ -819,7 +819,7 @@ Backtrace:
 		t.Run(`type parametrized`, func(t *ftt.Test) {
 			t.Run(`with instantiation`, func(t *ftt.Test) {
 				baseID, structuredID, err := extractGTestParameters("MyInstantiation/FooTest/1.DoesBar")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/MyInstantiation.1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
 					FineName:           "FooTest",
@@ -829,7 +829,7 @@ Backtrace:
 
 			t.Run(`without instantiation`, func(t *ftt.Test) {
 				baseID, structuredID, err := extractGTestParameters("FooTest/1.DoesBar")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
 					FineName:           "FooTest",
@@ -841,7 +841,7 @@ Backtrace:
 		t.Run(`value parametrized`, func(t *ftt.Test) {
 			t.Run(`with instantiation`, func(t *ftt.Test) {
 				baseID, structuredID, err := extractGTestParameters("MyInstantiation/FooTest.DoesBar/1")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/MyInstantiation.1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
 					FineName:           "FooTest",
@@ -851,7 +851,7 @@ Backtrace:
 
 			t.Run(`without instantiation`, func(t *ftt.Test) {
 				baseID, structuredID, err := extractGTestParameters("FooTest.DoesBar/1")
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar/1"))
 				assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
 					FineName:           "FooTest",
@@ -862,7 +862,7 @@ Backtrace:
 
 		t.Run(`not parametrized`, func(t *ftt.Test) {
 			baseID, structuredID, err := extractGTestParameters("FooTest.DoesBar")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar"))
 			assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
 				FineName:           "FooTest",
@@ -872,7 +872,7 @@ Backtrace:
 
 		t.Run(`with magic prefixes`, func(t *ftt.Test) {
 			baseID, structuredID, err := extractGTestParameters("FooTest.PRE_PRE_MANUAL_DoesBar")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, baseID, should.Equal("FooTest.DoesBar"))
 			assert.Loosely(t, structuredID, should.Match(&sinkpb.TestIdentifier{
 				FineName:           "FooTest",
@@ -951,7 +951,7 @@ Backtrace:
 			}
 
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				// Disabled tests.
@@ -1161,7 +1161,7 @@ Backtrace:
 			}
 
 			testResults, err := results.ToProtos(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{

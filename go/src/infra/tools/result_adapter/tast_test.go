@@ -70,7 +70,7 @@ func TestTastConversions(t *testing.T) {
 				"searchFlags": `[{"key":"testKey", "value":"testValue"}]`,
 			})
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.Cases[0], should.Match(TastCase{
 				Name:         "lacros.Basic",
 				Contacts:     []string{"user1@google.com", "user2@google.com"},
@@ -88,7 +88,7 @@ func TestTastConversions(t *testing.T) {
 				"errors": `[{ "time": "2021-07-26T18:54:38.153491776Z", "file": "dummy.go", "reason": "Failed due to dummy error", "stack": "Dummy Failure" }]`,
 			})
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.Cases[0].Errors[0], should.Match(TastError{
 				parseTime("2021-07-26T18:54:38.153491776Z"),
 				"Failed due to dummy error",
@@ -153,9 +153,9 @@ func TestTastConversions(t *testing.T) {
 			expectedResult.Tags = slices.Insert(expectedResult.Tags, 1, pbutil.StringPair("testKey", "testValue"))
 
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "", mockCollect, testhausBaseUrl)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got[0], should.Match(expectedResult))
 		})
 		t.Run(`Test name with parameter`, func(t *ftt.Test) {
@@ -171,9 +171,9 @@ func TestTastConversions(t *testing.T) {
 			expectedResult.TestIdStructured.CaseNameComponents = []string{"Migrate", "some_parameter"}
 
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "", mockCollect, testhausBaseUrl)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got[0], should.Match(expectedResult))
 		})
 		t.Run(`With metadata`, func(t *ftt.Test) {
@@ -185,9 +185,9 @@ func TestTastConversions(t *testing.T) {
 				"name":   "lacros.Migrate",
 				"outDir": "/usr/local/autotest/results/lxc_job_folder/tast/results/tests/lacros.Migrate",
 			})))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "./test_data/tast/test_metadata.json", mockCollect, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := []*sinkpb.TestResult{
 				{
@@ -291,9 +291,9 @@ func TestTastConversions(t *testing.T) {
 				BaseDir: "/usr/local/autotest/results/swarming-55970dfb3e7ef210/1/autoserv_test",
 			}
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "", mockCollect, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got[0], should.Match(&sinkpb.TestResult{
 				TestId: "tast.lacros.Basic",
 				TestIdStructured: &sinkpb.TestIdentifier{
@@ -345,9 +345,9 @@ func TestTastConversions(t *testing.T) {
 				BaseDir: "/usr/local/autotest/results/swarming-55970dfb3e7ef210/1/autoserv_test",
 			}
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "", mockCollect, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got[0], should.Match(&sinkpb.TestResult{
 				TestId: "tast.lacros.Basic",
 				TestIdStructured: &sinkpb.TestIdentifier{
@@ -404,9 +404,9 @@ func TestTastConversions(t *testing.T) {
 				BaseDir: "/usr/local/autotest/results/swarming-55970dfb3e7ef210/1/autoserv_test",
 			}
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "", mockCollect, "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got[0].Duration, should.Match(&duration.Duration{Seconds: 1}))
 			assert.Loosely(t, got[0], should.Match(&sinkpb.TestResult{
 				TestId: "tast.lacros.Basic",
@@ -470,11 +470,11 @@ func TestTastConversions(t *testing.T) {
 			}
 
 			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			got, err := r.ToProtos(ctx, "", mockCollect, "")
 
 			// Only 3 errors are stored while 1 error is truncated.
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got[0].FailureReason, should.Match(&pb.FailureReason{
 				PrimaryErrorMessage: maxErrorMessage,
 				Errors: []*pb.FailureReason_Error{
