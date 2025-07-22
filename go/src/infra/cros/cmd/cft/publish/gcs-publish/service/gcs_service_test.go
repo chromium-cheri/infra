@@ -160,7 +160,7 @@ func TestArchiveXTSResultsWithALResult(t *testing.T) {
 
 		err := gs.ArchiveXTSResults(ctx)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		gomock.InOrder(wantMockCalls...)
 	})
 }
