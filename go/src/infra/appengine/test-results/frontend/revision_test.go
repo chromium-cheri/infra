@@ -78,7 +78,7 @@ func TestRevisionHandler(t *testing.T) {
 
 		t.Run("with existing position", func(t *ftt.Test) {
 			hash, err := client.commitHash("1300")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, hash, should.Equal("0dfc81bbe403cd98f4cd2d58e7817cdc8a881a5f"))
 		})
 
@@ -111,7 +111,7 @@ func TestRevisionHandler(t *testing.T) {
 		t.Run("with valid range", func(t *ftt.Test) {
 			resp, err := client.Get(
 				srv.URL + "/revision_range?start=1300&end=1350&n=1000")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer resp.Body.Close()
 
 			assert.Loosely(t, resp.StatusCode, should.Equal(http.StatusMovedPermanently))
@@ -123,7 +123,7 @@ func TestRevisionHandler(t *testing.T) {
 
 		t.Run("with invalid range", func(t *ftt.Test) {
 			resp, err := client.Get(srv.URL + "/revision_range?start=0&end=100")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			defer resp.Body.Close()
 			assert.Loosely(t, resp.StatusCode, should.Equal(http.StatusInternalServerError))
 		})
