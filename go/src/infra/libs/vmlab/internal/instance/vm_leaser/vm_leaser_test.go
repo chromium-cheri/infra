@@ -50,7 +50,7 @@ func TestCreate(t *testing.T) {
 	ftt.Run("Test Create", t, func(t *ftt.Test) {
 		t.Run("Create - error: empty request", func(t *ftt.Test) {
 			vmLeaser, err := New()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ins, err := vmLeaser.Create(context.Background(), &vmlabpb.CreateVmInstanceRequest{})
 			assert.Loosely(t, ins, should.BeNil)
@@ -84,7 +84,7 @@ func TestLeaseVM(t *testing.T) {
 			}
 
 			d, err := time.ParseDuration("60s")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vmLeaser := &vmLeaserInstanceApi{}
 			cfg := vmlabpb.Config{
@@ -113,7 +113,7 @@ func TestLeaseVM(t *testing.T) {
 				},
 				Config: &cfg,
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("leaseVM - error: failed to lease VM", func(t *ftt.Test) {
 			client := &mockVMLeaserClient{
@@ -123,7 +123,7 @@ func TestLeaseVM(t *testing.T) {
 			}
 
 			d, err := time.ParseDuration("60s")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vmLeaser := &vmLeaserInstanceApi{}
 			cfg := vmlabpb.Config{
@@ -158,7 +158,7 @@ func TestDelete(t *testing.T) {
 	ftt.Run("Test Delete", t, func(t *ftt.Test) {
 		t.Run("Delete - error when deleting; no backend", func(t *ftt.Test) {
 			vmLeaser, err := New()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = vmLeaser.Delete(ctx, &vmlabpb.VmInstance{})
 			assert.Loosely(t, err, should.NotBeNil)
@@ -166,7 +166,7 @@ func TestDelete(t *testing.T) {
 		})
 		t.Run("Delete - error when deleting; no instance name", func(t *ftt.Test) {
 			vmLeaser, err := New()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			cfg := vmlabpb.Config{
 				Backend: &vmlabpb.Config_VmLeaserBackend_{
@@ -187,7 +187,7 @@ func TestDelete(t *testing.T) {
 		})
 		t.Run("Delete - error when deleting; no gce project", func(t *ftt.Test) {
 			vmLeaser, err := New()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			cfg := vmlabpb.Config{
 				Backend: &vmlabpb.Config_VmLeaserBackend_{
@@ -217,7 +217,7 @@ func TestList(t *testing.T) {
 	ftt.Run("Test List", t, func(t *ftt.Test) {
 		t.Run("List - error when listing; no backend", func(t *ftt.Test) {
 			vmLeaser, err := New()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ins, err := vmLeaser.List(ctx, &vmlabpb.ListVmInstancesRequest{})
 			assert.Loosely(t, ins, should.BeNil)
@@ -226,7 +226,7 @@ func TestList(t *testing.T) {
 		})
 		t.Run("List - error when listing; no gce project", func(t *ftt.Test) {
 			vmLeaser, err := New()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			cfg := vmlabpb.Config{
 				Backend: &vmlabpb.Config_VmLeaserBackend_{
@@ -318,7 +318,7 @@ func TestListLeases(t *testing.T) {
 					GceRegion: "test-region",
 				},
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("listLeases - no results", func(t *ftt.Test) {
 			cfg := vmlabpb.Config{
@@ -346,7 +346,7 @@ func TestListLeases(t *testing.T) {
 				Config: &cfg,
 			})
 			assert.Loosely(t, ins, should.Match([]*vmlabpb.VmInstance{}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("listLeases - error when listing", func(t *ftt.Test) {
 			cfg := vmlabpb.Config{
