@@ -257,7 +257,7 @@ func (tc *testCase) run(t *testing.T, env environ.Env) {
 
 	ftt.Run(fmt.Sprintf(`Testing %q`, tc), t, func(t *ftt.Test) {
 		td, err := os.MkdirTemp(t.TempDir(), "vpython")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer func() {
 			if err := filesystem.RemoveAll(td); err != nil {
 				t.Logf("Failed to remove test dir %q: %s", td, err)
@@ -291,7 +291,7 @@ func (tc *testCase) runCommon(c context.Context, t testing.TB, td string, env en
 	if rc, ok := exitcode.Get(err); ok {
 		assert.Loosely(t, rc, should.Equal(exitCode))
 	} else {
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	}
 	assert.Loosely(t, tdc.CheckOutput(t), should.BeTrue)
 }

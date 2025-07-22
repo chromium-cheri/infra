@@ -62,7 +62,7 @@ func TestParseVersion(t *testing.T) {
 		for _, tc := range successes {
 			t.Run(fmt.Sprintf(`Success: %q`, tc.input), func(t *ftt.Test) {
 				v, err := ParseVersion(tc.input)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, v, should.Resemble(tc.v))
 			})
 		}

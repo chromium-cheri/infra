@@ -165,7 +165,7 @@ func TestSystemProbe(t *testing.T) {
 			setPATH(selfDir, selfDir, fooDir, wrapperDir, otherDir, nonexistDir)
 
 			git, err := probe.Locate(c, "", env)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 			assert.Loosely(t, wrapperChecks, should.Equal(1))
 		})
@@ -175,7 +175,7 @@ func TestSystemProbe(t *testing.T) {
 
 			t.Run(`Will identify Git`, func(t *ftt.Test) {
 				git, err := probe.Locate(c, "", env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 				assert.Loosely(t, wrapperChecks, should.Equal(1))
 			})
@@ -186,7 +186,7 @@ func TestSystemProbe(t *testing.T) {
 				}
 
 				git, err := probe.Locate(c, "", env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(overrideGit))
 				assert.Loosely(t, wrapperChecks, should.Equal(1))
 			})
@@ -197,7 +197,7 @@ func TestSystemProbe(t *testing.T) {
 
 			probe.Self = nonexistGit
 			git, err := probe.Locate(c, "", env)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 			assert.Loosely(t, wrapperChecks, should.Equal(2))
 		})
@@ -209,28 +209,28 @@ func TestSystemProbe(t *testing.T) {
 
 			t.Run(`Will prefer the cached value.`, func(t *ftt.Test) {
 				git, err := probe.Locate(c, fooGit, env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 				assert.Loosely(t, wrapperChecks, should.BeZero)
 			})
 
 			t.Run(`Will ignore the cached value if it is self.`, func(t *ftt.Test) {
 				git, err := probe.Locate(c, selfGit, env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 				assert.Loosely(t, wrapperChecks, should.Equal(2))
 			})
 
 			t.Run(`Will ignore the cached value if it does not exist.`, func(t *ftt.Test) {
 				git, err := probe.Locate(c, nonexistGit, env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 				assert.Loosely(t, wrapperChecks, should.Equal(2))
 			})
 
 			t.Run(`Will skip the wrapper and identify the system Git.`, func(t *ftt.Test) {
 				git, err := probe.Locate(c, "", env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 				assert.Loosely(t, wrapperChecks, should.Equal(2))
 			})
@@ -240,7 +240,7 @@ func TestSystemProbe(t *testing.T) {
 			setPATH(wrapperDir, brokenDir, selfDir, otherDir, fooDir, nonexistDir)
 
 			git, err := probe.Locate(c, "", env)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 			assert.Loosely(t, wrapperChecks, should.Equal(3))
 		})
@@ -261,7 +261,7 @@ func TestSystemProbe(t *testing.T) {
 
 				setPATH(selfDir, otherDir, fooDir, wrapperDir)
 				git, err := probe.Locate(c, "", env)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, git, convey.Adapt(shouldBeSameFileAs)(fooGit))
 				assert.Loosely(t, wrapperChecks, should.Equal(1))
 			})

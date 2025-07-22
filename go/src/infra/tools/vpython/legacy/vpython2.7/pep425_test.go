@@ -272,7 +272,7 @@ func TestPEP425TagSelector(t *testing.T) {
 				tag := pep425TagSelector(tc.tags)
 
 				template, err := getPEP425CIPDTemplateForTag(tag)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, template, should.Resemble(tc.template))
 			})
 		}

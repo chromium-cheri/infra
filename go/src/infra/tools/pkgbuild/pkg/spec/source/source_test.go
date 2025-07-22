@@ -45,14 +45,14 @@ func TestSource(t *testing.T) {
 		assert.Loosely(t, s.GetInfo("somewhere"), should.BeNil) // not locked && not updated
 
 		err := s.UpdateInfo(ctx, []string{"somewhere", "elsewhere"}, NewResolver())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, s.GetInfo("somewhere"), should.Match(expected)) // updated
 		assert.Loosely(t, s.GetInfo("elsewhere"), should.BeNil)
 
 		assert.Loosely(t, LoadSource(dir, creates).GetInfo("somewhere"), should.BeNil) // load again without persisted
 
 		err = s.PersistInfo()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, LoadSource(dir, creates).GetInfo("somewhere"), should.Match(expected)) // locked
 	})
 }

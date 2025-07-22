@@ -95,9 +95,9 @@ func generateSpec(t *ftt.Test, dir, ver string) string {
 	spec := filepath.Join(dir, "test.vpython")
 	f, err := os.Create(spec)
 	defer f.Close()
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	_, err = fmt.Fprintf(f, `python_version: "%s"`, ver)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	return spec
 }
 
@@ -137,7 +137,7 @@ func TestPythonBasic(t *testing.T) {
 				t.Run("ok", func(t *ftt.Test) {
 					out, err := vpython(root, "-vpython-spec", spec, "-c", "print(123)").CombinedOutput()
 					assert.Loosely(t, strings.TrimSpace(string(out)), should.Equal("123"))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 
 				t.Run("exit code", func(t *ftt.Test) {
@@ -155,13 +155,13 @@ func TestPythonBasic(t *testing.T) {
 					cmd.Env = append(cmd.Env, "NoDefaultCurrentDirectoryInExePath=SOMETHING")
 					out, err := cmd.CombinedOutput()
 					assert.Loosely(t, strings.TrimSpace(string(out)), should.Equal("SOMETHING"))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 
 				t.Run("help", func(t *ftt.Test) {
 					out, err := vpython(root, "-vpython-spec", spec, "-help").CombinedOutput()
 					assert.Loosely(t, string(out), should.ContainSubstring("Usage of vpython:"))
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 				})
 			})
 		}

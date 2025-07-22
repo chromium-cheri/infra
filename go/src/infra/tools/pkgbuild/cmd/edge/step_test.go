@@ -37,7 +37,7 @@ func TestRootStep(t *testing.T) {
 				executed = true
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, executed, should.BeTrue)
 
 			s.End()
@@ -60,7 +60,7 @@ func TestRootStep(t *testing.T) {
 			err = s.RunSubstep(ctx, func(ctx context.Context, root *build.Step) error {
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			assert.Loosely(t, fmt.Sprintf("%s", s.Err()), should.ContainSubstring("failed1"))
 			assert.Loosely(t, fmt.Sprintf("%s", s.Err()), should.ContainSubstring("failed2"))
@@ -136,7 +136,7 @@ func TestRootSteps(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.ID(), should.Equal("first-xxxx"))
 
 			assert.Loosely(t, s.GetRoot("first-xxxx").ID(), should.Equal("first-xxxx"))
@@ -147,7 +147,7 @@ func TestRootSteps(t *testing.T) {
 			r, err = s.UpdateRoot(ctx, actions.Package{
 				Action: &core.Action{Name: "third"}, ActionID: "third-xxxx",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.ID(), should.Equal("third-xxxx"))
 		})
 
@@ -162,7 +162,7 @@ func TestRootSteps(t *testing.T) {
 					}, ActionID: "third-xxxx"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.ID(), should.Equal("first-1-xxxx"))
 
 			r, err = s.UpdateRoot(ctx, actions.Package{
@@ -174,7 +174,7 @@ func TestRootSteps(t *testing.T) {
 					}, ActionID: "third-xxxx"},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, r.ID(), should.Equal("first-2-xxxx"))
 
 			assert.Loosely(t, s.GetRoot("second-xxxx").ID(), should.Equal("first-1-xxxx"))
@@ -213,14 +213,14 @@ func TestStepUtilities(t *testing.T) {
 
 		t.Run("runStepCommand", func(t *ftt.Test) {
 			self, err := os.Executable()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("without iostream", func(t *ftt.Test) {
 				err := runStepCommand(ctx, &exec.Cmd{
 					Path: self,
 					Args: []string{self, "-help"},
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 			t.Run("with iostream", func(t *ftt.Test) {
 				b := bytes.NewBuffer(nil)
@@ -230,7 +230,7 @@ func TestStepUtilities(t *testing.T) {
 					Stdout: b,
 					Stderr: b,
 				})
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, b.String(), should.ContainSubstring("test"))
 			})
 		})
