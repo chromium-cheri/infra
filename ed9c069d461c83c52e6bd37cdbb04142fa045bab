@@ -16,6 +16,24 @@
       "message": "This looks fine to me but removing myself as a reviewer since I was only granted access to the build/packages OWNERS list for TSE projects.",
       "revId": "ed9c069d461c83c52e6bd37cdbb04142fa045bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "688eaaef_9953889c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-07-22T16:21:37Z",
+      "side": 1,
+      "message": "thx for updating reviewers",
+      "parentUuid": "796b8866_9555eb81",
+      "revId": "ed9c069d461c83c52e6bd37cdbb04142fa045bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
