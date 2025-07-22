@@ -20,7 +20,7 @@ func TestConvert(t *testing.T) {
 	t.Parallel()
 
 	device, err := ConvertChromeOS(fakeChromeOSDataForConvert)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, device, should.NotBeNil)
 	assert.Loosely(t, len(device.GetDeviceLabels()), should.Equal(14))
 	for _, l := range device.GetDeviceLabels() {

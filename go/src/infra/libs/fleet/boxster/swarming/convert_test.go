@@ -226,14 +226,14 @@ func TestGetLabelValues(t *testing.T) {
 
 		t.Run("get label values with a field path - single value", func(t *ftt.Test) {
 			got, err := GetLabelValues("$.hw_design.id.value", &fc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"Test"}))
 		})
 
 		t.Run("get label values with a field path - multiple values", func(t *ftt.Test) {
 			got, err := GetLabelValues("$.hw_design.configs[:].hardware_features.camera.devices[:].ids[:]", &fc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{
 				"test-camera-id-1",
@@ -275,7 +275,7 @@ func TestGetLabelNames(t *testing.T) {
 		t.Run("get label names from a normal DutAttribute", func(t *ftt.Test) {
 			da := parseDutAttribute(t, daText)
 			got, err := GetLabelNames(&da)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"attr-design", "attr-model", "label-model"}))
 		})
@@ -299,7 +299,7 @@ func TestParseLabelValuesToArray(t *testing.T) {
 			labelVals = append(labelVals, "label-1", "label-2")
 
 			got, err := ParseLabelValuesToArray(labelVals)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"label-1", "label-2"}))
 		})
@@ -331,7 +331,7 @@ func TestParseLabelValuesToArray(t *testing.T) {
 			var labelVals any = true
 
 			got, err := ParseLabelValuesToArray(labelVals)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"true"}))
 		})
@@ -340,7 +340,7 @@ func TestParseLabelValuesToArray(t *testing.T) {
 			var labelVals any = 1238764.987
 
 			got, err := ParseLabelValuesToArray(labelVals)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"1238764.987"}))
 		})
@@ -364,7 +364,7 @@ func TestGetFlatConfigLabelValuesStr(t *testing.T) {
 	ftt.Run("GetLabelValues", t, func(t *ftt.Test) {
 		t.Run("convert label with existing correct field path - single value", func(t *ftt.Test) {
 			got, err := GetLabelValues("$.hw_design.id.value", &fc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.NotBeNil)
 			assert.Loosely(t, got, should.Match([]string{"Test"}))
 		})
@@ -403,7 +403,7 @@ func TestGetProtoExistence(t *testing.T) {
 
 		t.Run("get proto existence with a field path - single value", func(t *ftt.Test) {
 			got, err := GetProtoExistence("hw_design.id.value", &fc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.BeTrue)
 		})
 
@@ -411,7 +411,7 @@ func TestGetProtoExistence(t *testing.T) {
 			// $.hw_components[?(@.soc) != null] specifies all objects inside
 			// hw_components that contains the field "soc". This exists in the cfg.
 			got, err := GetProtoExistence("$.hw_components[?(@.soc != null)]", &fc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.BeTrue)
 		})
 
@@ -420,7 +420,7 @@ func TestGetProtoExistence(t *testing.T) {
 			// hw_components that contains the field "society". This does not exist
 			// and should evaluate to an empty slice.
 			got, err := GetProtoExistence("$.hw_components[?(@.society != null)]", &fc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, got, should.BeFalse)
 		})
 

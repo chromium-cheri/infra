@@ -27,7 +27,7 @@ func TestValidate_ScheduleTaskRequest(t *testing.T) {
 				},
 			}
 			err := req.Validate()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - nil BB request", func(t *ftt.Test) {
 			req := &ScheduleTaskRequest{
@@ -72,7 +72,7 @@ func TestValidate_CancelTasksRequest(t *testing.T) {
 				TaskIds: []int64{1, 2},
 			}
 			err := req.Validate()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - nil task IDs", func(t *ftt.Test) {
 			req := &CancelTasksRequest{}
