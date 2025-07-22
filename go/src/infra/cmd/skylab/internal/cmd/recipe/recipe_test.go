@@ -83,7 +83,7 @@ func TestRequest(t *testing.T) {
 		},
 	}
 	assert.That(t, got, should.Match(want))
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 }
 
 func TestDummyAutotestArg(t *testing.T) {
