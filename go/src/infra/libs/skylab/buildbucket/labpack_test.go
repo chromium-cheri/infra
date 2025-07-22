@@ -99,7 +99,7 @@ func TestScheduleTask(t *testing.T) {
 			_, bbid, err := ScheduleTask(ctx, &FakeClient{startID: 3}, CIPDProd, &Params{
 				BuilderName: "audit-rpm",
 			}, "fake service")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bbid, should.Equal(3))
 		})
 	})
@@ -112,7 +112,7 @@ func TestCreateTask(t *testing.T) {
 		ctx := context.Background()
 		hc := &http.Client{}
 		bc, err := NewClient(ctx, hc, prpc.DefaultOptions())
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		sc := &FakeSchedulingAPI{
 			shouldUseDM: true,
 		}
@@ -120,7 +120,7 @@ func TestCreateTask(t *testing.T) {
 			url, bbid, err := CreateTask(ctx, bc, sc, CIPDProd, &Params{
 				BuilderName: "audit-rpm",
 			}, "fake service")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, url, should.Equal("test-url-from-scheduke"))
 			// No BBID returned since Scheduke doesn't generate them immediately.
 			assert.Loosely(t, bbid, should.BeZero)

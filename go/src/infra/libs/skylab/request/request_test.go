@@ -43,7 +43,7 @@ func TestBuilderID(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(&id)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have a builder ID.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Builder, should.Match(&id))
@@ -67,7 +67,7 @@ func TestDimensionsBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have correct dimensions.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Dimensions, should.HaveLength(5))
@@ -138,7 +138,7 @@ func TestPropertiesBB(t *testing.T) {
 		}
 		t.Run("when a BB request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("it should contain the test runner request.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Properties, should.NotBeNil)
@@ -148,11 +148,11 @@ func TestPropertiesBB(t *testing.T) {
 
 				m := jsonpb.Marshaler{}
 				s, err := m.MarshalToString(reqStruct)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				var got skylab_test_runner.Request
 				err = jsonpb.UnmarshalString(s, &got)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, &got, should.Match(&want))
 			})
@@ -225,7 +225,7 @@ func TestCFTPropertiesBB(t *testing.T) {
 		}
 		t.Run("when a BB request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("it should contain the cft test runner request.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Properties, should.NotBeNil)
@@ -235,11 +235,11 @@ func TestCFTPropertiesBB(t *testing.T) {
 
 				m := jsonpb.Marshaler{}
 				s, err := m.MarshalToString(cftReqStruct)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				var got skylab_test_runner.CFTTestRequest
 				err = jsonpb.UnmarshalString(s, &got)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, &got, should.Match(&want))
 			})
@@ -255,7 +255,7 @@ func TestExperimentsBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have correct experiments.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Experiments, should.HaveLength(2))
@@ -277,7 +277,7 @@ func TestTagsBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have correct tags.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Tags, should.HaveLength(2))
@@ -314,7 +314,7 @@ func TestGerritChangesBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have the correct Gerrit Changes", func(t *ftt.Test) {
 				assert.Loosely(t, req.GerritChanges, should.HaveLength(1))
@@ -352,7 +352,7 @@ func TestPriorityBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have correct priority.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Priority, should.Equal(42))
@@ -369,7 +369,7 @@ func TestStatusTopicBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have the Pubsub topic assigned.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Notify, should.NotBeNil)
@@ -386,7 +386,7 @@ func TestNoStatusTopicBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have no notify field.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Notify, should.BeNil)
@@ -406,7 +406,7 @@ func TestResultsConfigBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have correct results_upload_config.", func(t *ftt.Test) {
 				assert.Loosely(t, req.Properties, should.NotBeNil)
@@ -416,11 +416,11 @@ func TestResultsConfigBB(t *testing.T) {
 
 				m := jsonpb.Marshaler{}
 				s, err := m.MarshalToString(resultsCfg)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				var got test_platform.Request_Params_ResultsUploadConfig
 				err = jsonpb.UnmarshalString(s, &got)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				assert.Loosely(t, &got, should.Match(&want))
 			})
@@ -433,7 +433,7 @@ func TestResultsConfigBB(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.NewBBRequest(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should not have a results_upload_config", func(t *ftt.Test) {
 				assert.Loosely(t, req.Properties, should.NotBeNil)
@@ -455,7 +455,7 @@ func TestProvisionableDimensions(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.SwarmingNewTaskRequest()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have correct slice structure.", func(t *ftt.Test) {
 				assert.Loosely(t, req.TaskSlices, should.HaveLength(2))
@@ -497,7 +497,7 @@ func TestStatusTopicSwarming(t *testing.T) {
 		}
 		t.Run("when a request is formed", func(t *ftt.Test) {
 			req, err := args.SwarmingNewTaskRequest()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			t.Run("then request should have the Pubsub topic assigned.", func(t *ftt.Test) {
 				assert.Loosely(t, req.PubsubTopic, should.Equal("a topic name"))
@@ -514,7 +514,7 @@ func TestSliceExpiration(t *testing.T) {
 		}
 		req, err := args.SwarmingNewTaskRequest()
 		assert.Loosely(t, req, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("request should have a single slice with provided timeout.", func(t *ftt.Test) {
 			assert.Loosely(t, req.TaskSlices, should.HaveLength(1))
 			assert.Loosely(t, req.TaskSlices[0].ExpirationSecs, should.Equal(60*11))
@@ -527,7 +527,7 @@ func TestSliceExpiration(t *testing.T) {
 		}
 		req, err := args.SwarmingNewTaskRequest()
 		assert.Loosely(t, req, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("request should have 2 slices, with provided timeout on only the second.", func(t *ftt.Test) {
 			assert.Loosely(t, req.TaskSlices, should.HaveLength(2))
 			assert.Loosely(t, req.TaskSlices[0].ExpirationSecs, should.BeLessThan(60*5))

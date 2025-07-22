@@ -28,7 +28,7 @@ func TestRequest(t *testing.T) {
 		}
 		t.Run("a new request has correct properties", func(t *ftt.Test) {
 			req, err := dynamicsuite.NewRequest(args)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			assert.Loosely(t, req.TaskSlices, should.HaveLength(1))
 			expected := []string{
@@ -61,7 +61,7 @@ func TestLegacyRequest(t *testing.T) {
 		}
 		t.Run("a new request has correct properties", func(t *ftt.Test) {
 			req, err := dynamicsuite.NewRequest(args)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req, should.NotBeNil)
 			assert.Loosely(t, req.TaskSlices, should.HaveLength(1))
 			expected := []string{

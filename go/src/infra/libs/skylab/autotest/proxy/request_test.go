@@ -31,7 +31,7 @@ func TestRunSuite(t *testing.T) {
 			Timeout:         2 * time.Hour,
 		}
 		req, err := proxy.NewRunSuite(args)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, req, should.NotBeNil)
 		assert.Loosely(t, req.TaskSlices, should.HaveLength(1))
 		t.Run("the correct commandline args and slice properties are present.", func(t *ftt.Test) {
