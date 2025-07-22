@@ -28,14 +28,14 @@ func TestWhereClause(t *testing.T) {
 
 		t.Run("Empty filter", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithWhereClause("", nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.parameters.values, should.HaveLength(0))
 			assert.Loosely(t, q.whereClause, should.Equal(""))
 		})
 		t.Run("Simple filter", func(t *ftt.Test) {
 			t.Run("equals operator", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("dut_state = available", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "dut_state", Value: "available"},
 				}))
@@ -43,7 +43,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("not equals operator", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("dut_state != available", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "dut_state", Value: "available"},
 				}))
@@ -51,7 +51,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("greater than operator", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("test_date > 2020-01-01", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "test_date", Value: "2020-01-01"},
 				}))
@@ -59,7 +59,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("lesser than operator", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("test_date < 2020-01-01", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "test_date", Value: "2020-01-01"},
 				}))
@@ -67,7 +67,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("greater or equal operator", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("test_date >= 2020-01-01", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "test_date", Value: "2020-01-01"},
 				}))
@@ -75,7 +75,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("lesser or equal operator", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("test_date <= 2020-01-01", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "test_date", Value: "2020-01-01"},
 				}))
@@ -83,7 +83,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("composite to equals", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("dut_state=(something)", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "dut_state", Value: "something"},
 				}))
@@ -103,7 +103,7 @@ func TestWhereClause(t *testing.T) {
 			})
 			t.Run("json array has filter", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("labels.labels-os_type=OS_TYPE_CROS", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "json_path_variable_0:labels", Value: "labels"},
 					{Name: "json_path_variable_1:labels", Value: "labels-os_type"},
@@ -118,7 +118,7 @@ func TestWhereClause(t *testing.T) {
 
 			t.Run("complex filter", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("labels.label-os_type = (OS_TYPE_CROS AND OS_TYPE_LABSTATION) dut_state = (DEVICE_STATE_LEASED AND DEVICE_STATE_AVAILABLE)", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "json_path_variable_0:labels", Value: "labels"},
 					{Name: "json_path_variable_1:labels", Value: "label-os_type"},
@@ -143,7 +143,7 @@ func TestWhereClause(t *testing.T) {
 
 			t.Run("filter with AND and OR", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).WithWhereClause("dut_state = (a AND b OR c)", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "dut_state", Value: "a"},
 					{Name: "dut_state", Value: "b"},
@@ -154,7 +154,7 @@ func TestWhereClause(t *testing.T) {
 
 			t.Run("has operator works in BigQuery", func(t *ftt.Test) {
 				q, err := NewQueryBuilder(table).SetSqlLangType(BigQueryLangType).WithWhereClause("dut_name:chromeos", nil)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, q.parameters.values, should.Match([]QueryParameter{
 					{Name: "dut_name", Value: "chromeos"},
 				}))

@@ -198,7 +198,7 @@ func TestDeleteInstance(t *testing.T) {
 				GceRegion:  "test-region",
 			}
 			err := DeleteInstance(ctx, client, releaseReq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -245,7 +245,7 @@ func TestGetInstance(t *testing.T) {
 					},
 				},
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("GetInstance - error: failed get", func(t *ftt.Test) {
 			client := &mockComputeInstancesClient{
@@ -378,17 +378,17 @@ func TestComputeExpirationTime(t *testing.T) {
 		t.Run("Compute expiration time - no lease duration passed", func(t *ftt.Test) {
 			defaultExpTime := time.Now().Unix() + (600 * 60)
 			res, err := computeExpirationTime(ctx, nil, "dev")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.BeBetweenOrEqual(defaultExpTime, defaultExpTime+1))
 		})
 		t.Run("Compute expiration time - lease duration passed", func(t *ftt.Test) {
 			leaseDuration, err := time.ParseDuration("20m")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expTime := time.Now().Add(leaseDuration).Unix()
 			logging.Errorf(ctx, "%s", durationpb.New(leaseDuration))
 			res, err := computeExpirationTime(ctx, durationpb.New(leaseDuration), "dev")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.BeBetweenOrEqual(expTime, expTime+1))
 		})
 	})
@@ -415,7 +415,7 @@ func TestGetInstanceNetworkInterfaces(t *testing.T) {
 					Subnetwork: proto.String("test-subnet"),
 				},
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("getInstanceNetworkInterfaces - error: no network", func(t *ftt.Test) {
 			hostReqs := &api.VMRequirements{}
@@ -438,7 +438,7 @@ func TestGetInstanceNetworkInterfaces(t *testing.T) {
 					Network: proto.String("test-network"),
 				},
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -487,7 +487,7 @@ func TestPoll(t *testing.T) {
 			err := poll(ctx, f, 100*time.Millisecond)
 			actual := count
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actual, should.Equal(expected))
 		})
 	})
