@@ -16,6 +16,24 @@
       "message": "need to be exported func?",
       "revId": "cc7e20ee94bf9a17aedfb34c7e32a3fc4ab06a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982a5b3a_e2e8071f",
+        "filename": "go/src/infra/build/gong/gn/resolve/value.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-22T06:51:36Z",
+      "side": 1,
+      "message": "Yes - will be used in areas that would belong in `build` package instead of `resolve` https://source.chromium.org/search?q\u003dVerifyTypeIs\u0026ss\u003dgn%2Fgn:src%2Fgn%2F\u0026start\u003d1",
+      "parentUuid": "39a0ac6a_495085d7",
+      "revId": "cc7e20ee94bf9a17aedfb34c7e32a3fc4ab06a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
