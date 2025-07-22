@@ -18,7 +18,7 @@ func TestPlistReading(t *testing.T) {
 	ftt.Run("getXcodeVersion works", t, func(t *ftt.Test) {
 		t.Run("for valid plist", func(t *ftt.Test) {
 			cfbv, xv, bv, err := getXcodeVersion("testdata/version.plist")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, cfbv, should.Equal("12345"))
 			assert.Loosely(t, xv, should.Equal("TESTXCODEVERSION"))
 			assert.Loosely(t, bv, should.Equal("TESTBUILDVERSION"))
@@ -40,7 +40,7 @@ func TestPlistReading(t *testing.T) {
 	ftt.Run("getXcodeLicenseInfo works", t, func(t *ftt.Test) {
 		t.Run("for valid plist", func(t *ftt.Test) {
 			lid, lt, err := getXcodeLicenseInfo("testdata/licenseInfoGood.plist")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lid, should.Equal("TESTID"))
 			assert.Loosely(t, lt, should.Equal("Beta"))
 		})
@@ -61,7 +61,7 @@ func TestPlistReading(t *testing.T) {
 	ftt.Run("getSimulatorVersionInfo works", t, func(t *ftt.Test) {
 		t.Run("for valid plist", func(t *ftt.Test) {
 			name, id, err := getSimulatorVersion("testdata/simulatorInfo.plist")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, name, should.Equal("iOS 14.4"))
 			assert.Loosely(t, id, should.Equal("ios-14-4"))
 		})

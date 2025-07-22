@@ -37,7 +37,7 @@ func TestMakePackages(t *testing.T) {
 		t.Run("makePackage works without include / exclude args", func(t *ftt.Test) {
 			makePackageArgs := baseMakePackageArgs
 			pkg, err := makePackage(makePackageArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pkg.Package, should.Equal("cipd/package/prefix/cipdPackage"))
 			assert.Loosely(t, pkg.Data, should.Resemble([]cipd.PackageChunkDef{
 				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
@@ -54,7 +54,7 @@ func TestMakePackages(t *testing.T) {
 			makePackageArgs := baseMakePackageArgs
 			makePackageArgs.includePrefixes = includes
 			pkg, err := makePackage(makePackageArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pkg.Package, should.Equal("cipd/package/prefix/cipdPackage"))
 			assert.Loosely(t, pkg.Data, should.Resemble([]cipd.PackageChunkDef{
 				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
@@ -69,7 +69,7 @@ func TestMakePackages(t *testing.T) {
 			makePackageArgs := baseMakePackageArgs
 			makePackageArgs.excludePrefixes = excludes
 			pkg, err := makePackage(makePackageArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pkg.Package, should.Equal("cipd/package/prefix/cipdPackage"))
 			assert.Loosely(t, pkg.Data, should.Resemble([]cipd.PackageChunkDef{
 				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
@@ -84,7 +84,7 @@ func TestMakePackages(t *testing.T) {
 			makePackageArgs.includePrefixes = includes
 			makePackageArgs.excludePrefixes = excludes
 			pkg, err := makePackage(makePackageArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pkg.Package, should.Equal("cipd/package/prefix/cipdPackage"))
 			assert.Loosely(t, pkg.Data, should.Resemble([]cipd.PackageChunkDef{
 				{VersionFile: ".xcode_versions/cipdPackage.cipd_version"},
@@ -97,7 +97,7 @@ func TestMakePackages(t *testing.T) {
 	ftt.Run("makeXcodePackages works", t, func(t *ftt.Test) {
 		t.Run("for a valid directory", func(t *ftt.Test) {
 			packages, err := makeXcodePackages("testdata/WalkDir", "test/prefix", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packages["mac"].Package, should.Equal("test/prefix/mac"))
 			assert.Loosely(t, packages["ios"].Package, should.Equal("test/prefix/ios"))
 			assert.Loosely(t, packages["mac"].Data, should.Resemble([]cipd.PackageChunkDef{
@@ -117,7 +117,7 @@ func TestMakePackages(t *testing.T) {
 
 		t.Run("for a valid real Xcode directory", func(t *ftt.Test) {
 			packages, err := makeXcodePackages("testdata/Xcode-new.app", "test/prefix", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packages["mac"].Package, should.Equal("test/prefix/mac"))
 			assert.Loosely(t, packages["ios"].Package, should.Equal("test/prefix/ios"))
 			assert.Loosely(t, packages["mac"].Data, should.Resemble([]cipd.PackageChunkDef{
@@ -136,7 +136,7 @@ func TestMakePackages(t *testing.T) {
 
 		t.Run("for a valid real directory legacy iOS package", func(t *ftt.Test) {
 			packages, err := makeXcodePackages("testdata/Xcode-new.app", "test/prefix", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, packages["mac"].Package, should.Equal("test/prefix/mac"))
 			assert.Loosely(t, packages["ios"].Package, should.Equal("test/prefix/ios"))
 			assert.Loosely(t, packages["mac"].Data, should.Resemble([]cipd.PackageChunkDef{
@@ -174,10 +174,10 @@ func TestBuildCipdPackages(t *testing.T) {
 			assert.Loosely(t, strings.HasSuffix(name, ".yaml"), should.BeTrue)
 			name = name[:len(name)-len(".yaml")]
 			data, err := os.ReadFile(p.YamlPath)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			var pd cipd.PackageDef
 			err = yaml.Unmarshal(data, &pd)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, pd, should.Resemble(packages[name]))
 			assert.Loosely(t, pd.Package, should.Equal(p.Name))
 			return nil
@@ -185,7 +185,7 @@ func TestBuildCipdPackages(t *testing.T) {
 
 		t.Run("for valid package definitions", func(t *ftt.Test) {
 			err := buildCipdPackages(packages, buildFn)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -207,7 +207,7 @@ func TestPackageXcode(t *testing.T) {
 				legacyIOSPackage:   false,
 			}
 			err := packageXcode(ctx, packageXcodeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(2))
 
 			for i := range 2 {
@@ -233,7 +233,7 @@ func TestPackageXcode(t *testing.T) {
 				legacyIOSPackage:   false,
 			}
 			err := packageXcode(ctx, packageXcodeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(2))
 
 			for i := range 2 {
@@ -258,7 +258,7 @@ func TestPackageXcode(t *testing.T) {
 				legacyIOSPackage:   false,
 			}
 			err := packageXcode(ctx, packageXcodeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(2))
 
 			for i := range 2 {
@@ -287,7 +287,7 @@ func TestPackageXcode(t *testing.T) {
 				legacyIOSPackage:   false,
 			}
 			err := packageXcode(ctx, packageXcodeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(2))
 
 			assert.Loosely(t, s.Calls[0].Args, should.Contain(filepath.Join("testdata/outdir", "ios.cipd")))
@@ -323,7 +323,7 @@ func TestPackageRuntimeAndXcode(t *testing.T) {
 				legacyIOSPackage:   false,
 			}
 			err := packageRuntimeAndXcode(ctx, packageRuntimeAndXcodeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(3))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -361,7 +361,7 @@ func TestPackageRuntimeAndXcode(t *testing.T) {
 				legacyIOSPackage:   true,
 			}
 			err := packageRuntimeAndXcode(ctx, packageRuntimeAndXcodeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(2))
 
 			for i := range 2 {
@@ -396,7 +396,7 @@ func TestPackageRuntime(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageRuntime(ctx, packageRuntimeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -423,7 +423,7 @@ func TestPackageRuntime(t *testing.T) {
 				skipRefTag:         true,
 			}
 			err := packageRuntime(ctx, packageRuntimeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -445,7 +445,7 @@ func TestPackageRuntime(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageRuntime(ctx, packageRuntimeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -471,7 +471,7 @@ func TestPackageRuntime(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageRuntime(ctx, packageRuntimeArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Args, should.Contain(filepath.Join("testdata/outdir", "ios_runtime.cipd")))
@@ -508,7 +508,7 @@ func TestPackageRuntimeDMG(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageRuntimeDMG(ctx, packageRuntimeDMGArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -553,7 +553,7 @@ func TestPackageRuntimeDMG(t *testing.T) {
 				skipRefTag:         true,
 			}
 			err := packageRuntimeDMG(ctx, packageRuntimeDMGArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -597,7 +597,7 @@ func TestPackageRuntimeDMG(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageRuntimeDMG(ctx, packageRuntimeDMGArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Args, should.Contain(filepath.Join("testdata/outdir", RuntimeTypeToInstallConstants[IosPackageName].dmgPackageName+".cipd")))
@@ -631,7 +631,7 @@ func TestPackageXcodeArchive(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageXcodeArchive(ctx, packageXcodeArchiveArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -654,7 +654,7 @@ func TestPackageXcodeArchive(t *testing.T) {
 				skipRefTag:         true,
 			}
 			err := packageXcodeArchive(ctx, packageXcodeArchiveArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Executable, should.Equal("cipd"))
@@ -692,7 +692,7 @@ func TestPackageXcodeArchive(t *testing.T) {
 				skipRefTag:         false,
 			}
 			err := packageXcodeArchive(ctx, packageXcodeArchiveArgs)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.Calls, should.HaveLength(1))
 
 			assert.Loosely(t, s.Calls[0].Args, should.Contain(filepath.Join("testdata/outdir", "xcode_archive.cipd")))
