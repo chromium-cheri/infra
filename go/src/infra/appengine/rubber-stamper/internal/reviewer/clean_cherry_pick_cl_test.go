@@ -90,7 +90,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					Mergeable: true,
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.BeEmpty)
 			})
 			t.Run("has invalid files, but can be bypassed", func(t *ftt.Test) {
@@ -137,7 +137,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					Mergeable: true,
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.BeEmpty)
 			})
 		})
@@ -156,7 +156,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 			}, nil)
 
 			msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msg, should.Equal("The current revision changed the following files compared with the initial revision: no.txt."))
 		})
 
@@ -183,7 +183,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 			}, nil)
 
 			msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msg, should.Equal("The current revision changed the following files compared with the initial revision: no.txt."))
 		})
 
@@ -205,7 +205,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review cherry-picks within 7 day(s)."))
 			})
 			t.Run("host-level time window works", func(t *ftt.Test) {
@@ -226,7 +226,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review cherry-picks within 5 day(s)."))
 			})
 			t.Run("repo-level time window works", func(t *ftt.Test) {
@@ -252,7 +252,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review cherry-picks within 58 minute(s)."))
 			})
 			t.Run("repo-level time window from repo_regexp_configs works", func(t *ftt.Test) {
@@ -283,7 +283,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review cherry-picks within 10 minute(s)."))
 			})
 		})
@@ -302,7 +302,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not cherry-picked after the original CL has been merged."))
 			})
 			t.Run("decline when cherry-picked before the original CL has been merged", func(t *ftt.Test) {
@@ -320,7 +320,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 				}, nil)
 				tsk.Created = timestamppb.New(time.Now().Add(-24*time.Hour - time.Minute))
 				msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not cherry-picked after the original CL has been merged."))
 			})
 		})
@@ -356,7 +356,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 				},
 			}, nil)
 			msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msg, should.Equal("The change contains the following files which require a human reviewer: a/invalid.c, p/q/o/0.txt."))
 		})
 		t.Run("decline when not mergeable", func(t *ftt.Test) {
@@ -383,7 +383,7 @@ func TestReviewCleanCherryPick(t *testing.T) {
 				Mergeable: false,
 			}, nil)
 			msg, err := reviewCleanCherryPick(ctx, cfg, gerritMock, tsk)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msg, should.Equal("The change is not mergeable."))
 		})
 		t.Run("return error works", func(t *ftt.Test) {

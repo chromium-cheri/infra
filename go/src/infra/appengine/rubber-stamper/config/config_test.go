@@ -34,7 +34,7 @@ func TestConfig(t *testing.T) {
 		SetTestConfig(c, sampleCfg)
 
 		cfg, err := Get(c)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		_, ok := cfg.HostConfigs["test-host"]
 		assert.Loosely(t, ok, should.Equal(true))

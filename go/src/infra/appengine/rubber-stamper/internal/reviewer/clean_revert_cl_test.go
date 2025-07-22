@@ -70,7 +70,7 @@ func TestReviewCleanRevert(t *testing.T) {
 				},
 			}, nil)
 			msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msg, should.BeEmpty)
 		})
 		t.Run("clean revert with repo config is valid", func(t *ftt.Test) {
@@ -108,7 +108,7 @@ func TestReviewCleanRevert(t *testing.T) {
 			}, nil)
 			msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
 			assert.Loosely(t, msg, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("clean revert with repo exp config is valid", func(t *ftt.Test) {
 			cfg.HostConfigs["test-host"].RepoRegexpConfigs = []*config.HostConfig_RepoRegexpConfigPair{
@@ -150,7 +150,7 @@ func TestReviewCleanRevert(t *testing.T) {
 			}, nil)
 			msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
 			assert.Loosely(t, msg, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("invalid when gerrit GetPureRevert api returns false", func(t *ftt.Test) {
 			gerritMock.EXPECT().GetPureRevert(gomock.Any(), proto.MatcherEqual(&gerritpb.GetPureRevertRequest{
@@ -160,7 +160,7 @@ func TestReviewCleanRevert(t *testing.T) {
 				IsPureRevert: false,
 			}, nil)
 			msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msg, should.Equal("Gerrit GetPureRevert API does not mark this CL as a pure revert."))
 		})
 		t.Run("invalid when out of time window", func(t *ftt.Test) {
@@ -186,7 +186,7 @@ func TestReviewCleanRevert(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review reverts within 7 day(s)."))
 			})
 			t.Run("host-level time window works", func(t *ftt.Test) {
@@ -204,7 +204,7 @@ func TestReviewCleanRevert(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review reverts within 5 day(s)."))
 			})
 			t.Run("repo-level time window works", func(t *ftt.Test) {
@@ -227,7 +227,7 @@ func TestReviewCleanRevert(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review reverts within 5 minute(s)."))
 			})
 			t.Run("repo-level time window from regexp config works", func(t *ftt.Test) {
@@ -255,7 +255,7 @@ func TestReviewCleanRevert(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change is not in the configured time window. Rubber Stamper is only allowed to review reverts within 12 minute(s)."))
 			})
 		})
@@ -294,7 +294,7 @@ func TestReviewCleanRevert(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change contains the following files which require a human reviewer: a/a/c/a.md, a/b/c.txt."))
 			})
 			t.Run("repo-level excluded files from regexp config works", func(t *ftt.Test) {
@@ -336,7 +336,7 @@ func TestReviewCleanRevert(t *testing.T) {
 					},
 				}, nil)
 				msg, err := reviewCleanRevert(ctx, cfg, gerritMock, tsk)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, msg, should.Equal("The change contains the following files which require a human reviewer: well.txt."))
 			})
 		})
