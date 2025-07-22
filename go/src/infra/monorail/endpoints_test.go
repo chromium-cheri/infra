@@ -50,18 +50,18 @@ func TestEndpointsInsertIssue(t *testing.T) {
 
 				actualReq := &Issue{}
 				err := json.NewDecoder(r.Body).Decode(actualReq)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actualReq, should.Resemble(req.Issue))
 
 				err = json.NewEncoder(w).Encode(res.Issue)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}))
 			defer insertIssueServer.Close()
 
 			httpClient := &http.Client{}
 			client := NewEndpointsClient(httpClient, insertIssueServer.URL)
 			actualRes, err := client.InsertIssue(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, actualRes, should.Resemble(res))
 		})
 
@@ -110,14 +110,14 @@ func TestEndpointsInsertIssue(t *testing.T) {
 				handler = func(w http.ResponseWriter, r *http.Request) {
 					actualReq := &InsertCommentRequest_Comment{}
 					err := json.NewDecoder(r.Body).Decode(actualReq)
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, actualReq, should.Resemble(req.Comment))
 
 					fmt.Fprint(w, "{}")
 				}
 
 				_, err := client.InsertComment(ctx, req)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actualURL, should.Equal("/projects/chromium/issues/1/comments?"))
 			})
 
@@ -128,7 +128,7 @@ func TestEndpointsInsertIssue(t *testing.T) {
 				}
 
 				_, err := client.InsertComment(ctx, req)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, actualURL, should.Equal("/projects/chromium/issues/1/comments?sendEmail=true"))
 			})
 
@@ -195,13 +195,13 @@ func TestEndpointsListComments(t *testing.T) {
 					 "totalResults": 2,
 					 "etag": "\"se1Lh8IyiCDwsGaF9fqPeVscq_I/rYRAvt40qdVXvtOjNLeqW1ZMUjA\""
 				}`))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}))
 			defer srv.Close()
 
 			client := NewEndpointsClient(&http.Client{}, srv.URL)
 			res, err := client.ListComments(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Resemble(&ListCommentsResponse{
 				TotalResults: 2,
 				Items: []*Comment{
