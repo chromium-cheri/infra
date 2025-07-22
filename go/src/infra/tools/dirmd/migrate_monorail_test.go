@@ -66,7 +66,7 @@ func TestHandleMetadata(t *testing.T) {
 				},
 			}
 			newMd, err := HandleMetadata(md, cm, dir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newMd, should.Resemble(md))
 		})
 		t.Run(`Buganizer Public Defined`, func(t *ftt.Test) {
@@ -76,7 +76,7 @@ func TestHandleMetadata(t *testing.T) {
 				},
 			}
 			newMd, err := HandleMetadata(md, cm, dir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newMd, should.Resemble(md))
 		})
 		t.Run(`1:1 mapping`, func(t *ftt.Test) {
@@ -87,7 +87,7 @@ func TestHandleMetadata(t *testing.T) {
 				},
 			}
 			newMd, err := HandleMetadata(md, cm, dir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := &dirmdpb.Metadata{
 				Monorail: &dirmdpb.Monorail{
@@ -108,7 +108,7 @@ func TestHandleMetadata(t *testing.T) {
 				},
 			}
 			newMd, err := HandleMetadata(md, cm, dir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			expected := &dirmdpb.Metadata{
 				Monorail: &dirmdpb.Monorail{
@@ -129,7 +129,7 @@ func TestHandleMetadata(t *testing.T) {
 				},
 			}
 			md, err := HandleMetadata(md, cm, dir)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Should remain unchanged.
 			assert.Loosely(t, md, should.Resemble(md))
@@ -195,7 +195,7 @@ func TestCanSkipMixin(t *testing.T) {
 	ftt.Run(`Handle Mixins`, t, func(t *ftt.Test) {
 		t.Run(`Nil md`, func(t *ftt.Test) {
 			mixins, err := HandleMixins(nil, cm, "/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(mixins), should.BeZero)
 		})
 		t.Run(`No Mixins`, func(t *ftt.Test) {
@@ -207,7 +207,7 @@ func TestCanSkipMixin(t *testing.T) {
 			}
 
 			mixins, err := HandleMixins(md, cm, "/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(mixins), should.BeZero)
 		})
 		t.Run(`Empty Mixins`, func(t *ftt.Test) {
@@ -216,7 +216,7 @@ func TestCanSkipMixin(t *testing.T) {
 			}
 
 			mixins, err := HandleMixins(md, cm, "/root")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(mixins), should.BeZero)
 		})
 	})

@@ -41,7 +41,7 @@ func TestBqExport(t *testing.T) {
 	ftt.Run("BqExport", t, func(t *ftt.Test) {
 		t.Run("generateSchema", func(t *ftt.Test) {
 			_, err := GenerateDirBQRowSchema()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		mapping := &dirmd.Mapping{
 			Dirs: map[string]*dirmdpb.Metadata{

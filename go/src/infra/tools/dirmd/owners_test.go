@@ -30,7 +30,7 @@ someone@example.com
 # COMPONENT: Some>Component
 # Internal Component: b/components/1234
 # WPT-NOTIFY: true`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, filtered, should.Resemble([]string{
 				"",
 				"someone@example.com",
@@ -54,7 +54,7 @@ someone@example.com
 
 		t.Run(`ChromeOS`, func(t *ftt.Test) {
 			actual, filtered, err := ParseOwners(strings.NewReader(`# OS: ChromeOS`))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, filtered, should.Match([]string(nil)))
 			assert.Loosely(t, actual.Os, should.Equal(dirmdpb.OS_CHROME_OS))
 		})

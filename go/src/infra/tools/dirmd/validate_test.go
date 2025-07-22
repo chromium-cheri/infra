@@ -30,14 +30,14 @@ func TestValidateFile(t *testing.T) {
 				t.Run(fullName, func(t *ftt.Test) {
 					err := ValidateFile(fullName)
 					if valid {
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 					} else {
 						assert.Loosely(t, err, should.NotBeNil)
 					}
 				})
 				return nil
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		}
 
 		suite("testdata/validation/valid", true)
