@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/luciexe/build"
 
+	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/cros/recovery/config"
 	"go.chromium.org/infra/cros/recovery/dev"
 	"go.chromium.org/infra/cros/recovery/internal/engine"
@@ -115,6 +116,9 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	dut, err := readInventory(ctx, resource, args)
 	if err != nil {
 		return errors.Annotate(err, "run resource %q", resource).Err()
+	}
+	if dut.State == dutstate.Ready {
+		scopes.PutConfigParam(ctx, "versionInfo", dut.GetVersionInfo())
 	}
 	if runMetric != nil {
 		runMetric.Board = dut.GetBoard()
