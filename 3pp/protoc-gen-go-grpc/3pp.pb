@@ -6,6 +6,7 @@ create {
       tag_filter_re: "v([0-9]+\\.?)+$"
     }
     patch_version: "chromium.2"
+    cpe_base_address: "cpe:/a:grpc:grpc"
   }
 
   build { tool: "tools/go" }
