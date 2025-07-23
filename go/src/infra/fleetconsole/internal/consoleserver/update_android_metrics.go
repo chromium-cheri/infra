@@ -95,6 +95,15 @@ func getAllRunTargetsLabNamesHostGroups(ctx context.Context, tx *sql.Tx) ([]upda
 }
 
 func deleteOldAndroidRepairMetrics(ctx context.Context, tx *sql.Tx, allRunTargetsLabNamesHostGroups []updateandroiddevices.RunTargetsLabNamesHostGroups) error {
+	if len(allRunTargetsLabNamesHostGroups) == 0 {
+		// If len(allRunTargetsLabNamesHostGroups) == 0 we would try to delete all of the android_repair_metrics
+		// This is almost certainly wrong and additionally the query below would just fail
+		//
+		// Instead we log a warning and move on
+		logging.Warningf(ctx, "Trying to deleteOldAndroidRepairMetrics with allRunTargetsLabNamesHostGroups = 0")
+		return nil
+	}
+
 	args := make([]any, len(allRunTargetsLabNamesHostGroups)*3)
 	for i, runTargetsLabNamesHostGroup := range allRunTargetsLabNamesHostGroups {
 		args[i*3] = runTargetsLabNamesHostGroup.RunTarget
