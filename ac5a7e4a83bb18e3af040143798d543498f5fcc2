@@ -70,6 +70,24 @@
       "parentUuid": "a502c7b1_cdb55a56",
       "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e42f8ed_e06751b0",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-07-23T21:17:37Z",
+      "side": 1,
+      "message": "Make a full copy of `original_dut_info` sounds better to me.\n\nThen it just at the end of PARIS task where we decide whether to populate data to new Karte table it can be:\n\n```\nif  (original_dut_info.State \u003d\u003d dutstate.Ready || original_dut_info.State \u003d\u003d dutstate.NeedsRepair) \u0026\u0026 dut.State \u003d\u003d dutstate.RepairFailed {\n    do your logic...\n}\n```",
+      "parentUuid": "f880821c_bc7270f2",
+      "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
