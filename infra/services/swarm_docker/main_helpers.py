@@ -6,7 +6,6 @@ from __future__ import print_function
 
 import argparse
 import contextlib
-import datetime
 import hashlib
 import json
 import logging
@@ -43,6 +42,72 @@ _MIN_HOST_UPTIME = 60
 # https://chromium.googlesource.com/infra/infra/+/master/build/packages/swarm_docker.yaml
 _CIPD_VERSION_FILE = os.path.abspath(os.path.join(
     os.path.dirname(__file__), '..', '..', '..', 'CIPD_VERSION.json'))
+
+# Shivas service account credentials.
+SHIVAS_RO_CRED = '/creds/service_accounts/service-account-machine-db-ro.json'
+# Below command returns json like (as of 2025-07-23):
+# pylint: disable=line-too-long
+# {"Dimensions":{"dut_state":["ready"],"ufs_state":["ready"],"ufs_zone":["ZONE_SFO36_BROWSER"]},"State":null,"UFSStateInfo":{"User":"friedman@google.com","Description":""}}
+SHIVAS_STATE_CMD = [
+    '/opt/shivas/shivas',
+    'internal-print-bot-info',
+    '-by-hostname',
+    '-namespace',
+    'browser',
+    '-service-account-json',
+    SHIVAS_RO_CRED,
+]
+
+# UFS states for a host to be considered "serving"
+UFS_SERVING_STATES = ['ready', 'serving']
+
+
+def check_host_ufs_bot_info_serving():
+  """Check if the host is in a serving state in UFS.
+
+  Returns:
+      True if UFS state is serving or there was an error querying UFS, False if
+      the state is not serving.
+  """
+  logging.info('Checking UFS host state...')
+  try:
+    fqdn = socket.getfqdn()
+    hostname = fqdn.split('.')[0]
+  except socket.gaierror as error:
+    logging.exception('Unable to get host FQDN for shivas state query: %s',
+                      error)
+    return True
+  cmd = SHIVAS_STATE_CMD + [hostname]
+  p = subprocess.Popen(
+      cmd,
+      stdout=subprocess.PIPE,
+      stderr=subprocess.STDOUT,
+      text=True,
+  )
+  output, _ = p.communicate()
+  if p.returncode:
+    logging.error('Unable to get host state from UFS: %s', output)
+    return True
+  try:
+    bot_info = json.loads(output)
+  except json.JSONDecodeError:
+    logging.exception('Unable to parse UFS host state: %s', output)
+    return True
+  dut_state = bot_info.get('Dimensions', {}).get('dut_state', [])
+  logging.info('bot-info state for %s: %s', hostname, dut_state)
+  if not (isinstance(dut_state, list) and len(dut_state) == 1):
+    logging.error('Bad response for shivas internal-print-bot-info %s: %s',
+                  hostname, dut_state)
+    return True
+  if dut_state[0] in UFS_SERVING_STATES:
+    logging.info('Host state = %s', dut_state[0])
+    return True
+  else:
+    logging.info('Draining host due to UFS state "%s" not in %s', dut_state[0],
+                 UFS_SERVING_STATES)
+    return False
+  # Something is wrong, just return True to be safe.
+  return True
 
 
 def get_cipd_version():  # pragma: no cover
@@ -190,11 +255,13 @@ def reboot_gracefully(args, running_containers):
 def launch_containers(
     docker_client, container_descriptors, args):  # pragma: no cover
   rebooting_host = os.path.exists(BOT_REBOOT_FILE)
-  draining_host = os.path.exists(BOT_SHUTDOWN_FILE)
+  draining_host = (
+      os.path.exists(BOT_SHUTDOWN_FILE) or
+      not check_host_ufs_bot_info_serving())
   draining_container_descriptors = [
       cd for cd in container_descriptors if os.path.exists(cd.shutdown_file)
   ]
-  if draining_host:
+  if os.path.exists(BOT_SHUTDOWN_FILE):
     logging.info(
         'In draining state due to existence of %s. No new containers will be '
         'created.', BOT_SHUTDOWN_FILE)
@@ -373,7 +440,7 @@ def configure_logging(log_filename, log_prefix, verbose):  # pragma: no cover
   urllib3_logger = logging.getLogger('requests.packages.urllib3.connectionpool')
   urllib3_logger.setLevel(logging.WARNING)
   # urllib3's module path is different when invoked via vpython.
-  # TODO(crbug.com/977627): Remove the old path when we tear out infra VENV
+  # TODO(b/40633261): Remove the old path when we tear out infra VENV
   # support.
   vypy_urllib3_logger = logging.getLogger('urllib3.connectionpool')
   vypy_urllib3_logger.setLevel(logging.WARNING)
