@@ -60,6 +60,9 @@ func (s FirmwareUpdateRoState) Execute(ctx context.Context, log *log.Logger) (*a
 			}
 			out, _, err := firmwareservice.RunDUTCommand(ctx, s.service.DUTServer, time.Minute, "ectool", []string{"flashprotect", "now", "disable"}, nil)
 			log.Printf("flashprotect after reboot: %s %s", out, err)
+			if roAtBootRe.MatchString(out) {
+				return nil, api.InstallResponse_STATUS_PRE_PROVISION_SETUP_FAILED, errors.Errorf("EC write protect enabled: %s", out)
+			}
 		}
 		log.Printf("[FW Provisioning: Update RO] extracting EC image to flash")
 		ecRoPath, err = firmwareservice.PickAndExtractECImage(ctx, s.service.DUTServer, ecRoMetadata, s.service.GetEcRoPath(), s.service)
