@@ -34,6 +34,24 @@
       "parentUuid": "6aacdc5b_761d334e",
       "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a502c7b1_cdb55a56",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-23T20:28:46Z",
+      "side": 1,
+      "message": "i would prefer if we make a full copy of the DUT and put it to the context with note that is `original_dut_info` and anything from that can be read by any actions. no dependency to states.",
+      "parentUuid": "72e0fadb_05434c14",
+      "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
