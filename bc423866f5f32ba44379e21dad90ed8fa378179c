@@ -257,6 +257,30 @@
       },
       "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1711ae8_4fada74c",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-23T05:31:25Z",
+      "side": 1,
+      "message": "I think it is better to use the same version with the oldest macOS supported by chrome.\nhttps://support.google.com/chrome/a/answer/7100626?hl\u003den\u0026sjid\u003d9636541807741606049-NC\n\nAlso go1.23 requires macOS 11 too.\nhttps://tip.golang.org/doc/go1.23#darwin",
+      "parentUuid": "d7065ce8_7586da88",
+      "range": {
+        "startLine": 65,
+        "startChar": 56,
+        "endLine": 65,
+        "endChar": 65
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
