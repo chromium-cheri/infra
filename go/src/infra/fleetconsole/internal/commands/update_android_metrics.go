@@ -34,6 +34,8 @@ type updateAndroidMetricsCommand struct {
 	site.Subcommand
 }
 
+//Adding a comment to test the cl
+
 // Run is the main entrypoint to update android metrics
 func (c *updateAndroidMetricsCommand) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
