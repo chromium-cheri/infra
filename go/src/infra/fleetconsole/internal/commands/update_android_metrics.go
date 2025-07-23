@@ -7,6 +7,7 @@ package commands
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -36,6 +37,7 @@ type updateAndroidMetricsCommand struct {
 
 // Run is the main entrypoint to update android metrics
 func (c *updateAndroidMetricsCommand) Run(a subcommands.Application, args []string, env subcommands.Env) int {
+	fmt.Println("Acutal code change")
 	ctx := cli.GetContext(a, c, env)
 	err := c.innerRun(ctx, a, args, env)
 	return c.Done(ctx, err)
