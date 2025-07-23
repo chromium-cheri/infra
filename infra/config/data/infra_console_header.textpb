@@ -14,6 +14,10 @@ links: {
     url: "https://chromium.googlesource.com/infra/infra"
   }
   links: {
+    text: "build"
+    url: "https://chromium.googlesource.com/build"
+  }
+  links: {
     text: "luci-py"
     url: "https://chromium.googlesource.com/infra/luci/luci-py"
   }
@@ -22,7 +26,7 @@ links: {
     url: "https://chromium.googlesource.com/infra/luci/luci-go"
   }
   links: {
-    text: "build"
+    text: "chromium/tools/build"
     url: "https://chromium.googlesource.com/chromium/tools/build"
   }
   links: {
