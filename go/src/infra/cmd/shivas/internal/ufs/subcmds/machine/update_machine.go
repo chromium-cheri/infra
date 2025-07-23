@@ -50,8 +50,8 @@ var UpdateMachineCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.model, "model", "", "the model for this machine. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.StringVar(&c.cpuType, "cpu-type", "", "the cpu type for this machine. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.StringVar(&c.driveModel, "drive-model", "", "the drive type for this machine. "+cmdhelp.ClearFieldHelpText)
-		c.Flags.StringVar(&c.storage, "storage", "0", "disk storage capacity in bytes assigned. "+cmdhelp.ByteUnitsAcceptedText+" "+cmdhelp.ClearFieldHelpText)
-		c.Flags.StringVar(&c.memory, "memory", "0", "amount of memory in bytes assigned. "+cmdhelp.ByteUnitsAcceptedText+" "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.storage, "storage", "", "disk storage capacity in bytes assigned. "+cmdhelp.ByteUnitsAcceptedText+" "+cmdhelp.ClearFieldHelpText)
+		c.Flags.StringVar(&c.memory, "memory", "", "amount of memory in bytes assigned. "+cmdhelp.ByteUnitsAcceptedText+" "+cmdhelp.ClearFieldHelpText)
 
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Name(s) of tag(s). Can be specified multiple times. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.StringVar(&c.state, "state", "", cmdhelp.StateHelp)
