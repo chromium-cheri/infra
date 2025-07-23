@@ -14,6 +14,7 @@ Includes CI configs for the following subprojects:
   * WPT autoroller crons.
   * Chromium Gerrit plugins.
   * Chromium tarball publisher.
+  * https://chromium.googlesource.com/build
   * https://chromium.googlesource.com/chromium/tools/build
   * https://chromium.googlesource.com/chromium/tools/depot_tools
   * https://chromium.googlesource.com/infra/infra
@@ -272,6 +273,7 @@ led.users(
 # above by name.
 
 exec("//subprojects/build.star")
+exec("//subprojects/build-repo.star")
 exec("//subprojects/codesearch.star")
 exec("//subprojects/depot_tools.star")
 exec("//subprojects/expect_tests.star")
