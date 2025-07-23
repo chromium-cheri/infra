@@ -46,6 +46,30 @@
       },
       "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e983fe4_9e6cdb3a",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-23T20:30:50Z",
+      "side": 1,
+      "message": "i think all dims in the swarming are lists by default. but for dut_state the value is always one value.",
+      "parentUuid": "06f6006a_0a5ba63d",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
