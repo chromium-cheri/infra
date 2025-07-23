@@ -116,6 +116,7 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	if err != nil {
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
+	scopes.PutConfigParam(ctx, "original_dut_info", dut)
 	if runMetric != nil {
 		runMetric.Board = dut.GetBoard()
 		runMetric.Model = dut.GetModel()
