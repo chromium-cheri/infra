@@ -60,7 +60,7 @@ func (c *pingDBCommand) innerRun(ctx context.Context, a subcommands.Application,
 }
 
 func validateLocalPostgres() error {
-	cmd := exec.Command("psql", "--user=postgres", `--command=\describe tables`)
+	cmd := exec.CommandContext(context.Background(), "psql", "--user=postgres", `--command=\describe tables`)
 	err := cmd.Run()
 	if err != nil {
 		return errors.Annotate(err, "validate local postgres failed").Err()

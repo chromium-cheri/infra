@@ -8,6 +8,7 @@ import (
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 )
 
+// Test comment
 var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 	HostEntry: &omnilab_pubsub.MonitoredEntry{
 		Identifier: map[string]string{
