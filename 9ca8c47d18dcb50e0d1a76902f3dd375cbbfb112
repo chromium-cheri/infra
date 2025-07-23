@@ -22,6 +22,30 @@
       },
       "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06f6006a_0a5ba63d",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2025-07-23T19:25:23Z",
+      "side": 1,
+      "message": "I\u0027m using the key name from the returned json from the shivas command so I felt it best to align there.  I think this is related to shivas returning all values as a json list for some reason but don\u0027t know why.\n\nDo you want me to validate that it is a list first?",
+      "parentUuid": "1685323c_566a32cb",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
