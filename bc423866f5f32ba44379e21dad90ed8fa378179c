@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22dc7a48_106c85f1",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-23T04:50:05Z",
+      "side": 1,
+      "message": "I\u0027d be curious for @philwo@google.com\u0027s opinion on this too.",
+      "parentUuid": "e449f62d_4c279931",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bce31de0_fce0542a",
         "filename": "infra/config/subprojects/build-repo.star",
         "patchSetId": 6
@@ -60,6 +84,30 @@
       "writtenOn": "2025-07-23T03:44:58Z",
       "side": 1,
       "message": "I think it is fine to remove these until when we configure this.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a71185_49aa09bc",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-23T04:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce31de0_fce0542a",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce01883_d3bace27",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-23T04:50:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89a57f79_973c7a65",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ed48fbf_2b37eebd",
@@ -116,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c33eb1_c49ed2ba",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-23T04:50:05Z",
+      "side": 1,
+      "message": "I think we need a prefix, as the builders will be listed here? https://ci.chromium.org/ui/p/infra/builders\n\ne.g. https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/infra/config/subprojects/luci-go.star;l\u003d79-83;drc\u003d6febf28a6d307fcad1d7f278a1dfdd6b5fe4ce03 prefixes with luci-go-try hence listed as `infra/try/luci-go-try-*` in the list above?",
+      "parentUuid": "8ed48fbf_2b37eebd",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf278205_54798738",
@@ -129,6 +225,30 @@
       "writtenOn": "2025-07-23T03:44:58Z",
       "side": 1,
       "message": "This is too old?\nhttps://en.wikipedia.org/wiki/MacOS_Catalina",
+      "range": {
+        "startLine": 65,
+        "startChar": 56,
+        "endLine": 65,
+        "endChar": 65
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7065ce8_7586da88",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-23T04:50:05Z",
+      "side": 1,
+      "message": "This seems to be the version used by infra/infra and luci-go builders?\n\n- https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/infra/config/subprojects/infra.star;l\u003d106;drc\u003df89e665fa96fd41cb383b99b76b5f23bd3012395\n- https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/infra/config/subprojects/luci-go.star;l\u003d82;drc\u003d6febf28a6d307fcad1d7f278a1dfdd6b5fe4ce03\n\nIs it okay for us to deviate?",
+      "parentUuid": "bf278205_54798738",
       "range": {
         "startLine": 65,
         "startChar": 56,
