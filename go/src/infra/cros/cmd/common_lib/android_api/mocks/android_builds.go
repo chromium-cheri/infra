@@ -63,3 +63,16 @@ func (mr *MockAndroidBuildClientMockRecorder) GetLatestGreenBuildNumber(rt, buil
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetLatestGreenBuildNumber", reflect.TypeOf((*MockAndroidBuildClient)(nil).GetLatestGreenBuildNumber), rt, buildsReq)
 }
+
+func (mr *MockAndroidBuildClientMockRecorder) ListBuilds(rt android_api.RunType, buildsReq android_api.BuildGetRequest) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBuilds", reflect.TypeOf((*MockAndroidBuildClient)(nil).ListBuilds), rt, buildsReq)
+}
+
+func (m *MockAndroidBuildClient) ListBuilds(rt android_api.RunType, buildsReq android_api.BuildGetRequest) (*android_api.BuildsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListBuilds", rt, buildsReq)
+	ret0, _ := ret[0].(*android_api.BuildsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}

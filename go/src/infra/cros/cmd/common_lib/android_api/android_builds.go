@@ -22,6 +22,7 @@ const (
 type AndroidBuildClient interface {
 	GetLatestGreenBuildNumber(rt RunType, buildsReq BuildGetRequest) (int, error)
 	GetBranchFromBuildID(rt RunType, buildsReq BuildGetRequest) (string, error)
+	ListBuilds(rt RunType, buildsReq BuildGetRequest) (*BuildsResponse, error)
 }
 
 // DefaultAndroidBuildClient is a concrete implementation of AndroidBuilds
@@ -42,7 +43,7 @@ type BuildGetRequest struct {
 	Successful         string
 	Board              string
 	BuildAttemptStatus string
-	TargetType         string
+	TargetType         []string
 }
 
 // formBuildAPIURL forms a URL with the given base URL and query parameters
@@ -58,7 +59,9 @@ func formBuildAPIURL(req BuildGetRequest) (string, error) {
 	query.Set("maxResults", req.MaxResults)
 	query.Set("sortingType", req.SortingType)
 	query.Set("successful", req.Successful)
-	query.Set("target", req.Board+req.TargetType)
+	for _, t := range req.TargetType {
+		query.Add("target", t)
+	}
 	query.Set("buildAttemptStatus", req.BuildAttemptStatus)
 
 	// Make sure the request params values are non-empty, otherwise server throws error.
@@ -206,4 +209,38 @@ func (a *DefaultAndroidBuildClient) GetBranchFromBuildID(rt RunType, buildsReq B
 	}
 
 	return branch, nil
+}
+
+// BuildsResponse represents the response returned by the builds API endpoint.
+// It contains a token for fetching the next page of results and a list of build data.
+type BuildsResponse struct {
+	NextPageToken string  `json:"nextPageToken"`
+	Builds        []Build `json:"builds"`
+}
+
+// Build represents a build with a unique identifier and a target configuration.
+type Build struct {
+	BuildID string `json:"buildId"`
+	Target  Target `json:"target"`
+}
+
+// Target represents a structure containing a target configuration with a specific identifier.
+type Target struct {
+	Target string `json:"target"`
+}
+
+// ListBuilds retrieves a list of builds based on the provided RunType and BuildGetRequest parameters. Returns the builds or an error.
+func (a *DefaultAndroidBuildClient) ListBuilds(rt RunType, buildsReq BuildGetRequest) (*BuildsResponse, error) {
+	resp, err := fetchBuildInfo(rt, buildsReq)
+	if err != nil {
+		return nil, fmt.Errorf("failed to get response from api: %w", err)
+	}
+
+	var jsonResp BuildsResponse
+
+	if err := json.Unmarshal([]byte(resp), &jsonResp); err != nil {
+		return nil, err
+	}
+
+	return &jsonResp, nil
 }
