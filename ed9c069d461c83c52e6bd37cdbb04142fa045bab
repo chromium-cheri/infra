@@ -51,6 +51,24 @@
       "message": "Can be done in a later CL but the stuff in this package should be made `internal` since it uses different conventions from the rest of LUCI (including but not limited to the use of cobra rather than subcommands or whatever)",
       "revId": "ed9c069d461c83c52e6bd37cdbb04142fa045bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b83f3b4_a4823ade",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-07-23T09:59:26Z",
+      "side": 1,
+      "message": "I can make a task to address those problems and create new CL with fixes.",
+      "parentUuid": "81493a41_ed0bab6c",
+      "revId": "ed9c069d461c83c52e6bd37cdbb04142fa045bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
