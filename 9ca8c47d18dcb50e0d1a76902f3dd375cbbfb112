@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1685323c_566a32cb",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-23T18:15:27Z",
+      "side": 1,
+      "message": "Is `dut_state` a string? Or a list? If it\u0027s a list, should be renamed to dut_states. If it\u0027s a string, why is its first char being accessed here?",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
