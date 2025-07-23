@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e449f62d_4c279931",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-23T03:48:15Z",
+      "side": 1,
+      "message": "How about `build-repo`? \"chromium\" is included in `chromium/tools/build` rather than `build`.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bce31de0_fce0542a",
         "filename": "infra/config/subprojects/build-repo.star",
         "patchSetId": 6
@@ -42,6 +65,52 @@
         "startChar": 0,
         "endLine": 40,
         "endChar": 31
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89a57f79_973c7a65",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-23T03:48:15Z",
+      "side": 1,
+      "message": "You don\u0027t need unused arguments?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed48fbf_2b37eebd",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-23T03:48:15Z",
+      "side": 1,
+      "message": "nit: I\u0027m fine without prefix since the bucket already includes it.",
+      "range": {
+        "startLine": 64,
+        "startChar": 36,
+        "endLine": 64,
+        "endChar": 50
       },
       "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
