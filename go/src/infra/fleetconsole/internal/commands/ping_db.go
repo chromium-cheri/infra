@@ -7,7 +7,6 @@ package commands
 
 import (
 	"context"
-	"os/exec"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -56,14 +55,5 @@ func (c *pingDBCommand) innerRun(ctx context.Context, a subcommands.Application,
 		return errors.Annotate(err, "ping db - calling PingDB").Err()
 	}
 	showProto(a.GetOut(), resp)
-	return nil
-}
-
-func validateLocalPostgres() error {
-	cmd := exec.Command("psql", "--user=postgres", `--command=\describe tables`)
-	err := cmd.Run()
-	if err != nil {
-		return errors.Annotate(err, "validate local postgres failed").Err()
-	}
 	return nil
 }
