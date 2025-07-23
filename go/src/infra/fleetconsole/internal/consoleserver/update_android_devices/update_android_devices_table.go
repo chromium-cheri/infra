@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/internal/database/queryutils"
 )
 
-const FIELDS_PER_DEVICE = 5
+const FIELDS_PER_DEVICE = 6
 
 func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device) error {
 	if len(devices) == 0 {
@@ -23,13 +23,14 @@ func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device
 
 	query := fmt.Sprintf(`
 		INSERT INTO android_devices
-			(id, lab_name, host_group, run_target, state)
+			(id, lab_name, host_group, run_target, state, hostname)
 		VALUES %s
 		ON CONFLICT (id) DO UPDATE SET
 			lab_name=EXCLUDED.lab_name,
 			host_group=EXCLUDED.host_group,
 			run_target=EXCLUDED.run_target,
-			state=EXCLUDED.state
+			state=EXCLUDED.state,
+			hostname=EXCLUDED.hostname
 		`,
 		queryutils.ValuesString(len(devices)*FIELDS_PER_DEVICE, FIELDS_PER_DEVICE),
 	)
@@ -41,6 +42,7 @@ func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device
 		values[i*FIELDS_PER_DEVICE+2] = device.hostGroup
 		values[i*FIELDS_PER_DEVICE+3] = device.runTarget
 		values[i*FIELDS_PER_DEVICE+4] = device.state
+		values[i*FIELDS_PER_DEVICE+5] = device.hostname
 	}
 
 	_, err := tx.ExecContext(
@@ -51,5 +53,6 @@ func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device
 	if err != nil {
 		return errors.Annotate(err, "failed to update android device").Err()
 	}
+
 	return nil
 }
