@@ -11,9 +11,10 @@ import (
 var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 	HostEntry: &omnilab_pubsub.MonitoredEntry{
 		Identifier: map[string]string{
-			"lab_name":     "atc",
-			"test_harness": "MOBILEHARNESS",
-			"hostname":     "at4-ao4.atc.google.com",
+			"lab_name":      "atc",
+			"test_harness":  "MOBILEHARNESS",
+			"hostname":      "at4-ao4.atc.google.com",
+			"fake_key_test": "fake_key_test",
 		},
 		Attribute: []*omnilab_pubsub.Attribute{
 			{
