@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c5388f5_77e9a256",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-23T23:46:01Z",
+      "side": 1,
+      "message": "that is just a link to the DUT and not a copy. so if the state changes by any action then it will be changes in this DUT also.\n\nprobably something like\n\n```\nfunc deepCopy(src *mypb.MyMessage) (*mypb.MyMessage, error) {\n    if src \u003d\u003d nil {\n      return nil, nil\n    }\n    var buf bytes.Buffer\n    err :\u003d json.NewEncoder(\u0026buf).Encode(src)\n    if err !\u003d nil {\n        return nil, fmt.Errorf(\"failed to encode proto to JSON: %w\", err)\n    }\n\n    dst :\u003d \u0026mypb.MyMessage{}\n    err \u003d json.NewDecoder(\u0026buf).Decode(dst)\n    if err !\u003d nil {\n        return nil, fmt.Errorf(\"failed to decode JSON to proto: %w\", err)\n    }\n    return dst, nil\n}\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 49,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "21416984c015c051eb23bfbc8b9b4591ee7b62b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
