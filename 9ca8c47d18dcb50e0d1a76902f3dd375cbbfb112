@@ -70,6 +70,30 @@
       },
       "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86ee2b7c_f8c74370",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2025-07-23T21:23:44Z",
+      "side": 1,
+      "message": "Probably:\n- catch if it\u0027s not a list + log the error + bail early\n- catch if its length isn\u0027t exactly 1 + log the error + bail early\n- prob change `.get(\u0027dut_state\u0027)` to `get(\u0027dut_state\u0027, [])`",
+      "parentUuid": "2e983fe4_9e6cdb3a",
+      "range": {
+        "startLine": 97,
+        "startChar": 7,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "9ca8c47d18dcb50e0d1a76902f3dd375cbbfb112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
