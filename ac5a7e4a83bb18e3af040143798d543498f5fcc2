@@ -52,6 +52,24 @@
       "parentUuid": "72e0fadb_05434c14",
       "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f880821c_bc7270f2",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-07-23T20:47:02Z",
+      "side": 1,
+      "message": "Meaning we will still have to check that `dut_state_start` is `ready` ?",
+      "parentUuid": "a502c7b1_cdb55a56",
+      "revId": "ac5a7e4a83bb18e3af040143798d543498f5fcc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
