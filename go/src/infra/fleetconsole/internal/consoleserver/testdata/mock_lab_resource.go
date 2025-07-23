@@ -13,7 +13,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		Identifier: map[string]string{
 			"lab_name":     "atc",
 			"test_harness": "MOBILEHARNESS",
-			"hostname":     "at4-ao4.atc.google.com",
+			"host_name":    "at4-ao4.atc.google.com",
 		},
 		Attribute: []*omnilab_pubsub.Attribute{
 			{
@@ -73,7 +73,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 	DeviceEntry: []*omnilab_pubsub.MonitoredEntry{
 		{
 			Identifier: map[string]string{
-				"device_serial": "3A060DLJG00458",
+				"device_id": "3A060DLJG00458",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -180,7 +180,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "37150DLJG0001A",
+				"device_id": "37150DLJG0001A",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -287,7 +287,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3A060DLJG003ML",
+				"device_id": "3A060DLJG003ML",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -394,7 +394,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3B020DLJG00109",
+				"device_id": "3B020DLJG00109",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -501,7 +501,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "38290DLJG001QU",
+				"device_id": "38290DLJG001QU",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -608,7 +608,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3A060DLJG001SU",
+				"device_id": "3A060DLJG001SU",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -715,7 +715,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "37290DLJG001S5",
+				"device_id": "37290DLJG001S5",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -822,7 +822,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3A060DLJG003WA",
+				"device_id": "3A060DLJG003WA",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -929,7 +929,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3B020DLJG000VK",
+				"device_id": "3B020DLJG000VK",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -1036,7 +1036,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3A070DLJG0005J",
+				"device_id": "3A070DLJG0005J",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -1143,7 +1143,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3B020DLJG00029",
+				"device_id": "3B020DLJG00029",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
@@ -1250,7 +1250,7 @@ var MockLabResource = &omnilab_pubsub.MonitoredRecord{
 		},
 		{
 			Identifier: map[string]string{
-				"device_serial": "3A060DLJG00269",
+				"device_id": "3A060DLJG00269",
 			},
 			Attribute: []*omnilab_pubsub.Attribute{
 				{
