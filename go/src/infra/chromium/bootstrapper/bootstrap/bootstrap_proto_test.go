@@ -70,7 +70,7 @@ func TestValidate(t *testing.T) {
 
 			err := validate(x, "$test")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, called, should.BeTrue)
 		})
 
@@ -175,7 +175,7 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 
 				err := validate(props, "$test")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 		})
 
@@ -240,7 +240,7 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 
 				err := validate(props, "$test")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 			t.Run("succeeds for valid properties with config_repo_path", func(t *ftt.Test) {
@@ -262,7 +262,7 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 
 				err := validate(props, "$test")
 
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			})
 
 		})
@@ -312,7 +312,7 @@ func TestBootstrapExePropertiesValidation(t *testing.T) {
 
 			err := validate(props, "$test")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})
@@ -382,7 +382,7 @@ func TestBootstrapTriggerPropertiesValidation(t *testing.T) {
 
 			err := validate(props, "$test")
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 	})

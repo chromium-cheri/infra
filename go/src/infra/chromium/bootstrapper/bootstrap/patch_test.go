@@ -74,7 +74,7 @@ index 7b09d64..4dced17 100644
 
 			newContents, err := patchFile(ctx, "test/baz", contents, diff)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, newContents, should.Equal(`0
 1
 2
