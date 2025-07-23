@@ -23,6 +23,10 @@ links: {
   }
   links: {
     text: "build"
+    url: "https://chromium.googlesource.com/build"
+  }
+  links: {
+    text: "chromium/tools/build"
     url: "https://chromium.googlesource.com/chromium/tools/build"
   }
   links: {
