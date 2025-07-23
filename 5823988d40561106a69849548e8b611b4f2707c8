@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ab786fe6_0172dd79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-07-23T09:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35f1497d_0be36536",
+      "range": {
+        "startLine": 9,
+        "startChar": 86,
+        "endLine": 9,
+        "endChar": 87
+      },
+      "revId": "5823988d40561106a69849548e8b611b4f2707c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b5d6b61_d40e0aad",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5789a9_fe2e08c7",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-07-23T09:32:40Z",
+      "side": 1,
+      "message": "I\u0027ve moved tempDir creation inside of func, so for each test new one would be created. They are cleaned up after test executed, so no need to remove/delete anything",
+      "parentUuid": "5a489b35_0f521b0a",
+      "revId": "5823988d40561106a69849548e8b611b4f2707c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6738ea51_a32a07d6",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-07-22T16:51:26Z",
       "side": 1,
       "message": "can we refactor a little bit here as reading is complicated\n```\nif err !\u003d nil {\n\tif !tt.wantErr {\n\t\tt.Fatalf(\"Command execution failed: %v\\nOutput: %s\", err, string(output))\n\t}\n\t// We got expected error.\n\treturn\n}\n// Check cases when there is no error.\nif tt.wantErr {\n\tt.Fatalf(\"Expected command execution to fail, but it succeeded. Output: %s\", string(output))\n}\n```",
+      "range": {
+        "startLine": 555,
+        "startChar": 3,
+        "endLine": 565,
+        "endChar": 4
+      },
+      "revId": "5823988d40561106a69849548e8b611b4f2707c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20929610_4557c5b9",
+        "filename": "go/src/infra/cros/recovery/internal/execs/wifirouter/controller/openwrt_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 3776849
+      },
+      "writtenOn": "2025-07-23T09:32:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6738ea51_a32a07d6",
       "range": {
         "startLine": 555,
         "startChar": 3,
