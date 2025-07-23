@@ -1077,6 +1077,8 @@ SPECS.update({
             arch_map={
                 'linux-arm64-py3.11': ['manylinux2014_aarch64'],
                 'mac-x64-py3.11': ['macosx_10_12_x86_64'],
+                'windows-x64-py3.11': ['win_amd64'],
+                'windows-x86-py3.11': ['win32'],
             },
             pyversions=['py3'],
         ),
