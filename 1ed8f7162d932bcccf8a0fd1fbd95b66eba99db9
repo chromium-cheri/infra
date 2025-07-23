@@ -39,6 +39,30 @@
       },
       "revId": "1ed8f7162d932bcccf8a0fd1fbd95b66eba99db9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e21b0ab_1041f23a",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-23T16:10:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5746555_da72cb26",
+      "range": {
+        "startLine": 375,
+        "startChar": 1,
+        "endLine": 375,
+        "endChar": 5
+      },
+      "revId": "1ed8f7162d932bcccf8a0fd1fbd95b66eba99db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
