@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f539dc17_4706dd90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-23T15:33:18Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "1ed8f7162d932bcccf8a0fd1fbd95b66eba99db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5746555_da72cb26",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-23T15:33:18Z",
+      "side": 1,
+      "message": "nits: you can just use `_` as variable is not in use.",
+      "range": {
+        "startLine": 375,
+        "startChar": 1,
+        "endLine": 375,
+        "endChar": 5
+      },
+      "revId": "1ed8f7162d932bcccf8a0fd1fbd95b66eba99db9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
