@@ -7,6 +7,7 @@ package updateandroiddevices
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"maps"
 	"slices"
 
@@ -25,16 +26,17 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 	if host == nil {
 		return errors.Fmt("Invalid host, labResource: %v", labResource)
 	}
+	fmt.Printf("len(devices): %v\n", len(devices))
 
 	err = updateAndroidDevicesTable(ctx, tx, devices)
 	if err != nil {
 		return err
 	}
 
-	// err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.host_group, devices)
-	// if err != nil {
-	// 	return err
-	// }
+	err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.hostname, devices)
+	if err != nil {
+		return err
+	}
 
 	err = updateAndroidHostsTable(ctx, tx, host)
 	if err != nil {
@@ -52,6 +54,7 @@ type host struct {
 
 type device struct {
 	id        string
+	hostname  string
 	labName   string
 	hostGroup string
 	runTarget string
@@ -109,6 +112,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 				hostGroup: host_group,
 				runTarget: runTarget,
 				state:     state,
+				hostname:  hostname,
 			}
 		}
 	}
