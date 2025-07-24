@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b2af74_c045a912",
+        "filename": "go/src/infra/build/gong/gn/resolve/operators.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-24T05:14:03Z",
+      "side": 1,
+      "message": "return \u0026BooleanValue{origin: opNode, value: leftValue.Equal(rightValue)}, nil\n?",
+      "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3213f5_891d5c48",
+        "filename": "go/src/infra/build/gong/gn/resolve/operators.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-24T05:14:03Z",
+      "side": 1,
+      "message": "return \u0026BooleanValue{origin: opNode, value: !leftValue.Equal(rightValue)}, nil\n?",
+      "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6b4234_a75fc514",
+        "filename": "go/src/infra/build/gong/gn/resolve/operators_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-24T05:14:03Z",
+      "side": 1,
+      "message": "better to design error so that `if !errors.Is(err, tc.wantErr)` works?",
+      "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
