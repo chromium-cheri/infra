@@ -44,7 +44,7 @@ func TestCheckPermission(t *testing.T) {
 		})
 		err := CheckPermission(ctx, permission, realm)
 		if expected {
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		} else {
 			assert.Loosely(t, err, should.NotBeNil)
 		}

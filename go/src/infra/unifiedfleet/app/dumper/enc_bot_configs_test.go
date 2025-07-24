@@ -13,7 +13,6 @@ import (
 	"go.chromium.org/luci/common/logging/gologger"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/infra/unifiedfleet/app/config"
@@ -70,11 +69,11 @@ func TestGetEncBotConfigs(t *testing.T) {
 	ftt.Run("Read Configs", t, func(t *ftt.Test) {
 		t.Run("Bot Configs - happy path", func(t *ftt.Test) {
 			err := getBotConfigs(encTestingContext())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Maintenance Configs - happy path", func(t *ftt.Test) {
 			err := getMaintenanceConfigs(encTestingContext())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }

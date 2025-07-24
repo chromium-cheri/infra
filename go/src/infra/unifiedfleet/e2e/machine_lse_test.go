@@ -22,7 +22,7 @@ func TestShivasHostBasic(t *testing.T) {
 
 	cmd := "add machine-prototype -f /dev/stdin"
 	rc, _, err := ufs.ShivasStdin(ctx, strings.Split(cmd, " "), `{"name":"browser:prototype1"}`, WithBrowser)
-	assert.Loosely(t, err, should.BeNil)
+	assert.NoErr(t, err)
 	assert.Loosely(t, rc, should.BeZero)
 
 	type runAndCheck struct {
@@ -56,7 +56,7 @@ func TestShivasHostBasic(t *testing.T) {
 			var err error
 			for _, chk := range tc.checks {
 				rc, out, err = ufs.Shivas(ctx, strings.Split(chk.command, " "), WithBrowser)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				assert.Loosely(t, rc, should.BeZero)
 				if chk.outputRegexp != "" {
 					assert.Loosely(t, out, should.MatchRegexp(chk.outputRegexp))

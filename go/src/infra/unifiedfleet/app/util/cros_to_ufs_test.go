@@ -19,7 +19,7 @@ func TestParseATLTopology(t *testing.T) {
 	ftt.Run("Verify ParseATLTopology", t, func(t *ftt.Test) {
 		t.Run("happy path", func(t *ftt.Test) {
 			resp, err := fake.SheetData("../frontend/fake/sheet_data.json")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			topology, _ := ParseATLTopology(resp)
 			assert.Loosely(t, topology, should.HaveLength(2))
 			assert.Loosely(t, topology, should.ContainKey("100.115.224.0"))
@@ -47,13 +47,13 @@ func TestParseOSDhcpdConf(t *testing.T) {
 	ftt.Run("Verify ParseOSDhcpdConf", t, func(t *ftt.Test) {
 		t.Run("happy path", func(t *ftt.Test) {
 			resp, err := fake.SheetData("../frontend/fake/sheet_data.json")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			topology, _ := ParseATLTopology(resp)
 			b, err := fake.GitData("../frontend/fake/dhcp_test.conf")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			parsed, err := ParseOSDhcpdConf(string(b), topology)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, parsed.ValidVlans, should.HaveLength(2))
 			assert.Loosely(t, parsed.ValidIPs, should.HaveLength(510))
 			ipMaps := make(map[string]*ufspb.IP, 0)

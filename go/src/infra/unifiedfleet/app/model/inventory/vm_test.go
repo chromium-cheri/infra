@@ -48,15 +48,15 @@ func TestBatchUpdateVMs(t *testing.T) {
 	ftt.Run("Batch Update VM", t, func(t *ftt.Test) {
 		t.Run("BatchUpdate all vms", func(t *ftt.Test) {
 			resp, err := BatchUpdateVMs(ctx, []*ufspb.VM{vm1, vm2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm1, vm2}))
 		})
 		t.Run("BatchUpdate existing vms", func(t *ftt.Test) {
 			vm2.MacAddress = "123"
 			_, err := BatchUpdateVMs(ctx, []*ufspb.VM{vm1, vm2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vm, err := GetVM(ctx, "vm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, vm.GetMacAddress(), should.Equal("123"))
 		})
 		t.Run("BatchUpdate invalid vms", func(t *ftt.Test) {
@@ -90,22 +90,22 @@ func TestUpdateVMOwnership(t *testing.T) {
 	ftt.Run("UpdateVM", t, func(t *ftt.Test) {
 		t.Run("Update existing VM with ownership data", func(t *ftt.Test) {
 			resp, err := BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm1}))
 
 			// Ownership data should be updated
 			vmResp, err := UpdateVMOwnership(ctx, resp[0].Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, vmResp.GetOwnership(), should.NotBeNil)
 			assertVMWithOwnershipEqual(t, vmResp, vm1_ownership)
 
 			// Regular Update calls should not override ownership data
 			resp, err = BatchUpdateVMs(ctx, []*ufspb.VM{vm2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm2}))
 
 			vmResp, err = GetVM(ctx, "vm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, vmResp.GetOwnership(), should.NotBeNil)
 			assertVMWithOwnershipEqual(t, vmResp, vm1_ownership)
 		})
@@ -169,7 +169,7 @@ func TestListVMs(t *testing.T) {
 
 	ftt.Run("ListVMs", t, func(t *ftt.Test) {
 		_, err := BatchUpdateVMs(ctx, vms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("List vms - page_token invalid", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListVMs(ctx, 5, 5, "abc", nil, false, nil)
 			assert.Loosely(t, resp, should.BeNil)
@@ -180,7 +180,7 @@ func TestListVMs(t *testing.T) {
 
 		t.Run("List vms - Full listing with no pagination", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListVMs(ctx, 5, 5, "", nil, false, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 			assert.Loosely(t, resp, should.Match(vms))
@@ -190,23 +190,23 @@ func TestListVMs(t *testing.T) {
 			resp, nextPageToken, err := ListVMs(ctx, 3, 3, "", nil, false, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vms[:3]))
 
 			resp, _, err = ListVMs(ctx, 2, 2, nextPageToken, nil, false, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vms[3:]))
 		})
 	})
 	ftt.Run("ListVMs with Filters", t, func(t *ftt.Test) {
 		_, err := BatchUpdateVMs(ctx, vms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("List vms - Filter by state", func(t *ftt.Test) {
 			filterMap := make(map[string][]any)
 			filterMap["state"] = []any{"STATE_DECOMMISSIONED"}
 			resp, nextPageToken, err := ListVMs(ctx, 1, 2, "", filterMap, false, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm1}))
@@ -215,7 +215,7 @@ func TestListVMs(t *testing.T) {
 			filterMap := make(map[string][]any)
 			filterMap["tags"] = []any{"tag-1"}
 			resp, nextPageToken, err := ListVMs(ctx, 1, 2, "", filterMap, false, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm2}))
@@ -224,7 +224,7 @@ func TestListVMs(t *testing.T) {
 			filterMap := make(map[string][]any)
 			filterMap["memory"] = []any{1234}
 			resp, nextPageToken, err := ListVMs(ctx, 1, 2, "", filterMap, false, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm3}))
@@ -233,7 +233,7 @@ func TestListVMs(t *testing.T) {
 			filterMap := make(map[string][]any)
 			filterMap["vmid"] = []any{111}
 			resp, nextPageToken, err := ListVMs(ctx, 1, 2, "", filterMap, false, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.VM{vm5}))
@@ -263,7 +263,7 @@ func TestListVMsByIdPrefixSearch(t *testing.T) {
 	vms := []*ufspb.VM{vm1, vm2, vm3, vm4}
 	ftt.Run("ListMachinesByIdPrefixSearch", t, func(t *ftt.Test) {
 		_, err := BatchUpdateVMs(ctx, vms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("List vms - page_token invalid", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListVMsByIdPrefixSearch(ctx, 5, 2, "abc", "vm-", false, nil)
 			assert.Loosely(t, resp, should.BeNil)
@@ -276,7 +276,7 @@ func TestListVMsByIdPrefixSearch(t *testing.T) {
 			resp, nextPageToken, err := ListVMsByIdPrefixSearch(ctx, 4, 4, "", "vm-", false, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vms))
 		})
 
@@ -284,19 +284,19 @@ func TestListVMsByIdPrefixSearch(t *testing.T) {
 			resp, nextPageToken, err := ListVMsByIdPrefixSearch(ctx, 4, 2, "", "vm1-", false, nil)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("List vms - listing with valid prefix and pagination", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListVMsByIdPrefixSearch(ctx, 3, 3, "", "vm-", false, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vms[:3]))
 
 			resp, _, err = ListVMsByIdPrefixSearch(ctx, 2, 2, nextPageToken, "vm-", false, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vms[3:]))
 		})
 	})
@@ -316,7 +316,7 @@ func TestDeleteVMs(t *testing.T) {
 	ftt.Run("DeleteVMs", t, func(t *ftt.Test) {
 		t.Run("Delete VM by existing ID", func(t *ftt.Test) {
 			_, err := BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			DeleteVMs(ctx, []string{"vm-delete1"})
 			vm, err := GetVM(ctx, "vm-delete1")
 			assert.Loosely(t, vm, should.BeNil)
@@ -333,11 +333,11 @@ func TestDeleteVMs(t *testing.T) {
 		})
 		t.Run("Delete VM - with ownershipdata", func(t *ftt.Test) {
 			vmResp, err := BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Ownership data should be updated
 			resp, err := UpdateVMOwnership(ctx, vmResp[0].Name, ownershipData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertVMWithOwnershipEqual(t, resp, vm1_ownership)
 
 			DeleteVMs(ctx, []string{"vm-delete1"})
@@ -357,17 +357,17 @@ func TestQueryVMByPropertyName(t *testing.T) {
 		vm1 := mockVM("vm-queryByProperty1")
 		vm1.MacAddress = "00:50:56:17:00:00"
 		_, err := BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Query By existing mac address", func(t *ftt.Test) {
 			resp, err := QueryVMByPropertyName(ctx, "mac_address", "00:50:56:17:00:00", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0], should.Match(vm1))
 		})
 		t.Run("Query By non-existing mac address", func(t *ftt.Test) {
 			resp, err := QueryVMByPropertyName(ctx, "mac_address", "00:50:56:xx:yy:zz", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})

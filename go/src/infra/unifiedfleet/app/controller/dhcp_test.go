@@ -30,9 +30,9 @@ func TestBatchGetDHCPs(t *testing.T) {
 				dhcps[i] = dhcp
 			}
 			_, err := configuration.BatchUpdateDHCPs(ctx, dhcps)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := configuration.BatchGetDHCPConfigs(ctx, []string{"dhcp-batchGet-0", "dhcp-batchGet-1", "dhcp-batchGet-2", "dhcp-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(dhcps))
 		})
@@ -44,12 +44,12 @@ func TestBatchGetDHCPs(t *testing.T) {
 		})
 		t.Run("Batch get dhcps - empty input", func(t *ftt.Test) {
 			resp, err := configuration.BatchGetDHCPConfigs(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = configuration.BatchGetDHCPConfigs(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})

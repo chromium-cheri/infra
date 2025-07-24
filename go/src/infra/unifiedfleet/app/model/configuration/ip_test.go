@@ -30,12 +30,12 @@ func TestBatchUpdateIPs(t *testing.T) {
 
 		resp, err := BatchUpdateIPs(ctx, ips)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.HaveLength(len(ips)))
 
 		getRes, _, err := ListIPs(ctx, 10, "", nil, false)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, getRes, should.Match(ips))
 	})
 	ftt.Run("happy path - Updates multiple batches of IPs", t, func(t *ftt.Test) {
@@ -44,12 +44,12 @@ func TestBatchUpdateIPs(t *testing.T) {
 
 		resp, err := BatchUpdateIPs(ctx, ips)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.HaveLength(len(ips)))
 
 		getRes, _, err := ListIPs(ctx, 700, "", nil, false)
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, getRes, should.HaveLength(count))
 	})
 }

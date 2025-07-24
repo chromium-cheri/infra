@@ -139,7 +139,7 @@ func TestCreateMachineLSE(t *testing.T) {
 			_, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "machinelse-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE1 := &ufspb.MachineLSE{
 				Hostname: "machinelse-1",
@@ -155,10 +155,10 @@ func TestCreateMachineLSE(t *testing.T) {
 
 			// No changes are recorded as the creation fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -177,10 +177,10 @@ func TestCreateMachineLSE(t *testing.T) {
 
 			// No changes are recorded as the creation fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -265,7 +265,7 @@ func TestCreateMachineLSE(t *testing.T) {
 			dut.Machines = []string{"chrome-perf-asset4"}
 			dut.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools = []string{"chrome.tests.perf"}
 			_, err := CreateMachineLSE(ctx, dut, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Create new machineLSE with existing machines, specify ip with wrong vlan name", func(t *ftt.Test) {
@@ -273,7 +273,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				Name:    "eth1",
 				Machine: "machine-wrong-nic",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine1 := &ufspb.Machine{
 				Name: "machine-wrong-nic",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -281,7 +281,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE2 := &ufspb.MachineLSE{
 				Hostname: "machinelse-wrong-nic",
@@ -300,10 +300,10 @@ func TestCreateMachineLSE(t *testing.T) {
 
 			// No changes are recorded as the creation fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-wrong-nic")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-wrong-nic")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -312,7 +312,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				Name:    "eth0",
 				Machine: "machine-with-ip",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine1 := &ufspb.Machine{
 				Name: "machine-with-ip",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -320,17 +320,17 @@ func TestCreateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
 			}
 			configuration.CreateVlan(ctx, vlan)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), "", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1 := &ufspb.VM{
 				Name:       "vm1-ip",
@@ -350,95 +350,95 @@ func TestCreateMachineLSE(t *testing.T) {
 				Vlan: "vlan-1",
 				Nic:  "eth0",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machineLSE2.Nic = "eth0"
 			assert.Loosely(t, resp, should.Match(machineLSE2))
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.11"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 			dhcp, err := configuration.GetDHCPConfig(ctx, "machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetIp(), should.Equal("192.168.40.11"))
 			s, err := state.GetStateRecord(ctx, "hosts/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_DEPLOYING))
 			s, err = state.GetStateRecord(ctx, "machines/machine-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 			vm, err := inventory.GetVM(ctx, "vm1-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, vm, should.Match(vm1))
 
 			// verify changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm1-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm1-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_DEPLOYING.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/machines/machine-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm1-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm1-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/hosts/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/machines/machine-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/machinelse-with-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -449,7 +449,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				SerialNumber: "machine-3-serial",
 			}
 			_, err := registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE2 := &ufspb.MachineLSE{
 				Hostname: "machinelse-3",
@@ -459,43 +459,43 @@ func TestCreateMachineLSE(t *testing.T) {
 				},
 			}
 			resp, err := CreateMachineLSE(ctx, machineLSE2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE2))
 			s, err := state.GetStateRecord(ctx, "hosts/machinelse-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 			s, err = state.GetStateRecord(ctx, "machines/machine-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 			dr, err := inventory.GetMachineLSEDeployment(ctx, "machine-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dr.GetHostname(), should.Equal("machinelse-3"))
 
 			// Verify the change events
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "machineLSEDeployments/machine-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse_deployment"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "machineLSEDeployments/machine-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/machinelse-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -506,7 +506,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				SerialNumber: "machine-dr-3-serial",
 			}
 			_, err := registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE2 := &ufspb.MachineLSE{
 				Hostname: "machinelse-dr-3",
@@ -517,36 +517,36 @@ func TestCreateMachineLSE(t *testing.T) {
 			}
 
 			_, err = inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{util.FormatDeploymentRecord("", machine1.GetSerialNumber())})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dr, err := inventory.GetMachineLSEDeployment(ctx, "machine-dr-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dr.GetHostname(), should.Equal("no-host-yet-machine-dr-3-serial"))
 
 			_, err = CreateMachineLSE(ctx, machineLSE2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dr, err = inventory.GetMachineLSEDeployment(ctx, "machine-dr-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dr.GetHostname(), should.Equal("machinelse-dr-3"))
 
 			// Verify the change events
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEDeployments/machine-dr-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("no-host-yet-machine-dr-3-serial"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("machinelse-dr-3"))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse_deployment.hostname"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-dr-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "machineLSEDeployments/machine-dr-3-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/machinelse-dr-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -556,13 +556,13 @@ func TestCreateMachineLSE(t *testing.T) {
 				Name: "machine-4",
 			}
 			_, err := registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-4",
 				Machines: []string{"machine-4"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE := &ufspb.MachineLSE{
 				Hostname: "machinelse-5",
@@ -578,13 +578,13 @@ func TestCreateMachineLSE(t *testing.T) {
 
 			// No changes are recorded as the creation fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "machines/machine-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -593,7 +593,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				Name: "machine-5",
 			}
 			_, err := registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			devboard := &ufspb.ChromeOSDeviceLSE_Devboard{
 				Devboard: &chromeosLab.Devboard{},
@@ -611,7 +611,7 @@ func TestCreateMachineLSE(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -648,7 +648,7 @@ func TestCreateMachineLSELabstation(t *testing.T) {
 
 			// No changes are recorded as the creation fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-0")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 		t.Run("Create machineLSE Labstation without Servo Info", func(t *ftt.Test) {
@@ -656,17 +656,17 @@ func TestCreateMachineLSELabstation(t *testing.T) {
 			labstationMachinelse1.Machines = []string{"machine-4"}
 			resp, err := CreateMachineLSE(ctx, labstationMachinelse1, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(labstationMachinelse1))
 			s, err := state.GetStateRecord(ctx, "hosts/RedLabstation-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 			s, err = state.GetStateRecord(ctx, "machines/machine-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -862,7 +862,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			dutMachinelse3.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals3
 			resp, err := UpdateMachineLSE(ctx, dutMachinelse3, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dutMachinelse3))
 
 			resp, _ = inventory.GetMachineLSE(ctx, "BlueLabstation-10")
@@ -887,7 +887,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			dutMachinelse3.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals3
 			dutMachinelse3.ResourceState = ufspb.State_STATE_SERVING
 			resp, err := UpdateMachineLSE(ctx, dutMachinelse3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(dutMachinelse3))
 
@@ -911,7 +911,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			labstationMachinelse1 := mockLabstationMachineLSE("BlueLabstation-17")
 			labstationMachinelse1.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo1}
 			_, err := inventory.CreateMachineLSE(ctx, labstationMachinelse1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			servo2 := &chromeosLab.Servo{
 				ServoHostname: "BlueLabstation-18",
@@ -921,12 +921,12 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			labstationMachinelse2 := mockLabstationMachineLSE("BlueLabstation-18")
 			labstationMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{}
 			_, err = inventory.CreateMachineLSE(ctx, labstationMachinelse2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-17",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peripherals1 := &chromeosLab.Peripherals{
 				Servo: servo1,
 			}
@@ -934,7 +934,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			dutMachinelse1.Machines = []string{"machine-17"}
 			dutMachinelse1.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals1
 			_, err = inventory.CreateMachineLSE(ctx, dutMachinelse1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			peripherals2 := &chromeosLab.Peripherals{
 				Servo: servo2,
@@ -944,7 +944,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			dutMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals2
 			resp, err := UpdateMachineLSE(ctx, dutMachinelse2, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dutMachinelse2))
 
 			resp, _ = inventory.GetMachineLSE(ctx, "BlueLabstation-17")
@@ -972,7 +972,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			dutMachinelse3.GetChromeosMachineLse().GetDeviceLse().GetDut().Pools = []string{"pool1", "pool2", "pool_3", "pool-4", "pool.5"}
 			dutMachinelse3.ResourceState = ufspb.State_STATE_SERVING
 			resp, err := UpdateMachineLSE(ctx, dutMachinelse3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(dutMachinelse3))
 		})
@@ -995,7 +995,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 			dutMachinelse3.Machines = []string{"machine-22"}
 			dutMachinelse3.LogicalZone = ufspb.LogicalZone_LOGICAL_ZONE_DRILLZONE_SFO36
 			resp, err := UpdateMachineLSE(ctx, dutMachinelse3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(dutMachinelse3))
 		})
@@ -1014,7 +1014,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 		dutMachinelse3.Machines = []string{"machine-22"}
 		dutMachinelse3.GetChromeosMachineLse().GetDeviceLse().GetDut().Hive = "hive-1"
 		resp, err := UpdateMachineLSE(ctx, dutMachinelse3, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.NotBeNil)
 		assert.Loosely(t, resp, should.Match(dutMachinelse3))
 	})
@@ -1024,7 +1024,7 @@ func TestUpdateMachineLSEDUT(t *testing.T) {
 		dutMachinelse3.Machines = []string{"machine-22"}
 		dutMachinelse3.GetChromeosMachineLse().GetDeviceLse().GetDut().AteHost = "ate-host1"
 		resp, err := UpdateMachineLSE(ctx, dutMachinelse3, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.NotBeNil)
 		assert.Loosely(t, resp, should.Match(dutMachinelse3))
 		assert.Loosely(t, resp.GetChromeosMachineLse().GetDeviceLse().GetDut().GetAteHost(), should.Equal("ate-host1"))
@@ -1040,7 +1040,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 				Name: "machine-10",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-10")
 			labstationMachinelse1.Machines = []string{"machine-10"}
@@ -1062,7 +1062,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 
 			// No changes are recorded as the updating fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -1071,7 +1071,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 				Name: "machine-4x",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-11")
 			labstationMachinelse1.Machines = []string{"machine-4x"}
@@ -1081,12 +1081,12 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 			labstationMachinelse2.Machines = []string{"machine-4x"}
 			resp, err := UpdateMachineLSE(ctx, labstationMachinelse2, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(labstationMachinelse2))
 
 			// No changes happened in this update
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-11")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -1095,7 +1095,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 				Name: "machine-12",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-12")
 			labstationMachinelse1.Machines = []string{"machine-12"}
@@ -1106,7 +1106,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 			labstationMachinelse2.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Pools = []string{"pool1", "pool2"}
 			resp, err := UpdateMachineLSE(ctx, labstationMachinelse2, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(labstationMachinelse2))
 		})
 
@@ -1115,7 +1115,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 				Name: "machine-13",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-13")
 			labstationMachinelse1.Machines = []string{"machine-13"}
@@ -1137,7 +1137,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 				Name: "machine-101",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-101")
 			labstationMachinelse1.Machines = []string{"machine-101"}
@@ -1147,7 +1147,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 			labstationMachinelse2.Machines = []string{"machine-101"}
 			labstationMachinelse2.LogicalZone = ufspb.LogicalZone_LOGICAL_ZONE_UNSPECIFIED
 			resp, err := UpdateMachineLSE(ctx, labstationMachinelse2, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(labstationMachinelse2))
 		})
@@ -1156,7 +1156,7 @@ func TestUpdateMachineLSELabstation(t *testing.T) {
 				Name: "machine-102",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-102")
 			labstationMachinelse1.Machines = []string{"machine-102"}
@@ -1188,9 +1188,9 @@ func TestUpdateMachineLSE(t *testing.T) {
 			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-update1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.BatchUpdateVMs(ctx, []*ufspb.VM{
 				{
@@ -1204,48 +1204,48 @@ func TestUpdateMachineLSE(t *testing.T) {
 					MachineLseId: "machinelse-update1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machineLSE1.GetChromeBrowserMachineLse().OsVersion = &ufspb.OSVersion{
 				Value: "new_os",
 			}
 			machineLSE1.ResourceState = ufspb.State_STATE_DEPLOYED_TESTING
 			m, err := UpdateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, m.GetChromeBrowserMachineLse().GetVms(), should.HaveLength(2))
 			// State remains unchanged as vm1 is not updated
 			s, err := state.GetStateRecord(ctx, "hosts/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_DEPLOYED_TESTING))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.chrome_browser_machine_lse.os_version"))
 			assert.Loosely(t, changes[0].OldValue, should.Equal("<nil>"))
 			assert.Loosely(t, changes[0].NewValue, should.Equal("value:\"new_os\""))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_DEPLOYED_TESTING.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/machines/machine-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/hosts/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/machines/machine-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/machinelse-update1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -1254,7 +1254,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name:    "eth0",
 				Machine: "machine-update-host",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine1 := &ufspb.Machine{
 				Name: "machine-update-host",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -1277,9 +1277,9 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
@@ -1292,25 +1292,25 @@ func TestUpdateMachineLSE(t *testing.T) {
 					assignedIP = ip
 				}
 			}
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Nic:  "eth0",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp, err := configuration.GetDHCPConfig(ctx, "machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(3))
 			// nic & vlan & ip info are changed
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
@@ -1323,28 +1323,28 @@ func TestUpdateMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[2].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[2].GetNewValue(), should.Equal("192.168.40.11"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", assignedIP.GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("true"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/hosts/machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/machinelse-update-host")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -1353,7 +1353,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name:    "eth0-delete",
 				Machine: "machine-update-host-delete-ip",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine1 := &ufspb.Machine{
 				Name: "machine-update-host-delete-ip",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -1369,42 +1369,42 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
 			}
 			configuration.CreateVlan(ctx, vlan)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.12",
 				Nic:  "eth0-delete",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			oldIPs, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.12"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, oldIPs, should.HaveLength(1))
 			assert.Loosely(t, oldIPs[0].GetOccupied(), should.BeTrue)
 
 			err = DeleteMachineLSEHost(ctx, machineLSE1.Name)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.GetDHCPConfig(ctx, "machinelse-update-host-delete-ip")
 			// Not found error
 			assert.Loosely(t, err, should.NotBeNil)
 			ip2, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.12"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip2, should.HaveLength(1))
 			assert.Loosely(t, ip2[0].GetOccupied(), should.BeFalse)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update-host-delete-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(6))
 			// nic & vlan & ip info are changed
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
@@ -1427,13 +1427,13 @@ func TestUpdateMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[5].GetOldValue(), should.Equal("192.168.40.12"))
 			assert.Loosely(t, changes[5].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-update-host-delete-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/machinelse-update-host-delete-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
@@ -1442,7 +1442,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("192.168.40.12"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", oldIPs[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
@@ -1451,13 +1451,13 @@ func TestUpdateMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("true"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("false"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-update-host-delete-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/hosts/machinelse-update-host-delete-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/machinelse-update-host-delete-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 		})
@@ -1467,7 +1467,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name:    "eth0-user",
 				Machine: "machine-update-host-user",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine1 := &ufspb.Machine{
 				Name: "machine-update-host-user",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -1490,36 +1490,36 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vlan := &ufspb.Vlan{
 				Name:        "vlan-1",
 				VlanAddress: "192.168.40.0/22",
 			}
 			configuration.CreateVlan(ctx, vlan)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 				Ip:   "192.168.40.19",
 				Nic:  "eth0-user",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp, err := configuration.GetDHCPConfig(ctx, "machinelse-update-host-user")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetIp(), should.Equal("192.168.40.19"))
 			ips, err = configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.19"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update-host-user")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(3))
 			// nic & vlan & ip info are changed
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
@@ -1532,16 +1532,16 @@ func TestUpdateMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[2].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[2].GetNewValue(), should.Equal("192.168.40.19"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-update-host-user")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/machinelse-update-host-user")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ips[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
@@ -1554,13 +1554,13 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Machine:    "machine-update-host-nic-user",
 				MacAddress: "eth0-nic-macaddress",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = registration.CreateNic(ctx, &ufspb.Nic{
 				Name:       "eth1-nic-user",
 				Machine:    "machine-update-host-nic-user",
 				MacAddress: "eth1-nic-macaddress",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machine1 := &ufspb.Machine{
 				Name: "machine-update-host-nic-user",
 				Device: &ufspb.Machine_ChromeBrowserMachine{
@@ -1577,9 +1577,9 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Nic: "eth0-nic-user",
 			}
 			_, err = registration.CreateMachine(ctx, machine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp := &ufspb.DHCPConfig{
 				Hostname:   machineLSE1.GetName(),
 				Ip:         "fake_ip",
@@ -1587,7 +1587,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				MacAddress: nic0.GetMacAddress(),
 			}
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip := &ufspb.IP{
 				Id:       "test_ip_id",
 				Ipv4:     12345,
@@ -1596,26 +1596,26 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Occupied: true,
 			}
 			_, err = configuration.BatchUpdateIPs(ctx, []*ufspb.IP{ip})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = UpdateMachineLSEHost(ctx, machineLSE1.Name, &ufsAPI.NetworkOption{
 				Nic: "eth1-nic-user",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Verify nic change & dhcp change
 			dhcp, err = configuration.GetDHCPConfig(ctx, "machinelse-update-host-nic-user")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetMacAddress(), should.Equal("eth1-nic-macaddress"))
 			lse, _ := inventory.GetMachineLSE(ctx, "machinelse-update-host-nic-user")
 			assert.Loosely(t, lse.GetNic(), should.Equal("eth1-nic-user"))
 			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "fake_ip"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-update-host-nic-user")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// nic is changed
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("eth0-nic-user"))
@@ -1627,23 +1627,23 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-4x",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse1 := mockLabstationMachineLSE("RedLabstation-11")
 			labstationMachinelse1.Machines = []string{"machine-4x"}
 			_, err = inventory.CreateMachineLSE(ctx, labstationMachinelse1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse2 := mockLabstationMachineLSE("RedLabstation-11")
 			labstationMachinelse2.Machines = []string{"machine-4x"}
 			resp, err := UpdateMachineLSE(ctx, labstationMachinelse2, nil)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(labstationMachinelse2))
 
 			// No changes happened in this update
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-11")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -1652,25 +1652,25 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-4",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-4",
 				Machines: []string{"machine-4"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine = &ufspb.Machine{
 				Name: "machine-5",
 			}
 			_, err = registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-5",
 				Machines: []string{"machine-5"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE := &ufspb.MachineLSE{
 				Name:     "machinelse-4",
@@ -1692,7 +1692,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-7",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse := &ufspb.MachineLSE{
 				Name:     "lse-7",
@@ -1703,19 +1703,19 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = inventory.CreateMachineLSE(ctx, lse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse1 := &ufspb.MachineLSE{
 				Name: "lse-7",
 				Tags: []string{"tag-2"},
 			}
 			resp, err := UpdateMachineLSE(ctx, lse1, &field_mask.FieldMask{Paths: []string{"tags"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetTags(), should.Match([]string{"tag-1", "tag-2"}))
 			assert.Loosely(t, resp.GetMachines(), should.Match([]string{"machine-7"}))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/lse-7")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -1724,7 +1724,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-vdc",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse := &ufspb.MachineLSE{
 				Name:     "lse-vdc",
@@ -1736,7 +1736,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			_, err = inventory.CreateMachineLSE(ctx, lse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse1 := &ufspb.MachineLSE{
 				Name: "lse-vdc",
@@ -1747,17 +1747,17 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			resp, err := UpdateMachineLSE(ctx, lse1, &field_mask.FieldMask{Paths: []string{"virtualDatacenter"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeBrowserMachineLse().GetVirtualDatacenter(), should.Equal("newvdc"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/lse-vdc")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.chrome_browser_machine_lse.virtual_datacenter"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("oldvdc"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("newvdc"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/lse-vdc")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -1766,14 +1766,14 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-nolse",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse := &ufspb.MachineLSE{
 				Name:     "no-lse",
 				Machines: []string{"machine-nolse"},
 			}
 			_, err = inventory.CreateMachineLSE(ctx, lse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse1 := &ufspb.MachineLSE{
 				Name: "no-lse",
@@ -1787,13 +1787,13 @@ func TestUpdateMachineLSE(t *testing.T) {
 				},
 			}
 			resp, err := UpdateMachineLSE(ctx, lse1, &field_mask.FieldMask{Paths: []string{"osVersion", "osImage"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeBrowserMachineLse().GetOsVersion().GetValue(), should.Equal("windows-98"))
 			assert.Loosely(t, resp.GetChromeBrowserMachineLse().GetOsVersion().GetImage(), should.Equal("win98-floppy-img"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/no-lse")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.chrome_browser_machine_lse.os_version"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("<nil>"))
@@ -1803,7 +1803,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 			})))
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/no-lse")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 	})
@@ -2008,7 +2008,7 @@ func TestUpdateMachineLSEAndroidHost(t *testing.T) {
 				Schedulable: false,
 			}
 			_, err = inventory.CreateMachineLSE(ctx, lse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse1 := &ufspb.MachineLSE{
 				Name:     "ah-1",
@@ -2068,9 +2068,9 @@ func TestUpdateLabMeta(t *testing.T) {
 			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-labmeta1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateLabMeta(ctx, &ufspb.LabMeta{
 				ChromeosDeviceId: "machine-labmeta1",
@@ -2078,7 +2078,7 @@ func TestUpdateLabMeta(t *testing.T) {
 				SmartUsbhub:      true,
 			})
 			// Update is skipped without error
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Update a OS machine lse - happy path", func(t *ftt.Test) {
@@ -2087,7 +2087,7 @@ func TestUpdateLabMeta(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			topology := &chromeosLab.ServoTopology{
@@ -2100,9 +2100,9 @@ func TestUpdateLabMeta(t *testing.T) {
 				ServoType:        "fake-type",
 				ServoTopology:    topology,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labmeta-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type"))
@@ -2116,7 +2116,7 @@ func TestUpdateLabMeta(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			topology := &chromeosLab.ServoTopology{
@@ -2129,9 +2129,9 @@ func TestUpdateLabMeta(t *testing.T) {
 				ServoType:        "fake-type",
 				ServoTopology:    topology,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labmeta-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type"))
@@ -2145,7 +2145,7 @@ func TestUpdateLabMeta(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			topology := &chromeosLab.ServoTopology{
@@ -2158,9 +2158,9 @@ func TestUpdateLabMeta(t *testing.T) {
 				ServoType:        "fake-type_with_foo",
 				ServoTopology:    topology,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labmeta-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type_with_foo"))
@@ -2174,7 +2174,7 @@ func TestUpdateLabMeta(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			topology := &chromeosLab.ServoTopology{
@@ -2188,9 +2188,9 @@ func TestUpdateLabMeta(t *testing.T) {
 				ServoType:        "fake-type_with_foo_and_bar",
 				ServoTopology:    topology,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labmeta-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type_with_foo_and_bar"))
@@ -2204,7 +2204,7 @@ func TestUpdateLabMeta(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			topology := &chromeosLab.ServoTopology{}
@@ -2214,9 +2214,9 @@ func TestUpdateLabMeta(t *testing.T) {
 				SmartUsbhub:      true,
 				ServoTopology:    topology,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, "machinelse-labmeta-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.BeEmpty)
@@ -2243,15 +2243,15 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: machineName,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_UNSPECIFIED, &ufsAPI.ChromeOsRecoveryData_LabData{
 				SmartUsbhub: true,
 			})
 			// Update is skipped without error
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Update a OS machine LSE - successful path", func(t *ftt.Test) {
 			const machineName = "machine-labdata-2"
@@ -2334,15 +2334,15 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			}
 
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetWifi().GetWifiRouters()[0].GetState(), should.Equal(chromeosLab.PeripheralState_BROKEN))
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_REPAIR_FAILED, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_REPAIR_FAILED))
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
@@ -2413,13 +2413,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
 			assert.Loosely(t, err, should.BeNil)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type"))
@@ -2450,13 +2450,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 		})
 		t.Run("Update a OS machine LSE - two servo components", func(t *ftt.Test) {
@@ -2475,13 +2475,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_UNSPECIFIED, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type_with_foo"))
@@ -2504,13 +2504,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_UNSPECIFIED, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type_with_foo_and_bar"))
@@ -2530,13 +2530,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				Servo: &chromeosLab.Servo{},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_UNSPECIFIED, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type_with_foo_and_bar"))
@@ -2578,13 +2578,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			peri := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
@@ -2615,9 +2615,9 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			peri = req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals()
 			assert.Loosely(t, peri.GetSmartUsbhub(), should.BeTrue)
 			assert.Loosely(t, peri.Servo.GetServoType(), should.Equal("fake-type"))
@@ -2632,12 +2632,12 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			const machineName = "machine-labdata-9"
 			machineLSE := mockLabstationMachineLSE(machineName)
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut(), should.BeNil)
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, &ufsAPI.ChromeOsRecoveryData_LabData{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 		})
 		t.Run("Update a OS machine LSE - empty modem recovery data", func(t *ftt.Test) {
@@ -2658,13 +2658,14 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				ModelVariant:   "some_cellular_variant",
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
+
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			modem := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetModeminfo()
@@ -2688,13 +2689,14 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				ModelVariant:   "some_cellular_variant",
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
+
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			modem := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetModeminfo()
@@ -2734,13 +2736,14 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
+
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			si := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetSiminfo()
@@ -2792,13 +2795,14 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			machineLSE := mockDutMachineLSE(machineName)
 			machineLSE.GetChromeosMachineLse().GetDeviceLse().GetDut().Siminfo = nil
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
+
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			si := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetSiminfo()
@@ -2878,13 +2882,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			si := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetSiminfo()
@@ -2964,13 +2968,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 				},
 			}
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			si := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetSiminfo()
@@ -3026,13 +3030,13 @@ func TestUpdateRecoveryLabData(t *testing.T) {
 			machineLSE := mockDutMachineLSE(machineName)
 			machineLSE.GetChromeosMachineLse().GetDeviceLse().GetDut().Modeminfo = nil
 			req, err := inventory.CreateMachineLSE(ctx, machineLSE)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetSmartUsbhub(), should.BeFalse)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_UNSPECIFIED))
 			err = updateRecoveryLabData(ctx, machineName, ufspb.State_STATE_SERVING, labData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req, err = inventory.GetMachineLSE(ctx, machineName)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			modem := req.GetChromeosMachineLse().GetDeviceLse().GetDut().GetModeminfo()
@@ -3070,89 +3074,89 @@ func TestDeleteMachineLSE(t *testing.T) {
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = CreateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.GetMachineLSEDeployment(ctx, "machine-delete-1-serial")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			// verify changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("machine_lse"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("vm"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/machines/machine-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/machineLSEs/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("device_labels"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/hosts/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/machines/machine-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/machineLSEs/machinelse-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "machineLSEDeployments/machine-delete-1-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -3161,7 +3165,7 @@ func TestDeleteMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("machine_lse_deployment"))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "machineLSEDeployments/machine-delete-1-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
@@ -3183,21 +3187,21 @@ func TestDeleteMachineLSE(t *testing.T) {
 					ChromeBrowserMachine: &ufspb.ChromeBrowserMachine{},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = CreateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.GetMachineLSEDeployment(ctx, "machine-delete-2-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "machinelse-delete-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.GetMachineLSEDeployment(ctx, "machine-delete-2-serial")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			// Verify change events
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "machineLSEDeployments/machine-delete-2-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -3206,7 +3210,7 @@ func TestDeleteMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("machine_lse_deployment"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "machineLSEDeployments/machine-delete-2-serial")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
@@ -3223,7 +3227,7 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 				Name: "machine-1",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			servo := &chromeosLab.Servo{
 				ServoHostname: "RedLabstation-92",
@@ -3234,7 +3238,7 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 			labstationMachinelse := mockLabstationMachineLSE("RedLabstation-92")
 			labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo}
 			_, err = inventory.CreateMachineLSE(ctx, labstationMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			peripherals := &chromeosLab.Peripherals{
 				Servo: servo,
@@ -3243,21 +3247,21 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 			dutMachinelse.Machines = []string{"machine-1"}
 			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals
 			_, err = inventory.CreateMachineLSE(ctx, dutMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.UpdateStateRecord(ctx, &ufspb.StateRecord{
 				State:        ufspb.State_STATE_SERVING,
 				ResourceName: "hosts/DUTMachineLse-92",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = registration.CreateNic(ctx, &ufspb.Nic{
 				Name:       "DUTMachineLse-92:eth0",
 				MacAddress: "DUTMachineLse-92-macaddress",
 				Machine:    "machine-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "DUTMachineLse-92")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = state.GetStateRecord(ctx, "hosts/DUTMachineLse-92")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -3272,13 +3276,13 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 
 			// verify changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-92")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.chromeos_machine_lse.labstation.servos"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.ContainSubstring(servo.ServoHostname))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("[]"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/RedLabstation-92")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -3289,7 +3293,7 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 				Name: "machine-2",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			servo := &chromeosLab.Servo{
 				ServoHostname: "RedLabstation-93",
@@ -3304,15 +3308,15 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 			dutMachinelse.Machines = []string{"machine-2"}
 			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals
 			_, err = inventory.CreateMachineLSE(ctx, dutMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.UpdateStateRecord(ctx, &ufspb.StateRecord{
 				State:        ufspb.State_STATE_SERVING,
 				ResourceName: "hosts/DUTMachineLse-93",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "DUTMachineLse-93")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = state.GetStateRecord(ctx, "hosts/DUTMachineLse-93")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -3325,10 +3329,10 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 
 			// verify that no changes were recorded for labstation
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-93")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/RedLabstation-93")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -3337,18 +3341,18 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 				Name: "m-1",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			dutMachinelse := mockDutMachineLSE("dut-1")
 			dutMachinelse.Machines = []string{"m-1"}
 			_, err = inventory.CreateMachineLSE(ctx, dutMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateSchedulingUnit(ctx, &ufspb.SchedulingUnit{
 				Name:        "su-1",
 				MachineLSEs: []string{"dut-1"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "dut-1")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -3360,7 +3364,7 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 				Name: "machine-8",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			servo := &chromeosLab.Servo{
 				ServoHostname:       "LocalServodHost",
@@ -3376,10 +3380,10 @@ func TestDeleteMachineLSEDUT(t *testing.T) {
 			dutMachinelse.Machines = []string{"machine-8"}
 			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals
 			_, err = inventory.CreateMachineLSE(ctx, dutMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Delete should not throw any error wven though the labstation doesn't exist
 			err = DeleteMachineLSE(ctx, "DUTMachineLse-98")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -3393,7 +3397,7 @@ func TestDeleteMachineLSELabstation(t *testing.T) {
 				Name: "machine-90",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			servo := &chromeosLab.Servo{
 				ServoHostname: "RedLabstation-90",
@@ -3403,7 +3407,7 @@ func TestDeleteMachineLSELabstation(t *testing.T) {
 			labstationMachinelse.Machines = []string{"machine-90"}
 			labstationMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().Servos = []*chromeosLab.Servo{servo}
 			_, err = inventory.CreateMachineLSE(ctx, labstationMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			peripherals := &chromeosLab.Peripherals{
 				Servo: servo,
@@ -3411,23 +3415,23 @@ func TestDeleteMachineLSELabstation(t *testing.T) {
 			dutMachinelse := mockDutMachineLSE("DUTMachineLSE-90")
 			dutMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().Peripherals = peripherals
 			_, err = inventory.CreateMachineLSE(ctx, dutMachinelse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.UpdateStateRecord(ctx, &ufspb.StateRecord{
 				State:        ufspb.State_STATE_SERVING,
 				ResourceName: "hosts/RedLabstation-90",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "RedLabstation-90")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring("cannot be deleted"))
 			s, err := state.GetStateRecord(ctx, "hosts/RedLabstation-90")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			// No changes are recorded as the deletion fails
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-90")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 		t.Run("Delete machineLSE Labstation without Servo Info", func(t *ftt.Test) {
@@ -3435,7 +3439,7 @@ func TestDeleteMachineLSELabstation(t *testing.T) {
 				Name: "machine-100",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			labstationMachinelse := mockLabstationMachineLSE("RedLabstation-100")
 			labstationMachinelse.Machines = []string{"machine-100"}
@@ -3444,23 +3448,23 @@ func TestDeleteMachineLSELabstation(t *testing.T) {
 				State:        ufspb.State_STATE_SERVING,
 				ResourceName: "hosts/RedLabstation-100",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteMachineLSE(ctx, "RedLabstation-100")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.GetStateRecord(ctx, "hosts/RedLabstation-100")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/RedLabstation-100")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse"))
 			// Both states for old & new are unspecified.
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/hosts/RedLabstation-100")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
@@ -3693,7 +3697,7 @@ func TestListMachineLSEs(t *testing.T) {
 			resp, nextPageToken, err := ListMachineLSEs(ctx, 4, "", "man=apple & free=true", false, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			for _, r := range resp {
 				assert.Loosely(t, r.GetName(), should.BeIn([]string{"machineLSE-free-5", "machineLSE-free-6"}...))
@@ -3715,9 +3719,9 @@ func TestBatchGetMachineLSEs(t *testing.T) {
 				lses[i] = lse
 			}
 			_, err := inventory.BatchUpdateMachineLSEs(ctx, lses)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := inventory.BatchGetMachineLSEs(ctx, []string{"lse-batchGet-0", "lse-batchGet-1", "lse-batchGet-2", "lse-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(lses))
 		})
@@ -3729,12 +3733,12 @@ func TestBatchGetMachineLSEs(t *testing.T) {
 		})
 		t.Run("Batch get machine lses - empty input", func(t *ftt.Test) {
 			resp, err := inventory.BatchGetMachineLSEs(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = inventory.BatchGetMachineLSEs(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -3751,7 +3755,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse := &ufspb.MachineLSE{
 				Name:     "machinelse-1",
@@ -3764,7 +3768,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesCreate, util.BrowserLabAdminRealm)
 			resp, err := CreateMachineLSE(ctx, mlse, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(mlse))
 		})
@@ -3776,7 +3780,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse := &ufspb.MachineLSE{
 				Name:     "machinelse-2",
@@ -3799,18 +3803,18 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-3",
 				Machines: []string{"machine-3"},
 				Hostname: "machinelse-3",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesDelete, util.BrowserLabAdminRealm)
 			err = DeleteMachineLSE(ctx, "machinelse-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("DeleteMachineLSE without permission - fail", func(t *ftt.Test) {
@@ -3820,14 +3824,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-4",
 				Machines: []string{"machine-4"},
 				Hostname: "machinelse-4",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesDelete, util.AtlLabAdminRealm)
 			err = DeleteMachineLSE(ctx, "machinelse-4")
@@ -3842,19 +3846,19 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-5",
 				Machines: []string{"machine-5"},
 				Hostname: "machinelse-5",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, mlse, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Tags, should.Match([]string{"Dell"}))
 		})
@@ -3866,14 +3870,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-6",
 				Machines: []string{"machine-6"},
 				Hostname: "machinelse-6",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
@@ -3889,14 +3893,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-7",
 				Machines: []string{"machine-7"},
 				Hostname: "machinelse-7",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-7.1",
@@ -3904,12 +3908,12 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Machines = []string{"machine-7.1"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, mlse, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Machines, should.Match([]string{"machine-7.1"}))
 		})
@@ -3921,14 +3925,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-8",
 				Machines: []string{"machine-8"},
 				Hostname: "machinelse-8",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-8.1",
@@ -3936,7 +3940,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Machines = []string{"machine-8.1"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
@@ -3952,14 +3956,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-9",
 				Machines: []string{"machine-9"},
 				Hostname: "machinelse-9",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-9.1",
@@ -3967,7 +3971,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Machines = []string{"machine-9.1"}
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -3979,7 +3983,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 				),
 			})
 			resp, err := UpdateMachineLSE(ctx, mlse, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Machines, should.Match([]string{"machine-9.1"}))
 		})
@@ -3991,19 +3995,19 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-10",
 				Machines: []string{"machine-10"},
 				Hostname: "machinelse-10",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, mlse, &field_mask.FieldMask{Paths: []string{"tags"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Tags, should.Match([]string{"Dell"}))
 		})
@@ -4015,14 +4019,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-11",
 				Machines: []string{"machine-11"},
 				Hostname: "machinelse-11",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
@@ -4038,14 +4042,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-12",
 				Machines: []string{"machine-12"},
 				Hostname: "machinelse-12",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-12.1",
@@ -4053,12 +4057,12 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Machines = []string{"machine-12.1"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, mlse, &field_mask.FieldMask{Paths: []string{"machines"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Machines, should.Match([]string{"machine-12.1"}))
 		})
@@ -4070,14 +4074,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-13",
 				Machines: []string{"machine-13"},
 				Hostname: "machinelse-13",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-13.1",
@@ -4085,7 +4089,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Machines = []string{"machine-13.1"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
@@ -4101,14 +4105,14 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_ATL97,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-14",
 				Machines: []string{"machine-14"},
 				Hostname: "machinelse-14",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-14.1",
@@ -4116,7 +4120,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlse.Machines = []string{"machine-14.1"}
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -4128,7 +4132,7 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 				),
 			})
 			resp, err := UpdateMachineLSE(ctx, mlse, &field_mask.FieldMask{Paths: []string{"machines"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Machines, should.Match([]string{"machine-14.1"}))
 		})
@@ -4152,7 +4156,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "machine-16",
@@ -4160,7 +4164,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-15",
@@ -4180,7 +4184,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-16",
@@ -4200,7 +4204,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Should not be possible to assign machinelse-15 to machinelse-16
 			_, err = RenameMachineLSE(ctx, "machinelse-15", "machinelse-16")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -4213,7 +4217,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-21",
@@ -4221,7 +4225,7 @@ func TestRenameMachineLSE(t *testing.T) {
 				Hostname: "machinelse-21",
 				// Not an os machine as there is not ChromeosMachineLSE
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:user@example.com",
@@ -4243,7 +4247,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-17",
@@ -4263,7 +4267,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:user@example.com",
@@ -4286,7 +4290,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-18",
@@ -4306,7 +4310,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:user@example.com",
@@ -4328,7 +4332,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS1,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-19",
@@ -4348,7 +4352,7 @@ func TestRenameMachineLSE(t *testing.T) {
 					},
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:user@example.com",
@@ -4361,15 +4365,15 @@ func TestRenameMachineLSE(t *testing.T) {
 			})
 
 			_, err = RenameMachineLSE(ctx, "machinelse-19", "machinelse-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-19")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-19")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			// Verify all changes recorded by the history.
 			assert.Loosely(t, changes[1].OldValue, should.Equal("machinelse-19"))
@@ -4377,7 +4381,7 @@ func TestRenameMachineLSE(t *testing.T) {
 			assert.Loosely(t, changes[0].OldValue, should.Equal("RENAME"))
 			assert.Loosely(t, changes[0].NewValue, should.Equal("RENAME"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			// Verify all changes recorded by the history.
 			assert.Loosely(t, changes[1].OldValue, should.Equal("machinelse-19"))
@@ -4418,7 +4422,7 @@ func TestGetAttachedDeviceData(t *testing.T) {
 	ftt.Run("TestGetAttachedDeviceData", t, func(t *ftt.Test) {
 		t.Run("GetAttachedDeviceData - happy path", func(t *ftt.Test) {
 			resp, err := GetAttachedDeviceData(ctx, admlse)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetLabConfig(), should.Match(admlse))
 			assert.Loosely(t, resp.GetMachine(), should.Match(machine))
@@ -4431,7 +4435,7 @@ func TestGetAttachedDeviceData(t *testing.T) {
 			inventory.CreateMachineLSE(ctx, admlse2)
 
 			resp, err := GetAttachedDeviceData(ctx, admlse2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetLabConfig(), should.Match(admlse2))
 			assert.Loosely(t, resp.GetMachine(), should.BeNil)
@@ -4444,7 +4448,7 @@ func TestGetAttachedDeviceData(t *testing.T) {
 			inventory.CreateMachineLSE(ctx, admlse3)
 
 			resp, err := GetAttachedDeviceData(ctx, admlse3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetLabConfig(), should.Match(admlse3))
 			assert.Loosely(t, resp.GetMachine(), should.BeNil)
@@ -4479,7 +4483,7 @@ func TestUpdateBluetoothPeerStates(t *testing.T) {
 	ftt.Run("Update bluetooth peers states", t, func(t *ftt.Test) {
 		t.Run("BluetoothPeer data is nil", func(t *ftt.Test) {
 			err := updateBluetoothPeerStates(nil, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Bluetooth peer is not present, returns error", func(t *ftt.Test) {
 			var p chromeosLab.Peripherals
@@ -4509,7 +4513,7 @@ func TestUpdateBluetoothPeerStates(t *testing.T) {
 				},
 			}
 			err := updateBluetoothPeerStates(p, []*ufsAPI.ChromeOsRecoveryData_BluetoothPeer{btpsData})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, p.GetBluetoothPeers()[0].GetRaspberryPi().GetHostname(), should.Equal("h1"))
 			assert.Loosely(t, p.GetBluetoothPeers()[0].GetRaspberryPi().GetState(), should.Equal(chromeosLab.PeripheralState_WORKING))
 			assert.Loosely(t, p.GetBluetoothPeers()[1].GetRaspberryPi().GetHostname(), should.Equal("h2"))
@@ -4608,12 +4612,12 @@ func TestUpdateMachineLSEDevboard(t *testing.T) {
 			devboardMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDevboard().Pools = []string{"new-pool"}
 
 			resp, err := UpdateMachineLSE(ctx, devboardMachinelse, &field_mask.FieldMask{Paths: []string{"pools-devboard"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetPools(), should.Contain("new-pool"))
 
 			resp, err = UpdateMachineLSE(ctx, devboardMachinelse, &field_mask.FieldMask{Paths: []string{"pools-devboard-remove"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeosMachineLse().GetDeviceLse().GetDevboard().GetPools(), should.NotContain("new-pool"))
 		})
@@ -4634,27 +4638,27 @@ func TestGetMachineLSEBySerial(t *testing.T) {
 				Name:         "machine-100",
 				SerialNumber: "e34a2b3c8c8e9f9acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = GetMachineLSEBySerial(ctx, "e34a2b3c8c8e9f9acc", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("GetMachineLSEBySerial - Multiple machines with serial", func(t *ftt.Test) {
 			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 				Name:         "machine-102",
 				SerialNumber: "e34a2b3c8c8e9f7acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name:         "machine-103",
 				SerialNumber: "e34a2b3c8c8e9f7acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-102",
 				Machines: []string{"machine-102"},
 				Hostname: "machinelse-102",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = GetMachineLSEBySerial(ctx, "e34a2b3c8c8e9f7acc", true)
 			assert.Loosely(t, err, should.NotBeNil)
 		})
@@ -4663,38 +4667,38 @@ func TestGetMachineLSEBySerial(t *testing.T) {
 				Name:         "machine-104",
 				SerialNumber: "e34a2b3c8c8e9f2acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-104",
 				Machines: []string{"machine-104"},
 				Hostname: "machinelse-104",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-105",
 				Machines: []string{"machine-104"},
 				Hostname: "machinelse-105",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = GetMachineLSEBySerial(ctx, "e34a2b3c8c8e9f2acc", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("GetMachineLSEBySerial - Happy path", func(t *ftt.Test) {
 			_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 				Name:         "machine-101",
 				SerialNumber: "e34a2b3c8c8e9f8acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			host := &ufspb.MachineLSE{
 				Name:     "machinelse-101",
 				Machines: []string{"machine-101"},
 				Hostname: "machinelse-101",
 			}
 			resp, err := inventory.CreateMachineLSE(ctx, host)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(host))
 			resp, err = GetMachineLSEBySerial(ctx, "e34a2b3c8c8e9f8acc", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(host))
 		})
 	})
@@ -4715,9 +4719,9 @@ func TestGetHostData(t *testing.T) {
 				SerialNumber: "e34a2b3c8c8e9f9acc",
 			}
 			_, err := registration.CreateMachine(ctx, creMachine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, retMachine, err := GetHostData(ctx, "e34a2b3c8c8e9f9acc", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, retMachine, should.Match(creMachine))
 		})
 		t.Run("GetHostData - Multiple machines with serial", func(t *ftt.Test) {
@@ -4725,18 +4729,18 @@ func TestGetHostData(t *testing.T) {
 				Name:         "machine-102",
 				SerialNumber: "e34a2b3c8c8e9f7acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = registration.CreateMachine(ctx, &ufspb.Machine{
 				Name:         "machine-103",
 				SerialNumber: "e34a2b3c8c8e9f7acc",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-102",
 				Machines: []string{"machine-102"},
 				Hostname: "machinelse-102",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, _, err = GetHostData(ctx, "e34a2b3c8c8e9f7acc", true)
 			assert.Loosely(t, err, should.NotBeNil)
 		})
@@ -4746,21 +4750,21 @@ func TestGetHostData(t *testing.T) {
 				SerialNumber: "e34a2b3c8c8e9f2acc",
 			}
 			_, err := registration.CreateMachine(ctx, creMachine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-104",
 				Machines: []string{"machine-104"},
 				Hostname: "machinelse-104",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-105",
 				Machines: []string{"machine-104"},
 				Hostname: "machinelse-105",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, retMachine, err := GetHostData(ctx, "e34a2b3c8c8e9f2acc", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, retMachine, should.Match(creMachine))
 		})
 		t.Run("GetHostData - Happy path", func(t *ftt.Test) {
@@ -4769,17 +4773,17 @@ func TestGetHostData(t *testing.T) {
 				SerialNumber: "e34a2b3c8c8e9f8acc",
 			}
 			_, err := registration.CreateMachine(ctx, creMachine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			host := &ufspb.MachineLSE{
 				Name:     "machinelse-101",
 				Machines: []string{"machine-101"},
 				Hostname: "machinelse-101",
 			}
 			resp, err := inventory.CreateMachineLSE(ctx, host)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(host))
 			resp, retMachine, err := GetHostData(ctx, "e34a2b3c8c8e9f8acc", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(host))
 			assert.Loosely(t, retMachine, should.Match(creMachine))
 		})

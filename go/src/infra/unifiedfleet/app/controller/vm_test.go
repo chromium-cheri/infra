@@ -51,25 +51,25 @@ func TestCreateVM(t *testing.T) {
 				MachineLseId: "create-host",
 			}
 			resp, err := CreateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_REGISTERED))
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
 			assert.Loosely(t, resp.GetZone(), should.Equal(ufspb.Zone_ZONE_CHROMEOS3.String()))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-create-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-create-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
@@ -82,25 +82,25 @@ func TestCreateVM(t *testing.T) {
 				ResourceState: ufspb.State_STATE_SERVING,
 			}
 			resp, err := CreateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
 			assert.Loosely(t, resp.GetZone(), should.Equal(ufspb.Zone_ZONE_CHROMEOS3.String()))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-create-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-create-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
@@ -117,53 +117,53 @@ func TestCreateVM(t *testing.T) {
 			resp, err := CreateVM(ctx, vm1, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
 			dhcp, err := configuration.GetDHCPConfig(ctx, "vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ip[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("true"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/vm-create-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -177,54 +177,54 @@ func TestCreateVM(t *testing.T) {
 			resp, err := CreateVM(ctx, vm1, &ufsAPI.NetworkOption{
 				Ip: "192.168.40.19",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("create-host"))
 			dhcp, err := configuration.GetDHCPConfig(ctx, "vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetIp(), should.Equal("192.168.40.19"))
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.19"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("192.168.40.19"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ip[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("true"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/vm-create-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 	})
@@ -253,7 +253,7 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-update-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -265,25 +265,25 @@ func TestUpdateVM(t *testing.T) {
 				MachineLseId: "update-host",
 			}
 			resp1, err := CreateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := UpdateVMHost(ctx, vm1, &ufsAPI.NetworkOption{
 				Vlan: "vlan-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(resp1.GetResourceState()))
 			s, err := state.GetStateRecord(ctx, "vms/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(resp1.GetResourceState()))
 			dhcp, err := configuration.GetDHCPConfig(ctx, "vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeTrue)
 
 			// Come from CreateVM+UpdateVMHost
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// VM created & vlan, ip changes
 			assert.Loosely(t, changes, should.HaveLength(3))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
@@ -296,33 +296,33 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, changes[2].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[2].GetNewValue(), should.Equal("192.168.40.11"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			// Come from UpdateVM
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(dhcp.GetIp()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ips[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("true"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 come from CreateVM
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/vm-update-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 		})
 
@@ -333,25 +333,25 @@ func TestUpdateVM(t *testing.T) {
 				MachineLseId: "update-host",
 			}
 			_, err := CreateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = UpdateVMHost(ctx, vm1, &ufsAPI.NetworkOption{
 				Ip: "192.168.40.19",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteVMHost(ctx, vm1.Name)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.GetDHCPConfig(ctx, "vm-update-3")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.19"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeFalse)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-update-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(5))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("vm"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
@@ -369,7 +369,7 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, changes[4].GetNewValue(), should.BeEmpty)
 			// log dhcp changes
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/vm-update-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
@@ -378,7 +378,7 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("192.168.40.19"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ips[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
@@ -388,15 +388,15 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("false"))
 			// snapshots
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-update-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 UpdateVMHost, 1 DeleteVMHost
 			assert.Loosely(t, msgs, should.HaveLength(3))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-update-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 0 UpdateVMHost, 0 DeleteVMHost
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/vm-update-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 2 host update
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
@@ -410,19 +410,19 @@ func TestUpdateVM(t *testing.T) {
 				MachineLseId: "update-host",
 			}
 			_, err := CreateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vm1.ResourceState = ufspb.State_STATE_NEEDS_REPAIR
 			resp, err := UpdateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR))
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("update-host"))
 			s, err := state.GetStateRecord(ctx, "vms/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR))
 
 			// Come from CreateVM
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
@@ -432,27 +432,27 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			// snapshots
 
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 update
 			assert.Loosely(t, msgs, should.HaveLength(2))
 
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 update
 			assert.Loosely(t, msgs, should.HaveLength(2))
 
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/vms/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 update
 			assert.Loosely(t, msgs, should.HaveLength(2))
 
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/vm-update-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -468,7 +468,7 @@ func TestUpdateVM(t *testing.T) {
 				Vmid:         111,
 			}
 			_, err := CreateVM(ctx, vm, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1 := &ufspb.VM{
 				Name:   "vm-7",
@@ -477,7 +477,7 @@ func TestUpdateVM(t *testing.T) {
 				Vmid:   222,
 			}
 			resp, err := UpdateVM(ctx, vm1, &field_mask.FieldMask{Paths: []string{"tags", "memory", "vmid"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetTags(), should.Match([]string{"tag-1", "tag-2"}))
 			assert.Loosely(t, resp.GetOsVersion().GetValue(), should.Equal("windows"))
@@ -486,7 +486,7 @@ func TestUpdateVM(t *testing.T) {
 			assert.Loosely(t, resp.GetVmid(), should.Equal(222))
 			// DeviceLabels
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/vms/vm-7")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(2))
 		})
 	})
@@ -510,7 +510,7 @@ func TestDeleteVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 		t.Run("Delete VM - happy path", func(t *ftt.Test) {
@@ -522,22 +522,22 @@ func TestDeleteVM(t *testing.T) {
 			_, err := CreateVM(ctx, vm1, &ufsAPI.NetworkOption{
 				Ip: "192.168.40.17",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Before
 			_, err = state.GetStateRecord(ctx, "vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp, err := configuration.GetDHCPConfig(ctx, "vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetIp(), should.Equal("192.168.40.17"))
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.17"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 
 			// After
 			err = DeleteVM(ctx, "vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.GetStateRecord(ctx, "vms/vm-delete-1")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
@@ -545,36 +545,36 @@ func TestDeleteVM(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.17"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeFalse)
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("vm"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "states/vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("state_record.state"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(ufspb.State_STATE_REGISTERED.String()))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "devicelabels/vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("device_labels"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal(LifeCycleRetire))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("192.168.40.17"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", fmt.Sprintf("ips/%s", ips[0].GetId()))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("ip.occupied"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("true"))
@@ -582,25 +582,25 @@ func TestDeleteVM(t *testing.T) {
 
 			// snapshots
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 deletion
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 deletion
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 deletion
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
 
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "devicelabels/vms/vm-delete-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// 1 create, 1 deletion
 			assert.Loosely(t, msgs, should.HaveLength(2))
 			assert.Loosely(t, msgs[1].Delete, should.BeTrue)
@@ -655,7 +655,7 @@ func TestListVMs(t *testing.T) {
 	}
 	ftt.Run("ListVMs", t, func(t *ftt.Test) {
 		_, err := inventory.BatchUpdateVMs(ctx, vms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("List VMs - filter invalid - error", func(t *ftt.Test) {
 			_, _, err := ListVMs(ctx, 5, "", "invalid=mx-1", false)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -676,14 +676,14 @@ func TestListVMs(t *testing.T) {
 		})
 		t.Run("List VMs - multiple filters", func(t *ftt.Test) {
 			resp, _, err := ListVMs(ctx, 5, "", "vlan=vlan-2 & state=deployed_testing & zone=atlanta", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0].GetName(), should.Equal("vm-list-4"))
 		})
 		t.Run("List VMs - resource filters", func(t *ftt.Test) {
 			resp, _, err := ListVMs(ctx, 5, "", "cpucores=8 & memory=1234 & storage=9876", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0].GetName(), should.Equal("vm-list-5"))
@@ -702,9 +702,9 @@ func TestBatchGetVMs(t *testing.T) {
 				}
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := inventory.BatchGetVMs(ctx, []string{"vm-batchGet-0", "vm-batchGet-1", "vm-batchGet-2", "vm-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -716,12 +716,12 @@ func TestBatchGetVMs(t *testing.T) {
 		})
 		t.Run("Batch get vms  - empty input", func(t *ftt.Test) {
 			resp, err := inventory.BatchGetVMs(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = inventory.BatchGetVMs(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -787,11 +787,11 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesDelete, util.BrowserLabAdminRealm)
 			err = DeleteVM(ctx, "vm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("DeleteVM without permission - fail", func(t *ftt.Test) {
@@ -800,7 +800,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesDelete, util.AtlLabAdminRealm)
 			err = DeleteVM(ctx, "vm-4")
@@ -814,12 +814,12 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Tags, should.Match([]string{"Dell"}))
 		})
@@ -830,7 +830,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
@@ -845,12 +845,12 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.MachineLseId = "lse-browser-1.1"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.MachineLseId, should.Equal("lse-browser-1.1"))
 		})
@@ -861,7 +861,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.MachineLseId = "lse-browser-2"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
@@ -876,7 +876,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.MachineLseId = "lse-browser-2"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -888,7 +888,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				),
 			})
 			resp, err := UpdateVM(ctx, vm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.MachineLseId, should.Equal("lse-browser-2"))
 		})
@@ -899,12 +899,12 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateVM(ctx, vm1, &field_mask.FieldMask{Paths: []string{"tags"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Tags, should.Match([]string{"Dell"}))
 		})
@@ -915,7 +915,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.Tags = []string{"Dell"}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
@@ -930,12 +930,12 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.MachineLseId = "lse-browser-1.1"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateVM(ctx, vm1, &field_mask.FieldMask{Paths: []string{"machineLseId"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.MachineLseId, should.Match("lse-browser-1.1"))
 		})
@@ -946,7 +946,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.MachineLseId = "lse-browser-2"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.InventoriesUpdate, util.BrowserLabAdminRealm)
@@ -961,7 +961,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				MachineLseId: "lse-browser-1",
 			}
 			_, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.MachineLseId = "lse-browser-2"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -973,7 +973,7 @@ func TestRealmPermissionForVM(t *testing.T) {
 				),
 			})
 			resp, err := UpdateVM(ctx, vm1, &field_mask.FieldMask{Paths: []string{"machineLseId"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.MachineLseId, should.Match("lse-browser-2"))
 		})
@@ -995,24 +995,24 @@ func TestGenNewMacAddress(t *testing.T) {
 			MacAddress: "00:50:56:3f:ff:ff",
 		}
 		_, err := inventory.BatchUpdateVMs(ctx, entities)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("genNewMacAddress - happy path", func(t *ftt.Test) {
 			mac, err := genNewMacAddress(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, mac, should.Equal("00:50:56:00:00:01"))
 
 			sc, err := configuration.GetServiceConfig(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			sc.LastCheckedVMMacAddress = "3ffffc"
 			err = configuration.UpdateServiceConfig(ctx, sc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			mac, err = genNewMacAddress(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, mac, should.Equal("00:50:56:3f:ff:fe"))
 
 			sc.LastCheckedVMMacAddress = "3ffffe"
 			err = configuration.UpdateServiceConfig(ctx, sc)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			mac, err = genNewMacAddress(ctx)
 			assert.Loosely(t, mac, should.Equal(""))
 			assert.Loosely(t, err, should.NotBeNil)

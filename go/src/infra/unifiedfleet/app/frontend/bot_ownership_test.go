@@ -68,17 +68,17 @@ func TestGetOwnershipData(t *testing.T) {
 			resp, err := registration.CreateMachine(ctx, &ufspb.Machine{
 				Name: "testing-1"})
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = controller.ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req := &api.GetOwnershipDataRequest{
 				Hostname: "testing-1",
 			}
 
 			res, err := tf.Fleet.GetOwnershipData(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, res.Pools, should.Contain("test"))
 			assert.Loosely(t, res.SwarmingInstance, should.Equal("testSwarming"))
@@ -104,14 +104,14 @@ func TestListOwnershipData(t *testing.T) {
 	ftt.Run("List Ownership Data for Bots", t, func(t *ftt.Test) {
 		t.Run("happy path", func(t *ftt.Test) {
 			err := controller.ImportBotConfigs(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req := &api.ListOwnershipDataRequest{
 				PageSize: 10,
 			}
 
 			res, err := tf.Fleet.ListOwnershipData(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, len(res.OwnershipData), should.Equal(10))
 			assert.Loosely(t, res.NextPageToken, should.NotBeBlank)
@@ -124,7 +124,7 @@ func TestListOwnershipData(t *testing.T) {
 
 			res, err = tf.Fleet.ListOwnershipData(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, len(res.OwnershipData), should.Equal(4))
 			assert.Loosely(t, res.NextPageToken, should.Equal(""))

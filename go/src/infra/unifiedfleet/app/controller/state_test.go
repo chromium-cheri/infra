@@ -44,33 +44,33 @@ func TestGetState(t *testing.T) {
 	ftt.Run("GetState", t, func(t *ftt.Test) {
 		t.Run("GetState for a browser machine with default namespace context", func(t *ftt.Test) {
 			res, err := GetState(ctx, "machine/browser-machine-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(bm1))
 		})
 
 		t.Run("GetState for a os machine with default namespace context", func(t *ftt.Test) {
 			res, err := GetState(ctx, "machine/os-machine-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// TODO(eshwarn): change this check when fall back read is removed
 			assert.Loosely(t, res, should.Match(os1Serving))
 			res, err = GetState(ctx, "machine/os-machine-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(os2Registered))
 			res, err = GetState(ctx, "machine/os-machine-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(os3Serving))
 		})
 
 		t.Run("GetState for a os machine with os namespace context", func(t *ftt.Test) {
 			res, err := GetState(osCtx, "machine/os-machine-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(os1Serving))
 			res, err = GetState(osCtx, "machine/os-machine-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// TODO(eshwarn): change this check when fall back read is removed
 			assert.Loosely(t, res, should.Match(os2Registered))
 			res, err = GetState(osCtx, "machine/os-machine-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(os3Serving))
 		})
 	})
@@ -94,23 +94,23 @@ func TestUpdateState(t *testing.T) {
 				State:        ufspb.State_STATE_NEEDS_REPAIR,
 			}
 			res, err := UpdateState(osCtx, sr)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(sr))
 
 			res, err = state.GetStateRecord(osCtx, "machines/os-machine-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.GetResourceName(), should.Equal("machines/os-machine-1"))
 			assert.Loosely(t, res.GetState(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR))
 
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", "states/machines/os-machine-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetName(), should.Equal("states/machines/os-machine-1"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR.String()))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", "states/machines/os-machine-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -121,23 +121,23 @@ func TestUpdateState(t *testing.T) {
 				State:        ufspb.State_STATE_NEEDS_REPAIR,
 			}
 			res, err := UpdateState(osCtx, sr)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(sr))
 
 			res, err = state.GetStateRecord(osCtx, "machines/os-machine-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.GetResourceName(), should.Equal("machines/os-machine-2"))
 			assert.Loosely(t, res.GetState(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR))
 
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", "states/machines/os-machine-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetName(), should.Equal("states/machines/os-machine-2"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_UNSPECIFIED.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR.String()))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", "states/machines/os-machine-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -163,10 +163,10 @@ func TestUpdateState(t *testing.T) {
 			assert.Loosely(t, err, should.ErrLike("PermissionDenied"))
 
 			changes, err := history.QueryChangesByPropertyName(osCtx, "name", "states/machines/os-machine-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(osCtx, "resource_name", "states/machines/os-machine-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 		t.Run("UpdateState for machine lse with perms", func(t *ftt.Test) {
@@ -186,23 +186,23 @@ func TestUpdateState(t *testing.T) {
 				State:        ufspb.State_STATE_NEEDS_REPAIR,
 			}
 			res, err := UpdateState(atlPermsCtx, sr)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(sr))
 
 			res, err = state.GetStateRecord(atlPermsCtx, "machinelses/os-machine-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.GetResourceName(), should.Equal("machinelses/os-machine-4"))
 			assert.Loosely(t, res.GetState(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR))
 
 			changes, err := history.QueryChangesByPropertyName(atlPermsCtx, "name", "states/machinelses/os-machine-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetName(), should.Equal("states/machinelses/os-machine-4"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(ufspb.State_STATE_SERVING.String()))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(ufspb.State_STATE_NEEDS_REPAIR.String()))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("state_record.state"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(atlPermsCtx, "resource_name", "states/machinelses/os-machine-4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})

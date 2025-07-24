@@ -32,15 +32,15 @@ func TestBatchUpdateDeviceLabels(t *testing.T) {
 	ftt.Run("Batch Update DeviceLabels", t, func(t *ftt.Test) {
 		t.Run("BatchUpdate all deviceLabels", func(t *ftt.Test) {
 			resp, err := BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels1, deviceLabels2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match([]*ufspb.DeviceLabels{deviceLabels1, deviceLabels2}))
 		})
 		t.Run("BatchUpdate existing deviceLabels", func(t *ftt.Test) {
 			deviceLabels2.ResourceType = ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT
 			_, err := BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels1, deviceLabels2})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			deviceLabels, err := GetDeviceLabels(ctx, "deviceLabels-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, deviceLabels.GetResourceType(), should.Equal(ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT))
 		})
 		t.Run("BatchUpdate invalid deviceLabels", func(t *ftt.Test) {
@@ -93,7 +93,7 @@ func TestListDeviceLabels(t *testing.T) {
 
 	ftt.Run("ListDeviceLabels", t, func(t *ftt.Test) {
 		_, err := BatchUpdateDeviceLabels(ctx, deviceLabels)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("List deviceLabels - page_token invalid", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListDeviceLabels(ctx, 5, "abc", nil, false)
 			assert.Loosely(t, resp, should.BeNil)
@@ -104,7 +104,7 @@ func TestListDeviceLabels(t *testing.T) {
 
 		t.Run("List deviceLabels - Full listing with no pagination", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListDeviceLabels(ctx, 4, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 			assert.Loosely(t, resp, should.Match(deviceLabels))
@@ -114,23 +114,23 @@ func TestListDeviceLabels(t *testing.T) {
 			resp, nextPageToken, err := ListDeviceLabels(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(deviceLabels[:3]))
 
 			resp, _, err = ListDeviceLabels(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(deviceLabels[3:]))
 		})
 	})
 	ftt.Run("ListDeviceLabels with Filters", t, func(t *ftt.Test) {
 		_, err := BatchUpdateDeviceLabels(ctx, deviceLabels)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		filterMap := make(map[string][]any)
 		t.Run("List deviceLabels - Filter by state", func(t *ftt.Test) {
 			filterMap["resource_type"] = []any{ufspb.ResourceType_RESOURCE_TYPE_SCHEDULING_UNIT.String()}
 			resp, nextPageToken, err := ListDeviceLabels(ctx, 2, "", filterMap, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.DeviceLabels{deviceLabels1}))
@@ -145,7 +145,7 @@ func TestDeleteDeviceLabels(t *testing.T) {
 	ftt.Run("DeleteDeviceLabels", t, func(t *ftt.Test) {
 		t.Run("Delete DeviceLabels by existing ID", func(t *ftt.Test) {
 			_, err := BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			DeleteDeviceLabelsList(ctx, []string{"deviceLabels-delete1"})
 			deviceLabels, err := GetDeviceLabels(ctx, "deviceLabels-delete1")
 			assert.Loosely(t, deviceLabels, should.BeNil)
@@ -171,17 +171,17 @@ func TestQueryDeviceLabelsByPropertyName(t *testing.T) {
 		deviceLabels1 := mockDeviceLabels("deviceLabels-queryByProperty1")
 		deviceLabels1.ResourceType = ufspb.ResourceType_RESOURCE_TYPE_BROWSER_DEVICE
 		_, err := BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels1})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("Query By existing resource type", func(t *ftt.Test) {
 			resp, err := QueryDeviceLabelsByPropertyName(ctx, "resource_type", ufspb.ResourceType_RESOURCE_TYPE_BROWSER_DEVICE.String(), false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0], should.Match(deviceLabels1))
 		})
 		t.Run("Query By non-existing resource type", func(t *ftt.Test) {
 			resp, err := QueryDeviceLabelsByPropertyName(ctx, "resource_type", "999", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})

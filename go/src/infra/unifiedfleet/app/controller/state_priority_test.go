@@ -36,15 +36,15 @@ func TestUpdateMachineLSEStateByHumanAndService(t *testing.T) {
 		_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 			Name: lseName,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		{ // One human user changes the state.
 			machineLSE1.ResourceState = ufspb.State_STATE_REGISTERED
 			ctx := initializeFakeAuthDB(ctx, "user:alice@google.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_REGISTERED))
 		}
@@ -52,7 +52,7 @@ func TestUpdateMachineLSEStateByHumanAndService(t *testing.T) {
 			machineLSE1.ResourceState = ufspb.State_STATE_DEPLOYED_TESTING
 			ctx := initializeFakeAuthDB(ctx, "user:bob@google.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DEPLOYED_TESTING))
 		}
@@ -60,21 +60,21 @@ func TestUpdateMachineLSEStateByHumanAndService(t *testing.T) {
 			machineLSE1.ResourceState = ufspb.State_STATE_MISSING
 			ctx := initializeFakeAuthDB(ctx, "user:account@service.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_MISSING))
 		}
 		{ // A service can change the state set by another service immediately.
 			machineLSE1.ResourceState = ufspb.State_STATE_DISABLED
 			ctx := initializeFakeAuthDB(ctx, "user:account2@service.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DISABLED))
 		}
 		{ // A human can change a service set state in any time, to any value.
 			machineLSE1.ResourceState = ufspb.State_STATE_SERVING
 			ctx := initializeFakeAuthDB(ctx, "user:bob@google.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
 			resp, err := UpdateMachineLSE(ctx, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 		}
@@ -98,9 +98,9 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 		_, err := registration.CreateMachine(ctx, &ufspb.Machine{
 			Name: lseName,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = inventory.CreateMachineLSE(ctx, machineLSE1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		ctxHuman := initializeFakeAuthDB(ctx, "user:alice@google.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
 		ctxServiceEvenLower := initializeFakeAuthDB(ctx, "user:even-lower@service.com", util.InventoriesUpdate, util.AtlLabAdminRealm)
@@ -109,7 +109,7 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 		{ // One human user changes the state REGISTERED.
 			machineLSE1.ResourceState = ufspb.State_STATE_REGISTERED
 			resp, err := UpdateMachineLSE(ctxHuman, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_REGISTERED))
 		}
@@ -117,13 +117,13 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 			// with higher priority than REGISTERED.
 			machineLSE1.ResourceState = ufspb.State_STATE_DISABLED
 			resp, err := UpdateMachineLSE(ctxServiceLower, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DISABLED))
 		}
 		{ // The human reserve the LSE.
 			machineLSE1.ResourceState = ufspb.State_STATE_RESERVED
 			resp, err := UpdateMachineLSE(ctxHuman, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_RESERVED))
 		}
@@ -131,12 +131,12 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 			// from a human is configured with higher priority.
 			machineLSE1.ResourceState = ufspb.State_STATE_SERVING
 			_, err := UpdateMachineLSE(ctxServiceLower, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// The state will still be 'reserved'.
 			lse, _ := inventory.GetMachineLSE(ctx, lseName)
 			assert.Loosely(t, lse.GetResourceState(), should.Equal(ufspb.State_STATE_RESERVED))
 			s, err := state.GetStateRecord(ctx, util.AddPrefix("hosts", lseName))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetUser(), should.Equal("alice@google.com"))
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_RESERVED))
 		}
@@ -144,26 +144,26 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 			// i.e.SERVING
 			machineLSE1.ResourceState = ufspb.State_STATE_SERVING
 			resp, err := UpdateMachineLSE(ctxHuman, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_SERVING))
 		}
 		{ // The lower service change the state after some time.
 			machineLSE1.ResourceState = ufspb.State_STATE_DISABLED
 			resp, err := UpdateMachineLSE(ctxServiceLower, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DISABLED))
 		}
 		{ // The higher service can overwrite the state.
 			machineLSE1.ResourceState = ufspb.State_STATE_MISSING
 			resp, err := UpdateMachineLSE(ctxServiceHigher, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_MISSING))
 		}
 		{ // The even-lower service requests state change, but it won't be effect.
 			machineLSE1.ResourceState = ufspb.State_STATE_BUILD
 			resp, err := UpdateMachineLSE(ctxServiceEvenLower, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// State is not changed, so still 'MISSING' which is set by the 'higher
 			// service'.
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_MISSING))
@@ -173,7 +173,7 @@ func TestUpdateMachineLSEStateByHumanAndServiceWithPriority(t *testing.T) {
 			// request is still pending.
 			machineLSE1.ResourceState = ufspb.State_STATE_SERVING
 			resp, err := UpdateMachineLSE(ctxServiceHigher, machineLSE1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// The previous state was DISABLED set by the lower service.
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DISABLED))
 		}
