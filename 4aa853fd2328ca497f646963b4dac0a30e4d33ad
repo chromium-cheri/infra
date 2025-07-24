@@ -45,6 +45,46 @@
       },
       "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe38eb24_a38682b2",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T07:00:23Z",
+      "side": 1,
+      "message": "How would you handle duplicates?",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 0
+      },
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa40cea_be369b14",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T07:00:23Z",
+      "side": 1,
+      "message": "Just to confirm, `if errors.Is(err, ErrPrecomputedSubTree)` check isn\u0027t necessary for intermediate directories?",
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
