@@ -193,6 +193,9 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 		if len(params.Sources) == 0 {
 			// If ExtractScanDepsParams doesn't return Sources, such action uses inputs from ninja build file directly, as the action doesn't need include scanning.
 			// e.g. clang modules, rust and etc.
+			if log.V(1) || step.def.Binding("debug") == "true" {
+				clog.Infof(ctx, "no source extracted")
+			}
 			return nil
 		}
 
@@ -282,7 +285,7 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 			// no-fallback has longer timeout for scandeps
 			req.Timeout = 2 * req.Timeout
 		}
-		if log.V(1) {
+		if log.V(1) || step.def.Binding("debug") == "true" {
 			buf, berr := json.Marshal(req)
 			if berr != nil {
 				return berr
@@ -292,7 +295,7 @@ func (depsGCC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, 
 		started := time.Now()
 		var err error
 		ins, err = b.scanDeps.Scan(ctx, execRoot, req)
-		if log.V(1) {
+		if log.V(1) || step.def.Binding("debug") == "true" {
 			clog.Infof(ctx, "scandeps %d %s: %v", len(ins), time.Since(started), err)
 		}
 		if err != nil {
