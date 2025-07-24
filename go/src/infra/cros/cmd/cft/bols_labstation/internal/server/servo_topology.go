@@ -7,6 +7,7 @@ package server
 import (
 	"bytes"
 	"context"
+	"fmt"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -30,7 +31,25 @@ const (
 	// character '.' delineates this prefix within the complete base
 	// name.
 	servoTailSplitter = "."
+
+	// File containing Vendor ID
+	vendorIdFileName = "idVendor"
+
+	// File containing Product ID
+	productIdFileName = "idProduct"
 )
+
+// Mapping of various vid-pid values to servo types.
+var vidPidServoTypes = map[string]string{
+	"18d1:501b": "servo_v4",
+	"18d1:520d": "servo_v4p1",
+	"18d1:5014": "ccd_gsc",
+	"18d1:504a": "ccd_gsc",
+	"18d1:5066": "ccd_gsc",
+	"18d1:501a": "servo_micro",
+	"18d1:5041": "c2d2",
+	"18d1:5020": "sweetberry",
+}
 
 // runCommand runs a command and returns its output.
 func runCommand(ctx context.Context, timeout time.Duration, command string, args ...string) ([]byte, error) {
@@ -120,9 +139,15 @@ func (s *service) readDeviceInfo(ctx context.Context, devicePath string) *bols.S
 	}
 	servo.Serial, err = s.readServoFs(ctx, devicePath, serialNumberFileName)
 	if err != nil {
-		s.logger.Println("Read Device Info error: ", err)
+		s.logger.Println("Read Device Serial Info error: ", err)
 	}
-
+	vidpid, err := s.fsReadVidPid(ctx, devicePath)
+	if err != nil {
+		s.logger.Println("Read Device VidPid Info error: ", err)
+	}
+	if servo.Type, err = convertVidPidToServoType(vidpid); err != nil {
+		s.logger.Println("Read Device Type Info error: ", err)
+	}
 	return servo
 }
 
@@ -138,4 +163,32 @@ func (s *service) readServoFs(ctx context.Context, servoPath string, filename st
 	}
 	// no need to check empty string here as to have empty value is ok here.
 	return string(v), nil
+
+}
+
+// Read the vendor ID and product ID files from servo location on file
+// system.
+func (s *service) fsReadVidPid(ctx context.Context, servoPath string) (string, error) {
+	vid, err := s.readServoFs(ctx, servoPath, vendorIdFileName)
+	if err != nil {
+		return "", errors.Annotate(err, "fs read vid pid: could not read %q from %q", vendorIdFileName, servoPath).Err()
+	}
+	pid, err := s.readServoFs(ctx, servoPath, productIdFileName)
+	if err != nil {
+		return "", errors.Annotate(err, "fs read vid pid: could not read %q from %q", productIdFileName, servoPath).Err()
+	}
+	return fmt.Sprintf("%s:%s", vid, pid), nil
+}
+
+// Get the value of servo type based on the a fixed map of vid-pid to
+// serial type string.
+func convertVidPidToServoType(vidPid string) (string, error) {
+	if vidPid == "" {
+		return "", errors.Reason("convert vid pid to servo type: vidPid is empty").Err()
+	}
+	deviceType, ok := vidPidServoTypes[vidPid]
+	if !ok {
+		return "", errors.Reason("convert vid pid to servo type: servo type for vidPid %q does not exist", vidPid).Err()
+	}
+	return deviceType, nil
 }
