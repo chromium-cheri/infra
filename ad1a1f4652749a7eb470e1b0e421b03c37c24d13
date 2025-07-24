@@ -106,6 +106,24 @@
       "parentUuid": "c1b09baa_02dfba9b",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0558da2_b245998d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T05:03:05Z",
+      "side": 1,
+      "message": "\u003e It\u0027s possible that remote execution failed for a missing input, and local fallback completed successfully\n\nPlease forget my comment. The result upload feature itself has this issue, already. \nBut, you can enable cache upload if you can trust the results.",
+      "parentUuid": "ad9e3081_49cec94c",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
