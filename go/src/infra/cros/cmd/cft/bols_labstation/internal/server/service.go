@@ -565,8 +565,33 @@ func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (
 }
 
 // GetServoTopology gets the servo topology.
-func (s *service) GetServoTopology(context.Context, *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetServoTopology not implemented")
+func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
+	servoSerial := req.GetStationId().GetServoSerial()
+	s.logger.Println("Receive GetServoTopology Request for ", servoSerial)
+	allDevicePathSlice, err := s.allSerialFilePaths(ctx, servoSerial)
+	if err != nil {
+		return nil, s.logAndReturnErr(
+			fmt.Errorf("failed to list of devices: %w", err))
+	}
+	s.logger.Println("GetServoTopology all device paths ", allDevicePathSlice)
+	var root *bols.ServoTopologyItem
+	var children []*bols.ServoTopologyItem
+	for _, device := range allDevicePathSlice {
+		s.logger.Println("GetServoTopology this device ", device)
+		item := s.readDeviceInfo(ctx, filepath.Dir(device))
+		if item.GetSerial() == servoSerial {
+			root = item
+		} else {
+			children = append(children, item)
+		}
+	}
+	s.logger.Println("Served GetServoTopology Request Successfully")
+	s.logger.Println("GetServoTopology root=", root, " children=", children)
+
+	return &bols.GetServoTopologyResponse{
+		Root:     root,
+		Children: children,
+	}, nil
 }
 
 // UpdateServoFirmware update the firmware of a servo device.
