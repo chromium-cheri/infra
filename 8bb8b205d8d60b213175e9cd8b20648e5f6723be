@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9ecf23_c15f4035",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/generate_trv2_requests_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 832,
+      "author": {
+        "id": 1520767
+      },
+      "writtenOn": "2025-07-24T17:15:48Z",
+      "side": 1,
+      "message": "@cdelagarza@google.com, instead of this, should we just not run provision filter? or is there repercussions to not running the filter for downstream filters?",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 832,
+        "endChar": 1
+      },
+      "revId": "8bb8b205d8d60b213175e9cd8b20648e5f6723be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
