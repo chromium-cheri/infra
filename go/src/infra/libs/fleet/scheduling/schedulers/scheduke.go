@@ -120,15 +120,6 @@ func (s *schedukeAPI) CancelTasks(ctx context.Context, req *api.CancelTasksReque
 	return nil
 }
 
-// ShouldUseDM determines if the caller should use Device Manager or not.
-func (s *schedukeAPI) ShouldUseDM(ctx context.Context) (bool, error) {
-	useDM, err := common.ShouldUseDM(ctx, s.gerritClient, s.pool)
-	if err != nil {
-		return false, errors.Annotate(err, "should use DM: calling Scheduke").Err()
-	}
-	return useDM, nil
-}
-
 // setupSchedukeClient initializes the underlying Scheduke client for this API if
 // it has not already been initialized.
 func (s *schedukeAPI) setupSchedukeClient(ctx context.Context) error {
