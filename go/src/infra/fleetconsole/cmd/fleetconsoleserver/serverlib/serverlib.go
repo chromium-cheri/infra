@@ -185,7 +185,7 @@ func ConfigureCORS(ctx context.Context, srv *server.Server) {
 }
 
 func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
-	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
+	t, err := auth.GetRPCTransport(ctx, auth.AsSessionUser, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
 		return nil, errors.Annotate(err, "setting up Buildbucket client").Err()
 	}
