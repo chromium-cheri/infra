@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/bbclient"
 	"go.chromium.org/infra/libs/fleet/admintask"
 	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/fleet/scheduling/schedulers"
@@ -43,9 +44,14 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 		return nil, fmt.Errorf("failed to get ufs client: %w", err)
 	}
 
+	bbclient, err := bbclient.CreateBBClient(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create bbclient: %w", err)
+	}
+
 	adminClient := &admintask.Client{
 		UFSClient:               ufsClient,
-		BBClient:                frontend.bbclient,
+		BBClient:                bbclient,
 		AdminServiceAddress:     frontend.adminServiceAddress,
 		InventoryServiceAddress: frontend.inventoryServiceAddress,
 		InventoryNamespace:      frontend.inventoryNamespace,

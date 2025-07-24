@@ -100,12 +100,6 @@ func ServerMain(srv *server.Server) error {
 	consoleserver.SetDeviceManagerClient(consoleFrontend, GetDeviceManagerClient)
 	consoleserver.SetUFSClient(consoleFrontend, GetUfsClient)
 
-	bbClient, err := GetBBClient(srv.Context)
-	if err != nil {
-		return errors.Annotate(err, "failed to get buildbucket client").Err()
-	}
-	consoleserver.SetBBClient(consoleFrontend, bbClient)
-
 	inventoryServiceAddress, err := GetInventoryServiceAddress(srv.Context, consoleFrontend.IsProdEnvironment())
 	if err != nil {
 		return errors.Annotate(err, "failed to get inventory service address").Err()
@@ -182,25 +176,6 @@ func ConfigureCORS(ctx context.Context, srv *server.Server) {
 	srv.ConfigurePRPC(func(prpcSrv *prpc.Server) {
 		prpcSrv.AccessControl = controlPRPCAccess
 	})
-}
-
-func GetBBClient(ctx context.Context) (buildbucket.Client, error) {
-	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
-	if err != nil {
-		return nil, errors.Annotate(err, "setting up Buildbucket client").Err()
-	}
-
-	httpClient := &http.Client{
-		Transport: t,
-	}
-	prpcOpts := prpc.Options{}
-
-	client, err := buildbucket.NewClient(ctx, httpClient, &prpcOpts)
-	if err != nil {
-		return nil, errors.Annotate(err, "setting up Buildbucket client").Err()
-	}
-	logging.Infof(ctx, "successfully set up buildbucket client")
-	return client, nil
 }
 
 func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagerclient.Client, error) {
