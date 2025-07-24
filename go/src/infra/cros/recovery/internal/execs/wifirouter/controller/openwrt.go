@@ -512,6 +512,18 @@ func (c *OpenWrtRouterController) updateImage(ctx context.Context, imageUUID str
 	return nil
 }
 
+func (c *OpenWrtRouterController) getTarExtractArguments(archiveName, archiveDir string) []string {
+	archiveFullPath := filepath.Join(archiveDir, filepath.Base(archiveName))
+
+	return []string{
+		"-xvf", archiveFullPath, // Extract (-x), verbose (-v), from file (-f)
+		"-J",             // Decompress using xz
+		"-C", archiveDir, // Change to this directory before extracting
+		"--wildcards", // Enable wildcards for member selection
+		"*-sysupgrade*",
+	}
+}
+
 // downloadImageToDevice downloads the image archive from GCS through the
 // cache server to the router directly, extracts the image binary file from it,
 // and then deletes the original image archive that was downloaded. The
@@ -530,30 +542,9 @@ func (c *OpenWrtRouterController) downloadImageToDevice(ctx context.Context, ima
 		return "", err
 	}
 
-	// Extract binary from archive and get filepath from output.
-	tarRunOutput, err := c.sshRunner.Run(ctx, 30*time.Second,
-		// Run tar in tmp dir, as it can only extract to current dir.
-		"cd",
-		tmpDir,
-		"&&",
-		"tar",
+	archiveFileName := filepath.Base(imageArchiveGCSPath)
+	tarRunOutput, err := c.sshRunner.Run(ctx, 30*time.Second, "tar", c.getTarExtractArguments(archiveFileName, tmpDir)...)
 
-		// Extract from the image archive file.
-		"-x",
-		"-f",
-		archiveRouterPath,
-
-		// Use xz decompression.
-		"-J",
-		"--xz",
-
-		// Only extract sysupgrade image file.
-		"--wildcards",
-		"*-sysupgrade*",
-
-		// List extracted files in stdout (paths will be relative).
-		"-v",
-	)
 	if err != nil {
 		return "", errors.Annotate(err, "failed to extract binary from archive %q on router", archiveRouterPath).Err()
 	}
