@@ -114,6 +114,29 @@
       },
       "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f541af76_a161e043",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T06:33:58Z",
+      "side": 1,
+      "message": "It would be helpful to add the expected tree. Is this correct?\n\n```suggestion\n\t// The expected tree looks like this:\n\t// .\n\t// └── system\n\t//     └── core\n\t//         ├── include\n\t//         │   └── utils -\u003e ../libutils/include/utils/\n\t//         └── libutils\n\t//             ├── binder\n\t//             │   └── include\n\t//             │       └── utils\n\t//             │           └── Errors.h\n\t//             └── include\n\t//                 └── utils\n\t//                     ├── Errors.h -\u003e ../../binder/include/utils/Errors.h\n\t//                    ├── includ\n\t//                    │   └── utils\n\t//                    └── RWLock.h\n\tsDir :\u003d checkDir(ctx, t, ds, dir, \"system\", nil, []string{\"core\"}, nil)\n```",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 72
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
