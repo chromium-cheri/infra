@@ -346,7 +346,7 @@ func searchBuildsByBuilder(ctx context.Context, bbClient bbpb.BuildsClient, sbs 
 			Builder: &bbpb.BuilderID{
 				Project: "infra",
 				Bucket:  "loadtest",
-				Builder: "fake-1m-no-bn",
+				Builder: "fake-tree-1",
 			},
 			Status:              bbpb.Status_ENDED_MASK,
 			IncludeExperimental: true,
@@ -362,7 +362,7 @@ func getMostRecentRootBuild(ctx context.Context, bbClient bbpb.BuildsClient) (in
 			Builder: &bbpb.BuilderID{
 				Project: "infra",
 				Bucket:  "loadtest",
-				Builder: "fake-tree-0-no-bn",
+				Builder: "fake-tree-0",
 			},
 			Status: bbpb.Status_ENDED_MASK,
 		},
