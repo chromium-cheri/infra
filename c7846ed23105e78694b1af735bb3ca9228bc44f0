@@ -34,6 +34,24 @@
       "parentUuid": "d7627693_4822267a",
       "revId": "c7846ed23105e78694b1af735bb3ca9228bc44f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1a3d12_18a94276",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-24T20:36:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c203060b_19003299",
+      "revId": "c7846ed23105e78694b1af735bb3ca9228bc44f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
