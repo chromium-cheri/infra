@@ -11,6 +11,8 @@ import (
 	"go.chromium.org/luci/common/data/aip132"
 )
 
+type OrderByOverride = func(*aip132.OrderBy) (string, bool)
+
 // WithOrderByClause adds Standard SQL Order by clause, to the query including
 // "ORDER BY" and trailing new line (if an order is specified).
 // If no order is specified, returns "".
@@ -21,6 +23,10 @@ import (
 // The returned order clause is safe against SQL injection; only
 // strings appearing from Table appear in the output.
 func (q *QueryBuilder) WithOrderByClause(order, uniqueFieldForDeterminism string) (*QueryBuilder, error) {
+	return q.WithOrderByClauseWithOverride(order, uniqueFieldForDeterminism, nil)
+}
+
+func (q *QueryBuilder) WithOrderByClauseWithOverride(order, uniqueFieldForDeterminism string, orderByOverride OrderByOverride) (*QueryBuilder, error) {
 	orderby, err := aip132.ParseOrderBy(order)
 	if err != nil {
 		return q, err
@@ -50,18 +56,21 @@ func (q *QueryBuilder) WithOrderByClause(order, uniqueFieldForDeterminism string
 			return q, fmt.Errorf("column name cannot be an empty string")
 		}
 
-		segments := o.FieldPath.GetSegments()
+		filter, override := orderByOverride(&o)
 
+		segments := o.FieldPath.GetSegments()
 		// Treat the first segment as a column name and the rest as a path
 		// assuming that the column is a json
 		columnName := segments[0]
 		fields := segments[1:]
 		column, ok := q.table.columnByExternalName[columnName]
-		if !ok {
+		if !override && !ok {
 			return q, fmt.Errorf("column `%s` doesn't exist", columnName)
 		}
 
-		if len(fields) > 0 {
+		if override {
+			result.WriteString(filter)
+		} else if len(fields) > 0 {
 			if column.Type != ColumnTypeJSONB {
 				return q, fmt.Errorf("subfields are only supported for json columns. Try removing the '.' from after your column named %q", column.ExternalName)
 			}

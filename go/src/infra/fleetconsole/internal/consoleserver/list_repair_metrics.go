@@ -8,6 +8,7 @@ import (
 	"context"
 	"database/sql"
 
+	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -37,7 +38,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	results, hasMoreData, err := queryDbListRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, errors.Annotate(err, "failed to list repair metrics").Tag(grpcutil.CanceledTag).Err()
+			return nil, grpcutil.CanceledTag.Apply(errors.WrapIf(err, "failed to list repair metrics"))
 		}
 		logging.Errorf(ctx, "failed to list repair metrics: %s", err)
 		return nil, err
@@ -67,7 +68,7 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 
 	rows, err := db.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
-		return nil, false, errors.Annotate(err, "failed to execute query").Err()
+		return nil, false, errors.WrapIf(err, "failed to execute query")
 	}
 	defer rows.Close()
 
@@ -97,6 +98,17 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 	return res, len(res) > pageSize, nil
 }
 
+func override(orderBy *aip132.OrderBy) (string, bool) {
+	column := orderBy.FieldPath.GetSegments()[0]
+
+	if column == "devices_offline_ratio" || column == "devices_offline_percentage" {
+		// need to cast as float otherwise we get integer division
+		return "CAST(devices_offline AS FLOAT) / total_devices", true
+	}
+
+	return "", false
+}
+
 func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSize int) (*queryutils.Query, error) {
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).WithSelectAllClause().WithWhereClause(filters, nil)
 	if err != nil {
@@ -107,14 +119,14 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 		qBuilder = qBuilder.WithOffsetPagination(offset, pageSize)
 	}
 
-	qBuilder, err = qBuilder.WithOrderByClause(orderby, "minimum_repairs")
+	qBuilder, err = qBuilder.WithOrderByClauseWithOverride(orderby, "minimum_repairs", override)
 	if err != nil {
 		return nil, utils.InvalidOrderByError(err)
 	}
 
 	query, err := qBuilder.Build(nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to build query").Err()
+		return nil, errors.WrapIf(err, "failed to build query")
 	}
 
 	return query, nil
