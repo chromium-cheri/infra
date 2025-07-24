@@ -127,7 +127,7 @@ func TestTestServiceExecuteTests(t *testing.T) {
 		},
 			nil)
 		resp, err := exec.ExecuteTests(ctx, &testapi.CrosTestRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.NotBeNil)
 		assert.Loosely(t, proto.Equal(resp, wantResp), should.BeTrue)
 	})

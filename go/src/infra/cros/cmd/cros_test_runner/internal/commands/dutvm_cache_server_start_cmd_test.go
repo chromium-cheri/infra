@@ -99,7 +99,7 @@ func TestDutVmCacheServerStartCmd_ExtractDepsSuccess(t *testing.T) {
 		}
 		cmd := buildDutVmCacheServerStartCmdForTest()
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.DutTopology, should.Equal(sk.DutTopology))
 	})
 }
@@ -133,7 +133,7 @@ func TestDutVmCacheServerStartCmd_UpdateSK(t *testing.T) {
 		}
 
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutTopology.Duts[0].CacheServer.Address, should.Equal(cmd.CacheServerAddress))
 	})
 }
@@ -152,7 +152,7 @@ func TestDutVmCacheServerStartCmd_UpdateSKMissingDutTopology(t *testing.T) {
 		}
 
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutTopology, should.BeNil)
 	})
 }

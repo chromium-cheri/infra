@@ -38,7 +38,7 @@ func TestBuildDutTopologyCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewBuildDutTopologyCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.DutTopology, should.BeNil)
 	})
 }
@@ -58,7 +58,7 @@ func TestBuildDutTopologyCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.Board, should.Equal(board))
 		assert.Loosely(t, cmd.DutSshAddress, should.Equal(dutSshAddress))
 		assert.Loosely(t, cmd.CacheServerAddress, should.Equal(cacheServerAddress))
@@ -81,7 +81,7 @@ func TestBuildDutTopologyCmd_UpdateSKSuccess(t *testing.T) {
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutTopology, should.NotBeNil)
 	})
 }

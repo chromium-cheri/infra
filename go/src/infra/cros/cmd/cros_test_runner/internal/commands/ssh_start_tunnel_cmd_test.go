@@ -37,7 +37,7 @@ func TestSshStartTunnelCmd_UpdateSK(t *testing.T) {
 		exec := executors.NewSshTunnelExecutor()
 		cmd := commands.NewSshStartTunnelCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutSshAddress, should.BeNil)
 	})
 }
@@ -55,7 +55,7 @@ func TestSshStartTunnelCmd_ExtractDepsSuccess(t *testing.T) {
 
 		// Extract deps first
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, cmd.HostName, should.Equal(hostname))
 	})
 }
@@ -74,7 +74,7 @@ func TestSshStartTunnelCmd_UpdateSKSuccess(t *testing.T) {
 
 		// Update SK
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, sk.DutSshAddress, should.NotBeNil)
 	})
 }

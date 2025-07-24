@@ -10,7 +10,6 @@ import (
 
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 
 	"go.chromium.org/infra/cros/cmd/cros_test_runner/data"
 	"go.chromium.org/infra/cros/cmd/cros_test_runner/internal/commands"
@@ -25,7 +24,7 @@ func TestInvServiceStopCmd_NoDeps(t *testing.T) {
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewInvServiceStopCmd(exec)
 		err := cmd.ExtractDependencies(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 
@@ -37,6 +36,6 @@ func TestInvServiceStopCmd_NoUpdates(t *testing.T) {
 		exec := executors.NewInvServiceExecutor("")
 		cmd := commands.NewInvServiceStopCmd(exec)
 		err := cmd.UpdateStateKeeper(ctx, sk)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
