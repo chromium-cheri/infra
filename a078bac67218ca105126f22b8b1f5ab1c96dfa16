@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca25a6f_3ae06d2a",
+        "filename": "go/src/infra/build/gong/gn/resolve/operators.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-24T05:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b2af74_c045a912",
+      "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b3213f5_891d5c48",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8878d8d3_3b97bf08",
+        "filename": "go/src/infra/build/gong/gn/resolve/operators.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-24T05:21:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b3213f5_891d5c48",
+      "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad6b4234_a75fc514",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-07-24T05:14:03Z",
       "side": 1,
       "message": "better to design error so that `if !errors.Is(err, tc.wantErr)` works?",
+      "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c248d7_aa162437",
+        "filename": "go/src/infra/build/gong/gn/resolve/operators_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-24T05:21:10Z",
+      "side": 1,
+      "message": "Yeah, this was raised before. Filed b/433862207 to track this",
+      "parentUuid": "ad6b4234_a75fc514",
       "revId": "a078bac67218ca105126f22b8b1f5ab1c96dfa16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
