@@ -160,7 +160,7 @@ func CreateTask(ctx context.Context, client Client, sc schedulingapi.TaskSchedul
 		return "", 0, errors.Reason("scheduling task: unsupported CIPD version %s", v).Err()
 	}
 	if sc == nil || !IfUseScheduke(p.BuilderName) {
-		// TODO(b:347729967): remove when rollout finished.
+		// TODO(b/347729967): remove when rollout finished.
 		url, taskID, err = client.ScheduleLabpackTask(ctx, p, serviceName)
 	} else {
 		url, taskID, err = client.CreateLabpackTask(ctx, p, sc)
