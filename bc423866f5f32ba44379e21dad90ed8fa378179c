@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f02d706e_e509f462",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T10:56:48Z",
+      "side": 1,
+      "message": "I\u0027m reluctant to set up a new LUCI project just to avoid the naming conflict. (To be honest, I have never set up a new project.)",
+      "parentUuid": "7b1ace58_1a53b4de",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bce31de0_fce0542a",
         "filename": "infra/config/subprojects/build-repo.star",
         "patchSetId": 6
