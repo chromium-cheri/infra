@@ -34,6 +34,24 @@
       "parentUuid": "700ed1c0_5a142059",
       "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36860a3e_4d995e85",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-24T14:24:37Z",
+      "side": 1,
+      "message": "\u003e I also want to ask, what feels hacky about this?\n\nWe are adding an override function that explicitly checks if the order_by columns matches one of the 2 specified. What happens if we have the same issue with another query. would we update `override` and add a check for the new fields? If the solution was generic enough, that is every query with custom order by requirements can just re-use it without explicitly adding `if column\u003d...` in `override`, it\u0027d be great. Also, let\u0027s say, in the future someone adds a new table in the Fleet with `devices_offline_percentage` field as well. Ordering by that field would break. These are just examples of how I feel this could go wrong.\n\n\n\u003e Having a generated column could work. I would still need some kind of override on the fronted between device_offline_ratio and the generated column, I\u0027ll look into it.\n\nIsn\u0027t `device_offline_percentage\u003ddevice_offline_ratio*100`? Can\u0027t we do conversion on the frontend?",
+      "parentUuid": "61095856_807a7d51",
+      "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
