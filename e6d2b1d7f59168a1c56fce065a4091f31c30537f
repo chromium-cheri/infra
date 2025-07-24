@@ -52,6 +52,24 @@
       "parentUuid": "61095856_807a7d51",
       "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e054fe6_8b0addaa",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-24T14:28:49Z",
+      "side": 1,
+      "message": "\u003e Isn\u0027t device_offline_percentage\u003ddevice_offline_ratio*100? Can\u0027t we do conversion on the frontend?\n\nNot quite in the frontend it\u0027s displayed as a string `\"42 / 69\"` so I need to query the backend for the two different values, compute the string, and then map it back when I do the sorting\n\nhttps://luci-milo-dev.appspot.com/ui/fleet/labs/p/android/repairs",
+      "parentUuid": "36860a3e_4d995e85",
+      "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
