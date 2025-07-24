@@ -26,7 +26,6 @@ type FleetConsoleFrontend struct {
 	fleetconsolerpc.UnimplementedFleetConsoleServer
 
 	cloudProject            string
-	bbclient                buildbucket.Client
 	adminServiceAddress     string
 	inventoryServiceAddress string
 	inventoryNamespace      string
@@ -58,11 +57,6 @@ func SetUFSClient(consoleFrontend *FleetConsoleFrontend, ufsClient func(context.
 // SetCloudProject sets the cloud project.
 func SetCloudProject(consoleFrontend *FleetConsoleFrontend, cloudProject string) {
 	consoleFrontend.cloudProject = cloudProject
-}
-
-// SetBBClient sets the buildbucket client.
-func SetBBClient(consoleFrontend *FleetConsoleFrontend, bbclient buildbucket.Client) {
-	consoleFrontend.bbclient = bbclient
 }
 
 // SetAdminServiceAddress sets the admin service address.
