@@ -153,6 +153,21 @@ func (b *Builder) trustedLocalUpload(ctx context.Context, step *Step) error {
 	if b.reapiclient == nil || !b.reCacheEnableWrite || !step.cmd.Pure {
 		return nil
 	}
+
+	// Check trustedLocal upload modes
+	switch b.reCacheEnableWriteStrategy {
+	case "remotable":
+		// Upload only remotable steps
+		if !b.allowRemote(step) {
+			return nil
+		}
+	case "full":
+		// Always upload in full mode
+	default:
+		// TODO: should also be asserted at flag parsing time and be unreachable
+		return fmt.Errorf("trusted local upload: unknown strategy %q", b.reCacheEnableWriteStrategy)
+	}
+
 	// Action digests are lazily computed for local so they are not available at this point
 	cmd := step.cmd
 	result, _ := cmd.ActionResult()
