@@ -91,6 +91,29 @@
       },
       "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ee50dd_01b7f196",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T05:23:17Z",
+      "side": 1,
+      "message": "Probably, it\u0027s worth mentioning that the order of the entries is important for this test. If this symlink entry comes later, it should fail as the directory entry would already exist as an intermediate dir of other entries.",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 0
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
