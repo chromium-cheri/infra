@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e737a8a7_abde2ace",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-24T21:41:11Z",
+      "side": 1,
+      "message": "nit: consider to use the string literal directly here, if it\u0027s only used once. Otherwise, we have to scroll up to very top to see the definition.",
+      "range": {
+        "startLine": 160,
+        "startChar": 56,
+        "endLine": 160,
+        "endChar": 72
+      },
+      "revId": "bcdc7f6040ae75c4b041b5d571c27f377d3c7a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
