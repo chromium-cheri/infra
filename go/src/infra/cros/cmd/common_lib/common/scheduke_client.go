@@ -145,7 +145,7 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	}
 	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
+		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: failed to fetch dm pools").Err()
 	}
 
 	// Determine Scheduke instance to send requests to.
