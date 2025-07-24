@@ -35,10 +35,6 @@ func (c *Client) ScheduleRepairTask(
 		c.AdminServiceAddress = ""
 	}
 
-	if !buildbucket.IfUseScheduke(realBuilderName) {
-		c.SchedukeClient = nil
-	}
-
 	di, err := device.GetDeviceInfo(ctx, c.UFSClient, t.UnitName)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get device info").Err()
