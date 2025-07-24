@@ -33,6 +33,24 @@
       "message": "nits: please add description for the fields.",
       "revId": "17e4cb24dad94f4de6100a9257f456cb1e86cdc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bde257_fad62a0e",
+        "filename": "go/src/infra/cros/recovery/models/recovery_version.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-07-24T08:31:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b994e3e1_ce37583b",
+      "revId": "17e4cb24dad94f4de6100a9257f456cb1e86cdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
