@@ -26,7 +26,7 @@ func TestValidateLeaseVM(t *testing.T) {
 				},
 			}
 			err := ValidateLeaseVMRequest(req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - missing host requirements", func(t *ftt.Test) {
 			req := &api.LeaseVMRequest{}
@@ -115,7 +115,7 @@ func TestValidateLeaseVM(t *testing.T) {
 				},
 			}
 			err := ValidateLeaseVMRequest(req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - missing labels for crosfleet", func(t *ftt.Test) {
 			req := &api.LeaseVMRequest{
@@ -180,7 +180,7 @@ func TestValidateReleaseVM(t *testing.T) {
 				GceRegion:  "test-region",
 			}
 			err := ValidateReleaseVMRequest(req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - missing lease id", func(t *ftt.Test) {
 			req := &api.ReleaseVMRequest{
@@ -223,7 +223,7 @@ func TestValidateVMRequirements(t *testing.T) {
 				GceDiskSize:    100,
 			}
 			err := ValidateVMRequirements(req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid request - missing image", func(t *ftt.Test) {
 			req := &api.VMRequirements{
@@ -287,11 +287,11 @@ func TestValidateLeaseParent(t *testing.T) {
 	ftt.Run("Test ValidateLeaseParent", t, func(t *ftt.Test) {
 		t.Run("Valid regex - successful path; only project", func(t *ftt.Test) {
 			err := ValidateLeaseParent("projects/test-project")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Valid regex - successful path; project and zone", func(t *ftt.Test) {
 			err := ValidateLeaseParent("projects/test-project/zones/test-zone")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Valid regex - error; no project", func(t *ftt.Test) {
 			err := ValidateLeaseParent("projects/")

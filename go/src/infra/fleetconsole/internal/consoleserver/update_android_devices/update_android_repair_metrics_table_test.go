@@ -34,7 +34,7 @@ func TestCalculateSlo(t *testing.T) {
 
 	t.Run("Nice SLO", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
 		// 1 offline, 100 total, 10 max allocated
@@ -63,7 +63,7 @@ func TestCalculateSlo(t *testing.T) {
 			WillReturnRows(sqlmock.NewRows(maxAllocatedCols).AddRow(10))
 
 		tx, err := db.BeginTx(ctx, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		slo, minRepairs, offline, total := CalculateSlo(ctx, tx, mockTarget)
 
@@ -76,7 +76,7 @@ func TestCalculateSlo(t *testing.T) {
 
 	t.Run("Watch SLO", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
 		// 9 offline, 100 total, 85 max allocated
@@ -116,7 +116,7 @@ func TestCalculateSlo(t *testing.T) {
 
 	t.Run("Breached SLO", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
 		// 11 offline, 100 total, 80 max allocated
@@ -156,7 +156,7 @@ func TestCalculateSlo(t *testing.T) {
 
 	t.Run("Zero Total Devices", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
 		mock.ExpectQuery(regexp.QuoteMeta(`
@@ -200,7 +200,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 
 	ftt.Run("UpdateAndroidRepairMetricsTable", t, func(t *ftt.Test) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		defer db.Close()
 
 		mockTarget := RunTargetsLabNamesHostGroups{
@@ -245,7 +245,7 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 		).WillReturnResult(sqlmock.NewResult(1, 1))
 
 		tx, err := db.BeginTx(ctx, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = UpdateAndroidRepairMetricsTable(ctx, tx, mockTarget,
 			expectedSLO,
@@ -253,9 +253,9 @@ func TestUpdateAndroidRepairMetricsTable(t *testing.T) {
 			expectedDevicesOffline,
 			expectedTotalDevices,
 		)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

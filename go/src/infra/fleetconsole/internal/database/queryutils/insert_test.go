@@ -26,7 +26,7 @@ func TestInsertBuilder(t *testing.T) {
 		t.Run("insert with all columns", func(t *ftt.Test) {
 			builder := NewInsertBuilder(table).Values("dev1", "ready", "name1")
 			q, err := builder.Build()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{"dev1", "ready", "name1"}))
 			assert.Loosely(t, q.Statement, should.Equal(`INSERT INTO "Devices" ( id, dut_state, dut_name ) VALUES ($1, $2, $3);`))
 		})
@@ -34,7 +34,7 @@ func TestInsertBuilder(t *testing.T) {
 		t.Run("insert with specific columns", func(t *ftt.Test) {
 			builder := NewInsertBuilder(table).Columns(idColumn, dutNameColumn).Values("dev2", "name2")
 			q, err := builder.Build()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{"dev2", "name2"}))
 			assert.Loosely(t, q.Statement, should.Equal(`INSERT INTO "Devices" ( id, dut_name ) VALUES ($1, $2);`))
 		})
@@ -42,7 +42,7 @@ func TestInsertBuilder(t *testing.T) {
 		t.Run("insert with on conflict do nothing", func(t *ftt.Test) {
 			builder := NewInsertBuilder(table).Values("dev3", "busy", "name3").OnConflict(ConflictOn(idColumn))
 			q, err := builder.Build()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{"dev3", "busy", "name3"}))
 			assert.Loosely(t, q.Statement, should.Equal(`INSERT INTO "Devices" ( id, dut_state, dut_name ) VALUES ($1, $2, $3) ON CONFLICT (id) DO NOTHING;`))
 		})
@@ -50,7 +50,7 @@ func TestInsertBuilder(t *testing.T) {
 		t.Run("insert with on conflict do update", func(t *ftt.Test) {
 			builder := NewInsertBuilder(table).Values("dev4", "repair", "name4").OnConflict(ConflictOn(idColumn).Replace(dutStateColumn))
 			q, err := builder.Build()
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{"dev4", "repair", "name4"}))
 			assert.Loosely(t, q.Statement, should.Equal(`INSERT INTO "Devices" ( id, dut_state, dut_name ) VALUES ($1, $2, $3) ON CONFLICT (id) DO UPDATE SET dut_state = EXCLUDED.dut_state;`))
 		})

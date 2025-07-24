@@ -33,12 +33,12 @@ func TestQueryBuilder(t *testing.T) {
 		t.Run("query with all the clauses", func(t *ftt.Test) {
 			builder := NewQueryBuilder(table).WithSelectAllClause().WithFromClause().WithOffsetPagination(20, 10)
 			builder, err := builder.WithWhereClause("dut_state = available", nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			builder, err = builder.WithOrderByClause("id desc", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			builder = builder.WithGroupByClause("id")
 			q, err := builder.Build([]string{"my-realm"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{
 				"available",
 				"my-realm",
@@ -52,12 +52,12 @@ func TestQueryBuilder(t *testing.T) {
 			assert.Loosely(t, builder.sqlLangType, should.Equal(BigQueryLangType))
 			builder = builder.WithSelectAllClause().WithFromClause().WithOffsetPagination(20, 10)
 			builder, err := builder.WithWhereClause("dut_state = available", nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			builder, err = builder.WithOrderByClause("id desc", "")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			builder = builder.WithGroupByClause("id")
 			q, err := builder.Build([]string{"my-realm"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{
 				"available",
 				"my-realm",
@@ -67,14 +67,14 @@ func TestQueryBuilder(t *testing.T) {
 
 		t.Run("query for a specific column's distinct values", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithSelectClause(true, dutStateColumn).WithFromClause().Build(nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.BeEmpty)
 			assert.Loosely(t, testutils.NormalizeSQL(q.Statement), should.Equal("SELECT DISTINCT dut_state FROM \"Devices\";"))
 		})
 
 		t.Run("query for specific ids and with empty realms", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithSelectAllClause().WithFromClause().WithSpecificIdsFilter([]string{"device1", "device2"}).Build([]string{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.Match([]any{
 				"device1",
 				"device2",
@@ -84,7 +84,7 @@ func TestQueryBuilder(t *testing.T) {
 
 		t.Run("query for all columns except dut_state", func(t *ftt.Test) {
 			q, err := NewQueryBuilder(table).WithSelectAllClause(dutStateColumn).WithFromClause().Build([]string{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, q.Parameters, should.BeEmpty)
 			assert.Loosely(t, testutils.NormalizeSQL(q.Statement), should.Equal("SELECT id, dut_name, labels, realm FROM \"Devices\" WHERE (realm IS NULL);"))
 		})

@@ -61,7 +61,7 @@ func TestCountDevices(t *testing.T) {
 			).AddRow(190, 90, 100, 60, 50, 40, 30, 20, 10))
 
 		response, err := consoleFrontend.CountDevices(ctx, &fleetconsolerpc.CountDevicesRequest{})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, response, should.Match(&fleetconsolerpc.CountDevicesResponse{
 			Total: 190,
 			TaskState: &fleetconsolerpc.TaskStateCounts{

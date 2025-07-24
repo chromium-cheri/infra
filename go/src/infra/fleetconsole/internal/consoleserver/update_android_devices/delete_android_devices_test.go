@@ -12,7 +12,6 @@ import (
 	"github.com/DATA-DOG/go-sqlmock"
 
 	"go.chromium.org/luci/common/testing/truth/assert"
-	"go.chromium.org/luci/common/testing/truth/should"
 )
 
 func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
@@ -21,7 +20,7 @@ func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
 
 	t.Run("Delete devices", func(t *testing.T) {
 		db, mock, err := sqlmock.New()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		mock.ExpectBegin()
 		mock.ExpectExec(regexp.QuoteMeta("DELETE FROM android_devices WHERE host_group = $1 AND id NOT IN ($2, $3)")).WithArgs(
@@ -30,7 +29,7 @@ func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
 		mock.ExpectCommit()
 
 		tx, err := db.BeginTx(ctx, nil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		devices := []device{
 			{id: "device1"},
@@ -38,12 +37,12 @@ func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
 		}
 
 		err = deleteAndroidDevicesOfHostNotInList(ctx, tx, "host1", devices)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = tx.Commit()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
