@@ -157,12 +157,13 @@ type ninjaCmdRun struct {
 	buildPprof         string
 	// uploadBuildPprof bool
 
-	fsopt              *hashfs.Option
-	reopt              *reapi.Option
-	reExecEnable       bool
-	reCacheEnableRead  bool
-	reCacheEnableWrite bool
-	reproxyAddr        string
+	fsopt                      *hashfs.Option
+	reopt                      *reapi.Option
+	reExecEnable               bool
+	reCacheEnableRead          bool
+	reCacheEnableWrite         bool
+	reCacheEnableWriteStrategy string
+	reproxyAddr                string
 
 	artfsDir      string
 	artfsEndpoint string
@@ -1202,6 +1203,7 @@ func (c *ninjaCmdRun) init() {
 	c.Flags.BoolVar(&c.reExecEnable, "re_exec_enable", true, "remote exec enable")
 	c.Flags.BoolVar(&c.reCacheEnableRead, "re_cache_enable_read", true, "remote exec cache enable read")
 	c.Flags.BoolVar(&c.reCacheEnableWrite, "re_cache_enable_write", false, "remote exec cache allow local trusted uploads")
+	c.Flags.StringVar(&c.reCacheEnableWriteStrategy, "re_cache_enable_write_strategy", "remotable", `strategy for re_cache_enable_write. "full": upload all local results. "remotable": upload only local executions that could be executed remotely.`)
 	// reclient_helper.py sets the RBE_server_address
 	// https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/e13840bd9a04f464e3bef22afac1976fc15a96a0/reclient_helper.py#138
 	c.reproxyAddr = os.Getenv("RBE_server_address")
@@ -1582,42 +1584,43 @@ func (c *ninjaCmdRun) initBuildOpts(ctx context.Context, projectID string, build
 		clog.Warningf(ctx, "no cache enabled: %v", err)
 	}
 	bopts = build.Options{
-		JobID:                c.jobID,
-		ID:                   c.buildID,
-		StartTime:            c.started,
-		ProjectID:            projectID,
-		Metadata:             config.Metadata,
-		Path:                 buildPath,
-		HashFS:               hashFS,
-		REAPIClient:          ds.client,
-		REExecEnable:         c.reExecEnable,
-		RECacheEnableRead:    c.reCacheEnableRead,
-		RECacheEnableWrite:   c.reCacheEnableWrite,
-		ReproxyAddr:          c.reproxyAddr,
-		ActionSalt:           actionSaltBytes,
-		OutputLocal:          build.OutputLocalFunc(c.fsopt.OutputLocal),
-		Cache:                cache,
-		FailureSummaryWriter: failureSummaryWriter,
-		FailedCommandsWriter: failedCommandsWriter,
-		OutputLogWriter:      outputLogWriter,
-		ExplainWriter:        explainWriter,
-		LocalexecLogWriter:   localexecLogWriter,
-		MetricsJSONWriter:    metricsJSONWriter,
-		TraceExporter:        traceExporter,
-		TraceJSON:            c.traceJSON,
-		Pprof:                c.buildPprof,
-		ResultstoreUploader:  c.resultstoreUploader,
-		Clobber:              c.clobber,
-		Batch:                c.batch,
-		Prepare:              c.prepare,
-		Verbose:              c.verbose,
-		VerboseFailures:      c.verboseFailures,
-		DryRun:               c.dryRun,
-		StrictRemote:         c.strictRemote,
-		FailuresAllowed:      c.failuresAllowed,
-		KeepRSP:              c.debugMode.Keeprsp,
-		KeepDepfile:          c.debugMode.Keepdepfile,
-		Limits:               limits,
+		JobID:                      c.jobID,
+		ID:                         c.buildID,
+		StartTime:                  c.started,
+		ProjectID:                  projectID,
+		Metadata:                   config.Metadata,
+		Path:                       buildPath,
+		HashFS:                     hashFS,
+		REAPIClient:                ds.client,
+		REExecEnable:               c.reExecEnable,
+		RECacheEnableRead:          c.reCacheEnableRead,
+		RECacheEnableWrite:         c.reCacheEnableWrite,
+		RECacheEnableWriteStrategy: c.reCacheEnableWriteStrategy,
+		ReproxyAddr:                c.reproxyAddr,
+		ActionSalt:                 actionSaltBytes,
+		OutputLocal:                build.OutputLocalFunc(c.fsopt.OutputLocal),
+		Cache:                      cache,
+		FailureSummaryWriter:       failureSummaryWriter,
+		FailedCommandsWriter:       failedCommandsWriter,
+		OutputLogWriter:            outputLogWriter,
+		ExplainWriter:              explainWriter,
+		LocalexecLogWriter:         localexecLogWriter,
+		MetricsJSONWriter:          metricsJSONWriter,
+		TraceExporter:              traceExporter,
+		TraceJSON:                  c.traceJSON,
+		Pprof:                      c.buildPprof,
+		ResultstoreUploader:        c.resultstoreUploader,
+		Clobber:                    c.clobber,
+		Batch:                      c.batch,
+		Prepare:                    c.prepare,
+		Verbose:                    c.verbose,
+		VerboseFailures:            c.verboseFailures,
+		DryRun:                     c.dryRun,
+		StrictRemote:               c.strictRemote,
+		FailuresAllowed:            c.failuresAllowed,
+		KeepRSP:                    c.debugMode.Keeprsp,
+		KeepDepfile:                c.debugMode.Keepdepfile,
+		Limits:                     limits,
 	}
 	return bopts, func(err *error) {
 		for i := len(dones) - 1; i >= 0; i-- {

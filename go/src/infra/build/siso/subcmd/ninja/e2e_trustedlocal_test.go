@@ -64,6 +64,7 @@ func TestBuild_TrustedLocal(t *testing.T) {
 		opt.Cache = bcache
 		opt.RECacheEnableRead = true
 		opt.RECacheEnableWrite = true
+		opt.RECacheEnableWriteStrategy = "full"
 		opt.REAPIClient = ds.client
 		opt.OutputLocal = func(context.Context, string) bool { return true }
 		opt.FailuresAllowed = 0
