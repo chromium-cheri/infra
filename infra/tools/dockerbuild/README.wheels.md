@@ -16,8 +16,8 @@ flow for common and less-common situations.
    1. Source archives
       * These will have a `*.tar.gz` file or rarely another type of archive.
          You'll have to fetch this tarball and look to see if it contains any
-         .c or .cc files. If it does not, then follow the instructions
-         in
+         .c or .cc files or other compiled sources. If it does not, then follow
+         the instructions in
          [Adding A Universal Source Wheel](#adding-a-universalsource-wheel).
       * If there are .c or .cc files, instead follow the instructions
          in [Adding A SourceOrPrebuilt Wheel](#adding-a-sourceorprebuilt-wheel).
@@ -217,18 +217,16 @@ and point your .vpython file to it for testing. This can be achieved with the
 commands below.
 
 ```
-# From the root of the infra repo, run the upload command once. This will fail
-# but create the necessary .pkg file. Make sure to replace
+# From the root of the infra repo, run the upload command once. This will
+# create the necessary .pkg file. Make sure to replace
 # websocket_client-1.8.0 with your wheel name.
 $ vpython3 \
   -m \
   infra.tools.dockerbuild \
   --root \
   $PWD/.dockerbuild \
-  --upload-sources \
   wheel-build \
-  --wheel_re websocket_client-1.8.0 \
-  --upload
+  --wheel_re websocket_client-1.8.0
 ```
 Run `ls .dockerbuild/packages` and find the name of the pkg file, e.g.
 `websocket_client-1.8.0-py2.py3-none-any.whl.pkg`.
