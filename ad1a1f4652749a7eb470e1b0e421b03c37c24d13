@@ -88,6 +88,24 @@
       "parentUuid": "c1b09baa_02dfba9b",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9e3081_49cec94c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T04:57:00Z",
+      "side": 1,
+      "message": "Should it need to check if the local fallback step didn\u0027t access to implicit inputs? It\u0027s possible that remote execution failed for a missing input, and local fallback completed successfully. In that case, uploading the result isn\u0027t expected behavior.",
+      "parentUuid": "c1b09baa_02dfba9b",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
