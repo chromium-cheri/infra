@@ -46,7 +46,7 @@ func TestSuccess(t *testing.T) {
 		cfg := basicConfig()
 		err := ValidateConfig(cfg)
 		t.Run("no error is returned.", func(t *ftt.Test) {
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -139,7 +139,7 @@ func TestWriteConfigToDisk(t *testing.T) {
 		t.Run("when WriteConfigToDisk is called", func(t *ftt.Test) {
 			dir, _ := os.MkdirTemp("", "")
 			err := WriteConfigToDisk(dir, want)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("then the side_effects_config.json file contains the original object", func(t *ftt.Test) {
 				f, fileErr := os.Open(filepath.Join(dir, "side_effects_config.json"))
@@ -172,14 +172,14 @@ func TestPopulateTKOPasswordFile(t *testing.T) {
 		fc := newFakeCloudKMSClient()
 		t.Run("when PopulateTKOPasswordFile is called", func(t *ftt.Test) {
 			err := PopulateTKOPasswordFile(ctx, fc, cfg)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("then side_effects.Config is populated with the password file path", func(t *ftt.Test) {
 				assert.Loosely(t, cfg.GetTko().GetMysqlPasswordFile(), should.NotBeEmpty)
 
 				t.Run("which points to a file populated with right contents", func(t *ftt.Test) {
 					got, err := os.ReadFile(cfg.GetTko().GetMysqlPasswordFile())
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, string(got), should.Equal("decrypted-password"))
 
 					os.Remove(cfg.GetTko().GetMysqlPasswordFile())
@@ -199,7 +199,7 @@ func TestCleanupExistingFiles(t *testing.T) {
 		}
 		t.Run("when CleanupTempFiles is called", func(t *ftt.Test) {
 			err := CleanupTempFiles(cfg)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			t.Run("then the password file is removed from both disk and config", func(t *ftt.Test) {
 				_, err := os.Stat(f)
@@ -219,7 +219,7 @@ func TestCleanupNonExistingFiles(t *testing.T) {
 		}
 		t.Run("when CleanupTempFiles is called it does not return an error", func(t *ftt.Test) {
 			err := CleanupTempFiles(cfg)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
