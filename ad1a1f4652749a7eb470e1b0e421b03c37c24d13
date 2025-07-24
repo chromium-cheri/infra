@@ -142,6 +142,24 @@
       "parentUuid": "b0558da2_b245998d",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a516e5a9_54174524",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-24T18:40:40Z",
+      "side": 1,
+      "message": "@ukai@google.com I agree that makes more sense -- updated to \"remotable\" strategy instead\n@jwata@google.com yes let\u0027s use same check -- moved run_cmd.go logic into `b.allowRemote`",
+      "parentUuid": "ad7b2f52_12da8105",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
