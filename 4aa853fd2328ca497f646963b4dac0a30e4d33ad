@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8eea86_898eb87c",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T06:54:27Z",
+      "side": 1,
+      "message": "`RootDirectory()`?",
+      "range": {
+        "startLine": 335,
+        "startChar": 35,
+        "endLine": 335,
+        "endChar": 40
+      },
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28101d63_237e09b0",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-24T06:54:27Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 339,
+        "startChar": 30,
+        "endLine": 339,
+        "endChar": 35
+      },
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
