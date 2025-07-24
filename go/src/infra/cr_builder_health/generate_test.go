@@ -180,7 +180,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		// As 2024/01/06, being a Saturday, is excluded from the health score calculation, the final health score should be UNHEALTHY_SCORE
@@ -213,7 +213,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
@@ -245,7 +245,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(HEALTHY_SCORE))
@@ -277,7 +277,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(HEALTHY_SCORE))
@@ -309,7 +309,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
@@ -341,7 +341,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
@@ -373,7 +373,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(LOW_VALUE_SCORE))
@@ -405,7 +405,7 @@ func TestCalculateIndicators(t *testing.T) {
 		}}
 
 		rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
 
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
@@ -435,7 +435,7 @@ func TestGenerate(t *testing.T) {
 		err := rpcBuildbucket(ctx, rows, client)
 		assert.Loosely(t, client.setHealthCalls, should.Equal(1))
 		assert.Loosely(t, ctx.Err(), should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("RPC Buildbucket is called error", t, func(t *ftt.Test) {
@@ -472,7 +472,7 @@ func TestGenerate(t *testing.T) {
 		err := rpcBuildbucket(ctx, rows, client)
 		assert.Loosely(t, client.setHealthCalls, should.Equal(1))
 		assert.Loosely(t, ctx.Err(), should.BeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }
 

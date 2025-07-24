@@ -179,7 +179,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(HEALTHY_SCORE))
@@ -198,7 +198,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
@@ -218,7 +218,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 		explanation := scoreExplanation(outputRows[0], savedThresholds)
@@ -237,7 +237,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 		explanation := scoreExplanation(outputRows[0], savedThresholds)
@@ -256,7 +256,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(HEALTHY_SCORE))
 		explanation := scoreExplanation(outputRows[0], savedThresholds)
@@ -275,7 +275,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 		explanation := scoreExplanation(outputRows[0], savedThresholds)
@@ -294,7 +294,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 		explanation := scoreExplanation(outputRows[0], savedThresholds)
@@ -333,7 +333,7 @@ func TestSrcConfig(t *testing.T) {
 		}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(2))
 		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(HEALTHY_SCORE))
@@ -375,7 +375,7 @@ func TestSrcConfig(t *testing.T) {
 		}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(2))
 		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
@@ -418,7 +418,7 @@ func TestSrcConfig(t *testing.T) {
 		}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(2))
 		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(LOW_VALUE_SCORE))
@@ -483,7 +483,7 @@ func TestSrcConfig(t *testing.T) {
 		}}
 		savedThresholds := testSrcConfig
 		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(outputRows), should.Equal(1))
 		assert.Loosely(t, outputRows[0].ScoreExplanation, should.BeBlank)
 		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(UNSET_SCORE))
