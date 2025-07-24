@@ -41,6 +41,7 @@ type CrossOverParameters struct {
 	StopServo          bool
 	PartnerMetadata    *api.PartnerMetadata
 	KernelPrebuilts    *api.KernelPrebuilts
+	UseFastboot        bool
 }
 
 // CrossOverInitState starts the servod process.
@@ -57,6 +58,9 @@ func NewCrossOverInitState(params *CrossOverParameters) commonutils.ServiceState
 func (s CrossOverInitState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
 	// Generate the ADB address for the keep alive command
 	address := fmt.Sprintf("%s:%v", s.params.Dut.GetChromeos().GetSsh().GetAddress(), "5555")
+
+	// using fastboot states
+	s.params.UseFastboot = true
 
 	// Create the CLI command to be called by bash.
 	//
@@ -91,6 +95,9 @@ func (s CrossOverInitState) Execute(ctx context.Context, log *log.Logger) (*anyp
 }
 
 func (s CrossOverInitState) Next() commonutils.ServiceState {
+	if s.params.UseFastboot {
+		return NewFastbootSetupState(s.params)
+	}
 	return NewSetupUSBState(s.params)
 }
 
