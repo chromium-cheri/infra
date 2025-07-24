@@ -47,7 +47,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Private test name and public auth group member", func(t *ftt.Test) {
 			req := &api.CheckFleetTestsPolicyRequest{
@@ -76,7 +76,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(newCtx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Private test name and not a public auth group member", func(t *ftt.Test) {
 			req := &api.CheckFleetTestsPolicyRequest{
@@ -91,7 +91,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Public test and private board", func(t *ftt.Test) {
 			req := &api.CheckFleetTestsPolicyRequest{
@@ -184,7 +184,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Private Model and Public Board With Public Models - returns error", func(t *ftt.Test) {
 			configuration.AddPublicBoardModelData(ctx, "fakePrivateBoard", []string{"fakeModelLaunched"}, true)
@@ -209,7 +209,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Missing Image", func(t *ftt.Test) {
 			req := &api.CheckFleetTestsPolicyRequest{
@@ -250,7 +250,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Invalid Image for Public Board", func(t *ftt.Test) {
 			configuration.AddPublicBoardModelData(ctx, "hana", []string{"hana"}, false)
@@ -264,7 +264,7 @@ func TestIsValidPublicChromiumTest(t *testing.T) {
 
 			err := IsValidTest(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -286,7 +286,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeTrue)
 		})
 		t.Run("happy path - request with test service account", func(t *ftt.Test) {
@@ -306,7 +306,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeTrue)
 		})
 		t.Run("Test service account not a public auth group member - Returns false", func(t *ftt.Test) {
@@ -323,7 +323,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeFalse)
 		})
 		t.Run("No Test service account and empty context - Returns false", func(t *ftt.Test) {
@@ -339,7 +339,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeFalse)
 		})
 		t.Run("Not a public group member", func(t *ftt.Test) {
@@ -355,7 +355,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeFalse)
 		})
 		t.Run("Nil State - Returns false", func(t *ftt.Test) {
@@ -369,7 +369,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeFalse)
 		})
 		t.Run("Nil State DB - Returns false", func(t *ftt.Test) {
@@ -384,7 +384,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 			})
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeFalse)
 		})
 		t.Run("Anonymous Identity - Returns true", func(t *ftt.Test) {
@@ -399,7 +399,7 @@ func TestIsPublicGroupMember(t *testing.T) {
 			})
 			publicGroupMember, err := isPublicGroupMember(ctx, req)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, publicGroupMember, should.BeTrue)
 		})
 	})
@@ -414,7 +414,7 @@ func TestImportPublicBoardsAndModels(t *testing.T) {
 
 			err := ImportPublicBoardsAndModels(ctx, mockDevice)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Happy Path Check DataStore", func(t *ftt.Test) {
 			mockDevice := mockDevices()
@@ -423,7 +423,7 @@ func TestImportPublicBoardsAndModels(t *testing.T) {
 			entity, err := configuration.GetPublicBoardModelData(ctx, LAUNCHED_BOARD)
 
 			assert.Loosely(t, dataerr, should.BeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entity.Board, should.Equal(LAUNCHED_BOARD))
 			assert.Loosely(t, len(entity.Models), should.Equal(4))
 			assert.Loosely(t, entity.BoardHasPrivateModels, should.BeFalse)
@@ -455,7 +455,7 @@ func TestImportPublicBoardsAndModels(t *testing.T) {
 			entity, err := configuration.GetPublicBoardModelData(ctx, LAUNCHED_BOARD_PRIVATE_MODELS)
 
 			assert.Loosely(t, dataerr, should.BeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entity, should.NotBeNil)
 			assert.Loosely(t, len(entity.Models), should.Equal(2))
 			assert.Loosely(t, entity.BoardHasPrivateModels, should.BeTrue)
@@ -467,7 +467,7 @@ func TestImportPublicBoardsAndModels(t *testing.T) {
 			entity, err := configuration.GetPublicBoardModelData(ctx, LAUNCHED_BOARD_NO_MODELS)
 
 			assert.Loosely(t, dataerr, should.BeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, entity.Board, should.Equal(LAUNCHED_BOARD_NO_MODELS))
 			assert.Loosely(t, len(entity.Models), should.Equal(1))
 			assert.Loosely(t, entity.Models, should.Match([]string{LAUNCHED_BOARD_NO_MODELS}))
@@ -483,7 +483,7 @@ func TestValidatePublicBoardModel(t *testing.T) {
 	ftt.Run("Validate Board and Model", t, func(t *ftt.Test) {
 		t.Run("Happy Path", func(t *ftt.Test) {
 			err := validatePublicBoardModel(ctx, "eve", "eve")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 		t.Run("Private Board", func(t *ftt.Test) {
 			err := validatePublicBoardModel(ctx, "board", "eve")

@@ -84,7 +84,7 @@ func TestGetAllHwidData(t *testing.T) {
 		t.Run("happy path", func(t *ftt.Test) {
 			resp, err := getAllHwidData(ctx)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(bqMsgs))
 		})
 	})

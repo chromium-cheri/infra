@@ -31,7 +31,7 @@ func TestGetDeviceLabels(t *testing.T) {
 					ResourceType: ufspb.ResourceType_RESOURCE_TYPE_BROWSER_DEVICE,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			deviceLabels1 := createResp[0]
 			deviceLabels1.Name = util.AddPrefix(util.DeviceLabelsCollection, deviceLabels1.Name)
 
@@ -39,7 +39,7 @@ func TestGetDeviceLabels(t *testing.T) {
 				Hostname: util.AddPrefix(util.DeviceLabelsCollection, "vms/devicelabels-1"),
 			}
 			resp, err := tf.Fleet.GetDeviceLabels(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(deviceLabels1))
 		})
 		t.Run("Get DeviceLabels by non-existing ID", func(t *ftt.Test) {
@@ -92,7 +92,7 @@ func TestListDeviceLabels(t *testing.T) {
 	}
 	ftt.Run("ListDeviceLabels", t, func(t *ftt.Test) {
 		_, err := inventory.BatchUpdateDeviceLabels(ctx, deviceLabelsList)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("List DeviceLabels - page_size negative - error", func(t *ftt.Test) {
 			resp, err := tf.Fleet.ListDeviceLabels(tf.C, &ufsAPI.ListDeviceLabelsRequest{
 				PageSize: -5,
@@ -115,7 +115,7 @@ func TestListDeviceLabels(t *testing.T) {
 				Filter:   "resourcetype=RESOURCE_TYPE_CHROMEOS_DEVICE",
 				PageSize: 5,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetLabels(), should.HaveLength(2))
 			assert.Loosely(t, ufsAPI.ParseResources(resp.GetLabels(), "Name"), should.Match([]string{"devicelabels/machineLSEs/devicelabels-list-1", "devicelabels/machineLSEs/devicelabels-list-2"}))
 		})

@@ -35,12 +35,12 @@ func TestListState(t *testing.T) {
 		}
 		t.Run("happy path with single filter", func(t *ftt.Test) {
 			_, err := BatchUpdateStates(ctx, states)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, _, err := ListStateRecords(ctx, 10, "", map[string][]any{
 				"resource_type": {"vms"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(2))
 			for _, r := range resp {
 				assert.Loosely(t, r.GetResourceName(), should.BeIn([]string{"vms/abc-1", "vms/abc-2"}...))
@@ -48,13 +48,13 @@ func TestListState(t *testing.T) {
 		})
 		t.Run("happy path with multiple filter", func(t *ftt.Test) {
 			_, err := BatchUpdateStates(ctx, states)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, _, err := ListStateRecords(ctx, 10, "", map[string][]any{
 				"resource_type": {"vms"},
 				"state":         {"STATE_SERVING"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0].GetResourceName(), should.Equal("vms/abc-1"))
 		})

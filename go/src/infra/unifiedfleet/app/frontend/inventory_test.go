@@ -159,13 +159,13 @@ func TestCreateMachineLSE(t *testing.T) {
 				Name: "machine-1",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			mlsePrototype := &ufspb.MachineLSEPrototype{
 				Name: "browser:no-vm",
 			}
 			_, err = configuration.CreateMachineLSEPrototype(ctx, mlsePrototype)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE1 := mockMachineLSE("machineLSE-1")
 			machineLSE1.MachineLsePrototype = "browser:no-vm"
@@ -178,7 +178,7 @@ func TestCreateMachineLSE(t *testing.T) {
 				MachineLSEId: "machinelse-1",
 			}
 			resp, err := tf.Fleet.CreateMachineLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 		})
 
@@ -251,13 +251,13 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-0",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-1",
 				Machines: []string{"machine-0"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE := mockMachineLSE("machineLSE-1")
 			machineLSE.Machines = []string{"machine-0"}
@@ -265,7 +265,7 @@ func TestUpdateMachineLSE(t *testing.T) {
 				MachineLSE: machineLSE,
 			}
 			resp, err := tf.Fleet.UpdateMachineLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE))
 		})
 
@@ -274,13 +274,13 @@ func TestUpdateMachineLSE(t *testing.T) {
 				Name: "machine-1",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-state",
 				Machines: []string{"machine-1"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machineLSE := mockMachineLSE("machineLSE-state")
 			machineLSE.Machines = []string{"machine-1"}
@@ -289,10 +289,10 @@ func TestUpdateMachineLSE(t *testing.T) {
 				MachineLSE: machineLSE,
 			}
 			resp, err := tf.Fleet.UpdateMachineLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE))
 			s, err := state.GetStateRecord(ctx, "hosts/machinelse-state")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_DEPLOYED_TESTING))
 		})
 
@@ -341,14 +341,14 @@ func TestGetMachineLSE(t *testing.T) {
 			machineLSE1, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name: "machinelse-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			machineLSE1.Name = util.AddPrefix(util.MachineLSECollection, machineLSE1.Name)
 
 			req := &ufsAPI.GetMachineLSERequest{
 				Name: util.AddPrefix(util.MachineLSECollection, "machinelse-1"),
 			}
 			resp, err := tf.Fleet.GetMachineLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSE1))
 		})
 		t.Run("Get machineLSE by non-existing ID", func(t *ftt.Test) {
@@ -406,19 +406,19 @@ func TestCreateVM(t *testing.T) {
 			_, err := tf.Fleet.CreateVM(ctx, &ufsAPI.CreateVMRequest{
 				Vm: vm1,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := tf.Fleet.GetVM(ctx, &ufsAPI.GetVMRequest{
 				Name: util.AddPrefix(util.VMCollection, "inventory-create-vm1"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetName(), should.Equal("vms/inventory-create-vm1"))
 			assert.Loosely(t, resp.GetZone(), should.Equal(ufspb.Zone_ZONE_CHROMEOS3.String()))
 			assert.Loosely(t, resp.GetMachineLseId(), should.Equal("inventory-create-host"))
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_REGISTERED))
 
 			s, err := state.GetStateRecord(ctx, "vms/inventory-create-vm1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 		})
 
@@ -458,17 +458,17 @@ func TestCreateVM(t *testing.T) {
 					Vlan: "vlan-1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := tf.Fleet.GetVM(ctx, &ufsAPI.GetVMRequest{
 				Name: util.AddPrefix(util.VMCollection, "inventory-create-vm2"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetVlan(), should.Equal("vlan-1"))
 			dhcp, err := configuration.GetDHCPConfig(ctx, "inventory-create-vm2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": dhcp.GetIp()})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 		})
@@ -500,18 +500,18 @@ func TestUpdateVM(t *testing.T) {
 			_, err := tf.Fleet.CreateVM(ctx, &ufsAPI.CreateVMRequest{
 				Vm: vm1,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vm, err := tf.Fleet.GetVM(ctx, &ufsAPI.GetVMRequest{
 				Name: util.AddPrefix(util.VMCollection, "inventory-update-vm1"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			vm.UpdateTime = nil
 
 			req := &ufsAPI.UpdateVMRequest{
 				Vm: vm1,
 			}
 			resp, err := tf.Fleet.UpdateVM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp.UpdateTime = nil
 			assert.Loosely(t, resp, should.Match(vm))
 		})
@@ -524,17 +524,17 @@ func TestUpdateVM(t *testing.T) {
 			_, err := tf.Fleet.CreateVM(ctx, &ufsAPI.CreateVMRequest{
 				Vm: vm1,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			vm1.ResourceState = ufspb.State_STATE_DEPLOYED_TESTING
 			req := &ufsAPI.UpdateVMRequest{
 				Vm: vm1,
 			}
 			resp, err := tf.Fleet.UpdateVM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Equal(ufspb.State_STATE_DEPLOYED_TESTING))
 			s, err := state.GetStateRecord(ctx, "vms/inventory-update-vm2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_DEPLOYED_TESTING))
 		})
 
@@ -613,13 +613,13 @@ func TestDeleteVM(t *testing.T) {
 			_, err := tf.Fleet.CreateVM(ctx, &ufsAPI.CreateVMRequest{
 				Vm: vm1,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &ufsAPI.DeleteVMRequest{
 				Name: util.AddPrefix(util.VMCollection, "inventory-delete-vm1"),
 			}
 			_, err = tf.Fleet.DeleteVM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetVM(tf.C, "inventory-delete-vm1")
 			assert.Loosely(t, res, should.BeNil)
@@ -642,13 +642,13 @@ func TestDeleteVM(t *testing.T) {
 					Ip: "192.168.40.18",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &ufsAPI.DeleteVMRequest{
 				Name: util.AddPrefix(util.VMCollection, "inventory-delete-vm2"),
 			}
 			_, err = tf.Fleet.DeleteVM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetVM(tf.C, "inventory-delete-vm2")
 			assert.Loosely(t, res, should.BeNil)
@@ -659,7 +659,7 @@ func TestDeleteVM(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.18"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeFalse)
 		})
@@ -734,7 +734,7 @@ func TestListVMs(t *testing.T) {
 	}
 	ftt.Run("ListVMs", t, func(t *ftt.Test) {
 		_, err := inventory.BatchUpdateVMs(ctx, vms)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		t.Run("ListVMs - page_size negative - error", func(t *ftt.Test) {
 			resp, err := tf.Fleet.ListVMs(tf.C, &ufsAPI.ListVMsRequest{
 				PageSize: -5,
@@ -758,7 +758,7 @@ func TestListVMs(t *testing.T) {
 				Filter:   "os=os-1 & state=serving",
 				PageSize: 5,
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetVms(), should.HaveLength(2))
 			assert.Loosely(t, ufsAPI.ParseResources(resp.GetVms(), "Name"), should.Match([]string{"vm-list-1", "vm-list-2"}))
 		})
@@ -794,7 +794,7 @@ func TestListMachineLSEs(t *testing.T) {
 			req := &ufsAPI.ListMachineLSEsRequest{}
 			resp, err := tf.Fleet.ListMachineLSEs(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.MachineLSEs, should.Match(machineLSEs))
 		})
 
@@ -812,7 +812,7 @@ func TestListMachineLSEs(t *testing.T) {
 				Filter: "machine=mac-1 & machineprototype=mlsep-1",
 			}
 			resp, err := tf.Fleet.ListMachineLSEs(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.MachineLSEs, should.BeNil)
 		})
 
@@ -821,7 +821,7 @@ func TestListMachineLSEs(t *testing.T) {
 				Filter: "machine=mac-1",
 			}
 			resp, err := tf.Fleet.ListMachineLSEs(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.MachineLSEs, should.Match(machineLSEs))
 		})
 	})
@@ -838,20 +838,20 @@ func TestDeleteMachineLSE(t *testing.T) {
 				Name: "machine-1",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-1",
 				Hostname: "machinelse-1",
 				Machines: []string{"machine-1"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &ufsAPI.DeleteMachineLSERequest{
 				Name: util.AddPrefix(util.MachineLSECollection, "machineLSE-1"),
 			}
 			_, err = tf.Fleet.DeleteMachineLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetMachineLSE(tf.C, "machineLSE-1")
 			assert.Loosely(t, res, should.BeNil)
@@ -863,7 +863,7 @@ func TestDeleteMachineLSE(t *testing.T) {
 				Name: "machine-with-ip",
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-with-ip",
@@ -871,14 +871,14 @@ func TestDeleteMachineLSE(t *testing.T) {
 				Nic:      "eth0",
 				Machines: []string{"machine-1"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
 				{
 					Hostname: "machinelse-with-ip",
 					Ip:       "1.2.3.4",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateIPs(ctx, []*ufspb.IP{
 				{
 					Id:       "vlan:1234",
@@ -888,13 +888,13 @@ func TestDeleteMachineLSE(t *testing.T) {
 					Occupied: true,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &ufsAPI.DeleteMachineLSERequest{
 				Name: util.AddPrefix(util.MachineLSECollection, "machineLSE-with-ip"),
 			}
 			_, err = tf.Fleet.DeleteMachineLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetMachineLSE(tf.C, "machineLSE-1")
 			assert.Loosely(t, res, should.BeNil)
@@ -906,7 +906,7 @@ func TestDeleteMachineLSE(t *testing.T) {
 			s, _ := status.FromError(err)
 			assert.Loosely(t, s.Code(), should.Equal(codes.NotFound))
 			ips, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.4"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ips, should.HaveLength(1))
 			assert.Loosely(t, ips[0].GetOccupied(), should.BeFalse)
 		})
@@ -976,7 +976,7 @@ func TestCreateRackLSE(t *testing.T) {
 				RackLSEId: "rackLSE-1",
 			}
 			resp, err := tf.Fleet.CreateRackLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 		})
 
@@ -1042,13 +1042,13 @@ func TestUpdateRackLSE(t *testing.T) {
 				RackLSEId: "rackLSE-1",
 			}
 			resp, err := tf.Fleet.CreateRackLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 			ureq := &ufsAPI.UpdateRackLSERequest{
 				RackLSE: rackLSE2,
 			}
 			resp, err = tf.Fleet.UpdateRackLSE(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE2))
 		})
 
@@ -1107,14 +1107,14 @@ func TestGetRackLSE(t *testing.T) {
 			RackLSEId: "rackLSE-1",
 		}
 		resp, err := tf.Fleet.CreateRackLSE(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(rackLSE1))
 		t.Run("Get rackLSE by existing ID", func(t *ftt.Test) {
 			req := &ufsAPI.GetRackLSERequest{
 				Name: util.AddPrefix(util.RackLSECollection, "rackLSE-1"),
 			}
 			resp, err := tf.Fleet.GetRackLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSE1))
 		})
 		t.Run("Get rackLSE by non-existing ID", func(t *ftt.Test) {
@@ -1176,7 +1176,7 @@ func TestListRackLSEs(t *testing.T) {
 			req := &ufsAPI.ListRackLSEsRequest{}
 			resp, err := tf.Fleet.ListRackLSEs(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.RackLSEs, should.Match(rackLSEs))
 		})
 
@@ -1194,7 +1194,7 @@ func TestListRackLSEs(t *testing.T) {
 				Filter: "rack=rack-1 & rackprototype=mlsep-1",
 			}
 			resp, err := tf.Fleet.ListRackLSEs(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.RackLSEs, should.BeNil)
 		})
 
@@ -1203,7 +1203,7 @@ func TestListRackLSEs(t *testing.T) {
 				Filter: "rack=rack-1",
 			}
 			resp, err := tf.Fleet.ListRackLSEs(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.RackLSEs, should.Match(rackLSEs))
 		})
 	})
@@ -1221,14 +1221,14 @@ func TestDeleteRackLSE(t *testing.T) {
 			RackLSEId: "rackLSE-1",
 		}
 		resp, err := tf.Fleet.CreateRackLSE(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(rackLSE1))
 		t.Run("Delete rackLSE by existing ID", func(t *ftt.Test) {
 			req := &ufsAPI.DeleteRackLSERequest{
 				Name: util.AddPrefix(util.RackLSECollection, "rackLSE-1"),
 			}
 			_, err := tf.Fleet.DeleteRackLSE(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			greq := &ufsAPI.GetRackLSERequest{
 				Name: util.AddPrefix(util.RackLSECollection, "rackLSE-1"),
 			}
@@ -1278,7 +1278,7 @@ func TestGetMachineLSEDeployment(t *testing.T) {
 					SerialNumber: "dr-get-1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dr1, should.HaveLength(1))
 			dr1[0].SerialNumber = util.AddPrefix(util.MachineLSEDeploymentCollection, dr1[0].SerialNumber)
 
@@ -1286,7 +1286,7 @@ func TestGetMachineLSEDeployment(t *testing.T) {
 				Name: util.AddPrefix(util.MachineLSEDeploymentCollection, "dr-get-1"),
 			}
 			resp, err := tf.Fleet.GetMachineLSEDeployment(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dr1[0]))
 		})
 		t.Run("Get machine lse deployment record by non-existing ID", func(t *ftt.Test) {
@@ -1332,7 +1332,7 @@ func TestCreateSchedulingUnit(t *testing.T) {
 				SchedulingUnitId: "su-1",
 			}
 			resp, err := tf.Fleet.CreateSchedulingUnit(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(su))
 		})
 
@@ -1389,7 +1389,7 @@ func TestUpdateSchedulingUnit(t *testing.T) {
 				SchedulingUnit: su1,
 			}
 			resp, err := tf.Fleet.UpdateSchedulingUnit(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(su1))
 		})
 
@@ -1483,7 +1483,7 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 				Name: util.AddPrefix(util.SchedulingUnitCollection, "su-1"),
 			}
 			_, err := tf.Fleet.DeleteSchedulingUnit(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := inventory.GetSchedulingUnit(tf.C, "su-1")
 			assert.Loosely(t, res, should.BeNil)
@@ -1541,7 +1541,7 @@ func TestListSchedulingUnits(t *testing.T) {
 			req := &ufsAPI.ListSchedulingUnitsRequest{}
 			resp, err := tf.Fleet.ListSchedulingUnits(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.SchedulingUnits, should.Match(schedulingUnits))
 		})
 
@@ -1631,7 +1631,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: "browser-host1",
 			}
 			resp, err := tf.Fleet.GetDeviceData(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceType(), should.Equal(ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_BROWSER_DEVICE))
 			assert.Loosely(t, resp.GetBrowserDeviceData().GetHost().GetHostname(), should.Equal("browser-host1"))
@@ -1642,7 +1642,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: "browser-vm1",
 			}
 			resp, err := tf.Fleet.GetDeviceData(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetResourceType(), should.Equal(ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_BROWSER_DEVICE))
 			assert.Loosely(t, resp.GetBrowserDeviceData().GetVm().GetName(), should.Equal("browser-vm1"))
@@ -1653,7 +1653,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: util.AddPrefix(util.SchedulingUnitCollection, "su-1"),
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			resp.GetSchedulingUnit().Name = util.RemovePrefix(resp.GetSchedulingUnit().Name)
 			assert.Loosely(t, resp.GetSchedulingUnit(), should.Match(su))
@@ -1665,7 +1665,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: util.AddPrefix(util.MachineLSECollection, "lse-1"),
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeOsDeviceData().GetLabConfig(), should.Match(machinelse))
 			assert.Loosely(t, resp.GetChromeOsDeviceData().GetMachine(), should.Match(machine))
@@ -1695,7 +1695,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: util.AddPrefix(util.MachineLSECollection, "lse-os-1"),
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeOsDeviceData().GetLabConfig(), should.Match(machineOsLse))
 			assert.Loosely(t, resp.GetChromeOsDeviceData().GetMachine(), should.Match(machineOs))
@@ -1713,7 +1713,7 @@ func TestGetDeviceData(t *testing.T) {
 				DeviceId: "machine-1",
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromeOsDeviceData().GetLabConfig(), should.Match(machinelse))
 			assert.Loosely(t, resp.GetChromeOsDeviceData().GetMachine(), should.Match(machine))
@@ -1725,7 +1725,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: util.AddPrefix(util.MachineLSECollection, "admlse-1"),
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetAttachedDeviceData().GetLabConfig(), should.Match(admlse))
 			assert.Loosely(t, resp.GetAttachedDeviceData().GetMachine(), should.Match(adm))
@@ -1755,7 +1755,7 @@ func TestGetDeviceData(t *testing.T) {
 				Hostname: util.AddPrefix(util.MachineLSECollection, "admlse-os-1"),
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetAttachedDeviceData().GetLabConfig(), should.Match(admlse))
 			assert.Loosely(t, resp.GetAttachedDeviceData().GetMachine(), should.Match(adm))
@@ -1773,7 +1773,7 @@ func TestGetDeviceData(t *testing.T) {
 				DeviceId: "adm-1",
 			}
 			resp, err := tf.Fleet.GetDeviceData(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetAttachedDeviceData().GetLabConfig(), should.Match(admlse))
 			assert.Loosely(t, resp.GetAttachedDeviceData().GetMachine(), should.Match(adm))
@@ -1889,7 +1889,7 @@ func TestGetDUTsForLabstation(t *testing.T) {
 		}
 
 		resp, err := tf.Fleet.GetDUTsForLabstation(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(&ufsAPI.GetDUTsForLabstationResponse{
 			Items: []*ufsAPI.GetDUTsForLabstationResponse_LabstationMapping{
 				{
@@ -1905,7 +1905,7 @@ func TestGetDUTsForLabstation(t *testing.T) {
 		}
 
 		resp, err = tf.Fleet.GetDUTsForLabstation(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(&ufsAPI.GetDUTsForLabstationResponse{
 			Items: []*ufsAPI.GetDUTsForLabstationResponse_LabstationMapping{
 				{

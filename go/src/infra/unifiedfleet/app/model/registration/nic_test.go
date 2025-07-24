@@ -33,7 +33,7 @@ func TestCreateNic(t *testing.T) {
 	ftt.Run("CreateNic", t, func(t *ftt.Test) {
 		t.Run("Create new nic", func(t *ftt.Test) {
 			resp, err := CreateNic(ctx, nic1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic1))
 		})
 		t.Run("Create existing nic", func(t *ftt.Test) {
@@ -61,11 +61,11 @@ func TestUpdateNic(t *testing.T) {
 	ftt.Run("UpdateNic", t, func(t *ftt.Test) {
 		t.Run("Update existing nic", func(t *ftt.Test) {
 			resp, err := CreateNic(ctx, nic1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic1))
 
 			resp, err = UpdateNic(ctx, nic2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic2))
 		})
 		t.Run("Update non-existing nic", func(t *ftt.Test) {
@@ -90,10 +90,10 @@ func TestGetNic(t *testing.T) {
 	ftt.Run("GetNic", t, func(t *ftt.Test) {
 		t.Run("Get nic by existing ID", func(t *ftt.Test) {
 			resp, err := CreateNic(ctx, nic1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic1))
 			resp, err = GetNic(ctx, "Nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic1))
 		})
 		t.Run("Get nic by non-existing ID", func(t *ftt.Test) {
@@ -134,7 +134,7 @@ func TestListNics(t *testing.T) {
 			resp, nextPageToken, err := ListNics(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nics))
 		})
 
@@ -142,12 +142,12 @@ func TestListNics(t *testing.T) {
 			resp, nextPageToken, err := ListNics(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nics[:3]))
 
 			resp, _, err = ListNics(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nics[3:]))
 		})
 	})
@@ -165,7 +165,7 @@ func TestDeleteNic(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(nic2))
 
 			err := DeleteNic(ctx, "nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = GetNic(ctx, "nic-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -194,13 +194,13 @@ func TestBatchUpdateNics(t *testing.T) {
 		for i := range 4 {
 			nic1 := mockNic(fmt.Sprintf("nic-%d", i))
 			resp, err := CreateNic(ctx, nic1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic1))
 			nics = append(nics, resp)
 		}
 		t.Run("BatchUpdate all nics", func(t *ftt.Test) {
 			resp, err := BatchUpdateNics(ctx, nics)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nics))
 		})
 		t.Run("BatchUpdate existing and non-existing nics", func(t *ftt.Test) {
@@ -239,17 +239,17 @@ func TestQueryNicByPropertyName(t *testing.T) {
 		nics1 = append(nics1, dummyNic)
 		t.Run("Query By existing Switch keysonly", func(t *ftt.Test) {
 			resp, err := QueryNicByPropertyName(ctx, "switch_id", "switch-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nics1))
 		})
 		t.Run("Query By non-existing Switch", func(t *ftt.Test) {
 			resp, err := QueryNicByPropertyName(ctx, "switch_id", "switch-2", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing Switch", func(t *ftt.Test) {
 			resp, err := QueryNicByPropertyName(ctx, "switch_id", "switch-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nics))
 		})
 	})

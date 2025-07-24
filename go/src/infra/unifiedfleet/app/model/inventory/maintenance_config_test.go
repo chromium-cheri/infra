@@ -29,10 +29,10 @@ func TestGetMaintenanceConfig(t *testing.T) {
 	ftt.Run("GetMaintenanceConfig", t, func(t *ftt.Test) {
 		t.Run("Get maintenance configuration by name", func(t *ftt.Test) {
 			resp, err := UpdateMaintenanceConfigs(ctx, []*ufspb.MaintenanceConfig{config1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp[0], should.Match(config1))
 			respDr, err := GetMaintenanceConfig(ctx, "chromium-gpu-test_luci.chromium.gpu.ci_1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, respDr, should.Match(config1))
 		})
 		t.Run("Get maintenance configuration by non-existing name", func(t *ftt.Test) {
@@ -57,7 +57,7 @@ func TestUpdateMaintenanceConfigs(t *testing.T) {
 		t.Run("Update non-existing maintenanceConfigs", func(t *ftt.Test) {
 			config1 := mockMaintenanceConfig("chromium-gpu-test_luci.chromium.gpu.ci_1")
 			resp, err := UpdateMaintenanceConfigs(ctx, []*ufspb.MaintenanceConfig{config1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0], should.Match(config1))
 		})
@@ -66,10 +66,10 @@ func TestUpdateMaintenanceConfigs(t *testing.T) {
 			config1 := mockMaintenanceConfig("chromium-gpu-test_luci.chromium.gpu.ci_1")
 			resp, err := UpdateMaintenanceConfigs(ctx, []*ufspb.MaintenanceConfig{config1})
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = UpdateMaintenanceConfigs(ctx, []*ufspb.MaintenanceConfig{config1})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(1))
 			assert.Loosely(t, resp[0], should.Match(config1))
 		})

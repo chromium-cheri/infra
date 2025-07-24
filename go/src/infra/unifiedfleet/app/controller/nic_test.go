@@ -53,7 +53,7 @@ func TestCreateNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -66,12 +66,12 @@ func TestCreateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			switch1 := &ufspb.Switch{
 				Name: "nic-create-switch-1",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic2 := &ufspb.Nic{
 				Name:    "nic-create-2",
@@ -94,35 +94,35 @@ func TestCreateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-20",
 				Machine: "machine-10",
 			}
 			resp, err := CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 
 			mresp, err := GetMachine(ctx, "machine-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, mresp.GetChromeBrowserMachine().GetNicObjects()[0].GetName(), should.Match("nic-20"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("nic"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "machines/machine-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "nics/nic-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "machines/machine-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -137,7 +137,7 @@ func TestCreateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-25",
@@ -145,11 +145,11 @@ func TestCreateNic(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			resp, err := CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-25")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -170,10 +170,10 @@ func TestCreateNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Switch with SwitchID switch-1"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(0))
 		})
 
@@ -182,7 +182,7 @@ func TestCreateNic(t *testing.T) {
 				Name: "switch-2",
 			}
 			_, err := registration.CreateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic2 := &ufspb.Nic{
 				Name:    "nic-2",
@@ -192,11 +192,11 @@ func TestCreateNic(t *testing.T) {
 				},
 			}
 			resp, err := CreateNic(ctx, nic2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic2))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -214,7 +214,7 @@ func TestCreateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-26",
@@ -237,7 +237,7 @@ func TestCreateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-27",
@@ -271,7 +271,7 @@ func TestUpdateNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -286,7 +286,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-2",
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic2 := &ufspb.Nic{
 				Name:    "nic-2",
@@ -301,7 +301,7 @@ func TestUpdateNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("here is no Switch with SwitchID switch-1"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -316,7 +316,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-4",
@@ -328,14 +328,14 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-3",
 				Machine: "machine-3",
 			}
 			_, err = registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic = &ufspb.Nic{
 				Name:    "nic-3",
@@ -343,13 +343,13 @@ func TestUpdateNic(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateNic(ctx, nic, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(nic))
 
 			// Verify the changes
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 		})
 
@@ -364,7 +364,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-5",
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic = &ufspb.Nic{
 				Name:    "nic-6",
@@ -376,7 +376,7 @@ func TestUpdateNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Machine with MachineID machine-6 in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -395,7 +395,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			resp, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Match(ufspb.State_STATE_UNSPECIFIED))
 
 			nic1 := &ufspb.Nic{
@@ -407,7 +407,7 @@ func TestUpdateNic(t *testing.T) {
 				ResourceState: ufspb.State_STATE_NEEDS_REPAIR,
 			}
 			resp, err = UpdateNic(ctx, nic1, &field_mask.FieldMask{Paths: []string{"portName", "macAddress", "resourceState"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetMachine(), should.Match("machine-7.1"))
 			assert.Loosely(t, resp.GetSwitchInterface().GetSwitch(), should.Match("switch-7"))
@@ -430,7 +430,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			resp, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.GetResourceState(), should.Match(ufspb.State_STATE_UNSPECIFIED))
 
 			nic1 := &ufspb.Nic{
@@ -441,7 +441,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			resp, err = UpdateNic(ctx, nic1, &field_mask.FieldMask{Paths: []string{"portName", "macAddress", "resourceState"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetMachine(), should.Match("machine-7.2"))
 			assert.Loosely(t, resp.GetResourceState(), should.Match(ufspb.State_STATE_NEEDS_REPAIR))
@@ -469,7 +469,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "lse-partial-update-mac",
@@ -478,13 +478,13 @@ func TestUpdateNic(t *testing.T) {
 				Nic:      "nic-8",
 			})
 			assert.Loosely(t, lse, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "lse-partial-update-mac2",
 				Hostname: "lse-partial-update-mac2",
 				Machines: []string{"machine-8-8"},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp := &ufspb.DHCPConfig{
 				Hostname:   lse.GetName(),
 				Ip:         "fake_ip",
@@ -492,7 +492,7 @@ func TestUpdateNic(t *testing.T) {
 				MacAddress: nic.GetMacAddress(),
 			}
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine1 = &ufspb.Machine{
 				Name: "machine-8-8",
@@ -512,44 +512,44 @@ func TestUpdateNic(t *testing.T) {
 			}
 			ctx := initializeMockAuthDB(ctx, "user:user@example.com", util.BrowserLabAdminRealm, util.RegistrationsUpdate, util.InventoriesUpdate)
 			nic, err = UpdateNic(ctx, nic1, &field_mask.FieldMask{Paths: []string{"macAddress", "machine"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nic.GetMacAddress(), should.Equal("nic-8-address"))
 			// new machine's corresponding host has new dhcp record, new nic
 			lse, err = inventory.GetMachineLSE(ctx, "lse-partial-update-mac2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lse.GetNic(), should.Equal("nic-8"))
 			dhcp, err = configuration.GetDHCPConfig(ctx, "lse-partial-update-mac2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetMacAddress(), should.Equal("nic-8-address"))
 			// old machine's corresponding host has empty dhcp record, empty nic
 			dhcp, err = configuration.GetDHCPConfig(ctx, "lse-partial-update-mac")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, dhcp, should.BeNil)
 			lse, err = inventory.GetMachineLSE(ctx, "lse-partial-update-mac")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lse.GetNic(), should.BeEmpty)
 
 			// verify change events
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/lse-partial-update-mac")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("nic-8"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/lse-partial-update-mac2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("nic-8"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/lse-partial-update-mac")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("fake_ip"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.BeEmpty)
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/lse-partial-update-mac2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.ip"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.BeEmpty)
@@ -572,7 +572,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			nic2 := &ufspb.Nic{
 				Name:       "nic-8.2",
 				MacAddress: "nic-8.2-address",
@@ -582,7 +582,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateNic(ctx, nic2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic1 := &ufspb.Nic{
 				Name:       "nic-8.1",
@@ -609,14 +609,14 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic1 := &ufspb.Nic{
 				Name:       "nic-9",
 				MacAddress: "nic-9-address",
 			}
 			_, err = UpdateNic(ctx, nic1, &field_mask.FieldMask{Paths: []string{"macAddress"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Update nic mac address - duplicated mac address", func(t *ftt.Test) {
@@ -634,7 +634,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine2 := &ufspb.Machine{
 				Name: "machine-11",
@@ -650,7 +650,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateNic(ctx, nic2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic1 := &ufspb.Nic{
 				Name:       "nic-full-update",
@@ -669,7 +669,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:       "nic-10",
@@ -677,7 +677,7 @@ func TestUpdateNic(t *testing.T) {
 				MacAddress: "nic-10-address-old",
 			}
 			_, err = registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			lse, err := inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "lse-update-mac",
@@ -685,7 +685,7 @@ func TestUpdateNic(t *testing.T) {
 				Machines: []string{"machine-7"},
 				Nic:      "nic-10",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			dhcp := &ufspb.DHCPConfig{
 				Hostname:   lse.GetName(),
 				Ip:         "fake_ip",
@@ -693,7 +693,7 @@ func TestUpdateNic(t *testing.T) {
 				MacAddress: nic.GetMacAddress(),
 			}
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic1 := &ufspb.Nic{
 				Name:       "nic-10",
@@ -706,15 +706,15 @@ func TestUpdateNic(t *testing.T) {
 
 			// new machine's corresponding host has new dhcp record
 			dhcp, err = configuration.GetDHCPConfig(ctx, "lse-update-mac")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetMacAddress(), should.Equal("nic-10-address"))
 			// no change event for lse as nic name is not changed
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/lse-update-mac")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 			// verify dhcp change events
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dhcps/lse-update-mac")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("dhcp_config.mac_address"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("nic-10-address-old"))
@@ -735,7 +735,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-12",
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic2 := &ufspb.Nic{
 				Name:       "nic-12",
@@ -762,7 +762,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-13",
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic2 := &ufspb.Nic{
 				Name:       "nic-13",
@@ -786,7 +786,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-15",
@@ -798,14 +798,14 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-14",
 				Machine: "machine-14",
 			}
 			_, err = registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic = &ufspb.Nic{
 				Name:    "nic-14",
@@ -834,7 +834,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-16",
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine2 := &ufspb.Machine{
 				Name: "machine-17",
@@ -868,7 +868,7 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateMachine(ctx, machine3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine4 := &ufspb.Machine{
 				Name: "machine-19",
@@ -880,14 +880,14 @@ func TestUpdateNic(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, machine4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name:    "nic-18",
 				Machine: "machine-18",
 			}
 			_, err = registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic.Machine = "machine-19"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -899,7 +899,7 @@ func TestUpdateNic(t *testing.T) {
 				),
 			})
 			resp, err := UpdateNic(ctx, nic, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(nic))
 		})
@@ -921,7 +921,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-20",
 			}
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			machine2 := &ufspb.Machine{
 				Name: "machine-21",
@@ -944,7 +944,7 @@ func TestUpdateNic(t *testing.T) {
 				),
 			})
 			resp, err := UpdateNic(ctx, nic, &field_mask.FieldMask{Paths: []string{"machine"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetMachine(), should.Equal("machine-21"))
 		})
@@ -961,7 +961,7 @@ func TestDeleteNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -976,12 +976,12 @@ func TestDeleteNic(t *testing.T) {
 			registration.CreateMachine(ctx, machine1)
 			nic.Machine = "machine-1"
 			resp, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteNic(ctx, "nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = registration.GetNic(ctx, "nic-1")
 			assert.Loosely(t, resp, should.BeNil)
@@ -989,7 +989,7 @@ func TestDeleteNic(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
@@ -1000,7 +1000,7 @@ func TestDeleteNic(t *testing.T) {
 			nic := mockNic("nic-ip")
 			nic.Machine = "machine-ip"
 			_, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			chromeBrowserMachine1 := &ufspb.Machine{
 				Name: "machine-ip",
@@ -1009,7 +1009,7 @@ func TestDeleteNic(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, chromeBrowserMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "lse-ip",
@@ -1017,14 +1017,14 @@ func TestDeleteNic(t *testing.T) {
 				Machines: []string{"machine-ip"},
 				Nic:      "nic-ip",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteNic(ctx, "nic-ip")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring("nic nic-ip is used by host lse-ip"))
 
 			resp, err := registration.GetNic(ctx, "nic-ip")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 		})
 
@@ -1039,7 +1039,7 @@ func TestDeleteNic(t *testing.T) {
 			registration.CreateMachine(ctx, machine1)
 			nic.Machine = "machine-3"
 			resp, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.AtlLabAdminRealm)
@@ -1059,7 +1059,7 @@ func TestDeleteNic(t *testing.T) {
 			registration.CreateMachine(ctx, machine1)
 			nic.Machine = "machine-4"
 			resp, err := registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
@@ -1119,9 +1119,9 @@ func TestBatchGetNics(t *testing.T) {
 				}
 			}
 			_, err := registration.BatchUpdateNics(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.BatchGetNics(ctx, []string{"nic-batchGet-0", "nic-batchGet-1", "nic-batchGet-2", "nic-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -1133,12 +1133,12 @@ func TestBatchGetNics(t *testing.T) {
 		})
 		t.Run("Batch get nics  - empty input", func(t *ftt.Test) {
 			resp, err := registration.BatchGetNics(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = registration.BatchGetNics(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -1163,37 +1163,37 @@ func TestRenameNic(t *testing.T) {
 				Name:    "machine-ren-1:nic-1",
 				Machine: "machine-ren-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = inventory.CreateMachineLSE(ctx, &ufspb.MachineLSE{
 				Name:     "machinelse-1",
 				Machines: []string{"machine-ren-1"},
 				Nic:      "machine-ren-1:nic-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			res, err := RenameNic(ctx, "machine-ren-1:nic-1", "machine-ren-1:nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Name, should.Equal("machine-ren-1:nic-2"))
 			machine, err := GetMachine(ctx, "machine-ren-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, machine, should.NotBeNil)
 			assert.Loosely(t, machine.GetChromeBrowserMachine().GetNicObjects()[0].GetName(), should.Equal("machine-ren-1:nic-2"))
 			_, err = registration.GetNic(ctx, "machine-ren-1:nic-1")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 			nic, err := registration.GetNic(ctx, "machine-ren-1:nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nic, should.NotBeNil)
 			assert.Loosely(t, nic.GetName(), should.Equal("machine-ren-1:nic-2"))
 			assert.Loosely(t, nic.GetMachine(), should.Equal("machine-ren-1"))
 			host, err := inventory.GetMachineLSE(ctx, "machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, host, should.NotBeNil)
 			assert.Loosely(t, host.GetNic(), should.Match("machine-ren-1:nic-2"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "nics/machine-ren-1:nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRename))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRename))
@@ -1202,7 +1202,7 @@ func TestRenameNic(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("machine-ren-1:nic-2"))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("nic.name"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "nics/machine-ren-1:nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRename))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRename))
@@ -1211,21 +1211,21 @@ func TestRenameNic(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("machine-ren-1:nic-2"))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("nic.name"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("machine-ren-1:nic-1"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("machine-ren-1:nic-2"))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("machine_lse.nic"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "nics/machine-ren-1:nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "nics/machine-ren-1:nic-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -1240,13 +1240,13 @@ func TestRenameNic(t *testing.T) {
 				Name:    "machine-ren-1:nic-5",
 				Machine: "machine-ren-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateNic(ctx, &ufspb.Nic{
 				Name:    "machine-ren-1:nic-6",
 				Machine: "machine-ren-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			_, err = RenameNic(ctx, "machine-ren-1:nic-5", "machine-ren-1:nic-6")
@@ -1258,7 +1258,7 @@ func TestRenameNic(t *testing.T) {
 				Name:    "machine-ren-1:nic-7",
 				Machine: "machine-ren-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			_, err = RenameNic(ctx, "machine-ren-1:nic-7", "machine-ren-1:nic-8")
@@ -1270,7 +1270,7 @@ func TestRenameNic(t *testing.T) {
 				Name:    "machine-ren-1:nic-9",
 				Machine: "machine-ren-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
 			_, err = RenameNic(ctx, "machine-ren-1:nic-9", "machine-ren-1:nic-10")

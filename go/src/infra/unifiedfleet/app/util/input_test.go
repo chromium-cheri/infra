@@ -46,61 +46,61 @@ func TestGetResourcePrefix(t *testing.T) {
 		t.Run("Test machine proto", func(t *ftt.Test) {
 			machine := &ufspb.Machine{}
 			res, err := GetResourcePrefix(machine)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("machines"))
 		})
 		t.Run("Test asset proto", func(t *ftt.Test) {
 			asset := &ufspb.Asset{}
 			res, err := GetResourcePrefix(asset)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("assets"))
 		})
 		t.Run("Test event proto", func(t *ftt.Test) {
 			event := &ufspb.ChangeEvent{}
 			res, err := GetResourcePrefix(event)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("events"))
 		})
 		t.Run("Test chrome platform proto", func(t *ftt.Test) {
 			platform := &ufspb.ChromePlatform{}
 			res, err := GetResourcePrefix(platform)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("chromePlatforms"))
 		})
 		t.Run("Test nic proto", func(t *ftt.Test) {
 			nic := &ufspb.Nic{}
 			res, err := GetResourcePrefix(nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("nics"))
 		})
 		t.Run("Test vlan proto", func(t *ftt.Test) {
 			vlan := &ufspb.Vlan{}
 			res, err := GetResourcePrefix(vlan)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("vlans"))
 		})
 		t.Run("Test kvm proto", func(t *ftt.Test) {
 			kvm := &ufspb.KVM{}
 			res, err := GetResourcePrefix(kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("kvms"))
 		})
 		t.Run("Test rpm proto", func(t *ftt.Test) {
 			rpm := &ufspb.RPM{}
 			res, err := GetResourcePrefix(rpm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("rpms"))
 		})
 		t.Run("Test switch proto", func(t *ftt.Test) {
 			swch := &ufspb.Switch{}
 			res, err := GetResourcePrefix(swch)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("switches"))
 		})
 		t.Run("Test rack proto", func(t *ftt.Test) {
 			rack := &ufspb.Rack{}
 			res, err := GetResourcePrefix(rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Equal("racks"))
 		})
 	})

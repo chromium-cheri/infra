@@ -22,7 +22,7 @@ import (
 func TestParseVlan(t *testing.T) {
 	ftt.Run("ParseVlan - happy path", t, func(t *ftt.Test) {
 		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/22", "", "")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, l, should.Equal(1024))
 		assert.Loosely(t, ips, should.HaveLength(1024))
 		for i, ip := range ips {
@@ -42,7 +42,7 @@ func TestParseVlan(t *testing.T) {
 
 	ftt.Run("ParseVlan - happy path with free start/end ip", t, func(t *ftt.Test) {
 		ips, l, freeStartIP, freeEndIP, reservedNum, err := ParseVlan("fake_vlan", "192.168.40.0/22", "192.168.40.100", "192.168.40.200")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, l, should.Equal(1024))
 		assert.Loosely(t, ips, should.HaveLength(1024))
 		assert.Loosely(t, freeStartIP, should.Equal("192.168.40.100"))
@@ -188,13 +188,13 @@ func TestParseVlanTableTest(t *testing.T) {
 func TestParseMac(t *testing.T) {
 	ftt.Run("ParseMac - happy path", t, func(t *ftt.Test) {
 		mac, err := ParseMac("12:34:56:78:90:ab")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, mac, should.Equal("12:34:56:78:90:ab"))
 	})
 
 	ftt.Run("ParseMac - happy path without colon separators", t, func(t *ftt.Test) {
 		mac, err := ParseMac("1234567890ab")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, mac, should.Equal("12:34:56:78:90:ab"))
 	})
 
@@ -236,7 +236,7 @@ func TestUint32Iter(t *testing.T) {
 			return nil
 		})
 
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(data), should.Equal(1001))
 	})
 }

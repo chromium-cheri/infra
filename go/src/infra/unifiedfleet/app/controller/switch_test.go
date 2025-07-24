@@ -50,14 +50,14 @@ func TestCreateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-1",
 				Rack: "rack-11",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := CreateSwitch(ctx, switch1)
 			assert.Loosely(t, resp, should.BeNil)
@@ -65,7 +65,7 @@ func TestCreateSwitch(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("Switch switch-1 already exists in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -80,7 +80,7 @@ func TestCreateSwitch(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -95,7 +95,7 @@ func TestCreateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-25",
@@ -103,15 +103,15 @@ func TestCreateSwitch(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsCreate, util.BrowserLabAdminRealm)
 			resp, err := CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 
 			s, err := state.GetStateRecord(ctx, "switches/switch-25")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_SERVING))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-25")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
@@ -129,7 +129,7 @@ func TestCreateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-20",
@@ -152,7 +152,7 @@ func TestCreateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-21",
@@ -175,7 +175,7 @@ func TestUpdateSwitch(t *testing.T) {
 				Name: "rack-1",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-1",
@@ -187,7 +187,7 @@ func TestUpdateSwitch(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -202,7 +202,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-4",
@@ -214,7 +214,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch3 := &ufspb.Switch{
 				Name: "switch-3",
@@ -225,23 +225,23 @@ func TestUpdateSwitch(t *testing.T) {
 				Zone: "ZONE_SFO36_BROWSER",
 			}
 			_, err = registration.CreateSwitch(ctx, switch3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch3.Rack = "rack-4"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateSwitch(ctx, switch3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(switch3))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("switch.rack"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("rack-3"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("rack-4"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "switches/switch-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -257,27 +257,27 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-5",
 				Rack: "rack-5",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateSwitch(ctx, switch1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(switch1))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Nothing is changed for switch-5
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "switches/switch-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -287,14 +287,14 @@ func TestUpdateSwitch(t *testing.T) {
 				Name: "rack-6",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-6",
 				Rack: "rack-6",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1.Rack = "rack-61"
 			resp, err := UpdateSwitch(ctx, switch1, nil)
@@ -303,7 +303,7 @@ func TestUpdateSwitch(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Rack with RackID rack-61 in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -318,7 +318,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.Switch{
 				Name:         "switch-7",
@@ -327,7 +327,7 @@ func TestUpdateSwitch(t *testing.T) {
 				Description:  "Hello Switch",
 			}
 			_, err = registration.CreateSwitch(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name:         "switch-7",
@@ -335,7 +335,7 @@ func TestUpdateSwitch(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateSwitch(ctx, switch1, &field_mask.FieldMask{Paths: []string{"capacity"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetDescription(), should.Match("Hello Switch"))
 			assert.Loosely(t, resp.GetCapacityPort(), should.Equal(44))
@@ -352,14 +352,14 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-51",
 				Rack: "rack-51",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			_, err = UpdateSwitch(ctx, switch1, nil)
@@ -377,14 +377,14 @@ func TestUpdateSwitch(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_SFO36_BROWSER,
 				}}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := &ufspb.Switch{
 				Name: "switch-52",
 				Rack: "rack-52",
 			}
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
 			_, err = UpdateSwitch(ctx, switch1, nil)
@@ -403,7 +403,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-54",
@@ -415,14 +415,14 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch3 := &ufspb.Switch{
 				Name: "switch-53",
 				Rack: "rack-53",
 			}
 			_, err = registration.CreateSwitch(ctx, switch3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch3.Rack = "rack-54"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -442,7 +442,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-56",
@@ -454,7 +454,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch3 := &ufspb.Switch{
 				Name: "switch-55",
@@ -465,7 +465,7 @@ func TestUpdateSwitch(t *testing.T) {
 				Zone: "ZONE_SFO36_BROWSER",
 			}
 			_, err = registration.CreateSwitch(ctx, switch3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch3.Rack = "rack-56"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -477,18 +477,18 @@ func TestUpdateSwitch(t *testing.T) {
 				),
 			})
 			resp, err := UpdateSwitch(ctx, switch3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(switch3))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-55")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("switch.rack"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("rack-55"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("rack-56"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "switches/switch-55")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -504,14 +504,14 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.Switch{
 				Name: "switch-57",
 				Rack: "rack-57",
 			}
 			_, err = registration.CreateSwitch(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-58",
@@ -523,12 +523,12 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-58"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateSwitch(ctx, s, &field_mask.FieldMask{Paths: []string{"rack"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetRack(), should.Match("rack-58"))
 		})
@@ -544,14 +544,14 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.Switch{
 				Name: "switch-59",
 				Rack: "rack-59",
 			}
 			_, err = registration.CreateSwitch(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-60",
@@ -563,7 +563,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-60"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -575,7 +575,7 @@ func TestUpdateSwitch(t *testing.T) {
 				),
 			})
 			resp, err := UpdateSwitch(ctx, s, &field_mask.FieldMask{Paths: []string{"rack"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetRack(), should.Match("rack-60"))
 		})
@@ -591,14 +591,14 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.Switch{
 				Name: "switch-61",
 				Rack: "rack-61",
 			}
 			_, err = registration.CreateSwitch(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-62",
@@ -610,7 +610,7 @@ func TestUpdateSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-62"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -631,7 +631,7 @@ func TestDeleteSwitch(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -643,12 +643,12 @@ func TestDeleteSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch1 := mockSwitch("switch-1")
 			switch1.Rack = "rack-5"
 			_, err = registration.CreateSwitch(ctx, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := &ufspb.Nic{
 				Name: "machine1-eth0",
@@ -657,7 +657,7 @@ func TestDeleteSwitch(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateNic(ctx, nic)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteSwitch(ctx, "switch-1")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -665,11 +665,11 @@ func TestDeleteSwitch(t *testing.T) {
 
 			resp, err := registration.GetSwitch(ctx, "switch-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -684,23 +684,23 @@ func TestDeleteSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch2 := mockSwitch("switch-2")
 			switch2.Rack = "rack-52"
 			_, err = registration.CreateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
 					ResourceName: "switches/switch-2",
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.BrowserLabAdminRealm)
 			err = DeleteSwitch(ctx, "switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := registration.GetSwitch(ctx, "switch-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -711,13 +711,13 @@ func TestDeleteSwitch(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("switch"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "switches/switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
@@ -733,12 +733,12 @@ func TestDeleteSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch2 := mockSwitch("switch-53")
 			switch2.Rack = "rack-53"
 			_, err = registration.CreateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			err = DeleteSwitch(ctx, "switch-53")
@@ -757,12 +757,12 @@ func TestDeleteSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch2 := mockSwitch("switch-54")
 			switch2.Rack = "rack-54"
 			_, err = registration.CreateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteSwitch(ctx, "switch-54")
@@ -808,9 +808,9 @@ func TestBatchGetSwitches(t *testing.T) {
 				}
 			}
 			_, err := registration.BatchUpdateSwitches(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := registration.BatchGetSwitches(ctx, []string{"switch-batchGet-0", "switch-batchGet-1", "switch-batchGet-2", "switch-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -822,12 +822,12 @@ func TestBatchGetSwitches(t *testing.T) {
 		})
 		t.Run("Batch get switches  - empty input", func(t *ftt.Test) {
 			resp, err := registration.BatchGetSwitches(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = registration.BatchGetSwitches(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -850,49 +850,49 @@ func TestRenameSwitch(t *testing.T) {
 					Switch: "switch-1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = registration.CreateDrac(ctx, &ufspb.Drac{
 				Name: "drac-1",
 				SwitchInterface: &ufspb.SwitchInterface{
 					Switch: "switch-1",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			host := mockDutMachineLSE("machinelse-1")
 			host.GetChromeosMachineLse().GetDeviceLse().NetworkDeviceInterface = &ufspb.SwitchInterface{
 				Switch: "switch-1",
 			}
 			_, err = inventory.CreateMachineLSE(ctx, host)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch2 := mockSwitch("switch-1")
 			switch2.Rack = "rack-1"
 			_, err = registration.CreateSwitch(ctx, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			res, err := RenameSwitch(ctx, "switch-1", "switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Name, should.Equal("switch-2"))
 
 			_, err = registration.GetSwitch(ctx, "switch-1")
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 			nic, err := registration.GetNic(ctx, "nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, nic, should.NotBeNil)
 			assert.Loosely(t, nic.GetSwitchInterface().GetSwitch(), should.Equal("switch-2"))
 			drac, err := registration.GetDrac(ctx, "drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, drac, should.NotBeNil)
 			assert.Loosely(t, drac.GetSwitchInterface().GetSwitch(), should.Equal("switch-2"))
 			lse, err := inventory.GetMachineLSE(ctx, "machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, lse, should.NotBeNil)
 			assert.Loosely(t, lse.GetChromeosMachineLse().GetDeviceLse().GetNetworkDeviceInterface().GetSwitch(), should.Equal("switch-2"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "switches/switch-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRename))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRename))
@@ -901,7 +901,7 @@ func TestRenameSwitch(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("switch-2"))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("switch.name"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "switches/switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRename))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRename))
@@ -910,41 +910,41 @@ func TestRenameSwitch(t *testing.T) {
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("switch-2"))
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("switch.name"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("switch-1"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("switch-2"))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("switch_interface.switch"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "dracs/drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("switch-1"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("switch-2"))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("switch_interface.switch"))
 			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("switch-1"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("switch-2"))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("switch_interface.switch"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "switches/switch-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "switches/switch-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "nics/nic-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dracs/drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/machinelse-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -959,13 +959,13 @@ func TestRenameSwitch(t *testing.T) {
 				Name: "switch-5",
 				Rack: "rack-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateSwitch(ctx, &ufspb.Switch{
 				Name: "switch-6",
 				Rack: "rack-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			_, err = RenameSwitch(ctx, "switch-5", "switch-6")
@@ -977,7 +977,7 @@ func TestRenameSwitch(t *testing.T) {
 				Name: "switch-7",
 				Rack: "rack-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			_, err = RenameSwitch(ctx, "switch-7", "switch-8")
@@ -989,7 +989,7 @@ func TestRenameSwitch(t *testing.T) {
 				Name: "switch-9",
 				Rack: "rack-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
 			_, err = RenameSwitch(ctx, "switch-9", "switch-10")

@@ -57,7 +57,7 @@ func TestCreateKVM(t *testing.T) {
 				Rack: "rack-5",
 			}
 			_, err := registration.CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := CreateKVM(ctx, kvm1)
 			assert.Loosely(t, resp, should.BeNil)
@@ -65,7 +65,7 @@ func TestCreateKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("KVM kvm-1 already exists in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -81,7 +81,7 @@ func TestCreateKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no ChromePlatform with ChromePlatformID chromePlatform-1 in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -90,7 +90,7 @@ func TestCreateKVM(t *testing.T) {
 				Name: "chromePlatform-2",
 			}
 			_, err := configuration.CreateChromePlatform(ctx, chromePlatform2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm2 := &ufspb.KVM{
 				Name:           "kvm-2",
@@ -98,20 +98,20 @@ func TestCreateKVM(t *testing.T) {
 				Rack:           "rack-1",
 			}
 			resp, err := CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(kvm2))
 			s, err := state.GetStateRecord(ctx, "kvms/kvm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("kvm"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "kvms/kvm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -122,7 +122,7 @@ func TestCreateKVM(t *testing.T) {
 				MacAddress: "kvm-2-address",
 			}
 			_, err := registration.CreateKVM(ctx, kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			kvm2 := &ufspb.KVM{
 				Name:       "kvm-2-mac2",
 				MacAddress: "kvm-2-address",
@@ -141,28 +141,28 @@ func TestCreateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-20",
 				Rack: "rack-10",
 			}
 			resp, err := CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(kvm1))
 
 			s, err := state.GetStateRecord(ctx, "kvms/kvm-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRegistration))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("kvm"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "kvms/kvm-20")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -178,7 +178,7 @@ func TestCreateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-20",
@@ -201,7 +201,7 @@ func TestCreateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-21",
@@ -224,7 +224,7 @@ func TestUpdateKVM(t *testing.T) {
 				Name: "rack-1",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-1",
@@ -236,7 +236,7 @@ func TestUpdateKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -251,7 +251,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-4",
@@ -263,7 +263,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm3 := &ufspb.KVM{
 				Name: "kvm-3",
@@ -274,23 +274,23 @@ func TestUpdateKVM(t *testing.T) {
 				Zone: "ZONE_SFO36_BROWSER",
 			}
 			_, err = registration.CreateKVM(ctx, kvm3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm3.Rack = "rack-4"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateKVM(ctx, kvm3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(kvm3))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("kvm.rack"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("rack-3"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("rack-4"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "kvms/kvm-3")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -306,7 +306,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name:       "kvm-5",
@@ -314,20 +314,20 @@ func TestUpdateKVM(t *testing.T) {
 				MacAddress: "kvm-10-address",
 			}
 			_, err = registration.CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateKVM(ctx, kvm1, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(kvm1))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Nothing is changed for kvm-5
 			assert.Loosely(t, changes, should.HaveLength(0))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "kvms/kvm-5")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -337,14 +337,14 @@ func TestUpdateKVM(t *testing.T) {
 				Name: "rack-6.1",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-6",
 				Rack: "rack-6.1",
 			}
 			_, err = registration.CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1.Rack = "rack-6"
 			resp, err := UpdateKVM(ctx, kvm1, nil)
@@ -353,7 +353,7 @@ func TestUpdateKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring("There is no Rack with RackID rack-6 in the system"))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-6")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -365,7 +365,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm := &ufspb.KVM{
 				Name:           "kvm-7",
@@ -374,13 +374,13 @@ func TestUpdateKVM(t *testing.T) {
 				Tags:           []string{"testkvm"},
 			}
 			_, err = registration.CreateKVM(ctx, kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			chromePlatform := &ufspb.ChromePlatform{
 				Name: "chromePlatform-8",
 			}
 			_, err = configuration.CreateChromePlatform(ctx, chromePlatform)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name:           "kvm-7",
@@ -389,7 +389,7 @@ func TestUpdateKVM(t *testing.T) {
 			}
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateKVM(ctx, kvm1, &field_mask.FieldMask{Paths: []string{"platform", "macAddress"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetChromePlatform(), should.Match("chromePlatform-8"))
 			assert.Loosely(t, resp.GetMacAddress(), should.Match("efgh"))
@@ -401,7 +401,7 @@ func TestUpdateKVM(t *testing.T) {
 				Name: "rack-8",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm := &ufspb.KVM{
 				Name:       "kvm-8",
@@ -409,7 +409,7 @@ func TestUpdateKVM(t *testing.T) {
 				MacAddress: "kvm-8-address",
 			}
 			_, err = registration.CreateKVM(ctx, kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm2 := &ufspb.KVM{
 				Name:       "kvm-8.2",
@@ -417,7 +417,7 @@ func TestUpdateKVM(t *testing.T) {
 				MacAddress: "kvm-8.2-address",
 			}
 			_, err = registration.CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name:       "kvm-8",
@@ -433,7 +433,7 @@ func TestUpdateKVM(t *testing.T) {
 				Name: "rack-9",
 			}
 			_, err := registration.CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm := &ufspb.KVM{
 				Name:       "kvm-9",
@@ -441,14 +441,14 @@ func TestUpdateKVM(t *testing.T) {
 				MacAddress: "kvm-9-address",
 			}
 			_, err = registration.CreateKVM(ctx, kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			kvm2 := &ufspb.KVM{
 				Name:       "kvm-9.2",
 				Rack:       "rack-9",
 				MacAddress: "kvm-9.2-address",
 			}
 			_, err = registration.CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name:       "kvm-9",
@@ -470,14 +470,14 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-51",
 				Rack: "rack-51",
 			}
 			_, err = registration.CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			_, err = UpdateKVM(ctx, kvm1, nil)
@@ -496,14 +496,14 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm1 := &ufspb.KVM{
 				Name: "kvm-52",
 				Rack: "rack-52",
 			}
 			_, err = registration.CreateKVM(ctx, kvm1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.AtlLabAdminRealm)
 			_, err = UpdateKVM(ctx, kvm1, nil)
@@ -522,7 +522,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-54",
@@ -533,14 +533,14 @@ func TestUpdateKVM(t *testing.T) {
 					Zone: ufspb.Zone_ZONE_CHROMEOS4,
 				}}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm3 := &ufspb.KVM{
 				Name: "kvm-53",
 				Rack: "rack-53",
 			}
 			_, err = registration.CreateKVM(ctx, kvm3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm3.Rack = "rack-54"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -560,7 +560,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack4 := &ufspb.Rack{
 				Name: "rack-56",
@@ -572,7 +572,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack4)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm3 := &ufspb.KVM{
 				Name: "kvm-55",
@@ -583,7 +583,7 @@ func TestUpdateKVM(t *testing.T) {
 				Zone: "ZONE_SFO36_BROWSER",
 			}
 			_, err = registration.CreateKVM(ctx, kvm3)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm3.Rack = "rack-56"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -595,12 +595,12 @@ func TestUpdateKVM(t *testing.T) {
 				),
 			})
 			resp, err := UpdateKVM(ctx, kvm3, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(kvm3))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-55")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(2))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("kvm.zone"))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("ZONE_SFO36_BROWSER"))
@@ -609,7 +609,7 @@ func TestUpdateKVM(t *testing.T) {
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("rack-55"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("rack-56"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "kvms/kvm-55")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeFalse)
 		})
@@ -625,14 +625,14 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.KVM{
 				Name: "kvm-57",
 				Rack: "rack-57",
 			}
 			_, err = registration.CreateKVM(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-58",
@@ -644,12 +644,12 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-58"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
 			resp, err := UpdateKVM(ctx, s, &field_mask.FieldMask{Paths: []string{"rack"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetRack(), should.Match("rack-58"))
 		})
@@ -665,14 +665,14 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.KVM{
 				Name: "kvm-59",
 				Rack: "rack-59",
 			}
 			_, err = registration.CreateKVM(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-60",
@@ -684,7 +684,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-60"
 			ctx := auth.WithState(ctx, &authtest.FakeState{
@@ -696,7 +696,7 @@ func TestUpdateKVM(t *testing.T) {
 				),
 			})
 			resp, err := UpdateKVM(ctx, s, &field_mask.FieldMask{Paths: []string{"rack"}})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetRack(), should.Match("rack-60"))
 		})
@@ -712,14 +712,14 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s := &ufspb.KVM{
 				Name: "kvm-61",
 				Rack: "rack-61",
 			}
 			_, err = registration.CreateKVM(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			rack = &ufspb.Rack{
 				Name: "rack-62",
@@ -731,7 +731,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s.Rack = "rack-62"
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)
@@ -749,7 +749,7 @@ func TestUpdateKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm := &ufspb.KVM{
 				Name:       "kvm-test-update-time",
@@ -757,12 +757,12 @@ func TestUpdateKVM(t *testing.T) {
 				MacAddress: "00:14:3d:14:c4:03",
 			}
 			resp, err := CreateKVM(ctx, kvm)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 
 			// Get the initial update time
 			kvm, err = registration.GetKVM(ctx, "kvm-test-update-time")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			initialUpdateTime := kvm.GetUpdateTime().AsTime()
 
 			// Update the IP
@@ -771,22 +771,22 @@ func TestUpdateKVM(t *testing.T) {
 				VlanAddress: "192.168.41.0/22",
 			}
 			_, err = configuration.CreateVlan(ctx, vlan)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ips, _, _, _, _, err := util.ParseVlan(vlan.GetName(), vlan.GetVlanAddress(), vlan.GetFreeStartIpv4Str(), vlan.GetFreeEndIpv4Str())
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			// Only import the first 20 as one single transaction cannot import all.
 			_, err = configuration.ImportIPs(ctx, ips[0:20])
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = UpdateKVMHost(ctx, kvm, &ufsAPI.NetworkOption{
 				Vlan: "vlan-2",
 				Ip:   "192.168.41.12",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			// Get the kvm again and check the update time
 			kvm, err = registration.GetKVM(ctx, "kvm-test-update-time")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			newUpdateTime := kvm.GetUpdateTime().AsTime()
 
 			assert.Loosely(t, newUpdateTime.After(initialUpdateTime), should.BeTrue)
@@ -804,7 +804,7 @@ func TestDeleteKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-10")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -822,7 +822,7 @@ func TestDeleteKVM(t *testing.T) {
 				Rack: "rack-1",
 			}
 			_, err := registration.CreateKVM(ctx, KVM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			chromeBrowserMachine1 := &ufspb.Machine{
 				Name: "machine-1",
@@ -835,7 +835,7 @@ func TestDeleteKVM(t *testing.T) {
 				},
 			}
 			_, err = registration.CreateMachine(ctx, chromeBrowserMachine1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteKVM(ctx, "KVM-1")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -843,11 +843,11 @@ func TestDeleteKVM(t *testing.T) {
 
 			resp, err := registration.GetKVM(ctx, "KVM-1")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/KVM-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(0))
 		})
 
@@ -863,17 +863,17 @@ func TestDeleteKVM(t *testing.T) {
 			kvm2 := mockKVM("kvm-2")
 			kvm2.Rack = "rack-2"
 			_, err := registration.CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
 					ResourceName: "kvms/kvm-2",
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteKVM(ctx, "kvm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err := registration.GetKVM(ctx, "kvm-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -884,7 +884,7 @@ func TestDeleteKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
@@ -903,21 +903,21 @@ func TestDeleteKVM(t *testing.T) {
 			kvm2 := mockKVM("kvm-ip2")
 			kvm2.Rack = "rack-ip2"
 			_, err := registration.CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = state.BatchUpdateStates(ctx, []*ufspb.StateRecord{
 				{
 					ResourceName: "kvms/kvm-ip2",
 					State:        ufspb.State_STATE_SERVING,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{
 				{
 					Hostname: "kvm-ip2",
 					Ip:       "1.2.3.4",
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			_, err = configuration.ImportIPs(ctx, []*ufspb.IP{
 				{
 					Id:       "vlan-1:123",
@@ -927,12 +927,12 @@ func TestDeleteKVM(t *testing.T) {
 					Ipv4:     123,
 				},
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			err = DeleteKVM(ctx, "kvm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "1.2.3.4"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeFalse)
 			_, err = configuration.GetDHCPConfig(ctx, "kvm-ip2")
@@ -948,21 +948,21 @@ func TestDeleteKVM(t *testing.T) {
 			assert.Loosely(t, err.Error(), should.ContainSubstring(NotFound))
 
 			changes, err := history.QueryChangesByPropertyName(ctx, "name", "kvms/kvm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, changes, should.HaveLength(1))
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal(LifeCycleRetire))
 			assert.Loosely(t, changes[0].GetEventLabel(), should.Equal("kvm"))
 			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "kvms/kvm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "dhcps/kvm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "states/kvms/kvm-ip2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
@@ -978,12 +978,12 @@ func TestDeleteKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm2 := mockKVM("kvm-53")
 			kvm2.Rack = "rack-53"
 			_, err = registration.CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsGet, util.BrowserLabAdminRealm)
 			err = DeleteKVM(ctx, "kvm-53")
@@ -1002,12 +1002,12 @@ func TestDeleteKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			kvm2 := mockKVM("kvm-54")
 			kvm2.Rack = "rack-54"
 			_, err = registration.CreateKVM(ctx, kvm2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsDelete, util.AtlLabAdminRealm)
 			err = DeleteKVM(ctx, "kvm-54")
@@ -1063,11 +1063,11 @@ func TestBatchGetKVMs(t *testing.T) {
 			for i := range 4 {
 				kvm := mockKVM(fmt.Sprintf("kvm-batchGet-%d", i))
 				resp, err := registration.CreateKVM(ctx, kvm)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				kvms = append(kvms, resp)
 			}
 			resp, err := registration.BatchGetKVM(ctx, []string{"kvm-batchGet-0", "kvm-batchGet-1", "kvm-batchGet-2", "kvm-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(kvms))
 		})
@@ -1079,12 +1079,12 @@ func TestBatchGetKVMs(t *testing.T) {
 		})
 		t.Run("Batch get kvms - empty input", func(t *ftt.Test) {
 			resp, err := registration.BatchGetKVM(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = registration.BatchGetKVM(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})
@@ -1101,9 +1101,9 @@ func TestUpdateIndexInKVM(t *testing.T) {
 	ftt.Run("Testing updateIndexInKVM", t, func(t *ftt.Test) {
 		t.Run("updateIndexInKVM - update index rack", func(t *ftt.Test) {
 			err := updateIndexInKVM(ctx, "rack", "index-rack-old", "index-rack-new", &HistoryClient{})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			kvm, err := registration.GetKVM(ctx, "kvm-update-index")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, kvm.GetRack(), should.Equal("index-rack-new"))
 		})
 	})

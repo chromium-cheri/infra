@@ -922,9 +922,9 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 	ftt.Run("Verify V2 => V1", t, func(t *ftt.Test) {
 		var d1 inventory.DeviceUnderTest
 		err := proto.UnmarshalText(dutTextProto, &d1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		s1, err := inventory.WriteDUTToString(&d1)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		dataCopy := proto.Clone(&data).(*ufspb.ChromeOSDeviceData)
 
 		t.Run("empty input", func(t *ftt.Test) {
@@ -935,25 +935,25 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 		t.Run("empty hwid data", func(t *ftt.Test) {
 			dataCopy.HwidData = nil
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d.GetCommon().GetHostname(), should.Equal("test_host"))
 		})
 		t.Run("empty device config", func(t *ftt.Test) {
 			dataCopy.DeviceConfig = nil
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d.GetCommon().GetHostname(), should.Equal("test_host"))
 		})
 		t.Run("empty manufacturing config", func(t *ftt.Test) {
 			dataCopy.ManufacturingConfig = nil
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d.GetCommon().GetHostname(), should.Equal("test_host"))
 		})
 		t.Run("servo_state is UNKNOWN/false by default", func(t *ftt.Test) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().ServoState, should.Equal(inventory.PeripheralState_UNKNOWN))
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().Servo, should.BeFalse)
 		})
@@ -961,7 +961,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_BROKEN
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				should.Equal(
 					inventory.PeripheralState_BROKEN))
@@ -971,7 +971,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_WRONG_CONFIG
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				should.Equal(
 					inventory.PeripheralState_WRONG_CONFIG))
@@ -981,7 +981,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_WORKING
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				should.Equal(
 					inventory.PeripheralState_WORKING))
@@ -991,7 +991,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_NOT_CONNECTED
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				should.Equal(
 					inventory.PeripheralState_NOT_CONNECTED))
@@ -1001,7 +1001,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			dataCopy.DutState = &chromeosLab.DutState{}
 			dataCopy.DutState.Servo = chromeosLab.PeripheralState_MISSING_CONFIG
 			d, err := AdaptToV1DutSpec(dataCopy, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, *d.GetCommon().GetLabels().GetPeripherals().ServoState,
 				should.Equal(
 					inventory.PeripheralState_MISSING_CONFIG))
@@ -1009,9 +1009,9 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 		})
 		t.Run("happy path", func(t *ftt.Test) {
 			d, err := AdaptToV1DutSpec(&data, DeviceConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			s, err := inventory.WriteDUTToString(d)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, proto.Equal(&d1, d), should.BeTrue)
 			assert.Loosely(t, s1, should.Equal(s))
 		})
@@ -1026,7 +1026,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 				DutState:            nil,
 			}
 			d, err := AdaptToV1DutSpec(&extLabstaion, &labstationDevConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d.GetCommon().GetLabels().GetPeripherals().GetServo(), should.Equal(false))
 			assert.Loosely(t, d.GetCommon().GetLabels().GetPeripherals().GetServoState(), should.Equal(invServoStateUnknown))
 			assert.Loosely(t, d.GetCommon().GetLabels().GetPeripherals().GetWifiState(), should.Equal(inventory.HardwareState_HARDWARE_UNKNOWN))
@@ -1036,7 +1036,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 		t.Run("happy path", func(t *ftt.Test) {
 			var labstation inventory.DeviceUnderTest
 			err := proto.UnmarshalText(labstationProtoFromV2WithDutState, &labstation)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			extLabstaion := ufspb.ChromeOSDeviceData{
 				LabConfig:           &labstationLSE,
@@ -1045,12 +1045,12 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 				DutState:            &devUFSState,
 			}
 			d, err := AdaptToV1DutSpec(&extLabstaion, &labstationDevConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			s, err := inventory.WriteDUTToString(d)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			strLabstation, err := inventory.WriteDUTToString(&labstation)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s, should.Equal(strLabstation))
 		})
 	})
@@ -1064,7 +1064,7 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 				DutState:            nil,
 			}
 			d, err := AdaptToV1DutSpec(&extDevboard, &labstationDevConfig)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, d.GetCommon().GetLabels().GetSelfServePools(), should.Match([]string{"devboard_main"}))
 			assert.Loosely(t, d.GetCommon().GetLabels().GetBoard(), should.Equal("andreiboard-devboard"))
 			assert.Loosely(t, d.GetCommon().GetLabels().GetModel(), should.Equal("andreiboard-devboard"))
