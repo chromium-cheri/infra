@@ -99,9 +99,9 @@ func TestBuild_TrustedLocal(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ninja err: %v", err)
 	}
-	if stats.Done != stats.Total || stats.Local != 4 || stats.CacheHit != 0 || stats.Remote != 0 {
-		t.Errorf("done=%d,local=%d,cache=%d,remote=%d; want done=%d,local=%d,cache=%d,remote=%d",
-			stats.Done, stats.Local, stats.CacheHit, stats.Remote, stats.Total, 4, 0, 0)
+	if stats.Done != stats.Total || stats.Local != 4 || stats.CacheHit != 0 || stats.LocalUploadSuccess != 4 || stats.Remote != 0 {
+		t.Errorf("done=%d,local=%d,cache=%d,trusted=%d,remote=%d; want done=%d,local=%d,cache=%d,trusted=%d,remote=%d",
+			stats.Done, stats.Local, stats.CacheHit, stats.LocalUploadSuccess, stats.Remote, stats.Total, 4, 0, 4, 0)
 
 	}
 
@@ -111,9 +111,9 @@ func TestBuild_TrustedLocal(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ninja err: %v", err)
 	}
-	if stats.Done != stats.Total || stats.Local != 0 || stats.CacheHit != 4 || stats.Remote != 0 {
-		t.Errorf("done=%d,local=%d,cache=%d,remote=%d; want done=%d,local=%d,cache=%d,remote=%d",
-			stats.Done, stats.Local, stats.CacheHit, stats.Remote, stats.Total, 0, 4, 0)
+	if stats.Done != stats.Total || stats.Local != 0 || stats.CacheHit != 4 || stats.LocalUploadSuccess != 0 || stats.Remote != 0 {
+		t.Errorf("done=%d,local=%d,cache=%d,trusted=%d,remote=%d; want done=%d,local=%d,cache=%d,trusted=%d,remote=%d",
+			stats.Done, stats.Local, stats.CacheHit, stats.LocalUploadSuccess, stats.Remote, stats.Total, 0, 4, 0, 0)
 	}
 
 }
