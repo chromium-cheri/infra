@@ -8,6 +8,7 @@ import (
 	"context"
 	"database/sql"
 
+	"go.chromium.org/luci/common/data/aip132"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
@@ -97,6 +98,17 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 	return res, len(res) > pageSize, nil
 }
 
+func override(orderBy *aip132.OrderBy) (string, bool) {
+	column := orderBy.FieldPath.GetSegments()[0]
+
+	if column == "devices_offline_ratio" || column == "devices_offline_percentage" {
+		// need to cast as float otherwise we get integer division
+		return "CAST(devices_offline AS FLOAT) / total_devices", true
+	}
+
+	return "", false
+}
+
 func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSize int) (*queryutils.Query, error) {
 	if filters != "" {
 		filters += " AND "
@@ -112,7 +124,7 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 		qBuilder = qBuilder.WithOffsetPagination(offset, pageSize)
 	}
 
-	qBuilder, err = qBuilder.WithOrderByClause(orderby, "minimum_repairs desc")
+	qBuilder, err = qBuilder.WithOrderByClauseWithOverride(orderby, "minimum_repairs desc", override)
 	if err != nil {
 		return nil, utils.InvalidOrderByError(err)
 	}
