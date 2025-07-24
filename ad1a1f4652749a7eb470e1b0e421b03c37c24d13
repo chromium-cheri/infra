@@ -70,6 +70,24 @@
       "parentUuid": "db25c485_eea27a62",
       "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778e2b43_8380b957",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-24T04:54:39Z",
+      "side": 1,
+      "message": "well, I think \"upload only fallback\" doesn\u0027t make sense so much.\nbetter to upload if remote-executable step runs locally?\n(slightly different from pure step runs locally)",
+      "parentUuid": "c1b09baa_02dfba9b",
+      "revId": "ad1a1f4652749a7eb470e1b0e421b03c37c24d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
