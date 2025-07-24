@@ -33,6 +33,24 @@
       "message": "nits: please make a small test for that as part of this cl or separate to verify that when you change original dut it is not reflected in the copy and make it on the level of dut and only servo-host state.",
       "revId": "c4d15d71ff866bae774dad6c4b04fe3c7ed7e3a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dc0dfa_ecb61ce1",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-07-24T20:07:20Z",
+      "side": 1,
+      "message": "I understood the request except the servo-host state part. Do you mind explaining?",
+      "parentUuid": "577027be_cafd9dc0",
+      "revId": "c4d15d71ff866bae774dad6c4b04fe3c7ed7e3a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
