@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5a40bb_d2e2b89e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-24T00:39:09Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "777c52c4e7df7333b0e232c4e3bc76d2eeaee6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb246e0a_2964f715",
+        "filename": "go/src/infra/experimental/swarming/fakebuild/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2025-07-24T00:39:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t fail the build, but I\u0027m changing it anyway to make it actually search for builds for a real builder.",
+      "revId": "777c52c4e7df7333b0e232c4e3bc76d2eeaee6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
