@@ -96,7 +96,7 @@ func TestMachineRegistration(t *testing.T) {
 			s := mockSwitch("")
 			s.Name = "test-switch"
 			_, err := registration.CreateSwitch(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic := mockNic("")
 			nic.Name = "nic-X"
@@ -116,7 +116,7 @@ func TestMachineRegistration(t *testing.T) {
 				Machine: machine,
 			}
 			resp, err := tf.Fleet.MachineRegistration(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(machine))
 		})
@@ -370,13 +370,13 @@ func TestUpdateMachine(t *testing.T) {
 			_, err := registration.CreateMachine(tf.C, &ufspb.Machine{
 				Name: "chromeos-asset-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			ureq := &ufsAPI.UpdateMachineRequest{
 				Machine: chromeOSMachine2,
 			}
 			resp, err := tf.Fleet.UpdateMachine(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assertMachineEqual(t, resp, chromeOSMachine2)
 		})
 
@@ -427,7 +427,7 @@ func TestGetMachine(t *testing.T) {
 				Name: util.AddPrefix(util.MachineCollection, "chromeos-asset-1"),
 			}
 			resp, err := tf.Fleet.GetMachine(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp.Name = util.RemovePrefix(resp.Name)
 			assert.Loosely(t, resp, should.Match(chromeOSMachine1))
 		})
@@ -482,7 +482,7 @@ func TestListMachines(t *testing.T) {
 			req := &ufsAPI.ListMachinesRequest{}
 			resp, err := tf.Fleet.ListMachines(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Machines, should.Match(machines))
 		})
 
@@ -500,7 +500,7 @@ func TestListMachines(t *testing.T) {
 				Filter: "kvm=kvm-1 & rpm=rpm-1",
 			}
 			resp, err := tf.Fleet.ListMachines(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Machines, should.BeNil)
 		})
 
@@ -509,7 +509,7 @@ func TestListMachines(t *testing.T) {
 				Filter: "rack=rack-1",
 			}
 			resp, err := tf.Fleet.ListMachines(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Machines, should.BeNil)
 		})
 	})
@@ -529,7 +529,7 @@ func TestDeleteMachine(t *testing.T) {
 				Name: util.AddPrefix(util.MachineCollection, "chromeos-asset-1"),
 			}
 			_, err := tf.Fleet.DeleteMachine(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.GetMachine(tf.C, "chromeos-asset-1")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -641,19 +641,19 @@ func TestGetRack(t *testing.T) {
 				Name: "rack-1",
 			}
 			_, err := registration.CreateRack(tf.C, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			rack1.Name = util.AddPrefix(util.RackCollection, "rack-1")
 
 			resp, err := tf.Fleet.GetRack(tf.C, &ufsAPI.GetRackRequest{
 				Name: util.AddPrefix(util.RackCollection, "rack-1"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 
 			resp, err = tf.Fleet.GetRack(tf.C, &ufsAPI.GetRackRequest{
 				Name: util.AddPrefix(util.RackCollection, "RACK-1"),
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 		})
 		t.Run("Get rack by non-existing ID", func(t *ftt.Test) {
@@ -715,7 +715,7 @@ func TestListRacks(t *testing.T) {
 			req := &ufsAPI.ListRacksRequest{}
 			resp, err := tf.Fleet.ListRacks(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Racks, should.Match(racks))
 		})
 
@@ -724,7 +724,7 @@ func TestListRacks(t *testing.T) {
 				Filter: "tag=tag-1",
 			}
 			resp, err := tf.Fleet.ListRacks(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Racks, should.BeNil)
 		})
 	})
@@ -740,13 +740,13 @@ func TestDeleteRack(t *testing.T) {
 			_, err := registration.CreateRack(tf.C, &ufspb.Rack{
 				Name: "rack-1",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &ufsAPI.DeleteRackRequest{
 				Name: util.AddPrefix(util.RackCollection, "rack-1"),
 			}
 			_, err = tf.Fleet.DeleteRack(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			res, err := registration.GetRack(tf.C, "rack-1")
 			assert.Loosely(t, res, should.BeNil)
@@ -843,7 +843,7 @@ func TestCreateNic(t *testing.T) {
 				NicId: "nic-1",
 			}
 			resp, err := tf.Fleet.CreateNic(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic))
 		})
 
@@ -929,7 +929,7 @@ func TestUpdateNic(t *testing.T) {
 				Machine: "machine-1",
 			}
 			_, err := registration.CreateNic(tf.C, nic1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			nic2 := mockNic("nic-1")
 			nic2.SwitchInterface = nil
@@ -938,7 +938,7 @@ func TestUpdateNic(t *testing.T) {
 				Nic: nic2,
 			}
 			resp, err := tf.Fleet.UpdateNic(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic2))
 		})
 
@@ -1009,7 +1009,7 @@ func TestGetNic(t *testing.T) {
 				Name: util.AddPrefix(util.NicCollection, "nic-1"),
 			}
 			resp, err := tf.Fleet.GetNic(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(nic1))
 		})
 
@@ -1064,7 +1064,7 @@ func TestListNics(t *testing.T) {
 			req := &ufsAPI.ListNicsRequest{}
 			resp, err := tf.Fleet.ListNics(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Nics, should.Match(nics))
 		})
 
@@ -1082,7 +1082,7 @@ func TestListNics(t *testing.T) {
 				Filter: "switch=switch-1",
 			}
 			resp, err := tf.Fleet.ListNics(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Nics, should.BeNil)
 		})
 	})
@@ -1168,7 +1168,7 @@ func TestCreateKVM(t *testing.T) {
 				KVMId: "KVM-1",
 			}
 			resp, err := tf.Fleet.CreateKVM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 		})
 
@@ -1255,7 +1255,7 @@ func TestUpdateKVM(t *testing.T) {
 			}
 			resp, err := registration.CreateKVM(tf.C, KVM1)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			KVM2 := mockKVM("KVM-1")
 			KVM2.Rack = "rack-1"
@@ -1263,7 +1263,7 @@ func TestUpdateKVM(t *testing.T) {
 				KVM: KVM2,
 			}
 			resp, err = tf.Fleet.UpdateKVM(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM2))
 		})
 
@@ -1326,14 +1326,14 @@ func TestGetKVM(t *testing.T) {
 				Name: "kvm-1",
 			}
 			_, err := registration.CreateKVM(tf.C, KVM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			KVM1.Name = util.AddPrefix(util.KVMCollection, "kvm-1")
 
 			req := &ufsAPI.GetKVMRequest{
 				Name: util.AddPrefix(util.KVMCollection, "KVM-1"),
 			}
 			resp, err := tf.Fleet.GetKVM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(KVM1))
 		})
 		t.Run("Get KVM by non-existing ID", func(t *ftt.Test) {
@@ -1395,7 +1395,7 @@ func TestListKVMs(t *testing.T) {
 			req := &ufsAPI.ListKVMsRequest{}
 			resp, err := tf.Fleet.ListKVMs(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.KVMs, should.Match(KVMs))
 		})
 
@@ -1413,7 +1413,7 @@ func TestListKVMs(t *testing.T) {
 				Filter: "platform=chromeplatform-1",
 			}
 			resp, err := tf.Fleet.ListKVMs(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.KVMs, should.BeNil)
 		})
 	})
@@ -1433,20 +1433,20 @@ func TestDeleteKVM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			KVM2 := &ufspb.KVM{
 				Name: "kvm-2",
 				Rack: "rack-2",
 			}
 			_, err = registration.CreateKVM(tf.C, KVM2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			dreq := &ufsAPI.DeleteKVMRequest{
 				Name: util.AddPrefix(util.KVMCollection, "KVM-2"),
 			}
 			_, err = tf.Fleet.DeleteKVM(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.GetKVM(tf.C, "KVM-2")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -1497,7 +1497,7 @@ func TestCreateRPM(t *testing.T) {
 				RPMId: "RPM-1",
 			}
 			resp, err := tf.Fleet.CreateRPM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 		})
 
@@ -1553,14 +1553,14 @@ func TestUpdateRPM(t *testing.T) {
 	ftt.Run("UpdateRPM", t, func(t *ftt.Test) {
 		t.Run("Update existing RPM", func(t *ftt.Test) {
 			_, err := registration.CreateRPM(tf.C, &ufspb.RPM{Name: "rpm-1", Rack: "rack-1"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			RPM2.Rack = "rack-1"
 			ureq := &ufsAPI.UpdateRPMRequest{
 				RPM: RPM2,
 			}
 			resp, err := tf.Fleet.UpdateRPM(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM2))
 		})
 
@@ -1608,14 +1608,14 @@ func TestGetRPM(t *testing.T) {
 				Name: "rpm-1",
 			}
 			_, err := registration.CreateRPM(tf.C, RPM1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			RPM1.Name = util.AddPrefix(util.RPMCollection, "rpm-1")
 
 			req := &ufsAPI.GetRPMRequest{
 				Name: util.AddPrefix(util.RPMCollection, "RPM-1"),
 			}
 			resp, err := tf.Fleet.GetRPM(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(RPM1))
 		})
 		t.Run("Get RPM - Invalid input empty name", func(t *ftt.Test) {
@@ -1670,7 +1670,7 @@ func TestListRPMs(t *testing.T) {
 			}
 			resp, err := tf.Fleet.ListRPMs(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.RPMs, should.Match(RPMs))
 		})
 
@@ -1699,17 +1699,17 @@ func TestDeleteRPM(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.CreateRPM(tf.C, &ufspb.RPM{
 				Name: "rpm-2", Rack: "rack-2"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			dreq := &ufsAPI.DeleteRPMRequest{
 				Name: util.AddPrefix(util.RPMCollection, "RPM-2"),
 			}
 			_, err = tf.Fleet.DeleteRPM(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			greq := &ufsAPI.GetRPMRequest{
 				Name: util.AddPrefix(util.RPMCollection, "RPM-2"),
@@ -1780,16 +1780,16 @@ func TestCreateDrac(t *testing.T) {
 				},
 			}
 			resp, err := tf.Fleet.CreateDrac(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac))
 
 			// Verify network settings
 			dhcp, err := configuration.GetDHCPConfig(ctx, "drac-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, dhcp.GetIp(), should.Equal("192.168.40.10"))
 			assert.Loosely(t, dhcp.GetVlan(), should.Equal("vlan-1"))
 			ip, err := configuration.QueryIPByPropertyName(ctx, map[string]string{"ipv4_str": "192.168.40.10"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, ip, should.HaveLength(1))
 			assert.Loosely(t, ip[0].GetOccupied(), should.BeTrue)
 		})
@@ -1877,7 +1877,7 @@ func TestUpdateDrac(t *testing.T) {
 			}
 			resp, err := registration.CreateDrac(tf.C, drac1)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			drac2 := mockDrac("drac-1")
 			drac2.SwitchInterface = nil
@@ -1886,7 +1886,7 @@ func TestUpdateDrac(t *testing.T) {
 				Drac: drac2,
 			}
 			resp, err = tf.Fleet.UpdateDrac(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac2))
 		})
 
@@ -1958,7 +1958,7 @@ func TestGetDrac(t *testing.T) {
 				Name: util.AddPrefix(util.DracCollection, "drac-1"),
 			}
 			resp, err := tf.Fleet.GetDrac(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(drac1))
 		})
 
@@ -2013,7 +2013,7 @@ func TestListDracs(t *testing.T) {
 			req := &ufsAPI.ListDracsRequest{}
 			resp, err := tf.Fleet.ListDracs(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Dracs, should.Match(dracs))
 		})
 
@@ -2031,7 +2031,7 @@ func TestListDracs(t *testing.T) {
 				Filter: "switch=switch-1",
 			}
 			resp, err := tf.Fleet.ListDracs(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Dracs, should.BeNil)
 		})
 	})
@@ -2086,7 +2086,7 @@ func TestCreateSwitch(t *testing.T) {
 				SwitchId: "Switch-1",
 			}
 			resp, err := tf.Fleet.CreateSwitch(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 		})
 
@@ -2159,7 +2159,7 @@ func TestUpdateSwitch(t *testing.T) {
 			}
 			resp, err := registration.CreateSwitch(tf.C, switch1)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch2 := mockSwitch("switch-1")
 			switch2.Rack = "rack-1"
@@ -2167,7 +2167,7 @@ func TestUpdateSwitch(t *testing.T) {
 				Switch: switch2,
 			}
 			resp, err = tf.Fleet.UpdateSwitch(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch2))
 		})
 
@@ -2217,14 +2217,14 @@ func TestGetSwitch(t *testing.T) {
 				Name: "switch-1",
 			}
 			_, err := registration.CreateSwitch(tf.C, switch1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			switch1.Name = util.AddPrefix(util.SwitchCollection, "switch-1")
 
 			req := &ufsAPI.GetSwitchRequest{
 				Name: util.AddPrefix(util.SwitchCollection, "switch-1"),
 			}
 			resp, err := tf.Fleet.GetSwitch(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(switch1))
 		})
 		t.Run("Get switch by non-existing ID", func(t *ftt.Test) {
@@ -2286,7 +2286,7 @@ func TestListSwitches(t *testing.T) {
 			req := &ufsAPI.ListSwitchesRequest{}
 			resp, err := tf.Fleet.ListSwitches(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Switches, should.Match(switches))
 		})
 
@@ -2315,20 +2315,20 @@ func TestDeleteSwitch(t *testing.T) {
 				},
 			}
 			_, err := registration.CreateRack(ctx, rack)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			switch2 := &ufspb.Switch{
 				Name: "switch-2",
 				Rack: "rack-2",
 			}
 			_, err = registration.CreateSwitch(tf.C, switch2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			dreq := &ufsAPI.DeleteSwitchRequest{
 				Name: util.AddPrefix(util.SwitchCollection, "switch-2"),
 			}
 			_, err = tf.Fleet.DeleteSwitch(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			_, err = registration.GetSwitch(tf.C, "switch-2")
 			assert.Loosely(t, err, should.NotBeNil)
@@ -2416,11 +2416,11 @@ func TestCreateAsset(t *testing.T) {
 				Rack: rack,
 			}
 			rackResp, err := tf.Fleet.RackRegistration(tf.C, rackReq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, rackResp, should.NotBeNil)
 			assert.Loosely(t, rackResp, should.Match(rack))
 			resp, err := tf.Fleet.CreateAsset(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(asset))
 		})

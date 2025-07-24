@@ -83,7 +83,7 @@ func TestDeleteMachineLSEPrototype(t *testing.T) {
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype2))
 
 			err := DeleteMachineLSEPrototype(ctx, "machineLSEPrototype-2")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, cerr = configuration.GetMachineLSEPrototype(ctx, "machineLSEPrototype-2")
 			assert.Loosely(t, resp, should.BeNil)
@@ -105,9 +105,9 @@ func TestBatchGetMachineLSEPrototypes(t *testing.T) {
 				}
 			}
 			_, err := configuration.BatchUpdateMachineLSEPrototypes(ctx, entities)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp, err := configuration.BatchGetMachineLSEPrototypes(ctx, []string{"machinelseprototype-batchGet-0", "machinelseprototype-batchGet-1", "machinelseprototype-batchGet-2", "machinelseprototype-batchGet-3"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(4))
 			assert.Loosely(t, resp, should.Match(entities))
 		})
@@ -119,12 +119,12 @@ func TestBatchGetMachineLSEPrototypes(t *testing.T) {
 		})
 		t.Run("Batch get machine lse prototypes  - empty input", func(t *ftt.Test) {
 			resp, err := configuration.BatchGetMachineLSEPrototypes(ctx, nil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 
 			input := make([]string, 0)
 			resp, err = configuration.BatchGetMachineLSEPrototypes(ctx, input)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.HaveLength(0))
 		})
 	})

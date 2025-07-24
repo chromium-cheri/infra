@@ -33,9 +33,9 @@ func TestUpdateState(t *testing.T) {
 				},
 			}
 			_, err := tf.Fleet.UpdateState(osCtx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			s, err := state.GetStateRecord(osCtx, "hosts/chromeos1-row2-rack3-host4")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetResourceName(), should.Equal("hosts/chromeos1-row2-rack3-host4"))
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_RESERVED))
 		})
@@ -87,12 +87,12 @@ func TestGetState(t *testing.T) {
 				State:        ufspb.State_STATE_RESERVED,
 			}
 			_, err := state.UpdateStateRecord(ctx, s)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			req := &api.GetStateRequest{
 				ResourceName: "hosts/chromeos1-row2-rack3-host4",
 			}
 			res, err := tf.Fleet.GetState(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(s))
 		})
 		t.Run("valid resource name, but not found", func(t *ftt.Test) {

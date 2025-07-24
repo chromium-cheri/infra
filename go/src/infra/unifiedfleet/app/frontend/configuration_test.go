@@ -86,7 +86,7 @@ func TestCreateChromePlatform(t *testing.T) {
 				ChromePlatformId: "ChromePlatform-1",
 			}
 			resp, err := tf.Fleet.CreateChromePlatform(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 		})
 
@@ -151,13 +151,13 @@ func TestUpdateChromePlatform(t *testing.T) {
 				ChromePlatformId: "chromePlatform-1",
 			}
 			resp, err := tf.Fleet.CreateChromePlatform(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 			ureq := &ufsAPI.UpdateChromePlatformRequest{
 				ChromePlatform: chromePlatform2,
 			}
 			resp, err = tf.Fleet.UpdateChromePlatform(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform2))
 		})
 
@@ -216,14 +216,14 @@ func TestGetChromePlatform(t *testing.T) {
 			ChromePlatformId: "chromePlatform-1",
 		}
 		resp, err := tf.Fleet.CreateChromePlatform(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(chromePlatform1))
 		t.Run("Get chromePlatform by existing ID", func(t *ftt.Test) {
 			req := &ufsAPI.GetChromePlatformRequest{
 				Name: util.AddPrefix(util.ChromePlatformCollection, "chromePlatform-1"),
 			}
 			resp, err := tf.Fleet.GetChromePlatform(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 		})
 		t.Run("Get chromePlatform by non-existing ID", func(t *ftt.Test) {
@@ -284,7 +284,7 @@ func TestListChromePlatforms(t *testing.T) {
 			req := &ufsAPI.ListChromePlatformsRequest{}
 			resp, err := tf.Fleet.ListChromePlatforms(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.ChromePlatforms, should.Match(chromePlatforms))
 		})
 
@@ -312,7 +312,7 @@ func TestDeleteChromePlatform(t *testing.T) {
 				ChromePlatformId: "chromePlatform-1",
 			}
 			resp, err := tf.Fleet.CreateChromePlatform(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform1))
 
 			chromeBrowserMachine1 := &ufspb.Machine{
@@ -353,7 +353,7 @@ func TestDeleteChromePlatform(t *testing.T) {
 			}
 			res, err := tf.Fleet.GetChromePlatform(tf.C, greq)
 			assert.Loosely(t, res, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(chromePlatform1))
 		})
 
@@ -364,14 +364,14 @@ func TestDeleteChromePlatform(t *testing.T) {
 				ChromePlatformId: "chromePlatform-2",
 			}
 			resp, err := tf.Fleet.CreateChromePlatform(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(chromePlatform2))
 
 			dreq := &ufsAPI.DeleteChromePlatformRequest{
 				Name: util.AddPrefix(util.ChromePlatformCollection, "chromePlatform-2"),
 			}
 			_, err = tf.Fleet.DeleteChromePlatform(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			greq := &ufsAPI.GetChromePlatformRequest{
 				Name: util.AddPrefix(util.ChromePlatformCollection, "chromePlatform-2"),
@@ -428,7 +428,7 @@ func TestCreateMachineLSEPrototype(t *testing.T) {
 				MachineLSEPrototypeId: "MachineLSEPrototype-1",
 			}
 			resp, err := tf.Fleet.CreateMachineLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 		})
 
@@ -493,13 +493,13 @@ func TestUpdateMachineLSEPrototype(t *testing.T) {
 				MachineLSEPrototypeId: "machineLSEPrototype-1",
 			}
 			resp, err := tf.Fleet.CreateMachineLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 			ureq := &ufsAPI.UpdateMachineLSEPrototypeRequest{
 				MachineLSEPrototype: machineLSEPrototype2,
 			}
 			resp, err = tf.Fleet.UpdateMachineLSEPrototype(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype2))
 		})
 
@@ -558,14 +558,14 @@ func TestGetMachineLSEPrototype(t *testing.T) {
 			MachineLSEPrototypeId: "machineLSEPrototype-1",
 		}
 		resp, err := tf.Fleet.CreateMachineLSEPrototype(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 		t.Run("Get machineLSEPrototype by existing ID", func(t *ftt.Test) {
 			req := &ufsAPI.GetMachineLSEPrototypeRequest{
 				Name: util.AddPrefix(util.MachineLSEPrototypeCollection, "machineLSEPrototype-1"),
 			}
 			resp, err := tf.Fleet.GetMachineLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 		})
 		t.Run("Get machineLSEPrototype by non-existing ID", func(t *ftt.Test) {
@@ -626,7 +626,7 @@ func TestListMachineLSEPrototypes(t *testing.T) {
 			req := &ufsAPI.ListMachineLSEPrototypesRequest{}
 			resp, err := tf.Fleet.ListMachineLSEPrototypes(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.MachineLSEPrototypes, should.Match(machineLSEPrototypes))
 		})
 
@@ -654,7 +654,7 @@ func TestDeleteMachineLSEPrototype(t *testing.T) {
 				MachineLSEPrototypeId: "machineLSEPrototype-1",
 			}
 			resp, err := tf.Fleet.CreateMachineLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype1))
 
 			machineLSE1 := &ufspb.MachineLSE{
@@ -664,7 +664,7 @@ func TestDeleteMachineLSEPrototype(t *testing.T) {
 			}
 			machineLSE1, err = inventory.CreateMachineLSE(ctx, machineLSE1)
 			assert.Loosely(t, machineLSE1, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			dreq := &ufsAPI.DeleteMachineLSEPrototypeRequest{
 				Name: util.AddPrefix(util.MachineLSEPrototypeCollection, "machineLSEPrototype-1"),
@@ -678,7 +678,7 @@ func TestDeleteMachineLSEPrototype(t *testing.T) {
 			}
 			res, err := tf.Fleet.GetMachineLSEPrototype(tf.C, greq)
 			assert.Loosely(t, res, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(machineLSEPrototype1))
 		})
 
@@ -689,14 +689,14 @@ func TestDeleteMachineLSEPrototype(t *testing.T) {
 				MachineLSEPrototypeId: "machineLSEPrototype-2",
 			}
 			resp, err := tf.Fleet.CreateMachineLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machineLSEPrototype2))
 
 			dreq := &ufsAPI.DeleteMachineLSEPrototypeRequest{
 				Name: util.AddPrefix(util.MachineLSEPrototypeCollection, "machineLSEPrototype-2"),
 			}
 			_, err = tf.Fleet.DeleteMachineLSEPrototype(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			greq := &ufsAPI.GetMachineLSEPrototypeRequest{
 				Name: util.AddPrefix(util.MachineLSEPrototypeCollection, "machineLSEPrototype-2"),
@@ -753,7 +753,7 @@ func TestCreateRackLSEPrototype(t *testing.T) {
 				RackLSEPrototypeId: "RackLSEPrototype-1",
 			}
 			resp, err := tf.Fleet.CreateRackLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 		})
 
@@ -818,13 +818,13 @@ func TestUpdateRackLSEPrototype(t *testing.T) {
 				RackLSEPrototypeId: "rackLSEPrototype-1",
 			}
 			resp, err := tf.Fleet.CreateRackLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 			ureq := &ufsAPI.UpdateRackLSEPrototypeRequest{
 				RackLSEPrototype: rackLSEPrototype2,
 			}
 			resp, err = tf.Fleet.UpdateRackLSEPrototype(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype2))
 		})
 
@@ -883,14 +883,14 @@ func TestGetRackLSEPrototype(t *testing.T) {
 			RackLSEPrototypeId: "rackLSEPrototype-1",
 		}
 		resp, err := tf.Fleet.CreateRackLSEPrototype(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 		t.Run("Get rackLSEPrototype by existing ID", func(t *ftt.Test) {
 			req := &ufsAPI.GetRackLSEPrototypeRequest{
 				Name: util.AddPrefix(util.RackLSEPrototypeCollection, "rackLSEPrototype-1"),
 			}
 			resp, err := tf.Fleet.GetRackLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 		})
 		t.Run("Get rackLSEPrototype by non-existing ID", func(t *ftt.Test) {
@@ -953,7 +953,7 @@ func TestListRackLSEPrototypes(t *testing.T) {
 			}
 			resp, err := tf.Fleet.ListRackLSEPrototypes(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.RackLSEPrototypes, should.Match(rackLSEPrototypes))
 		})
 
@@ -981,7 +981,7 @@ func TestDeleteRackLSEPrototype(t *testing.T) {
 				RackLSEPrototypeId: "rackLSEPrototype-1",
 			}
 			resp, err := tf.Fleet.CreateRackLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype1))
 
 			rackLSE1 := &ufspb.RackLSE{
@@ -1008,7 +1008,7 @@ func TestDeleteRackLSEPrototype(t *testing.T) {
 			}
 			res, err := tf.Fleet.GetRackLSEPrototype(tf.C, greq)
 			assert.Loosely(t, res, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.Match(rackLSEPrototype1))
 		})
 
@@ -1019,14 +1019,14 @@ func TestDeleteRackLSEPrototype(t *testing.T) {
 				RackLSEPrototypeId: "rackLSEPrototype-2",
 			}
 			resp, err := tf.Fleet.CreateRackLSEPrototype(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rackLSEPrototype2))
 
 			dreq := &ufsAPI.DeleteRackLSEPrototypeRequest{
 				Name: util.AddPrefix(util.RackLSEPrototypeCollection, "rackLSEPrototype-2"),
 			}
 			_, err = tf.Fleet.DeleteRackLSEPrototype(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			greq := &ufsAPI.GetRackLSEPrototypeRequest{
 				Name: util.AddPrefix(util.RackLSEPrototypeCollection, "rackLSEPrototype-2"),
@@ -1084,7 +1084,7 @@ func TestCreateVlan(t *testing.T) {
 				VlanId: "Vlan-1",
 			}
 			resp, err := tf.Fleet.CreateVlan(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 		})
 
@@ -1151,13 +1151,13 @@ func TestUpdateVlan(t *testing.T) {
 				VlanId: "vlan-1",
 			}
 			resp, err := tf.Fleet.CreateVlan(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 			ureq := &ufsAPI.UpdateVlanRequest{
 				Vlan: vlan2,
 			}
 			resp, err = tf.Fleet.UpdateVlan(tf.C, ureq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan2))
 		})
 
@@ -1217,14 +1217,14 @@ func TestGetVlan(t *testing.T) {
 			VlanId: "vlan-1",
 		}
 		resp, err := tf.Fleet.CreateVlan(tf.C, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp, should.Match(vlan1))
 		t.Run("Get vlan by existing ID", func(t *ftt.Test) {
 			req := &ufsAPI.GetVlanRequest{
 				Name: util.AddPrefix(util.VlanCollection, "vlan-1"),
 			}
 			resp, err := tf.Fleet.GetVlan(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan1))
 		})
 		t.Run("Get vlan by non-existing ID", func(t *ftt.Test) {
@@ -1285,7 +1285,7 @@ func TestListVlans(t *testing.T) {
 			req := &ufsAPI.ListVlansRequest{}
 			resp, err := tf.Fleet.ListVlans(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.Vlans, should.Match(vlans))
 		})
 
@@ -1329,7 +1329,7 @@ func TestListIPs(t *testing.T) {
 			vlan1 := mockVlan("listip-vlan-1")
 			vlan1.VlanAddress = "192.168.100.0/27"
 			_, err := configuration.CreateVlan(ctx, vlan1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ips := []*ufspb.IP{
 				{
 					Id:       "listip1",
@@ -1346,7 +1346,7 @@ func TestListIPs(t *testing.T) {
 				},
 			}
 			_, err = configuration.BatchUpdateIPs(ctx, ips)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			req := &ufsAPI.ListIPsRequest{
 				Filter: "vlan=listip-vlan-1",
@@ -1354,7 +1354,7 @@ func TestListIPs(t *testing.T) {
 			resp, err := tf.Fleet.ListIPs(tf.C, req)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.GetIps(), should.HaveLength(2))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -1373,14 +1373,14 @@ func TestDeleteVlan(t *testing.T) {
 				VlanId: "vlan-2",
 			}
 			resp, err := tf.Fleet.CreateVlan(tf.C, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(vlan2))
 
 			dreq := &ufsAPI.DeleteVlanRequest{
 				Name: util.AddPrefix(util.VlanCollection, "vlan-2"),
 			}
 			_, err = tf.Fleet.DeleteVlan(tf.C, dreq)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			greq := &ufsAPI.GetVlanRequest{
 				Name: util.AddPrefix(util.VlanCollection, "vlan-2"),
@@ -1438,7 +1438,7 @@ func TestOSImportVlans(t *testing.T) {
 			}
 			tf.Fleet.importPageSize = 25
 			res, err := tf.Fleet.ImportOSVlans(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res.Code, should.Equal(code.Code_OK))
 		})
 	})

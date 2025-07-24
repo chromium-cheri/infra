@@ -39,7 +39,7 @@ func TestCreateRack(t *testing.T) {
 	ftt.Run("CreateRack", t, func(t *ftt.Test) {
 		t.Run("Create new rack", func(t *ftt.Test) {
 			resp, err := CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 		})
 		t.Run("Create existing rack", func(t *ftt.Test) {
@@ -67,11 +67,11 @@ func TestUpdateRack(t *testing.T) {
 	ftt.Run("UpdateRack", t, func(t *ftt.Test) {
 		t.Run("Update existing rack", func(t *ftt.Test) {
 			resp, err := CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 
 			resp, err = UpdateRack(ctx, rack2)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack2))
 		})
 		t.Run("Update non-existing rack", func(t *ftt.Test) {
@@ -96,10 +96,10 @@ func TestGetRack(t *testing.T) {
 	ftt.Run("GetRack", t, func(t *ftt.Test) {
 		t.Run("Get rack by existing ID", func(t *ftt.Test) {
 			resp, err := CreateRack(ctx, rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 			resp, err = GetRack(ctx, "Rack-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(rack1))
 		})
 		t.Run("Get rack by non-existing ID", func(t *ftt.Test) {
@@ -169,7 +169,7 @@ func TestGetRackACL(t *testing.T) {
 			userCtx := mockUser(ctx, "email@google.com")
 			mockRealmPerms(userCtx, util.AcsLabAdminRealm, util.RegistrationsGet)
 			resp, err := getRackACL(userCtx, "rack-123")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match(rack))
 		})
@@ -225,7 +225,7 @@ func TestBatchGetRackACL(t *testing.T) {
 			userCtx := mockUser(ctx, "email@google.com")
 			mockRealmPerms(userCtx, util.AcsLabAdminRealm, util.RegistrationsGet)
 			resp, err := BatchGetRacksACL(userCtx, []string{"rack-1"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.Rack{rack1}))
 		})
@@ -234,7 +234,7 @@ func TestBatchGetRackACL(t *testing.T) {
 			mockRealmPerms(userCtx, util.AcsLabAdminRealm, util.RegistrationsGet)
 			mockRealmPerms(userCtx, util.AtlLabAdminRealm, util.RegistrationsGet)
 			resp, err := BatchGetRacksACL(userCtx, []string{"rack-1", "rack-2"})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp, should.Match([]*ufspb.Rack{rack1, rack2}))
 		})
@@ -264,7 +264,7 @@ func TestListRacks(t *testing.T) {
 			resp, nextPageToken, err := ListRacks(ctx, 4, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(racks))
 		})
 
@@ -272,12 +272,12 @@ func TestListRacks(t *testing.T) {
 			resp, nextPageToken, err := ListRacks(ctx, 3, "", nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(racks[:3]))
 
 			resp, _, err = ListRacks(ctx, 2, nextPageToken, nil, false)
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(racks[3:]))
 		})
 	})
@@ -323,13 +323,13 @@ func TestListRacksACL(t *testing.T) {
 		})
 		t.Run("List racks - happy path with no perms returns no results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListRacksACL(noPermUserCtx, 100, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List racks - happy path with partial perms returns partial results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListRacksACL(somePermUserCtx, 2, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(racks[4:6]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
@@ -340,7 +340,7 @@ func TestListRacksACL(t *testing.T) {
 		})
 		t.Run("List racks - happy path with all perms returns all results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListRacksACL(allPermUserCtx, 4, "", nil, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(racks[:4]))
 			assert.Loosely(t, nextPageToken, should.NotBeEmpty)
 
@@ -351,13 +351,13 @@ func TestListRacksACL(t *testing.T) {
 		})
 		t.Run("List racks - happy path with all perms and filters returns filtered results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListRacksACL(allPermUserCtx, 100, "", map[string][]any{"zone": {"ZONE_CHROMEOS4"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(racks[:4]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
 		t.Run("List racks - happy path with all perms and filters with no matches returns no results", func(t *ftt.Test) {
 			resp, nextPageToken, err := ListRacksACL(allPermUserCtx, 100, "", map[string][]any{"zone": {"fake"}}, false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 		})
@@ -374,7 +374,7 @@ func TestDeleteRack(t *testing.T) {
 			assert.Loosely(t, cerr, should.BeNil)
 			assert.Loosely(t, resp, should.Match(rack1))
 			err := DeleteRack(ctx, "rack-1")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			res, err := GetRack(ctx, "rack-1")
 			assert.Loosely(t, res, should.BeNil)
 			assert.Loosely(t, err, should.NotBeNil)
@@ -402,13 +402,13 @@ func TestBatchUpdateRacks(t *testing.T) {
 		for i := range 4 {
 			Rack1 := mockRack(fmt.Sprintf("Rack-%d", i), 10, ufspb.Zone_ZONE_CHROMEOS4)
 			resp, err := CreateRack(ctx, Rack1)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(Rack1))
 			Racks = append(Racks, resp)
 		}
 		t.Run("BatchUpdate all Racks", func(t *ftt.Test) {
 			resp, err := BatchUpdateRacks(ctx, Racks)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(Racks))
 		})
 		t.Run("BatchUpdate existing and invalid Racks", func(t *ftt.Test) {
@@ -448,22 +448,22 @@ func TestQueryRackByPropertyName(t *testing.T) {
 		dummyRacks = append(dummyRacks, dummyRack)
 		t.Run("Query By existing Rack", func(t *ftt.Test) {
 			resp, err := QueryRackByPropertyName(ctx, "tags", "tag-1", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(Racks))
 		})
 		t.Run("Query By non-existing Rack", func(t *ftt.Test) {
 			resp, err := QueryRackByPropertyName(ctx, "tags", "tag-5", false)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 		t.Run("Query By existing RackPrototype keysonly", func(t *ftt.Test) {
 			resp, err := QueryRackByPropertyName(ctx, "tags", "tag-1", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(dummyRacks))
 		})
 		t.Run("Query By non-existing RackPrototype", func(t *ftt.Test) {
 			resp, err := QueryRackByPropertyName(ctx, "tags", "tag-5", true)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})

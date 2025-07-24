@@ -44,13 +44,13 @@ func TestImportBotMaintenanceConfigs(t *testing.T) {
 			ctx := encTestingContext()
 			ctx = config.Use(ctx, contextConfig)
 			maintenanceConfigs, gitClient, err := GetMaintenanceConfigAndGitClient(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, maintenanceConfigs, should.NotBeNil)
 			assert.Loosely(t, maintenanceConfigs.GetGitilesHost(), should.Match("test_gitiles"))
 
 			resp, err := inventory.CreateMachineLSE(ctx, MockMachineLSE("mac-608-e504"))
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.MaintenanceConfigName, should.BeEmpty)
 
 			botMaintenanceConfig, err := GetBotMaintenanceConfig(ctx, "mac-608-e504")
@@ -58,19 +58,19 @@ func TestImportBotMaintenanceConfigs(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 
 			err = ImportMaintenanceConfig(ctx, maintenanceConfigs, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			resp, err = inventory.GetMachineLSE(ctx, "mac-608-e504")
 			assert.Loosely(t, resp, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp.MaintenanceConfigName, should.Match("chrome-swarming_chrome.tests.gpu.debug_1"))
 
 			// Import Again, should not update the Asset
 			err = ImportMaintenanceConfig(ctx, maintenanceConfigs, gitClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			resp2, err := inventory.GetMachineLSE(ctx, "mac-608-e504")
 			assert.Loosely(t, resp2, should.NotBeNil)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp2.GetUpdateTime(), should.Match(resp.GetUpdateTime()))
 			assert.Loosely(t, resp2.MaintenanceConfigName, should.Match("chrome-swarming_chrome.tests.gpu.debug_1"))
 		})

@@ -25,9 +25,9 @@ func TestGetLastCheckedVMMacAddress(t *testing.T) {
 	sc := mockServiceConfig()
 	ftt.Parallel("GetLastCheckedVMMacAddress", t, func(t *ftt.Test) {
 		err := UpdateServiceConfig(ctx, sc)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		resp, err := GetServiceConfig(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, resp.LastCheckedVMMacAddress, should.Match("000000"))
 	})
 }

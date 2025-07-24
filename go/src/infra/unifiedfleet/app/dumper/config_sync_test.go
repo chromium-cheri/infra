@@ -77,31 +77,31 @@ func TestSyncDeviceConfigs(t *testing.T) {
 			Id: configuration.GetConfigID("board3", "model3", ""),
 		}
 		_, err := configuration.BatchUpdateDeviceConfigs(ctx, []*deviceconfig.Config{devCfg}, ConstantRealmAssigner)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cfg, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board3", "model3", ""))
 		assert.Loosely(t, cfg, should.Match(devCfg))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		err = syncDeviceConfigs(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		t.Run("DeviceConfigs should be fetchable in all namespaces specified", func(t *ftt.Test) {
 			for ns := range namespaceToRealmAssignerMap {
 				ctx, err := util.SetupDatastoreNamespace(ctx, ns)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				cfg, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board1", "model1", ""))
 				assert.Loosely(t, cfg, should.Match(expectedConfigs[0]))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				cfg2, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board2", "model2", ""))
 				assert.Loosely(t, cfg2, should.Match(expectedConfigs[1]))
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 			}
 		})
 		t.Run("DeviceConfigs should only be fetchable in namespaces specified", func(t *ftt.Test) {
 			ctx, err := util.SetupDatastoreNamespace(ctx, "fake")
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 
 			cfg, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board1", "model1", ""))
 			assert.Loosely(t, cfg, should.BeNil)
@@ -113,7 +113,7 @@ func TestSyncDeviceConfigs(t *testing.T) {
 		t.Run("Non-existing device config shouldn't be fetchable", func(t *ftt.Test) {
 			for ns := range namespaceToRealmAssignerMap {
 				ctx, err := util.SetupDatastoreNamespace(ctx, ns)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 
 				cfg, err := configuration.GetDeviceConfigACL(ctx, configuration.GetConfigID("board3", "model3", ""))
 				assert.Loosely(t, cfg, should.BeNil)
