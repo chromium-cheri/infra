@@ -375,8 +375,6 @@ linters:
           cmd/mac_toolchain/install.go|\
           cmd/mac_toolchain/package.go|\
           cmd/mac_toolchain/plist.go|\
-          cmd/mallet/internal/cmd/tasks/ethernet_hook.go|\
-          cmd/mallet/internal/cmd/tasks/ethernethook/extended_gs_client.go|\
           cmd/shivas/internal/experimental/check_dut_availability_difference.go|\
           cmd/shivas/internal/ufs/subcmds/attacheddevicehost/update_attached_device_host.go|\
           cmd/shivas/internal/ufs/subcmds/attacheddevicemachine/add_attached_device_machine.go|\
