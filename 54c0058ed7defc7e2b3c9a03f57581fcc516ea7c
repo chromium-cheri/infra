@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "495f4b7b_9e1f09eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-24T05:03:29Z",
+      "side": 1,
+      "message": "This sounds self linking symlink, but the following examples aren\u0027t?",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bef6894_305bc007",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-24T05:03:29Z",
+      "side": 1,
+      "message": "What do you mean by tree here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abdd7b27_8303f61d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-24T05:03:29Z",
+      "side": 1,
+      "message": "Does this correctly point `system/core/include/utils/Errors.h` to `system/core/libutils/binder/include/utils/Errors.h`?",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "862d44b6_171755fd",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-24T05:03:29Z",
+      "side": 1,
+      "message": "If?",
+      "range": {
+        "startLine": 352,
+        "startChar": 3,
+        "endLine": 352,
+        "endChar": 5
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
