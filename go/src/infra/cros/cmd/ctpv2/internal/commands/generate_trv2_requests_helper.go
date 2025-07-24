@@ -813,7 +813,22 @@ func createDynamicTrv2Request(ctx context.Context, trHelper *TrV2ReqHelper) (*te
 		return nil, errors.Annotate(err, "failed to add secondary user defined dynamic updates to trv2 request").Err()
 	}
 
+	if trHelper.suiteInfo.GetSuiteRequest().GetSkipProvision() {
+		removeProvisionTask(dynamicRequest)
+	}
+
 	return dynamicRequest, err
+}
+
+// removeProvisionTask iterates through the ordered tasks in a CrosTestRunnerDynamicRequest,
+// and nullifies the `Task` field for any task that is of the type
+// CrosTestRunnerDynamicRequest_Task_Provision, keeping other attributes of the task wrapper.
+func removeProvisionTask(dynamicRequest *testapi.CrosTestRunnerDynamicRequest) {
+	for _, orderedTask := range dynamicRequest.GetOrderedTasks() {
+		if _, ok := orderedTask.Task.(*testapi.CrosTestRunnerDynamicRequest_Task_Provision); ok {
+			orderedTask.Task = nil
+		}
+	}
 }
 
 // createCftTestRequest creates cft test request.
