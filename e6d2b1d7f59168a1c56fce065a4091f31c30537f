@@ -16,6 +16,24 @@
       "message": "Don\u0027t we have other options to achieve the same result without changing how order_by works? I feel the current implementation works as expected and adding this override feels a bit hacky. Can\u0027t we use the current function like WithOrderByClause(\"CAST(devices_offline AS FLOAT) / total_devices\")? Alternatively, if we use the `devices_offline_ratio` often, what about making it a generated column in the SQL tables? I\u0027d love to hear why you chose this approach.",
       "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61095856_807a7d51",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-24T14:13:07Z",
+      "side": 1,
+      "message": "The first option doesn\u0027t really work unfortunately because the filtering format we are using (AIP-132) doesn\u0027t support division or any other computation really.\n\nHaving a generated column could work. I would still need some kind of override on the fronted between `device_offline_ratio` and the generated column, I\u0027ll look into it.\n\nI also want to ask, what feels hacky about this? I\u0027m not really sure how else you would implement this in code without either dropping AIP-132 or changing ORM entirely.",
+      "parentUuid": "700ed1c0_5a142059",
+      "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
