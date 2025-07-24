@@ -16,6 +16,24 @@
       "message": "update config doc?",
       "revId": "1eee33128a21058240b3000d162d53d3a160027a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6ea8e1d_7a47ee5c",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/step_def.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-24T07:00:30Z",
+      "side": 1,
+      "message": "already says \"debug: enable debug log in this step\" ?",
+      "parentUuid": "15ae5ce9_5bab15a3",
+      "revId": "1eee33128a21058240b3000d162d53d3a160027a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
