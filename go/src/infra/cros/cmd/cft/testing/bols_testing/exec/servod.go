@@ -38,6 +38,9 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl bols.
 	if err := verifyServodSetGetLibOpen(ctx, logger, a, cl); err != nil {
 		return err
 	}
+	if err := verifyGetServoTopology(ctx, logger, a, cl); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -155,4 +158,23 @@ func servodValueToString(value *bols.ServodValue) string {
 	default:
 		return fmt.Sprintf("<unknown type: %T>", v)
 	}
+}
+
+func verifyGetServoTopology(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) (err error) {
+	logger.Println("verifyGetServoTopology: Verifying GetServoTopology for ", a.servoSerial)
+
+	req := &bols.GetServoTopologyRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    int32(a.servodPort),
+			ContainerName: a.servodContainer,
+			ServoSerial:   a.servoSerial,
+		},
+	}
+	resp, err := cl.GetServoTopology(ctx, req)
+	logger.Println("ServoTopology=", resp)
+	if err != nil {
+		return fmt.Errorf("failed to send GetServoTopology request to BOLS: %w", err)
+	}
+	logger.Println("verifyGetServoTopology: verification was successful")
+	return nil
 }
