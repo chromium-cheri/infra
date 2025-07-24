@@ -17,7 +17,7 @@ import (
 
 const (
 	// UfsDevURL is the URL of the dev ufs instance.
-	UfsDevURL = "staging.ufs.api.cr.dev"
+	UfsDevURL = "ufs.api.cr.dev"
 	// UfsProdURL is the URL of the prod ufs instance.
 	UfsProdURL = "ufs.api.cr.dev"
 	// UfsPort is the port for ufs.

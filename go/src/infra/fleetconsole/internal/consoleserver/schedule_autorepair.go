@@ -15,6 +15,7 @@ import (
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
+	"go.chromium.org/infra/fleetconsole/bbclient"
 	"go.chromium.org/infra/libs/fleet/admintask"
 	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/fleet/scheduling/schedulers"
@@ -30,6 +31,8 @@ const (
 	builderBucket         = "labpack_runner"
 	builderName           = "repair" // TODO: b/432058230 This will be overridden to "verify" if onlyVerify is true (not supported yet)
 	fleetConsoleClientTag = "client:fleet-console"
+
+	schedukeEnabled = false
 )
 
 func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, req *fleetconsolerpc.ScheduleAutorepairRequest) (_ *fleetconsolerpc.ScheduleAutorepairResponse, err error) {
@@ -43,9 +46,14 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 		return nil, fmt.Errorf("failed to get ufs client: %w", err)
 	}
 
+	bbclient, err := bbclient.CreateBBClient(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("failed to create bbclient: %w", err)
+	}
+
 	adminClient := &admintask.Client{
 		UFSClient:               ufsClient,
-		BBClient:                frontend.bbclient,
+		BBClient:                bbclient,
 		AdminServiceAddress:     frontend.adminServiceAddress,
 		InventoryServiceAddress: frontend.inventoryServiceAddress,
 		InventoryNamespace:      frontend.inventoryNamespace,
@@ -108,19 +116,21 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 				return
 			}
 
-			pool := pools[0]
-			schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
-			if err != nil {
-				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-					UnitName: unitName,
-					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-						ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
-					},
+			if schedukeEnabled {
+				pool := pools[0]
+				schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
+				if err != nil {
+					scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
+						UnitName: unitName,
+						Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+							ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
+						},
+					}
+					results[i] = scheduleResult
+					return
 				}
-				results[i] = scheduleResult
-				return
+				localAdminClient.SchedukeClient = schedukeAPI
 			}
-			localAdminClient.SchedukeClient = schedukeAPI
 			repairTaskRequest := &admintask.RepairTaskRequest{
 				Task:       task,
 				UnitName:   unitName,
