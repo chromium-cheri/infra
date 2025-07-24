@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f049595_8407b37f",
+        "filename": "go/src/infra/cros/recovery/version/localfiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-24T16:28:18Z",
+      "side": 1,
+      "message": "ack. then ok. my bad.",
+      "parentUuid": "c49c855c_0862e913",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "e8015fef2576ef538c091b28b921b09d04453163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8a71e0f_37b2a0af",
@@ -78,6 +102,30 @@
       "writtenOn": "2025-07-23T17:23:02Z",
       "side": 1,
       "message": "i would use `ToType` as deviceType can be an empty string and that is CrOSType",
+      "range": {
+        "startLine": 64,
+        "startChar": 3,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "e8015fef2576ef538c091b28b921b09d04453163",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0177e3c_2aec156d",
+        "filename": "go/src/infra/cros/recovery/version/localfiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-24T16:28:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d8a71e0f_37b2a0af",
       "range": {
         "startLine": 64,
         "startChar": 3,
