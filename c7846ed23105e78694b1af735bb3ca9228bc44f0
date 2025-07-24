@@ -16,6 +16,24 @@
       "message": "So the model value will not be updated? Shouldn\u0027t this be `soraka`",
       "revId": "c7846ed23105e78694b1af735bb3ca9228bc44f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c203060b_19003299",
+        "filename": "go/src/infra/unifiedfleet/app/controller/nlyte_asset_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-07-24T20:32:35Z",
+      "side": 1,
+      "message": "Based on the mask, only the phase should change, not the model. This test assertion is as expected, and currently passes.",
+      "parentUuid": "d7627693_4822267a",
+      "revId": "c7846ed23105e78694b1af735bb3ca9228bc44f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
