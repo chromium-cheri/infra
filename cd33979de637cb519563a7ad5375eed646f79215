@@ -45,6 +45,54 @@
       },
       "revId": "cd33979de637cb519563a7ad5375eed646f79215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cabe0322_86963a59",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-07-24T22:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d5d403e_7af061ff",
+      "range": {
+        "startLine": 174,
+        "startChar": 34,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "cd33979de637cb519563a7ad5375eed646f79215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c820d8_d31b6176",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-07-24T22:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bdb5f0b_db8c25e3",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 39
+      },
+      "revId": "cd33979de637cb519563a7ad5375eed646f79215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
