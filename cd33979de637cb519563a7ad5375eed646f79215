@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdb5f0b_db8c25e3",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-24T21:55:02Z",
+      "side": 1,
+      "message": "Move this after the error check.",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 39
+      },
+      "revId": "cd33979de637cb519563a7ad5375eed646f79215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5d403e_7af061ff",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1431492
+      },
+      "writtenOn": "2025-07-24T21:55:02Z",
+      "side": 1,
+      "message": "The response is not a simply structure. I think you should either write a function to print the respn or you marshal it to a string. I think a function is better.",
+      "range": {
+        "startLine": 174,
+        "startChar": 34,
+        "endLine": 174,
+        "endChar": 38
+      },
+      "revId": "cd33979de637cb519563a7ad5375eed646f79215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
