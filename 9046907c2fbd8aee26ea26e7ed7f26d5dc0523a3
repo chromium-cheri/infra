@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f7d9f6_db29c500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-24T18:56:49Z",
+      "side": 1,
+      "message": "The current issue is now this thing. (I uploaded a failing test)\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/6784390\n\nAnnoyingly, errors.New (our wrapper) and stdliberrors.New are now different for the purposes of comparing errors.\n\nThis is actually rather annoying.",
+      "revId": "9046907c2fbd8aee26ea26e7ed7f26d5dc0523a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c675f1d2_0d89f0ba",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "That was me, not the LLM, and there\u0027s more stuff that\u0027s messed up with this CL.",
       "parentUuid": "c675f1d2_0d89f0ba",
+      "revId": "9046907c2fbd8aee26ea26e7ed7f26d5dc0523a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f67b90_a1e173cb",
+        "filename": "go/src/infra/cros/satlab/common/dut/initiate_support_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-24T18:56:49Z",
+      "side": 1,
+      "message": "I\u0027m going to punt on the errors issue and just switch this thing to our errors wrapper.",
+      "parentUuid": "b6e058de_02d6361e",
       "revId": "9046907c2fbd8aee26ea26e7ed7f26d5dc0523a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
