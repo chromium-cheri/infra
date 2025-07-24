@@ -175,6 +175,9 @@ func verifyGetServoTopology(ctx context.Context, logger *log.Logger, a *args, cl
 	if err != nil {
 		return fmt.Errorf("failed to send GetServoTopology request to BOLS: %w", err)
 	}
+	if resp.GetRoot().GetSerial() != a.servoSerial {
+		return fmt.Errorf("root servo serial expected %s, got %s", a.servoSerial, resp.GetRoot().GetSerial())
+	}
 	logger.Println("verifyGetServoTopology: verification was successful")
 	return nil
 }
