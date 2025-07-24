@@ -75,6 +75,9 @@ service FleetConsole {
   rpc CountRepairMetrics(CountRepairMetricsRequest) returns (CountRepairMetricsResponse) {}
 
   rpc GetRepairMetricsDimensions(GetRepairMetricsDimensionsRequest) returns (GetRepairMetricsDimensionsResponse);
+
+  // ************** MISC ******
+  rpc ScheduleBuild(ScheduleBuildRequest) returns (ScheduleBuildResponse) {}
 }
 
 // PingRequest intentionally contains nothing.
@@ -506,4 +509,10 @@ message GetRepairMetricsDimensionsResponse {
   }
 
   map<string, Values> dimensions = 1;
+}
+
+message ScheduleBuildRequest {
+}
+
+message ScheduleBuildResponse {
 }
