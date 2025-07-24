@@ -154,8 +154,7 @@ func getATPDeps(reqs []*api.CTPRequest) (parentWUID, invocationID string) {
 			for _, arg := range args {
 				if arg.GetFlag() == "ants_invocation_id" {
 					invocationID = arg.GetValue()
-				}
-				if arg.GetFlag() == "ants_work_unit_id" {
+				} else if arg.GetFlag() == "ants_work_unit_id" {
 					parentWUID = arg.GetValue()
 				}
 			}
@@ -353,7 +352,7 @@ func populateCtpRequest(ctx context.Context, ctpReq *api.CTPRequest, testJobMsg 
 		ctpReq.Pool = common.DefaultQuotaPool
 	}
 	ctpReq.SchedulerInfo = buildSchedulerInfo(ctpReq.Pool, triggerType)
-	ctpReq.KarbonFilters = getKarbonFilters()
+	ctpReq.KarbonFilters = getKarbonFilters(testJobMsg)
 	ctpReq.RunDynamic = true
 
 	return nil
@@ -370,6 +369,7 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 	dddSuite := false
 	testType := common.OSTestType // default to OS type testing if not provided by ATP
 	plan := ""
+	testArgs := ""
 
 	executionMetadata := &api.ExecutionMetadata{}
 	if testJobMsg.Test != nil {
@@ -421,6 +421,11 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 				}
 				plan = arg.Values[0]
 				executionMetadata.Args = append(executionMetadata.Args, &api.Arg{Flag: "plan", Value: plan})
+			} else if arg.Key == "test_args" {
+				testArgs = arg.Values[0]
+			} else if arg.Key == "karbon_filter_binary_args" || arg.Key == "karbon_filter_binary_names" {
+				// Ignore karbon_filter args, they will be parsed seperately.
+				continue
 			} else {
 				for _, value := range arg.Values {
 					// add each value separately since we don't wanna enforce any parsing rule for downstream
@@ -491,6 +496,7 @@ func buildSuiteRequest(testJobMsg *common.TestJobMessage, buildState *build.Stat
 
 	return &api.SuiteRequest{
 		SuiteRequest:    &api.SuiteRequest_TestSuite{TestSuite: testSuite},
+		TestArgs:        testArgs,
 		MaximumDuration: maxDuration,
 		MaxInShard:      int64(maxInShard),
 		DddSuite:        dddSuite,
@@ -701,7 +707,7 @@ func getScheduleTarget(board string, model string, swarmingDims []string, swTarg
 	return &api.ScheduleTargets{Targets: []*api.Targets{target}}
 }
 
-func getKarbonFilters() []*api.CTPFilter {
+func getDefaultKarbonFilters() []*api.CTPFilter {
 	return []*api.CTPFilter{
 		{
 			ContainerInfo: &api.ContainerInfo{
@@ -732,6 +738,46 @@ func getKarbonFilters() []*api.CTPFilter {
 			},
 		},
 	}
+}
+
+func parseKarbonFilters(testJobMsg *common.TestJobMessage) []*api.CTPFilter {
+	var karbonFilterBinaryNames []string
+	var karbonFilterBinaryArgs []string
+	var filters []*api.CTPFilter
+
+	if testJobMsg.Test != nil {
+		for _, arg := range testJobMsg.Test.Args {
+			if arg.Key == "karbon_filter_binary_names" {
+				karbonFilterBinaryNames = arg.Values
+			} else if arg.Key == "karbon_filter_binary_args" {
+				karbonFilterBinaryArgs = arg.Values
+			}
+		}
+	}
+
+	for i, binaryName := range karbonFilterBinaryNames {
+		var binaryArgs []string
+		if i < len(karbonFilterBinaryArgs) && karbonFilterBinaryArgs[i] != "" {
+			binaryArgs = strings.Split(karbonFilterBinaryArgs[i], "\\x1f")
+		}
+
+		filters = append(filters, &api.CTPFilter{
+			ContainerInfo: &api.ContainerInfo{
+				Container: &build_api.ContainerImageInfo{
+					Name: binaryName,
+				},
+				BinaryArgs: binaryArgs,
+			},
+		})
+	}
+
+	return filters
+}
+
+func getKarbonFilters(testJobMsg *common.TestJobMessage) []*api.CTPFilter {
+	filters := getDefaultKarbonFilters()
+	filters = append(filters, parseKarbonFilters(testJobMsg)...)
+	return filters
 }
 
 func buildSchedulerInfo(pool string, triggerType ATPTriggerType) *api.SchedulerInfo {
