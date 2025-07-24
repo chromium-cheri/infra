@@ -45,6 +45,7 @@ const (
 	FleetConsole_ListRepairMetrics_FullMethodName                          = "/fleetconsole.FleetConsole/ListRepairMetrics"
 	FleetConsole_CountRepairMetrics_FullMethodName                         = "/fleetconsole.FleetConsole/CountRepairMetrics"
 	FleetConsole_GetRepairMetricsDimensions_FullMethodName                 = "/fleetconsole.FleetConsole/GetRepairMetricsDimensions"
+	FleetConsole_ScheduleBuild_FullMethodName                              = "/fleetconsole.FleetConsole/ScheduleBuild"
 )
 
 // FleetConsoleClient is the client API for FleetConsole service.
@@ -91,6 +92,8 @@ type FleetConsoleClient interface {
 	ListRepairMetrics(ctx context.Context, in *ListRepairMetricsRequest, opts ...grpc.CallOption) (*ListRepairMetricsResponse, error)
 	CountRepairMetrics(ctx context.Context, in *CountRepairMetricsRequest, opts ...grpc.CallOption) (*CountRepairMetricsResponse, error)
 	GetRepairMetricsDimensions(ctx context.Context, in *GetRepairMetricsDimensionsRequest, opts ...grpc.CallOption) (*GetRepairMetricsDimensionsResponse, error)
+	// ************** MISC ******
+	ScheduleBuild(ctx context.Context, in *ScheduleBuildRequest, opts ...grpc.CallOption) (*ScheduleBuildResponse, error)
 }
 
 type fleetConsoleClient struct {
@@ -311,6 +314,16 @@ func (c *fleetConsoleClient) GetRepairMetricsDimensions(ctx context.Context, in 
 	return out, nil
 }
 
+func (c *fleetConsoleClient) ScheduleBuild(ctx context.Context, in *ScheduleBuildRequest, opts ...grpc.CallOption) (*ScheduleBuildResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ScheduleBuildResponse)
+	err := c.cc.Invoke(ctx, FleetConsole_ScheduleBuild_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FleetConsoleServer is the server API for FleetConsole service.
 // All implementations must embed UnimplementedFleetConsoleServer
 // for forward compatibility.
@@ -355,6 +368,8 @@ type FleetConsoleServer interface {
 	ListRepairMetrics(context.Context, *ListRepairMetricsRequest) (*ListRepairMetricsResponse, error)
 	CountRepairMetrics(context.Context, *CountRepairMetricsRequest) (*CountRepairMetricsResponse, error)
 	GetRepairMetricsDimensions(context.Context, *GetRepairMetricsDimensionsRequest) (*GetRepairMetricsDimensionsResponse, error)
+	// ************** MISC ******
+	ScheduleBuild(context.Context, *ScheduleBuildRequest) (*ScheduleBuildResponse, error)
 	mustEmbedUnimplementedFleetConsoleServer()
 }
 
@@ -427,6 +442,9 @@ func (UnimplementedFleetConsoleServer) CountRepairMetrics(context.Context, *Coun
 }
 func (UnimplementedFleetConsoleServer) GetRepairMetricsDimensions(context.Context, *GetRepairMetricsDimensionsRequest) (*GetRepairMetricsDimensionsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRepairMetricsDimensions not implemented")
+}
+func (UnimplementedFleetConsoleServer) ScheduleBuild(context.Context, *ScheduleBuildRequest) (*ScheduleBuildResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ScheduleBuild not implemented")
 }
 func (UnimplementedFleetConsoleServer) mustEmbedUnimplementedFleetConsoleServer() {}
 func (UnimplementedFleetConsoleServer) testEmbeddedByValue()                      {}
@@ -827,6 +845,24 @@ func _FleetConsole_GetRepairMetricsDimensions_Handler(srv interface{}, ctx conte
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FleetConsole_ScheduleBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ScheduleBuildRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FleetConsoleServer).ScheduleBuild(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FleetConsole_ScheduleBuild_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FleetConsoleServer).ScheduleBuild(ctx, req.(*ScheduleBuildRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FleetConsole_ServiceDesc is the grpc.ServiceDesc for FleetConsole service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -917,6 +953,10 @@ var FleetConsole_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetRepairMetricsDimensions",
 			Handler:    _FleetConsole_GetRepairMetricsDimensions_Handler,
+		},
+		{
+			MethodName: "ScheduleBuild",
+			Handler:    _FleetConsole_ScheduleBuild_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
