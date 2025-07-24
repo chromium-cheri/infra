@@ -37,6 +37,15 @@ const (
 
 	// File containing Product ID
 	productIdFileName = "idProduct"
+
+	// Name of the file within servo-path that holds the servo hub info
+	servoHubFileName = "devpath"
+
+	// File containing Product
+	productFileName = "product"
+
+	// File containing Configuration
+	configurationFileName = "configuration"
 )
 
 // Mapping of various vid-pid values to servo types.
@@ -147,6 +156,18 @@ func (s *service) readDeviceInfo(ctx context.Context, devicePath string) *bols.S
 	}
 	if servo.Type, err = convertVidPidToServoType(vidpid); err != nil {
 		s.logger.Println("Read Device Type Info error: ", err)
+	}
+	servo.UsbHubPort, err = s.readServoFs(ctx, devicePath, servoHubFileName)
+	if err != nil {
+		s.logger.Println("Read Device UsbHubPort Info error: ", err)
+	}
+	servo.FwVersion, err = s.readServoFs(ctx, devicePath, configurationFileName)
+	if err != nil {
+		s.logger.Println("Read Device FwVersion Info error: ", err)
+	}
+	servo.SysfsProduct, err = s.readServoFs(ctx, devicePath, productFileName)
+	if err != nil {
+		s.logger.Println("Read Device SysfsProduct Info error: ", err)
 	}
 	return servo
 }
