@@ -34,6 +34,24 @@
       "parentUuid": "34e0da38_517fc86b",
       "revId": "e1faef9d599e3985932612b193c4e6166ae1a69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5367d49_232f9c6e",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-07-25T04:21:03Z",
+      "side": 1,
+      "message": "Thank you for the quick response. I only just got to testing this.",
+      "parentUuid": "bec4586e_861469c8",
+      "revId": "e1faef9d599e3985932612b193c4e6166ae1a69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
