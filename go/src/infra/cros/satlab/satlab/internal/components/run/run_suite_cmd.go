@@ -125,9 +125,6 @@ func (c *run) validateArgs() error {
 			return errors.Reason("-tags-includes/-tags-excludes/-test-name-includes/-test-name-excludes can run only with -suite").Err()
 		}
 		if c.image == "" {
-			if c.model == "" {
-				return errors.Reason("-model must be specified if -image is not provided").Err()
-			}
 			if c.milestone == "" {
 				return errors.Reason("-milestone must be specified if -image is not provided").Err()
 			}
