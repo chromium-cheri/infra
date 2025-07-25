@@ -22,6 +22,30 @@
       },
       "revId": "352140b4e5671ca6f9d021c7cfa01f75115bc073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519aa556_fb35a73c",
+        "filename": "go/src/infra/build/siso/docs/reapi_platform_properties.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-25T04:36:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84a79d7a_fbc63f55",
+      "range": {
+        "startLine": 3,
+        "startChar": 15,
+        "endLine": 3,
+        "endChar": 25
+      },
+      "revId": "352140b4e5671ca6f9d021c7cfa01f75115bc073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
