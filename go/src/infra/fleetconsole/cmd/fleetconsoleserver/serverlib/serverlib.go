@@ -145,6 +145,15 @@ func ServerMain(srv *server.Server) error {
 		})
 		return errors.Annotate(err, "PUBSUB update-android-devices:").Err()
 	})
+	// projects/fleet-device-manager-prod/topics/device-events-v1
+	pubsub.RegisterJSONPBHandler("device-events-v1", func(ctx context.Context, msg pubsub.Message, tp *omnilab_pubsub.MonitoredRecord) error {
+		logging.Infof(ctx, "Device events pubsub message received: %v", tp)
+
+		_, err := consoleFrontend.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
+			Host: tp,
+		})
+		return errors.Fmt("PUBSUB device-events-v1: %w", err)
+	})
 
 	logging.Infof(srv.Context, "End initialization of console server.")
 	return nil
