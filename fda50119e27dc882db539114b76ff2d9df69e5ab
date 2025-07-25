@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5db850cd_255b7bd8",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/delete_android_devices.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-25T06:40:16Z",
+      "side": 1,
+      "message": "Nit: I guess this comment is not needed anymore.",
+      "revId": "fda50119e27dc882db539114b76ff2d9df69e5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254c94d1_eeae9044",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/update_android_devices/update_android_devices.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-25T06:40:16Z",
+      "side": 1,
+      "message": "Nit: Remove or use `logging.Infof` ?",
+      "revId": "fda50119e27dc882db539114b76ff2d9df69e5ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
