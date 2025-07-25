@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8519575_0ce048ec",
+        "filename": "go/src/infra/fleetconsole/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-25T16:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068e4017_04c4be8a",
+      "revId": "369337f83b94bf693bcb66bcba5f7c7c6c6b5960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d3ca3e4_191678c8",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-07-25T15:32:00Z",
       "side": 1,
       "message": "Nit: Add an extra line break before code blocks. (this is common Markdown lint error though I don\u0027t know if it\u0027s configured for our common linter config)",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 3
+      },
+      "revId": "369337f83b94bf693bcb66bcba5f7c7c6c6b5960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e48157_15d27681",
+        "filename": "go/src/infra/fleetconsole/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-07-25T16:25:56Z",
+      "side": 1,
+      "message": "done. thanks so much for the feedback! I added a few extra lines to provide more useful info",
+      "parentUuid": "6d3ca3e4_191678c8",
       "range": {
         "startLine": 158,
         "startChar": 0,
