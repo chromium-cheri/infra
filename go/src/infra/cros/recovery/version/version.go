@@ -104,7 +104,7 @@ func version(ctx context.Context, deviceName string, versionType Type, board, mo
 		}
 	}()
 	if board != "" && model != "" {
-		if v, err := readLocalVersion(ctx, board, model); err != nil {
+		if v, err := readLocalVersion(ctx, board, model, deviceType); err != nil {
 			log.Debugf(ctx, "Fail to read local version: %s", err)
 		} else {
 			return v, nil
