@@ -34,6 +34,24 @@
       "parentUuid": "4f5e5128_e0698339",
       "revId": "b29a31023068a25ecf6e52c8ce8b115636d26c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806aec76_0c9d630b",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/testdata/mock_lab_resource.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-07-25T10:03:17Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "53bee0a8_b7cd8c7f",
+      "revId": "b29a31023068a25ecf6e52c8ce8b115636d26c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
