@@ -8,6 +8,8 @@ import (
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/auth/client/authcli"
 
@@ -86,15 +88,20 @@ func (c *getZones) innerRun(a subcommands.Application, args []string, env subcom
 }
 
 func getEmitZones(keysOnly bool) []*zone {
+	var z ufspb.Zone
+	// Get enum descriptor to check for deprecated fields.
+	eDesc := ufspb.File_go_chromium_org_infra_unifiedfleet_api_v1_models_location_proto.Enums().ByName(protoreflect.Name(z.Descriptor().Name()))
 	zones := make([]*zone, 0)
-	for zoneValue := range ufspb.Zone_value {
-		if !strings.Contains(zoneValue, "UNSPECIFIED") {
+	for zoneName, zoneValue := range ufspb.Zone_value {
+		// Get enum value options for the given field
+		evOptions := eDesc.Values().ByNumber(protoreflect.EnumNumber(zoneValue)).Options().(*descriptorpb.EnumValueOptions)
+		if !strings.Contains(zoneName, "UNSPECIFIED") && !evOptions.GetDeprecated() {
 			z := &zone{
-				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneValue, "_")),
+				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneName, "_")),
 			}
 			if !keysOnly {
-				z.EnumName = zoneValue
-				z.Department = ufsUtil.ToUFSDept(zoneValue)
+				z.EnumName = zoneName
+				z.Department = ufsUtil.ToUFSDept(zoneName)
 			}
 			zones = append(zones, z)
 		}
@@ -104,14 +111,14 @@ func getEmitZones(keysOnly bool) []*zone {
 
 func getNoEmitZones(keysOnly bool) []*noEmitZone {
 	zones := make([]*noEmitZone, 0)
-	for zoneValue := range ufspb.Zone_value {
-		if !strings.Contains(zoneValue, "UNSPECIFIED") {
+	for zoneName := range ufspb.Zone_value {
+		if !strings.Contains(zoneName, "UNSPECIFIED") {
 			z := &noEmitZone{
-				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneValue, "_")),
+				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneName, "_")),
 			}
 			if !keysOnly {
-				z.EnumName = zoneValue
-				z.Department = ufsUtil.ToUFSDept(zoneValue)
+				z.EnumName = zoneName
+				z.Department = ufsUtil.ToUFSDept(zoneName)
 			}
 			zones = append(zones, z)
 		}
