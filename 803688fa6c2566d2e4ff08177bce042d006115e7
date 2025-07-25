@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c231a01e_1bf89970",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-25T00:02:30Z",
+      "side": 1,
+      "message": "Okay, I have confirmed locally that this works if you create the client in each request.",
+      "revId": "803688fa6c2566d2e4ff08177bce042d006115e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
