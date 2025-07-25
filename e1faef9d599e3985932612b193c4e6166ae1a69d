@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e0da38_517fc86b",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-07-25T04:05:05Z",
+      "side": 1,
+      "message": "Variable `certPool` is never assigned, resulting in an NPE when this option is used.",
+      "revId": "e1faef9d599e3985932612b193c4e6166ae1a69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
