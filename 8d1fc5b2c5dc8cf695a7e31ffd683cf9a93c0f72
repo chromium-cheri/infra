@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf732b5d_c62350ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-25T07:27:33Z",
+      "side": 1,
+      "message": "Actually we don\u0027t use \"full\" let me just remove it. It was default before requirements were more clear for what we wanted here.",
+      "parentUuid": "54197554_83b919c9",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "8d1fc5b2c5dc8cf695a7e31ffd683cf9a93c0f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "70fa1c4e_5b49701e",
