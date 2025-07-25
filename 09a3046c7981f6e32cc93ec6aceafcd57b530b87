@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee961151_7f690b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-25T07:36:36Z",
+      "side": 1,
+      "message": "made remotable default since don\u0027t currently see how full could be useful. thanks all",
+      "revId": "09a3046c7981f6e32cc93ec6aceafcd57b530b87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

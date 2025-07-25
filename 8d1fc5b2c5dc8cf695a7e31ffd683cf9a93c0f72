@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e4905e0e_ff967056",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-25T07:36:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf732b5d_c62350ac",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "8d1fc5b2c5dc8cf695a7e31ffd683cf9a93c0f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "70fa1c4e_5b49701e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
@@ -149,6 +173,30 @@
       "writtenOn": "2025-07-25T07:10:28Z",
       "side": 1,
       "message": "When do you recommend to use this mode if default is remotable?",
+      "range": {
+        "startLine": 1206,
+        "startChar": 133,
+        "endLine": 1206,
+        "endChar": 167
+      },
+      "revId": "8d1fc5b2c5dc8cf695a7e31ffd683cf9a93c0f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "414569b3_7d332444",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1206,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-25T07:36:36Z",
+      "side": 1,
+      "message": "removed, don\u0027t think we have a use case for now. it\u0027s definitely simpler 😊",
+      "parentUuid": "d00ff0a7_cf59e87e",
       "range": {
         "startLine": 1206,
         "startChar": 133,
