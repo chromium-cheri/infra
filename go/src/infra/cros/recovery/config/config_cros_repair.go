@@ -4818,6 +4818,33 @@ func crosRepairActions() map[string]*Action {
 				"target_file:log_collection_info",
 			},
 		},
+		"Create deep repair completion info": {
+			Docs: []string{
+				"When the deep reapir operation completes, we create an info file that ",
+				"indicates the successful completion of the deep repair process.",
+			},
+			Conditions: []string{
+				"Confirm deep repair completion info does not exist",
+			},
+			ExecName: "cros_create_log_collection_info",
+			ExecExtraArgs: []string{
+				"info_file:deep_repair_completion_info",
+			},
+			RunControl:    RunControl_ALWAYS_RUN,
+			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
+		},
+		"Confirm deep repair completion info does not exist": {
+			Docs: []string{
+				"We need to check whether the deep repair completion info file already ",
+				"exists in the file system. A pre-existing file indicates that ",
+				"the deep repair has already been completed",
+			},
+			ExecName: "cros_confirm_file_not_exists",
+			ExecExtraArgs: []string{
+				"target_file:deep_repair_completion_info",
+			},
+			RunControl: RunControl_ALWAYS_RUN,
+		},
 		"Battery cut-off by servo EC console": {
 			Docs: []string{
 				"Try to cut-off battery by servo EC console.",
@@ -5107,6 +5134,7 @@ func crosRepairActions() map[string]*Action {
 				"The action doesn't use recovery boot.",
 			},
 			Conditions: []string{
+				"Confirm deep repair completion info does not exist",
 				"Run only on ChromeOS hardware",
 				"Mark as ChromeOS based",
 				"Recovery version has OS image path",
@@ -5122,6 +5150,7 @@ func crosRepairActions() map[string]*Action {
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Install OS in DEV mode by USB-drive",
 				"Remove REFLASH_FW repair-request",
+				"Create deep repair completion info",
 			},
 			ExecName: "sample_pass",
 		},
@@ -5131,6 +5160,7 @@ func crosRepairActions() map[string]*Action {
 				"The action uses recovery boot.",
 			},
 			Conditions: []string{
+				"Confirm deep repair completion info does not exist",
 				"Run only on ChromeOS hardware",
 				"Run for Android boards",
 				"Is Android based by ADB or provision-info",
@@ -5141,6 +5171,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			Dependencies: []string{
 				"Update FW and install Android OS from servo USB-drive",
+				"Create deep repair completion info",
 			},
 			ExecName: "sample_pass",
 		},
