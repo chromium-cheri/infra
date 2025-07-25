@@ -30,6 +30,7 @@ message MaintenanceConfig {
     uint32 min_availability = 3;
   }
   ServiceLevel service_level = 6;
+  string customer = 8;
 }
 
 // List maintenance configurations for each bots group
