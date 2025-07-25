@@ -354,6 +354,14 @@ plans:
                       dependencies:
                         - name: Setup has servo info (RUN_ONCE)
                           exec_name: dut_servo_host_present
+            - name: Confirm deep repair completion info does not exist (ALWAYS_RUN)
+              exec_name: cros_confirm_file_not_exists
+              exec_args:
+                - target_file:deep_repair_completion_info
+              docs:
+                - 'We need to check whether the deep repair completion info file already '
+                - 'exists in the file system. A pre-existing file indicates that '
+                - the deep repair has already been completed
           dependencies:
             - name: Update FW and install Android OS from servo USB-drive (ALWAYS_RUN)
               exec_name: sample_pass
@@ -1422,12 +1430,36 @@ plans:
                     - requests:REFLASH_FW
                   docs:
                     - Remove REFLASH_FW repair-requests.
+            - name: Create deep repair completion info (ALWAYS_RUN)
+              exec_name: cros_create_log_collection_info
+              exec_args:
+                - info_file:deep_repair_completion_info
+              docs:
+                - 'When the deep reapir operation completes, we create an info file that '
+                - indicates the successful completion of the deep repair process.
+              conditions:
+                - name: Confirm deep repair completion info does not exist (ALWAYS_RUN)
+                  exec_name: cros_confirm_file_not_exists
+                  exec_args:
+                    - target_file:deep_repair_completion_info
+                  docs:
+                    - 'We need to check whether the deep repair completion info file already '
+                    - 'exists in the file system. A pre-existing file indicates that '
+                    - the deep repair has already been completed
         - name: Deep-repair ChromeOS-based DUT
           exec_name: sample_pass
           docs:
             - Force repair DUT with FW flash by servo and reimage from USB-drive in dev mode.
             - The action doesn't use recovery boot.
           conditions:
+            - name: Confirm deep repair completion info does not exist (ALWAYS_RUN)
+              exec_name: cros_confirm_file_not_exists
+              exec_args:
+                - target_file:deep_repair_completion_info
+              docs:
+                - 'We need to check whether the deep repair completion info file already '
+                - 'exists in the file system. A pre-existing file indicates that '
+                - the deep repair has already been completed
             - name: Run only on ChromeOS hardware (RUN_ONCE)
               exec_name: dut_check_board
               exec_args:
@@ -1815,6 +1847,22 @@ plans:
                 - requests:REFLASH_FW
               docs:
                 - Remove REFLASH_FW repair-requests.
+            - name: Create deep repair completion info (ALWAYS_RUN)
+              exec_name: cros_create_log_collection_info
+              exec_args:
+                - info_file:deep_repair_completion_info
+              docs:
+                - 'When the deep reapir operation completes, we create an info file that '
+                - indicates the successful completion of the deep repair process.
+              conditions:
+                - name: Confirm deep repair completion info does not exist (ALWAYS_RUN)
+                  exec_name: cros_confirm_file_not_exists
+                  exec_args:
+                    - target_file:deep_repair_completion_info
+                  docs:
+                    - 'We need to check whether the deep repair completion info file already '
+                    - 'exists in the file system. A pre-existing file indicates that '
+                    - the deep repair has already been completed
         - name: Deep-repair Flex DUT
           exec_name: sample_pass
           docs:
