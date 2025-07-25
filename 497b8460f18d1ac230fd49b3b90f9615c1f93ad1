@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d35e58_f49cda83",
+        "filename": "go/src/infra/fleetconsole/bbclient/bbclient.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-25T18:21:18Z",
+      "side": 1,
+      "message": "It is done.",
+      "parentUuid": "fa3517ec_e418e43d",
+      "revId": "497b8460f18d1ac230fd49b3b90f9615c1f93ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a22cc823_71811446",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-07-25T17:25:55Z",
       "side": 1,
       "message": "same here: \"creating BB client: setting up BB client\" - just so we know where it\u0027s going wrong",
+      "revId": "497b8460f18d1ac230fd49b3b90f9615c1f93ad1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc31ee96_31761686",
+        "filename": "go/src/infra/fleetconsole/bbclient/bbclient.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-25T18:21:18Z",
+      "side": 1,
+      "message": "It is done.",
+      "parentUuid": "a22cc823_71811446",
       "revId": "497b8460f18d1ac230fd49b3b90f9615c1f93ad1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
