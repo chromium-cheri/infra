@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "537552a6_5be474b7",
+        "filename": "go/src/infra/build/siso/docs/reapi_platform_properties.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-25T05:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ab6413_b5cc3e47",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "352140b4e5671ca6f9d021c7cfa01f75115bc073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baf1770b_9f01206b",
@@ -84,6 +108,30 @@
       "writtenOn": "2025-07-25T04:38:51Z",
       "side": 1,
       "message": "If `SISO_EXPERIMENTS\u003dgvisor` is set, then Siso will set `dockerRuntime\u003drunsc` to enable [gVisor](https://gvisor.dev/).",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 67
+      },
+      "revId": "352140b4e5671ca6f9d021c7cfa01f75115bc073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91955d3a_291f0b1f",
+        "filename": "go/src/infra/build/siso/docs/reapi_platform_properties.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-25T05:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baf1770b_9f01206b",
       "range": {
         "startLine": 22,
         "startChar": 0,
