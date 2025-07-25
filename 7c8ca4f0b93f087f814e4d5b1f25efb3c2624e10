@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "458a4ae5_903d74a5",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_reboot_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-25T18:53:47Z",
+      "side": 1,
+      "message": "Nit. use Printf over string concatenation.",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "7c8ca4f0b93f087f814e4d5b1f25efb3c2624e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd076d2e_1b87c6d8",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_reboot_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-25T18:53:47Z",
+      "side": 1,
+      "message": "It\u0027s mentioned in other CLs but is this the desired next state?",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "7c8ca4f0b93f087f814e4d5b1f25efb3c2624e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
