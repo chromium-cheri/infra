@@ -22,7 +22,7 @@ import (
 
 // starCmdActions returns actions, which contains
 //
-//	fix(inputs, tool_inputs, outputs): fix the cmd.
+//	fix(inputs, tool_inputs, outputs, deps_args): fix the cmd.
 //	write(fname, content, is_executable): write a file.
 //	copy(src, dst, recursive): copy a file or a dir.
 //	symlink(target, linkpath): create a symlink.
@@ -61,8 +61,8 @@ func (starCmdValue) Freeze()               {}
 func (starCmdValue) Truth() starlark.Bool  { return starlark.True }
 func (starCmdValue) Hash() (uint32, error) { return 0, errors.New("execute.Cmd is not hashable") }
 
-// Starlark function `actions.fix(inputs, tool_inputs, outputs, args, reproxy_config)`
-// to fix the command's inputs/outputs/args in the context.
+// Starlark function `actions.fix(inputs, tool_inputs, outputs, args, deps_args, reproxy_config)`
+// to fix the command's inputs/outputs/args/deps_args in the context.
 func starActionsFix(thread *starlark.Thread, fn *starlark.Builtin, args starlark.Tuple, kwargs []starlark.Tuple) (starlark.Value, error) {
 	log.V(1).Infof("actions.fix args=%s kwargs=%s", args, kwargs)
 	c, ok := fn.Receiver().(starCmdValue)

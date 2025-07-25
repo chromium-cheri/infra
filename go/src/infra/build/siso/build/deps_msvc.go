@@ -190,13 +190,38 @@ func (msvc depsMSVC) DepsCmd(ctx context.Context, b *Builder, step *Step) ([]str
 
 func (msvc depsMSVC) depsInputs(ctx context.Context, b *Builder, step *Step) ([]string, error) {
 	ins, err := msvc.scandeps(ctx, b, step)
-	if err != nil {
-		if !errors.Is(err, context.Canceled) {
-			step.metrics.ScandepsErr = true
-		}
+	if err == nil {
+		return ins, nil
+	}
+	if errors.Is(err, context.Canceled) {
 		return nil, err
 	}
-	return ins, nil
+	step.metrics.ScandepsErr = true
+	if !experiments.Enabled("scandeps-fallback", "scandeps failed, fallback to use `clang-cl /showIncludes`") {
+		return nil, err
+	}
+
+	cwd := b.path.AbsFromWD(".")
+	err = b.prepareLocalInputs(ctx, step)
+	if err != nil {
+		return nil, fmt.Errorf("prepare for msvc deps: %w", err)
+	}
+	dargs := msvcutil.DepsArgs(step.cmd.Args)
+	ins, err = msvcutil.Deps(ctx, dargs, nil, cwd)
+	if err != nil {
+		return nil, err
+	}
+	var inputs []string
+	for _, in := range ins {
+		inpath := b.path.MaybeFromWD(ctx, in)
+		_, err := b.hashFS.Stat(ctx, b.path.ExecRoot, inpath)
+		if err != nil {
+			clog.Warningf(ctx, "missing inputs? %s: %v", inpath, err)
+			continue
+		}
+		inputs = append(inputs, inpath)
+	}
+	return inputs, nil
 }
 
 func (depsMSVC) scandeps(ctx context.Context, b *Builder, step *Step) ([]string, error) {

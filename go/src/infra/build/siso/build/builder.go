@@ -53,7 +53,9 @@ import (
 	"go.chromium.org/infra/build/siso/runtimex"
 	"go.chromium.org/infra/build/siso/scandeps"
 	"go.chromium.org/infra/build/siso/sync/semaphore"
+	"go.chromium.org/infra/build/siso/toolsupport/gccutil"
 	"go.chromium.org/infra/build/siso/toolsupport/makeutil"
+	"go.chromium.org/infra/build/siso/toolsupport/msvcutil"
 	"go.chromium.org/infra/build/siso/toolsupport/ninjautil"
 	"go.chromium.org/infra/build/siso/ui"
 )
@@ -615,7 +617,6 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	}()
 	semas := []*semaphore.Semaphore{
 		b.cache.sema,
-		b.cacheSema,
 		b.localSema,
 		b.remoteSema,
 		b.reproxySema,
@@ -625,6 +626,8 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		hashfs.ForgetMissingsSemaphore,
 		osfs.LstatSemaphore,
 		reapi.FileSemaphore,
+		gccutil.Semaphore,
+		msvcutil.Semaphore,
 		remoteexec.Semaphore,
 	}
 	b.traceEvents.Start(ctx, semas, []*iometrics.IOMetrics{
