@@ -114,6 +114,7 @@ plans:
                     - name: Verify servod is responsive ('servod_echo') (ALWAYS_RUN) (time:'10s')
                       dependencies:
                         - name: Setup has servo info ('dut_servo_host_present') (RUN_ONCE)
+            - name: Confirm deep repair completion info does not exist ('cros_confirm_file_not_exists') (ALWAYS_RUN)
           dependencies:
             - name: Update FW and install Android OS from servo USB-drive ('sample_pass') (ALWAYS_RUN)
               conditions:
@@ -429,8 +430,12 @@ plans:
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
                 - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+            - name: Create deep repair completion info ('cros_create_log_collection_info') (ALWAYS_RUN)
+              conditions:
+                - name: Confirm deep repair completion info does not exist ('cros_confirm_file_not_exists') (ALWAYS_RUN)
         - name: Deep-repair ChromeOS-based DUT ('sample_pass')
           conditions:
+            - name: Confirm deep repair completion info does not exist ('cros_confirm_file_not_exists') (ALWAYS_RUN)
             - name: Run only on ChromeOS hardware ('dut_check_board') (RUN_ONCE)
             - name: Mark as ChromeOS based ('cros_set_as_chrome_based') (ALWAYS_RUN)
             - name: Recovery version has OS image path ('has_stable_version_cros_image')
@@ -557,6 +562,9 @@ plans:
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
             - name: Remove REFLASH_FW repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
+            - name: Create deep repair completion info ('cros_create_log_collection_info') (ALWAYS_RUN)
+              conditions:
+                - name: Confirm deep repair completion info does not exist ('cros_confirm_file_not_exists') (ALWAYS_RUN)
         - name: Deep-repair Flex DUT ('sample_pass')
           conditions:
             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
