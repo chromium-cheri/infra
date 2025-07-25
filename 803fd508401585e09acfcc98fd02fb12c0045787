@@ -22,6 +22,30 @@
       },
       "revId": "803fd508401585e09acfcc98fd02fb12c0045787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1276bb0f_8fcdbe78",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-25T23:57:36Z",
+      "side": 1,
+      "message": "excellent catch my friend. No it was not.",
+      "parentUuid": "48229c1d_8d451fd5",
+      "range": {
+        "startLine": 155,
+        "startChar": 16,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "803fd508401585e09acfcc98fd02fb12c0045787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
