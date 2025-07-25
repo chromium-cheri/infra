@@ -50,7 +50,7 @@ func (s FastbootSetupState) Execute(ctx context.Context, log *log.Logger) (*anyp
 }
 
 func (s FastbootSetupState) Next() commonutils.ServiceState {
-	return NewSetupUSBState(s.params)
+	return NewFastbootRebootState(s.params)
 }
 
 func (s FastbootSetupState) Name() string {
