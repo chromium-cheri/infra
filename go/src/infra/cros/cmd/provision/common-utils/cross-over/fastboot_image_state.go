@@ -15,7 +15,6 @@ import (
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 )
 
-// TODO: FastbootImageState description
 type FastbootImageState struct {
 	params *CrossOverParameters
 }
@@ -27,7 +26,7 @@ func NewFastbootImageState(params *CrossOverParameters) commonutils.ServiceState
 }
 
 func (s FastbootImageState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	log.Println("Executing " + s.Name())
+	log.Printf("Executing %s", s.Name())
 
 	// TODO: fetch binary from server and convert to images
 

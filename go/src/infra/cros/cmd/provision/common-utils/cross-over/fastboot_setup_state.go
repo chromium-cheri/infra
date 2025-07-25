@@ -36,9 +36,8 @@ func NewFastbootSetupState(params *CrossOverParameters) commonutils.ServiceState
 }
 
 func (s FastbootSetupState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	log.Println("Executing " + s.Name())
+	log.Printf("Executing %s", s.Name())
 
-	// current: attempt to adb connect usually works, but occasionally fails (times out)
 	dutAddress := fmt.Sprintf("%s:%v", s.params.Dut.GetChromeos().GetSsh().GetAddress(), adbPort)
 	if err := gbb.SetGBBFlags(ctx, log, dutAddress, gbbFlagsToSet); err != nil {
 		err = fmt.Errorf("failed to set GBB flags: %w", err)
@@ -50,7 +49,7 @@ func (s FastbootSetupState) Execute(ctx context.Context, log *log.Logger) (*anyp
 }
 
 func (s FastbootSetupState) Next() commonutils.ServiceState {
-	return NewSetupUSBState(s.params)
+	return NewFastbootRebootState(s.params)
 }
 
 func (s FastbootSetupState) Name() string {

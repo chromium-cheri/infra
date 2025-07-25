@@ -15,7 +15,6 @@ import (
 	commonutils "go.chromium.org/infra/cros/cmd/provision/common-utils"
 )
 
-// TODO: FastbootFlashState description
 type FastbootFlashState struct {
 	params *CrossOverParameters
 }
@@ -27,7 +26,7 @@ func NewFastbootFlashState(params *CrossOverParameters) commonutils.ServiceState
 }
 
 func (s FastbootFlashState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any, api.InstallResponse_Status, error) {
-	log.Println("Executing " + s.Name())
+	log.Printf("Executing %s", s.Name())
 
 	// TODO: flash images onto DUT using fastboot commands
 
