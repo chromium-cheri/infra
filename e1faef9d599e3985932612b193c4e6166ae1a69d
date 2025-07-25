@@ -16,6 +16,24 @@
       "message": "Variable `certPool` is never assigned, resulting in an NPE when this option is used.",
       "revId": "e1faef9d599e3985932612b193c4e6166ae1a69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bec4586e_861469c8",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-25T04:14:09Z",
+      "side": 1,
+      "message": "ah. https://chromium-review.googlesource.com/c/infra/infra/+/6785830",
+      "parentUuid": "34e0da38_517fc86b",
+      "revId": "e1faef9d599e3985932612b193c4e6166ae1a69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
