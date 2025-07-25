@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fa1c4e_5b49701e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-25T06:53:40Z",
+      "side": 1,
+      "message": "will add custom type cleanup in followup if that\u0027s okay @tikuta@chromium.org",
+      "revId": "8d1fc5b2c5dc8cf695a7e31ffd683cf9a93c0f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84a85981_ddc0ee43",
@@ -14,6 +31,30 @@
       "writtenOn": "2025-07-25T02:23:29Z",
       "side": 1,
       "message": "I think it is better to use custom type with iota for this rather than using string.\nref: https://pkg.go.dev/flag#Value",
+      "range": {
+        "startLine": 167,
+        "startChar": 5,
+        "endLine": 167,
+        "endChar": 74
+      },
+      "revId": "8d1fc5b2c5dc8cf695a7e31ffd683cf9a93c0f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cecbc881_66461a04",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-25T06:53:40Z",
+      "side": 1,
+      "message": "agree, are you okay with me doing this in follow-up change?",
+      "parentUuid": "84a85981_ddc0ee43",
       "range": {
         "startLine": 167,
         "startChar": 5,
