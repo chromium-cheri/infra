@@ -143,6 +143,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9f0176_9d10a303",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-25T10:15:33Z",
+      "side": 1,
+      "message": "Resolved offline, new name `buildinfra` under `infra` LUCI project.",
+      "parentUuid": "f02d706e_e509f462",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0955418_1f6d6f13",
+        "filename": "infra/config/subprojects/build-repo.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-25T10:15:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8a2b05f_2669408b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "bc423866f5f32ba44379e21dad90ed8fa378179c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bce31de0_fce0542a",
