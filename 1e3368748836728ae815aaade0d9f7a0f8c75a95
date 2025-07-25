@@ -16,6 +16,23 @@
       "message": "Vadim, my friend, please tear this CL to shreds.\n\nI reserve the right to fix issues in another CL though to prevent it from getting too big.",
       "revId": "1e3368748836728ae815aaade0d9f7a0f8c75a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6c216c_8806e6d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-25T00:22:30Z",
+      "side": 1,
+      "message": "Nope, spoke too soon. Haven\u0027t confirmed yet that this works locally.\n\n(When I hit this RPC endpoint locally I show up as `anonymous:anonymous`)",
+      "revId": "1e3368748836728ae815aaade0d9f7a0f8c75a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
