@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -282,6 +283,31 @@ func checkDeveloperMode(ctx context.Context) error {
 	return nil
 }
 
+// waitForRuntimesToDelete polls `xcrun simctl runtime list` until no "Deleting" status is found
+// or a timeout is reached.
+func waitForRuntimesToDelete(ctx context.Context, timeout time.Duration) error {
+	logging.Warningf(ctx, "Waiting for runtimes to finish deleting (timeout: %v)...", timeout)
+	startTime := time.Now()
+	endTime := startTime.Add(timeout)
+
+	for time.Now().Before(endTime) {
+		// Sleep for 2 seconds before each check
+		time.Sleep(2 * time.Second)
+
+		out, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "list")
+		if err != nil {
+			return errors.Annotate(err, "failed to list iOS runtimes during deletion wait").Err()
+		}
+
+		if !strings.Contains(out, "Deleting") {
+			logging.Warningf(ctx, "Runtimes successfully deleted.")
+			return nil
+		}
+	}
+
+	return errors.Reason("timeout reached while waiting for runtimes to finish deleting").Err()
+}
+
 func deleteUnusedRuntime(ctx context.Context, xcodeAppPath string) error {
 	return RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		// delete unused runtime after MaxRuntimeKeepDays
@@ -293,21 +319,8 @@ func deleteUnusedRuntime(ctx context.Context, xcodeAppPath string) error {
 			return errors.Annotate(err, "failed when trying to delete unused runtimes.").Err()
 		}
 
-		logging.Warningf(ctx, "waiting for runtimes to finish deleting...")
-		startTime := time.Now()
-		endTime := startTime.Add(30 * time.Second)
-		for time.Now().Before(endTime) {
-			// Sleep for 2 seconds
-			time.Sleep(2 * time.Second)
-			out, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "list")
-			if err != nil {
-				return errors.Annotate(err, "failed to list iOS runtimes").Err()
-			}
-
-			if !strings.Contains(out, "Deleting") {
-				logging.Warningf(ctx, "Unused runtimes successfully deleted.")
-				return nil
-			}
+		if err := waitForRuntimesToDelete(ctx, RuntimeDeletionTimeout); err != nil {
+			return errors.Annotate(err, "error waiting for unused runtimes to delete").Err()
 		}
 		return nil
 	})
@@ -506,6 +519,7 @@ type InstallArgs struct {
 	serviceAccountJSON     string
 	packageInstallerOnBots string
 	withRuntime            bool
+	withMetalToolchain     bool
 	tmpXcodePath           string
 }
 
@@ -615,6 +629,40 @@ func shouldInstallRuntime(ctx context.Context, cipdPackagePrefix, runtimeVersion
 	return shouldInstallRuntimeResult, err
 }
 
+func installMetalToolchainIfNeeded(ctx context.Context, xcodeAppPath string) error {
+	type MetalToolchainStatus struct {
+		Status string `json:"status"`
+	}
+	var status MetalToolchainStatus
+	err := RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
+		output, err := RunOutput(ctx, "xcodebuild", "-showComponent", "MetalToolchain", "-json")
+		if err != nil {
+			return errors.Annotate(err, "failed to check MetalToolchain status").Err()
+		}
+		if err := json.Unmarshal([]byte(output), &status); err != nil {
+			return errors.Annotate(err, "failed to parse MetalToolchain status JSON %s", output).Err()
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+
+	if status.Status == "uninstalled" {
+		logging.Infof(ctx, "Metal toolchain is not installed. Downloading...")
+		err := RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
+			return RunCommand(ctx, "xcodebuild", "-downloadComponent", "MetalToolchain")
+		})
+		if err != nil {
+			return errors.Annotate(err, "failed to download MetalToolchain").Err()
+		}
+		logging.Infof(ctx, "Metal toolchain downloaded successfully.")
+	} else {
+		logging.Warningf(ctx, "Metal toolchain already installed -- status: %s", status.Status)
+	}
+	return nil
+}
+
 // Installs Xcode. The default runtime of the Xcode version will be installed
 // unless |args.withRuntime| is False.
 func installXcode(ctx context.Context, args InstallArgs) error {
@@ -713,6 +761,27 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 		}
 		return errors.Reason("The downloaded Xcode app is possibly corrupted. The app has been deleted. Please retry...").Err()
 	}
+
+	// Install metal toolchain if needed.
+	if args.withMetalToolchain {
+		logging.Warningf(ctx, "Installing metal toolchain, if needed...")
+		// Extract major version from xcodeVersion string like "17a5276g"
+		re := regexp.MustCompile(`^(\d+)`)
+		matches := re.FindStringSubmatch(args.xcodeVersion)
+		if len(matches) > 1 {
+			majorVersion, err := strconv.Atoi(matches[1])
+			if err == nil && majorVersion >= 17 {
+				if err := installMetalToolchainIfNeeded(ctx, args.xcodeAppPath); err != nil {
+					return err
+				}
+			} else if err != nil {
+				return errors.Reason("Could not parse Xcode version %s: %v", args.xcodeVersion, err).Err()
+			}
+		} else {
+			return errors.Reason("Could not extract major version from Xcode version: %s", args.xcodeVersion).Err()
+		}
+	}
+
 	installConstants, ok := getInstallConstantsFromKind(args.kind)
 	if !ok {
 		return errors.Reason("%s is missing runtime constants. This could mean that you are trying to install an unsupported runtime.", args.kind).Err()

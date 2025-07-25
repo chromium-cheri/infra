@@ -467,6 +467,66 @@ func TestInstallXcode(t *testing.T) {
 			assert.Loosely(t, s.Calls[callCounter].Args, should.Resemble([]string{"-status"}))
 		})
 
+		t.Run("with metal toolchain, xcode >= 17", func(t *ftt.Test) {
+			s.ReturnOutput = []string{
+				"12.2.1",
+				"cipd dry run",
+				"cipd ensures",
+				"chomod prints nothing",
+				"12.2.1",
+				"",
+				"xcode-select -s prints nothing",
+				"license accept",
+				"original/Xcode.app",
+				"xcode-select -s prints nothing",
+				"xcodebuild -runFirstLaunch",
+				"xcrun simctl list prints a list of all simulators installed",
+				"xcode-select -s prints nothing",
+				"original/Xcode.app",
+				"xcode-select -s prints nothing",
+				`{"status": "uninstalled"}`,
+				"xcode-select -s prints nothing",
+				"original/Xcode.app",
+				"xcode-select -s prints nothing",
+				"xcodebuild -downloadComponent MetalToolchain",
+				"xcode-select -s prints nothing",
+				"Developer mode is currently enabled.\n",
+			}
+			installArgs.withMetalToolchain = true
+			installArgs.xcodeVersion = "17a1234"
+			err := installXcode(ctx, installArgs)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, s.Calls, should.HaveLength(22))
+			assert.Loosely(t, s.Calls[15].Executable, should.Equal("xcodebuild"))
+			assert.Loosely(t, s.Calls[15].Args, should.Resemble([]string{"-showComponent", "MetalToolchain", "-json"}))
+			assert.Loosely(t, s.Calls[19].Executable, should.Equal("xcodebuild"))
+			assert.Loosely(t, s.Calls[19].Args, should.Resemble([]string{"-downloadComponent", "MetalToolchain"}))
+		})
+
+		t.Run("with metal toolchain, xcode < 17", func(t *ftt.Test) {
+			s.ReturnOutput = []string{
+				"12.2.1",
+				"cipd dry run",
+				"cipd ensures",
+				"chomod prints nothing",
+				"12.2.1",
+				"",
+				"xcode-select -s prints nothing",
+				"license accept",
+				"original/Xcode.app",
+				"xcode-select -s prints nothing",
+				"xcodebuild -runFirstLaunch",
+				"xcrun simctl list prints a list of all simulators installed",
+				"xcode-select -s prints nothing",
+				"Developer mode is currently enabled.\n",
+			}
+			installArgs.withMetalToolchain = true
+			installArgs.xcodeVersion = "16a1234"
+			err := installXcode(ctx, installArgs)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, s.Calls, should.HaveLength(14))
+		})
+
 	})
 
 	ftt.Run("install Xcode ios mode with/without ios runtime", t, func(t *ftt.Test) {
@@ -1798,4 +1858,76 @@ func TestInstallXcode(t *testing.T) {
 		})
 	})
 
+}
+
+func TestInstallMetalToolchainIfNeeded(t *testing.T) {
+	t.Parallel()
+
+	ftt.Run("installMetalToolchainIfNeeded works", t, func(t *ftt.Test) {
+		var s MockSession
+		ctx := useMockCmd(context.Background(), &s)
+		xcodeAppPath := "testdata/Xcode-new.app"
+
+		t.Run("toolchain uninstalled", func(t *ftt.Test) {
+			s.ReturnOutput = []string{
+				"", // xcode-select -p
+				"", // xcode-select -s
+				`{"status": "uninstalled"}`,
+				"testdata/Xcode-new.app", // xcode-select -p
+				"",                       // xcode-select -s
+				"",                       // xcodebuild -downloadComponent
+				"",                       // xcode-select -s
+			}
+			err := installMetalToolchainIfNeeded(ctx, xcodeAppPath)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, s.Calls, should.HaveLength(7))
+			assert.Loosely(t, s.Calls[2].Executable, should.Equal("xcodebuild"))
+			assert.Loosely(t, s.Calls[2].Args, should.Resemble([]string{"-showComponent", "MetalToolchain", "-json"}))
+			assert.Loosely(t, s.Calls[5].Executable, should.Equal("xcodebuild"))
+			assert.Loosely(t, s.Calls[5].Args, should.Resemble([]string{"-downloadComponent", "MetalToolchain"}))
+		})
+
+		t.Run("toolchain already installed", func(t *ftt.Test) {
+			s.ReturnOutput = []string{
+				"", // xcode-select -p
+				"", // xcode-select -s
+				`{"status": "installed"}`,
+			}
+			err := installMetalToolchainIfNeeded(ctx, xcodeAppPath)
+			assert.Loosely(t, err, should.BeNil)
+			assert.Loosely(t, s.Calls, should.HaveLength(3))
+			assert.Loosely(t, s.Calls[2].Executable, should.Equal("xcodebuild"))
+			assert.Loosely(t, s.Calls[2].Args, should.Resemble([]string{"-showComponent", "MetalToolchain", "-json"}))
+		})
+
+		t.Run("showComponent fails", func(t *ftt.Test) {
+			s.ReturnError = []error{
+				nil, // xcode-select -p
+				nil, // xcode-select -s
+				errors.Reason("showComponent failed").Err(),
+			}
+			err := installMetalToolchainIfNeeded(ctx, xcodeAppPath)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err.Error(), should.ContainSubstring("failed to check MetalToolchain status"))
+		})
+
+		t.Run("downloadComponent fails", func(t *ftt.Test) {
+			s.ReturnOutput = []string{
+				"", // xcode-select -p
+				"", // xcode-select -s
+				`{"status": "uninstalled"}`,
+			}
+			s.ReturnError = []error{
+				nil, // xcode-select -p
+				nil, // xcode-select -s
+				nil, // xcodebuild -showComponent
+				nil, // xcode-select -p
+				nil, // xcode-select -s
+				errors.Reason("downloadComponent failed").Err(),
+			}
+			err := installMetalToolchainIfNeeded(ctx, xcodeAppPath)
+			assert.Loosely(t, err, should.NotBeNil)
+			assert.Loosely(t, err.Error(), should.ContainSubstring("failed to download MetalToolchain"))
+		})
+	})
 }
