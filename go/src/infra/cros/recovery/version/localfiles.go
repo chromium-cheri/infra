@@ -31,7 +31,7 @@ func readLocalVersionFile(ctx context.Context, localDir, board, model, deviceTyp
 	if board == "" || model == "" {
 		return nil, errors.New("read local version file: board or model is empty")
 	}
-	svFilePath := fmt.Sprintf("%s%s-%s.json", localDir, board, model)
+	svFilePath := fmt.Sprintf("%s/%s-%s.json", localDir, board, model)
 	svByteArr, err := os.ReadFile(svFilePath)
 	if err != nil {
 		return nil, errors.Fmt("read local version file %q: failed to read file: %w", svFilePath, err)
