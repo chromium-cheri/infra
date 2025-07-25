@@ -33,6 +33,23 @@
       "message": "Nope, spoke too soon. Haven\u0027t confirmed yet that this works locally.\n\n(When I hit this RPC endpoint locally I show up as `anonymous:anonymous`)",
       "revId": "1e3368748836728ae815aaade0d9f7a0f8c75a95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81eb3ca5_bb7305d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-25T00:46:38Z",
+      "side": 1,
+      "message": "Ah, this is not inside Milo backend itself. Try using https://source.chromium.org/search?q\u003dauth.AsCredentialsForwarder\u0026ss\u003dchromium instead.\n\nThe difference between them is that \"AsSessionUser\" will know how to proactively refresh user\u0027s token based on the user session in the backend session store, while \"AsCredentialsForwarder\" just blindly forward whatever the server received from the frontend (even if it is close to expiration or has wrong scopes).",
+      "revId": "1e3368748836728ae815aaade0d9f7a0f8c75a95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
