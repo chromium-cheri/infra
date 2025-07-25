@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f642965_8b318bcd",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_setup_state.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-25T18:50:59Z",
+      "side": 1,
+      "message": "Super nit. Start with // gbbFlagsToSet\n\nOtherwise thank you for these comments as they are very helpful understanding what is actually being set here.",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "af9f6c44283e3abb2cc5a8a7bd0909de9c84af92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
