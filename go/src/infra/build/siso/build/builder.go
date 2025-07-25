@@ -53,7 +53,9 @@ import (
 	"go.chromium.org/infra/build/siso/runtimex"
 	"go.chromium.org/infra/build/siso/scandeps"
 	"go.chromium.org/infra/build/siso/sync/semaphore"
+	"go.chromium.org/infra/build/siso/toolsupport/gccutil"
 	"go.chromium.org/infra/build/siso/toolsupport/makeutil"
+	"go.chromium.org/infra/build/siso/toolsupport/msvcutil"
 	"go.chromium.org/infra/build/siso/toolsupport/ninjautil"
 	"go.chromium.org/infra/build/siso/ui"
 )
@@ -338,7 +340,7 @@ func New(ctx context.Context, graph Graph, opts Options) (_ *Builder, err error)
 		stepSema:           semaphore.New("step", opts.Limits.Step),
 		preprocSema:        semaphore.New("preproc", opts.Limits.Preproc),
 		scanDepsSema:       semaphore.New("scandeps", opts.Limits.ScanDeps),
-		scanDeps:           scandeps.New(opts.HashFS, graph.InputDeps(ctx)),
+		scanDeps:           scandeps.New(opts.HashFS, graph.InputDeps(ctx), graph.EsotericInputs(ctx)),
 		localSema:          semaphore.New("localexec", opts.Limits.Local),
 		localExec:          le,
 		rewrapSema:         semaphore.New("rewrap", opts.Limits.REWrap),
@@ -615,7 +617,6 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	}()
 	semas := []*semaphore.Semaphore{
 		b.cache.sema,
-		b.cacheSema,
 		b.localSema,
 		b.remoteSema,
 		b.reproxySema,
@@ -625,6 +626,8 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		hashfs.ForgetMissingsSemaphore,
 		osfs.LstatSemaphore,
 		reapi.FileSemaphore,
+		gccutil.Semaphore,
+		msvcutil.Semaphore,
 		remoteexec.Semaphore,
 	}
 	b.traceEvents.Start(ctx, semas, []*iometrics.IOMetrics{

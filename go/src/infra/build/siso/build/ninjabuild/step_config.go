@@ -301,6 +301,11 @@ type StepConfig struct {
 	// use these case sensitive filename. apply only for deps?
 	CaseSensitiveInputs []string `json:"case_sensitive_inputs,omitempty"`
 
+	// EsotericInputs lists esoteric inputs that can't be handled
+	// by siso's scandeps, so use `clang -M` or `clang-cl /showIncludes`
+	// instead.
+	EsotericInputs []string `json:"esoteric_inputs,omitempty"`
+
 	// Rules lists step rules.
 	Rules []*StepRule `json:"rules,omitempty"`
 

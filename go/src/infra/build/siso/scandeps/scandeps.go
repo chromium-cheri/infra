@@ -24,16 +24,24 @@ type ScanDeps struct {
 	fs *filesystem
 
 	inputDeps map[string][]string
+
+	esotericInputs map[string]bool
 }
 
+var ErrEsotericInput = errors.New("scandeps: esoteric input")
+
 // New creates new ScanDeps.
-func New(hashfs *hashfs.HashFS, inputDeps map[string][]string) *ScanDeps {
+func New(hashfs *hashfs.HashFS, inputDeps map[string][]string, esotericInputs []string) *ScanDeps {
 	s := &ScanDeps{
 		fs: &filesystem{
 			hashfs: hashfs,
 			seed:   maphash.MakeSeed(),
 		},
-		inputDeps: inputDeps,
+		inputDeps:      inputDeps,
+		esotericInputs: make(map[string]bool),
+	}
+	for _, i := range esotericInputs {
+		s.esotericInputs[i] = true
 	}
 	hashfs.Notify(s.fs.update)
 	return s
@@ -148,6 +156,9 @@ func (s *ScanDeps) Scan(ctx context.Context, execRoot string, req Request) ([]st
 			}
 			if log.V(1) {
 				clog.Infof(ctx, "include %s -> %s", name, incpath)
+			}
+			if s.esotericInputs[incpath] {
+				return nil, ErrEsotericInput
 			}
 			if deps, ok := s.inputDeps[incpath]; ok {
 				if log.V(1) {

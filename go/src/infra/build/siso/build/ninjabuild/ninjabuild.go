@@ -495,6 +495,11 @@ func (g *Graph) InputDeps(ctx context.Context) map[string][]string {
 	return g.globals.stepConfig.InputDeps
 }
 
+// EsotericInputs returns esoteric inputs.
+func (g *Graph) EsotericInputs(ctx context.Context) []string {
+	return g.globals.stepConfig.EsotericInputs
+}
+
 // StepLimits returns a map of maximum number of concurrent steps by pool name.
 func (g *Graph) StepLimits(ctx context.Context) map[string]int {
 	m := make(map[string]int)
