@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48229c1d_8d451fd5",
+        "filename": "go/src/infra/fleetconsole/cmd/fleetconsoleserver/serverlib/serverlib.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-25T22:11:18Z",
+      "side": 1,
+      "message": "errors.Fmt always returns an error, even if err is nil. Is it your intention?",
+      "range": {
+        "startLine": 155,
+        "startChar": 16,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "803fd508401585e09acfcc98fd02fb12c0045787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
