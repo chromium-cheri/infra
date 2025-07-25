@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bd7af6_4f12284e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-25T20:04:48Z",
+      "side": 1,
+      "message": "I think this is just a admin command for the fleet console to make it easier to test if our connection to BuildBucket on our backend is working correctly. \n\nWould still be good to add these  details to the commit message if possible.",
+      "parentUuid": "bd2d36f5_77b7f8d1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "72a92c6211e8d7b5f2d794de566189d6000344a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "31919fda_be5dfaad",
