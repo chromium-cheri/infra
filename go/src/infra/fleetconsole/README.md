@@ -150,6 +150,23 @@ To populate your local database with test data run:
 
 Run go test ./...
 
+## debug console server
+
+run `make debug-server` to build and executable with dlv debug options
+
+after, start an instance of server. eg:
+```
+dlv exec ./fleetconsoleserver -- \
+-sqldb-connection-url="pgx://postgres@localhost:5432/postgres" \
+-sqldb-password-secret="devsecret-text://password" \
+-ufs-addr ufs.api.cr.dev:443
+```
+
+then add any necessary bug points and hit c
+
+in a separate session, run your command
+go back to server instance and debug
+
 ## Run migrations
 
 In order to run migrations you need python installed. You can either do that using your OS package manager or using the version distributed in depot_tools:
