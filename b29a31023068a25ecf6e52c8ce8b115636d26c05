@@ -16,6 +16,24 @@
       "message": "Is this one also should be changed? If so there are bunch of others after as well. If not just ignore this comment.",
       "revId": "b29a31023068a25ecf6e52c8ce8b115636d26c05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53bee0a8_b7cd8c7f",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/testdata/mock_lab_resource.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-07-25T08:15:34Z",
+      "side": 1,
+      "message": "Honestly I am not really sure what is the correct one for this field since I am not really using it, in the code I just stick to the host identifier hostname.\n\nI\u0027m going to leave it as it is since I\u0027m not sure and it doesn\u0027t really matter now",
+      "parentUuid": "4f5e5128_e0698339",
+      "revId": "b29a31023068a25ecf6e52c8ce8b115636d26c05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
