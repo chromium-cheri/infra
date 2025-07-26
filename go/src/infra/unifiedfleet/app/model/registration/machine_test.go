@@ -520,7 +520,6 @@ func TestListMachinesACL(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.BeNil)
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-
 		})
 		t.Run("List machines - happy path, one realm", func(t *ftt.Test) {
 			// test pagination
@@ -533,7 +532,6 @@ func TestListMachinesACL(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:10]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-
 		})
 		t.Run("List machines - happy path, all realms", func(t *ftt.Test) {
 			// test pagination
@@ -546,7 +544,6 @@ func TestListMachinesACL(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.Match(machines[3:20]))
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
-
 		})
 		t.Run("List machines - happy path, two realms, filter", func(t *ftt.Test) {
 			// test pagination

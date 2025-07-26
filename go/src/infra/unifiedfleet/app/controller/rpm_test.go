@@ -1202,6 +1202,5 @@ func TestUpdateRPMIP(t *testing.T) {
 			assert.Loosely(t, changes[0].GetOldValue(), should.Equal("false"))
 			assert.Loosely(t, changes[0].GetNewValue(), should.Equal("true"))
 		})
-
 	})
 }

@@ -407,7 +407,6 @@ func ListOwnershipConfigs(ctx context.Context, pageSize int32, pageToken, filter
 // based on the specified parameters.
 func listOwnershipEntities(ctx context.Context, pageSize int32, pageToken,
 	filter string, keysOnly bool, filterMap map[string][]any) ([]inventory.OwnershipDataEntity, string, error) {
-
 	res, pageToken, err := inventory.ListOwnerships(ctx, pageSize, pageToken, filterMap, keysOnly)
 	if err != nil {
 		return nil, "", err
@@ -651,7 +650,6 @@ func updateOwnershipForAssetByPrefix(ctx context.Context, prefix string, ownersh
 		_, err = inventory.PutOwnershipData(ctx, ownership, prefix, assetType)
 		return err
 	}, &datastore.TransactionOptions{})
-
 }
 
 // Searches for entities with names starting with the bot id prefix and

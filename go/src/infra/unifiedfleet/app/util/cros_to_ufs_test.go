@@ -38,7 +38,6 @@ func TestParseATLTopology(t *testing.T) {
 					assert.Loosely(t, vlan.GetDescription(), should.Equal("ATL-DUT-Row3_4"))
 				}
 			}
-
 		})
 	})
 }

@@ -23,7 +23,6 @@ import (
 
 // NlyteAssetRegistration registers the given asset to the datastore after validation
 func NlyteAssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
-
 	f := func(ctx context.Context) error {
 		if err := validateNlyteAssetRegistration(ctx, asset); err != nil {
 			return err

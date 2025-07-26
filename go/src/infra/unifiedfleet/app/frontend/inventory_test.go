@@ -1914,6 +1914,5 @@ func TestGetDUTsForLabstation(t *testing.T) {
 				},
 			},
 		}))
-
 	})
 }

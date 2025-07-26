@@ -4136,7 +4136,6 @@ func TestRealmPermissionForMachineLSE(t *testing.T) {
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.Machines, should.Match([]string{"machine-14.1"}))
 		})
-
 	})
 }
 

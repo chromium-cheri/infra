@@ -377,7 +377,6 @@ func updateRecoveryMachineHelper(ctx context.Context, machine *ufspb.Machine, du
 	}
 	hc.LogMachineChanges(oldMachine, machine)
 	return hc.SaveChangeEvents(ctx)
-
 }
 
 // updateRecoveryAssetHelper is a helper function to update asset

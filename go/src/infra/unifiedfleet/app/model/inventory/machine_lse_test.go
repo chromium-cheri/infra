@@ -390,7 +390,6 @@ func TestListMachineLSEsACL(t *testing.T) {
 			assert.Loosely(t, nextPageToken, should.BeEmpty)
 			assert.Loosely(t, resp, should.Match(acsMachineLSEs))
 		})
-
 	})
 }
 
@@ -522,7 +521,6 @@ func TestDeleteMachineLSEs(t *testing.T) {
 			lse, err := GetMachineLSE(ctx, "machineLSE-3")
 			assert.NoErr(t, err)
 			assert.Loosely(t, lse, should.NotBeNil)
-
 		})
 	})
 }

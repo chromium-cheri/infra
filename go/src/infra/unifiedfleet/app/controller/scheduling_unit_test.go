@@ -582,7 +582,6 @@ func TestDeleteSchedulingUnit(t *testing.T) {
 			assert.Loosely(t, msgs, should.HaveLength(1))
 			assert.Loosely(t, msgs[0].Delete, should.BeTrue)
 		})
-
 	})
 }
 

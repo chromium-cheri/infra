@@ -28,7 +28,6 @@ import (
 
 // AssetRegistration registers the given asset to the datastore after validation
 func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
-
 	hc := &HistoryClient{}
 	f := func(ctx context.Context) error {
 		if err := validateAssetRegistration(ctx, asset); err != nil {
