@@ -210,7 +210,6 @@ func TestAnnotation(t *testing.T) {
 						assert.Loosely(t, ann.ModificationTime, should.Resemble(cl.Now().Add(-time.Hour)))
 					})
 				})
-
 			})
 		})
 	})

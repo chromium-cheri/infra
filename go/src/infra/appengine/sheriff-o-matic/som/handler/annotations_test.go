@@ -181,7 +181,6 @@ func TestAnnotations(t *testing.T) {
 		return c, cl
 	}
 	ftt.Run("/annotations", t, func(t *ftt.Test) {
-
 		w := httptest.NewRecorder()
 		c, cl := newContext()
 		tok, err := xsrf.Token(c)
@@ -367,6 +366,5 @@ func TestAnnotations(t *testing.T) {
 				})
 			})
 		})
-
 	})
 }

@@ -68,7 +68,6 @@ func TestMockBQResults(t *testing.T) {
 		assert.Loosely(t, r.StepName, should.Equal("foo"))
 		assert.Loosely(t, mr.Next(&r), should.Equal(iterator.Done))
 	})
-
 }
 
 func TestGenerateBuilderURL(t *testing.T) {
