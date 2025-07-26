@@ -275,7 +275,6 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 		// Create the examples to be inferred, using the appropriate day
 		var examples = make([]*mlExample, len(in.TestVariants))
 		for i := range in.TestVariants {
-
 			example, ok := r.stabilityMap[stabilityMapKey{testID: in.TestVariants[i].Id, date: in.Timestamp}]
 			if !ok {
 				example = &mlExample{}
