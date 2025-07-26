@@ -147,7 +147,6 @@ func containsTagKey(tagKey string, tags []*buildbucket_pb.StringPair) bool {
 // will be copied
 func copyStepsBetweenStartAndEndStepTags(
 	compBuild *buildbucket_pb.Build, startStepTag string, endStepTag string) ([]*buildbucket_pb.Step, bool) {
-
 	compBuildSteps := compBuild.GetSteps()
 	start := 0
 	if startStepTag != "" {

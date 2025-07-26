@@ -171,7 +171,6 @@ func TestUpdateDailySummary(t *testing.T) {
 			assert.Loosely(t, resp, should.BeNil)
 		})
 	})
-
 }
 
 func TestListComponents(t *testing.T) {

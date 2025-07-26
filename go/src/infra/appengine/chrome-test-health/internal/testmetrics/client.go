@@ -702,7 +702,6 @@ func (c *Client) createDirectoryQuery(req *api.FetchDirectoryMetricsRequest) (*b
 }
 
 func (*Client) readFetchDirectoryMetricsResponse(it *bigquery.RowIterator, req *api.FetchDirectoryMetricsRequest) (*api.FetchDirectoryMetricsResponse, error) {
-
 	// maps for quick lookup of the node id
 	filenameToTestDateMetricData := make(map[string]*api.DirectoryNode)
 
