@@ -206,7 +206,6 @@ func (e *AssetHandler) Update(ctx context.Context, req *proto.UpdateAssetRequest
 	}
 
 	return response, nil
-
 }
 
 // Deletes the given Asset.
