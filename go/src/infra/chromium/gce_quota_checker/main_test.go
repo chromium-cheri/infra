@@ -263,7 +263,6 @@ func TestParseCfgFiles(t *testing.T) {
 		assert.Loosely(t, quotasPerRegion[region2].remoteSSDQuota.starlarkUsage, should.Equal(600))
 		assert.Loosely(t, quotasPerRegion[region2].localSSDPerFamilyQuota["g1"].starlarkUsage, should.Equal(700))
 	})
-
 }
 
 func TestFindQuotaErrors(t *testing.T) {

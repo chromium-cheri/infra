@@ -21,7 +21,6 @@ func TestGetDep(t *testing.T) {
 	client, _ := NewClientForTesting()
 
 	ftt.Run("getDep", t, func(t *ftt.Test) {
-
 		t.Run("returns the revision for the specified path", func(t *ftt.Test) {
 			depsContents := `deps = {
 				'foo': 'https://chromium.googlesource.com/foo.git@foo-revision',
@@ -43,6 +42,5 @@ func TestGetDep(t *testing.T) {
 			assert.Loosely(t, err, should.ErrLike("Could not find any dependency called bar"))
 			assert.Loosely(t, revision, should.BeEmpty)
 		})
-
 	})
 }

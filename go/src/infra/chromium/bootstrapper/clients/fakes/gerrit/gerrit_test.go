@@ -24,7 +24,6 @@ func TestFactory(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Factory", t, func(t *ftt.Test) {
-
 		t.Run("returns an RPC client by default", func(t *ftt.Test) {
 			factory := Factory(nil)
 
@@ -76,7 +75,6 @@ func TestGetChange(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Client.GetChange", t, func(t *ftt.Test) {
-
 		t.Run("returns a change info by default", func(t *ftt.Test) {
 			client, _ := Factory(nil)(ctx, "fake-host")
 
@@ -191,9 +189,7 @@ func TestGetChange(t *testing.T) {
 			sort.Ints(patchsets)
 			assert.Loosely(t, patchsets, should.Resemble([]int{1, 2, 3, 4, 5, 6, 7}))
 		})
-
 	})
-
 }
 
 func listFilesRequest(project string, change int64, patchset int32) *gerritpb.ListFilesRequest {
@@ -210,7 +206,6 @@ func TestIntegration(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("gerrit using fake factory", t, func(t *ftt.Test) {
-
 		t.Run("succeeds when calling GetChangeInfo", func(t *ftt.Test) {
 			ctx := gerrit.UseGerritClientFactory(ctx, Factory(nil))
 			client := gerrit.NewClient(ctx)
@@ -220,6 +215,5 @@ func TestIntegration(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, info, should.NotBeNil)
 		})
-
 	})
 }

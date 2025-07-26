@@ -26,7 +26,6 @@ func TestFactory(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Factory", t, func(t *ftt.Test) {
-
 		t.Run("succeeds by default", func(t *ftt.Test) {
 			factory := Factory(nil)
 
@@ -57,9 +56,7 @@ func TestFactory(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, client, should.NotBeNil)
 		})
-
 	})
-
 }
 
 func TestDownload(t *testing.T) {
@@ -68,7 +65,6 @@ func TestDownload(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("casClient.Download", t, func(t *ftt.Test) {
-
 		execRoot := t.TempDir()
 
 		d := digest.Digest{
@@ -116,7 +112,6 @@ func TestDownload(t *testing.T) {
 
 			assert.NoErr(t, err)
 		})
-
 	})
 }
 
@@ -126,7 +121,6 @@ func TestIntegration(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("package using fake CAS client", t, func(t *ftt.Test) {
-
 		ctx := bscas.UseCasClientFactory(ctx, Factory(nil))
 
 		t.Run("succeeds when calling Download", func(t *ftt.Test) {
@@ -139,6 +133,5 @@ func TestIntegration(t *testing.T) {
 
 			assert.NoErr(t, err)
 		})
-
 	})
 }

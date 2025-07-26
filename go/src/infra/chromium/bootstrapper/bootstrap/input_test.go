@@ -61,7 +61,6 @@ func TestInput(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike("none of the config_project fields in $bootstrap/properties is set"))
 				assert.Loosely(t, input, should.BeNil)
 			})
-
 		})
 
 		t.Run("fails validating $bootstrap/exe", func(t *ftt.Test) {
@@ -93,7 +92,6 @@ func TestInput(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike("$bootstrap/exe.exe is not set"))
 				assert.Loosely(t, input, should.BeNil)
 			})
-
 		})
 
 		t.Run("succeeds", func(t *ftt.Test) {
@@ -409,7 +407,6 @@ func TestInput(t *testing.T) {
 				assert.Loosely(t, build.Input.Properties.Fields, should.ContainKey("led_removed_properties"))
 			})
 		})
-
 	})
 }
 

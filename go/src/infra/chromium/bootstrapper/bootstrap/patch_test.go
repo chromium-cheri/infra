@@ -19,7 +19,6 @@ func TestPatchFile(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("patchFile", t, func(t *ftt.Test) {
-
 		t.Run("returns patched contents for modified file", func(t *ftt.Test) {
 			contents := `0
 1
@@ -125,6 +124,5 @@ index 8c159cc..78603df 100644
 			assert.Loosely(t, PatchRejected.In(err), should.BeTrue)
 			assert.Loosely(t, newContents, should.BeEmpty)
 		})
-
 	})
 }

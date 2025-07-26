@@ -193,7 +193,6 @@ func getStream(ctx context.Context) (streamclient.DatagramStream, error) {
 	}
 
 	return stream, nil
-
 }
 
 func handleBootstrapError(ctx context.Context, bootstrapErr error, getStream getStreamFn) {

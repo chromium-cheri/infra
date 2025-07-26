@@ -18,7 +18,6 @@ func TestPanicIf(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("PanicIf", t, func(t *ftt.Test) {
-
 		t.Run("does not panic on false", func(t *ftt.Test) {
 			f := func() { PanicIf(false, "test message") }
 
@@ -30,7 +29,6 @@ func TestPanicIf(t *testing.T) {
 
 			assert.Loosely(t, f, should.PanicLike("test message: foo"))
 		})
-
 	})
 }
 
@@ -38,7 +36,6 @@ func TestPanicOnError(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("PanicOnError", t, func(t *ftt.Test) {
-
 		t.Run("does not panic with no error", func(t *ftt.Test) {
 			var err error
 
@@ -62,6 +59,5 @@ func TestPanicOnError(t *testing.T) {
 
 			assert.Loosely(t, f, should.PanicLike("test stderr"))
 		})
-
 	})
 }

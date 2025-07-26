@@ -31,7 +31,6 @@ func TestDownloadPackages(t *testing.T) {
 	fakePackagesRoot := filepath.Join(t.TempDir(), "fake-packages-root")
 
 	ftt.Run("DownloadPackages", t, func(t *ftt.Test) {
-
 		exePkg := &fakecipd.Package{
 			Refs:      map[string]string{},
 			Instances: map[string]*fakecipd.PackageInstance{},
@@ -177,7 +176,6 @@ func TestDownloadPackages(t *testing.T) {
 				depotToolsPackagePath := <-depotToolsCh
 				assert.Loosely(t, depotToolsPackagePath, should.Equal(filepath.Join(fakePackagesRoot, "cipd", "depot-tools")))
 			})
-
 		})
 
 		t.Run("downloading exe from CAS", func(t *ftt.Test) {
@@ -268,11 +266,8 @@ func TestDownloadPackages(t *testing.T) {
 				depotToolsPackagePath := <-depotToolsCh
 				assert.Loosely(t, depotToolsPackagePath, should.Equal(filepath.Join(fakePackagesRoot, "cipd", "depot-tools")))
 			})
-
 		})
-
 	})
-
 }
 
 func mustParseBootstrappedExe(msg string) *BootstrappedExe {

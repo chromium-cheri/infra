@@ -173,7 +173,6 @@ func TestEnsure(t *testing.T) {
 				"recipes/foo.py":           "fake-recipe-foo",
 			}))
 		})
-
 	})
 }
 
@@ -183,7 +182,6 @@ func TestIntegration(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("CIPD using fake factory", t, func(t *ftt.Test) {
-
 		cipdRoot := t.TempDir()
 
 		ctx := real.UseClientFactory(ctx, Factory(nil))
@@ -203,6 +201,5 @@ func TestIntegration(t *testing.T) {
 			assert.Loosely(t, pkg.RequestedVersion, should.Equal("fake-version"))
 			assert.Loosely(t, pkg.ActualVersion, should.NotBeEmpty)
 		})
-
 	})
 }

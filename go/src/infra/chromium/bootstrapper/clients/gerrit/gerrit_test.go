@@ -30,7 +30,6 @@ func TestGerritClientForHost(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Client.gerritClientForHost", t, func(t *ftt.Test) {
-
 		t.Run("fails if factory fails", func(t *ftt.Test) {
 			ctx := UseGerritClientFactory(ctx, func(ctx context.Context, host string) (GerritClient, error) {
 				return nil, errors.New("fake client factory failure")
@@ -70,7 +69,6 @@ func TestGerritClientForHost(t *testing.T) {
 			assert.Loosely(t, gerritClientFoo2, should.Equal(gerritClientFoo1))
 			assert.Loosely(t, gerritClientBar, should.NotEqual(gerritClientFoo1))
 		})
-
 	})
 }
 
@@ -82,7 +80,6 @@ func TestGetChangeInfo(t *testing.T) {
 	ctx = gob.UseTestClock(ctx)
 
 	ftt.Run("Client.getChangeInfo", t, func(t *ftt.Test) {
-
 		t.Run("fails if getting client for host fails", func(t *ftt.Test) {
 			ctx := UseGerritClientFactory(ctx, func(ctx context.Context, host string) (GerritClient, error) {
 				return nil, errors.New("fake client factory failure")
@@ -184,6 +181,5 @@ func TestGetChangeInfo(t *testing.T) {
 			assert.Loosely(t, grpcutil.Code(err), should.Equal(codes.NotFound))
 			assert.Loosely(t, changeInfo, should.BeNil)
 		})
-
 	})
 }
