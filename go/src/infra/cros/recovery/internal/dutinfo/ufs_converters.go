@@ -532,7 +532,6 @@ func convertSIMState(s ufslab.SIMProfileInfo_State) tlw.Cellular_SIMProfileInfo_
 		return ns
 	}
 	return tlw.Cellular_SIMProfileInfo_UNSPECIFIED
-
 }
 
 // convertSIMStateToUFS TLW connection states types to UFS connection states.
@@ -557,7 +556,6 @@ func convertSIMFeature(s ufslab.SIMProfileInfo_Feature) tlw.Cellular_SIMProfileI
 		return ns
 	}
 	return tlw.Cellular_SIMProfileInfo_FEATURE_UNSPECIFIED
-
 }
 
 // convertSIMFeatureToUFS TLW sim profile features types to UFS sim profile features.

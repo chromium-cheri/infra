@@ -79,7 +79,6 @@ func TestParseDigestResponseSuccess(t *testing.T) {
 		assert.That(t, err, should.ErrLike(nil))
 		assert.That(t, got.String(), should.Equal(tt.expectedString))
 	}
-
 }
 
 func TestParseDigestResponseFailure(t *testing.T) {

@@ -102,7 +102,6 @@ func (f *Frontend) assignBackendByZone(dutName, filename string) (string, error)
 		s[i] = string(c)
 	}
 	return findOneBackend(filename, s), nil
-
 }
 func (f *Frontend) assignBackendBySubnet(dutName, filename string) (string, error) {
 	dutAddr, err := lookupHost(dutName)

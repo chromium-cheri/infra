@@ -71,7 +71,6 @@ func DeviceToBQMsgsSeq(rs ds.DeviceOpResults) ([]proto.Message, []proto.Message,
 		fmt.Println(labconfig)
 		labconfigs[i] = labconfig
 		stateconfigs[i] = stateconfig
-
 	}
 	// Return outs & err together, don't stop uploading for failures.
 	return labconfigs, stateconfigs, merr

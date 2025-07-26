@@ -127,7 +127,6 @@ func hasPoolRegex(regex string, d *tlw.Dut) (bool, error) {
 	}
 
 	return false, nil
-
 }
 
 // notBrowserLegacyDUTExec verifies that if the DUT is a legacy DUT in browser lab.

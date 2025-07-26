@@ -867,7 +867,6 @@ func getUFSDutComponentStateFromSpecs(dutID string, dut *tlw.Dut) *ufslab.DutSta
 				OsType:     convertVersionInfoOsTypeToUFS(v.GetOsType()),
 			}
 		}
-
 	} else if devboard := dut.GetDevBoard(); devboard != nil {
 		if s := devboard.GetServo(); s != nil {
 			for us, ls := range servoStates {

@@ -57,7 +57,6 @@ func (c *tlwClient) CallTouchHostd(ctx context.Context, req *tlw.CallTouchHostdR
 		Value: val,
 		Fault: false,
 	}
-
 }
 
 // callTouchHostd implements the generic XMLRPC call to any API of touchhostd.

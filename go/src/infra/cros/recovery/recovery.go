@@ -191,7 +191,6 @@ func loadConfiguration(ctx context.Context, dut *tlw.Dut, args *RunArgs) (rc *co
 		// Get default configuration if not provided.
 		if c, err := defaultConfiguration(args.TaskName, dut.SetupType); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
-
 		} else if cv, err := config.Validate(ctx, c, execs.Exist); err != nil {
 			return nil, errors.Annotate(err, "load configuration").Err()
 		} else {

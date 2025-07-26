@@ -15,7 +15,6 @@ import (
 )
 
 func main() {
-
 	modules := []module.Module{
 		gaeemulation.NewModuleFromFlags(),
 		cfgmodule.NewModuleFromFlags(),

@@ -19,7 +19,6 @@ import (
 // UpdateFirmware - call doloscmd update-firmware on the host with the correct arguments to update the firmware
 // to the version listed in UFS.
 func UpdateFirmware(ctx context.Context, run components.Runner, dolosInfo *tlw.Dolos, timeout time.Duration) error {
-
 	const dolosSubCmdUpdateFirmwareGlob = "update-firmware --firmware_version %s "
 
 	log.Infof(ctx, "Update dolos firmware from to %s", dolosInfo.FwVersion)

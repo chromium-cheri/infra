@@ -79,7 +79,6 @@ func TestSetAMTStateExec(t *testing.T) {
 		},
 	}
 	for _, tt := range testCases {
-
 		t.Run(tt.testName, func(t *testing.T) {
 			t.Parallel()
 			ctx := context.Background()

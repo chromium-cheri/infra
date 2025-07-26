@@ -6,7 +6,6 @@ package config
 
 // CrosAuditUSBConfig audits the USB drive for a servo associated with a ChromeOS DUT.
 func CrosAuditUSBConfig() *Configuration {
-
 	return &Configuration{
 		PlanNames: []string{
 			PlanCrOSBase,

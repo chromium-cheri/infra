@@ -72,7 +72,6 @@ func GetUsbDeviceFiles(ctx context.Context, ha components.HostAccess) ([]string,
 // The audit should run if any of the following is true:
 // - last audit is done auditInterval duration ago
 func ShouldRunAudit(ctx context.Context, metric metrics.Metrics, dut *tlw.Dut, auditInterval time.Duration) (bool, error) {
-
 	if dut == nil {
 		return false, errors.New("should run camera audit: dut not provided")
 	}

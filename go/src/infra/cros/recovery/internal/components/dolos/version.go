@@ -18,7 +18,6 @@ import (
 
 // GetVersion call doloscmd version and parse the results ( if received ) from the output text proto.
 func GetVersion(ctx context.Context, run components.Runner, dolosInfo *tlw.Dolos, timeout time.Duration) (string, error) {
-
 	const dolosSubCmdVersion = "version"
 
 	output, err := runCommand(ctx, run, dolosSubCmdVersion, dolosInfo, timeout)
