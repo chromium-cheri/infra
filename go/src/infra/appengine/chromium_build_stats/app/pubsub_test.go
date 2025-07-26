@@ -177,7 +177,6 @@ func TestGetFile(t *testing.T) {
 	}
 	if err != nil {
 		t.Fatalf("getFile(ctx, %q, %q) = _, %v; want nil error", testName, testID, err)
-
 	}
 	if diff := cmp.Diff(got, want); diff != "" {
 		t.Errorf("getFile(ctx, %q, %q); -want +got:\n%s", testName, testID, diff)

@@ -363,7 +363,6 @@ func Dump(w io.Writer, steps []Step) error {
 		return err
 	}
 	for _, s := range steps {
-
 		if s.Out == startupOverhead {
 			// Ignore ninja loading step as that is added in Parse.
 			continue
