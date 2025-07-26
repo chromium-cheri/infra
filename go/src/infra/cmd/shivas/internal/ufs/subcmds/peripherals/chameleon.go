@@ -269,7 +269,6 @@ func (c *manageChamCmd) cleanAndValidateFlags() error {
 	c.chameleonConnectionTypes = connectionTypes
 
 	if c.trrsTypeName != "" {
-
 		c.trrsTypeName = strings.ToUpper(c.trrsTypeName)
 
 		if trrsVal, ok := lab.Chameleon_TRRSType_value["TRRS_TYPE_"+c.trrsTypeName]; ok {
@@ -285,7 +284,6 @@ func (c *manageChamCmd) cleanAndValidateFlags() error {
 				),
 			)
 		}
-
 	}
 
 	if (c.rpmHostname != "" && c.rpmOutlet == "") || (c.rpmHostname == "" && c.rpmOutlet != "") {

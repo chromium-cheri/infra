@@ -122,7 +122,6 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	}
 
 	for _, dutName := range args {
-
 		var url string
 		var taskErr error
 

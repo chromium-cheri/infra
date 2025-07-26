@@ -123,7 +123,6 @@ func queryChangelog(ctx context.Context, client *bigquery.Client, key string, so
 		log = append(log, &i)
 	}
 	return log, nil
-
 }
 
 // changelog is a row structure for changelog

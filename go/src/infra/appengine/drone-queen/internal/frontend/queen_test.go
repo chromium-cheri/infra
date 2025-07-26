@@ -224,9 +224,7 @@ func TestDroneQueenImpl_DeclareDuts(t *testing.T) {
 			{ID: "nelo", Hive: "hive-B", Group: k},
 		}
 		assertDatastoreDUTs(ctx, t, want)
-
 	})
-
 }
 
 func TestDroneQueenImpl_ReleaseDuts(t *testing.T) {
@@ -527,7 +525,6 @@ func TestDroneQueenImpl_listCloudbots(t *testing.T) {
 		if len(bots) != len(fakeCloudBotsSwarmingBots.Items) {
 			t.Errorf("Got %v; want %v", len(bots), len(fakeCloudBotsSwarmingBots.Items))
 		}
-
 	})
 }
 
