@@ -338,7 +338,6 @@ func (aem *analyzeExperimentMixin) RegisterFlags(flags *flag.FlagSet, userCfg us
 		significant difference). Override the default from the user
 		configuration file.
 	`))
-
 }
 
 func (aem *analyzeExperimentMixin) doAnalyzeExperiment(ctx context.Context, workDir string, job *proto.Job) (*experimentReport, error) {

@@ -102,7 +102,6 @@ var (
 )
 
 func (c *clValue) Set(i string) error {
-
 	p := URLRe.FindStringSubmatch(i)
 	if p == nil {
 		p = simpleURLRe.FindStringSubmatch(i)

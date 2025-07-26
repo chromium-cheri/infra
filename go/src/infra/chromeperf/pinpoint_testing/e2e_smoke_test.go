@@ -209,7 +209,6 @@ func extractJobID(t testing.TB, out string) string {
 		t.Fatalf("couldn't find URL-like path in CLI output:\n\n%s", out)
 	}
 	return strings.TrimSpace(out[lastSlash+1:])
-
 }
 
 func TestScheduleJobFlow(t *testing.T) {

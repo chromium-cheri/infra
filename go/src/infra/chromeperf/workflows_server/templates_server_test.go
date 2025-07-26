@@ -285,7 +285,6 @@ func TestValidConfigurations(t *testing.T) {
 			t.Run("And we find that the defined template is retrieved", func(t *ftt.Test) {
 				assert.Loosely(t, wt.Name, should.Equal("chromium-telemetry-bisect-v1"))
 			})
-
 		})
 
 		t.Run("When we get a template that is not defined", func(t *ftt.Test) {
@@ -329,7 +328,6 @@ func TestValidConfigurations(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, resp.WorkflowTemplates, should.HaveLength(2))
 			})
-
 		})
 
 		t.Run("When we get the templates by name", func(t *ftt.Test) {
@@ -344,33 +342,20 @@ func TestValidConfigurations(t *testing.T) {
 			t.Run("And we find that the defined templates are retrieved", func(t *ftt.Test) {
 				assert.Loosely(t, wt.Name, should.Equal("chromium-telemetry-ab-v1"))
 			})
-
 		})
-
 	})
-
 }
 
 func TestInvalidConfigurations(t *testing.T) {
-
 	ftt.Run("Given a configuration with ill-formed text protobufs", t, func(t *ftt.Test) {
-
 		t.Run("When we attempt to validate the contents", func(t *ftt.Test) {
-
 			t.Run("Then we get a validation response with an ERROR severity", nil)
-
 		})
-
 	})
 
 	ftt.Run("Given a configuration with missing input fields", t, func(t *ftt.Test) {
-
 		t.Run("When we attempt to validate the contents", func(t *ftt.Test) {
-
 			t.Run("Then we get a validation response with an ERROR severity", nil)
-
 		})
-
 	})
-
 }

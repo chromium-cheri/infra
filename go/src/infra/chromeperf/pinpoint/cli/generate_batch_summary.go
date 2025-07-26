@@ -366,7 +366,6 @@ func (e *generateBatchSummary) generateRawCSV(resultsDir string, p preset, exper
 
 		for _, result := range storyResults {
 			for _, m := range *metrics {
-
 				report, found := result.Report.Reports[metricNameKey(m.Name)]
 				if found {
 					info := []string{result.URL, "A", b, result.Cfg, result.Story, m.Name}

@@ -183,7 +183,6 @@ func TestSimpleConversions(t *testing.T) {
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"start_git_hash": "c0dec0de",
 					"end_git_hash":   "f00dc0de"}))
-
 			})
 
 			t.Run("We support GTest", func(t *ftt.Test) {
@@ -222,7 +221,6 @@ func TestSimpleConversions(t *testing.T) {
 					"start_git_hash": "c0dec0de",
 					"end_git_hash":   "f00dc0de"}))
 			})
-
 		})
 
 		t.Run("Creating a Functional Comparison", func(t *ftt.Test) {
@@ -268,7 +266,6 @@ func TestSimpleConversions(t *testing.T) {
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"start_git_hash": "c0dec0de",
 					"end_git_hash":   "f00dc0de"}))
-
 			})
 
 			t.Run("We support Telemetry specifying story tags", func(t *ftt.Test) {
@@ -313,7 +310,6 @@ func TestSimpleConversions(t *testing.T) {
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"start_git_hash": "c0dec0de",
 					"end_git_hash":   "f00dc0de"}))
-
 			})
 
 			t.Run("We support GTest", func(t *ftt.Test) {
@@ -352,9 +348,7 @@ func TestSimpleConversions(t *testing.T) {
 					"start_git_hash": "c0dec0de",
 					"end_git_hash":   "f00dc0de"}))
 			})
-
 		})
-
 	})
 
 	ftt.Run("We support Bisections with a Patch", t, func(t *ftt.Test) {
@@ -465,7 +459,6 @@ func TestSimpleConversions(t *testing.T) {
 					// Here we're hard-coding the expected URL, as it's required by the legacy
 					// Pinpoint API.
 					"patch": "https://some-gerrit-host/c/12345/1"}))
-
 			})
 			t.Run("We support GTest", func(t *ftt.Test) {
 				gtestJob := &pinpoint_proto.JobSpec{
@@ -506,7 +499,6 @@ func TestSimpleConversions(t *testing.T) {
 					// Pinpoint API.
 					"patch": "https://some-gerrit-host/c/12345/1"}))
 			})
-
 		})
 
 		t.Run("Creating a Functional Comparison", func(t *ftt.Test) {
@@ -555,7 +547,6 @@ func TestSimpleConversions(t *testing.T) {
 					// Here we're hard-coding the expected URL, as it's required by the legacy
 					// Pinpoint API.
 					"patch": "https://some-gerrit-host/c/12345/1"}))
-
 			})
 
 			t.Run("We support Telemetry specifying story tags", func(t *ftt.Test) {
@@ -604,7 +595,6 @@ func TestSimpleConversions(t *testing.T) {
 					// Here we're hard-coding the expected URL, as it's required by the legacy
 					// Pinpoint API.
 					"patch": "https://some-gerrit-host/c/12345/1"}))
-
 			})
 
 			t.Run("We support GTest", func(t *ftt.Test) {
@@ -643,9 +633,7 @@ func TestSimpleConversions(t *testing.T) {
 					"start_git_hash": "c0dec0de",
 					"end_git_hash":   "f00dc0de"}))
 			})
-
 		})
-
 	})
 
 	ftt.Run("We fail on experiments with missing inputs", t, func(t *ftt.Test) {
@@ -752,7 +740,6 @@ func TestSimpleConversions(t *testing.T) {
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"base_git_hash":    "c0dec0de",
 					"experiment_patch": "https://some-gerrit-host/c/23456/1"}))
-
 			})
 
 			t.Run("We support having both the base commit and experiment commit", func(t *ftt.Test) {
@@ -819,7 +806,6 @@ func TestSimpleConversions(t *testing.T) {
 				assert.Loosely(t, v, convey.Adapt(shouldContainMap)(map[string]any{
 					"base_git_hash":    "c0dec0de",
 					"experiment_patch": "https://some-gerrit-host/c/23456/1"}))
-
 			})
 
 			t.Run("We support Telemetry specifying story tags and extra args", func(t *ftt.Test) {
@@ -866,7 +852,6 @@ func TestSimpleConversions(t *testing.T) {
 					"experiment_patch": "https://some-gerrit-host/c/23456/1",
 					"extra_test_args":  `["--browser","some-browser"]`,
 				}))
-
 			})
 
 			t.Run("We support jobs with a Batch ID and Attempts", func(t *ftt.Test) {
@@ -955,7 +940,6 @@ func TestSimpleConversions(t *testing.T) {
 					"base_git_hash":    "c0dec0de",
 					"experiment_patch": "https://some-gerrit-host/c/23456/1"}))
 			})
-
 		})
 
 		t.Run("Creating a Functional mode job", func(t *ftt.Test) {
@@ -991,9 +975,7 @@ func TestSimpleConversions(t *testing.T) {
 				assert.Loosely(t, fmt.Sprintf("%v", err), should.ContainSubstring("functional experiments not supported"))
 			})
 		})
-
 	})
-
 }
 
 func TestGerritChangeToURL(t *testing.T) {

@@ -119,7 +119,6 @@ func TestServerService(t *testing.T) {
 				assert.Loosely(t, err, should.NotBeNil)
 				assert.Loosely(t, err.Error(), should.ContainSubstring("misconfigured service"))
 			})
-
 		})
 	})
 
@@ -186,7 +185,6 @@ func TestGetJob(t *testing.T) {
 			t.Run("Then we get an error in the gRPC request", func(t *ftt.Test) {
 				assert.Loosely(t, err, assertions.ShouldBeStatusError(codes.NotFound))
 			})
-
 		})
 
 		t.Run("When we attempt to provide an ill-defined legacy id", func(t *ftt.Test) {

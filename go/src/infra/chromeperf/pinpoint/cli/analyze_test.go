@@ -96,7 +96,5 @@ func TestAnalyzeTelemetryExperiment(t *testing.T) {
 				assert.Loosely(t, len(buf.Bytes()), should.BeGreaterThan(0))
 			})
 		})
-
 	})
-
 }
