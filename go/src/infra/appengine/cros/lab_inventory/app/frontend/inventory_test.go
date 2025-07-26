@@ -159,7 +159,6 @@ func mockDevCfgEntity(devCfg *device.Config) (*devcfgEntity, error) {
 		ID:        deviceconfig.GetDeviceConfigIDStr(devCfg.GetId()),
 		DevConfig: cfgBytes,
 	}, nil
-
 }
 
 func TestListDeviceConfigs(t *testing.T) {

@@ -70,7 +70,6 @@ func TestEnrichWithTrackingIds(t *testing.T) {
 				}
 			} else if actualErr != nil {
 				t.Errorf("Case %q: does not expected error but got %q", tt.testName, actualErr)
-
 			} else if got != tt.out {
 				t.Errorf("EnrichWithTrackingIds(%q) = %q, want %q", tt.testName, tt.out, got)
 			}

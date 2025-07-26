@@ -89,7 +89,6 @@ func prepare_stubInfo(
 	actionArg *string,
 	stubXMLResponse *tlw.CallTouchHostdResponse,
 ) *execs.ExecInfo {
-
 	dut := &tlw.Dut{
 		Name:     "dut-hostname",
 		Chromeos: &tlw.ChromeOS{HumanMotionRobot: hmr},
@@ -134,7 +133,6 @@ func genericTest_setHMRStateExec(
 		t.Logf("Input: ")
 		hmr := info.GetChromeos().GetHumanMotionRobot()
 		t.Logf("\thmr: %v", hmr)
-
 	}
 
 	if wantPass != setHMRStateExec_Success {
@@ -212,7 +210,6 @@ func genericTest_checkHMRStateExec(
 
 // == Tests =========
 func Test_SetHMRStateExec(t *testing.T) {
-
 	// == Consts for HMR
 	goodHMR := prepare_stubHMR(tlw.HumanMotionRobot_WORKING)
 
@@ -246,7 +243,6 @@ func Test_SetHMRStateExec(t *testing.T) {
 		}
 
 		for _, input := range inputs {
-
 			testName := input.defaultHMRState + "->" + input.setHMRState
 
 			t.Run(testName, func(t *testing.T) {
@@ -284,7 +280,6 @@ func Test_SetHMRStateExec(t *testing.T) {
 }
 
 func Test_CheckHMRStateExec(t *testing.T) {
-
 	// == Consts for HMR
 	goodHMR := prepare_stubHMR(tlw.HumanMotionRobot_WORKING)
 
@@ -331,7 +326,6 @@ func Test_CheckHMRStateExec(t *testing.T) {
 	})
 
 	t.Run("Error", func(t *testing.T) {
-
 		t.Run("Missing_HMR", func(t *testing.T) {
 			wantErrors := []string{errHMRNotSupported}
 
@@ -350,5 +344,4 @@ func Test_CheckHMRStateExec(t *testing.T) {
 			genericTest_checkHMRStateExec(t, goodHMR, faultXMLRPCResponse, expectFail, wantErrors)
 		})
 	})
-
 }

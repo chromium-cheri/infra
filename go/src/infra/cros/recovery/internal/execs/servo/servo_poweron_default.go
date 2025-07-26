@@ -14,7 +14,6 @@ import (
 )
 
 func servoSetPoweronDefaultsExec(ctx context.Context, info *execs.ExecInfo) error {
-
 	dolos := info.GetChromeos().GetDolos()
 	isDolos := dolos != nil
 	direction := "dut_sees_usbkey"

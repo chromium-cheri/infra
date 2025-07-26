@@ -40,7 +40,6 @@ func checkFingerprintInfo(board, mcu, sensor string) bool {
 	}
 
 	return false
-
 }
 
 // collectFingerprintExec read fingerprint_mcu, fingerprint_board, and fingerprint_sensor from dut to inventory.

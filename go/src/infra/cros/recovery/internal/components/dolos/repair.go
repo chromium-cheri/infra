@@ -17,7 +17,6 @@ import (
 
 // CallRepair - call doloscmd repair on the host.
 func CallRepair(ctx context.Context, run components.Runner, dolosInfo *tlw.Dolos, timeout time.Duration) error {
-
 	const dolosSubCmdRepair = "repair"
 
 	log.Infof(ctx, "Running doloscmd repair.")

@@ -433,7 +433,6 @@ func extractBranch(osImagePath string) (string, error) {
 		return "", err
 	}
 	return subParts[1], nil
-
 }
 
 func init() {

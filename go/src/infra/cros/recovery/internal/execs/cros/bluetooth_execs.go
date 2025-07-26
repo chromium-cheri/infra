@@ -52,7 +52,6 @@ func auditBluetoothExec(ctx context.Context, info *execs.ExecInfo) error {
 		// bluetooth adapter found. Stop retry.
 		hasBluetooth = present
 		return nil
-
 	}, "check bluetooth adapter status")
 
 	if err == nil && hasBluetooth {

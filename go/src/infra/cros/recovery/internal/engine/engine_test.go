@@ -604,7 +604,6 @@ var setCacheTestCases = []struct {
 func TestCacheActionResult(t *testing.T) {
 	t.Parallel()
 	for _, c := range setCacheTestCases {
-
 		t.Run(c.name, func(t *testing.T) {
 			r := recoveryEngine{
 				plan: &config.Plan{

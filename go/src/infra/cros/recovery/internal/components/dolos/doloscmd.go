@@ -20,7 +20,6 @@ import (
 // runCommand build the params to run doloscmd.   In most cases the command can be called with either --uartname ( faster )
 // or --serial (slower but works if you do not know uartname)
 func runCommand(ctx context.Context, run components.Runner, dolosSubCommand string, dolosInfo *tlw.Dolos, timeout time.Duration) (string, error) {
-
 	const dolosCmd = "/usr/bin/doloscmd "
 
 	command := dolosCmd

@@ -116,7 +116,6 @@ func rpmPowerOffDeviceExec(ctx context.Context, info *execs.ExecInfo) error {
 	}
 	log.Debugf(ctx, "RPM power OFF %s finished with success.", deviceType)
 	return nil
-
 }
 
 // rpmPowerOffExec performs power on the device by RPM.

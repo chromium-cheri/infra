@@ -108,7 +108,6 @@ func TestReportMetrics(t *testing.T) {
 			ReportMetrics(ctx, []*swarmingv2.BotInfo{bi})
 			assert.Loosely(t, dutmonMetric.Get(ctx, "reef", "electro", "some_random_pool", "some_random_zone", "RepairFailed", false), should.Equal(1))
 		})
-
 	})
 }
 

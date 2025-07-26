@@ -21,7 +21,6 @@ import (
 // Knowing the UART allows direct communication with the Dolos, otherwise it is necessary to search for the
 // correct dolos with external serial number.
 func FindUart(ctx context.Context, run components.Runner, dolosInfo *tlw.Dolos, timeout time.Duration) (string, error) {
-
 	const dolosSubCmdFindUart = "find-uartname"
 
 	output, err := runCommand(ctx, run, dolosSubCmdFindUart, dolosInfo, timeout)

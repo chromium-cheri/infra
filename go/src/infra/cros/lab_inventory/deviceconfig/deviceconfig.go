@@ -37,7 +37,6 @@ func GetDeviceConfigIDStr(cfgid *device.ConfigId) string {
 		variantID = strings.ToLower(v.GetValue())
 	}
 	return strings.Join([]string{platformID, modelID, variantID}, ".")
-
 }
 
 type devcfgEntity struct {

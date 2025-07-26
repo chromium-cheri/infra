@@ -43,7 +43,6 @@ func TestParams(t *testing.T) {
 		ctx = WithParams(ctx, m)
 		_, ok := GetParam(ctx, "k6")
 		assert.Loosely(t, ok, should.Equal(false))
-
 	})
 	ftt.Run("Read nonexistent key (2)", t, func(t *ftt.Test) {
 		_, ok := GetParam(ctx, "k6")

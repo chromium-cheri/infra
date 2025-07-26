@@ -104,7 +104,6 @@ func startServodOnLocalContainer(ctx context.Context, req *StartServodRequest) e
 	}
 	log.Debugf(ctx, "Servod container %s started and up!", req.ContainerName)
 	return nil
-
 }
 
 func startServodOnRemoteContainer(ctx context.Context, req *StartServodRequest) error {

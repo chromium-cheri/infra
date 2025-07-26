@@ -90,7 +90,6 @@ func TestParseURI(t *testing.T) {
 			assert.That(t, uri, should.Equal(tt.expectedStr))
 		})
 	}
-
 }
 
 func TestPingSuccess(t *testing.T) {

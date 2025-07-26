@@ -49,7 +49,6 @@ func NewFWMPCleaner(ctx context.Context, ha components.HostAccess, timeout time.
 
 // IsClean checks is FWMP is clean based on the flag.
 func (c *fwmpCleaner) IsClean(ctx context.Context, ha components.HostAccess) (isClean bool, _ error) {
-
 	// Expected response is `0`, if not then they need to be removed
 	readFlag := fmt.Sprintf(fwmpClientGetActionGlob, c.clientCLI)
 	flagsRes, err := ha.Run(ctx, c.timeout, readFlag)
