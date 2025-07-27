@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b0f04d_4ebf62d7",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:13:51Z",
+      "side": 1,
+      "message": "I\u0027ll leave the flag here because we may not always want to use fastboot.",
+      "parentUuid": "74127c5c_8c597c08",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "258137f7e1afe9e2db06cf4c6561f164a830a57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6bff15c_b43b15a2",
