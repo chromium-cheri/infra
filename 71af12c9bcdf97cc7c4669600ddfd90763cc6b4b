@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6200ac6_b444a1a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156c7804_87c54d89",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a6e18ea_b07be802",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-23T21:08:08Z",
       "side": 1,
       "message": "Comment says keep \"false\", while code sets it to \"true\"\n\nNeed to fix up",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 74
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38731653_00544816",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1a6e18ea_b07be802",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b206706f_2e4b84e0",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f8879d19_f18cebe2",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d47a8a0_e19ecd95",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-23T21:08:08Z",
       "side": 1,
       "message": "```suggestion\n\treturn NewSetupUSBState(s.params)\n```\n\nSimplify to",
+      "range": {
+        "startLine": 102,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 2
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d900ffe_8b0e7a80",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8d47a8a0_e19ecd95",
       "range": {
         "startLine": 102,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb55a77_afb4b682",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_flash_state.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a0dd2845_982534ec",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 88
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7873250a_8f7a0078",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eab9eee_98dd1640",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_flash_state.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7873250a_8f7a0078",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "721809bd_b26b4488",
@@ -152,6 +296,30 @@
       "writtenOn": "2025-07-23T21:08:08Z",
       "side": 1,
       "message": "This should be a separate changelist, as the intent of this changelist seems to be  showing the states more than implementations (seeing the TODOs).\n\nPush the implementation portion into stacked changelists.\n\n---\n\nOr add each new state as the implementations are uploaded.\n\nAnd edit the `Next()` as it\u0027s uploaded to follow the correct chain of states.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 1
+      },
+      "revId": "71af12c9bcdf97cc7c4669600ddfd90763cc6b4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79422bdd_b41f3278",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_setup_state.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-27T00:38:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "721809bd_b26b4488",
       "range": {
         "startLine": 41,
         "startChar": 0,
