@@ -62,7 +62,7 @@ func TestConvertAttachedDeviceDutTopologyToHostInfoForAndroid(t *testing.T) {
 		got, err := convertDutTopologyToHostInfo(&input)
 
 		assert.Loosely(t, got, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		want := &skylab_local_state.AutotestHostInfo{
 			Attributes: map[string]string{},
@@ -140,7 +140,7 @@ func TestConvertAttachedDeviceDutTopologyToHostInfoForChromeOS(t *testing.T) {
 		got, err := convertDutTopologyToHostInfo(&input)
 
 		assert.Loosely(t, got, should.NotBeNil)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		want := &skylab_local_state.AutotestHostInfo{
 			Attributes: map[string]string{
