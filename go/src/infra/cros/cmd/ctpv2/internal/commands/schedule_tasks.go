@@ -663,6 +663,10 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 	}
 
 	if leaseID != "" {
+		userPayload := make(map[string]string)
+		id := scheduledBuild.GetId() // e.g., returns an int64
+		userPayload["bbid"] = strconv.FormatInt(id, 10)
+		dmc.Extend(ctx, leaseID, 0, userPayload)
 		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
 	}
 
@@ -761,7 +765,10 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 			}
 
 			if leaseID != "" && time.Since(lastLeaseExtensionTime) >= dm.LeaseExtensionInterval {
-				_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount)
+				userPayload := make(map[string]string)
+				id := scheduledBuild.GetId()
+				userPayload["bbid"] = strconv.FormatInt(id, 10)
+				_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount, userPayload)
 				if err != nil {
 					err = fmt.Errorf("error while extending lease %s with Device Manager: %w", leaseID, err)
 					summaries = append(summaries, fmt.Sprintf("* %s", err))

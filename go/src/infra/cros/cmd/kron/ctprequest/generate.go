@@ -241,6 +241,7 @@ func BuildCTPRequest(config *suschpb.SchedulerConfig, board, model, buildTarget,
 	if config.GetLaunchCriteria().GetLaunchProfile() == suschpb.SchedulerConfig_LaunchCriteria_NEW_BUILD_3D {
 		request.Params.DddSuite = true
 	}
+	request.Params.SkipProvisioning = config.GetSkipProvision()
 
 	return request
 }
