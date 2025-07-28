@@ -495,6 +495,11 @@ func (g *Graph) InputDeps(ctx context.Context) map[string][]string {
 	return g.globals.stepConfig.InputDeps
 }
 
+// ScandepsUnprocessableInputs returns scandeps unprocessable inputs.
+func (g *Graph) ScandepsUnprocessableInputs(ctx context.Context) []string {
+	return g.globals.stepConfig.ScandepsUnprocessableInputs
+}
+
 // StepLimits returns a map of maximum number of concurrent steps by pool name.
 func (g *Graph) StepLimits(ctx context.Context) map[string]int {
 	m := make(map[string]int)
