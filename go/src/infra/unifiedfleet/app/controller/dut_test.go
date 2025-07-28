@@ -613,7 +613,6 @@ func TestUpdateDUT(t *testing.T) {
 	ctx = external.WithTestingContext(ctx)
 	ctx = withAuthorizedAtlUser(ctx)
 	ftt.Run("UpdateDUT", t, func(t *ftt.Test) {
-
 		t.Run("UpdateDUT - With non-existent dut", func(t *ftt.Test) {
 			// Create a DUT with labstation. Also creates servo with port: 9999 and serial: serial-1
 			dut1 := mockDUT("dut-1", "machine-10", "labstation-1", "serial-1", "dut-1-power-1", ".A1", int32(9999), []string{"DUT_POOL_QUOTA"}, "")
@@ -1728,7 +1727,6 @@ func TestUpdateDUT(t *testing.T) {
 			assert.NoErr(t, err)
 			// State should be unchanged.
 			assert.Loosely(t, s.GetState(), should.Equal(dut2.GetResourceState()))
-
 		})
 
 		t.Run("UpdateDUT - Add wifi to DUT", func(t *ftt.Test) {
@@ -3213,7 +3211,6 @@ func TestUpdateDUT(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 		})
-
 	})
 }
 
@@ -3980,7 +3977,6 @@ func TestUpdateRecoveryData(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 		})
 	})
-
 }
 
 func TestCreateRecoveryConfig(t *testing.T) {

@@ -1069,6 +1069,5 @@ func TestAdaptToV1DutSpec(t *testing.T) {
 			assert.Loosely(t, d.GetCommon().GetLabels().GetBoard(), should.Equal("andreiboard-devboard"))
 			assert.Loosely(t, d.GetCommon().GetLabels().GetModel(), should.Equal("andreiboard-devboard"))
 		})
-
 	})
 }

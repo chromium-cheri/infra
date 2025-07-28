@@ -1157,7 +1157,6 @@ func TestRenameNic(t *testing.T) {
 		},
 	})
 	ftt.Run("RenameNic", t, func(t *ftt.Test) {
-
 		t.Run("Rename a Nic with new nic name", func(t *ftt.Test) {
 			_, err := registration.CreateNic(ctx, &ufspb.Nic{
 				Name:    "machine-ren-1:nic-1",

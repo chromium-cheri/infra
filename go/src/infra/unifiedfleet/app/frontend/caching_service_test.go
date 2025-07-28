@@ -185,7 +185,6 @@ func TestUpdateCachingService(t *testing.T) {
 			assert.Loosely(t, err, should.NotBeNil)
 			assert.Loosely(t, err.Error(), should.ContainSubstring(ufsAPI.InvalidHostname))
 		})
-
 	})
 }
 

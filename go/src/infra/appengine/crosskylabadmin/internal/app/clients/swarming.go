@@ -224,7 +224,6 @@ func (sc *swarmingClientImpl) ListAliveBotsInPool(ctx context.Context, pool stri
 //
 // On success, CreateTask returns the opaque task ID returned by Swarming.
 func (sc *swarmingClientImpl) CreateTask(ctx context.Context, name string, args *SwarmingCreateTaskArgs) (string, error) {
-
 	dims, err := convertToDimensions(args)
 	if err != nil {
 		logging.Errorf(ctx, "convertToDimensions failed: %s", err)

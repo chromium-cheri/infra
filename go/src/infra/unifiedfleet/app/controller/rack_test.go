@@ -926,7 +926,6 @@ func TestRenameRack(t *testing.T) {
 			assert.Loosely(t, changes[1].GetEventLabel(), should.Equal("machine_lse.rack"))
 			assert.Loosely(t, changes[1].GetOldValue(), should.Equal("rename-rack-0-old"))
 			assert.Loosely(t, changes[1].GetNewValue(), should.Equal("rename-rack-0-new"))
-
 		})
 		t.Run("RenameRack - permission denied", func(t *ftt.Test) {
 			ctx := initializeFakeAuthDB(ctx, "user:user@example.com", util.RegistrationsUpdate, util.BrowserLabAdminRealm)

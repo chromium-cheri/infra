@@ -341,7 +341,6 @@ func logDHCPs(ctx context.Context, dhcps []*ufspb.DHCPConfig) {
 		return
 	}
 	logging.Debugf(ctx, "\tNot found")
-
 }
 
 func logIPs(ctx context.Context, ips []*ufspb.IP) {

@@ -158,7 +158,6 @@ func TestValidateUpdateTestDataRequest(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, req.GetDeviceId(), should.Equal(req.GetChromeosData().GetDutState().GetId().GetValue()))
 			assert.Loosely(t, req.GetHostname(), should.Equal(req.GetChromeosData().GetDutState().GetHostname()))
-
 		})
 		t.Run("ChromeOS device - empty device Id - returns error", func(t *ftt.Test) {
 			req := &UpdateTestDataRequest{

@@ -257,7 +257,6 @@ func GetMachineLSELabels(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Dev
 			return nil, errors.Annotate(err, "failed to get attached device data").Err()
 		}
 		return getAttachedDeviceLabels(ctx, device), nil
-
 	}
 	// Ignore other LSEs (eg. labstation)
 	return nil, nil
@@ -425,5 +424,4 @@ func convertSwarmingDimensionsToDeviceLabels(dims *swarming.Dimensions) *ufspb.D
 		deviceLabels.Labels[k] = &ufspb.DeviceLabelValues{LabelValues: v}
 	}
 	return deviceLabels
-
 }

@@ -2469,7 +2469,6 @@ func GetAttachedDeviceData(ctx context.Context, lse *ufspb.MachineLSE) (*ufsAPI.
 
 // updateDevboard updates devboard machinelse in datastore.
 func updateDevboard(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_mask.FieldMask) (*ufspb.MachineLSE, error) {
-
 	f := func(ctx context.Context) error {
 		hc := getHostHistoryClient(machinelse)
 
@@ -2567,7 +2566,6 @@ func assignRealmFromMachine(machine *ufspb.Machine, lse *ufspb.MachineLSE) error
 
 // DeleteMachineLSEsWithoutRealm Removes all MachineLSEs without a realm from datastore
 func DeleteMachineLSEsWithoutRealm(ctx context.Context) (err error) {
-
 	machineLSEs, err := inventory.QueryMachineLSEByPropertyName(ctx, "realm", "", false)
 	if err != nil {
 		return status.Errorf(codes.Internal, "Error while retrieving machineLSE without realm: %s", err)

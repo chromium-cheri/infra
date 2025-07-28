@@ -75,5 +75,4 @@ func TestImportBotMaintenanceConfigs(t *testing.T) {
 			assert.Loosely(t, resp2.MaintenanceConfigName, should.Match("chrome-swarming_chrome.tests.gpu.debug_1"))
 		})
 	})
-
 }

@@ -134,7 +134,6 @@ func TestGetRackACL(t *testing.T) {
 	}
 
 	ftt.Run("When a rack is created in a certain realm", t, func(t *ftt.Test) {
-
 		t.Run("No user is rejected", func(t *ftt.Test) {
 			resp, err := getRackACL(ctx, "rack-123")
 			assert.Loosely(t, err, should.NotBeNil)

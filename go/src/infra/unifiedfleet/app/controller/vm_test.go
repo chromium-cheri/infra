@@ -758,7 +758,6 @@ func TestRealmPermissionForVM(t *testing.T) {
 		Hostname: "lse-browser-2",
 	})
 	ftt.Run("TestRealmPermissionForVM", t, func(t *ftt.Test) {
-
 		t.Run("CreateVM with permission - pass", func(t *ftt.Test) {
 			vm1 := &ufspb.VM{
 				Name:         "vm-1",
@@ -977,7 +976,6 @@ func TestRealmPermissionForVM(t *testing.T) {
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, resp.MachineLseId, should.Match("lse-browser-2"))
 		})
-
 	})
 }
 
