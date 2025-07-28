@@ -30,6 +30,10 @@ build:
 	go build -o=consoleadmin ./cmd/consoleadmin
 	go build -o=fleetconsoleserver ./cmd/fleetconsoleserver
 
+.PHONY: debug-server
+debug-server:
+	go build -gcflags="all=-N -l" -o=fleetconsoleserver ./cmd/fleetconsoleserver
+
 # Regenerate protos for Fleet Console Server
 .PHONY: gen
 gen:

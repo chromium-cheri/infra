@@ -150,6 +150,32 @@ To populate your local database with test data run:
 
 Run go test ./...
 
+## debug console server
+
+Run `make debug-server` to build an executable with dlv debug options
+
+After, start an instance of server. eg local sqldb connection pointing to ufs dev:
+
+```
+dlv exec ./fleetconsoleserver -- \
+-sqldb-connection-url="pgx://postgres@localhost:5432/postgres" \
+-sqldb-password-secret="devsecret-text://password" \
+-ufs-addr ufs.api.cr.dev:443
+```
+
+Then add any necessary break points with `b file:line` or `b file.function`. Start the server with `c`
+
+In a separate session, run your console server command.
+Go back to server instance and debug. Here are a few useful debugging commands in dlv:
+- `c`: continue until the next breakpoint
+- `n`: go to the next line
+- `step`: step into a function
+- `locals`: list all the local variables and their values
+- `args`: list all args and their values
+- `p [variable]`: list the value of variable
+
+`dlv` is a forward debugger, meaning you can't step back in time once you execute a line. However, you could install necessary extensions to add revert step or step back in time.
+
 ## Run migrations
 
 In order to run migrations you need python installed. You can either do that using your OS package manager or using the version distributed in depot_tools:
