@@ -144,6 +144,10 @@ to register handlers and step configs.
        * a list of filenames for case sensitive filesystem.
          if "a.txt" and "A.txt" are in this, and "a.txt" is
          used as input, "A.txt" will be added as input too.
+     * `scandeps_unprocessable_inputs`
+        a list of filename for scandeps unprocessable inputs.
+        When such input is detected, use `clang -M`, or
+        `clang-cl /showInlcudes`, to list up include files.
      * `bad_deps`
        * key: output target known to have bad deps
        * value: annotation (usually bug link)

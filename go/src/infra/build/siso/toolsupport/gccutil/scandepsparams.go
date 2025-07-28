@@ -6,6 +6,8 @@ package gccutil
 
 import (
 	"context"
+	"errors"
+	"fmt"
 	"path/filepath"
 	"strings"
 
@@ -37,6 +39,27 @@ type ScanDepsParams struct {
 	Defines map[string]string
 }
 
+// stepArgs in ninjabuild uses "/bin/sh -c $command" when
+// $command is not simple command line.
+// soong puts ${g.cc.relPwd} ("PWD=/proc/self/cwd")
+// at the front of command line, so parse command line
+// after dropping "PWD=/proc/self/cwd " if it exists.
+// TODO: b/432599730 - remove the workaround
+func normalizeArgs(args []string) ([]string, error) {
+	if len(args) == 3 && args[0] == "/bin/sh" && args[1] == "-c" {
+		if !strings.HasPrefix(args[2], "PWD=/proc/self/cwd ") {
+			return nil, errors.New("unsupported commandline. no PWD=/proc/self/cwd prefix")
+		}
+		// TODO: b/432374760 - need to strip ${postCmd} part?
+		cmdArgs, err := shutil.Split(strings.TrimPrefix(args[2], "PWD=/proc/self/cwd "))
+		if err != nil {
+			return nil, fmt.Errorf("failed to split %q: %v", args[2], err)
+		}
+		return cmdArgs, nil
+	}
+	return args, nil
+}
+
 // ExtractScanDepsParams parses args and returns ScanDepsParams for scandeps.
 // It only parses major command line flags used in chromium.
 // full set of command line flags for include dirs can be found in
@@ -45,25 +68,10 @@ func ExtractScanDepsParams(ctx context.Context, args, env []string) ScanDepsPara
 	res := ScanDepsParams{
 		Defines: make(map[string]string),
 	}
-	if len(args) == 3 && args[0] == "/bin/sh" && args[1] == "-c" {
-		// stepArgs in ninjabuild uses "/bin/sh -c $command" when
-		// $command is not simple command line.
-
-		// soong puts ${g.cc.relPwd} ("PWD=/proc/self/cwd")
-		// at the front of command line, so parse command line
-		// after dropping "PWD=/proc/self/cwd " if it exists.
-		// TODO: b/432599730 - remove the workaround
-		if !strings.HasPrefix(args[2], "PWD=/proc/self/cwd ") {
-			clog.Warningf(ctx, "unsupported commandline %q", args)
-			return res
-		}
-		// TODO: b/432374760 - need to strip ${postCmd} part?
-		cmdArgs, err := shutil.Split(strings.TrimPrefix(args[2], "PWD=/proc/self/cwd "))
-		if err != nil {
-			clog.Warningf(ctx, "failed to split %q: %v", args[2], err)
-			return res
-		}
-		args = cmdArgs
+	args, err := normalizeArgs(args)
+	if err != nil {
+		clog.Warningf(ctx, "failed to normalize args: %v", err)
+		return res
 	}
 	for i := 0; i < len(args); i++ {
 		arg := args[i]
