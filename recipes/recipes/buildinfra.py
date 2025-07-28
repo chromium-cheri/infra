@@ -12,9 +12,10 @@ https://chromium.googlesource.com/chromium/tools/build.
 import re
 import textwrap
 
-from recipe_engine.post_process import (StatusSuccess, StatusFailure,
-                                        StepCommandContains, StepCommandRE,
-                                        SummaryMarkdownRE, DropExpectation)
+from recipe_engine.post_process import (DoesNotRun, MustRun, StatusSuccess,
+                                        StatusFailure, StepCommandContains,
+                                        StepCommandRE, SummaryMarkdownRE,
+                                        DropExpectation)
 
 DEPS = [
     'depot_tools/bot_update',
@@ -24,6 +25,7 @@ DEPS = [
     'recipe_engine/context',
     'recipe_engine/file',
     'recipe_engine/golang',
+    'recipe_engine/raw_io',
     'recipe_engine/path',
     'recipe_engine/platform',
     'recipe_engine/resultdb',
@@ -90,17 +92,26 @@ def RunSteps(api):
               cwd=source_dir / module_dir,
               # We do not use cgo in the build repo.
               env={'CGO_ENABLED': '0'}):
-        api.step('go build', ['go', 'build', './...'])
-        api.step(
-            'go test',
-            api.resultdb.wrap(
-                [
-                    adapter, 'go', '--', 'go', 'test', '-shuffle=on',
-                    '-fullpath', '-json', './...'
-                ],
-                module_name='build > //%s:go_tests' % dirname,
-                module_scheme='go',
-            ))
+        # Run go list first to find packages.
+        list_output = api.step(
+            'go list', ['go', 'list', '-json', './...'],
+            stdout=api.raw_io.output_text())
+        # Only proceed if packages are found on this platform.
+        # This module might only build on other platform(s).
+        if list_output.stdout.strip():
+          api.step('go build', ['go', 'build', './...'])
+          api.step(
+              'go test',
+              api.resultdb.wrap(
+                  [
+                      adapter, 'go', '--', 'go', 'test', '-shuffle=on',
+                      '-fullpath', '-json', './...'
+                  ],
+                  module_name='build > //%s:go_tests' % dirname,
+                  module_scheme='go',
+              ))
+        else:
+          api.step.empty('skipping as no packages found on this platform')
 
 
 def GenTests(api):
@@ -136,6 +147,14 @@ def GenTests(api):
       api.post_process(
           StepCommandContains, 'go module foo.ensure_installed',
           ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.23.4']),
+      api.override_step_data(
+          'go module foo.go list',
+          stdout=api.raw_io.output_text("""{
+                                        "Name": "main",
+                                        }
+                                        {
+                                        "Name": "subpkg",
+                                        }""")),
       api.post_process(StepCommandContains, 'go module foo.go test', [
           'rdb', 'stream', '-module-name', 'build > //foo:go_tests',
           '-module-scheme', 'go', '--',
@@ -154,6 +173,14 @@ def GenTests(api):
       api.post_process(
           StepCommandContains, 'go module bar.ensure_installed',
           ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.24']),
+      api.override_step_data(
+          'go module bar.go list',
+          stdout=api.raw_io.output_text("""{
+                                        "Name": "main",
+                                        }
+                                        {
+                                        "Name": "subpkg",
+                                        }""")),
       api.post_process(StepCommandContains, 'go module bar.go test', [
           'rdb', 'stream', '-module-name', 'build > //bar:go_tests',
           '-module-scheme', 'go', '--',
@@ -163,6 +190,40 @@ def GenTests(api):
           '-fullpath', '-json', './...'
       ]),
       api.post_process(CheckGoDir, 'bar'),
+      api.post_process(StatusSuccess),
+      api.post_process(DropExpectation),
+  )
+
+  yield api.test(
+      'skip_other_platform',
+      api.buildbucket.try_build(
+          project='infra',
+          builder='generic tester',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('linux', 64),
+      api.step_data('find go.mod files',
+                    api.file.glob_paths(['other_platform/go.mod'])),
+      api.post_process(
+          StepCommandContains,
+          'install infra/tools/result_adapter.ensure_installed',
+          ['-ensure-file', 'infra/tools/result_adapter/${platform} prod']),
+      api.step_data(
+          'go module other_platform.read go.mod',
+          api.file.read_text(
+              textwrap.dedent('''
+              module go.chromium.org/build/other_platform
+              go 1.24.1'''))),
+      api.post_process(
+          StepCommandContains, 'go module other_platform.ensure_installed',
+          ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.24.1']),
+      api.override_step_data(
+          'go module other_platform.go list',
+          stdout=api.raw_io.output_text('')),
+      api.post_process(DoesNotRun, 'go module other_platform.go build',
+                       'go module other_platform.go test'),
+      api.post_process(MustRun,
+                       ('go module other_platform.'
+                        'skipping as no packages found on this platform')),
       api.post_process(StatusSuccess),
       api.post_process(DropExpectation),
   )
