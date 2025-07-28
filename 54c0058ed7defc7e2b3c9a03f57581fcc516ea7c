@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99002ef8_167f000d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T04:58:54Z",
+      "side": 1,
+      "message": "for `system/core/include/utils/Errors.h` and `Errors.h` is symlink to `../../binder/include/utils/Errors.h`.\nIt should not be symlink from dirname of `system/core/include/utils/Errors.h`, but its realpath.",
+      "parentUuid": "fb102455_7fc1dc6e",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "862d44b6_171755fd",

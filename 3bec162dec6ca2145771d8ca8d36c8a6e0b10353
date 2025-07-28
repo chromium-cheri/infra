@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e9b8d3_1b08c037",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T04:58:54Z",
+      "side": 1,
+      "message": "it is checked by the following m.m[dirname]",
+      "parentUuid": "317a25c0_4c6512cd",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 9
+      },
+      "revId": "3bec162dec6ca2145771d8ca8d36c8a6e0b10353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4316a68_008ea96f",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-28T04:56:00Z",
       "side": 1,
       "message": "Sort these by name?",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 72
+      },
+      "revId": "3bec162dec6ca2145771d8ca8d36c8a6e0b10353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13baaa0b_fb05eb6e",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T04:58:54Z",
+      "side": 1,
+      "message": "better to be consistent with other parts handling cur.dir ?\nwe usually handles Files -\u003e Symlinks -\u003e Directories in this file.",
+      "parentUuid": "e4316a68_008ea96f",
       "range": {
         "startLine": 419,
         "startChar": 0,
