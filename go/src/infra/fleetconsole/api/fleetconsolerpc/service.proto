@@ -512,7 +512,13 @@ message GetRepairMetricsDimensionsResponse {
 }
 
 message ScheduleBuildRequest {
+  string unit_id = 1;
+  string builder = 2;
+  string bucket = 3;
+  string project = 4;
 }
 
 message ScheduleBuildResponse {
+  int64 build_id = 1;
+  string build_url = 2;
 }
