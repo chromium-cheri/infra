@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997a37e5_d0f26cc0",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T06:27:49Z",
+      "side": 1,
+      "message": "Should this be a hard failure? If it can\u0027t read the file, clang command also would fail?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "d2cabea82258bd36aaadda7001c39bb494193580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
