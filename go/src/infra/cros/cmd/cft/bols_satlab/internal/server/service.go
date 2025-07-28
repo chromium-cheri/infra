@@ -681,8 +681,40 @@ func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (
 	return rpsn, nil
 }
 
-func (s *service) GetServoTopology(context.Context, *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetServoTopology not implemented")
+func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
+	s.logger.Println("received get servo topology request")
+	if req.GetStationId() == nil {
+		return nil, errors.New("get servo topology: station id cannot be empty")
+	}
+	containerName := req.GetStationId().GetContainerName()
+	if containerName == "" {
+		return nil, errors.New("get servo topology: container name cannot be empty")
+	}
+	servoSerial := req.GetStationId().GetServoSerial()
+	if servoSerial == "" {
+		return nil, errors.New("get servo topology: servo serial cannot be empty")
+	}
+	allDevicePathSlice, err := s.allSerialFilePaths(ctx, containerName, servoSerial)
+	if err != nil {
+		return nil, fmt.Errorf("get servo topology: %w", err)
+	}
+	var root *bols.ServoTopologyItem
+	var children []*bols.ServoTopologyItem
+	for _, device := range allDevicePathSlice {
+		s.logger.Println("GetServoTopology this device ", device)
+		item := s.readDeviceInfo(ctx, containerName, filepath.Dir(device))
+		if item.GetSerial() == servoSerial {
+			root = item
+		} else {
+			children = append(children, item)
+		}
+	}
+	s.logger.Println("Served GetServoTopology Request Successfully")
+
+	return &bols.GetServoTopologyResponse{
+		Root:     root,
+		Children: children,
+	}, nil
 }
 
 func (s *service) UpdateServoFirmware(context.Context, *bols.UpdateServoFirmwareRequest) (*bols.UpdateServoFirmwareResponse, error) {
