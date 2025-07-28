@@ -34,6 +34,24 @@
       "parentUuid": "b325f17e_23386bb4",
       "revId": "2e58de020c2e9e3e1b312cc3282f555a371e9d56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15876f0_97742a14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-28T23:50:10Z",
+      "side": 1,
+      "message": "And by done I mean I added back the `debug-server` target.",
+      "parentUuid": "5fb97e73_528d2021",
+      "revId": "2e58de020c2e9e3e1b312cc3282f555a371e9d56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
