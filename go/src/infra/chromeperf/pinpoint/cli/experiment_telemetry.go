@@ -286,7 +286,6 @@ func runBatchJob(e *experimentTelemetryRun,
 	batch_id string,
 	batch_experiments []telemetryBatchExperiment,
 	experiment *proto.Experiment) ([]*proto.Job, error) {
-
 	outpath := path.Join(e.baseCommandRun.workDir, batch_id+".txt")
 	outfile, err := os.Create(outpath)
 	if err != nil {

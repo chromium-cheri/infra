@@ -56,7 +56,6 @@ func TestLoadPresets(t *testing.T) {
 				assert.Loosely(t, b.TelemetryExperiment.ExtraArgs, should.NotMatch(c.TelemetryExperiment.ExtraArgs))
 				assert.Loosely(t, b.TelemetryExperiment.Benchmark, should.Equal(c.TelemetryExperiment.Benchmark))
 			})
-
 		})
 	})
 
@@ -96,5 +95,4 @@ func TestLoadPresets(t *testing.T) {
 		_, err := pm.getPreset(context.Background())
 		assert.Loosely(t, err, should.NotBeNil)
 	})
-
 }
