@@ -16,6 +16,24 @@
       "message": "Hi Tiffany, per Varun, Scheduke only interacts w/ buildbucket and no Swarming, and buildbucket doesn\u0027t include the Build object in the initial ScheduleBuild response, so is it ok for the fleet-console to just show bbid? or fleet console can make another query (or via buildbucket pub/sub) to get the Swarming task id?",
       "revId": "8ea1a3cc364c7e531eff2c808fe7880b50312c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba822c5b_1574fd37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-07-28T22:26:08Z",
+      "side": 1,
+      "message": "I think this is fine for now - The Fleet Console at this time links to the Milo UI for tasks in https://ci.chromium.org/ui/fleet/labs/p/chromeos/devices/chrome-chromeos8-row30-rack3-host31?tab\u003dtasks - and these URLs should be able to be generated based on Buildbucket ID. \n\nI think there might be some odd edge cases surrounding certain kinds of tasks that might need to link directly to Swarming - We can revisit how to handle cases like that if we end up getting there - but for now, no need to compliclate Scheduke to handle this.",
+      "parentUuid": "059c5716_58d669ab",
+      "revId": "8ea1a3cc364c7e531eff2c808fe7880b50312c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
