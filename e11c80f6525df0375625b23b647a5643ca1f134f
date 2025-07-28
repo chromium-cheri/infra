@@ -16,6 +16,24 @@
       "message": "Hi @vadimsh@chromium.org, seems like you\u0027re one of the OWNERS for the rename destination buildinfra.py (not the rename source build_repo_trybot.py for some reason) according to Gerrit.\n\nI expect the OWNERS change as part of this CL should fix the need for your (or another person\u0027s) stamp in future.\n\nWould you be able to help +1 this? Thanks!",
       "revId": "e11c80f6525df0375625b23b647a5643ca1f134f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f6b445c_91599964",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-28T02:01:37Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "21a3173f_b0fa8a9d",
+      "revId": "e11c80f6525df0375625b23b647a5643ca1f134f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
