@@ -117,6 +117,30 @@
       },
       "revId": "3bec162dec6ca2145771d8ca8d36c8a6e0b10353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d63c274c_0d03dd52",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T06:13:38Z",
+      "side": 1,
+      "message": "it will be sorted when build.\nsort multiple times is not good idea.",
+      "parentUuid": "0b296436_ac641292",
+      "range": {
+        "startLine": 419,
+        "startChar": 0,
+        "endLine": 421,
+        "endChar": 72
+      },
+      "revId": "3bec162dec6ca2145771d8ca8d36c8a6e0b10353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
