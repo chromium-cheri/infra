@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2c8313_c1553dc3",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T07:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a7989f_0143bb6d",
+      "revId": "2e770ab8dd09ae7e80bb41161b443e7a6dbb101f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65843f0c_3cf6d632",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T07:37:19Z",
       "side": 1,
       "message": "Better to add explanation for `fsys` arg?",
+      "revId": "2e770ab8dd09ae7e80bb41161b443e7a6dbb101f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d470421_10c27be1",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T07:40:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65843f0c_3cf6d632",
       "revId": "2e770ab8dd09ae7e80bb41161b443e7a6dbb101f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
