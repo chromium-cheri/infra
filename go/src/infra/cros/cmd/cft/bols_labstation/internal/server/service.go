@@ -642,7 +642,7 @@ func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*b
 	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
 }
 
-// FindDolosUART finds the UART of the Dolos.
+// logAndReturnErr logs the error and returns it.
 func (s *service) logAndReturnErr(err error) error {
 	if s.logger == nil {
 		return err
