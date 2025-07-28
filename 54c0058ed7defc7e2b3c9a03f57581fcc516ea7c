@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85c7314f_a9f11af5",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T03:42:54Z",
+      "side": 1,
+      "message": "Why doesn\u0027t the order of the entries matter?\n\nShould it fail if `system/core/include/utils/RWLock.h` already exists before setting `system/core/include/utils` symlink as `system/core/include/utils` dir already exists?",
+      "parentUuid": "ac13c192_0e43c0e6",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 0
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f541af76_a161e043",
         "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
         "patchSetId": 1
