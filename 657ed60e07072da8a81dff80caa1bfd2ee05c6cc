@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07e0670e_3042e50b",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-07-28T22:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee5043d7_78385cb4",
+      "revId": "657ed60e07072da8a81dff80caa1bfd2ee05c6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d612a13_15913237",
