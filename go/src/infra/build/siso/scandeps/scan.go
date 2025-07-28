@@ -75,7 +75,10 @@ type scanResult struct {
 	done     bool
 	includes []string
 	defines  map[string][]string
-	err      error
+
+	symlinkTargets []string
+
+	err error
 }
 
 func (fsys *filesystem) scanner(ctx context.Context, execRoot string, inputDeps map[string][]string, precomputedTrees []string) *scanner {
