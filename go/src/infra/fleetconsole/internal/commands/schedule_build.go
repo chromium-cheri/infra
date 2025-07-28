@@ -21,17 +21,25 @@ import (
 // ScheduleBuildCommand tries to ping the database.
 var ScheduleBuildCommand *subcommands.Command = &subcommands.Command{
 	UsageLine: "schedule-build [options...]",
-	ShortDesc: "schedule a build",
-	LongDesc:  "a build, schedule it",
+	ShortDesc: "schedule a build using Buildbucket",
+	LongDesc:  "schedule a build using Buildbucket",
 	CommandRun: func() subcommands.CommandRun {
 		c := &scheduleBuildCommand{}
 		c.Init()
+		c.Flags.StringVar(&c.unitID, "unit-id", "", "Unit ID to schedule the build against.")
+		c.Flags.StringVar(&c.builder, "builder", "labpack_builder", "Builder name.")
+		c.Flags.StringVar(&c.bucket, "bucket", "labpack_runner", "Bucket name.")
+		c.Flags.StringVar(&c.project, "project", "chromeos", "Project name.")
 		return c
 	},
 }
 
 type scheduleBuildCommand struct {
 	site.Subcommand
+	unitID  string
+	builder string
+	bucket  string
+	project string
 }
 
 // Run is the main entrypoint to pinging the DB.
@@ -42,6 +50,9 @@ func (c *scheduleBuildCommand) Run(a subcommands.Application, args []string, env
 }
 
 func (c *scheduleBuildCommand) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
+	if c.unitID == "" {
+		return errors.Reason("schedule build - unit-id is required").Err()
+	}
 	host, err := c.CommonFlags.Host()
 	if err != nil {
 		return errors.Fmt("schedule build - getting host: %w", err)
@@ -50,7 +61,15 @@ func (c *scheduleBuildCommand) innerRun(ctx context.Context, a subcommands.Appli
 	if err != nil {
 		return errors.Fmt("schedule build - creating console client: %w", err)
 	}
-	resp, err := client.ScheduleBuild(ctx, &fleetconsolerpc.ScheduleBuildRequest{})
+
+	req := &fleetconsolerpc.ScheduleBuildRequest{
+		UnitId:  c.unitID,
+		Builder: c.builder,
+		Bucket:  c.bucket,
+		Project: c.project,
+	}
+
+	resp, err := client.ScheduleBuild(ctx, req)
 	if err != nil {
 		return errors.Fmt("schedule build - calling ScheduleBuild: %w", err)
 	}
