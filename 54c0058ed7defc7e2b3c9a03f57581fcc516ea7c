@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb102455_7fc1dc6e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-28T04:56:00Z",
+      "side": 1,
+      "message": "Sorry, I meant \"from `system/core/libutils/include/utils`,\" part in description sounds correct. And not sure why you wrote \"not\nfrom `system/core/include/utils`.\" part?\n\nSo I\u0027m not sure what behavior in this example is fixed by this CL.",
+      "parentUuid": "cf5d403b_eab0e1e1",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "862d44b6_171755fd",
         "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
         "patchSetId": 1
