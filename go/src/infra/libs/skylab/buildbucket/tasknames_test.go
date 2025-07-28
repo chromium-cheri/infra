@@ -48,6 +48,8 @@ var TaskNameToBuilderPerVersionCases = []struct {
 	{"deploy-latest", Deploy, CIPDLatest},
 	{"mh_deploy", MHDeploy, CIPDProd},
 	{"mh_deploy-latest", MHDeploy, CIPDLatest},
+	{"al_labqual", ALLabqual, CIPDProd},
+	{"al_labqual-latest", ALLabqual, CIPDLatest},
 	{"custom", Custom, CIPDProd},
 	{"custom-latest", Custom, CIPDLatest},
 	{"custom", InvalidTaskName, CIPDProd},
@@ -83,6 +85,7 @@ func TestNormalizeTaskName(t *testing.T) {
 		{"deploy", []string{"deploy"}, Deploy, false},
 		{"deploy MH", []string{"mh-deploy", "mh_deploy", "mhdeploy"}, MHDeploy, false},
 		{"dry-run", []string{"dry_run", "dry-run"}, DryRun, false},
+		{"al labqual", []string{"al-labqual", "al_labqual", "al labqual"}, ALLabqual, false},
 		{"custom", []string{"custom"}, Custom, false},
 		{"bad", []string{""}, InvalidTaskName, true},
 	}
