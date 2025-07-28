@@ -22,6 +22,30 @@
       },
       "revId": "0e111ec93d12c777d0df8fca481718cb4b9ba24b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9df3c580_b0087b58",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T05:01:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c53365b_e49e984c",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "0e111ec93d12c777d0df8fca481718cb4b9ba24b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
