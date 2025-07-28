@@ -31,8 +31,6 @@ const (
 	builderBucket         = "labpack_runner"
 	builderName           = "repair" // TODO: b/432058230 This will be overridden to "verify" if onlyVerify is true (not supported yet)
 	fleetConsoleClientTag = "client:fleet-console"
-
-	schedukeEnabled = false
 )
 
 func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, req *fleetconsolerpc.ScheduleAutorepairRequest) (_ *fleetconsolerpc.ScheduleAutorepairResponse, err error) {
@@ -116,21 +114,21 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 				return
 			}
 
-			if schedukeEnabled {
-				pool := pools[0]
-				schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
-				if err != nil {
-					scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-						UnitName: unitName,
-						Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-							ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
-						},
-					}
-					results[i] = scheduleResult
-					return
+			pool := pools[0]
+			schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
+			if err != nil {
+				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
+					UnitName: unitName,
+					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+						ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
+					},
 				}
-				localAdminClient.SchedukeClient = schedukeAPI
+				results[i] = scheduleResult
+				return
 			}
+
+			localAdminClient.SchedukeClient = schedukeAPI
+
 			repairTaskRequest := &admintask.RepairTaskRequest{
 				Task:       task,
 				UnitName:   unitName,
