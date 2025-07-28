@@ -61,8 +61,12 @@ def RunSteps(api):
   if not go_mod_files:
     raise api.step.StepFailure('No go.mod files found in the repository.')
 
+  # TODO(b/434584529): Don't rely on hardcoded tag?
+  version = 'prod'
+  if not api.platform.is_linux:
+    version = 'git_revision:5fb3ca203842fd691cab615453f8e5a14302a1d8'
   adapter = api.cipd.ensure_tool('infra/tools/result_adapter/${platform}',
-                                 'prod')
+                                 version)
 
   for mod_file in go_mod_files:
     module_dir = api.path.dirname(mod_file)
@@ -113,11 +117,16 @@ def GenTests(api):
           project='infra',
           builder='generic tester',
           git_repo='https://chromium.googlesource.com/build'),
+      api.platform('linux', 64),
       api.step_data('find go.mod files',
                     api.file.glob_paths([
                         'foo/go.mod',
                         'bar/go.mod',
                     ])),
+      api.post_process(
+          StepCommandContains,
+          'install infra/tools/result_adapter.ensure_installed',
+          ['-ensure-file', 'infra/tools/result_adapter/${platform} prod']),
       api.step_data(
           'go module foo.read go.mod',
           api.file.read_text(
@@ -156,6 +165,60 @@ def GenTests(api):
       api.post_process(CheckGoDir, 'bar'),
       api.post_process(StatusSuccess),
       api.post_process(DropExpectation),
+  )
+
+  # TODO(b/434584529): Should be unnecessary if result_adapter version can be
+  # platform-independent.
+  yield api.test(
+      'version_win',
+      api.buildbucket.try_build(
+          project='infra',
+          builder='generic tester',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('win', 64),
+      api.step_data('find go.mod files',
+                    api.file.glob_paths([
+                        'foo/go.mod',
+                        'bar/go.mod',
+                    ])),
+      api.post_process(
+          StepCommandContains,
+          'install infra/tools/result_adapter.ensure_installed', [
+              '-ensure-file',
+              ('infra/tools/result_adapter/${platform} '
+               'git_revision:5fb3ca203842fd691cab615453f8e5a14302a1d8')
+          ]),
+      # Don't care about the other asserts, just the version.
+      api.post_process(StatusFailure),
+      api.post_process(DropExpectation),
+      api.expect_status('FAILURE'),
+  )
+
+  # TODO(b/434584529): Should be unnecessary if result_adapter version can be
+  # platform-independent.
+  yield api.test(
+      'version_mac',
+      api.buildbucket.try_build(
+          project='infra',
+          builder='generic tester',
+          git_repo='https://chromium.googlesource.com/build'),
+      api.platform('mac', 64),
+      api.step_data('find go.mod files',
+                    api.file.glob_paths([
+                        'foo/go.mod',
+                        'bar/go.mod',
+                    ])),
+      api.post_process(
+          StepCommandContains,
+          'install infra/tools/result_adapter.ensure_installed', [
+              '-ensure-file',
+              ('infra/tools/result_adapter/${platform} '
+               'git_revision:5fb3ca203842fd691cab615453f8e5a14302a1d8')
+          ]),
+      # Don't care about the other asserts, just the version.
+      api.post_process(StatusFailure),
+      api.post_process(DropExpectation),
+      api.expect_status('FAILURE'),
   )
 
   yield api.test(
