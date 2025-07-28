@@ -50,6 +50,8 @@ peripherals: {
   servo: true
   servo_component: "ccd_cr50"
   servo_component: "servo_v4"
+  connected_port: "C0"
+  connected_port: "C1"
   servo_state: 3
   servo_topology: {
 	main: {
@@ -239,6 +241,8 @@ var fullLabels = []string{
 	"chaos_nightly",
 	"chromesign",
 	"conductive:True",
+	"connected_port:C0",
+	"connected_port:C1",
 	"cr50-ro-keyid:prod",
 	"cr50-ro-version:1.2.3",
 	"cr50-rw-keyid:0xde88588d",
