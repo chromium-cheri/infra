@@ -93,6 +93,30 @@
       },
       "revId": "d2cabea82258bd36aaadda7001c39bb494193580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f902a8e2_8c92b5d1",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T06:51:31Z",
+      "side": 1,
+      "message": "I was suggesting to a loop with `for {}`. But it doesn\u0027t seem to improve the safety or readability.",
+      "parentUuid": "038834f9_c4fa0332",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "d2cabea82258bd36aaadda7001c39bb494193580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
