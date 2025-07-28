@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a7989f_0143bb6d",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-28T07:37:19Z",
+      "side": 1,
+      "message": "Add explanation for fsys arg?",
+      "revId": "2e770ab8dd09ae7e80bb41161b443e7a6dbb101f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65843f0c_3cf6d632",
+        "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-28T07:37:19Z",
+      "side": 1,
+      "message": "Better to add explanation for `fsys` arg?",
+      "revId": "2e770ab8dd09ae7e80bb41161b443e7a6dbb101f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
