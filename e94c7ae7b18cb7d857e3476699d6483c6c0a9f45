@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201ad419_fef20300",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T03:35:30Z",
+      "side": 1,
+      "message": "\"infra/recipes/recipes/luci_go.py\" is a recipe, while \"infra/infra/config/subprojects/infra.star\" is a builder config file. \n\nI guess we can reuse `build.presubmit()` for the new repo. (need to check the recipe, though.)\n\nYou can find `build.presubmit()` here:\n\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/infra/config/lib/build.star;l\u003d36;drc\u003d7550591caa6396dba6dc9985020da2e96cfb03b6",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "e94c7ae7b18cb7d857e3476699d6483c6c0a9f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
