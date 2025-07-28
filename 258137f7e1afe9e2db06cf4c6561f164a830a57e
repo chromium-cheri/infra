@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d340613b_ab6a5a30",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1351160
+      },
+      "writtenOn": "2025-07-28T22:35:14Z",
+      "side": 1,
+      "message": "Do something similar to: https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/cros/cmd/provision/foil-provision/state-machine/install_state.go;l\u003d49?q\u003dCrossOverParameters\u0026ss\u003dchromium%2Finfra%2Finfra_superproject\n\nWhere from the request fastboot is toggled on/off\n\nThis will require additional proto changes, @juahurta@google.com if you can give some pointer on that end it would help Terence out greatly",
+      "parentUuid": "2fac5900_845d09bd",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "258137f7e1afe9e2db06cf4c6561f164a830a57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6bff15c_b43b15a2",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_flash_state.go",
         "patchSetId": 4
