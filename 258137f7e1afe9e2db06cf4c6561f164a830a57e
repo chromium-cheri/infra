@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fac5900_845d09bd",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-28T20:17:34Z",
+      "side": 1,
+      "message": "This is defaulting the logic to always use fastboot logic. This should be guarded to only work on fastboot supported models and behind a feature flag like Jae had suggested.",
+      "parentUuid": "09b0f04d_4ebf62d7",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "258137f7e1afe9e2db06cf4c6561f164a830a57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6bff15c_b43b15a2",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_flash_state.go",
         "patchSetId": 4
