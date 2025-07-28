@@ -314,7 +314,6 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 	})
 
 	for _, req := range requests {
-
 		// Collect the deploy actions required for the request. This is done before DUT is changed on UFS.
 		needToDeploy, deployBuilderHive, err := c.needToDeploy(ctx, ic, req)
 		if err != nil {
@@ -515,7 +514,6 @@ func (c updateDUT) validateArgs() error {
 		if c.logicalZone != "" && !ufsUtil.IsLogicalZone(c.logicalZone) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid logical zone, please check help info for '-logicalzone'.", c.logicalZone)
 		}
-
 	}
 	if c.newSpecsFile != "" {
 		// Helper function to return the formatted error.

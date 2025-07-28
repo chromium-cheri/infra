@@ -256,7 +256,6 @@ func (c *manageWifiCmd) cleanAndValidateFlags() error {
 				}
 			}
 			return nil
-
 		} else {
 			c.isJsonUpdate = true
 			if len(c.dutName) == 0 {

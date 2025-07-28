@@ -138,7 +138,6 @@ func TestChameleonCleanAndValidateFlags(t *testing.T) {
 			t.Errorf("cleanAndValidateFlags = %v; want nil", err)
 		}
 	}
-
 }
 
 func TestAddCham(t *testing.T) {

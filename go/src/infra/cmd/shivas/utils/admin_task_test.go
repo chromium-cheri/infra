@@ -70,6 +70,5 @@ func TestPrepareAdminParams(t *testing.T) {
 				t.Errorf("unexpected service %s (expected %s)", adminParams.AdminService, tc.expectedAdminService)
 			}
 		})
-
 	}
 }

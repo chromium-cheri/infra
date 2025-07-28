@@ -9,7 +9,6 @@ import (
 )
 
 func Test_AudioLatencyToolkit(t *testing.T) {
-
 	t.Parallel()
 
 	t.Run("cleanAndValidateFlags", func(t *testing.T) {
@@ -114,5 +113,4 @@ func Test_AudioLatencyToolkit(t *testing.T) {
 			}
 		})
 	})
-
 }

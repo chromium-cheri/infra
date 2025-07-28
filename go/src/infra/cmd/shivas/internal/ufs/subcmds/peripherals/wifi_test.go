@@ -67,7 +67,6 @@ func TestWifiCleanAndValidateFlags(t *testing.T) {
 	if n := len(c.routers); n != wantRouters {
 		t.Errorf("len(c.routers) = %d; want %d", n, wantRouters)
 	}
-
 }
 
 func TestAddWifiRouters(t *testing.T) {
@@ -208,5 +207,4 @@ func TestReplaceWifiRouters(t *testing.T) {
 	if out, _ := cmd.replaceWifiRouters(current, cmd.dutName); len(out.GetWifiRouters()) != want {
 		t.Errorf("replaceWifiRouters(%v) = %v, want %d replacing failure", current, out, want)
 	}
-
 }

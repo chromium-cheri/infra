@@ -66,7 +66,6 @@ func TestHmrCleanAndValidateFlags(t *testing.T) {
 			}
 		}
 	}
-
 }
 
 func TestAddHmr(t *testing.T) {
