@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b97604f_23456ec5",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T06:44:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997a37e5_d0f26cc0",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "d2cabea82258bd36aaadda7001c39bb494193580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1637cda_566862d7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-28T06:35:34Z",
       "side": 1,
       "message": "What is the recommended way to modify a slice during a loop? Is doing that in `for i :\u003d 0; i \u003c len(args); i++ ` still ok?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "d2cabea82258bd36aaadda7001c39bb494193580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038834f9_c4fa0332",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T06:44:58Z",
+      "side": 1,
+      "message": "yeah https://go.dev/play/p/rzNOdA3VYtj",
+      "parentUuid": "f1637cda_566862d7",
       "range": {
         "startLine": 132,
         "startChar": 0,
