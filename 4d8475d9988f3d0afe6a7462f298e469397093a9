@@ -16,6 +16,24 @@
       "message": "Maybe split into two CL. One for proto update, the other for exposing logic.",
       "revId": "4d8475d9988f3d0afe6a7462f298e469397093a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d5ab54b_8135a541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-07-28T23:20:49Z",
+      "side": 1,
+      "message": "I did consider that, but the other examples I have seen are making all the changes in the same CL. Not sure if there is some sequence in which the changes have to happen? So following the same process of a single CL.",
+      "parentUuid": "c8b442d2_a700250a",
+      "revId": "4d8475d9988f3d0afe6a7462f298e469397093a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
