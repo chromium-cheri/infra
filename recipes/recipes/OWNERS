@@ -2,7 +2,7 @@ per-file android_docker_image_builder.py=bpastene@chromium.org
 
 per-file build_*.py=vadimsh@chromium.org
 
-per-file build_repo_*.py=file://go/src/infra/build/OWNERS
+per-file buildinfra.py=file://go/src/infra/build/OWNERS
 
 per-file cros_flash*=bpastene@chromium.org
 
