@@ -18,7 +18,7 @@ func TestCheckLeaseAlreadyExpired(t *testing.T) {
 	ctx := context.Background()
 	lg := logger.NewLogger()
 
-	extenderOverrider := func(context.Context, string, time.Duration) (time.Time, error) {
+	extenderOverrider := func(context.Context, string, time.Duration, map[string]string) (time.Time, error) {
 		return time.Now().UTC(), nil
 	}
 
