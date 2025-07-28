@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd554878_64c1ea74",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:28:05Z",
+      "side": 1,
+      "message": "hashfs doesn\u0027t follow symlink by default, so this error returned when trying to read dir/file on symlink",
+      "parentUuid": "a2ea58b1_bc90375f",
+      "range": {
+        "startLine": 469,
+        "startChar": 21,
+        "endLine": 469,
+        "endChar": 36
+      },
+      "revId": "34eb21bb2b81cc7dbdd1fd4a0baa1ee36391efed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "407664f9_e7c15932",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-24T07:03:02Z",
       "side": 1,
       "message": "Add explanation comment about returned values?",
+      "revId": "34eb21bb2b81cc7dbdd1fd4a0baa1ee36391efed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625fb9fb_5c789663",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2052,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:28:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "407664f9_e7c15932",
       "revId": "34eb21bb2b81cc7dbdd1fd4a0baa1ee36391efed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
