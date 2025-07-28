@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "059c5716_58d669ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2025-07-28T22:05:11Z",
+      "side": 1,
+      "message": "Hi Tiffany, per Varun, Scheduke only interacts w/ buildbucket and no Swarming, and buildbucket doesn\u0027t include the Build object in the initial ScheduleBuild response, so is it ok for the fleet-console to just show bbid? or fleet console can make another query (or via buildbucket pub/sub) to get the Swarming task id?",
+      "revId": "8ea1a3cc364c7e531eff2c808fe7880b50312c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
