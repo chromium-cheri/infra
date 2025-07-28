@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af0c10e0_cb8cfc9f",
+        "filename": "recipes/recipes/buildinfra.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T07:28:36Z",
+      "side": 1,
+      "message": "`StepCommandContains` should pass without `git_revision:5fb3ca203842fd691cab615453f8e5a14302a1d8`?\n\nThere is also a `StepCommandRE`.\nhttps://source.chromium.org/chromium/infra/infra_superproject/+/main:recipes-py/recipe_engine/post_process.py;l\u003d298;drc\u003da73575ca63ce3b89fbad6a288e44ffe5d64781b6",
+      "parentUuid": "b1c6d4dd_1847087a",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 71
+      },
+      "revId": "9f0aaf204a47aa96f2f8a7ed557d7d610e65d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7276050f_f31bf4bb",
         "filename": "recipes/recipes/buildinfra.py",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Mocks for go.mod aren\u0027t added.",
       "parentUuid": "7276050f_f31bf4bb",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "9f0aaf204a47aa96f2f8a7ed557d7d610e65d0f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdc26a4_05c445e1",
+        "filename": "recipes/recipes/buildinfra.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T07:28:36Z",
+      "side": 1,
+      "message": "Why not adding the mock data to Win and Mac? Expecting failures for this test case is strange.\n\nI think you can create a helper function to set the duplicated test data.\n\nSomething like this?\n\n```\ndef mock_go_mod():\n  return api.step_data(\u0027find go.mod files\u0027, ...) + \n     api.step_data(\u0027go module foo.read go.mod\u0027, ...) +\n     api.step_data(\u0027go module bar.read go.mod\u0027, ...)\n```\n\nI think the common `api.post_process` also can be grouped into a function.",
+      "parentUuid": "d6d198ef_a423111f",
       "range": {
         "startLine": 194,
         "startChar": 0,
