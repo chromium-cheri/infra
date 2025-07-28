@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66cf051d_be759448",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T07:10:07Z",
+      "side": 1,
+      "message": "Ah, cross-compiling Linux from Windows host?",
+      "parentUuid": "5dd30d5f_abb14f2a",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "09f255b55f667147c8cf735eae05e5cccfbab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfec2a69_771e3822",
         "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
         "patchSetId": 3
