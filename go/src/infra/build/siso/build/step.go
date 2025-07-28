@@ -275,6 +275,7 @@ const (
 	stepRetryWait
 	stepRetryRun
 	stepOutput
+	stepLocalUpload
 	stepDone
 )
 
@@ -312,6 +313,8 @@ func (s stepPhase) String() string {
 		return "retry"
 	case stepOutput:
 		return "output"
+	case stepLocalUpload:
+		return "local-upload"
 	case stepDone:
 		return "done"
 	default:
