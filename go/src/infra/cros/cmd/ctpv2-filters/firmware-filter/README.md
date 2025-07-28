@@ -175,7 +175,7 @@ go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/...
 3.  Run
 
     ```shell
-    firmware-filter server -port 0 -serviceAccountCred ~/.config/gcloud/legacy_credentials/*/adc.json \
+    firmware-filter server -serviceAccountCred ADC \
        -ro firmwareBoardBranch,cros \
        -ec-ro M-1,firmwareBoardBranch,cros \
        -ec-rw M-1,firmwareBoardBranch,cros
