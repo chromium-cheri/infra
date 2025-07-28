@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dd30d5f_abb14f2a",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/scandepsparams.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T07:06:58Z",
+      "side": 1,
+      "message": "Looking at the toolchain.ninja on Linux cross-compiling Windows target, the deps is `msvc`. \n\n```\nrule cxx\n  command \u003d ../../third_party/llvm-build/Release+Asserts/bin/clang-cl ...\n  description \u003d CXX ${out}\n  deps \u003d msvc\n```\n\nSo, whenever the target is Windows regardless of the host/remote OS, `toolsupport/gccutil` won\u0027t be used?",
+      "parentUuid": "ce9aebf0_b8a63c35",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 0
+      },
+      "revId": "09f255b55f667147c8cf735eae05e5cccfbab00c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dfec2a69_771e3822",
         "filename": "go/src/infra/build/siso/toolsupport/msvcutil/scandepsparams.go",
         "patchSetId": 3
