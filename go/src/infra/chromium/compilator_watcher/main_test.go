@@ -184,7 +184,6 @@ func TestLuciEXEMain(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, input.Status, should.Resemble(buildbucket_pb.Status_FAILURE))
 			assert.Loosely(t, input.SummaryMarkdown, should.Match("Compile failure"))
-
 		})
 
 		t.Run("copies compilator output properties", func(t *ftt.Test) {
@@ -509,7 +508,6 @@ func TestLuciEXEMain(t *testing.T) {
 					},
 				})
 				assert.Loosely(t, input.GetSteps(), should.Resemble(expectedSteps))
-
 			})
 			t.Run("with start-step-tag", func(t *ftt.Test) {
 				userArgs := []string{"-compilator-id", "12345", "-start-step-tag", fakeTagName}
@@ -547,7 +545,6 @@ func TestLuciEXEMain(t *testing.T) {
 					},
 				})
 				assert.Loosely(t, input.GetSteps(), should.Resemble(expectedSteps))
-
 			})
 
 			t.Run("with both start-step-tag and end-step-tag", func(t *ftt.Test) {
@@ -578,7 +575,6 @@ func TestLuciEXEMain(t *testing.T) {
 					},
 				})
 				assert.Loosely(t, input.GetSteps(), should.Resemble(expectedSteps))
-
 			})
 
 			t.Run("with neither start-step-tag nor end-step-tag", func(t *ftt.Test) {
@@ -641,7 +637,6 @@ func TestLuciEXEMain(t *testing.T) {
 					},
 				})
 				assert.Loosely(t, input.GetSteps(), should.Resemble(expectedSteps))
-
 			})
 
 			t.Run("sets InfraFailure with summary for timeout", func(t *ftt.Test) {
@@ -710,7 +705,6 @@ func TestLuciEXEMain(t *testing.T) {
 						},
 					})
 					assert.Loosely(t, input.GetSteps(), should.Resemble(expectedSteps))
-
 				})
 				t.Run("and raising err if the num of consecutive errs exceeds max number", func(t *ftt.Test) {
 					compBuilds := []bb.FakeGetBuildResponse{

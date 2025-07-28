@@ -348,7 +348,6 @@ func TestGetBuilderOptions(t *testing.T) {
 			assert.Loosely(t, config.BuilderConfig, should.HaveLength(1))
 		})
 	})
-
 }
 
 func TestGetModifiedBuilder(t *testing.T) {
