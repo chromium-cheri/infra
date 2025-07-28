@@ -419,7 +419,7 @@ func (a *ideAnalyzer) analyzeCPP(ctx context.Context, edge *ninjautil.Edge, resu
 		return result, nil
 	}
 	// scandeps
-	params := gccutil.ExtractScanDepsParams(ctx, cmdArgs, nil)
+	params := gccutil.ExtractScanDepsParams(ctx, cmdArgs, nil, a.hashFS.FileSystem(ctx, filepath.Join(a.path.ExecRoot, a.path.Dir)))
 	for i := range params.Sources {
 		params.Sources[i] = a.path.MaybeFromWD(ctx, params.Sources[i])
 	}
