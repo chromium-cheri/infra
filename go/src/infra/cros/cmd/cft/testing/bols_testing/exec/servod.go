@@ -41,6 +41,9 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl bols.
 	if err := verifyGetServoTopology(ctx, logger, a, cl); err != nil {
 		return err
 	}
+	if err := verifyUpdateServoFirmware(ctx, logger, a, cl); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -203,4 +206,23 @@ func printServoTopologyItem(logger *log.Logger, item *bols.ServoTopologyItem, in
 	logger.Printf("%sUSB Hub Port: %s\n", indent, item.GetUsbHubPort())
 	logger.Printf("%sSysfs Path: %s\n", indent, item.GetSysfsPath())
 	logger.Printf("%sFirmware Version: %s\n", indent, item.GetFwVersion())
+}
+
+func verifyUpdateServoFirmware(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) (err error) {
+	logger.Println("verifyUpdateServoFirmware: Verifying UpdateServoFirmware for ", a.servoSerial)
+
+	req := &bols.UpdateServoFirmwareRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    int32(a.servodPort),
+			ContainerName: a.servodContainer,
+			ServoSerial:   a.servoSerial,
+		},
+		Force: true,
+	}
+	_, err = cl.UpdateServoFirmware(ctx, req)
+	if err != nil {
+		return fmt.Errorf("failed to send UpdateServoFirmware request to BOLS: %w", err)
+	}
+	logger.Println("verifyUpdateServoFirmware: verification was successful")
+	return nil
 }
