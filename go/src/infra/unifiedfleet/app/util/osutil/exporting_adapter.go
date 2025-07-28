@@ -209,6 +209,7 @@ func setDutPeripherals(labels *inventory.SchedulableLabels, d *chromeosLab.Perip
 		servoType := servo.GetServoType()
 		p.ServoType = &servoType
 		p.ServoComponent = servo.GetServoComponent()
+		p.ConnectedPort = servo.GetConnectedPort()
 		setServoTopology(p, servo.GetServoTopology())
 	}
 
@@ -1056,6 +1057,7 @@ func adaptV2DevboardToV1DutSpec(data *ufspb.ChromeOSDeviceData) (*inventory.Devi
 		servoType := servo.GetServoType()
 		p.ServoType = &servoType
 		p.ServoComponent = servo.GetServoComponent()
+		p.ConnectedPort = servo.GetConnectedPort()
 		setServoTopology(p, servo.GetServoTopology())
 	}
 	id := machine.GetName()

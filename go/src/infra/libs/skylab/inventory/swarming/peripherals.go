@@ -173,6 +173,10 @@ func otherPeripheralsConverter(dims Dimensions, ls *inventory.SchedulableLabels)
 		appendDim(dims, "label-servo_component", v)
 	}
 
+	for _, v := range p.GetConnectedPort() {
+		appendDim(dims, "label-connected_port", v)
+	}
+
 	hardwareStatePrefixLength := len("HARDWARE_")
 	if servoUSBState := p.GetServoUsbState(); servoUSBState != inventory.HardwareState_HARDWARE_UNKNOWN {
 		if usbState, ok := lab.HardwareState_name[int32(p.GetServoUsbState())]; ok {
@@ -390,6 +394,10 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, d Dimensions) Dim
 	p.ServoComponent = make([]string, len(d["label-servo_component"]))
 	copy(p.ServoComponent, d["label-servo_component"])
 	delete(d, "label-servo_component")
+
+	p.ConnectedPort = make([]string, len(d["label-connected_port"]))
+	copy(p.ConnectedPort, d["label-connected_port"])
+	delete(d, "label-connected_port")
 
 	if servoUSBState, ok := getLastStringValue(d, "label-servo_usb_state"); ok {
 		if labSStateVal, ok := lab.HardwareState_value["HARDWARE_"+strings.ToUpper(servoUSBState)]; ok {
