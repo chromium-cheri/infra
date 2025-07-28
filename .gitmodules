@@ -22,9 +22,6 @@
 [submodule "appengine/third_party/oauth2client"]
 	path = appengine/third_party/oauth2client
 	url = https://chromium.googlesource.com/external/github.com/google/oauth2client
-[submodule "appengine/third_party/uritemplate"]
-	path = appengine/third_party/uritemplate
-	url = https://chromium.googlesource.com/external/github.com/uri-templates/uritemplate-py
 [submodule "appengine/third_party/httplib2"]
 	path = appengine/third_party/httplib2
 	url = https://chromium.googlesource.com/external/github.com/jcgregorio/httplib2
