@@ -147,7 +147,6 @@ func toAVRO(info *NinjaLog) (map[string]any, error) {
 	}
 
 	return av, nil
-
 }
 
 func writeAvro(nlog *NinjaLog, w io.Writer) error {
