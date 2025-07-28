@@ -46,6 +46,30 @@
       },
       "revId": "e94c7ae7b18cb7d857e3476699d6483c6c0a9f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d11a0c_41e91b74",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-28T04:43:34Z",
+      "side": 1,
+      "message": "Yeah, it does seem like a lot of setup just to run git cl presubmit.",
+      "parentUuid": "55d32697_4be3d35b",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "e94c7ae7b18cb7d857e3476699d6483c6c0a9f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
