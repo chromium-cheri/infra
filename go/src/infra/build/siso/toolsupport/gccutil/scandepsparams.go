@@ -106,6 +106,9 @@ func ExtractScanDepsParams(ctx context.Context, args, env []string) ScanDepsPara
 			continue
 		}
 		switch {
+		case strings.HasPrefix(arg, "@"):
+			res.Files = append(res.Files, strings.TrimPrefix(arg, "@"))
+
 		case strings.HasPrefix(arg, "-I"):
 			res.Dirs = append(res.Dirs, strings.TrimPrefix(arg, "-I"))
 		case strings.HasPrefix(arg, "--include="):
