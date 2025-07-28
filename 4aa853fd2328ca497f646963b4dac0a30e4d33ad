@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e158b6_266afcac",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb8eea86_898eb87c",
+      "range": {
+        "startLine": 335,
+        "startChar": 35,
+        "endLine": 335,
+        "endChar": 40
+      },
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28101d63_237e09b0",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-24T06:54:27Z",
       "side": 1,
       "message": "same here.",
+      "range": {
+        "startLine": 339,
+        "startChar": 30,
+        "endLine": 339,
+        "endChar": 35
+      },
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64774a63_198bf7e3",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28101d63_237e09b0",
       "range": {
         "startLine": 339,
         "startChar": 30,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a531317b_52cab3bf",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "Build will check the duplicate later.",
+      "parentUuid": "fe38eb24_a38682b2",
+      "range": {
+        "startLine": 405,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 0
+      },
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fa40cea_be369b14",
@@ -83,6 +155,24 @@
       "writtenOn": "2025-07-24T07:00:23Z",
       "side": 1,
       "message": "Just to confirm, `if errors.Is(err, ErrPrecomputedSubTree)` check isn\u0027t necessary for intermediate directories?",
+      "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722cf585_7d8158a4",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "I didn\u0027t experience such case, but just ignore them as they should exist in precomputed tree.",
+      "parentUuid": "3fa40cea_be369b14",
       "revId": "4aa853fd2328ca497f646963b4dac0a30e4d33ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

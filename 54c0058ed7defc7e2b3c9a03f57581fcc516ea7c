@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "975e7612_081f9409",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "it means merkletree entry for symlink and for directory with the same name.\ne.g.\n Entry{Name: \"foo\"} and Entry{Name: \"foo\", Target: \"target\"}",
+      "parentUuid": "495f4b7b_9e1f09eb",
+      "range": {
+        "startLine": 9,
+        "startChar": 39,
+        "endLine": 9,
+        "endChar": 65
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bef6894_305bc007",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-24T05:03:29Z",
       "side": 1,
       "message": "What do you mean by tree here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 39
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c015010d_a69ace5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "precomputed tree",
+      "parentUuid": "8bef6894_305bc007",
       "range": {
         "startLine": 10,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5d403b_eab0e1e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "yeah, this CL fixes that.",
+      "parentUuid": "abdd7b27_8303f61d",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "862d44b6_171755fd",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-07-24T05:03:29Z",
       "side": 1,
       "message": "If?",
+      "range": {
+        "startLine": 352,
+        "startChar": 3,
+        "endLine": 352,
+        "endChar": 5
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cfeea9_de0ae466",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "862d44b6_171755fd",
       "range": {
         "startLine": 352,
         "startChar": 3,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac13c192_0e43c0e6",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "well, probably it won\u0027t fail and order won\u0027t matter so much?\nbut scandeps always return result sorted, so shortest path comes first (so symlink entry will come before intermediate dir entry)",
+      "parentUuid": "69ee50dd_01b7f196",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 0
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f541af76_a161e043",
@@ -129,6 +249,30 @@
       "writtenOn": "2025-07-24T06:33:58Z",
       "side": 1,
       "message": "It would be helpful to add the expected tree. Is this correct?\n\n```suggestion\n\t// The expected tree looks like this:\n\t// .\n\t// └── system\n\t//     └── core\n\t//         ├── include\n\t//         │   └── utils -\u003e ../libutils/include/utils/\n\t//         └── libutils\n\t//             ├── binder\n\t//             │   └── include\n\t//             │       └── utils\n\t//             │           └── Errors.h\n\t//             └── include\n\t//                 └── utils\n\t//                     ├── Errors.h -\u003e ../../binder/include/utils/Errors.h\n\t//                    ├── includ\n\t//                    │   └── utils\n\t//                    └── RWLock.h\n\tsDir :\u003d checkDir(ctx, t, ds, dir, \"system\", nil, []string{\"core\"}, nil)\n```",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 716,
+        "endChar": 72
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b33f060_96d60e72",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-28T02:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f541af76_a161e043",
       "range": {
         "startLine": 716,
         "startChar": 0,
