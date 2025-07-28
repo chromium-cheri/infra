@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee5043d7_78385cb4",
+        "filename": "go/src/infra/cros/cmd/ctpv2/internal/commands/schedule_tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-07-28T21:51:05Z",
+      "side": 1,
+      "message": "Can you give an example of swarming task id. Either way CTP only has bbid and lease id at this stage.",
+      "parentUuid": "de7293bf_77bcf5ff",
+      "revId": "657ed60e07072da8a81dff80caa1bfd2ee05c6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d612a13_15913237",
         "filename": "go/src/infra/cros/cmd/kron/ctprequest/generate.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2025-07-28T21:46:15Z",
       "side": 1,
       "message": "I guess this line is not related to this change?",
+      "revId": "657ed60e07072da8a81dff80caa1bfd2ee05c6cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a0b450_81c60a4e",
+        "filename": "go/src/infra/cros/cmd/kron/ctprequest/generate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-07-28T21:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d612a13_15913237",
       "revId": "657ed60e07072da8a81dff80caa1bfd2ee05c6cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
