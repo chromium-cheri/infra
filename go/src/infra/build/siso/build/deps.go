@@ -110,11 +110,13 @@ func depsExpandInputs(ctx context.Context, b *Builder, step *Step) {
 	ctx, span := trace.NewSpan(ctx, "deps-expand-inputs")
 	defer span.Close(nil)
 
+	fsys := b.hashFS.FileSystem(ctx, filepath.Join(step.cmd.ExecRoot, step.cmd.Dir))
+
 	// deps=gcc,msvc with sources doesn't need to expand inputs.
-	if step.cmd.Deps == "gcc" && len(gccutil.ExtractScanDepsParams(ctx, step.cmd.Args, step.cmd.Env).Sources) > 0 {
+	if step.cmd.Deps == "gcc" && len(gccutil.ExtractScanDepsParams(ctx, step.cmd.Args, step.cmd.Env, fsys).Sources) > 0 {
 		return
 	}
-	if step.cmd.Deps == "msvc" && len(msvcutil.ExtractScanDepsParams(ctx, step.cmd.Args, step.cmd.Env).Sources) > 0 {
+	if step.cmd.Deps == "msvc" && len(msvcutil.ExtractScanDepsParams(ctx, step.cmd.Args, step.cmd.Env, fsys).Sources) > 0 {
 		return
 	}
 
