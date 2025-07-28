@@ -6,6 +6,9 @@ consoleadmin
 fleetconsoleserver
 !fleetconsoleserver/
 
+# Ignore fleet console dlv binary
+fleetconsoleserver.dlv
+
 # Python virtual environment
 venv
 
