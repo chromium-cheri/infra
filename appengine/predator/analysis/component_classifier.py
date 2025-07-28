@@ -145,14 +145,15 @@ class ComponentClassifier(object):
     if not tokens:
       return None
     file_path = '/'.join(tokens)
-    if file_path not in self.buganizer_component_dict:
+    # For instance, if content/browser/renderer_host not in the dict, try content/browser
+    # If content/browser in the dict without the componentId, try content 
+    if file_path not in self.buganizer_component_dict or \
+        'buganizerPublic' not in self.buganizer_component_dict[file_path] or \
+        'componentId' not in self.buganizer_component_dict[file_path]['buganizerPublic']: 
       tokens.pop()
       return self._GetBuganizerComponentIDFromSuspectedFilePath(tokens)
-    if 'buganizerPublic' not in self.buganizer_component_dict[file_path] or \
-        'componentId' not in \
-        self.buganizer_component_dict[file_path]['buganizerPublic']:
-      return None
-    return self.buganizer_component_dict[file_path]['buganizerPublic'][
+    else:
+        return self.buganizer_component_dict[file_path]['buganizerPublic'][
         'componentId']
 
   def _SortByOccurrence(self, counter):
