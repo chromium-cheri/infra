@@ -138,57 +138,57 @@ func ExtractFile(ctx context.Context, dut api.DutServiceClient, cacheServer url.
 	err = errors.New("unknown error")
 	for i := 1; i <= 5; i++ {
 		var stderr string
-		_, stderr, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "curl", []string{"-f", "-S", "-o", Escape(destPath), Escape(url.String())}, nil)
+		_, stderr, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "curl", []string{"-s", "-f", "-S", "-o", Escape(destPath), Escape(url.String())}, nil)
 
-		if err != nil {
-			log.Printf("Failed to download %q: %s", url.String(), string(stderr))
-			m := curlErrorRe.FindStringSubmatch(stderr)
-			log.Printf("result.stderr: %v", stderr)
-			log.Printf("Regex matched: %v", m)
-			if m != nil && len(m[1]) == 3 && m[1][0] == '5' {
-				// retry on 5xx errors
-				continue
-			}
-			if m != nil && string(m[1]) == "404" {
-				// return false on 404 errors
-				return false, nil
-			}
-			if m != nil && string(m[1]) == "400" {
-				// Error 400 means that the cache server doesn't know how to extract from this tar archive.
-				destDir := path.Dir(destPath)
-				tarfile := path.Join(destDir, path.Base(gsURL))
-				// Did we already download the tar file?
-				_, _, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "test", []string{"-f", Escape(tarfile)}, nil)
-				if err != nil {
-					// If not, then download it
-					url, err := createStaticURL(ctx, gsURL, cacheServer)
-					if err != nil {
-						return false, errors.Wrapf(err, "no static url for %q", gsURL)
-					}
-					_, stderr, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "curl", []string{"-f", "-S", "-o", Escape(tarfile), Escape(url.String())}, nil)
-					if err != nil {
-						log.Printf("Failed to download %q: %s", url.String(), string(stderr))
-						return false, errors.Wrapf(err, "curl failed: %s", stderr)
-					}
-				} else {
-					log.Printf("Found existing file at %s", tarfile)
-				}
-				// Extract file from tar archive
-				_, stderr, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "tar", []string{"--extract", "--auto-compress", "--file", Escape(tarfile), "--directory", Escape(destDir), "--to-stdout", Escape(filename), fmt.Sprintf(">%s", Escape(destPath))}, nil)
-				if err != nil {
-					log.Printf("Failed to extract %s from %s: %s", filename, tarfile, string(stderr))
-					if strings.Contains(string(stderr), "Not found in archive") {
-						return false, nil
-					}
-					return false, errors.Wrapf(err, "tar failed: %s", stderr)
-				}
-				return true, nil
-			}
-			// Fail on all other errors
-			return false, errors.Wrapf(err, "curl failed: %s", stderr)
+		if err == nil {
+			log.Printf("Extracted %q as %q", url.String(), destPath)
+			return true, nil
 		}
-		log.Printf("Extracted %q as %q", url.String(), destPath)
-		return true, nil
+		log.Printf("Failed to download %q: %s", url.String(), string(stderr))
+		m := curlErrorRe.FindStringSubmatch(stderr)
+		log.Printf("result.stderr: %v", stderr)
+		log.Printf("Regex matched: %v", m)
+		if m != nil && len(m[1]) == 3 && m[1][0] == '5' {
+			// retry on 5xx errors
+			continue
+		}
+		if m != nil && string(m[1]) == "404" {
+			// return false on 404 errors
+			return false, nil
+		}
+		if m != nil && string(m[1]) == "400" {
+			// Error 400 means that the cache server doesn't know how to extract from this tar archive.
+			destDir := path.Dir(destPath)
+			tarfile := path.Join(destDir, path.Base(gsURL))
+			// Did we already download the tar file?
+			_, _, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "test", []string{"-f", Escape(tarfile)}, nil)
+			if err != nil {
+				// If not, then download it
+				url, err := createStaticURL(ctx, gsURL, cacheServer)
+				if err != nil {
+					return false, errors.Wrapf(err, "no static url for %q", gsURL)
+				}
+				_, stderr, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "curl", []string{"-s", "-f", "-S", "-o", Escape(tarfile), Escape(url.String())}, nil)
+				if err != nil {
+					log.Printf("Failed to download %q: %s", url.String(), string(stderr))
+					return false, errors.Wrapf(err, "curl failed (tar): %s", stderr)
+				}
+			} else {
+				log.Printf("Found existing file at %s", tarfile)
+			}
+			// Extract file from tar archive
+			_, stderr, err = RunDUTCommand(ctx, dut, curlExtractTimeout, "tar", []string{"--extract", "--auto-compress", "--file", Escape(tarfile), "--directory", Escape(destDir), "--to-stdout", Escape(filename), fmt.Sprintf(">%s", Escape(destPath))}, nil)
+			if err != nil {
+				log.Printf("Failed to extract %s from %s: %s", filename, tarfile, string(stderr))
+				if strings.Contains(string(stderr), "Not found in archive") {
+					return false, nil
+				}
+				return false, errors.Wrapf(err, "tar failed: %s", stderr)
+			}
+			return true, nil
+		}
+		// Retry on all other errors
+		err = errors.Wrapf(err, "curl failed (retriable): %s", stderr)
 	}
 	return false, err
 }
@@ -370,7 +370,7 @@ func PickAndExtractMainImage(ctx context.Context, dut api.DutServiceClient, imag
 	for _, candidate := range candidates {
 		log.Printf("Staging %q", candidate.GSURL)
 		url := createStageURL(ctx, candidate.GSURL, fws.CacheServer)
-		args := []string{"-f", "-S", Escape(url.String())}
+		args := []string{"-s", "-f", "-S", Escape(url.String())}
 		_, out, err := RunDUTCommand(ctx, dut, curlExtractTimeout, "curl", args, nil)
 		if err != nil {
 			log.Printf("Failed to stage %q: %v\n%s", candidate.GSURL, err, string(out))
@@ -415,7 +415,7 @@ func PickAndExtractECImage(ctx context.Context, dut api.DutServiceClient, imageM
 	for _, candidate := range candidates {
 		log.Printf("Staging %q", candidate.GSURL)
 		url := createStageURL(ctx, candidate.GSURL, fws.CacheServer)
-		args := []string{"-f", "-S", Escape(url.String())}
+		args := []string{"-s", "-f", "-S", Escape(url.String())}
 		_, out, err := RunDUTCommand(ctx, dut, curlExtractTimeout, "curl", args, nil)
 		if err != nil {
 			log.Printf("Failed to stage %q: %s", candidate.GSURL, string(out))
