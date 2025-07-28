@@ -70,6 +70,30 @@
       },
       "revId": "af9f6c44283e3abb2cc5a8a7bd0909de9c84af92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "308c2c57_d844f770",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_setup_state.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-28T22:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da22035c_6292870e",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "af9f6c44283e3abb2cc5a8a7bd0909de9c84af92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
