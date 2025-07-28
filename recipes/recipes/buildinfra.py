@@ -61,8 +61,12 @@ def RunSteps(api):
   if not go_mod_files:
     raise api.step.StepFailure('No go.mod files found in the repository.')
 
+  # TODO(b/434584529): Don't rely on hardcoded tag?
+  version = 'prod'
+  if not api.platform.is_linux:
+    version = 'git_revision:5fb3ca203842fd691cab615453f8e5a14302a1d8'
   adapter = api.cipd.ensure_tool('infra/tools/result_adapter/${platform}',
-                                 'prod')
+                                 version)
 
   for mod_file in go_mod_files:
     module_dir = api.path.dirname(mod_file)
