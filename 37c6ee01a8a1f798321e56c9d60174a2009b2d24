@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b196a91f_c9ac0321",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-28T11:42:59Z",
+      "side": 1,
+      "message": "nil?",
+      "range": {
+        "startLine": 342,
+        "startChar": 14,
+        "endLine": 342,
+        "endChar": 17
+      },
+      "revId": "37c6ee01a8a1f798321e56c9d60174a2009b2d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d82ba60_7eded1d4",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-28T11:42:59Z",
+      "side": 1,
+      "message": "Explain what this field is for?",
+      "revId": "37c6ee01a8a1f798321e56c9d60174a2009b2d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
