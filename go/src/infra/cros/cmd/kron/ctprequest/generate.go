@@ -234,6 +234,7 @@ func BuildCTPRequest(config *suschpb.SchedulerConfig, board, model, buildTarget,
 			IsAlRun:              strings.HasPrefix(config.GetName(), "AL."),
 			TranslateTrv2Request: config.GetRunOptions().GetDynamicTrv2(),
 			UserDefinedFilters:   append(config.GetKarbonFilters(), config.GetKoffeeFilters()...),
+			SkipProvisioning:     config.GetSkipProvision(),
 		},
 		TestPlan: getTestPlan(config),
 	}
