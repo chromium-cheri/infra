@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91a46cd_a6dc3a15",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_reboot_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-28T16:16:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "458a4ae5_903d74a5",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "7c8ca4f0b93f087f814e4d5b1f25efb3c2624e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd076d2e_1b87c6d8",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-25T18:53:47Z",
       "side": 1,
       "message": "It\u0027s mentioned in other CLs but is this the desired next state?",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "7c8ca4f0b93f087f814e4d5b1f25efb3c2624e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fdc95d_9603f894",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_reboot_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-28T16:16:36Z",
+      "side": 1,
+      "message": "Yes, I set the next state as SetupUSBState for now because I want the provisioning tests to pass while the remaining parts of the fastboot flow are still being implemented.",
+      "parentUuid": "fd076d2e_1b87c6d8",
       "range": {
         "startLine": 62,
         "startChar": 8,
