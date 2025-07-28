@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8092273d_fdbac909",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_reboot_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-28T22:55:19Z",
+      "side": 1,
+      "message": "I believe I did change it — see line 49 on the latest patchset.",
+      "parentUuid": "985fa398_4bc15b68",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "7c8ca4f0b93f087f814e4d5b1f25efb3c2624e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd076d2e_1b87c6d8",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Since fastboot isn\u0027t implemented this should all be hidden behind a feature flag anyway. So no prob testing code should actually hit this code. It should point to the next state that fastboot would go to even if it\u0027s a stub for now.",
       "parentUuid": "26fdc95d_9603f894",
+      "range": {
+        "startLine": 62,
+        "startChar": 8,
+        "endLine": 62,
+        "endChar": 34
+      },
+      "revId": "7c8ca4f0b93f087f814e4d5b1f25efb3c2624e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9765ba95_2213aadc",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_reboot_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 4198552
+      },
+      "writtenOn": "2025-07-28T22:55:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b235621b_cb80025e",
       "range": {
         "startLine": 62,
         "startChar": 8,
