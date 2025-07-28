@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae04bc2_37f1e923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-28T18:53:43Z",
+      "side": 1,
+      "message": "Please add README.chromium with a format similar to https://source.chromium.org/search?q\u003dREADME.chromium\u0026sq\u003d\u0026ss\u003dchromium\n\nMost importantly:\n1. The original repository URL.\n2. The original revision it was copied from.\n3. The original license.",
+      "revId": "e8291f76e6e37e3f28b6842a10b7f28cf3e79813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
