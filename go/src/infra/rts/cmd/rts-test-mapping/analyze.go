@@ -455,7 +455,6 @@ func testsFromChangedFiles(sourceFiles []*evalpb.SourceFile, lookup map[string][
 		}
 	}
 	return candidates
-
 }
 
 // Uses a list of path from sourceFiles to generate a SHA256 hash.

@@ -86,7 +86,6 @@ will need to be deleted manually`)
 			log.Printf("%s: created, next run at %s", query.name, config.NextRunTime.AsTime())
 		}
 	}
-
 }
 
 func fetchTransferConfigs(ctx context.Context, client *datatransfer.Client, projectID string) (map[string]*datatransferpb.TransferConfig, error) {

@@ -211,7 +211,6 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 
 	outDistances := make([]float64, len(rows))
 	for i, line := range lines {
-
 		distance, err := strconv.ParseFloat(line, 64)
 		if err != nil {
 			return nil, errors.Annotate(err, "failed to parse a prediction from %q", line).Err()

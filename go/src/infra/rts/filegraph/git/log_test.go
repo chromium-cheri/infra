@@ -16,7 +16,6 @@ import (
 
 func TestLogReader(t *testing.T) {
 	ftt.Run(`LogReader`, t, func(t *ftt.Test) {
-
 		read := func(log string) []commit {
 			r := &logReader{r: bufio.NewReader(strings.NewReader(log))}
 			r.sep = '|'
@@ -117,7 +116,6 @@ func TestLogReader(t *testing.T) {
 					},
 				}))
 			})
-
 		})
 
 		t.Run(`two commits`, func(t *ftt.Test) {
@@ -198,6 +196,5 @@ func TestLogReader(t *testing.T) {
 				},
 			}))
 		})
-
 	})
 }

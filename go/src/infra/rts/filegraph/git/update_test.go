@@ -130,7 +130,6 @@ func TestApply(t *testing.T) {
 						},
 					},
 				}))
-
 			})
 
 			t.Run(`Modify one and add another`, func(t *ftt.Test) {
