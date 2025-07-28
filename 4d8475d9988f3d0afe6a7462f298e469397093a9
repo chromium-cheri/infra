@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b442d2_a700250a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-07-28T22:43:20Z",
+      "side": 1,
+      "message": "Maybe split into two CL. One for proto update, the other for exposing logic.",
+      "revId": "4d8475d9988f3d0afe6a7462f298e469397093a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
