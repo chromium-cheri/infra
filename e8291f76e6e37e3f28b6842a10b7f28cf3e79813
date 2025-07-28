@@ -16,6 +16,23 @@
       "message": "Please add README.chromium with a format similar to https://source.chromium.org/search?q\u003dREADME.chromium\u0026sq\u003d\u0026ss\u003dchromium\n\nMost importantly:\n1. The original repository URL.\n2. The original revision it was copied from.\n3. The original license.",
       "revId": "e8291f76e6e37e3f28b6842a10b7f28cf3e79813",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6691840a_4e5863a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2025-07-28T18:54:22Z",
+      "side": 1,
+      "message": "Can also remove test/* while at it, they won\u0027t work anyway (just add a note to README.chromium).",
+      "revId": "e8291f76e6e37e3f28b6842a10b7f28cf3e79813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
