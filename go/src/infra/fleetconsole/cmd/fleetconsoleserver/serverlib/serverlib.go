@@ -79,6 +79,7 @@ var ACLMap rpcacl.Map = map[string]string{
 	"/fleetconsole.FleetConsole/CountRepairMetrics":         "googlers",
 	"/fleetconsole.FleetConsole/GetRepairMetricsDimensions": "googlers",
 	"/fleetconsole.FleetConsole/ScheduleAutorepair":         "googlers",
+	"/fleetconsole.FleetConsole/ScheduleBuild":              "googlers",
 
 	"/fleetconsole.FleetConsole/RepopulateCache":      "mdb/fleet-console-eng",
 	"/fleetconsole.FleetConsole/UpdateAndroidMetrics": "mdb/fleet-console-eng",
@@ -144,15 +145,6 @@ func ServerMain(srv *server.Server) error {
 			Host: tp,
 		})
 		return errors.Annotate(err, "PUBSUB update-android-devices:").Err()
-	})
-	// projects/fleet-device-manager-prod/topics/device-events-v1
-	pubsub.RegisterJSONPBHandler("device-events-v1", func(ctx context.Context, msg pubsub.Message, tp *omnilab_pubsub.MonitoredRecord) error {
-		logging.Infof(ctx, "Device events pubsub message received: %v", tp)
-
-		_, err := consoleFrontend.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
-			Host: tp,
-		})
-		return errors.Annotate(err, "PUBSUB device-events-v1").Err()
 	})
 
 	logging.Infof(srv.Context, "End initialization of console server.")
