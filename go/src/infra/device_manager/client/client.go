@@ -63,12 +63,14 @@ func NewClient(ctx context.Context, pool string) (*Client, error) {
 
 // Extend extends the lease with the given ID by the given duration, and returns
 // the new deadline.
-func (c *Client) Extend(ctx context.Context, leaseID string, dur time.Duration) (time.Time, error) {
+func (c *Client) Extend(ctx context.Context, leaseID string, dur time.Duration, userPayload map[string]string) (time.Time, error) {
 	req := &api.ExtendLeaseRequest{
 		LeaseId:        leaseID,
 		ExtendDuration: durationpb.New(dur),
 		IdempotencyKey: uuid.New().String(),
+		UserPayload:    userPayload,
 	}
+
 	res, err := c.pc.ExtendLease(ctx, req)
 	if err != nil {
 		return time.Time{}, errors.Annotate(err, "making ExtendLease request to Device Manager").Err()
