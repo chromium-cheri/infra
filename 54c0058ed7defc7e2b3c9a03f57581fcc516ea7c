@@ -332,6 +332,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5aedc4_1d4c5cc9",
+        "filename": "go/src/infra/build/siso/reapi/merkletree/merkletree_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-28T05:01:55Z",
+      "side": 1,
+      "message": "I see. So `Set()` is really setting an entry.",
+      "parentUuid": "fe40010a_7b267ff4",
+      "range": {
+        "startLine": 682,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 0
+      },
+      "revId": "54c0058ed7defc7e2b3c9a03f57581fcc516ea7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f541af76_a161e043",
