@@ -149,6 +149,12 @@ func (b *Builder) execLocal(ctx context.Context, step *Step) error {
 // Uploads and sets local execution result in RE if builder is trusted
 // Note: currently does not work with layered cache and blocks on digest calculation
 func (b *Builder) trustedLocalUpload(ctx context.Context, step *Step) error {
+	phase := stepLocalUpload
+	step.setPhase(phase.wait())
+	ctx, span := trace.NewSpan(ctx, "local-upload")
+	defer span.Close(nil)
+	clog.Infof(ctx, "local upload %s", step.cmd.Desc)
+
 	// Local upload must be enabled and step must have pure inputs/outputs
 	if b.reapiclient == nil || !b.reCacheEnableWrite || !step.cmd.Pure {
 		return nil
@@ -213,17 +219,23 @@ func (b *Builder) trustedLocalUpload(ctx context.Context, step *Step) error {
 		ds.Set(entry.Data)
 	}
 
-	// Upload all collected output data, input data, and action itself
-	_, err = b.reapiclient.UploadAll(ctx, ds)
-	if err != nil {
+	step.setPhase(phase.wait())
+	err = b.cacheSema.Do(ctx, func(ctx context.Context) error {
+		step.setPhase(phase)
+		// Upload all collected output data, input data, and action itself
+		_, err = b.reapiclient.UploadAll(ctx, ds)
+		if err != nil {
+			return err
+		}
+		// Now set the action result in RE
+		err = b.reapiclient.UpdateActionResult(ctx, actionDigest, result)
+		if err == nil {
+			step.metrics.LocalUpload = true
+		}
 		return err
-	}
-	// Now set the action result in RE
-	err = b.reapiclient.UpdateActionResult(ctx, actionDigest, result)
-	if err == nil {
-		step.metrics.LocalUpload = true
-	}
+	})
 	return err
+
 }
 
 func (b *Builder) prepareLocalInputs(ctx context.Context, step *Step) error {
