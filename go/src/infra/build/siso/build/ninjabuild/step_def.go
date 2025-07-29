@@ -266,6 +266,7 @@ func (s *StepDef) Binding(name string) string {
 			return "true"
 		}
 		return ""
+
 	case "remote_wrapper":
 		return s.rule.RemoteWrapper
 	case "remote_command":

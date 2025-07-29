@@ -24,16 +24,24 @@ type ScanDeps struct {
 	fs *filesystem
 
 	inputDeps map[string][]string
+
+	unprocessableInputs map[string]bool
 }
 
+var ErrUnprocessableInput = errors.New("scandeps: unprocessable input")
+
 // New creates new ScanDeps.
-func New(hashfs *hashfs.HashFS, inputDeps map[string][]string) *ScanDeps {
+func New(hashfs *hashfs.HashFS, inputDeps map[string][]string, unprocessableInputs []string) *ScanDeps {
 	s := &ScanDeps{
 		fs: &filesystem{
 			hashfs: hashfs,
 			seed:   maphash.MakeSeed(),
 		},
-		inputDeps: inputDeps,
+		inputDeps:           inputDeps,
+		unprocessableInputs: make(map[string]bool),
+	}
+	for _, i := range unprocessableInputs {
+		s.unprocessableInputs[i] = true
 	}
 	hashfs.Notify(s.fs.update)
 	return s
@@ -148,6 +156,9 @@ func (s *ScanDeps) Scan(ctx context.Context, execRoot string, req Request) ([]st
 			}
 			if log.V(1) {
 				clog.Infof(ctx, "include %s -> %s", name, incpath)
+			}
+			if s.unprocessableInputs[incpath] {
+				return nil, ErrUnprocessableInput
 			}
 			if deps, ok := s.inputDeps[incpath]; ok {
 				if log.V(1) {
