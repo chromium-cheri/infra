@@ -48,7 +48,7 @@ func (e *BotMaintenanceConfigEntity) Validate() error {
 // PutBotMaintenanceConfig adds a bot name and its corresponding maintenance config in the datastore.
 func PutBotMaintenanceConfig(ctx context.Context, maintenanceConfig *ufspb.BotMaintenanceConfig, id string, assetType string) (*BotMaintenanceConfigEntity, error) {
 	if id == "" {
-		return nil, status.Errorf(codes.Internal, "Empty bot name")
+		return nil, status.Error(codes.Internal, "Empty bot name")
 	}
 	maintenanceConfigBytes, err := proto.Marshal(maintenanceConfig)
 	if err != nil {
@@ -106,7 +106,7 @@ func runListBotConfigQuery(ctx context.Context, query *datastore.Query, pageSize
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List BotMaintenanceConfigs %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -136,7 +136,7 @@ func BatchDeleteBotMaintenanceConfig(ctx context.Context, ids []string) error {
 	}
 	if err := datastore.Delete(ctx, entities); err != nil {
 		logging.Errorf(ctx, "Failed to delete entities from datastore: %s", err)
-		return status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", "Internal Error", err.Error()))
+		return status.Error(codes.Internal, fmt.Sprintf("%s: %s", "Internal Error", err.Error()))
 	}
 	return nil
 }

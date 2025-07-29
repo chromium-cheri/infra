@@ -166,7 +166,7 @@ func (c *addAttachedDeviceHost) validateAttachedDeviceLse(ctx context.Context, i
 	}
 
 	if !ufsUtil.ValidateTags(machinelse.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 
 	return nil

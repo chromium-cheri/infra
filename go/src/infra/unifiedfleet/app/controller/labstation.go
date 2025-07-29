@@ -342,13 +342,13 @@ func validateUpdateLabstation(ctx context.Context, oldLabstation, labstation *uf
 			if oldLabstation != nil {
 				existingServos := oldLabstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
 				if !testServoEq(newServos, existingServos) {
-					return status.Errorf(codes.FailedPrecondition, "Servos are not allowed to be updated in redeploying labstations")
+					return status.Error(codes.FailedPrecondition, "Servos are not allowed to be updated in redeploying labstations")
 				}
 			}
 		}
 		return nil
 	}
-	return status.Errorf(codes.FailedPrecondition, "Not a valid labstation")
+	return status.Error(codes.FailedPrecondition, "Not a valid labstation")
 }
 
 // renameLabstation renames the labstation with the given name. Use inside a transaction
@@ -430,7 +430,7 @@ func validateRenameLabstation(ctx context.Context, labstation *ufspb.MachineLSE,
 			return errors.Annotate(err, "unable to get machine %s. Misconfigured host?", dut.GetMachines()[0]).Err()
 		}
 		if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
-			return status.Errorf(codes.PermissionDenied, fmt.Sprintf("Need update permission for %s. It's connected to %s", dut.GetName(), labstation.GetName()))
+			return status.Error(codes.PermissionDenied, fmt.Sprintf("Need update permission for %s. It's connected to %s", dut.GetName(), labstation.GetName()))
 		}
 	}
 	return nil

@@ -29,7 +29,7 @@ type ProjectConfigEntity struct {
 func SaveProjectConfig(ctx context.Context, e *ProjectConfigEntity) error {
 	if err := datastore.Put(ctx, e); err != nil {
 		logging.Errorf(ctx, "Failed to put project config in datastore: %s", err)
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 	return nil
 }

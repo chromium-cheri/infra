@@ -200,7 +200,7 @@ func (c *addAsset) validateArgs() error {
 			return cmdlib.NewQuietUsageError(c.Flags, "Invalid asset type %s", c.assetType)
 		}
 		if err := validateChromium(c.name, c.zone); err != nil {
-			return cmdlib.NewQuietUsageError(c.Flags, err.Error())
+			return cmdlib.NewQuietUsageError(c.Flags, "%s", err.Error())
 		}
 	}
 	if c.scan {

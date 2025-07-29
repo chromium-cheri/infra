@@ -30,11 +30,11 @@ func (s *Server) CreateFakeOmaha(ctx context.Context, req *tls.CreateFakeOmahaRe
 	fo := req.GetFakeOmaha()
 	gsPathPrefix := fo.GetTargetBuild().GetGsPathPrefix()
 	if gsPathPrefix == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "empty GS path in the target build")
+		return nil, status.Error(codes.InvalidArgument, "empty GS path in the target build")
 	}
 	payloads := fo.GetPayloads()
 	if len(payloads) == 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "no payloads specified")
+		return nil, status.Error(codes.InvalidArgument, "no payloads specified")
 	}
 	for _, p := range payloads {
 		if p.GetType() == tls.FakeOmaha_Payload_TYPE_UNSPECIFIED {
@@ -44,7 +44,7 @@ func (s *Server) CreateFakeOmaha(ctx context.Context, req *tls.CreateFakeOmahaRe
 
 	dutName := fo.GetDut()
 	if dutName == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "empty DUT name")
+		return nil, status.Error(codes.InvalidArgument, "empty DUT name")
 	}
 	updatePayloadsAddress, err := s.cacheForDut(ctx, gsPathPrefix, dutName)
 	if err != nil {

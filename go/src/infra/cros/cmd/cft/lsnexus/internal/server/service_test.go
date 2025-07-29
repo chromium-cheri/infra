@@ -331,28 +331,28 @@ func (s *mockBolsService) StartServod(ctx context.Context, req *bols.StartServod
 	if s.startServodHandler != nil {
 		return s.startServodHandler(ctx, req)
 	}
-	return nil, status.Errorf(codes.Unimplemented, "method StartServod not implemented")
+	return nil, status.Error(codes.Unimplemented, "method StartServod not implemented")
 }
 
 func (s *mockBolsService) StopServod(ctx context.Context, req *bols.StopServodRequest) (*bols.StopServodResponse, error) {
 	if s.stopServodHandler != nil {
 		return s.stopServodHandler(ctx, req)
 	}
-	return nil, status.Errorf(codes.Unimplemented, "method StopServod not implemented")
+	return nil, status.Error(codes.Unimplemented, "method StopServod not implemented")
 }
 
 func (s *mockBolsService) GetServod(ctx context.Context, req *bols.GetServodRequest) (*bols.GetServodResponse, error) {
 	if s.getServodHandler != nil {
 		return s.getServodHandler(ctx, req)
 	}
-	return nil, status.Errorf(codes.Unimplemented, "method GetServod not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetServod not implemented")
 }
 
 func (s *mockBolsService) SetServod(ctx context.Context, req *bols.SetServodRequest) (*bols.SetServodResponse, error) {
 	if s.setServodHandler != nil {
 		return s.setServodHandler(ctx, req)
 	}
-	return nil, status.Errorf(codes.Unimplemented, "method GetServod not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetServod not implemented")
 }
 
 func startMockBolsServer(mockServer *mockBolsService) (stopFunc func(), addr string, err error) {

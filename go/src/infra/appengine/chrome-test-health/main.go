@@ -239,7 +239,7 @@ func (covServer *coverageServer) GetProjectDefaultConfig(ctx context.Context, re
 
 	if isValidProject := validateFormat(req.LuciProject, `^[a-z0-9-_]+$`); !isValidProject {
 		logging.Errorf(ctx, "Argument project did not match required format")
-		return nil, appstatus.Errorf(codes.InvalidArgument, "Argument Project is invalid")
+		return nil, appstatus.Error(codes.InvalidArgument, "Argument Project is invalid")
 	}
 
 	resp, err := covServer.Client.GetProjectDefaultConfig(ctx, req)
@@ -275,10 +275,10 @@ func (covServer *coverageServer) GetCoverageSummary(ctx context.Context, req *ap
 	isPathPresent := validatePresence(req.Path)
 	isComponentsListPresent := validatePresence(req.Components)
 	if isPathPresent && isComponentsListPresent {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Either path or components should be specified not both")
+		return nil, appstatus.Error((codes.InvalidArgument), "Either path or components should be specified not both")
 	}
 	if !isPathPresent && !isComponentsListPresent {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Either path or components should be specified")
+		return nil, appstatus.Error((codes.InvalidArgument), "Either path or components should be specified")
 	}
 
 	resp, err := covServer.Client.GetCoverageSummary(ctx, req)
@@ -294,26 +294,26 @@ func (covServer *coverageServer) GetAbsoluteCoverageDataOneYear(
 	req *api.GetAbsoluteCoverageDataOneYearRequest,
 ) (*api.GetAbsoluteCoverageDataOneYearResponse, error) {
 	if isBuilderPresent := validatePresence(req.Builder); !isBuilderPresent {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Builder is a required argument")
+		return nil, appstatus.Error((codes.InvalidArgument), "Builder is a required argument")
 	}
 
 	if isValidBuilder := validateFormat(req.Builder, luciBuilderFormat); !isValidBuilder {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Builder is not provided in required format")
+		return nil, appstatus.Error((codes.InvalidArgument), "Builder is not provided in required format")
 	}
 
 	if isBucketPresent := validatePresence(req.Bucket); !isBucketPresent {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Bucket is a required argument")
+		return nil, appstatus.Error((codes.InvalidArgument), "Bucket is a required argument")
 	}
 
 	if isValidBucket := validateFormat(req.Bucket, luciBuilderFormat); !isValidBucket {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Bucket is not provided in required format")
+		return nil, appstatus.Error((codes.InvalidArgument), "Bucket is not provided in required format")
 	}
 
 	isPathListPresent := validatePresence(req.Paths)
 	isComponentsListPresent := validatePresence(req.Components)
 
 	if !isPathListPresent && !isComponentsListPresent {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Either paths or components should be specified")
+		return nil, appstatus.Error((codes.InvalidArgument), "Either paths or components should be specified")
 	}
 
 	resp, err := covServer.Client.GetAbsoluteCoverageDataOneYear(ctx, req)
@@ -330,7 +330,7 @@ func (covServer *coverageServer) GetIncrementalCoverageDataOneYear(
 ) (*api.GetIncrementalCoverageDataOneYearResponse, error) {
 	isPathListPresent := validatePresence(req.Paths)
 	if !isPathListPresent {
-		return nil, appstatus.Errorf((codes.InvalidArgument), "Paths should be specified")
+		return nil, appstatus.Error((codes.InvalidArgument), "Paths should be specified")
 	}
 
 	for _, path := range req.Paths {

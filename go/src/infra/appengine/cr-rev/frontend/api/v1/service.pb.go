@@ -773,13 +773,13 @@ type UnimplementedCrrevServer struct {
 }
 
 func (*UnimplementedCrrevServer) Redirect(context.Context, *RedirectRequest) (*RedirectResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Redirect not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Redirect not implemented")
 }
 func (*UnimplementedCrrevServer) Numbering(context.Context, *NumberingRequest) (*NumberingResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Numbering not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Numbering not implemented")
 }
 func (*UnimplementedCrrevServer) Commit(context.Context, *CommitRequest) (*CommitResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Commit not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Commit not implemented")
 }
 
 func RegisterCrrevServer(s prpc.Registrar, srv CrrevServer) {

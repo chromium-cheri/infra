@@ -222,7 +222,7 @@ func RenameAsset(ctx context.Context, oldName, newName string) (res *ufspb.Asset
 	f := func(ctx context.Context) error {
 		asset, err := registration.GetAsset(ctx, oldName)
 		if err != nil {
-			return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("RenameAsset - %s not found", oldName))
+			return status.Error(codes.FailedPrecondition, fmt.Sprintf("RenameAsset - %s not found", oldName))
 		}
 		// Validate if we can rename the asset
 		if err := validateRenameAsset(ctx, asset, newName); err != nil {
@@ -472,7 +472,7 @@ func validateDeleteAsset(ctx context.Context, asset *ufspb.Asset) error {
 		return err
 	}
 	if len(machinelses) > 0 {
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Asset %s cannot be deleted because DUT %s is referring this Asset.", asset.GetName(), machinelses[0].GetName()))
+		return status.Error(codes.FailedPrecondition, fmt.Sprintf("Asset %s cannot be deleted because DUT %s is referring this Asset.", asset.GetName(), machinelses[0].GetName()))
 	}
 	// TODO(anushruth): Add validation for servo resources
 	return nil
@@ -488,7 +488,7 @@ func validateRenameAsset(ctx context.Context, asset *ufspb.Asset, newName string
 	}
 	// Ensure that the asset with newName doesn't exist
 	if err := resourceAlreadyExists(ctx, []*Resource{GetAssetResource(newName)}, nil); err != nil {
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Failed to rename %s. %s already exists", asset.GetName(), newName))
+		return status.Error(codes.FailedPrecondition, fmt.Sprintf("Failed to rename %s. %s already exists", asset.GetName(), newName))
 	}
 	return nil
 }

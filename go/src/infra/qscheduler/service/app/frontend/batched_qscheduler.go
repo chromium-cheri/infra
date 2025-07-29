@@ -94,7 +94,7 @@ func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.A
 		tracing.End(span, err)
 	}()
 	if err := r.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 
 	batcher := s.getOrCreateBatcher(ctx, r.SchedulerId)
@@ -109,7 +109,7 @@ func (s *BatchedQSchedulerServer) GetCancellations(ctx context.Context, r *swarm
 		tracing.End(span, err)
 	}()
 	if err = r.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 
 	store := nodestore.For(r.SchedulerId)
@@ -134,7 +134,7 @@ func (s *BatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming.N
 		tracing.End(span, err)
 	}()
 	if err := r.Validate(); err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+		return nil, status.Error(codes.InvalidArgument, err.Error())
 	}
 	batcher := s.getOrCreateBatcher(ctx, r.SchedulerId)
 	return batcher.TryNotify(ctx, r)

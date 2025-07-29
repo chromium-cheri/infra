@@ -53,30 +53,30 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 	// Do not create a gerritClient for test structs with a mockClient.
 	if f.gerritClient == nil {
 		if err := f.createGerritClient(f.authOpts); err != nil {
-			f.LogErr(err.Error())
+			f.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 
 	// Need to call run first to do LUCI auth / set up other shared constructs.
 	if ret, err := f.run(ctx); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return ret
 	}
 	if err := f.validate(ctx); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	propsStruct, err := f.bbClient.GetBuilderInputProps(ctx, getFWBuilderFullName(f.branch, !f.production))
 	if err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	skipPublish := !f.publish
 	if err := bb.SetProperty(propsStruct, "$chromeos/cros_artifacts.skip_publish", skipPublish); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -90,12 +90,12 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 	} else {
 		propsFile, err = os.CreateTemp("", "input_props")
 		if err != nil {
-			f.LogErr(err.Error())
+			f.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		f.LogErr(errors.Annotate(err, "writing input properties to tempfile").Err().Error())
+		f.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if f.propsFile == nil {
@@ -104,7 +104,7 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 	f.bbAddArgs = append(f.bbAddArgs, "-p", fmt.Sprintf("@%s", propsFile.Name()))
 
 	if err := f.runFirmwareBuilder(ctx); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 	return Success

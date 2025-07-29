@@ -2782,46 +2782,46 @@ type UnimplementedInventoryServer struct {
 }
 
 func (*UnimplementedInventoryServer) GetCrosDevices(context.Context, *GetCrosDevicesRequest) (*GetCrosDevicesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetCrosDevices not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetCrosDevices not implemented")
 }
 func (*UnimplementedInventoryServer) UpdateDutsStatus(context.Context, *UpdateDutsStatusRequest) (*UpdateDutsStatusResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateDutsStatus not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateDutsStatus not implemented")
 }
 func (*UnimplementedInventoryServer) GetHwidData(context.Context, *GetHwidDataRequest) (*HwidData, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetHwidData not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetHwidData not implemented")
 }
 func (*UnimplementedInventoryServer) GetManufacturingConfig(context.Context, *GetManufacturingConfigRequest) (*manufacturing.Config, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetManufacturingConfig not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetManufacturingConfig not implemented")
 }
 func (*UnimplementedInventoryServer) GetDeviceConfig(context.Context, *GetDeviceConfigRequest) (*device.Config, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDeviceConfig not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetDeviceConfig not implemented")
 }
 func (*UnimplementedInventoryServer) DeviceConfigsExists(context.Context, *DeviceConfigsExistsRequest) (*DeviceConfigsExistsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeviceConfigsExists not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeviceConfigsExists not implemented")
 }
 func (*UnimplementedInventoryServer) ListDeviceConfigs(context.Context, *ListDeviceConfigsRequest) (*ListDeviceConfigsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListDeviceConfigs not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListDeviceConfigs not implemented")
 }
 func (*UnimplementedInventoryServer) ListCrosDevicesLabConfig(context.Context, *ListCrosDevicesLabConfigRequest) (*ListCrosDevicesLabConfigResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListCrosDevicesLabConfig not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListCrosDevicesLabConfig not implemented")
 }
 func (*UnimplementedInventoryServer) GetDeviceManualRepairRecord(context.Context, *GetDeviceManualRepairRecordRequest) (*GetDeviceManualRepairRecordResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDeviceManualRepairRecord not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetDeviceManualRepairRecord not implemented")
 }
 func (*UnimplementedInventoryServer) CreateDeviceManualRepairRecord(context.Context, *CreateDeviceManualRepairRecordRequest) (*CreateDeviceManualRepairRecordResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateDeviceManualRepairRecord not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateDeviceManualRepairRecord not implemented")
 }
 func (*UnimplementedInventoryServer) UpdateDeviceManualRepairRecord(context.Context, *UpdateDeviceManualRepairRecordRequest) (*UpdateDeviceManualRepairRecordResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateDeviceManualRepairRecord not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateDeviceManualRepairRecord not implemented")
 }
 func (*UnimplementedInventoryServer) ListManualRepairRecords(context.Context, *ListManualRepairRecordsRequest) (*ListManualRepairRecordsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListManualRepairRecords not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListManualRepairRecords not implemented")
 }
 func (*UnimplementedInventoryServer) BatchGetManualRepairRecords(context.Context, *BatchGetManualRepairRecordsRequest) (*BatchGetManualRepairRecordsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchGetManualRepairRecords not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchGetManualRepairRecords not implemented")
 }
 func (*UnimplementedInventoryServer) BatchCreateManualRepairRecords(context.Context, *BatchCreateManualRepairRecordsRequest) (*BatchCreateManualRepairRecordsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchCreateManualRepairRecords not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchCreateManualRepairRecords not implemented")
 }
 
 func RegisterInventoryServer(s prpc.Registrar, srv InventoryServer) {

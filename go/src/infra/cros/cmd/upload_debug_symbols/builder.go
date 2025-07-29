@@ -301,7 +301,7 @@ func upload(task *taskConfig, crash crashConnectionInfo) bool {
 	uploadLogger := log.New(&message, "", logFlags)
 	if task.dryRun {
 		uploadLogger.Printf("Would have uploaded %s (%s) as %s to crash", task.debugFile, task.debugId, task.symbolType)
-		LogOutNoFlags(message.String())
+		LogOutNoFlags("%s", message.String())
 		return true
 	}
 	uploadLogger.Printf("Uploading %s (%s) as %s type\n", task.debugFile, task.debugId, task.symbolType)
@@ -327,7 +327,7 @@ func upload(task *taskConfig, crash crashConnectionInfo) bool {
 		return false
 	}
 	uploadLogger.Printf("%s: SUCCESS\n", crash.url)
-	LogOutNoFlags(message.String())
+	LogOutNoFlags("%s", message.String())
 	return true
 }
 

@@ -11,7 +11,7 @@ import (
 
 func (req *TriggerCronJobReq) Validate() error {
 	if req.JobName == "" {
-		return status.Errorf(codes.InvalidArgument, "Need cron job name to trigger")
+		return status.Error(codes.InvalidArgument, "Need cron job name to trigger")
 	}
 	return nil
 }

@@ -430,11 +430,11 @@ func (s *service) DMesg(req *bols.DMesgRequest, stream bols.BolsService_DMesgSer
 }
 
 func (s *service) WriteFileByBlock(bols.BolsService_WriteFileByBlockServer) error {
-	return status.Errorf(codes.Unimplemented, "method WriteFileByBlock not implemented")
+	return status.Error(codes.Unimplemented, "method WriteFileByBlock not implemented")
 }
 
 func (s *service) ReadFileByBlock(*bols.ReadFileByBlockRequest, bols.BolsService_ReadFileByBlockServer) error {
-	return status.Errorf(codes.Unimplemented, "method ReadFileByBlock not implemented")
+	return status.Error(codes.Unimplemented, "method ReadFileByBlock not implemented")
 }
 
 func (s *service) RunMount(ctx context.Context, req *bols.RunMountRequest) (*bols.RunMountResponse, error) {
@@ -682,11 +682,11 @@ func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (
 }
 
 func (s *service) GetServoTopology(context.Context, *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetServoTopology not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetServoTopology not implemented")
 }
 
 func (s *service) UpdateServoFirmware(context.Context, *bols.UpdateServoFirmwareRequest) (*bols.UpdateServoFirmwareResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateServoFirmware not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateServoFirmware not implemented")
 }
 
 func (s *service) RunFutility(ctx context.Context, req *bols.RunFutilityRequest) (*bols.RunFutilityResponse, error) {
@@ -737,19 +737,19 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 }
 
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetDolosVersion not implemented")
 }
 
 func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateDolosVersion not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateDolosVersion not implemented")
 }
 
 func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDolosStatus not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetDolosStatus not implemented")
 }
 
 func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
+	return nil, status.Error(codes.Unimplemented, "method FindDolosUART not implemented")
 }
 
 // Helper functions.

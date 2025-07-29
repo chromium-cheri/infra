@@ -98,7 +98,7 @@ func validateDeleteMachineLSEPrototype(ctx context.Context, id string) error {
 			errorMsg.WriteString(machinelse.Name + ", ")
 		}
 		logging.Infof(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }

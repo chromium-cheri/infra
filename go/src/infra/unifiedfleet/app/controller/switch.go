@@ -386,7 +386,7 @@ func validateDeleteSwitch(ctx context.Context, s *ufspb.Switch) error {
 			}
 		}
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }

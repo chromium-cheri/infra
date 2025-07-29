@@ -579,16 +579,16 @@ type UnimplementedFleetServer struct {
 }
 
 func (*UnimplementedFleetServer) CreateSession(context.Context, *CreateSessionRequest) (*Session, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateSession not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateSession not implemented")
 }
 func (*UnimplementedFleetServer) GetSession(context.Context, *GetSessionRequest) (*Session, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetSession not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetSession not implemented")
 }
 func (*UnimplementedFleetServer) UpdateSession(context.Context, *UpdateSessionRequest) (*Session, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateSession not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateSession not implemented")
 }
 func (*UnimplementedFleetServer) DeleteSession(context.Context, *DeleteSessionRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteSession not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteSession not implemented")
 }
 
 func RegisterFleetServer(s prpc.Registrar, srv FleetServer) {

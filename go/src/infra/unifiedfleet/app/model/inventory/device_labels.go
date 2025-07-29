@@ -72,7 +72,7 @@ func QueryDeviceLabelsByPropertyName(ctx context.Context, propertyName, id strin
 	var entities []*DeviceLabelsEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No labels found for the query: %s=%s", propertyName, id)

@@ -1218,7 +1218,7 @@ func updateDeviceConfigWithAssetInfo(ctx context.Context, id string, devConfig *
 // getSchedulableLabels gets Swarming schedulable labels based on DutAttributes.
 func getSchedulableLabels(ctx context.Context, machine *ufspb.Machine, lse *ufspb.MachineLSE, state *chromeosLab.DutState, hwidData *ufspb.HwidData) (map[string]*ufspb.SchedulableLabelValues, error) {
 	if crosMachine := machine.GetChromeosMachine(); crosMachine == nil {
-		return nil, status.Errorf(codes.FailedPrecondition, "machine cannot be empty.")
+		return nil, status.Error(codes.FailedPrecondition, "machine cannot be empty.")
 	}
 
 	logging.Debugf(ctx, "getSchedulableLabels: listing all DutAttributes")
@@ -1349,7 +1349,7 @@ func validateRenameDUT(ctx context.Context, oldName, newName string, lse *ufspb.
 		return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", oldName).Err()
 	}
 	if len(schedulingUnits) > 0 {
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT %s is associated with SchedulingUnit %s. It's not possible to rename this at the moment", oldName, schedulingUnits[0].GetName()))
+		return status.Error(codes.FailedPrecondition, fmt.Sprintf("DUT %s is associated with SchedulingUnit %s. It's not possible to rename this at the moment", oldName, schedulingUnits[0].GetName()))
 	}
 	return nil
 }

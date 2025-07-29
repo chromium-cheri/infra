@@ -284,7 +284,7 @@ func (e *generateBatchSummary) generateBenchmarkCSVs(resultsDir string, p preset
 	for b, storyResults := range experimentResults {
 		_, found := (*p.BatchSummaryReportSpec)[b]
 		if !found {
-			fmt.Printf("Preset does not define metrics for benchmark " + b)
+			fmt.Printf("Preset does not define metrics for benchmark %s", b)
 			continue
 		}
 		metrics := (*p.BatchSummaryReportSpec)[b].Metrics
@@ -359,7 +359,7 @@ func (e *generateBatchSummary) generateRawCSV(resultsDir string, p preset, exper
 
 		_, found := (*p.BatchSummaryReportSpec)[b]
 		if !found {
-			fmt.Printf("Preset does not define metrics for benchmark " + b)
+			fmt.Printf("Preset does not define metrics for benchmark %s", b)
 			continue
 		}
 		metrics := (*p.BatchSummaryReportSpec)[b].Metrics

@@ -46,9 +46,9 @@ func GetServiceConfig(ctx context.Context) (*ServiceConfig, error) {
 		return &e.Data, nil
 	}
 	if datastore.IsErrNoSuchEntity(err) {
-		return nil, status.Errorf(codes.NotFound, fmt.Sprintf("Entity not found %s", serviceConfigID))
+		return nil, status.Error(codes.NotFound, fmt.Sprintf("Entity not found %s", serviceConfigID))
 	}
-	return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+	return nil, status.Error(codes.Internal, ufsds.InternalError)
 }
 
 func UpdateServiceConfig(ctx context.Context, sc *ServiceConfig) error {
@@ -57,7 +57,7 @@ func UpdateServiceConfig(ctx context.Context, sc *ServiceConfig) error {
 	if err := datastore.Put(ctx, &scEntity); err != nil {
 		logging.Errorf(ctx, "Failed to update service config: %s", err)
 		fmt.Println(err)
-		return status.Errorf(codes.Internal, ufsds.InternalError)
+		return status.Error(codes.Internal, ufsds.InternalError)
 	}
 	return nil
 }

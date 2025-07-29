@@ -193,7 +193,7 @@ func ListDeviceConfigs(ctx context.Context, pageSize int32, pageToken string, fi
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list device configs %s", err)
-		return nil, "", status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", ufsds.InternalError, err.Error()))
+		return nil, "", status.Error(codes.Internal, fmt.Sprintf("%s: %s", ufsds.InternalError, err.Error()))
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

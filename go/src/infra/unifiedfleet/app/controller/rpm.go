@@ -264,7 +264,7 @@ func validateDeleteRPM(ctx context.Context, rpm *ufspb.RPM) error {
 			}
 		}
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }
