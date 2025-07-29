@@ -16,8 +16,10 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 
 	commonlib "go.chromium.org/infra/cros/cmd/common_lib/common"
+	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/builders"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/common"
+	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/generators"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/helpers"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/dynamic_updates/interfaces"
 	"go.chromium.org/infra/cros/cmd/ctpv2-filters/common/test_plan"
@@ -125,11 +127,50 @@ func (DH *DynamicFirmwareProvisionHelper) GenerateProvisionRequest(ctx context.C
 		containerBuilders = append(containerBuilders, newFirmwareProvisionContainer(taskID))
 	}
 
-	return helpers.GenerateProvisionRequest(
+	err := GenerateFWProvisionRequest(
 		req, taskID, deviceID,
 		containerBuilders,
 		DH.newFirmwareInstallRequest(test_plan.IsAlRun(req)),
 	)
+	if err != nil {
+		return err
+	}
+	return nil
+}
+
+// GenerateFWProvisionRequest provides some defaults for a provision request,
+// while also requiring some variable inputs between differing flavors.
+func GenerateFWProvisionRequest(
+	req *api.InternalTestplan,
+	taskId *common.TaskIdentifier,
+	deviceId *common.DeviceIdentifier,
+	provisionContainers []*builders.ContainerBuilder,
+	provisionInstallRequest *interfaces.ProvisionTaskInstallRequest) error {
+
+	provisionGenerator := generators.NewProvisionTaskGenerator(
+		taskId.Id, taskId.Id, deviceId.Id,
+		provisionContainers,
+		common.PrependTaskWrapper(common.FindFirst(api.FocalTaskFinder_TEST)),
+		DefaultFWProvisionStartUpRequest(deviceId),
+		provisionInstallRequest,
+	)
+
+	return dynamic_updates.AppendUserDefinedDynamicUpdates(&req.SuiteInfo.SuiteMetadata.DynamicUpdates, provisionGenerator.Generate)
+}
+
+// DefaultFWProvisionStartUpRequest outlines the default values
+// typically required for starting up a provision task.
+func DefaultFWProvisionStartUpRequest(deviceId *common.DeviceIdentifier) *interfaces.ProvisionTaskStartUpRequest {
+	servoTaskIdentifier := common.NewTaskIdentifier(common.ServoNexus).AddDeviceId(deviceId)
+	lsNexusTaskIdentifier := common.NewTaskIdentifier(common.LSNexus).AddDeviceId(deviceId)
+	return &interfaces.ProvisionTaskStartUpRequest{
+		DynamicInputs: map[string]string{
+			"dut":            deviceId.GetDevice("dut"),
+			"dutServer":      deviceId.GetCrosDutServer(),
+			"servoNexusAddr": servoTaskIdentifier.Id,
+			"lsNexusAddr":    lsNexusTaskIdentifier.Id,
+		},
+	}
 }
 
 // newFirmwareInstallRequest creates placeholder firmware configs
