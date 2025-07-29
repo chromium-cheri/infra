@@ -16,6 +16,23 @@
       "message": "!ping",
       "revId": "befc0748eac90dc868f91301113d2b39b5dad1dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499b576a_58036be2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-07-29T20:53:25Z",
+      "side": 1,
+      "message": "I think the LICENSE file is removed here. Should I add it back from github repo?",
+      "revId": "befc0748eac90dc868f91301113d2b39b5dad1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
