@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/bigquery"
+	"golang.org/x/sync/semaphore"
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -247,6 +248,10 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateRequests(ctx context.Context, step *
 	errCount := 0
 	buildMap := map[string]*data.BuildRequest{}
 	shardMap := map[string]int{}
+	// Limit the number of requests that can be generated in parallel.
+	// This will help ensure memory usage doesn't explode too high during
+	// large suites.
+	var wgWorkerPool = semaphore.NewWeighted(100)
 	var wg sync.WaitGroup
 	var mu sync.Mutex
 	for _, trReq := range cmd.MiddledOutResp.TrReqs {
@@ -268,6 +273,7 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateRequests(ctx context.Context, step *
 
 		wg.Add(1)
 		go func(trReq *data.TrRequest, modifiedKey string, shardNum int, buildReq *data.BuildRequest) {
+			_ = wgWorkerPool.Acquire(ctx, 1)
 			defer wg.Done()
 			req, err := cmd.GenerateReq(ctx, trReq, modifiedKey, shardNum)
 			if err != nil {
@@ -282,6 +288,7 @@ func (cmd *GenerateTrv2RequestsCmd) GenerateRequests(ctx context.Context, step *
 			mu.Lock()
 			buildMap[modifiedKey] = buildReq
 			mu.Unlock()
+			wgWorkerPool.Release(1)
 
 		}(trReq, modifiedKey, shardMap[key], buildReq)
 	}
