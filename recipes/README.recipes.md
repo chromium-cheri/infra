@@ -26,7 +26,7 @@
   * [build_from_tarball](#recipes-build_from_tarball)
   * [build_wheels](#recipes-build_wheels)
   * [buildenv:examples/simple](#recipes-buildenv_examples_simple)
-  * [buildinfra](#recipes-buildinfra) &mdash; Recipe to run tryjobs for build repo.
+  * [buildinfra](#recipes-buildinfra) &mdash; Recipe to run ci/try for build repo.
   * [chromium_bootstrap/test](#recipes-chromium_bootstrap_test) &mdash; This recipe verifies importing of chromium bootstrap protos.
   * [cloudbuildhelper:examples/discover](#recipes-cloudbuildhelper_examples_discover)
   * [cloudbuildhelper:examples/full](#recipes-cloudbuildhelper_examples_full)
@@ -1635,7 +1635,7 @@ This recipe builds and packages third party software, such as Git.
 [DEPS](/recipes/recipes/buildinfra.py#20): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/golang][recipe_engine/recipe_modules/golang], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/resultdb][recipe_engine/recipe_modules/resultdb], [recipe\_engine/step][recipe_engine/recipe_modules/step]
 
 
-Recipe to run tryjobs for build repo.
+Recipe to run ci/try for build repo.
 
 This refers to https://chromium.googlesource.com/build,
 and is not to be confused with other repositories such as
