@@ -77,7 +77,7 @@ var (
 	MachineLSEDeploymentTitle  = []string{"Serial Number", "Hostname", "Deployment Identifier", "Deployment Env", "UpdateTime"}
 	VMFreeSlotTitle            = []string{"Host", "OS Version", "Zone", "Virtual Datacenter", "Rack", "Machine(s)", "Nic", "Vlan", "IP", "State", "Free slots", "DeploymentTicket", "Description", "UpdateTime"}
 	VMFreeSlotFullTitle        = []string{"Host", "OS Version", "Manufacturer", "Machine", "Zone", "Virtual Datacenter", "Rack", "Nic", "IP", "Vlan", "MAC Address", "State", "Free slots", "Description", "UpdateTime"}
-	ZoneTitle                  = []string{"Name", "EnumName", "Department"}
+	ZoneTitle                  = []string{"Name", "EnumName", "Department", "IsDeprecated"}
 	StateTitle                 = []string{"Name", "EnumName", "Description"}
 	AssetTitle                 = []string{"Asset Name", "Zone", "Rack", "Barcode", "Serial Number", "Hardware ID", "Model", "AssetType", "MacAddress", "SKU", "Phase", "Build Target", "Realm", "Tags", "UpdateTime"}
 	CachingServiceTitle        = []string{"CachingService Name", "Port", "Zones", "Subnets", "Primary", "Secondary", "State", "Description", "UpdateTime"}

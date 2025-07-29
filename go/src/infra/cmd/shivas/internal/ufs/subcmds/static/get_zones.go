@@ -5,9 +5,12 @@
 package static
 
 import (
+	"strconv"
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"google.golang.org/protobuf/reflect/protoreflect"
+	"google.golang.org/protobuf/types/descriptorpb"
 
 	"go.chromium.org/luci/auth/client/authcli"
 
@@ -48,15 +51,17 @@ type getZones struct {
 }
 
 type zone struct {
-	Name       string `json:"Name"`
-	EnumName   string `json:"EnumName"`
-	Department string `json:"Department"`
+	Name         string `json:"Name"`
+	EnumName     string `json:"EnumName"`
+	Department   string `json:"Department"`
+	IsDeprecated bool   `json:"IsDeprecated"`
 }
 
 type noEmitZone struct {
-	Name       string `json:"Name,omitempty"`
-	EnumName   string `json:"EnumName,omitempty"`
-	Department string `json:"Department,omitempty"`
+	Name         string `json:"Name,omitempty"`
+	EnumName     string `json:"EnumName,omitempty"`
+	Department   string `json:"Department,omitempty"`
+	IsDeprecated bool   `json:"IsDeprecated,omitempty"`
 }
 
 func (c *getZones) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -85,16 +90,24 @@ func (c *getZones) innerRun(a subcommands.Application, args []string, env subcom
 	return nil
 }
 
+func isZoneDeprecated(zoneValue int32) bool {
+	var z ufspb.Zone
+	eDesc := ufspb.File_go_chromium_org_infra_unifiedfleet_api_v1_models_location_proto.Enums().ByName(protoreflect.Name(z.Descriptor().Name()))
+
+	return eDesc.Values().ByNumber(protoreflect.EnumNumber(zoneValue)).Options().(*descriptorpb.EnumValueOptions).GetDeprecated()
+}
+
 func getEmitZones(keysOnly bool) []*zone {
 	zones := make([]*zone, 0)
-	for zoneValue := range ufspb.Zone_value {
-		if !strings.Contains(zoneValue, "UNSPECIFIED") {
+	for zoneName, zoneValue := range ufspb.Zone_value {
+		if !strings.Contains(zoneName, "UNSPECIFIED") {
 			z := &zone{
-				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneValue, "_")),
+				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneName, "_")),
 			}
 			if !keysOnly {
-				z.EnumName = zoneValue
-				z.Department = ufsUtil.ToUFSDept(zoneValue)
+				z.EnumName = zoneName
+				z.Department = ufsUtil.ToUFSDept(zoneName)
+				z.IsDeprecated = isZoneDeprecated(zoneValue)
 			}
 			zones = append(zones, z)
 		}
@@ -104,14 +117,15 @@ func getEmitZones(keysOnly bool) []*zone {
 
 func getNoEmitZones(keysOnly bool) []*noEmitZone {
 	zones := make([]*noEmitZone, 0)
-	for zoneValue := range ufspb.Zone_value {
-		if !strings.Contains(zoneValue, "UNSPECIFIED") {
+	for zoneName, zoneValue := range ufspb.Zone_value {
+		if !strings.Contains(zoneName, "UNSPECIFIED") {
 			z := &noEmitZone{
-				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneValue, "_")),
+				Name: strings.ToLower(ufsUtil.GetSuffixAfterSeparator(zoneName, "_")),
 			}
 			if !keysOnly {
-				z.EnumName = zoneValue
-				z.Department = ufsUtil.ToUFSDept(zoneValue)
+				z.EnumName = zoneName
+				z.Department = ufsUtil.ToUFSDept(zoneName)
+				z.IsDeprecated = isZoneDeprecated(zoneValue)
 			}
 			zones = append(zones, z)
 		}
@@ -130,6 +144,7 @@ func outputZoneStr(zones []*zone, keysOnly bool) [][]string {
 			zones[i].Name,
 			zones[i].EnumName,
 			zones[i].Department,
+			strconv.FormatBool(zones[i].IsDeprecated),
 		}
 	}
 	return res
