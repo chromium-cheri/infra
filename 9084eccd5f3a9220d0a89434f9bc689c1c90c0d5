@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce352a5_6e369827",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-29T05:03:33Z",
+      "side": 1,
+      "message": "if user explicitly define \":inputs\" label, it is used. no change in current behavior.\n\nif user doesn\u0027t define \":inputs\" label, but refer \":inputs\", it expands by inputs of targets. user needs to know this feature to use.",
+      "parentUuid": "8140e033_5d228928",
+      "range": {
+        "startLine": 286,
+        "startChar": 5,
+        "endLine": 286,
+        "endChar": 6
+      },
+      "revId": "9084eccd5f3a9220d0a89434f9bc689c1c90c0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1bffe6a_f0105515",
