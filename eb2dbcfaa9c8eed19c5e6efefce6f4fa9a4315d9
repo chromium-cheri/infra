@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a9b4cd_4051f6d9",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-29T22:36:58Z",
+      "side": 1,
+      "message": "`isRBE` is confusing since RBE is used by others to mean RE compatible systems such as bazel. Example: \n\nengflow: https://docs.engflow.com/re/config/authentication.html\nenvoy: https://github.com/envoyproxy/envoy/milestone/105\nmsft: internal RBE",
+      "revId": "eb2dbcfaa9c8eed19c5e6efefce6f4fa9a4315d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01da1c93_f94af521",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-29T22:36:58Z",
+      "side": 1,
+      "message": "matches `subcmd/ninja` and `subcmd/recall`",
+      "revId": "eb2dbcfaa9c8eed19c5e6efefce6f4fa9a4315d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
