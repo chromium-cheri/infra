@@ -75,7 +75,7 @@ func (c *waitTaskRun) innerRun(a subcommands.Application, env subcommands.Env) e
 func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcommands.Env) (*skylab_tool.WaitTaskResult, error) {
 	taskID, err := parseBBTaskID(c.Flags.Arg(0))
 	if err != nil {
-		return nil, cmdlib.NewUsageError(c.Flags, err.Error())
+		return nil, cmdlib.NewUsageError(c.Flags, "%s", err.Error())
 	}
 
 	ctx := cli.GetContext(a, c, env)

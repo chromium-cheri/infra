@@ -138,24 +138,24 @@ func (c *createBranch) Run(a subcommands.Application, args []string,
 	ctx := context.Background()
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to configure auth").Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "failed to configure auth").Err().Error())
 		return 2
 	}
 
 	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "Please run `%s auth-login` and sign in with your @google.com account", os.Args[0]).Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "Please run `%s auth-login` and sign in with your @google.com account", os.Args[0]).Err().Error())
 		return 3
 	}
 
 	gitilesClient, err := gerrit.NewClient(authedClient)
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to create gitiles client").Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "failed to create gitiles client").Err().Error())
 		return 4
 	}
 	gsClient, err := gs.NewProdClient(ctx, authedClient)
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to create gs client").Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "failed to create gs client").Err().Error())
 		return 5
 	}
 
@@ -171,7 +171,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 	if c.Push && !c.SkipGroupCheck {
 		inGroup, err := branch.CheckSelfGroupMembership(authedClient, "https://chromium-review.googlesource.com", branchCreatorGroup)
 		if err != nil {
-			bc.LogErr(errors.Annotate(err, "failed to confirm that the running user is in %v", branchCreatorGroup).Err().Error())
+			bc.LogErr("%s", errors.Annotate(err, "failed to confirm that the running user is in %v", branchCreatorGroup).Err().Error())
 			return 1
 		}
 		if !inGroup {
@@ -185,7 +185,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 		// Branch from file.
 		file, err := manifestutil.LoadManifestFromFileWithIncludes(c.file)
 		if err != nil {
-			bc.LogErr(errors.Annotate(err, "Error: Failed to load manifest from file ").Err().Error())
+			bc.LogErr("%s", errors.Annotate(err, "Error: Failed to load manifest from file ").Err().Error())
 			return 1
 		}
 		bc.LogOut("Got manifest from filepath %v", c.file)
@@ -209,7 +209,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 	// main or the name of the Chrome OS branch.
 	manifestInternal, err := bc.WorkingManifest.GetProjectByPath("manifest-internal")
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "Could not get manifest-internal project.").Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "Could not get manifest-internal project.").Err().Error())
 		return 1
 	}
 	sourceRevision := manifestInternal.Revision
@@ -239,13 +239,13 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 		externalGerritURL, versionProject.Name, versionProject.Revision, mv.VersionFileProjectPath, shared.LongerOpts)
 
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "failed to fetch versionFile").Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "failed to fetch versionFile").Err().Error())
 		return 1
 	}
 
 	vinfo, err := mv.ParseVersionInfo([]byte(versionFile))
 	if err != nil {
-		bc.LogErr(errors.Annotate(err, "error reading version").Err().Error())
+		bc.LogErr("%s", errors.Annotate(err, "error reading version").Err().Error())
 		return 1
 	}
 
@@ -277,7 +277,7 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 	branchName := branch.NewBranchName(vinfo, c.custom, c.descriptor, c.release, c.factory, c.firmware, c.stabilize)
 	componentToBump, err := branch.WhichVersionShouldBump(vinfo)
 	if err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 
@@ -295,25 +295,25 @@ func (c *createBranch) innerRun(ctx context.Context, bc *branch.Client, authedCl
 
 	projectBranches, err := bc.GerritProjectBranches(branches)
 	if err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 
 	// Repair manifest repositories.
 	if err = bc.RepairManifestRepositories(branches, !c.Push, c.Force); err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 
 	// Create git branches for new branch. Exclude the ManifestProjects, which we just updated.
 	if err = bc.CreateRemoteBranchesAPI(authedClient, branch.GetNonManifestBranches(projectBranches), !c.Push, c.gerritWriteQPS, c.skipRetries, c.isTest); err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 
 	// Bump version.
 	if err = bc.BumpForCreate(componentToBump, &vinfo, c.release, c.Push, branchName, sourceUpstream); err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 

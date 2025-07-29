@@ -314,58 +314,58 @@ func (c *updateAsset) validateArgs() error {
 			errFmtStr = "Wrong usage!!\n '-scan' is already specified. '%s' cannot be specified at the same time."
 		}
 		if c.name != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-name"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-name")
 		}
 		if c.location != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-location"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-location")
 		}
 		if c.zone != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-zone"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-zone")
 		}
 		if c.aisle != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-aisle"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-aisle")
 		}
 		if c.row != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-row"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-row")
 		}
 		if c.shelf != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-shelf"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-shelf")
 		}
 		if c.rack != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-rack"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-rack")
 		}
 		if c.racknumber != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-racknumber"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-racknumber")
 		}
 		if c.position != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-position"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-position")
 		}
 		if c.barcode != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-barcode"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-barcode")
 		}
 		if c.assetType != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-barcode"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-barcode")
 		}
 		if c.model != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-model"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-model")
 		}
 		if c.costcenter != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-costcenter"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-costcenter")
 		}
 		if c.gcn != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-gcn"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-gcn")
 		}
 		if c.board != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-board"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-board")
 		}
 		if c.reference != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-reference"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-reference")
 		}
 		if c.mac != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-mac"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-mac")
 		}
 		if c.phase != "" {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-phase"))
+			return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-phase")
 		}
 	}
 	if c.newSpecsFile == "" && !c.scan {
@@ -387,28 +387,28 @@ func (c *updateAsset) validateArgs() error {
 		if c.location != "" {
 			errFmtStr := "Wrong usage!!\n '-location' is already specified. '%s' cannot be specified at the same time."
 			if c.zone != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-zone"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-zone")
 			}
 			if c.aisle != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-aisle"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-aisle")
 			}
 			if c.row != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-row"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-row")
 			}
 			if c.shelf != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-shelf"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-shelf")
 			}
 			if c.rack != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-rack"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-rack")
 			}
 			if c.racknumber != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-racknumber"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-racknumber")
 			}
 			if c.position != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-position"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-position")
 			}
 			if c.barcode != "" {
-				return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf(errFmtStr, "-barcode"))
+				return cmdlib.NewQuietUsageError(c.Flags, errFmtStr, "-barcode")
 			}
 		}
 	}

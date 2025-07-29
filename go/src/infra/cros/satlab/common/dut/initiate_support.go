@@ -482,7 +482,7 @@ func (c *InitiateSupportRun) uploadConfigToBucket(config string, ctx context.Con
 	}
 
 	filePath := fmt.Sprintf("support/%s-config", c.SatlabID)
-	writer := client.Bucket(bucket).Object(fmt.Sprintf(filePath)).NewWriter(ctx)
+	writer := client.Bucket(bucket).Object(filePath).NewWriter(ctx)
 
 	defer writer.Close()
 

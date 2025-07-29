@@ -78,7 +78,7 @@ func (r *relatedRun) CreateOAuthGerritClient(ctx context.Context) (gerrit.Client
 	gerritClient, err := gerrit.NewClient(authedClient)
 	if err != nil {
 		r.LogErr("Failed to create gerrit client")
-		r.LogErr(fmt.Sprintf("Error: %s", err))
+		r.LogErr("Error: %s", err)
 		return nil, err
 	}
 
@@ -117,7 +117,7 @@ func (r *relatedRun) Run(a subcommands.Application, args []string, env subcomman
 
 	// Validate command args.
 	if err := r.validate(); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return 1
 	}
 
@@ -137,12 +137,12 @@ func (r *relatedRun) Run(a subcommands.Application, args []string, env subcomman
 	// Get request info from input JSON.
 	inputBytes, err := os.ReadFile(r.inputJSON)
 	if err != nil {
-		r.LogErr(fmt.Sprintf("Failed reading %s. Error: %s", r.inputJSON, err))
+		r.LogErr("Failed reading %s. Error: %s", r.inputJSON, err)
 		return 3
 	}
 	req := &pb.GerritChange{}
 	if err := unmarshaler.Unmarshal(bytes.NewReader(inputBytes), req); err != nil {
-		r.LogErr(fmt.Sprintf("Failed unmarshalling %s. Error: %s", r.inputJSON, err))
+		r.LogErr("Failed unmarshalling %s. Error: %s", r.inputJSON, err)
 		return 4
 	}
 	host := req.Host
@@ -153,7 +153,7 @@ func (r *relatedRun) Run(a subcommands.Application, args []string, env subcomman
 	relatedChanges, err := r.gerritClient.GetRelatedChanges(ctx, host, changeNumber)
 
 	if err != nil {
-		r.LogErr(fmt.Sprintf("Failed to check related changes for GetRelatedChanges(ctx, %s, %d): %s", host, changeNumber, err))
+		r.LogErr("Failed to check related changes for GetRelatedChanges(ctx, %s, %d): %s", host, changeNumber, err)
 		return 5
 	}
 
@@ -175,7 +175,7 @@ func (r *relatedRun) Run(a subcommands.Application, args []string, env subcomman
 	// Write output
 	err = r.writeOutput(output)
 	if err != nil {
-		r.LogErr(fmt.Sprintf("Failed write output. Error: %s", err))
+		r.LogErr("Failed write output. Error: %s", err)
 		return 6
 	}
 

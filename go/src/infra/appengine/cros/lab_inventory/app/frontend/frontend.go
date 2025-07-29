@@ -48,7 +48,7 @@ func checkAccess(ctx context.Context, rpcName string, _ proto.Message) (context.
 		accessGroup = cfg.GetPrivilegedWriters()
 	default:
 		logging.Warningf(ctx, "RPC %s doesn't set proper permission", rpcName)
-		return ctx, status.Errorf(codes.Unimplemented, rpcName)
+		return ctx, status.Errorf(codes.Unimplemented, "%s", rpcName)
 	}
 	group := accessGroup.GetValue()
 	allow, err := auth.IsMember(ctx, group)

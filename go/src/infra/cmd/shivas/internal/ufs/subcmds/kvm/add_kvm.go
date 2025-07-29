@@ -111,7 +111,7 @@ func (c *addKVM) innerRun(a subcommands.Application, args []string, env subcomma
 		}
 	}
 	if !ufsUtil.ValidateTags(kvm.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateKVM(ctx, &ufsAPI.CreateKVMRequest{
 		KVM:   &kvm,

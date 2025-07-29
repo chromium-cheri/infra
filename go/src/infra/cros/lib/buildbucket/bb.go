@@ -149,13 +149,13 @@ func (c *Client) runBBCmd(ctx context.Context, dryRun bool, subcommand string, a
 func (c *Client) BBAdd(ctx context.Context, dryRun bool, args ...string) (string, error) {
 	stdout, stderr, err := c.runBBCmd(ctx, dryRun, "add", args...)
 	if err != nil {
-		c.LogErr(stderr)
+		c.LogErr("%s", stderr)
 		return "", err
 	}
 	if dryRun {
 		return "dry_run_bbid", nil
 	}
-	c.LogOut("\n" + strings.Split(stdout, "\n")[0])
+	c.LogOut("\n%s", strings.Split(stdout, "\n")[0])
 	bbidRegexp := regexp.MustCompile(`http:\/\/ci.chromium.org\/b\/(?P<bbid>\d+) `)
 	matches := bbidRegexp.FindStringSubmatch(stdout)
 	if matches == nil {
@@ -179,7 +179,7 @@ func FakeBBAddRunner(args []string, bbid string) cmd.FakeCommandRunner {
 func (c *Client) BBBuilders(ctx context.Context, bucket string) ([]string, error) {
 	stdout, stderr, err := c.runBBCmd(ctx, false, "builders", fmt.Sprintf("chromeos/%s", bucket))
 	if err != nil {
-		c.LogErr(stderr)
+		c.LogErr("%s", stderr)
 		return []string{}, err
 	}
 	return strings.Split(stdout, "\n"), nil
