@@ -70,6 +70,30 @@
       },
       "revId": "3e88cef8e022fa4bf6179904fe85a972a0a26fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffd5a290_dee22cc9",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-29T09:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4304b630_0aed9ba9",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "3e88cef8e022fa4bf6179904fe85a972a0a26fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
