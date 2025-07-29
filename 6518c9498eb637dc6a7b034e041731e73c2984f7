@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1deb8c40_35755890",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-29T01:53:54Z",
+      "side": 1,
+      "message": "please correct me `in` is original DUT and it is not changing, so comparsing of the mock with unchanged in.\n\nthat is ok as we check that original did not changed from the mock. can we addd also check that originalDut is equal to deepCopyDUT, and originalDut does not equal to in?",
+      "range": {
+        "startLine": 1086,
+        "startChar": 3,
+        "endLine": 1086,
+        "endChar": 119
+      },
+      "revId": "6518c9498eb637dc6a7b034e041731e73c2984f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
