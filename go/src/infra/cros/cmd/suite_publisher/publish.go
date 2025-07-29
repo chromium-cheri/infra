@@ -99,33 +99,33 @@ func (s *suitePublisher) Run(a subcommands.Application, args []string, env subco
 	authenticator, err := s.newAuthenticator(ctx)
 	if err != nil {
 		err = errors.Wrap(err, "failed to create authenticator")
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 2
 	}
 	authToken, err := authenticator.TokenSource()
 	if err != nil {
 		err = errors.Wrap(err, "failed to create token source")
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 3
 	}
 	bqClient, err := bigquery.NewClient(ctx, s.project, option.WithTokenSource(authToken))
 	if err != nil {
 		err = errors.Wrap(err, "failed to create bigquery client")
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 4
 	}
 	ret = 0
 	defer func() {
 		if err := bqClient.Close(); err != nil {
 			err = errors.Wrap(err, "failed to close bigquery client")
-			LogErr(err.Error())
+			LogErr("%s", err.Error())
 			ret = 1
 		}
 	}()
 
 	if err := s.publishSuites(ctx, bqClient); err != nil {
 		err = errors.Wrap(err, "failed to publish suites")
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		ret = 1
 	}
 	return ret

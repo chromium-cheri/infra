@@ -110,13 +110,13 @@ func (r *releaseRun) checkChildrenExist(ctx context.Context) error {
 // Run provides the logic for a `try release` command run.
 func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcommands.Env) int {
 	if err := r.validate(); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	if r.production && !r.skipProductionPrompt {
 		if yes, err := r.promptYes(); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		} else if !yes {
 			r.LogOut("Exiting.")
@@ -126,21 +126,21 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 
 	ctx := context.Background()
 	if ret, err := r.run(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return ret
 	}
 
 	if err := r.checkChildrenExist(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	propsStruct, err := r.bbClient.GetBuilderInputProps(ctx, r.getReleaseOrchestratorName())
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		if strings.Contains(err.Error(), "not found") {
 			if strings.HasPrefix(r.branch, "stabilize-") {
-				r.LogErr(fmt.Sprintf("Builder not found, is '%s' defined in stabilize_builders.textpb?", r.branch))
+				r.LogErr("Builder not found, is '%s' defined in stabilize_builders.textpb?", r.branch)
 			}
 		}
 		return CmdError
@@ -153,12 +153,12 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 	// This can be removed after it has baked for a sufficiently long period of
 	// time (several quarters).
 	if err := bb.SetProperty(propsStruct, "$chromeos/cros_try.supported_build", true); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	if err := bb.SetProperty(propsStruct, "build_failures_fatal", true); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -167,7 +167,7 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 		// build planning, which is meaningless for release builds and drops
 		// all children. This property skips pruning.
 		if err := bb.SetProperty(propsStruct, "$chromeos/build_plan.disable_build_plan_pruning", true); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(r.patches)...)
@@ -175,20 +175,20 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 
 	if r.useProdTests {
 		if err := bb.SetProperty(propsStruct, "$chromeos/cros_test_plan.use_prod_config", true); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 
 	if err := bb.SetProperty(propsStruct, "$chromeos/orch_menu.schedule_public_build", false); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	if r.skipPaygen {
 		r.LogOutIfVerbose("Setting skip paygen.")
 		if err := bb.SetProperty(propsStruct, "$chromeos/orch_menu.skip_paygen", true); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
@@ -197,15 +197,15 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 		r.LogOutIfVerbose("Setting channel override: %v", r.channelOverride)
 		channelList, err := parseChannelOverride(r.channelOverride)
 		if err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 		if err := bb.SetProperty(propsStruct, "$chromeos/cros_infra_config.override_release_channels", channelList); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 		if err := bb.SetProperty(propsStruct, "$chromeos/cros_infra_config.should_override_release_channels", true); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
@@ -213,7 +213,7 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 	if len(r.buildTargets) > 0 {
 		r.LogOutIfVerbose("Setting build targets: %v", r.buildTargets)
 		if err := bb.SetProperty(propsStruct, "$chromeos/orch_menu.child_builds", r.getReleaseBuilderNames()); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
@@ -224,13 +224,13 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 	} else {
 		propsFile, err = os.CreateTemp("", "input_props")
 		if err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 	r.LogOutIfVerbose("Running with the following props: %v", propsStruct)
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		r.LogErr(errors.Annotate(err, "writing input properties to tempfile").Err().Error())
+		r.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if r.propsFile == nil {
@@ -239,7 +239,7 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 	r.bbAddArgs = append(r.bbAddArgs, "-p", fmt.Sprintf("@%s", propsFile.Name()))
 
 	if err := r.runReleaseOrchestrator(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -253,7 +253,7 @@ func (r *releaseRun) Run(_ subcommands.Application, _ []string, _ subcommands.En
 	// Do not create a gerritClient for test structs with a mockClient.
 	if r.gerritClient == nil {
 		if err := r.createGerritClient(r.authOpts); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}

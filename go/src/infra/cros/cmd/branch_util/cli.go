@@ -91,7 +91,7 @@ func Run(c branchCommand, a subcommands.Application, args []string, env subcomma
 	// Validate flags/arguments.
 	ok, errMsg := c.validate(args)
 	if !ok {
-		fmt.Fprintf(a.GetErr(), errMsg+"\n")
+		fmt.Fprintf(a.GetErr(), "%s\n", errMsg)
 		return 1
 	}
 
