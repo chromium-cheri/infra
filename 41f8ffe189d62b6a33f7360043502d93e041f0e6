@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1a4514_e3a7f6bb",
+        "filename": "go/src/infra/build/siso/build/stats.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-29T05:35:54Z",
+      "side": 1,
+      "message": "Why not calling it ClangDeps or ClangScanDeps?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 9
+      },
+      "revId": "41f8ffe189d62b6a33f7360043502d93e041f0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
