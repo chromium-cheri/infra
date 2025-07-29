@@ -46,6 +46,30 @@
       },
       "revId": "3e88cef8e022fa4bf6179904fe85a972a0a26fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4304b630_0aed9ba9",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-29T09:41:33Z",
+      "side": 1,
+      "message": "Hmm, I feel consistency with other infra project is not so important here.\nAnd prefer to have fewer places to change when we update the OS version e.g. change os args only rather than updating name arg too.\nAlso note that changing builder name here might hide build history as it is part of builder URL.\n\n\u003e It seems notable that dev.star has CI builders for both win10 and win11\n\ndev.star is for builders running on dev infra environment rather than for testing some repository. And I guess we check win10 and win11 bots running normally on that environment by using infra repository.\nhttps://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/infra-continuous-win10-64\nhttps://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/infra-continuous-win11-64",
+      "parentUuid": "2788e100_d9bc464e",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "3e88cef8e022fa4bf6179904fe85a972a0a26fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
