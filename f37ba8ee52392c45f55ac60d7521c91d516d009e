@@ -16,6 +16,23 @@
       "message": "lgtm (the one time I would have liked an llm to scan the cl contents...)",
       "revId": "f37ba8ee52392c45f55ac60d7521c91d516d009e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d59c3d_ea1ee4de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-29T23:09:41Z",
+      "side": 1,
+      "message": "I have permission via normal means for all files except for publish.go .\n\nI want to unblock upgrading the",
+      "revId": "f37ba8ee52392c45f55ac60d7521c91d516d009e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
