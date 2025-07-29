@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75387aef_0fa0a2c1",
+        "filename": "recipes/recipes/buildinfra.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-29T08:31:45Z",
+      "side": 1,
+      "message": "I feeel this kind of check is redundant and better to remove for simplicity.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 77
+      },
+      "revId": "9b466702521815e1b7f9e6f9ae8b6ece09dfe3f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -93,6 +93,30 @@
       },
       "revId": "84dc5bab55d15dcfa235aae0a4ff8dc6e95a0c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a398e76_0c72a295",
+        "filename": "recipes/recipes/buildinfra.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-29T08:31:45Z",
+      "side": 1,
+      "message": "I agree with Junji. IIUC, ci/try difference in this recipe is absorbed by bot_update recipe module. And we don\u0027t need to have separate recipe test if our code doesn\u0027t change behavior between try and ci in our recipe code.\n\nI even think this CL is not necessary for CI support if actual code in RunSteps function is not changed.",
+      "parentUuid": "6f7437ac_e3bf8781",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 30
+      },
+      "revId": "84dc5bab55d15dcfa235aae0a4ff8dc6e95a0c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
