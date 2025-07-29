@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a876a5b_cc5ac724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-29T18:05:20Z",
+      "side": 1,
+      "message": "LGTM % comment",
+      "revId": "077e398d5d0403a5835630e1e74397b61d367221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579b0198_335d250d",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1094,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-29T18:05:20Z",
+      "side": 1,
+      "message": "sorry sometime it is complicated for me to deliver details with small comments and changes. here is changed code of the test. let me know if that is ok to update/merge it to your change\n```\nfunc TestDeepCopyDUT(t *testing.T) {\n    c :\u003d context.Background()\n    ftt.Run(\"happy test\", t, func(t *ftt.Test) {\n        c :\u003d scopes.WithConfigScope(c)\n        in :\u003d mockDut()\n        deepCopyDUT, err :\u003d deepCopyDUT(in)\n        assert.Loosely(t, err, should.BeNil)\n        // nothing  should be changed during the copy.\n        assert.Loosely(t, deepCopyDUT, should.Match(in))\n        // save the original dut to the context\n        scopes.PutConfigParam(c, \"original_dut_info\", deepCopyDUT)\n        // changing original to make sure copy will not be changed\n        in.Name \u003d \"deep-copy-dut-name\"\n        in.Chromeos.Servo.Name \u003d \"deep-copy-servo-host-name\"\n        // now getting original DUT which should be changed with above lines\n        originalDut, ok :\u003d scopes.ReadConfigParam(c, \"original_dut_info\")\n        assert.Loosely(t, ok, should.BeTrue)\n\n        switch v :\u003d originalDut.(type) {\n        case *tlw.Dut:\n             assert.Loosely(t, in.GetChromeos().GetServo().GetName(), should.Equal(\"deep-copy-servo-host-name\"))\n            assert.Loosely(t, in.GetChromeos().GetServo().GetName(), should.NotEqual(v.GetChromeos().GetServo().GetName()))           \n            assert.Loosely(t, v, should.NotMatch(in))\n        default:\n            t.Errorf(\"ReadConfigParam(%q) unexpected type %T (%v)\", \"original_dut_info\", v, v)\n        }\n    })\n}\n```",
+      "range": {
+        "startLine": 1070,
+        "startChar": 0,
+        "endLine": 1094,
+        "endChar": 0
+      },
+      "revId": "077e398d5d0403a5835630e1e74397b61d367221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
