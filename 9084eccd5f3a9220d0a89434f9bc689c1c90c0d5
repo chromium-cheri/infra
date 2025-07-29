@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60936833_043ddc2d",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-29T05:24:28Z",
+      "side": 1,
+      "message": "hmm, what do you mean?\n\nuser changed input_deps to\n \"target:inputs\": [ ... ]\n then it will be used for \"target:inputs\" since it is explicitly defined.",
+      "parentUuid": "a5cf9964_c90a85a4",
+      "range": {
+        "startLine": 286,
+        "startChar": 5,
+        "endLine": 286,
+        "endChar": 6
+      },
+      "revId": "9084eccd5f3a9220d0a89434f9bc689c1c90c0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1bffe6a_f0105515",
