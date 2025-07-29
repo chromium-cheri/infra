@@ -22,6 +22,30 @@
       },
       "revId": "15911c668f0dff2a9180918fb0ea5c02169cfb83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572fe531_9634809c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-29T22:57:42Z",
+      "side": 1,
+      "message": "I think bazel defines toolchain to specify which sysroot uses.\nafaik, cc_library\u0027s inputs couldn\u0027t accept no-extension file, which are used for c++ headers (i.e. vector, string, __config_site etc)",
+      "parentUuid": "34318abb_94342d64",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "15911c668f0dff2a9180918fb0ea5c02169cfb83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
