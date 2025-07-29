@@ -60,6 +60,11 @@ const RecoveryVersionDirectory = "/home/satlab/keys/recovery_versions/"
 const RepairBuilderName = "repair"
 
 const (
+	ChromeOSType  = "cros"
+	AndroidOSType = "androidos"
+)
+
+const (
 	// CTPBuilderBucketEnv is the env var used to determine what bucket the
 	// ctp task should run in.
 	CTPBuilderBucketEnv = "CTP_BUILDER_BUCKET"

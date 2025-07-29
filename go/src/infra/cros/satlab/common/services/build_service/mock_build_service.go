@@ -44,7 +44,7 @@ func (m *MockBuildService) FindMostStableBuild(ctx context.Context, board string
 	return args.String(0), args.Error(1)
 }
 
-func (m *MockBuildService) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string) (*models.RecoveryVersion, error) {
+func (m *MockBuildService) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string, isDesktop bool) (*models.RecoveryVersion, error) {
 	args := m.Called(ctx, board)
 	return args.Get(0).(*models.RecoveryVersion), args.Error(1)
 }
@@ -65,6 +65,12 @@ func (m *MockBuildService) CheckBuildStageStatus(ctx context.Context, board, mod
 func (m *MockBuildService) StageBuild(ctx context.Context, board, model, buildVersion, bucketName string, filterType FilterType) (*moblabapipb.BuildArtifact, error) {
 	args := m.Called(ctx, board, model, buildVersion, bucketName, filterType)
 	return args.Get(0).(*moblabapipb.BuildArtifact), args.Error(1)
+}
+
+// FindFWPath Mock the function instead of calling an API.
+func (m *MockBuildService) FindFWPath(ctx context.Context, board, model, fwBuildVersion string) (string, error) {
+	args := m.Called(ctx, board, model, fwBuildVersion)
+	return args.Get(0).(string), args.Error(1)
 }
 
 // Close Mock the function instead of calling an API.

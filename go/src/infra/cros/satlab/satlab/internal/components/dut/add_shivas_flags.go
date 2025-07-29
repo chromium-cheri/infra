@@ -43,6 +43,7 @@ func registerAddShivasFlags(c *addDUTCmd) {
 	c.Flags.Var(utils.CSVString(&c.Tags), "tags", "comma separated tags.")
 	c.Flags.StringVar(&c.State, "state", "", cmdhelp.StateHelp)
 	c.Flags.StringVar(&c.Description, "desc", "", "description for the machine.")
+	c.Flags.StringVar(&c.OSRestriction, "os-restriction", "", "which OS can be run on that DUT")
 
 	// ACS DUT fields
 	c.Flags.Var(utils.CSVString(&c.Chameleons), "chameleons", cmdhelp.ChameleonTypeHelpText)

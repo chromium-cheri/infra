@@ -59,14 +59,17 @@ type IBuildService interface {
 	// FindMostStableBuild find the stable build version by given board.
 	FindMostStableBuild(ctx context.Context, board string) (string, error)
 
-	// FindMostStableBuildByBoardAndModel find the stable recovery version by board and model
-	FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string) (*models.RecoveryVersion, error)
+	// FindMostStableBuildByBoardAndModel find the stable recovery version by board and model.
+	FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string, isDesktop bool) (*models.RecoveryVersion, error)
 
 	// CheckBuildStageStatus check the build version is staged by given board, model, build version, and bucket name.
 	CheckBuildStageStatus(ctx context.Context, board, model, buildVersion, bucketName string) (bool, error)
 
 	// StageBuild stage the build version in the bucket by given board, model, build version, and bucket name.
 	StageBuild(ctx context.Context, board, model, buildVersion, bucketName string, filterType FilterType) (*moblabapipb.BuildArtifact, error)
+
+	// FindFWPath returns a path to the requested fwBuildVersion for given board/model.
+	FindFWPath(ctx context.Context, board, model, fwBuildVersion string) (string, error)
 
 	// Close clean up
 	Close() error

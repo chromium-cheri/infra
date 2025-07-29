@@ -5,11 +5,14 @@ package build_service
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"log"
 	"time"
 
+	"cloud.google.com/go/storage"
 	"google.golang.org/api/option"
 	moblabapipb "google.golang.org/genproto/googleapis/chromeos/moblab/v1beta1"
 	"google.golang.org/genproto/protobuf/field_mask"
@@ -206,13 +209,55 @@ func (b *BuildServiceImpl) FindMostStableBuild(ctx context.Context, board string
 	return buildToOS(milestone, resp.GetBuildVersion()), nil
 }
 
-// FindMostStableBuildByBoardAndModel find the stable recovery version by board and model
-func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string) (*models.RecoveryVersion, error) {
+type stableVersionsJSON struct {
+	Versions map[string]string `json:"versions"`
+}
+
+func DesktopOSImagePath(board, osVersion string) string {
+	return fmt.Sprintf("android-build/build_explorer/artifacts_list/%s/%s-trunk_staging-userdebug/%s-ota-%s.zip", osVersion, board, board, osVersion)
+}
+
+func CrOSImagePath(board, osVersion string) string {
+	return fmt.Sprintf("%s-release/%s", board, osVersion)
+}
+
+func desktopStableVersionFromGCS(ctx context.Context, board string) (string, error) {
+	bucket := site.GetGCSPartnerBucket()
+	client, err := storage.NewClient(ctx, option.WithCredentialsFile(site.GetServiceAccountPath()))
+	if err != nil {
+		return "", err
+	}
+	filePath := "desktop-stable-versions.json"
+	reader, err := client.Bucket(bucket).Object(filePath).NewReader(ctx)
+	if err != nil {
+		return "", err
+	}
+	defer reader.Close()
+	data, err := io.ReadAll(reader)
+	if err != nil {
+		return "", err
+	}
+	var jsonData stableVersionsJSON
+	if err := json.Unmarshal(data, &jsonData); err != nil {
+		return "", err
+	}
+	if jsonData.Versions[board] == "" {
+		return "", errors.New("no stable version for requested values")
+	}
+
+	return jsonData.Versions[board], nil
+}
+
+// FindMostStableBuildByBoardAndModel find the stable recovery version by board and model.
+func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Context, board, model string, isDesktop bool) (*models.RecoveryVersion, error) {
 	resp, err := b.findStableBuildByBoardAndModel(ctx, board, model)
 	if err != nil {
 		return nil, err
 	}
 	milestone, err := parser.ExtractMilestoneFrom(resp.GetMilestone())
+	if err != nil {
+		return nil, err
+	}
 	os := buildToOS(milestone, resp.GetBuildVersion())
 	fw := resp.GetRwFirmwareVersion()
 	fwBuildVersion, err := parser.ExtractFwBuildVersionFrom(fw)
@@ -231,16 +276,52 @@ func (b *BuildServiceImpl) FindMostStableBuildByBoardAndModel(ctx context.Contex
 	if err != nil {
 		return nil, err
 	}
+	deviceType := site.ChromeOSType
+	osImagePath := CrOSImagePath(board, os)
+	if isDesktop {
+		deviceType = site.AndroidOSType
+		desktopOS, err := desktopStableVersionFromGCS(ctx, board)
+		if err != nil {
+			return nil, err
+		}
+		os = desktopOS
+		osImagePath = DesktopOSImagePath(board, desktopOS)
+	}
 
 	return &models.RecoveryVersion{
-		Board:     board,
-		Model:     model,
-		OsImage:   os,
-		FwVersion: fw,
+		Board:       board,
+		Model:       model,
+		OsImage:     os,
+		OsImagePath: osImagePath,
+		FwVersion:   fw,
 		// The source path includes the correct milestone and build
-		FwImage: res.SourceBuildArtifact.Path,
+		FwImage:    res.SourceBuildArtifact.Path,
+		DeviceType: deviceType,
 	}, nil
 
+}
+
+// FindFWPath returns a path to the requested fwBuildVersion for given board/model.
+func (b *BuildServiceImpl) FindFWPath(ctx context.Context, board, model, fwBuildVersion string) (string, error) {
+	req := &moblabapipb.CheckBuildStageStatusRequest{
+		Name:   ParseBuildArtifactPath(board, model, fwBuildVersion, site.GetGCSImageBucket()),
+		Filter: "type=firmware",
+	}
+
+	res, err := b.client.CheckBuildStageStatus(ctx, req)
+	if err != nil {
+		// Fall back to the release.
+		req := &moblabapipb.CheckBuildStageStatusRequest{
+			Name:   ParseBuildArtifactPath(board, model, fwBuildVersion, site.GetGCSImageBucket()),
+			Filter: "type=release",
+		}
+
+		res, err = b.client.CheckBuildStageStatus(ctx, req)
+		if err != nil {
+			return "", err
+		}
+	}
+	return res.GetSourceBuildArtifact().GetPath(), nil
 }
 
 // ListBuildsForMilestone returns all build versions by given board, model, and milestone.
