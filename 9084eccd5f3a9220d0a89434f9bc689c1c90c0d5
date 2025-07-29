@@ -168,6 +168,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2ade644_0f1cfd49",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-29T05:52:46Z",
+      "side": 1,
+      "message": "that doesn\u0027t work as user defined other/target:inputs too?\n\nI think we don\u0027t need to protect such error as it would happen without :inputs label and they couldn\u0027t be protected?",
+      "parentUuid": "7d29f709_bff7fd3e",
+      "range": {
+        "startLine": 286,
+        "startChar": 5,
+        "endLine": 286,
+        "endChar": 6
+      },
+      "revId": "9084eccd5f3a9220d0a89434f9bc689c1c90c0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1bffe6a_f0105515",
