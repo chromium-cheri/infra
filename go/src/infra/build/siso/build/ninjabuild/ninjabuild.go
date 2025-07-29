@@ -279,6 +279,38 @@ func (g *Graph) initGlobals(ctx context.Context) {
 		cif := strings.ToLower(f)
 		g.globals.caseSensitives[cif] = append(g.globals.caseSensitives[cif], f)
 	}
+	// initialize :inputs label
+	for _, v := range g.globals.stepConfig.InputDeps {
+		for _, s := range v {
+			if !strings.HasSuffix(s, ":inputs") {
+				continue
+			}
+			if _, ok := g.globals.stepConfig.InputDeps[s]; ok {
+				// already registered
+				continue
+			}
+			target := strings.TrimSuffix(s, ":inputs")
+			n, ok := g.globals.nstate.LookupNodeByPath(target)
+			if !ok {
+				clog.Warningf(ctx, "no target for %s:inputs", target)
+				g.globals.stepConfig.InputDeps[s] = nil
+				continue
+			}
+			edge, ok := n.InEdge()
+			if !ok {
+				clog.Warningf(ctx, "no inputs for %s:inputs", target)
+				g.globals.stepConfig.InputDeps[s] = nil
+				continue
+			}
+			inputNodes := edge.Inputs()
+			inputs := make([]string, 0, len(inputNodes))
+			for _, n := range inputNodes {
+				inputs = append(inputs, g.globals.targetPath(ctx, n))
+			}
+			clog.Infof(ctx, "add %s:inputs in input_deps: %d", s, len(inputs))
+			g.globals.stepConfig.InputDeps[s] = inputs
+		}
+	}
 	// initialize executables.
 	hfsExecutables := make(map[string]bool)
 	for _, f := range g.globals.stepConfig.Executables {
