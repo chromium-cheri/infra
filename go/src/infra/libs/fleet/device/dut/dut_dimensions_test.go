@@ -48,6 +48,7 @@ var servo = lab.Servo{
 		},
 	},
 	ServoComponent: []string{"servo_v4", "servo_micro"},
+	ConnectedPort:  []string{"C0", "C1"},
 }
 
 var machine = ufspb.Machine{
@@ -229,6 +230,7 @@ var baseDUTDims = swarming.Dimensions{
 	"label-chameleon_type":             {"CHAMELEON_TYPE_V2"},
 	"label-chaos_dut":                  {"True"},
 	"label-conductive":                 {"True"},
+	"label-connected_port":             {"C0", "C1"},
 	"label-cts_abi":                    {"CTS_ABI_ARM"},
 	"label-cts_cpu":                    {"CTS_CPU_ARM"},
 	"label-dlm_sku_id":                 {"12345"},
@@ -300,6 +302,7 @@ var fullDUTDims = swarming.Dimensions{
 	"label-chameleon_type":             {"CHAMELEON_TYPE_V2"},
 	"label-chaos_dut":                  {"True"},
 	"label-conductive":                 {"True"},
+	"label-connected_port":             {"C0", "C1"},
 	"label-cts_abi":                    {"CTS_ABI_ARM"},
 	"label-cts_cpu":                    {"CTS_CPU_ARM"},
 	"label-dlm_sku_id":                 {"12345"},

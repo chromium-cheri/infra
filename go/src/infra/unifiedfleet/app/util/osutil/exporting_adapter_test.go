@@ -55,6 +55,7 @@ var servoInV2 = chromeosLab.Servo{
 		},
 	},
 	ServoComponent: []string{"servo_v4", "servo_micro"},
+	ConnectedPort:  []string{"C0", "C1"},
 }
 
 var machine = ufspb.Machine{
@@ -707,6 +708,8 @@ common {
 			servo: true
 			servo_component: "servo_v4"
 			servo_component: "servo_micro"
+			connected_port: "C0"
+			connected_port: "C1"
 			servo_topology: {
 				main: {
 					usb_hub_port: "6.4.1"

@@ -142,6 +142,12 @@ func otherPeripheralsConverter(ls *inventory.SchedulableLabels) []string {
 		}
 	}
 
+	if connectedPort := p.GetConnectedPort(); connectedPort != nil {
+		for _, v := range connectedPort {
+			labels = append(labels, fmt.Sprintf("connected_port:%s", v))
+		}
+	}
+
 	if rpmState := p.GetRpmState(); rpmState != inventory.PeripheralState_UNKNOWN {
 		if labRpmState, ok := lab.PeripheralState_name[int32(rpmState)]; ok {
 			lv := "rpm_state:" + labRpmState
@@ -401,6 +407,8 @@ func otherPeripheralsReverter(ls *inventory.SchedulableLabels, labels []string) 
 			p.ServoTopology = topology
 		case "servo_component":
 			p.ServoComponent = append(p.ServoComponent, v)
+		case "connected_port":
+			p.ConnectedPort = append(p.ConnectedPort, v)
 		case "working_bluetooth_btpeer":
 			i, err := strconv.Atoi(v)
 			if err != nil {
