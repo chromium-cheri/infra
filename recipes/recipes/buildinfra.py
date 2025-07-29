@@ -1,7 +1,7 @@
 # Copyright 2025 The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-"""Recipe to run tryjobs for build repo.
+"""Recipe to run ci/try for build repo.
 
 This refers to https://chromium.googlesource.com/build,
 and is not to be confused with other repositories such as
@@ -36,12 +36,6 @@ GO_VERSION_RE = re.compile(r'^go (\d+\.\d+(?:\.\d+)?)$', re.MULTILINE)
 
 
 def RunSteps(api):
-  cl = api.buildbucket.build.input.gerrit_changes[0]
-  # Make sure the CL is for the build repo.
-  assert cl.project == 'build', (
-      'This recipe is for the "build" project, but was triggered by "%s"' %
-      cl.project)
-
   c = api.gclient.make_config()
   soln = c.solutions.add()
   repo_name = 'build'
@@ -126,8 +120,10 @@ def GenTests(api):
       'basic',
       api.buildbucket.try_build(
           project='infra',
+          bucket='try',
           builder='generic tester',
-          git_repo='https://chromium.googlesource.com/build'),
+          git_repo='https://chromium.googlesource.com/build',
+      ),
       api.platform('linux', 64),
       api.step_data('find go.mod files',
                     api.file.glob_paths([
@@ -142,19 +138,19 @@ def GenTests(api):
           'go module foo.read go.mod',
           api.file.read_text(
               textwrap.dedent('''
-              module go.chromium.org/build/foo
-              go 1.23.4'''))),
+                module go.chromium.org/build/foo
+                go 1.23.4'''))),
       api.post_process(
           StepCommandContains, 'go module foo.ensure_installed',
           ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.23.4']),
       api.override_step_data(
           'go module foo.go list',
           stdout=api.raw_io.output_text("""{
-                                        "Name": "main",
-                                        }
-                                        {
-                                        "Name": "subpkg",
-                                        }""")),
+                                            "Name": "main",
+                                            }
+                                            {
+                                            "Name": "subpkg",
+                                            }""")),
       api.post_process(StepCommandContains, 'go module foo.go test', [
           'rdb', 'stream', '-module-name', 'build > //foo:go_tests',
           '-module-scheme', 'go', '--',
@@ -168,19 +164,19 @@ def GenTests(api):
           'go module bar.read go.mod',
           api.file.read_text(
               textwrap.dedent('''
-              module go.chromium.org/build/bar
-              go 1.24'''))),
+                module go.chromium.org/build/bar
+                go 1.24'''))),
       api.post_process(
           StepCommandContains, 'go module bar.ensure_installed',
           ['-ensure-file', 'infra/3pp/tools/go/${platform} version:3@1.24']),
       api.override_step_data(
           'go module bar.go list',
           stdout=api.raw_io.output_text("""{
-                                        "Name": "main",
-                                        }
-                                        {
-                                        "Name": "subpkg",
-                                        }""")),
+                                            "Name": "main",
+                                            }
+                                            {
+                                            "Name": "subpkg",
+                                            }""")),
       api.post_process(StepCommandContains, 'go module bar.go test', [
           'rdb', 'stream', '-module-name', 'build > //bar:go_tests',
           '-module-scheme', 'go', '--',
@@ -198,6 +194,7 @@ def GenTests(api):
       'skip_other_platform',
       api.buildbucket.try_build(
           project='infra',
+          bucket='try',
           builder='generic tester',
           git_repo='https://chromium.googlesource.com/build'),
       api.platform('linux', 64),
@@ -234,6 +231,7 @@ def GenTests(api):
       'version_win',
       api.buildbucket.try_build(
           project='infra',
+          bucket='try',
           builder='generic tester',
           git_repo='https://chromium.googlesource.com/build'),
       api.platform('win', 64),
@@ -268,6 +266,7 @@ def GenTests(api):
       'version_mac',
       api.buildbucket.try_build(
           project='infra',
+          bucket='try',
           builder='generic tester',
           git_repo='https://chromium.googlesource.com/build'),
       api.platform('mac', 64),
@@ -300,6 +299,7 @@ def GenTests(api):
       'bad_module',
       api.buildbucket.try_build(
           project='infra',
+          bucket='try',
           builder='generic tester',
           git_repo='https://chromium.googlesource.com/build'),
       api.step_data('find go.mod files', api.file.glob_paths([
@@ -320,6 +320,7 @@ def GenTests(api):
       'no_modules',
       api.buildbucket.try_build(
           project='infra',
+          bucket='try',
           builder='generic tester',
           git_repo='https://chromium.googlesource.com/build'),
       api.step_data('find go.mod files', api.file.glob_paths([])),
@@ -329,15 +330,13 @@ def GenTests(api):
   )
 
   yield api.test(
-      'wrong_repo',
-      api.expect_exception('AssertionError'),
+      'wrong_bucket',
       api.buildbucket.try_build(
           project='infra',
+          bucket='foo',
           builder='generic tester',
-          git_repo='https://chromium.googlesource.com/infra/infra'),
-      api.post_process(
-          SummaryMarkdownRE, 'This recipe is for the "build" project, but '
-          'was triggered by "infra/infra"'),
+          git_repo='https://chromium.googlesource.com/build'),
+      api.post_process(SummaryMarkdownRE, 'Unknown bucket "foo"'),
       api.post_process(DropExpectation),
       api.expect_status('INFRA_FAILURE'),
   )
