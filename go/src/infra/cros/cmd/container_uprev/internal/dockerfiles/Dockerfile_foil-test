@@ -8,6 +8,9 @@ ARG ARTIFACT_DIR="tf_artifact"
 
 USER root
 
+# Automatically set the answer for the wireshark-common package in tshark to "Yes"
+RUN echo "wireshark-common wireshark-common/install-setuid boolean true" | sudo debconf-set-selections
+
 RUN export DEBIAN_FRONTEND=noninteractive && apt-get update \
     && apt-get install -y \
       attr \
@@ -16,7 +19,8 @@ RUN export DEBIAN_FRONTEND=noninteractive && apt-get update \
       python-pip \
       # sox is a test dependency for audio tests.\
       sox \
-      xxd
+      xxd \
+      tshark
 
 # grab gsutil
 RUN echo \
@@ -35,7 +39,8 @@ RUN sudo ln -s /usr/local/bin/python3 /usr/bin/python3
 
 # Config the user
 # dialout added for b/273797484
-RUN useradd -m chromeos-test -G dialout
+# wireshark group used by tshark added for b/434113371
+RUN useradd -m chromeos-test -G dialout, wireshark
 RUN echo 'chromeos-test ALL=NOPASSWD:ALL' > /etc/sudoers.d/chromeos-test
 
 # Cros-test binary is static across boards.
