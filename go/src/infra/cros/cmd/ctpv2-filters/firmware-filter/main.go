@@ -75,6 +75,126 @@ type FirmwareBranchBuild struct {
 
 const saProject = "chromeos-bot"
 
+// TODO(b/434251815): If these files get deleted, then remove this workaround.
+var badFirmwareImageArchiveVersions = map[string]bool{
+	"11275.322.0":  true,
+	"11297.475.0":  true,
+	"11343.305.0":  true,
+	"11827.325.0":  true,
+	"12200.300.0":  true,
+	"12422.267.0":  true,
+	"12573.454.0":  true,
+	"12573.455.0":  true,
+	"12574.197.0":  true,
+	"12672.605.0":  true,
+	"12768.260.0":  true,
+	"12930.947.0":  true,
+	"13259.1389.0": true,
+	"13259.1390.0": true,
+	"13259.1391.0": true,
+	"13259.1392.0": true,
+	"13259.1393.0": true,
+	"13259.1394.0": true,
+	"13259.1395.0": true,
+	"13324.894.0":  true,
+	"13434.879.0":  true,
+	"13577.1334.0": true,
+	"13577.1335.0": true,
+	"13577.1336.0": true,
+	"13577.1337.0": true,
+	"13577.1338.0": true,
+	"13577.1339.0": true,
+	"13577.1340.0": true,
+	"13577.1341.0": true,
+	"13606.653.48": true,
+	"13606.653.49": true,
+	"13606.653.50": true,
+	"13606.653.51": true,
+	"13606.653.52": true,
+	"13606.653.53": true,
+	"13606.653.54": true,
+	"13606.653.55": true,
+	"13606.654.52": true,
+	"13606.669.0":  true,
+	"13606.670.0":  true,
+	"13606.671.0":  true,
+	"13672.430.0":  true,
+	"13883.200.0":  true,
+	"13885.232.0":  true,
+	"14454.179.0":  true,
+	"14500.426.0":  true,
+	"14505.782.45": true,
+	"14505.782.46": true,
+	"14505.782.47": true,
+	"14505.782.48": true,
+	"14505.782.49": true,
+	"14505.782.50": true,
+	"14505.782.51": true,
+	"14505.782.52": true,
+	"14505.813.0":  true,
+	"14505.814.0":  true,
+	"15194.225.43": true,
+	"15194.225.44": true,
+	"15194.225.45": true,
+	"15194.225.46": true,
+	"15194.225.47": true,
+	"15194.225.48": true,
+	"15194.225.49": true,
+	"15194.257.0":  true,
+	"15194.258.0":  true,
+	"15194.259.0":  true,
+	"15194.260.0":  true,
+	"15217.631.42": true,
+	"15217.631.43": true,
+	"15217.631.44": true,
+	"15217.631.45": true,
+	"15217.631.46": true,
+	"15217.631.47": true,
+	"15217.631.48": true,
+	"15217.681.0":  true,
+	"15217.682.0":  true,
+	"15217.683.0":  true,
+	"15217.684.0":  true,
+	"15217.685.0":  true,
+	"15217.686.0":  true,
+	"15217.687.0":  true,
+	"15217.688.0":  true,
+	"15217.689.0":  true,
+	"15390.510.0":  true,
+	"15390.511.0":  true,
+	"15390.512.0":  true,
+	"15390.513.0":  true,
+	"15390.514.0":  true,
+	"15390.515.0":  true,
+	"15390.516.0":  true,
+	"15390.517.0":  true,
+	"15608.245.0":  true,
+	"15608.246.0":  true,
+	"15608.247.0":  true,
+	"15608.248.0":  true,
+	"15608.249.0":  true,
+	"15608.250.0":  true,
+	"15608.251.0":  true,
+	"15608.252.0":  true,
+	"15611.226.0":  true,
+	"15611.227.0":  true,
+	"15611.228.0":  true,
+	"15611.229.0":  true,
+	"15611.230.0":  true,
+	"15611.231.0":  true,
+	"15611.232.0":  true,
+	"15709.192.0":  true,
+	"15709.193.0":  true,
+	"15842.79.0":   true,
+	"15949.46.0":   true,
+	"15949.47.0":   true,
+	"15949.48.0":   true,
+	"15949.49.0":   true,
+	"15949.50.0":   true,
+	"15949.51.0":   true,
+	"15949.52.0":   true,
+}
+
 func (specs *FirmwareSpecs) Init(fs *flag.FlagSet, args []string) error {
 	fs.StringVar(&specs.Ro, "ro", "", "Comma separated list of specs for firmware RO")
 	fs.StringVar(&specs.Rw, "rw", "", "Comma separated list of specs for firmware RW")
@@ -271,76 +391,82 @@ WHERE
 
 		// Firmware images can live in a number of different places:
 
-		// 1) The branch artifacts in firmware-image-archive
-		// gs://firmware-image-archive/firmware-zork-13434.B/13434.891.0/
+		_, skipFirmwareImageArchive := badFirmwareImageArchiveVersions[version]
 
-		// Find all the branch dirs in the bucket:
-		bucket := client.Bucket(firmwareImageArchiveBucket)
-		log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, branchPrefix)
-		dirIter := bucket.Objects(ctx, &storage.Query{Prefix: branchPrefix, Delimiter: "/"})
-		for {
-			attrs, err := dirIter.Next()
-			if err == iterator.Done {
-				break
-			}
-			if err != nil {
-				return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, branchPrefix, err)
-			}
-			log.Printf("Found directory gs://%s/%s", firmwareImageArchiveBucket, attrs.Prefix)
+		if skipFirmwareImageArchive {
+			log.Printf("Not checking gs://%s. Version %s is known to be bad.", firmwareImageArchiveBucket, version)
+		} else {
+			// 1) The branch artifacts in firmware-image-archive
+			// gs://firmware-image-archive/firmware-zork-13434.B/13434.891.0/
+
 			// Find all the branch dirs in the bucket:
-			verPrefix := attrs.Prefix + version
-			log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, verPrefix)
-			verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+			bucket := client.Bucket(firmwareImageArchiveBucket)
+			log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, branchPrefix)
+			dirIter := bucket.Objects(ctx, &storage.Query{Prefix: branchPrefix, Delimiter: "/"})
 			for {
-				verAttrs, err := verIter.Next()
+				attrs, err := dirIter.Next()
 				if err == iterator.Done {
 					break
 				}
 				if err != nil {
-					return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, verPrefix, err)
+					return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, branchPrefix, err)
 				}
-				log.Printf("Found version dir gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
-				matches := verRe.FindStringSubmatch(verAttrs.Prefix)
-				if matches != nil && matches[2] == version {
-					log.Printf("Found matching version gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
-					return fmt.Sprintf("gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix), nil
+				log.Printf("Found directory gs://%s/%s", firmwareImageArchiveBucket, attrs.Prefix)
+				// Find all the branch dirs in the bucket:
+				verPrefix := attrs.Prefix + version
+				log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, verPrefix)
+				verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+				for {
+					verAttrs, err := verIter.Next()
+					if err == iterator.Done {
+						break
+					}
+					if err != nil {
+						return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, verPrefix, err)
+					}
+					log.Printf("Found version dir gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
+					matches := verRe.FindStringSubmatch(verAttrs.Prefix)
+					if matches != nil && matches[2] == version {
+						log.Printf("Found matching version gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
+						return fmt.Sprintf("gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix), nil
+					}
 				}
 			}
-		}
 
-		// 2) The EC milestone artifacts in firmware-image-archive
-		// gs://firmware-image-archive/firmware-ec-R135-16209.5.B/16209.5.25/
+			// 2) The EC milestone artifacts in firmware-image-archive
+			// gs://firmware-image-archive/firmware-ec-R135-16209.5.B/16209.5.25/
 
-		bucket = client.Bucket(firmwareImageArchiveBucket)
-		ecPrefix := "firmware-ec-R"
-		log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, ecPrefix)
-		dirIter = bucket.Objects(ctx, &storage.Query{Prefix: ecPrefix, Delimiter: "/"})
-		for {
-			attrs, err := dirIter.Next()
-			if err == iterator.Done {
-				break
-			}
-			if err != nil {
-				return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, ecPrefix, err)
-			}
-			log.Printf("Found directory gs://%s/%s", firmwareImageArchiveBucket, attrs.Prefix)
-			// Find all the branch dirs in the bucket:
-			verPrefix := attrs.Prefix + version
-			log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, verPrefix)
-			verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+			bucket = client.Bucket(firmwareImageArchiveBucket)
+			ecPrefix := "firmware-ec-R"
+			log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, ecPrefix)
+			dirIter = bucket.Objects(ctx, &storage.Query{Prefix: ecPrefix, Delimiter: "/"})
 			for {
-				verAttrs, err := verIter.Next()
+				attrs, err := dirIter.Next()
 				if err == iterator.Done {
 					break
 				}
 				if err != nil {
-					return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, verPrefix, err)
+					return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, ecPrefix, err)
 				}
-				log.Printf("Found version dir gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
-				matches := verRe.FindStringSubmatch(verAttrs.Prefix)
-				if matches != nil && matches[2] == version {
-					log.Printf("Found matching version gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
-					return fmt.Sprintf("gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix), nil
+				log.Printf("Found directory gs://%s/%s", firmwareImageArchiveBucket, attrs.Prefix)
+				// Find all the branch dirs in the bucket:
+				verPrefix := attrs.Prefix + version
+				log.Printf("Listing gs://%s/%s", firmwareImageArchiveBucket, verPrefix)
+				verIter := bucket.Objects(ctx, &storage.Query{Prefix: verPrefix, Delimiter: "/"})
+				for {
+					verAttrs, err := verIter.Next()
+					if err == iterator.Done {
+						break
+					}
+					if err != nil {
+						return "", fmt.Errorf("%s.Objects(%s): %w", firmwareImageArchiveBucket, verPrefix, err)
+					}
+					log.Printf("Found version dir gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
+					matches := verRe.FindStringSubmatch(verAttrs.Prefix)
+					if matches != nil && matches[2] == version {
+						log.Printf("Found matching version gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix)
+						return fmt.Sprintf("gs://%s/%s", firmwareImageArchiveBucket, verAttrs.Prefix), nil
+					}
 				}
 			}
 		}
@@ -349,9 +475,9 @@ WHERE
 		// gs://chromeos-image-archive/firmware-zork-13434.B-branch/R87-13434.907.0-1-8719078507287215105/zork/firmware_from_source.tar.bz2
 		// gs://chromeos-image-archive/firmware-zork-13434.B-branch-firmware/R87-13434.636.0/firmware_from_source.tar.bz2
 
-		bucket = client.Bucket(bucketName)
+		bucket := client.Bucket(bucketName)
 		log.Printf("Listing gs://%s/%s", bucketName, branchPrefix)
-		dirIter = bucket.Objects(ctx, &storage.Query{Prefix: branchPrefix, Delimiter: "/"})
+		dirIter := bucket.Objects(ctx, &storage.Query{Prefix: branchPrefix, Delimiter: "/"})
 		for {
 			attrs, err := dirIter.Next()
 			if err == iterator.Done {
