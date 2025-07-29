@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d5c63d3_8d143070",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-29T04:45:37Z",
+      "side": 1,
+      "message": "Better to check key doesn\u0027t use `:inputs` suffix?",
+      "range": {
+        "startLine": 286,
+        "startChar": 5,
+        "endLine": 286,
+        "endChar": 6
+      },
+      "revId": "9084eccd5f3a9220d0a89434f9bc689c1c90c0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1bffe6a_f0105515",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-29T04:45:37Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"expaned\" is a possible misspelling of \"expand\", \"expanded\", or \"explained\".\n\nTo...\n\n\"expaned\" is a possible misspelling of \"expand\", \"expanded\", or \"explained\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 143,
+        "startChar": 42,
+        "endLine": 143,
+        "endChar": 49
+      },
+      "revId": "9084eccd5f3a9220d0a89434f9bc689c1c90c0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
