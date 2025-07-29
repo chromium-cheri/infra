@@ -46,6 +46,30 @@
       },
       "revId": "77cba819aa1945e0e87fde8ea776e931f2eafb9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948095b6_fcaa0bdd",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/firmware-filter/dynamic_helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1483403
+      },
+      "writtenOn": "2025-07-29T23:14:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "22101350_50d84967",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "77cba819aa1945e0e87fde8ea776e931f2eafb9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
