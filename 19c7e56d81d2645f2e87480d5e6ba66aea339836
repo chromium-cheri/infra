@@ -16,6 +16,24 @@
       "message": "build.BuildSettings seems stutter?",
       "revId": "19c7e56d81d2645f2e87480d5e6ba66aea339836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ee97d1_305fc972",
+        "filename": "go/src/infra/build/gong/gn/build/build_settings.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-29T09:00:19Z",
+      "side": 1,
+      "message": "Will resolve this is a followup",
+      "parentUuid": "c35a7978_df9f0698",
+      "revId": "19c7e56d81d2645f2e87480d5e6ba66aea339836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
