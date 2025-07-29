@@ -33,7 +33,6 @@ func TestGetBootstrapConfig(t *testing.T) {
 	ctx = gob.UseTestClock(ctx)
 
 	ftt.Run("BuildBootstrapper.GetBootstrapConfig", t, func(t *ftt.Test) {
-
 		build := &buildbucketpb.Build{
 			Input: &buildbucketpb.Build_Input{
 				Properties: &structpb.Struct{},
@@ -98,7 +97,6 @@ func TestGetBootstrapConfig(t *testing.T) {
 		})
 
 		t.Run("fails", func(t *ftt.Test) {
-
 			t.Run("if unable to get revision", func(t *ftt.Test) {
 				input := getInput(build)
 				topLevelGitiles.Refs["refs/heads/top-level"] = ""
@@ -226,11 +224,9 @@ func TestGetBootstrapConfig(t *testing.T) {
 				assert.That(t, PatchRejected.In(err), should.BeTrue)
 				assert.Loosely(t, properties, should.BeNil)
 			})
-
 		})
 
 		t.Run("returns config", func(t *ftt.Test) {
-
 			t.Run("with buildProperties from input", func(t *ftt.Test) {
 				topLevelGitiles.Refs["refs/heads/top-level"] = "top-level-top-level-head"
 				topLevelGitiles.Revisions["top-level-top-level-head"] = &fakegitiles.Revision{
@@ -316,7 +312,6 @@ func TestGetBootstrapConfig(t *testing.T) {
 			})
 
 			t.Run("for top-level project", func(t *ftt.Test) {
-
 				setBootstrapPropertiesProperties(build, `{
 					"top_level_project": {
 						"repo": {
@@ -514,11 +509,9 @@ func TestGetBootstrapConfig(t *testing.T) {
 						"properties file infra/config/fake-bucket/fake-builder/properties.json is affected by CL",
 					}))
 				})
-
 			})
 
 			t.Run("for dependency project with config repo path", func(t *ftt.Test) {
-
 				setBootstrapPropertiesProperties(build, `{
 					"dependency_project": {
 						"top_level_repo": {
@@ -1051,11 +1044,9 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					assert.That(t, sleepDuration, should.Equal(10*time.Minute))
 					assert.Loosely(t, config, should.BeNil)
 				})
-
 			})
 
 			t.Run("for dependency project with config repo submodule path", func(t *ftt.Test) {
-
 				setBootstrapPropertiesProperties(build, `{
 					"dependency_project": {
 						"top_level_repo": {
@@ -1510,7 +1501,6 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 					assert.That(t, sleepDuration, should.Equal(10*time.Minute))
 					assert.Loosely(t, config, should.BeNil)
 				})
-
 			})
 
 			t.Run("for builder with shadow props file", func(t *ftt.Test) {
@@ -1578,11 +1568,8 @@ This should resolve once the CL that adds this builder rolls into chromium.googl
 						},
 					}))
 				})
-
 			})
-
 		})
-
 	})
 }
 
@@ -1590,7 +1577,6 @@ func TestUpdateBuild(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("BootstrapConfig.UpdateBuild", t, func(t *ftt.Test) {
-
 		t.Run("updates build with gitiles commit, builder properties, $build/chromium_bootstrap module properties and build properties", func(t *ftt.Test) {
 			config := &BootstrapConfig{
 				inputCommit: &gitilesCommit{&buildbucketpb.GitilesCommit{
@@ -1796,7 +1782,6 @@ func TestUpdateBuild(t *testing.T) {
 					}
 				}`)))
 			})
-
 		})
 
 		t.Run("updates build with $build/chromium_bootstrap module properties and build properties for properties optional bootstrapping", func(t *ftt.Test) {
@@ -1884,7 +1869,6 @@ func TestUpdateBuild(t *testing.T) {
 				Project: "fake-other-project",
 				Ref:     "fake-ref",
 			}))
-
 		})
 
 		t.Run("applies led property edits", func(t *ftt.Test) {
@@ -1966,9 +1950,7 @@ func TestUpdateBuild(t *testing.T) {
 			assert.Loosely(t, build.Input.Properties.Fields, should.NotContainKey("bar"))
 			assert.Loosely(t, build.Input.Properties.Fields, should.NotContainKey("baz"))
 		})
-
 	})
-
 }
 
 func mustParseBBProto(msg string) *buildbucketpb.Build {

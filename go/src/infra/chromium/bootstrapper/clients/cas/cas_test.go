@@ -37,7 +37,6 @@ func TestClientForHost(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Client.clientForInstance", t, func(t *ftt.Test) {
-
 		t.Run("fails if factory fails", func(t *ftt.Test) {
 			ctx := UseCasClientFactory(ctx, func(ctx context.Context, instance string) (CasClient, error) {
 				return nil, errors.New("test client factory failure")
@@ -77,7 +76,6 @@ func TestClientForHost(t *testing.T) {
 			assert.Loosely(t, casClientFoo2, should.Equal(casClientFoo1))
 			assert.Loosely(t, casClientBar, should.NotEqual(casClientFoo1))
 		})
-
 	})
 }
 
@@ -87,7 +85,6 @@ func TestDownload(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Client.Download", t, func(t *ftt.Test) {
-
 		t.Run("fails if getting client for instance fails", func(t *ftt.Test) {
 			ctx := UseCasClientFactory(ctx, func(ctx context.Context, instance string) (CasClient, error) {
 				return nil, errors.New("test client factory failure")
@@ -133,6 +130,5 @@ func TestDownload(t *testing.T) {
 
 			assert.NoErr(t, err)
 		})
-
 	})
 }

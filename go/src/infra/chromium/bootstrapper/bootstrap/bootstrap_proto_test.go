@@ -21,7 +21,6 @@ func TestMultierror(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("multierror", t, func(t *ftt.Test) {
-
 		t.Run("reports a contained error", func(t *ftt.Test) {
 			m := &multierror{[]error{
 				errors.New("foo error"),
@@ -43,7 +42,6 @@ func TestMultierror(t *testing.T) {
 			assert.Loosely(t, m, should.ErrLike("bar error"))
 			assert.Loosely(t, m, should.ErrLike("baz error"))
 		})
-
 	})
 }
 
@@ -61,7 +59,6 @@ func TestValidate(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("validate", t, func(t *ftt.Test) {
-
 		t.Run("calls validate on the validatable", func(t *ftt.Test) {
 			called := false
 			x := &fakeValidatable{func(v *validator) {
@@ -75,7 +72,6 @@ func TestValidate(t *testing.T) {
 		})
 
 		t.Run("returns error if validator.errorf is called", func(t *ftt.Test) {
-
 			t.Run("with ${} in format string replaced with validation context", func(t *ftt.Test) {
 				x := &fakeValidatable{func(v *validator) {
 					v.errorf("failure to validate ${}")
@@ -84,7 +80,6 @@ func TestValidate(t *testing.T) {
 				err := validate(x, "$test")
 
 				assert.Loosely(t, err, should.ErrLike("failure to validate $test"))
-
 			})
 
 			t.Run("with ${} in format arguments not replace with validation context", func(t *ftt.Test) {
@@ -109,9 +104,7 @@ func TestValidate(t *testing.T) {
 
 				assert.Loosely(t, err, should.ErrLike("failure to validate $test.x"))
 			})
-
 		})
-
 	})
 }
 
@@ -125,7 +118,6 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("validate", t, func(t *ftt.Test) {
-
 		t.Run("fails for unset required top-level fields", func(t *ftt.Test) {
 			props := createBootstrapPropertiesProperties([]byte("{}"))
 
@@ -136,7 +128,6 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 		})
 
 		t.Run("with a top level project", func(t *ftt.Test) {
-
 			t.Run("fails for unset required fields in top_level_project", func(t *ftt.Test) {
 				props := createBootstrapPropertiesProperties([]byte(`{
 					"top_level_project": {}
@@ -180,7 +171,6 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 		})
 
 		t.Run("with a dependency project", func(t *ftt.Test) {
-
 			t.Run("fails for unset required fields in dependency_project", func(t *ftt.Test) {
 				props := createBootstrapPropertiesProperties([]byte(`{
 						"dependency_project": {}
@@ -264,9 +254,7 @@ func TestBootstrapPropertiesPropertiesValidation(t *testing.T) {
 
 				assert.NoErr(t, err)
 			})
-
 		})
-
 	})
 }
 
@@ -280,7 +268,6 @@ func TestBootstrapExePropertiesValidation(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("validate", t, func(t *ftt.Test) {
-
 		t.Run("fails for unset required top-level fields", func(t *ftt.Test) {
 			props := createBootstrapExeProperties([]byte("{}"))
 
@@ -314,7 +301,6 @@ func TestBootstrapExePropertiesValidation(t *testing.T) {
 
 			assert.NoErr(t, err)
 		})
-
 	})
 }
 
@@ -328,7 +314,6 @@ func TestBootstrapTriggerPropertiesValidation(t *testing.T) {
 	t.Parallel()
 
 	ftt.Run("validate", t, func(t *ftt.Test) {
-
 		t.Run("fails for unset required fields in commits", func(t *ftt.Test) {
 			props := createBootstrapTriggerProperties([]byte(`{
 				"commits": [
@@ -384,6 +369,5 @@ func TestBootstrapTriggerPropertiesValidation(t *testing.T) {
 
 			assert.NoErr(t, err)
 		})
-
 	})
 }

@@ -43,7 +43,6 @@ func TestExecute(t *testing.T) {
 	ctx = UseTestClock(ctx)
 
 	ftt.Run("Execute", t, func(t *ftt.Test) {
-
 		var retriableErrors = []codes.Code{
 			codes.NotFound,
 			codes.Unavailable,
@@ -117,6 +116,5 @@ func TestExecute(t *testing.T) {
 
 			assert.Loosely(t, err, should.ErrLike(message))
 		})
-
 	})
 }

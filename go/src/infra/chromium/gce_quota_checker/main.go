@@ -187,7 +187,6 @@ func getDiskStats(disk *gceproviderpb.Disk) (int64, int64, int64) {
 		} else {
 			log.Fatalln("Unknown disk type: ", diskType)
 		}
-
 	}
 	// If no type is specified, safe to assume it's HDD.
 	return disk.Size, 0, 0

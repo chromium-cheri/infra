@@ -32,7 +32,6 @@ func TestEnsure(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Ensure", t, func(t *ftt.Test) {
-
 		cipdRoot := t.TempDir()
 
 		t.Run("fails if provided empty service URL", func(t *ftt.Test) {
@@ -154,12 +153,10 @@ func TestEnsure(t *testing.T) {
 				},
 			}))
 		})
-
 	})
 }
 
 func TestUnmarshalEnsureJsonOut(t *testing.T) {
-
 	ftt.Run("unmarshallEnsureJsonOut decodes valid ensure json out", t, func(t *ftt.Test) {
 		jsonOutContents := []byte(`{
 			"result": {
@@ -185,6 +182,5 @@ func TestUnmarshalEnsureJsonOut(t *testing.T) {
 				},
 			},
 		}))
-
 	})
 }

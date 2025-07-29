@@ -85,7 +85,6 @@ func TestPerformBootstrap(t *testing.T) {
 	}))
 
 	ftt.Run("performBootstrap", t, func(t *ftt.Test) {
-
 		t.Run("fails if reading input fails", func(t *ftt.Test) {
 			input := reader{func(p []byte) (int, error) {
 				return 0, errors.New("test read failure")
@@ -327,7 +326,6 @@ func TestPerformBootstrap(t *testing.T) {
 				}
 			}`)))
 		})
-
 	})
 }
 
@@ -399,7 +397,6 @@ func TestBootstrapMain(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("bootstrapMain", t, func(t *ftt.Test) {
-
 		getOptions := func() options { return options{} }
 		performBootstrap := testBootstrapFn(nil)
 		execute := testExecuteCmdFn(nil)
@@ -580,7 +577,6 @@ func TestBootstrapMain(t *testing.T) {
 			assert.Loosely(t, err, should.ErrLike(bootstrapErr))
 			assert.Loosely(t, sleepDuration, should.BeZero)
 		})
-
 	})
 }
 

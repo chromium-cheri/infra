@@ -32,9 +32,7 @@ func TestClient(t *testing.T) {
 	ctx = gob.UseTestClock(ctx)
 
 	ftt.Run("Client", t, func(t *ftt.Test) {
-
 		t.Run("gitilesClientForHost", func(t *ftt.Test) {
-
 			t.Run("fails if factory fails", func(t *ftt.Test) {
 				ctx := UseGitilesClientFactory(ctx, func(ctx context.Context, host string) (GitilesClient, error) {
 					return nil, errors.New("fake client factory failure")
@@ -80,11 +78,9 @@ func TestClient(t *testing.T) {
 				assert.Loosely(t, gitilesClientFoo2, should.Equal(gitilesClientFoo1))
 				assert.Loosely(t, gitilesClientBar, should.NotEqual(gitilesClientFoo1))
 			})
-
 		})
 
 		t.Run("FetchLatestRevision", func(t *ftt.Test) {
-
 			t.Run("fails if getting gitiles client fails", func(t *ftt.Test) {
 				ctx := UseGitilesClientFactory(ctx, func(ctx context.Context, host string) (GitilesClient, error) {
 					return nil, errors.New("test gitiles client factory failure")
@@ -150,11 +146,9 @@ func TestClient(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-revision"))
 			})
-
 		})
 
 		t.Run("FetchLatestRevisionForPath", func(t *ftt.Test) {
-
 			t.Run("fails if getting gitiles client fails", func(t *ftt.Test) {
 				ctx := UseGitilesClientFactory(ctx, func(ctx context.Context, host string) (GitilesClient, error) {
 					return nil, errors.New("test gitiles client factory failure")
@@ -221,11 +215,9 @@ func TestClient(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-revision"))
 			})
-
 		})
 
 		t.Run("GetParentRevision", func(t *ftt.Test) {
-
 			t.Run("fails if getting gitiles client fails", func(t *ftt.Test) {
 				ctx := UseGitilesClientFactory(ctx, func(ctx context.Context, host string) (GitilesClient, error) {
 					return nil, errors.New("test gitiles client factory failure")
@@ -292,11 +284,9 @@ func TestClient(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-parent-revision"))
 			})
-
 		})
 
 		t.Run("GetSubmoduleRevision", func(t *ftt.Test) {
-
 			t.Run("fails if getting gitiles client fails", func(t *ftt.Test) {
 				ctx := UseGitilesClientFactory(ctx, func(ctx context.Context, host string) (GitilesClient, error) {
 					return nil, errors.New("test gitiles client factory failure")
@@ -395,11 +385,9 @@ func TestClient(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, revision, should.Equal("fake-submodule-revision"))
 			})
-
 		})
 
 		t.Run("DownloadFile", func(t *ftt.Test) {
-
 			t.Run("fails if getting gitiles client fails", func(t *ftt.Test) {
 				ctx := UseGitilesClientFactory(ctx, func(ctx context.Context, host string) (GitilesClient, error) {
 					return nil, errors.New("test gitiles client factory failure")
@@ -464,8 +452,6 @@ func TestClient(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.Equal("fake-contents"))
 			})
-
 		})
-
 	})
 }

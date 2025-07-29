@@ -163,7 +163,6 @@ func (c *Client) Log(ctx context.Context, request *gitilespb.LogRequest, options
 		for i := 1; i <= remaining; i++ {
 			log = append(log, &git.Commit{Id: fmt.Sprintf("%s~%d", commitId, i)})
 		}
-
 	} else if len(log) == 0 {
 		// If a specific path is requested and the path doesn't exist at the revision, then
 		// it is a 404

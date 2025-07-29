@@ -26,7 +26,6 @@ func TestFactory(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("Factory", t, func(t *ftt.Test) {
-
 		t.Run("returns an RPC client by default", func(t *ftt.Test) {
 			factory := Factory(nil)
 
@@ -70,7 +69,6 @@ func TestLog(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("gitilesClient.Log", t, func(t *ftt.Test) {
-
 		t.Run("returns requested number of revisions by default", func(t *ftt.Test) {
 			client, _ := Factory(nil)(ctx, "fake-host")
 
@@ -267,7 +265,6 @@ func TestLog(t *testing.T) {
 			assert.Loosely(t, response.Log[2].Id, should.Equal("fake-revision-touching-path-3"))
 			assert.Loosely(t, response.Log[3].Id, should.Equal("fake-revision-touching-path-4"))
 		})
-
 	})
 }
 
@@ -295,7 +292,6 @@ func TestDownloadFile(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("gitilesClient.DownloadFile", t, func(t *ftt.Test) {
-
 		t.Run("fails by default", func(t *ftt.Test) {
 			client, _ := Factory(nil)(ctx, "fake-host")
 
@@ -340,7 +336,6 @@ func TestDownloadFile(t *testing.T) {
 		})
 
 		t.Run("TEXT format", func(t *ftt.Test) {
-
 			t.Run("returns contents for provided file at revision", func(t *ftt.Test) {
 				client, _ := Factory(map[string]*Host{
 					"fake-host": {
@@ -414,11 +409,9 @@ func TestDownloadFile(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike(`unknown file "fake/file" at revision "fake-revision" of project "fake/project" on host "fake-host"`))
 				assert.Loosely(t, response, should.BeNil)
 			})
-
 		})
 
 		t.Run("JSON format", func(t *ftt.Test) {
-
 			t.Run("returns contents for provided file at revision", func(t *ftt.Test) {
 				client, _ := Factory(map[string]*Host{
 					"fake-host": {
@@ -492,9 +485,7 @@ func TestDownloadFile(t *testing.T) {
 				assert.Loosely(t, err, should.ErrLike(`unknown file "fake/submodule" at revision "fake-revision" of project "fake/project" on host "fake-host"`))
 				assert.Loosely(t, response, should.BeNil)
 			})
-
 		})
-
 	})
 }
 
@@ -504,7 +495,6 @@ func TestDownloadDiff(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("gitilesClient.DownloadFile", t, func(t *ftt.Test) {
-
 		t.Run("returns an empty diff by default", func(t *ftt.Test) {
 			client, _ := Factory(nil)(ctx, "fake-host")
 
@@ -648,7 +638,6 @@ index A..B
 @@ -0,0 +1 @@
 +fake-contents-to-be-re-added
 `))
-
 			})
 
 			t.Run("for individual file if path is specified", func(t *ftt.Test) {
@@ -672,7 +661,6 @@ index A..B 100644
 +fake-contents-2
 `))
 			})
-
 		})
 
 		t.Run("returns difference between revisions if base is specified", func(t *ftt.Test) {
@@ -724,9 +712,7 @@ index A..B 100644
 +fake-contents-A
 `))
 		})
-
 	})
-
 }
 
 func TestIntegration(t *testing.T) {
@@ -735,7 +721,6 @@ func TestIntegration(t *testing.T) {
 	ctx := context.Background()
 
 	ftt.Run("gitiles using fake factory", t, func(t *ftt.Test) {
-
 		t.Run("succeeds when calling FetchLatestRevision", func(t *ftt.Test) {
 			ctx := gitiles.UseGitilesClientFactory(ctx, Factory(nil))
 			client := gitiles.NewClient(ctx)
@@ -768,7 +753,6 @@ func TestIntegration(t *testing.T) {
 
 			assert.NoErr(t, err)
 			assert.Loosely(t, revision, should.Equal("fake-submodule-revision"))
-
 		})
 
 		t.Run("succeeds when calling DownloadFile", func(t *ftt.Test) {
@@ -796,7 +780,6 @@ func TestIntegration(t *testing.T) {
 		})
 
 		t.Run("succeeds when calling DownloadDiff", func(t *ftt.Test) {
-
 			t.Run("with diff against parent when called for modified path", func(t *ftt.Test) {
 				ctx := gitiles.UseGitilesClientFactory(ctx, Factory(map[string]*Host{
 					"fake-host": {
@@ -926,8 +909,6 @@ func TestIntegration(t *testing.T) {
 				assert.NoErr(t, err)
 				assert.Loosely(t, contents, should.BeEmpty)
 			})
-
 		})
-
 	})
 }
