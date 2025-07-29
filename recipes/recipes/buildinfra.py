@@ -1,7 +1,7 @@
 # Copyright 2025 The Chromium Authors
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-"""Recipe to run tryjobs for build repo.
+"""Recipe to run ci/try for build repo.
 
 This refers to https://chromium.googlesource.com/build,
 and is not to be confused with other repositories such as
@@ -36,12 +36,6 @@ GO_VERSION_RE = re.compile(r'^go (\d+\.\d+(?:\.\d+)?)$', re.MULTILINE)
 
 
 def RunSteps(api):
-  cl = api.buildbucket.build.input.gerrit_changes[0]
-  # Make sure the CL is for the build repo.
-  assert cl.project == 'build', (
-      'This recipe is for the "build" project, but was triggered by "%s"' %
-      cl.project)
-
   c = api.gclient.make_config()
   soln = c.solutions.add()
   repo_name = 'build'
@@ -326,18 +320,4 @@ def GenTests(api):
       api.post_process(StatusFailure),
       api.post_process(DropExpectation),
       api.expect_status('FAILURE'),
-  )
-
-  yield api.test(
-      'wrong_repo',
-      api.expect_exception('AssertionError'),
-      api.buildbucket.try_build(
-          project='infra',
-          builder='generic tester',
-          git_repo='https://chromium.googlesource.com/infra/infra'),
-      api.post_process(
-          SummaryMarkdownRE, 'This recipe is for the "build" project, but '
-          'was triggered by "infra/infra"'),
-      api.post_process(DropExpectation),
-      api.expect_status('INFRA_FAILURE'),
   )
