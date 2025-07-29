@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb9b8ce_88972fd1",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-29T16:53:28Z",
+      "side": 1,
+      "message": "I think rather than using new proto field we should just use the metadata field. That\u0027s a generic structure that could handle the new flag without needing to add a permanent field to the request proto. @cdelagarza@google.com Is there anything special needed to be done to send a useFastboot flag in the metadata field?",
+      "parentUuid": "d340613b_ab6a5a30",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "258137f7e1afe9e2db06cf4c6561f164a830a57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6bff15c_b43b15a2",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_flash_state.go",
         "patchSetId": 4
