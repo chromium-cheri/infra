@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/infra/cros/recovery/config"
 	"go.chromium.org/infra/cros/recovery/internal/execs"
 	"go.chromium.org/infra/cros/recovery/logger"
+	"go.chromium.org/infra/cros/recovery/scopes"
 	"go.chromium.org/infra/cros/recovery/tlw"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 )
@@ -548,6 +549,45 @@ var dutPlansCases = []struct {
 	},
 }
 
+func mockDut() *tlw.Dut {
+	return &tlw.Dut{
+		Name: "dut-name",
+		Chromeos: &tlw.ChromeOS{
+			Servo: &tlw.ServoHost{
+				Name: "servo-host",
+			},
+			BluetoothPeers: []*tlw.BluetoothPeer{
+				{Name: "bluetooth-peers1"},
+				{Name: "bluetooth-peers2"},
+				{Name: "bluetooth-peers3"},
+			},
+			WifiRouters: []*tlw.WifiRouterHost{
+				{Name: "wifi-router1"},
+				{Name: "wifi-router2"},
+				{Name: "wifi-router3"},
+			},
+			Chameleon: &tlw.Chameleon{
+				Name: "chameleon",
+			},
+			HumanMotionRobot: &tlw.HumanMotionRobot{
+				Name: "hmr",
+			},
+			Dolos: &tlw.Dolos{
+				Hostname: "dolos",
+			},
+			AmtManager: &tlw.AMTManager{
+				Hostname: "amt",
+			},
+			Pasit: &tlw.Pasit{
+				Hostname: "pasit",
+			},
+		},
+		Android: &tlw.Android{
+			AssociatedHostname: "android-name",
+		},
+	}
+}
+
 // TestLoadConfiguration tests default configuration used for recovery flow is loading right and parsibale without any issue.
 //
 // Goals:
@@ -984,42 +1024,6 @@ func TestGetConfiguration(t *testing.T) {
 // TestcollectResourcesForPlan tests collectResourcesForPlan function.
 func TestCollectResourcesForPlan(t *testing.T) {
 	t.Parallel()
-	dut := &tlw.Dut{
-		Name: "dut-name",
-		Chromeos: &tlw.ChromeOS{
-			Servo: &tlw.ServoHost{
-				Name: "servo-host",
-			},
-			BluetoothPeers: []*tlw.BluetoothPeer{
-				{Name: "bluetooth-peers1"},
-				{Name: "bluetooth-peers2"},
-				{Name: "bluetooth-peers3"},
-			},
-			WifiRouters: []*tlw.WifiRouterHost{
-				{Name: "wifi-router1"},
-				{Name: "wifi-router2"},
-				{Name: "wifi-router3"},
-			},
-			Chameleon: &tlw.Chameleon{
-				Name: "chameleon",
-			},
-			HumanMotionRobot: &tlw.HumanMotionRobot{
-				Name: "hmr",
-			},
-			Dolos: &tlw.Dolos{
-				Hostname: "dolos",
-			},
-			AmtManager: &tlw.AMTManager{
-				Hostname: "amt",
-			},
-			Pasit: &tlw.Pasit{
-				Hostname: "pasit",
-			},
-		},
-		Android: &tlw.Android{
-			AssociatedHostname: "android-name",
-		},
-	}
 	cases := []struct {
 		plan string
 		out  []string
@@ -1047,7 +1051,7 @@ func TestCollectResourcesForPlan(t *testing.T) {
 	for _, c := range cases {
 		t.Run(c.plan, func(t *testing.T) {
 			t.Parallel()
-			out := collectResourcesForPlan(c.plan, dut)
+			out := collectResourcesForPlan(c.plan, mockDut())
 			if len(out) == 0 {
 				t.Errorf("%s: did not get reources", c.plan)
 			}
@@ -1061,4 +1065,35 @@ func TestCollectResourcesForPlan(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestDeepCopyDUT(t *testing.T) {
+	c := context.Background()
+	ftt.Run("happy test", t, func(t *ftt.Test) {
+		c := scopes.WithConfigScope(c)
+		in := mockDut()
+		deepCopyDUT, err := deepCopyDUT(in)
+		assert.Loosely(t, err, should.BeNil)
+
+		// nothing  should be changed during the copy.
+		assert.Loosely(t, deepCopyDUT, should.Match(in))
+
+		// save a deep copy of the original dut to the context
+		scopes.PutConfigParam(c, "original_dut_info", deepCopyDUT)
+
+		// changing original to make sure copy will not be changed
+		in.Name = "deep-copy-dut-name"
+		in.Chromeos.Servo.Name = "deep-copy-servo-host-name"
+		originalDut, ok := scopes.ReadConfigParam(c, "original_dut_info")
+		assert.Loosely(t, ok, should.BeTrue)
+
+		switch v := originalDut.(type) {
+		case *tlw.Dut:
+			assert.Loosely(t, in.GetChromeos().GetServo().GetName(), should.Equal("deep-copy-servo-host-name"))
+			assert.Loosely(t, in.GetChromeos().GetServo().GetName(), should.NotEqual(v.GetChromeos().GetServo().GetName()))
+			assert.Loosely(t, v, should.NotMatch(in))
+		default:
+			t.Errorf("ReadConfigParam(%q) unexpected type %T (%v)", "original_dut_info", v, v)
+		}
+	})
 }
