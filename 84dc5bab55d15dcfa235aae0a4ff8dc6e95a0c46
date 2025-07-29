@@ -22,6 +22,29 @@
       },
       "revId": "84dc5bab55d15dcfa235aae0a4ff8dc6e95a0c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a449180d_3b59610b",
+        "filename": "recipes/recipes/buildinfra.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-29T08:00:37Z",
+      "side": 1,
+      "message": "nit: I think just having a test case for a CI builder would be sufficient to pass the recipe coverage check. It wouldn\u0027t be worth duplicating the tests for try and ci.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 30
+      },
+      "revId": "84dc5bab55d15dcfa235aae0a4ff8dc6e95a0c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
