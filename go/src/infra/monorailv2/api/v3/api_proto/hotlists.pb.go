@@ -1506,34 +1506,34 @@ type UnimplementedHotlistsServer struct {
 }
 
 func (*UnimplementedHotlistsServer) CreateHotlist(context.Context, *CreateHotlistRequest) (*Hotlist, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateHotlist not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateHotlist not implemented")
 }
 func (*UnimplementedHotlistsServer) GetHotlist(context.Context, *GetHotlistRequest) (*Hotlist, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetHotlist not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetHotlist not implemented")
 }
 func (*UnimplementedHotlistsServer) UpdateHotlist(context.Context, *UpdateHotlistRequest) (*Hotlist, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateHotlist not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateHotlist not implemented")
 }
 func (*UnimplementedHotlistsServer) DeleteHotlist(context.Context, *GetHotlistRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteHotlist not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteHotlist not implemented")
 }
 func (*UnimplementedHotlistsServer) ListHotlistItems(context.Context, *ListHotlistItemsRequest) (*ListHotlistItemsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListHotlistItems not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListHotlistItems not implemented")
 }
 func (*UnimplementedHotlistsServer) RerankHotlistItems(context.Context, *RerankHotlistItemsRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RerankHotlistItems not implemented")
+	return nil, status.Error(codes.Unimplemented, "method RerankHotlistItems not implemented")
 }
 func (*UnimplementedHotlistsServer) AddHotlistItems(context.Context, *AddHotlistItemsRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method AddHotlistItems not implemented")
+	return nil, status.Error(codes.Unimplemented, "method AddHotlistItems not implemented")
 }
 func (*UnimplementedHotlistsServer) RemoveHotlistItems(context.Context, *RemoveHotlistItemsRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RemoveHotlistItems not implemented")
+	return nil, status.Error(codes.Unimplemented, "method RemoveHotlistItems not implemented")
 }
 func (*UnimplementedHotlistsServer) RemoveHotlistEditors(context.Context, *RemoveHotlistEditorsRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RemoveHotlistEditors not implemented")
+	return nil, status.Error(codes.Unimplemented, "method RemoveHotlistEditors not implemented")
 }
 func (*UnimplementedHotlistsServer) GatherHotlistsForUser(context.Context, *GatherHotlistsForUserRequest) (*GatherHotlistsForUserResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GatherHotlistsForUser not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GatherHotlistsForUser not implemented")
 }
 
 func RegisterHotlistsServer(s prpc.Registrar, srv HotlistsServer) {

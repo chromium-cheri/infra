@@ -371,7 +371,7 @@ type UnimplementedAlertsServer struct {
 }
 
 func (*UnimplementedAlertsServer) ListAlerts(context.Context, *ListAlertsRequest) (*ListAlertsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListAlerts not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListAlerts not implemented")
 }
 
 func RegisterAlertsServer(s prpc.Registrar, srv AlertsServer) {

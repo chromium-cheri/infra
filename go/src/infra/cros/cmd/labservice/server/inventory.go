@@ -43,7 +43,7 @@ func (s *inventoryServer) GetDutTopology(req *labapi.GetDutTopologyRequest, stre
 	ctx := stream.Context()
 	id := req.GetId().GetValue()
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, "no id provided")
+		return status.Error(codes.InvalidArgument, "no id provided")
 	}
 	ufsClient, err := s.ufsClientFactory.NewClient(ctx)
 	if err != nil {

@@ -1253,25 +1253,25 @@ type UnimplementedProjectsServer struct {
 }
 
 func (*UnimplementedProjectsServer) CreateFieldDef(context.Context, *CreateFieldDefRequest) (*FieldDef, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateFieldDef not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateFieldDef not implemented")
 }
 func (*UnimplementedProjectsServer) GetComponentDef(context.Context, *GetComponentDefRequest) (*ComponentDef, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetComponentDef not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetComponentDef not implemented")
 }
 func (*UnimplementedProjectsServer) CreateComponentDef(context.Context, *CreateComponentDefRequest) (*ComponentDef, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateComponentDef not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateComponentDef not implemented")
 }
 func (*UnimplementedProjectsServer) DeleteComponentDef(context.Context, *DeleteComponentDefRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteComponentDef not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteComponentDef not implemented")
 }
 func (*UnimplementedProjectsServer) ListIssueTemplates(context.Context, *ListIssueTemplatesRequest) (*ListIssueTemplatesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListIssueTemplates not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListIssueTemplates not implemented")
 }
 func (*UnimplementedProjectsServer) ListComponentDefs(context.Context, *ListComponentDefsRequest) (*ListComponentDefsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListComponentDefs not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListComponentDefs not implemented")
 }
 func (*UnimplementedProjectsServer) ListProjects(context.Context, *ListProjectsRequest) (*ListProjectsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListProjects not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListProjects not implemented")
 }
 
 func RegisterProjectsServer(s prpc.Registrar, srv ProjectsServer) {

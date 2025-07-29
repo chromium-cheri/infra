@@ -64,7 +64,7 @@ type statsServer struct {
 
 func (s *statsServer) FetchMetrics(ctx context.Context, req *api.FetchMetricsRequest) (*api.FetchMetricsResponse, error) {
 	if len(req.Metrics) == 0 {
-		return nil, appstatus.Errorf(codes.InvalidArgument, "no metrics specified")
+		return nil, appstatus.Error(codes.InvalidArgument, "no metrics specified")
 	}
 	sections, err := s.DataSources.GetMetrics(ctx, req.DataSource, req.Period, req.Dates, req.Metrics)
 	if err != nil {

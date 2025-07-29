@@ -1690,34 +1690,34 @@ type UnimplementedFleetCostServer struct {
 }
 
 func (*UnimplementedFleetCostServer) Ping(context.Context, *PingRequest) (*PingResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Ping not implemented")
 }
 func (*UnimplementedFleetCostServer) PingUFS(context.Context, *PingUFSRequest) (*PingUFSResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PingUFS not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PingUFS not implemented")
 }
 func (*UnimplementedFleetCostServer) CreateCostIndicator(context.Context, *CreateCostIndicatorRequest) (*CreateCostIndicatorResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateCostIndicator not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateCostIndicator not implemented")
 }
 func (*UnimplementedFleetCostServer) ListCostIndicators(context.Context, *ListCostIndicatorsRequest) (*ListCostIndicatorsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListCostIndicators not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListCostIndicators not implemented")
 }
 func (*UnimplementedFleetCostServer) UpdateCostIndicator(context.Context, *UpdateCostIndicatorRequest) (*UpdateCostIndicatorResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateCostIndicator not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateCostIndicator not implemented")
 }
 func (*UnimplementedFleetCostServer) DeleteCostIndicator(context.Context, *DeleteCostIndicatorRequest) (*DeleteCostIndicatorResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteCostIndicator not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteCostIndicator not implemented")
 }
 func (*UnimplementedFleetCostServer) CreateVariable(context.Context, *CreateVariableRequest) (*CreateVariableResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateVariable not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateVariable not implemented")
 }
 func (*UnimplementedFleetCostServer) GetCostResult(context.Context, *GetCostResultRequest) (*models.CostResult, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetCostResult not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetCostResult not implemented")
 }
 func (*UnimplementedFleetCostServer) PersistToBigquery(context.Context, *PersistToBigqueryRequest) (*PersistToBigqueryResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PersistToBigquery not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PersistToBigquery not implemented")
 }
 func (*UnimplementedFleetCostServer) RepopulateCache(context.Context, *RepopulateCacheRequest) (*RepopulateCacheResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RepopulateCache not implemented")
+	return nil, status.Error(codes.Unimplemented, "method RepopulateCache not implemented")
 }
 
 func RegisterFleetCostServer(s prpc.Registrar, srv FleetCostServer) {

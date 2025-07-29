@@ -292,11 +292,11 @@ func (ic *FleetClient) GetMachine(ctx context.Context, in *ufsapi.GetMachineRequ
 	}
 	if strings.Contains(in.GetName(), "GMNF") {
 		// GMNF - GetMachine Not Found
-		return nil, status.Errorf(codes.NotFound, "Machine not found")
+		return nil, status.Error(codes.NotFound, "Machine not found")
 	}
 	if strings.Contains(in.GetName(), "GMIE") {
 		// GMIE - GetMachine Internal Error
-		return nil, status.Errorf(codes.Internal, "Had an internal error")
+		return nil, status.Error(codes.Internal, "Had an internal error")
 	}
 	if strings.Contains(in.GetName(), "GMFD") {
 		// GMFD - GetMachine Found Dut
@@ -407,10 +407,10 @@ func (ic *FleetClient) ListDutStates(ctx context.Context, in *ufsapi.ListDutStat
 func (ic *FleetClient) CreateAsset(ctx context.Context, req *ufsapi.CreateAssetRequest, opts ...grpc.CallOption) (*ufspb.Asset, error) {
 	if strings.Contains(req.GetAsset().Name, "CAIE") {
 		// CAIE - CreateAsset Internal Error
-		return nil, status.Errorf(codes.Internal, "Some internal failure")
+		return nil, status.Error(codes.Internal, "Some internal failure")
 	} else if strings.Contains(req.GetAsset().Name, "CANF") {
 		// CANF - CreateAsset Not Found
-		return nil, status.Errorf(codes.NotFound, "Rack not found. I looked everywhere")
+		return nil, status.Error(codes.NotFound, "Rack not found. I looked everywhere")
 	}
 	return req.Asset, nil
 }
@@ -419,10 +419,10 @@ func (ic *FleetClient) CreateAsset(ctx context.Context, req *ufsapi.CreateAssetR
 func (ic *FleetClient) CreateMachineLSE(ctx context.Context, req *ufsapi.CreateMachineLSERequest, opts ...grpc.CallOption) (*ufspb.MachineLSE, error) {
 	if strings.Contains(req.GetMachineLSE().GetMachines()[0], "CMLSEIE") {
 		// CMLSEIE - CreateMachineLSE Internal Error
-		return nil, status.Errorf(codes.Internal, "Some internal failure")
+		return nil, status.Error(codes.Internal, "Some internal failure")
 	} else if strings.Contains(req.GetMachineLSE().GetMachines()[0], "CMLSENF") {
 		// CMLSENF - CreateMachineLSE Not Found
-		return nil, status.Errorf(codes.NotFound, "Something not found")
+		return nil, status.Error(codes.NotFound, "Something not found")
 	}
 	return req.GetMachineLSE(), nil
 }
@@ -431,10 +431,10 @@ func (ic *FleetClient) CreateMachineLSE(ctx context.Context, req *ufsapi.CreateM
 func (ic *FleetClient) GetAsset(ctx context.Context, req *ufsapi.GetAssetRequest, opts ...grpc.CallOption) (*ufspb.Asset, error) {
 	if strings.Contains(req.Name, "GAIE") {
 		// GAIE - GetAsset Internal Error
-		return nil, status.Errorf(codes.Internal, "Some internal failure")
+		return nil, status.Error(codes.Internal, "Some internal failure")
 	} else if strings.Contains(req.Name, "GANF") {
 		// GANF - GetAsset Not Found
-		return nil, status.Errorf(codes.NotFound, "Asset not found. I looked everywhere")
+		return nil, status.Error(codes.NotFound, "Asset not found. I looked everywhere")
 	}
 	var t ufspb.AssetType
 	if strings.Contains(req.Name, "dut") {
@@ -463,10 +463,10 @@ func (ic *FleetClient) GetAsset(ctx context.Context, req *ufsapi.GetAssetRequest
 func (ic *FleetClient) GetRack(ctx context.Context, req *ufsapi.GetRackRequest, opts ...grpc.CallOption) (*ufspb.Rack, error) {
 	if strings.Contains(req.Name, "chromeos4") {
 		// Accessing chromeos4 rack results in internal error
-		return nil, status.Errorf(codes.Internal, "Some internal failure")
+		return nil, status.Error(codes.Internal, "Some internal failure")
 	} else if strings.Contains(req.Name, "chromeos1") {
 		// Accessing chromeos1 rack results in internal error
-		return nil, status.Errorf(codes.NotFound, "Rack not found. I looked everywhere")
+		return nil, status.Error(codes.NotFound, "Rack not found. I looked everywhere")
 	}
 	return &ufspb.Rack{
 		Name: req.Name,
@@ -481,10 +481,10 @@ func (ic *FleetClient) GetRack(ctx context.Context, req *ufsapi.GetRackRequest, 
 func (ic *FleetClient) RackRegistration(ctx context.Context, req *ufsapi.RackRegistrationRequest, opts ...grpc.CallOption) (*ufspb.Rack, error) {
 	if strings.Contains(req.GetRack().Name, "row1") {
 		// Creating chromeos3 rack results in internal error
-		return nil, status.Errorf(codes.Internal, "Some internal failure")
+		return nil, status.Error(codes.Internal, "Some internal failure")
 	} else if strings.Contains(req.GetRack().Name, "row2") {
 		// Creating chromeos5 rack results in not found error
-		return nil, status.Errorf(codes.NotFound, "Something not found??")
+		return nil, status.Error(codes.NotFound, "Something not found??")
 	}
 	return req.GetRack(), nil
 }
@@ -493,7 +493,7 @@ func (ic *FleetClient) RackRegistration(ctx context.Context, req *ufsapi.RackReg
 func (ic *FleetClient) UpdateMachineLSE(ctx context.Context, req *ufsapi.UpdateMachineLSERequest, opts ...grpc.CallOption) (*ufspb.MachineLSE, error) {
 	if strings.Contains(req.GetMachineLSE().GetMachines()[0], "UMLSEE") {
 		// UMLSEE - UpdateMachineLSE Error
-		return nil, status.Errorf(codes.Internal, "Some failure happened")
+		return nil, status.Error(codes.Internal, "Some failure happened")
 	}
 	return req.GetMachineLSE(), nil
 }
@@ -501,7 +501,7 @@ func (ic *FleetClient) UpdateMachineLSE(ctx context.Context, req *ufsapi.UpdateM
 // DeleteMachineLSE mocks the MachineLSE delete API. Fails if the string "DMLSEE" is contained in the hostname.
 func (ic *FleetClient) DeleteMachineLSE(ctx context.Context, req *ufsapi.DeleteMachineLSERequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	if strings.Contains(req.Name, "DMLSEE") {
-		return nil, status.Errorf(codes.Internal, "Some failure happened. I think!!")
+		return nil, status.Error(codes.Internal, "Some failure happened. I think!!")
 	}
 	return nil, nil
 }
@@ -509,7 +509,7 @@ func (ic *FleetClient) DeleteMachineLSE(ctx context.Context, req *ufsapi.DeleteM
 // UpdateAsset mocks the Asset update API, Fails if the asset name contains the string "UAE".
 func (ic *FleetClient) UpdateAsset(ctx context.Context, req *ufsapi.UpdateAssetRequest, opts ...grpc.CallOption) (*ufspb.Asset, error) {
 	if strings.Contains(req.Asset.GetName(), "UAE") {
-		return nil, status.Errorf(codes.Internal, "Some failure happened")
+		return nil, status.Error(codes.Internal, "Some failure happened")
 	}
 	return req.GetAsset(), nil
 }

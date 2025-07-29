@@ -146,7 +146,7 @@ func (s *Server) LeaseVM(ctx context.Context, r *api.LeaseVMRequest) (*api.Lease
 // ExtendLease extends a VM lease
 func (s *Server) ExtendLease(ctx context.Context, r *api.ExtendLeaseRequest) (*api.ExtendLeaseResponse, error) {
 	logging.Infof(ctx, "ExtendLease start")
-	return nil, status.Errorf(codes.Unimplemented, "ExtendLease is not implemented")
+	return nil, status.Error(codes.Unimplemented, "ExtendLease is not implemented")
 }
 
 // ReleaseVM releases a VM lease

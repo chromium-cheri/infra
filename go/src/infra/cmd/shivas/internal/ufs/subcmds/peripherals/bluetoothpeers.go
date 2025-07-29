@@ -243,7 +243,7 @@ func (c *manageBTPsCmd) cleanAndValidateFlags() error {
 		return nil
 	}
 
-	return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\n%s", strings.Join(errStrs, "\n")))
+	return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s", strings.Join(errStrs, "\n"))
 }
 
 // CreateBluetoothPeer creates a *lab.BluetoothPeer object with initial working state.

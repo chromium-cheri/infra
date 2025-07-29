@@ -104,7 +104,7 @@ func (c *addChromePlatform) innerRun(a subcommands.Application, args []string, e
 		}
 	}
 	if !ufsUtil.ValidateTags(chromePlatform.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateChromePlatform(ctx, &ufsAPI.CreateChromePlatformRequest{
 		ChromePlatform:   &chromePlatform,

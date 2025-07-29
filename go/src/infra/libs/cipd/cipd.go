@@ -117,7 +117,7 @@ func FindPackage(packageName, cipdInstalledPath string) (*Package, error) {
 		}
 		return &p, nil
 	}
-	return nil, errors.Reason(fmt.Sprintf("%s package: not found in %s", packageName, root)).Err()
+	return nil, errors.New(fmt.Sprintf("%s package: not found in %s", packageName, root))
 }
 
 // DescribePackage returns information about a package instances.

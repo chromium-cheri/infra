@@ -996,22 +996,22 @@ type UnimplementedUsersServer struct {
 }
 
 func (*UnimplementedUsersServer) GetUser(context.Context, *GetUserRequest) (*User, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetUser not implemented")
 }
 func (*UnimplementedUsersServer) BatchGetUsers(context.Context, *BatchGetUsersRequest) (*BatchGetUsersResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchGetUsers not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchGetUsers not implemented")
 }
 func (*UnimplementedUsersServer) UpdateUser(context.Context, *UpdateUserRequest) (*User, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateUser not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateUser not implemented")
 }
 func (*UnimplementedUsersServer) StarProject(context.Context, *StarProjectRequest) (*ProjectStar, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method StarProject not implemented")
+	return nil, status.Error(codes.Unimplemented, "method StarProject not implemented")
 }
 func (*UnimplementedUsersServer) UnStarProject(context.Context, *UnStarProjectRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UnStarProject not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UnStarProject not implemented")
 }
 func (*UnimplementedUsersServer) ListProjectStars(context.Context, *ListProjectStarsRequest) (*ListProjectStarsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListProjectStars not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListProjectStars not implemented")
 }
 
 func RegisterUsersServer(s prpc.Registrar, srv UsersServer) {

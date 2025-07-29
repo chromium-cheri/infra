@@ -80,7 +80,7 @@ func QuerySchedulingUnitByPropertyNames(ctx context.Context, propertyMap map[str
 		q = q.Eq(propertyName, id)
 	}
 	if err := datastore.GetAll(ctx, q, &entities); err != nil {
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		return nil, nil
@@ -185,7 +185,7 @@ func ListSchedulingUnits(ctx context.Context, pageSize int32, pageToken string, 
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list SchedulingUnits %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

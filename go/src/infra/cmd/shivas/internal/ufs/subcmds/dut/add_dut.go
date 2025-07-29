@@ -416,13 +416,13 @@ func (c addDUT) validateArgs() error {
 			}
 		}
 		if err := validateRPM(c.rpm, c.rpmOutlet, c.rpmType); err != nil {
-			return cmdlib.NewQuietUsageError(c.Flags, err.Error())
+			return cmdlib.NewQuietUsageError(c.Flags, "%s", err.Error())
 		}
 		if c.zone != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zone)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Invalid zone %s", c.zone)
 		}
 		if err := validateChromium(c.hostname, c.zone, c.pools); err != nil {
-			return cmdlib.NewQuietUsageError(c.Flags, err.Error())
+			return cmdlib.NewQuietUsageError(c.Flags, "%s", err.Error())
 		}
 		if len(c.licenseTypes) != len(c.licenseIds) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNumber of -licensetype(%s) and -licenseid(%s) must be same.", c.licenseTypes, c.licenseIds)
@@ -607,7 +607,7 @@ func (c *addDUT) addDutToUFS(ctx context.Context, ic ufsAPI.FleetClient, param *
 		return err
 	}
 	if !ufsUtil.ValidateTags(param.DUT.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateMachineLSE(ctx, &ufsAPI.CreateMachineLSERequest{
 		MachineLSE:   param.DUT,

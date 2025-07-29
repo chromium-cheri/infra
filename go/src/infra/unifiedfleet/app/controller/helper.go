@@ -282,11 +282,11 @@ func ResourceExist(ctx context.Context, resources []*Resource, errorMsg *strings
 		}
 	} else {
 		logging.Errorf(ctx, "Failed to check existence: %s", err)
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 	if NotFound {
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }
@@ -319,11 +319,11 @@ func resourceAlreadyExists(ctx context.Context, resources []*Resource, errorMsg 
 		}
 	} else {
 		logging.Errorf(ctx, "Failed to check existence: %s", err)
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 	if alreadyExists {
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }

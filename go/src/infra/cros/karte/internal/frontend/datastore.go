@@ -228,7 +228,7 @@ func (e *ObservationEntity) cmp(o *ObservationEntity) int {
 // It enforces the constraint that only one of ValueString or ValueNumber can have a non-zero value.
 func (e *ObservationEntity) Validate() error {
 	if e.ValueString == "" && e.ValueNumber == 0.0 {
-		return status.Errorf(codes.Internal, "datastore.go Validate: observation entity can have at most one value")
+		return status.Error(codes.Internal, "datastore.go Validate: observation entity can have at most one value")
 	}
 	return nil
 }
@@ -493,7 +493,7 @@ func newObservationEntitiesQuery(token string, filter string) (*ObservationEntit
 // convertActionToActionEntity takes an action and converts it to an action entity.
 func convertActionToActionEntity(action *kartepb.Action) (*ActionEntity, error) {
 	if action == nil {
-		return nil, status.Errorf(codes.Internal, "convert action to action entity: action is nil")
+		return nil, status.Error(codes.Internal, "convert action to action entity: action is nil")
 	}
 	return &ActionEntity{
 		ID:             action.GetName(),
@@ -544,7 +544,7 @@ func GetActionEntityByID(ctx context.Context, id string) (*ActionEntity, error) 
 // convertObservationToObservationEntity takes an observation and converts it to an observation entity.
 func convertObservationToObservationEntity(observation *kartepb.Observation) (*ObservationEntity, error) {
 	if observation == nil {
-		return nil, status.Errorf(codes.Internal, "convert observation to observation entity: action is nil")
+		return nil, status.Error(codes.Internal, "convert observation to observation entity: action is nil")
 	}
 	return &ObservationEntity{
 		ID:          observation.GetName(),

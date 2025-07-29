@@ -107,7 +107,7 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 		return cmdlib.NewUsageError(c.Flags, "exactly one hostname or model or board required.")
 	}
 	if c.leaseMinutes < 0 {
-		return cmdlib.NewUsageError(c.Flags, fmt.Sprintf("minutes to lease (%d) cannot be negative", int64(c.leaseMinutes)))
+		return cmdlib.NewUsageError(c.Flags, "minutes to lease (%d) cannot be negative", int64(c.leaseMinutes))
 	}
 	if c.leaseMinutes >= dayInMinutes {
 		return cmdlib.NewUsageError(c.Flags, "Lease duration (%d minutes) cannot exceed 1 day [%d minutes]", int64(c.leaseMinutes), dayInMinutes)

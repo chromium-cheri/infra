@@ -167,7 +167,7 @@ func ListVlans(ctx context.Context, pageSize int32, pageToken string, filterMap 
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List Vlans %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -224,7 +224,7 @@ func QueryVlanByPropertyName(ctx context.Context, propertyName, id string, keysO
 	var entities []*VlanEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Debugf(ctx, "No vlans found for the query: %s", id)

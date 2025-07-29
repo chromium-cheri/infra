@@ -160,7 +160,7 @@ func (c *addHost) innerRun(a subcommands.Application, args []string, env subcomm
 	}
 
 	if !ufsUtil.ValidateTags(machinelse.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 
 	req := &ufsAPI.CreateMachineLSERequest{

@@ -112,7 +112,7 @@ func HandleMetadata(md *dirmdpb.Metadata, cm map[string]int64, dir string) (*dir
 
 	// Skip, but log using error if Monorail/Component metadata undefined.
 	if !isMonorailComponentDefined(md) {
-		return nil, errors.Reason(fmt.Sprintf("Error at %s: %s", dir, MonorailMissingError)).Err()
+		return nil, errors.Reason("Error at %s: %s", dir, MonorailMissingError).Err()
 	}
 
 	// Skip if Monorail project is defined and not Chromium
@@ -122,7 +122,7 @@ func HandleMetadata(md *dirmdpb.Metadata, cm map[string]int64, dir string) (*dir
 
 	err := applyBuganizerID(md, cm)
 	if err != nil {
-		return nil, errors.Annotate(err, fmt.Sprintf("Failure at %s", dir)).Err()
+		return nil, errors.Annotate(err, "Failure at %s", dir).Err()
 	}
 
 	return md, nil
@@ -138,7 +138,7 @@ func applyBuganizerID(md *dirmdpb.Metadata, cm map[string]int64) error {
 	if !ok {
 		// There are a handful of Monorail components listed in DIR_METADATA
 		// that are non existent in both Monorail and the actual mapping.
-		return errors.Reason(fmt.Sprintf("%s is missing from the provided mapping", md.Monorail.Component)).Err()
+		return errors.New(fmt.Sprintf("%s is missing from the provided mapping", md.Monorail.Component))
 	}
 	md.Buganizer = &dirmdpb.Buganizer{
 		ComponentId: val,

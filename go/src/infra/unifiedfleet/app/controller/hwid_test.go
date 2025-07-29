@@ -123,7 +123,7 @@ func fakeUpdateHwidData(ctx context.Context, d *ufspb.HwidData, hwid string, upd
 	}
 
 	if hwid == "" {
-		return nil, status.Errorf(codes.Internal, "Empty hwid")
+		return nil, status.Error(codes.Internal, "Empty hwid")
 	}
 
 	entity := &configuration.HwidDataEntity{

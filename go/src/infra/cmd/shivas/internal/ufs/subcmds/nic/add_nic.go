@@ -115,7 +115,7 @@ func (c *addNic) innerRun(a subcommands.Application, args []string, env subcomma
 		}
 	}
 	if !ufsUtil.ValidateTags(nic.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateNic(ctx, &ufsAPI.CreateNicRequest{
 		Nic:   &nic,

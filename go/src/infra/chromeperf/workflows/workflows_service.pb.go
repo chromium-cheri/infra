@@ -245,7 +245,7 @@ type UnimplementedWorkflowsServer struct {
 }
 
 func (*UnimplementedWorkflowsServer) CreateWorkflow(context.Context, *CreateWorkflowRequest) (*Workflow, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateWorkflow not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateWorkflow not implemented")
 }
 
 func RegisterWorkflowsServer(s prpc.Registrar, srv WorkflowsServer) {

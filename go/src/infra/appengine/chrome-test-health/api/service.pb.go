@@ -1624,16 +1624,16 @@ type UnimplementedStatsServer struct {
 }
 
 func (*UnimplementedStatsServer) UpdateMetricsTable(context.Context, *UpdateMetricsTableRequest) (*UpdateMetricsTableResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateMetricsTable not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateMetricsTable not implemented")
 }
 func (*UnimplementedStatsServer) ListComponents(context.Context, *ListComponentsRequest) (*ListComponentsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListComponents not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListComponents not implemented")
 }
 func (*UnimplementedStatsServer) FetchTestMetrics(context.Context, *FetchTestMetricsRequest) (*FetchTestMetricsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FetchTestMetrics not implemented")
+	return nil, status.Error(codes.Unimplemented, "method FetchTestMetrics not implemented")
 }
 func (*UnimplementedStatsServer) FetchDirectoryMetrics(context.Context, *FetchDirectoryMetricsRequest) (*FetchDirectoryMetricsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FetchDirectoryMetrics not implemented")
+	return nil, status.Error(codes.Unimplemented, "method FetchDirectoryMetrics not implemented")
 }
 
 func RegisterStatsServer(s prpc.Registrar, srv StatsServer) {

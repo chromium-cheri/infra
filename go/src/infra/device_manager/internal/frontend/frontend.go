@@ -123,7 +123,7 @@ func (s *Server) LeaseDevice(ctx context.Context, r *api.LeaseDeviceRequest) (*a
 	// for the device to lease.
 	deviceLabels := r.GetHardwareDeviceReqs().GetSchedulableLabels()
 	if len(deviceLabels) == 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "LeaseDevice: schedulable labels are empty")
+		return nil, status.Error(codes.InvalidArgument, "LeaseDevice: schedulable labels are empty")
 	}
 
 	var (
@@ -144,7 +144,7 @@ func (s *Server) LeaseDevice(ctx context.Context, r *api.LeaseDeviceRequest) (*a
 	}
 
 	if deviceID == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "LeaseDevice: dut_id and device_id labels have no values")
+		return nil, status.Error(codes.InvalidArgument, "LeaseDevice: dut_id and device_id labels have no values")
 	}
 	return controller.LeaseDevice(ctx, s.ServiceClients.DBClient.Conn, r, deviceID, idType)
 }
@@ -156,7 +156,7 @@ func (s *Server) BulkLeaseDevices(ctx context.Context, r *api.BulkLeaseDevicesRe
 	logging.Debugf(ctx, "BulkLeaseDevices: received BulkLeaseDevicesRequest %v", r)
 
 	if len(r.GetLeaseDeviceRequests()) == 0 {
-		return nil, status.Errorf(codes.InvalidArgument, "BulkLeaseDevices: no lease device requests provided")
+		return nil, status.Error(codes.InvalidArgument, "BulkLeaseDevices: no lease device requests provided")
 	}
 
 	logging.Debugf(ctx, "BulkLeaseDevices: controller processing BulkLeaseDevicesRequests")
@@ -168,7 +168,7 @@ func (s *Server) ReleaseDevice(ctx context.Context, r *api.ReleaseDeviceRequest)
 	logging.Debugf(ctx, "ReleaseDevice: received request %v", r)
 	// TODO b/379718400 verify the input lease ID is a valid UUID.
 	if r.GetLeaseId() == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "ReleaseDevice: no lease id provided")
+		return nil, status.Error(codes.InvalidArgument, "ReleaseDevice: no lease id provided")
 	}
 	return controller.ReleaseDevice(ctx, s.ServiceClients.DBClient.Conn, s.ServiceClients.UFSClient, r)
 }
@@ -194,7 +194,7 @@ func (s *Server) ExtendLease(ctx context.Context, r *api.ExtendLeaseRequest) (*a
 func (s *Server) ListDeviceLeases(ctx context.Context, r *api.ListDeviceLeasesRequest) (*api.ListDeviceLeasesResponse, error) {
 	logging.Debugf(ctx, "ListDeviceLeases: received request %v", r)
 	if r.GetDeviceId() == "" && r.GetDutId() == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "ListDeviceLeases: no device id or dut id provided")
+		return nil, status.Error(codes.InvalidArgument, "ListDeviceLeases: no device id or dut id provided")
 	}
 	return controller.ListDeviceLeases(ctx, s.ServiceClients.DBClient.Conn, r)
 }
@@ -203,7 +203,7 @@ func (s *Server) ListDeviceLeases(ctx context.Context, r *api.ListDeviceLeasesRe
 func (s *Server) GetDevice(ctx context.Context, r *api.GetDeviceRequest) (*api.Device, error) {
 	logging.Debugf(ctx, "GetDevice: received GetDeviceRequest %v", r)
 	if r.Name == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "GetDevice: request has no device name")
+		return nil, status.Error(codes.InvalidArgument, "GetDevice: request has no device name")
 	}
 
 	// Default to using hostname as the query ID type.
@@ -219,7 +219,7 @@ func (s *Server) GetDevice(ctx context.Context, r *api.GetDeviceRequest) (*api.D
 func (s *Server) ListDevices(ctx context.Context, r *api.ListDevicesRequest) (*api.ListDevicesResponse, error) {
 	// TODO (b/337086313): Implement endpoint-level validations
 	if r.GetParent() != "" {
-		return nil, status.Errorf(codes.Unimplemented, "ListDevices: filtering by parent (pool) is not yet supported")
+		return nil, status.Error(codes.Unimplemented, "ListDevices: filtering by parent (pool) is not yet supported")
 	}
 
 	return controller.ListDevices(ctx, s.ServiceClients.DBClient.Conn, r)

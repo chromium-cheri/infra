@@ -40,7 +40,7 @@ func (s *QSchedulerAdminServerImpl) CreateSchedulerPool(ctx context.Context, r *
 	}()
 
 	if r.Config != nil {
-		return nil, status.Errorf(codes.InvalidArgument, "Config argument deprecated")
+		return nil, status.Error(codes.InvalidArgument, "Config argument deprecated")
 	}
 
 	store := nodestore.For(r.PoolId)

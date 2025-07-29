@@ -58,18 +58,18 @@ func (f *createPreMPKeysRun) Run(_ subcommands.Application, _ []string, _ subcom
 
 	// Need to call run first to do LUCI auth / set up other shared constructs.
 	if ret, err := f.run(ctx); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return ret
 	}
 	if err := f.validate(ctx); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	keyManagerBuilderName := getKeyManagerBuilderFullName(!f.production)
 	propsStruct, err := f.bbClient.GetBuilderInputProps(ctx, keyManagerBuilderName)
 	if err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -82,15 +82,15 @@ func (f *createPreMPKeysRun) Run(_ subcommands.Application, _ []string, _ subcom
 	})
 	var request any
 	if err := json.Unmarshal([]byte(createPreMPKeysRequest), &request); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 	if err := bb.SetProperty(propsStruct, "create_premp_keys_request", request); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 	if err := bb.SetProperty(propsStruct, "bug", f.bug); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -102,12 +102,12 @@ func (f *createPreMPKeysRun) Run(_ subcommands.Application, _ []string, _ subcom
 	} else {
 		propsFile, err = os.CreateTemp("", "input_props")
 		if err != nil {
-			f.LogErr(err.Error())
+			f.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		f.LogErr(errors.Annotate(err, "writing input properties to tempfile").Err().Error())
+		f.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if f.propsFile == nil {
@@ -116,7 +116,7 @@ func (f *createPreMPKeysRun) Run(_ subcommands.Application, _ []string, _ subcom
 	f.bbAddArgs = append(f.bbAddArgs, "-p", fmt.Sprintf("@%s", propsFile.Name()))
 
 	if err := f.runKeyManagerBuilder(ctx, keyManagerBuilderName); err != nil {
-		f.LogErr(err.Error())
+		f.LogErr("%s", err.Error())
 		return CmdError
 	}
 	return Success

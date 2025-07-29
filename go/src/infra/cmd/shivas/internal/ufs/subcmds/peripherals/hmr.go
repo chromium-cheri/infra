@@ -277,7 +277,7 @@ func checkErrStr(c *manageHmrCmd, errStrs []string) error {
 	if len(errStrs) == 0 {
 		return nil
 	}
-	return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\n%s", strings.Join(errStrs, "\n")))
+	return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s", strings.Join(errStrs, "\n"))
 }
 
 func (c *manageHmrCmd) String() string {

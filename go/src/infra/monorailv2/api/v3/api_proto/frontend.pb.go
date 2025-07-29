@@ -614,10 +614,10 @@ type UnimplementedFrontendServer struct {
 }
 
 func (*UnimplementedFrontendServer) GatherProjectEnvironment(context.Context, *GatherProjectEnvironmentRequest) (*GatherProjectEnvironmentResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GatherProjectEnvironment not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GatherProjectEnvironment not implemented")
 }
 func (*UnimplementedFrontendServer) GatherProjectMembershipsForUser(context.Context, *GatherProjectMembershipsForUserRequest) (*GatherProjectMembershipsForUserResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GatherProjectMembershipsForUser not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GatherProjectMembershipsForUser not implemented")
 }
 
 func RegisterFrontendServer(s prpc.Registrar, srv FrontendServer) {

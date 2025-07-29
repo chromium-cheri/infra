@@ -28,7 +28,7 @@ func (k *karteFrontend) PersistAction(ctx context.Context, req *kartepb.PersistA
 	client := externalclients.GetBQ(ctx)
 	id := req.GetActionId()
 	if id == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "persist action: request ID cannot be empty")
+		return nil, status.Error(codes.InvalidArgument, "persist action: request ID cannot be empty")
 	}
 	ent := ActionEntity{}
 	ent.ID = id

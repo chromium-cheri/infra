@@ -210,7 +210,7 @@ type UnimplementedCronServer struct {
 }
 
 func (*UnimplementedCronServer) TriggerCronJob(context.Context, *TriggerCronJobReq) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method TriggerCronJob not implemented")
+	return nil, status.Error(codes.Unimplemented, "method TriggerCronJob not implemented")
 }
 
 func RegisterCronServer(s prpc.Registrar, srv CronServer) {

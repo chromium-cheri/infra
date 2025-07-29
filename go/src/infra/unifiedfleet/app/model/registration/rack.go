@@ -107,7 +107,7 @@ func QueryRackByPropertyName(ctx context.Context, propertyName string, id any, k
 	var entities []*RackEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No racks found for the query: %s", id)
@@ -272,7 +272,7 @@ func ListRacks(ctx context.Context, pageSize int32, pageToken string, filterMap 
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List Racks %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -331,7 +331,7 @@ func ListRacksACL(ctx context.Context, pageSize int32, pageToken string, filterM
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List Racks %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

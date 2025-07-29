@@ -185,7 +185,7 @@ func validateDeleteChromePlatform(ctx context.Context, id string) error {
 			}
 		}
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }

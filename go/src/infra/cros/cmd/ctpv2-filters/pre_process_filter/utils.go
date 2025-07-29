@@ -181,7 +181,7 @@ func flakeFilteringLogAndResults(rspn *api.FilterFlakyResponse, board string, re
 
 		log.Printf("The following tests are set to be removed from this scheduled attempt for all models under board: %s\n", board)
 		for _, test := range rspn.RemovedTests {
-			log.Printf(test + "\n")
+			log.Printf("%s\n", test)
 		}
 	} else {
 		log.Printf("No tests to be removed from this scheduled attempt for any models under board: %s\n", board)

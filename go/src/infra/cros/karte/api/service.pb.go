@@ -1067,22 +1067,22 @@ type UnimplementedKarteServer struct {
 }
 
 func (*UnimplementedKarteServer) CreateAction(context.Context, *CreateActionRequest) (*Action, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateAction not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateAction not implemented")
 }
 func (*UnimplementedKarteServer) CreateObservation(context.Context, *CreateObservationRequest) (*Observation, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateObservation not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateObservation not implemented")
 }
 func (*UnimplementedKarteServer) PersistAction(context.Context, *PersistActionRequest) (*PersistActionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PersistAction not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PersistAction not implemented")
 }
 func (*UnimplementedKarteServer) PersistActionRange(context.Context, *PersistActionRangeRequest) (*PersistActionRangeResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PersistActionRange not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PersistActionRange not implemented")
 }
 func (*UnimplementedKarteServer) ListActions(context.Context, *ListActionsRequest) (*ListActionsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListActions not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListActions not implemented")
 }
 func (*UnimplementedKarteServer) ListObservations(context.Context, *ListObservationsRequest) (*ListObservationsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListObservations not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListObservations not implemented")
 }
 
 func RegisterKarteServer(s prpc.Registrar, srv KarteServer) {

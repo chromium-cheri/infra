@@ -369,7 +369,7 @@ func validateDeleteKVM(ctx context.Context, kvm *ufspb.KVM) error {
 			}
 		}
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }

@@ -98,7 +98,7 @@ func validateDeleteRackLSEPrototype(ctx context.Context, id string) error {
 			errorMsg.WriteString(racklse.Name + ", ")
 		}
 		logging.Infof(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }
