@@ -55,7 +55,7 @@ deps = {
 
       {
         'package': 'infra/3pp/tools/golangci-lint/${{platform}}',
-        'version': 'version:3@2.2.1',
+        'version': 'version:3@2.3.0',
       },
     ],
     'dep_type': 'cipd',

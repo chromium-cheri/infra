@@ -4,10 +4,12 @@ module go.chromium.org/infra
 // updated to a version that supports it.
 // See https://github.com/golangci/golangci-lint/issues/5225 for details on how
 // golangci-lint version support works.
-// For an example update CL, see https://crrev.com/c/6038926
-go 1.23.0
+//
+// To update golangci-lint modify `infra/3pp/tools/golangci-lint/${{platform}}`
+// entry in the DEPS file.
+go 1.24.0
 
-toolchain go1.23.11
+toolchain go1.24.5
 
 require (
 	cloud.google.com/go v0.121.0
