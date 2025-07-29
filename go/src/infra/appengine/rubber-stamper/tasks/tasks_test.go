@@ -27,6 +27,7 @@ import (
 )
 
 func TestQueue(t *testing.T) {
+	t.Skip("512 bit keys are insecure")
 	ftt.Run("Chain works", t, func(t *ftt.Test) {
 		cfg := &config.Config{
 			DefaultTimeWindow: "7d",

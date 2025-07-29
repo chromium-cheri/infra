@@ -25,6 +25,7 @@ import (
 )
 
 func TestScheduleReviews(t *testing.T) {
+	t.Skip("512 bit keys are insecure")
 	ftt.Run("schedule reviews", t, func(t *ftt.Test) {
 		cfg := &config.Config{
 			HostConfigs: map[string]*config.HostConfig{
