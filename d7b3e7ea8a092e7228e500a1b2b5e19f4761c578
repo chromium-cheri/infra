@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6939b2_dfe6c3d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346383
+      },
+      "writtenOn": "2025-07-29T07:40:28Z",
+      "side": 1,
+      "message": "Sorry, I missed the context of +1/+2 in this repo. Added more led jobs. Marking as resolved, thanks!",
+      "parentUuid": "1b2207a4_1a744407",
+      "revId": "d7b3e7ea8a092e7228e500a1b2b5e19f4761c578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d334b2d2_317322db",
@@ -67,6 +85,30 @@
       "writtenOn": "2025-07-28T15:42:13Z",
       "side": 1,
       "message": "make these constants",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 116
+      },
+      "revId": "d7b3e7ea8a092e7228e500a1b2b5e19f4761c578",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "110f40ae_ce7bd73b",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/fetch_crashes_cmd.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1346383
+      },
+      "writtenOn": "2025-07-29T07:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d334b2d2_317322db",
       "range": {
         "startLine": 235,
         "startChar": 24,
