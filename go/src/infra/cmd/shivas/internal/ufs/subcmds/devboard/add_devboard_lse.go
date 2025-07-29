@@ -177,7 +177,7 @@ func (c *addDevboard) parseArgs() ([]*devboardDeployUFSParams, error) {
 
 func (c *addDevboard) addDevboardToUFS(ctx context.Context, ic ufsAPI.FleetClient, param *devboardDeployUFSParams) error {
 	if !ufsUtil.ValidateTags(param.Devboard.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateMachineLSE(ctx, &ufsAPI.CreateMachineLSERequest{
 		MachineLSE:   param.Devboard,

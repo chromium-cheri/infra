@@ -198,7 +198,7 @@ func QueryMachineLSEByPropertyNames(ctx context.Context, propertyMap map[string]
 	}
 	if err := datastore.GetAll(ctx, q, &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No machineLSEs found for the query: %s", q.String())
@@ -259,7 +259,7 @@ func RangedQueryMachineLSEByPropertyNames(ctx context.Context, propertyMap map[s
 	}
 	if err := datastore.GetAll(ctx, q, &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No machineLSEs found for the query: %s", q.String())
@@ -438,7 +438,7 @@ func runListQuery(ctx context.Context, query *datastore.Query, pageSize int32, p
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List MachineLSEs %s", err)
-		return nil, "", status.Errorf(codes.Internal, err.Error())
+		return nil, "", status.Error(codes.Internal, err.Error())
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -478,7 +478,7 @@ func runListQueries(ctx context.Context, queries []*datastore.Query, pageSize in
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List MachineLSEs %s", err)
-		return nil, "", status.Errorf(codes.Internal, err.Error())
+		return nil, "", status.Error(codes.Internal, err.Error())
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -513,7 +513,7 @@ func ListFreeMachineLSEs(ctx context.Context, requiredSize int32, filterMap map[
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List MachineLSEs %s", err)
-		return nil, "", status.Errorf(codes.Internal, err.Error())
+		return nil, "", status.Error(codes.Internal, err.Error())
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

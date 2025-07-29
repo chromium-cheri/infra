@@ -133,7 +133,7 @@ func ListDutAttributes(ctx context.Context, keysOnly bool) (rsp []*api.DutAttrib
 // validateDutAttributeId checks whether DutAttribute is snake/kebab case.
 func validateDutAttributeId(id string) error {
 	if !DutAttributeRegex.MatchString(id) {
-		return status.Errorf(codes.InvalidArgument, "Invalid input - ID must be snake/kebab case.")
+		return status.Error(codes.InvalidArgument, "Invalid input - ID must be snake/kebab case.")
 	}
 	return nil
 }

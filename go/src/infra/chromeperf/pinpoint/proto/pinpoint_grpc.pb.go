@@ -128,16 +128,16 @@ type PinpointServer interface {
 type UnimplementedPinpointServer struct{}
 
 func (UnimplementedPinpointServer) ScheduleJob(context.Context, *ScheduleJobRequest) (*Job, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ScheduleJob not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ScheduleJob not implemented")
 }
 func (UnimplementedPinpointServer) GetJob(context.Context, *GetJobRequest) (*Job, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetJob not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetJob not implemented")
 }
 func (UnimplementedPinpointServer) ListJobs(context.Context, *ListJobsRequest) (*ListJobsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListJobs not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListJobs not implemented")
 }
 func (UnimplementedPinpointServer) CancelJob(context.Context, *CancelJobRequest) (*Job, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CancelJob not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CancelJob not implemented")
 }
 func (UnimplementedPinpointServer) mustEmbedUnimplementedPinpointServer() {}
 func (UnimplementedPinpointServer) testEmbeddedByValue()                  {}

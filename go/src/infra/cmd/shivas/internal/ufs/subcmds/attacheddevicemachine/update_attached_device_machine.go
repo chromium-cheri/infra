@@ -149,7 +149,7 @@ func (c *updateAttachedDeviceMachine) innerRun(a subcommands.Application, args [
 
 	machine.Name = ufsUtil.AddPrefix(ufsUtil.MachineCollection, machine.Name)
 	if !ufsUtil.ValidateTags(machine.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.UpdateMachine(ctx, &ufsAPI.UpdateMachineRequest{
 		Machine: &machine,

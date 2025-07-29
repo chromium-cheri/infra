@@ -464,7 +464,7 @@ func validateIPV4Range(startIp string, endIp string) error {
 		startIpVal, errStart := util.IPv4StrToInt(startIp)
 		endIpVal, errEnd := util.IPv4StrToInt(endIp)
 		if errStart != nil || errEnd != nil {
-			return status.Errorf(codes.InvalidArgument, "invalid start or end free IP")
+			return status.Error(codes.InvalidArgument, "invalid start or end free IP")
 		}
 		if startIpVal > endIpVal {
 			return status.Errorf(codes.InvalidArgument, "invalid IP Range %s - %s. FreeStartIPV4 is after FreeEndIPV4", startIp, endIp)

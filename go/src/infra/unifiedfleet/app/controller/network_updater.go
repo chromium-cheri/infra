@@ -217,7 +217,7 @@ func (nu *networkUpdater) addHostHelper(ctx context.Context, vlanName, ipv4Str, 
 
 func (nu *networkUpdater) addVMHostHelper(ctx context.Context, nwOpt *ufsAPI.NetworkOption, vm *ufspb.VM) error {
 	if nwOpt.GetVlan() == "" && nwOpt.GetIp() == "" {
-		return status.Errorf(codes.InvalidArgument, "vlan are required for adding a host for a vm")
+		return status.Error(codes.InvalidArgument, "vlan are required for adding a host for a vm")
 	}
 	nu.Hostname = vm.GetName()
 	// 1. Verify if the hostname is already set with IP. if yes, remove the current dhcp configs, update ip.occupied to false
@@ -237,7 +237,7 @@ func (nu *networkUpdater) addVMHostHelper(ctx context.Context, nwOpt *ufsAPI.Net
 
 func (nu *networkUpdater) addLseHostHelper(ctx context.Context, nwOpt *ufsAPI.NetworkOption, lse *ufspb.MachineLSE) error {
 	if nwOpt.GetNic() == "" {
-		return status.Errorf(codes.InvalidArgument, "nic is required for adding a host for a machine")
+		return status.Error(codes.InvalidArgument, "nic is required for adding a host for a machine")
 	}
 	var onlyUpdateNic bool
 	if nwOpt.GetVlan() == "" && nwOpt.GetIp() == "" {
@@ -246,7 +246,7 @@ func (nu *networkUpdater) addLseHostHelper(ctx context.Context, nwOpt *ufsAPI.Ne
 			return status.Errorf(codes.InvalidArgument, "fail to get existing dhcp record for host %s when only updating nic: %s", lse.GetHostname(), err)
 		}
 		if dhcp == nil {
-			return status.Errorf(codes.InvalidArgument, "one of vlan and ip is required for adding a host for a machine")
+			return status.Error(codes.InvalidArgument, "one of vlan and ip is required for adding a host for a machine")
 		}
 		nwOpt.Vlan = dhcp.GetVlan()
 		nwOpt.Ip = dhcp.GetIp()

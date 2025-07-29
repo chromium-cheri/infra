@@ -227,7 +227,7 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken string, filterMap
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list assets %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -286,7 +286,7 @@ func ListAssetsACL(ctx context.Context, pageSize int32, pageToken string, filter
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list assets %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -319,7 +319,7 @@ func QueryAssetByPropertyName(ctx context.Context, propertyName, id string, keys
 	var entities []*AssetEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Debugf(ctx, "No assets found for the query: %s", id)

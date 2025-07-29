@@ -89,11 +89,11 @@ func accessChecker(allowedRoles ...role) func(context.Context, string, proto.Mes
 		}
 		config := config.Get(c)
 		if config == nil {
-			return c, status.Errorf(codes.PermissionDenied, "no auth configured: permission denied")
+			return c, status.Error(codes.PermissionDenied, "no auth configured: permission denied")
 		}
 		a := config.Auth
 		if a == nil {
-			return c, status.Errorf(codes.PermissionDenied, "no auth configured: permission denied")
+			return c, status.Error(codes.PermissionDenied, "no auth configured: permission denied")
 		}
 
 		groups := groupsFor(allowedRoles, a)
@@ -107,7 +107,7 @@ func accessChecker(allowedRoles ...role) func(context.Context, string, proto.Mes
 			return c, nil
 		}
 
-		return c, status.Errorf(codes.PermissionDenied, "permission denied")
+		return c, status.Error(codes.PermissionDenied, "permission denied")
 	}
 
 	return checker

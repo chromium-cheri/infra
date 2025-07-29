@@ -133,7 +133,7 @@ func GetConfigBundle(ctx context.Context, id string) (rsp *payload.ConfigBundle,
 func extractCBIds(ctx context.Context, id string) ([]string, error) {
 	ids := strings.Split(id, "-")
 	if len(ids) != 2 {
-		return nil, status.Errorf(codes.InvalidArgument, "faulty id value; please make sure the format is ${programId}-${designId}")
+		return nil, status.Error(codes.InvalidArgument, "faulty id value; please make sure the format is ${programId}-${designId}")
 	}
 	return ids, nil
 }
@@ -256,7 +256,7 @@ func GetFlatConfig(ctx context.Context, id string) (rsp *payload.FlatConfig, err
 func extractFCIds(ctx context.Context, id string) ([]string, error) {
 	ids := strings.Split(id, "-")
 	if len(ids) < 2 || len(ids) > 3 {
-		return nil, status.Errorf(codes.InvalidArgument, "faulty id value; please make sure the format is ${programId}-${designId} or ${programId}-${designId}-${designConfigId}")
+		return nil, status.Error(codes.InvalidArgument, "faulty id value; please make sure the format is ${programId}-${designId} or ${programId}-${designId}-${designConfigId}")
 	}
 	return ids, nil
 }

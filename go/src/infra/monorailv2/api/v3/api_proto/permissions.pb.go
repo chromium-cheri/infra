@@ -434,10 +434,10 @@ type UnimplementedPermissionsServer struct {
 }
 
 func (*UnimplementedPermissionsServer) GetPermissionSet(context.Context, *GetPermissionSetRequest) (*PermissionSet, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetPermissionSet not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetPermissionSet not implemented")
 }
 func (*UnimplementedPermissionsServer) BatchGetPermissionSets(context.Context, *BatchGetPermissionSetsRequest) (*BatchGetPermissionSetsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchGetPermissionSets not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchGetPermissionSets not implemented")
 }
 
 func RegisterPermissionsServer(s prpc.Registrar, srv PermissionsServer) {

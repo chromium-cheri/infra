@@ -130,7 +130,7 @@ func (c *addVM) innerRun(a subcommands.Application, args []string, env subcomman
 		c.parseArgs(&vm)
 	}
 	if !ufsUtil.ValidateTags(vm.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateVM(ctx, &ufsAPI.CreateVMRequest{
 		Vm:            &vm,

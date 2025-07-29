@@ -818,16 +818,16 @@ type UnimplementedTrackerServer struct {
 }
 
 func (*UnimplementedTrackerServer) PushBotsForAdminTasks(context.Context, *PushBotsForAdminTasksRequest) (*PushBotsForAdminTasksResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PushBotsForAdminTasks not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PushBotsForAdminTasks not implemented")
 }
 func (*UnimplementedTrackerServer) PushRepairJobsForLabstations(context.Context, *PushRepairJobsForLabstationsRequest) (*PushRepairJobsForLabstationsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PushRepairJobsForLabstations not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PushRepairJobsForLabstations not implemented")
 }
 func (*UnimplementedTrackerServer) ReportBots(context.Context, *ReportBotsRequest) (*ReportBotsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ReportBots not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ReportBots not implemented")
 }
 func (*UnimplementedTrackerServer) PushBotsForAdminAuditTasks(context.Context, *PushBotsForAdminAuditTasksRequest) (*PushBotsForAdminAuditTasksResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PushBotsForAdminAuditTasks not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PushBotsForAdminAuditTasks not implemented")
 }
 
 func RegisterTrackerServer(s prpc.Registrar, srv TrackerServer) {

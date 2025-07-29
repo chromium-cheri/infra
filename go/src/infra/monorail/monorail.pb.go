@@ -1689,19 +1689,19 @@ type UnimplementedMonorailServer struct {
 }
 
 func (*UnimplementedMonorailServer) InsertIssue(context.Context, *InsertIssueRequest) (*InsertIssueResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method InsertIssue not implemented")
+	return nil, status.Error(codes.Unimplemented, "method InsertIssue not implemented")
 }
 func (*UnimplementedMonorailServer) InsertComment(context.Context, *InsertCommentRequest) (*InsertCommentResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method InsertComment not implemented")
+	return nil, status.Error(codes.Unimplemented, "method InsertComment not implemented")
 }
 func (*UnimplementedMonorailServer) IssuesList(context.Context, *IssuesListRequest) (*IssuesListResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method IssuesList not implemented")
+	return nil, status.Error(codes.Unimplemented, "method IssuesList not implemented")
 }
 func (*UnimplementedMonorailServer) GetIssue(context.Context, *GetIssueRequest) (*Issue, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetIssue not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetIssue not implemented")
 }
 func (*UnimplementedMonorailServer) ListComments(context.Context, *ListCommentsRequest) (*ListCommentsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListComments not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListComments not implemented")
 }
 
 func RegisterMonorailServer(s prpc.Registrar, srv MonorailServer) {

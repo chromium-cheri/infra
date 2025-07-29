@@ -762,7 +762,7 @@ func DeleteMachine(ctx context.Context, id string) error {
 			return errors.Fmt("failed to get machine %s: %w", id, err)
 		}
 		if machine == nil {
-			return status.Errorf(codes.NotFound, ufsds.NotFound)
+			return status.Error(codes.NotFound, ufsds.NotFound)
 		}
 
 		// 2. Check if any other resource references this machine.
@@ -969,11 +969,11 @@ func ReplaceMachine(ctx context.Context, oldMachine *ufspb.Machine, newMachine *
 		existsResults, err := datastore.Exists(ctx, entity)
 		if err == nil {
 			if existsResults.All() {
-				return status.Errorf(codes.AlreadyExists, ufsds.AlreadyExists)
+				return status.Error(codes.AlreadyExists, ufsds.AlreadyExists)
 			}
 		} else {
 			logging.Errorf(ctx, "Failed to check existence: %s", err)
-			return status.Errorf(codes.Internal, ufsds.InternalError)
+			return status.Error(codes.Internal, ufsds.InternalError)
 		}
 
 		_, err = registration.BatchUpdateMachines(ctx, []*ufspb.Machine{newMachine})
@@ -1037,7 +1037,7 @@ func validateDeleteMachine(ctx context.Context, machine *ufspb.Machine) error {
 		}
 		errorMsg.WriteString("\nPlease delete the hosts first.\n")
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }
@@ -1050,7 +1050,7 @@ func getBrowserMachine(ctx context.Context, machineName string) (*ufspb.Machine,
 	}
 	if machine.GetChromeBrowserMachine() == nil {
 		errorMsg := fmt.Sprintf("Machine %s is not a browser machine.", machineName)
-		return nil, status.Errorf(codes.FailedPrecondition, errorMsg)
+		return nil, status.Error(codes.FailedPrecondition, errorMsg)
 	}
 	return machine, nil
 }
@@ -1085,7 +1085,7 @@ func validateMachineRegistration(ctx context.Context, machine *ufspb.Machine) er
 		hasEsim := slices.Contains(machine.GetAttachedDevice().GetSim().GetTypes(), ufspb.AttachedDevice_SIM_SIM_TYPE_ESIM)
 		hasEid := (machine.GetAttachedDevice().GetSim().GetEid() != "")
 		if hasEsim != hasEid {
-			return status.Errorf(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set")
+			return status.Error(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set")
 		}
 	}
 
@@ -1312,7 +1312,7 @@ func validateMachineUpdateMask(oldMachine, machine *ufspb.Machine, mask *field_m
 			hasNewEid := (machine.GetAttachedDevice().GetSim().GetEid() != "")
 			hasExistingEid := (oldMachine.GetAttachedDevice().GetSim().GetEid() != "")
 			if _, ok := maskSet[util.AttachedDeviceSimEidPath]; (ok && hasNewEid != hasEsim) || (!ok && hasExistingEid != hasEsim) {
-				return status.Errorf(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set.")
+				return status.Error(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set.")
 			}
 		case util.AttachedDeviceSimEidPath:
 			if machine.GetAttachedDevice() == nil {
@@ -1322,7 +1322,7 @@ func validateMachineUpdateMask(oldMachine, machine *ufspb.Machine, mask *field_m
 			hasNewEsim := slices.Contains(machine.GetAttachedDevice().GetSim().GetTypes(), ufspb.AttachedDevice_SIM_SIM_TYPE_ESIM)
 			hasExistingEsim := slices.Contains(oldMachine.GetAttachedDevice().GetSim().GetTypes(), ufspb.AttachedDevice_SIM_SIM_TYPE_ESIM)
 			if _, ok := maskSet[util.AttachedDeviceSimTypesPath]; (ok && hasEid != hasNewEsim) || (!ok && hasEid != hasExistingEsim) {
-				return status.Errorf(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set.")
+				return status.Error(codes.InvalidArgument, "SIM types must include ESIM if and only if SIM EID is set.")
 			}
 		case util.AndreiboardUltradebugSerialPath:
 			if machine.GetDevboard().GetAndreiboard() == nil {
@@ -1458,7 +1458,7 @@ func validateUniqueSerial(ctx context.Context, serialNumber string) error {
 		}
 		if len(res) > 0 {
 			errorMsg := fmt.Sprintf("machine %q contains the same serial number %q", res[0].Name, serialNumber)
-			return status.Errorf(codes.FailedPrecondition, errorMsg)
+			return status.Error(codes.FailedPrecondition, errorMsg)
 		}
 	}
 	return nil

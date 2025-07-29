@@ -149,28 +149,28 @@ type UnimplementedAssetServer struct {
 }
 
 func (UnimplementedAssetServer) Create(context.Context, *CreateAssetRequest) (*CreateAssetResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Create not implemented")
 }
 func (UnimplementedAssetServer) Get(context.Context, *GetAssetRequest) (*AssetModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedAssetServer) Update(context.Context, *UpdateAssetRequest) (*UpdateAssetResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Update not implemented")
 }
 func (UnimplementedAssetServer) Delete(context.Context, *DeleteAssetRequest) (*empty.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
 }
 func (UnimplementedAssetServer) List(context.Context, *ListAssetsRequest) (*ListAssetsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+	return nil, status.Error(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedAssetServer) GetAssetConfiguration(context.Context, *GetAssetConfigurationRequest) (*GetAssetConfigurationResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetAssetConfiguration not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetAssetConfiguration not implemented")
 }
 func (UnimplementedAssetServer) GetHostConfiguration(context.Context, *GetHostConfigurationRequest) (*GetHostConfigurationResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetHostConfiguration not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetHostConfiguration not implemented")
 }
 func (UnimplementedAssetServer) GetDefaultResources(context.Context, *GetDefaultResourcesRequest) (*GetDefaultResourcesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetDefaultResources not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetDefaultResources not implemented")
 }
 func (UnimplementedAssetServer) mustEmbedUnimplementedAssetServer() {}
 

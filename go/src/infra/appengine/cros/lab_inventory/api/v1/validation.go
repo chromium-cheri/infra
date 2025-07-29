@@ -12,7 +12,7 @@ import (
 // Validate validates input requests of GetDeviceConfig.
 func (r *GetDeviceConfigRequest) Validate() error {
 	if r == nil || r.GetConfigId() == nil {
-		return status.Errorf(codes.InvalidArgument, "Request is empty")
+		return status.Error(codes.InvalidArgument, "Request is empty")
 	}
 	return nil
 }

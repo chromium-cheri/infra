@@ -484,16 +484,16 @@ type UnimplementedWorkflowTemplatesServer struct {
 }
 
 func (*UnimplementedWorkflowTemplatesServer) GetWorkflowTemplate(context.Context, *GetWorkflowTemplateRequest) (*WorkflowTemplate, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetWorkflowTemplate not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetWorkflowTemplate not implemented")
 }
 func (*UnimplementedWorkflowTemplatesServer) ListWorkflowTemplates(context.Context, *ListWorkflowTemplatesRequest) (*ListWorkflowTemplatesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListWorkflowTemplates not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListWorkflowTemplates not implemented")
 }
 func (*UnimplementedWorkflowTemplatesServer) ServiceMetadata(context.Context, *emptypb.Empty) (*config.ServiceDynamicMetadata, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ServiceMetadata not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ServiceMetadata not implemented")
 }
 func (*UnimplementedWorkflowTemplatesServer) ValidateConfig(context.Context, *config.ValidationRequestMessage) (*config.ValidationResponseMessage, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ValidateConfig not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ValidateConfig not implemented")
 }
 
 func RegisterWorkflowTemplatesServer(s prpc.Registrar, srv WorkflowTemplatesServer) {

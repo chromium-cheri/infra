@@ -1114,10 +1114,10 @@ type UnimplementedDroneServer struct {
 }
 
 func (*UnimplementedDroneServer) ReportDrone(context.Context, *ReportDroneRequest) (*ReportDroneResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ReportDrone not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ReportDrone not implemented")
 }
 func (*UnimplementedDroneServer) ReleaseDuts(context.Context, *ReleaseDutsRequest) (*ReleaseDutsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ReleaseDuts not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ReleaseDuts not implemented")
 }
 
 func RegisterDroneServer(s prpc.Registrar, srv DroneServer) {
@@ -1231,7 +1231,7 @@ type UnimplementedInventoryProviderServer struct {
 }
 
 func (*UnimplementedInventoryProviderServer) DeclareDuts(context.Context, *DeclareDutsRequest) (*DeclareDutsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeclareDuts not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeclareDuts not implemented")
 }
 
 func RegisterInventoryProviderServer(s prpc.Registrar, srv InventoryProviderServer) {
@@ -1339,10 +1339,10 @@ type UnimplementedInspectServer struct {
 }
 
 func (*UnimplementedInspectServer) ListDrones(context.Context, *ListDronesRequest) (*ListDronesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListDrones not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListDrones not implemented")
 }
 func (*UnimplementedInspectServer) ListDuts(context.Context, *ListDutsRequest) (*ListDutsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListDuts not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListDuts not implemented")
 }
 
 func RegisterInspectServer(s prpc.Registrar, srv InspectServer) {

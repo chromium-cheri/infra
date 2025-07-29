@@ -94,19 +94,19 @@ func (c *renameBranchRun) innerRun(bc *branch.Client) int {
 	if !c.Force {
 		err := bc.AssertBranchesDoNotExist(newBranches, workerCount)
 		if err != nil {
-			bc.LogErr(err.Error())
+			bc.LogErr("%s", err.Error())
 			return 1
 		}
 	}
 
 	// Repair manifest repositories.
 	if err := bc.RepairManifestRepositories(newBranches, !c.Push, c.Force); err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 	// Create git branches for new branch.
 	if err := bc.CreateRemoteBranches(newBranches, !c.Push, c.Force, workerCount); err != nil {
-		bc.LogErr(err.Error())
+		bc.LogErr("%s", err.Error())
 		return 1
 	}
 

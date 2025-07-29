@@ -43,7 +43,7 @@ func checkDroneAccess(ctx context.Context, _ string, _ proto.Message) (context.C
 		return ctx, status.Errorf(codes.Internal, "can't check access group membership: %s", err)
 	}
 	if !allow {
-		return ctx, status.Errorf(codes.PermissionDenied, "permission denied")
+		return ctx, status.Error(codes.PermissionDenied, "permission denied")
 	}
 	return ctx, nil
 }
@@ -55,7 +55,7 @@ func checkInventoryProviderAccess(ctx context.Context, _ string, _ proto.Message
 		return ctx, status.Errorf(codes.Internal, "can't check access group membership: %s", err)
 	}
 	if !allow {
-		return ctx, status.Errorf(codes.PermissionDenied, "permission denied")
+		return ctx, status.Error(codes.PermissionDenied, "permission denied")
 	}
 	return ctx, nil
 }
@@ -67,7 +67,7 @@ func checkInspectAccess(ctx context.Context, _ string, _ proto.Message) (context
 		return ctx, status.Errorf(codes.Internal, "can't check access group membership: %s", err)
 	}
 	if !allow {
-		return ctx, status.Errorf(codes.PermissionDenied, "permission denied")
+		return ctx, status.Error(codes.PermissionDenied, "permission denied")
 	}
 	return ctx, nil
 }

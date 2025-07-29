@@ -113,12 +113,12 @@ func (s *sessionServer) CreateSession(ctx context.Context, req *access.CreateSes
 	reqSes := req.GetSession()
 	l, err := net.Listen("tcp", "0.0.0.0:0")
 	if err != nil {
-		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
+		return nil, status.Errorf(codes.FailedPrecondition, "%s", err.Error())
 	}
 	gs := grpc.NewServer()
 	tlw, err := s.wiringBuilder.build()
 	if err != nil {
-		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
+		return nil, status.Errorf(codes.FailedPrecondition, "%s", err.Error())
 	}
 
 	tlw.registerWith(gs)
@@ -204,7 +204,7 @@ func (s *sessionServer) UpdateSession(ctx context.Context, req *access.UpdateSes
 	}
 	if updateTimer {
 		if !sc.cancelTimer.Stop() {
-			return nil, status.Errorf(codes.Aborted, "session already expired")
+			return nil, status.Error(codes.Aborted, "session already expired")
 		}
 		sc.cancelTimer.Reset(time.Until(sc.expire))
 	}

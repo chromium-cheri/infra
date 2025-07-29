@@ -122,7 +122,7 @@ func (c *addDrac) innerRun(a subcommands.Application, args []string, env subcomm
 		}
 	}
 	if !ufsUtil.ValidateTags(drac.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateDrac(ctx, &ufsAPI.CreateDracRequest{
 		Drac:   &drac,

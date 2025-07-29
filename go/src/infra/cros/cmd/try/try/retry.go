@@ -355,18 +355,18 @@ func (r *retryRun) processRetry(ctx context.Context, buildData *bbpb.Build, prop
 	// retry).
 	retrySummary, err := r.getRetrySummary(ctx, r.originalBBID, originalBuildProps, true)
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	signingSummary, err := r.getSigningSummary(ctx, r.originalBBID, originalBuildProps, true)
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	recipe := propsStruct.AsMap()["recipe"].(string)
 	if recipe != "orchestrator" && recipe != "build_release" {
-		r.LogErr(fmt.Errorf("unsupported recipe `%s`", recipe).Error())
+		r.LogErr("unsupported recipe `%s`", recipe)
 		return CmdError
 	}
 
@@ -383,7 +383,7 @@ func (r *retryRun) processRetry(ctx context.Context, buildData *bbpb.Build, prop
 		signingSummary: signingSummary,
 	})
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -391,7 +391,7 @@ func (r *retryRun) processRetry(ctx context.Context, buildData *bbpb.Build, prop
 	if recipe == "orchestrator" {
 		childInfo, err = r.getChildBuildInfo(ctx, originalBuildProps)
 		if err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
@@ -403,11 +403,11 @@ func (r *retryRun) processRetry(ctx context.Context, buildData *bbpb.Build, prop
 		"steps": []any{int32(execStep.Number())},
 	}
 	if err := bb.SetProperty(propsStruct, "$chromeos/checkpoint", checkpointProps); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	if err := bb.SetProperty(propsStruct, "$chromeos/signing.ignore_already_exists_errors", true); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	// If we're retrying an orchestrator, try and set builder_exec_steps.
@@ -418,7 +418,7 @@ func (r *retryRun) processRetry(ctx context.Context, buildData *bbpb.Build, prop
 			}
 			execStep, err := getExecStep("build_release", info)
 			if err != nil {
-				r.LogErr(err.Error())
+				r.LogErr("%s", err.Error())
 				return CmdError
 			}
 			steps := map[string]any{
@@ -426,7 +426,7 @@ func (r *retryRun) processRetry(ctx context.Context, buildData *bbpb.Build, prop
 			}
 			subproperty := fmt.Sprintf("$chromeos/checkpoint.builder_exec_steps.%s", builder)
 			if err := bb.SetProperty(propsStruct, subproperty, steps); err != nil {
-				r.LogErr(err.Error())
+				r.LogErr("%s", err.Error())
 				return CmdError
 			}
 		}
@@ -445,7 +445,7 @@ func (r *retryRun) processPaygenRetry(ctx context.Context, buildData *bbpb.Build
 
 	retrySummary, err := r.getRetrySummary(ctx, r.originalBBID, buildData.GetOutput().GetProperties(), true)
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
@@ -481,7 +481,7 @@ func (r *retryRun) processPaygenRetry(ctx context.Context, buildData *bbpb.Build
 		},
 	}
 	if err := bb.SetProperty(propsStruct, "$chromeos/checkpoint", checkpointProps); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	return Success
@@ -502,7 +502,7 @@ func (r *retryRun) innerRun() (string, int) {
 	}
 
 	if err := r.validate(); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return "", CmdError
 	}
 	// Allow the "b" suffix on bbids.
@@ -510,13 +510,13 @@ func (r *retryRun) innerRun() (string, int) {
 
 	ctx := context.Background()
 	if ret, err := r.run(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return "", ret
 	}
 
 	buildData, err := r.bbClient.GetBuild(ctx, r.originalBBID)
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return "", CmdError
 	}
 
@@ -528,7 +528,7 @@ func (r *retryRun) innerRun() (string, int) {
 	if recipe != "paygen" && recipe != "paygen_orchestrator" {
 		retryBBID, err := r.getRetryBBID(ctx, r.originalBBID)
 		if err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return "", CmdError
 		}
 		if retryBBID != r.originalBBID {
@@ -540,7 +540,7 @@ func (r *retryRun) innerRun() (string, int) {
 	// BBID may have changed, get new build data.
 	buildData, err = r.bbClient.GetBuild(ctx, r.originalBBID)
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return "", CmdError
 	}
 	propsStruct := buildData.GetInput().GetProperties()
@@ -552,7 +552,7 @@ func (r *retryRun) innerRun() (string, int) {
 	// This can be removed after it has baked for a sufficiently long period of
 	// time (several quarters).
 	if err := bb.SetProperty(propsStruct, "$chromeos/cros_try.supported_build", true); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return "", CmdError
 	}
 
@@ -587,12 +587,12 @@ func (r *retryRun) innerRun() (string, int) {
 	} else {
 		propsFile, err = os.CreateTemp("", "input_props")
 		if err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return "", CmdError
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		r.LogErr(errors.Annotate(err, "writing input properties to tempfile").Err().Error())
+		r.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return "", UnspecifiedError
 	}
 	if commit := buildData.GetInput().GetGitilesCommit(); commit != nil {
@@ -608,7 +608,7 @@ func (r *retryRun) innerRun() (string, int) {
 	builder := buildData.GetBuilder()
 	builderName := fmt.Sprintf("%s/%s/%s", builder.GetProject(), builder.GetBucket(), builder.GetBuilder())
 	if bbid, err := r.bbClient.BBAdd(ctx, r.dryrun, append([]string{builderName}, r.bbAddArgs...)...); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return "", CmdError
 	} else {
 		return bbid, Success

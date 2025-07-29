@@ -63,7 +63,7 @@ func (e *OwnershipDataEntity) Validate() error {
 // PutOwnershipData adds a bot name and its corresponding ownership in the datastore.
 func PutOwnershipData(ctx context.Context, ownership *ufspb.OwnershipData, name string, assetType string) (*OwnershipDataEntity, error) {
 	if name == "" {
-		return nil, status.Errorf(codes.Internal, "Empty bot name")
+		return nil, status.Error(codes.Internal, "Empty bot name")
 	}
 	ownershipBytes, err := proto.Marshal(ownership)
 	if err != nil {
@@ -89,7 +89,7 @@ func GetOwnershipData(ctx context.Context, name string) (*OwnershipDataEntity, e
 	if err := datastore.Get(ctx, entity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
 			errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-			return nil, status.Errorf(codes.NotFound, errorMsg)
+			return nil, status.Error(codes.NotFound, errorMsg)
 		}
 		return nil, err
 	}
@@ -136,7 +136,7 @@ func runListOwnershipQuery(ctx context.Context, query *datastore.Query, pageSize
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List OwnershipData %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -168,7 +168,7 @@ func BatchDeleteOwnerships(ctx context.Context, ids []string) error {
 	}
 	if err := datastore.Delete(ctx, entities); err != nil {
 		logging.Errorf(ctx, "Failed to delete entities from datastore: %s", err)
-		return status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", "Internal Error", err.Error()))
+		return status.Error(codes.Internal, fmt.Sprintf("%s: %s", "Internal Error", err.Error()))
 	}
 	return nil
 }

@@ -47,7 +47,7 @@ func SetUp(c manifestDoctorCommand, a subcommands.Application, args []string, en
 
 	// Validate flags/arguments.
 	if err := c.validate(); err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 1
 	}
 

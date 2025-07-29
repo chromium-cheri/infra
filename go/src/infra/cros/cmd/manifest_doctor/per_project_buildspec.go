@@ -138,30 +138,30 @@ func (b *projectBuildspec) Run(a subcommands.Application, args []string, env sub
 	ctx := context.Background()
 	authOpts, err := b.authFlags.Options()
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 2
 	}
 	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 3
 	}
 
 	gsClient, err := gs.NewProdClient(ctx, authedClient)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 4
 	}
 
 	gerritClient, err := gerrit.NewClient(authedClient)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 5
 	}
 
 	if err := b.CreateBuildspecs(gsClient, gerritClient); err != nil {
 		LogErr("Fatal Errors:")
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 6
 	}
 
@@ -338,7 +338,7 @@ func (b *projectBuildspec) CreateBuildspecs(gsClient gs.Client, gerritClient ger
 		// projects were selected with a wildcard) we shouldn't fail if
 		// some project does not have a local manifest.
 		if errors.Contains(err, &MissingLocalManifestError{}) && hasWildcard {
-			LogErr(errors.Annotate(err, "Project was specified using a wildcard so error is non-fatal").Err().Error())
+			LogErr("%s", errors.Annotate(err, "Project was specified using a wildcard so error is non-fatal").Err().Error())
 		} else {
 			errs = append(errs, err)
 		}
