@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97078718_e0d97d37",
+        "filename": "go/src/infra/build/siso/scandeps/fs.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-29T00:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b196a91f_c9ac0321",
+      "range": {
+        "startLine": 342,
+        "startChar": 14,
+        "endLine": 342,
+        "endChar": 17
+      },
+      "revId": "37c6ee01a8a1f798321e56c9d60174a2009b2d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d82ba60_7eded1d4",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-07-28T11:42:59Z",
       "side": 1,
       "message": "Explain what this field is for?",
+      "revId": "37c6ee01a8a1f798321e56c9d60174a2009b2d24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6a49ab_103752ca",
+        "filename": "go/src/infra/build/siso/scandeps/scan.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-29T00:19:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d82ba60_7eded1d4",
       "revId": "37c6ee01a8a1f798321e56c9d60174a2009b2d24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
