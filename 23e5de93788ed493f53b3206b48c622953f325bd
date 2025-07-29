@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f964451_88743935",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-29T08:55:32Z",
+      "side": 1,
+      "message": "@philwo@google.com It seems there are some cases that Siso\u0027s simple scandeps can\u0027t handle. Do you know how Blaze/Forge handle includes with macros?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
