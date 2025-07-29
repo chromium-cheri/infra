@@ -99,6 +99,5 @@ func TestRevRangeHandler(t *testing.T) {
 			}, crRev)
 			assert.Loosely(t, w.Code, should.Equal(400))
 		})
-
 	})
 }

@@ -347,7 +347,6 @@ func (a *Annotation) Remove(c context.Context, r io.Reader) (bool, error) {
 }
 
 func createAnnotationEvent(ctx context.Context, a *Annotation, operation gen.SOMAnnotationEvent_OperationType) *gen.SOMAnnotationEvent {
-
 	evt := &gen.SOMAnnotationEvent{
 		AlertKeyDigest: a.KeyDigest,
 		AlertKey:       a.Key,
