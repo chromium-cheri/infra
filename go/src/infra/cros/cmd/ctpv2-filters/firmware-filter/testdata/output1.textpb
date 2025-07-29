@@ -4747,6 +4747,10 @@ suite_info {
                 value: "servo-nexus_primary"
               }
               dynamic_deps {
+                key: "startupRequest.lsNexusAddr"
+                value: "lsnexus_primary"
+              }
+              dynamic_deps {
                 key: "startupRequest.dut"
                 value: "device_primary.dut"
               }

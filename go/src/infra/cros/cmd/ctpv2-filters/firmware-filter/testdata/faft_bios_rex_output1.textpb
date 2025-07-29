@@ -1198,6 +1198,10 @@ suite_info {
                 value: "crosDutServer_primary"
               }
               dynamic_deps {
+                key: "startupRequest.lsNexusAddr"
+                value: "lsnexus_primary"
+              }
+              dynamic_deps {
                 key: "startupRequest.servoNexusAddr"
                 value: "servo-nexus_primary"
               }
