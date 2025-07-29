@@ -1144,10 +1144,10 @@ type UnimplementedChopsServiceStatusServer struct {
 }
 
 func (*UnimplementedChopsServiceStatusServer) UpdateOpenIncidents(context.Context, *UpdateOpenIncidentsRequest) (*UpdateOpenIncidentsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method UpdateOpenIncidents not implemented")
+	return nil, status.Error(codes.Unimplemented, "method UpdateOpenIncidents not implemented")
 }
 func (*UnimplementedChopsServiceStatusServer) GetAllServicesData(context.Context, *GetAllServicesDataRequest) (*GetAllServicesDataResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetAllServicesData not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetAllServicesData not implemented")
 }
 
 func RegisterChopsServiceStatusServer(s prpc.Registrar, srv ChopsServiceStatusServer) {
@@ -1297,13 +1297,13 @@ type UnimplementedChopsAnnouncementsServer struct {
 }
 
 func (*UnimplementedChopsAnnouncementsServer) CreateLiveAnnouncement(context.Context, *CreateLiveAnnouncementRequest) (*CreateLiveAnnouncementResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateLiveAnnouncement not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateLiveAnnouncement not implemented")
 }
 func (*UnimplementedChopsAnnouncementsServer) RetireAnnouncement(context.Context, *RetireAnnouncementRequest) (*Announcement, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RetireAnnouncement not implemented")
+	return nil, status.Error(codes.Unimplemented, "method RetireAnnouncement not implemented")
 }
 func (*UnimplementedChopsAnnouncementsServer) SearchAnnouncements(context.Context, *SearchAnnouncementsRequest) (*SearchAnnouncementsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SearchAnnouncements not implemented")
+	return nil, status.Error(codes.Unimplemented, "method SearchAnnouncements not implemented")
 }
 
 func RegisterChopsAnnouncementsServer(s prpc.Registrar, srv ChopsAnnouncementsServer) {

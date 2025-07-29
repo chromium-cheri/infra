@@ -1073,7 +1073,7 @@ func validateServoInfoForDUT(ctx context.Context, servo *chromeosLab.Servo, DUTH
 		errorMsg.WriteString(fmt.Sprintf("Port: %d in %s is already in use by %s. Please provide a different ServoPort.\n",
 			servo.GetServoPort(), servo.GetServoHostname(), dutMachinelses[0].GetName()))
 		logging.Errorf(ctx, errorMsg.String())
-		return dutMachinelses[0].GetName(), status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return dutMachinelses[0].GetName(), status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	if dutMachinelses != nil {
 		return dutMachinelses[0].GetName(), nil
@@ -1094,7 +1094,7 @@ func getHostMachineLSE(ctx context.Context, id string, msgName string) (*ufspb.M
 			"Please deploy the %s %s before deploying the DUT.",
 			msgName, id, msgName, id)
 		logging.Errorf(ctx, errorMsg)
-		return nil, status.Errorf(codes.FailedPrecondition, errorMsg)
+		return nil, status.Error(codes.FailedPrecondition, errorMsg)
 	}
 	return lse, nil
 }
@@ -1158,20 +1158,20 @@ func appendServoEntryToLabstation(ctx context.Context, servo *chromeosLab.Servo,
 // validateServoForLabstation checks if the given servo can be used on the labstation.
 func validateServoForLabstation(ctx context.Context, servo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
 	if util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
-		return status.Errorf(codes.FailedPrecondition, "validateServoForLabstation - Servo is V3 device")
+		return status.Error(codes.FailedPrecondition, "validateServoForLabstation - Servo is V3 device")
 	}
 	if servo == nil || servo.GetServoHostname() == "" {
 		// Nothing to append.
-		return status.Errorf(codes.FailedPrecondition, "validateServoForLabstation - Servo/ServoHost is nil")
+		return status.Error(codes.FailedPrecondition, "validateServoForLabstation - Servo/ServoHost is nil")
 	}
 	if servo.GetServoSerial() == "" {
-		return status.Errorf(codes.FailedPrecondition, "validateServoForLabstation - Missing servo serial. Cannot assign servo")
+		return status.Error(codes.FailedPrecondition, "validateServoForLabstation - Missing servo serial. Cannot assign servo")
 	}
 	if port := servo.GetServoPort(); port > servoPortMax || port < servoPortMin {
 		return status.Errorf(codes.FailedPrecondition, "validateServoForLabstation - Port %v, out of range for servo", port)
 	}
 	if labstation == nil {
-		return status.Errorf(codes.FailedPrecondition, "validateServoForLabstation - Labstation is nil")
+		return status.Error(codes.FailedPrecondition, "validateServoForLabstation - Labstation is nil")
 	}
 	if servo.GetServoHostname() != labstation.GetHostname() {
 		status.Errorf(codes.Internal, "Cannot add servo %s:%v on %s labstation", servo.GetServoHostname(), servo.GetServoPort(), labstation.GetHostname())
@@ -1213,14 +1213,14 @@ func validateServoForLabstation(ctx context.Context, servo *chromeosLab.Servo, l
 func updateServoV3EntryInLabstation(ctx context.Context, servo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
 	if servo == nil || servo.GetServoHostname() == "" {
 		// Nothing to append.
-		return status.Errorf(codes.FailedPrecondition, "updateServoV3EntryInLabstation - Servo/ServoHost is nil")
+		return status.Error(codes.FailedPrecondition, "updateServoV3EntryInLabstation - Servo/ServoHost is nil")
 	}
 	if labstation == nil {
-		return status.Errorf(codes.FailedPrecondition, "updateServoV3EntryInLabstation - Labstation is nil")
+		return status.Error(codes.FailedPrecondition, "updateServoV3EntryInLabstation - Labstation is nil")
 	}
 
 	if !util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
-		return status.Errorf(codes.Internal, "Not a servo V3 device")
+		return status.Error(codes.Internal, "Not a servo V3 device")
 	}
 	servos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
 	if len(servos) > 1 {
@@ -1248,7 +1248,7 @@ func updateServoV3EntryInLabstation(ctx context.Context, servo *chromeosLab.Serv
 func removeServoEntryFromLabstation(ctx context.Context, servo *chromeosLab.Servo, labstation *ufspb.MachineLSE) error {
 	logging.Warningf(ctx, "Deleting %s", servo)
 	if servo == nil || labstation == nil {
-		return status.Errorf(codes.Internal, "removeServoEntryFromLabstation - Invalid use of API")
+		return status.Error(codes.Internal, "removeServoEntryFromLabstation - Invalid use of API")
 	}
 	// Check if it's a servo v3 device.
 	if util.ServoV3HostnameRegex.MatchString(labstation.GetHostname()) {
@@ -1283,7 +1283,7 @@ func removeServoEntryFromLabstation(ctx context.Context, servo *chromeosLab.Serv
 // host => lse of the host
 func removeAttachedDeviceEntryFromHost(ctx context.Context, device *ufspb.MachineLSE, host *ufspb.MachineLSE) error {
 	if device.GetAttachedDeviceLse() == nil || host.GetAndroidHostLse() == nil {
-		return status.Errorf(codes.Internal, "removeAttachedDeviceEntryFromHost - Invalid use of API")
+		return status.Error(codes.Internal, "removeAttachedDeviceEntryFromHost - Invalid use of API")
 	}
 	logging.Warningf(ctx, "Deleting %s", device)
 	devices := host.GetAndroidHostLse().GetDevices()
@@ -1303,19 +1303,19 @@ func validateDUTsForBrowserTest(ctx context.Context, machinelse *ufspb.MachineLS
 		pools := machinelse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPools()
 		if util.IsChromePerfHost(machinelse.GetName()) {
 			if !util.IsInChromePerfPool(pools) {
-				return status.Errorf(codes.FailedPrecondition, "chrome perf DUTs has to have prefix 'chrome-perf-' and in pool 'chrome.tests.pinpoint' or 'chrome.tests.perf'")
+				return status.Error(codes.FailedPrecondition, "chrome perf DUTs has to have prefix 'chrome-perf-' and in pool 'chrome.tests.pinpoint' or 'chrome.tests.perf'")
 			}
 			return nil
 		}
 		if util.IsInChromiumPool(pools) != util.IsChromiumLegacyHost(machinelse.GetName()) {
-			return status.Errorf(codes.FailedPrecondition, "chromium DUTs has to have prefix of 'chromium-' and in pool 'chromium'\n")
+			return status.Error(codes.FailedPrecondition, "chromium DUTs has to have prefix of 'chromium-' and in pool 'chromium'\n")
 		}
 		if util.IsInChromiumPool(pools) && machine.GetLocation().GetZone() != ufspb.Zone_ZONE_SFO36_OS_CHROMIUM {
 			return status.Errorf(codes.FailedPrecondition, "DUTs in pool:%s has to be in zone %s, please modify asset %s's zone.\n",
 				util.ChromiumPool, util.RemoveZonePrefix(ufspb.Zone_ZONE_SFO36_OS_CHROMIUM.String()), machine.GetName())
 		}
 		if util.IsInChromePool(pools) != util.IsChromeLegacyHost(machinelse.GetName()) {
-			return status.Errorf(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and in pool 'chrome'\n")
+			return status.Error(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and in pool 'chrome'\n")
 		}
 	}
 	return nil
@@ -1338,7 +1338,7 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 		// Check for servos for Labstation deployment
 		newServos := machinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
 		if len(newServos) != 0 {
-			return status.Errorf(codes.FailedPrecondition, "Servos are not allowed "+
+			return status.Error(codes.FailedPrecondition, "Servos are not allowed "+
 				"to be added in deploying labstations")
 		}
 	}
@@ -1400,7 +1400,7 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 			errorMsg.WriteString(fmt.Sprintf("\nPlease delete the hosts and then "+
 				"add this host %s.\n", machinelse.Name))
 			logging.Errorf(ctx, errorMsg.String())
-			return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+			return status.Error(codes.FailedPrecondition, errorMsg.String())
 		}
 	}
 
@@ -1412,7 +1412,7 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 			return errors.Annotate(err, "Failed to query machinelses for rpm name and port %s:%s", rpmName, rpmPort).Err()
 		}
 		if len(lses) > 0 {
-			return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("The rpm powerunit_name and powerunit_outlet is already in use by %s.", lses[0].GetName()))
+			return status.Error(codes.FailedPrecondition, fmt.Sprintf("The rpm powerunit_name and powerunit_outlet is already in use by %s.", lses[0].GetName()))
 		}
 	}
 
@@ -1631,7 +1631,7 @@ func validateUpdateMachineLSE(ctx context.Context, oldMachinelse *ufspb.MachineL
 				"A machine cannot be associated with multiple hosts. "+
 				"Please delete the other host and then update this host.\n",
 				machinelse.Name, machinelses[0].Name, machineName)
-			return status.Errorf(codes.FailedPrecondition, errorMsg)
+			return status.Error(codes.FailedPrecondition, errorMsg)
 		}
 		if len(machinelses) > 1 {
 			var errorMsg strings.Builder
@@ -1647,7 +1647,7 @@ func validateUpdateMachineLSE(ctx context.Context, oldMachinelse *ufspb.MachineL
 			errorMsg.WriteString(fmt.Sprintf("\nPlease delete the hosts and then "+
 				"add this host %s.\n", machinelse.Name))
 			logging.Errorf(ctx, errorMsg.String())
-			return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+			return status.Error(codes.FailedPrecondition, errorMsg.String())
 		}
 	}
 
@@ -1678,7 +1678,7 @@ func validateRpmUpdate(ctx context.Context, oldMachineLse, newMachineLse *ufspb.
 		}
 		for _, lse := range lses {
 			if lse.GetName() != newMachineLse.Name {
-				return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("The rpm powerunit_name and powerunit_outlet is already in use by %s.", lse.GetName()))
+				return status.Error(codes.FailedPrecondition, fmt.Sprintf("The rpm powerunit_name and powerunit_outlet is already in use by %s.", lse.GetName()))
 			}
 		}
 	}
@@ -1839,7 +1839,7 @@ func validateDeleteMachineLSE(ctx context.Context, existingMachinelse *ufspb.Mac
 			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", existingMachinelse.GetName()).Err()
 		}
 		if len(schedulingUnits) > 0 {
-			return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT is associated with SchedulingUnit. Run `shivas update schedulingunit -name %s -removeduts %s` to remove association before deleting the DUT.", schedulingUnits[0].GetName(), existingMachinelse.GetName()))
+			return status.Error(codes.FailedPrecondition, fmt.Sprintf("DUT is associated with SchedulingUnit. Run `shivas update schedulingunit -name %s -removeduts %s` to remove association before deleting the DUT.", schedulingUnits[0].GetName(), existingMachinelse.GetName()))
 		}
 	}
 	if existingMachinelse.GetChromeosMachineLse().GetDeviceLse().GetLabstation() != nil {
@@ -1856,7 +1856,7 @@ func validateDeleteMachineLSE(ctx context.Context, existingMachinelse *ufspb.Mac
 				"there are servos in the labstation referenced by other DUTs: %s.",
 				existingMachinelse.GetName(), strings.Join(nonDeletedHosts, ", "))
 			logging.Errorf(ctx, errorMsg)
-			return status.Errorf(codes.FailedPrecondition, errorMsg)
+			return status.Error(codes.FailedPrecondition, errorMsg)
 		}
 	}
 	if existingMachinelse.GetAndroidHostLse() != nil {
@@ -1873,7 +1873,7 @@ func validateDeleteMachineLSE(ctx context.Context, existingMachinelse *ufspb.Mac
 				"there are devices in the AndroidHost that point to other AttachedDevices: %s.",
 				existingMachinelse.GetName(), strings.Join(nonDeletedDevices, ", "))
 			logging.Errorf(ctx, errorMsg)
-			return status.Errorf(codes.FailedPrecondition, errorMsg)
+			return status.Error(codes.FailedPrecondition, errorMsg)
 		}
 	}
 	return nil
@@ -2399,7 +2399,7 @@ func RenameMachineLSE(ctx context.Context, oldName, newName string) (*ufspb.Mach
 			return err
 		}
 		if lse.GetChromeBrowserMachineLse() != nil {
-			return status.Errorf(codes.Unimplemented, fmt.Sprintf("Renaming %s [browser host] is not supported yet", oldName))
+			return status.Error(codes.Unimplemented, fmt.Sprintf("Renaming %s [browser host] is not supported yet", oldName))
 		}
 		machine, err := registration.GetMachine(ctx, lse.GetMachines()[0])
 		if err != nil {
@@ -2420,7 +2420,7 @@ func RenameMachineLSE(ctx context.Context, oldName, newName string) (*ufspb.Mach
 			}
 			return nil
 		}
-		return status.Errorf(codes.Unimplemented, fmt.Sprintf("Renaming %s is not supported yet", oldName))
+		return status.Error(codes.Unimplemented, fmt.Sprintf("Renaming %s is not supported yet", oldName))
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "RenameMachineLSE [%s -> %s] failed. %s", oldName, newName, err.Error())
@@ -2431,14 +2431,14 @@ func RenameMachineLSE(ctx context.Context, oldName, newName string) (*ufspb.Mach
 
 func validateRenameMachineLSE(ctx context.Context, oldName, newName string, lse *ufspb.MachineLSE, machine *ufspb.Machine) error {
 	if err := resourceAlreadyExists(ctx, []*Resource{GetMachineLSEResource(newName)}, nil); err != nil {
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Failed to rename %s. %s already exists", oldName, newName))
+		return status.Error(codes.FailedPrecondition, fmt.Sprintf("Failed to rename %s. %s already exists", oldName, newName))
 	}
 	// You need both delete and create permissions to do anything here
 	if err := util.CheckPermission(ctx, util.InventoriesDelete, machine.GetRealm()); err != nil {
-		return status.Errorf(codes.PermissionDenied, fmt.Sprintf("Need delete permission to rename %s. %s", oldName, err.Error()))
+		return status.Error(codes.PermissionDenied, fmt.Sprintf("Need delete permission to rename %s. %s", oldName, err.Error()))
 	}
 	if err := util.CheckPermission(ctx, util.InventoriesCreate, machine.GetRealm()); err != nil {
-		return status.Errorf(codes.PermissionDenied, fmt.Sprintf("Need create permission to rename %s. %s", oldName, err.Error()))
+		return status.Error(codes.PermissionDenied, fmt.Sprintf("Need create permission to rename %s. %s", oldName, err.Error()))
 	}
 	return nil
 }

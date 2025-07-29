@@ -62,12 +62,12 @@ type comparisonParseResult struct {
 // a comparison, and extracts information from the expression AST.
 func validateComparison(e Expression) (*comparisonParseResult, error) {
 	if e == nil {
-		return nil, status.Errorf(codes.Internal, "validate comparison: expression is nil")
+		return nil, status.Error(codes.Internal, "validate comparison: expression is nil")
 	}
 
 	appl, ok := e.(*Application)
 	if !ok {
-		return nil, status.Errorf(codes.Internal, "validate comparison: expression is not application")
+		return nil, status.Error(codes.Internal, "validate comparison: expression is not application")
 	}
 
 	if len(appl.Tail) > 2 {
@@ -76,19 +76,19 @@ func validateComparison(e Expression) (*comparisonParseResult, error) {
 
 	fieldExpr, ok := appl.Tail[0].(*Identifier)
 	if !ok {
-		return nil, status.Errorf(codes.Internal, "validate comparison: field is not identifier")
+		return nil, status.Error(codes.Internal, "validate comparison: field is not identifier")
 	}
 	field := fieldExpr.Value
 
 	valueExpr, ok := appl.Tail[1].(*Constant)
 	if !ok {
-		return nil, status.Errorf(codes.Internal, "validate comparison: value is not constant")
+		return nil, status.Error(codes.Internal, "validate comparison: value is not constant")
 	}
 	value := valueExpr.Value
 
 	v, ok := value.(string)
 	if !ok {
-		return nil, status.Errorf(codes.Internal, "validate comparison: constant type not yet implemented")
+		return nil, status.Error(codes.Internal, "validate comparison: constant type not yet implemented")
 	}
 
 	return &comparisonParseResult{

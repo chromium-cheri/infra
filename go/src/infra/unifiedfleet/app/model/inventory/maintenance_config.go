@@ -45,7 +45,7 @@ func (e *MaintenanceConfigEntity) Validate() error {
 func newMaintenanceConfigEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.MaintenanceConfig)
 	if p.GetName() == "" {
-		return nil, status.Errorf(codes.Internal, "Empty maintenance configuration name")
+		return nil, status.Error(codes.Internal, "Empty maintenance configuration name")
 	}
 	maintenanceConfig, err := proto.Marshal(p)
 	if err != nil {

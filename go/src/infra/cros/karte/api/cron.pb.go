@@ -278,7 +278,7 @@ type UnimplementedKarteCronServer struct {
 }
 
 func (*UnimplementedKarteCronServer) PersistToBigquery(context.Context, *PersistToBigqueryRequest) (*PersistToBigqueryResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method PersistToBigquery not implemented")
+	return nil, status.Error(codes.Unimplemented, "method PersistToBigquery not implemented")
 }
 
 func RegisterKarteCronServer(s prpc.Registrar, srv KarteCronServer) {

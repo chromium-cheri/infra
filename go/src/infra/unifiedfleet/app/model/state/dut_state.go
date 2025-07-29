@@ -157,7 +157,7 @@ func QueryDutStateByPropertyNames(ctx context.Context, propertyMap map[string]st
 	}
 	if err := datastore.GetAll(ctx, q, &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No DutStates found for the query: %s", q.String())
@@ -216,7 +216,7 @@ func ListDutStates(ctx context.Context, pageSize int32, pageToken string, filter
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list DutStates %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -271,7 +271,7 @@ func ListDutStatesACL(ctx context.Context, pageSize int32, pageToken string, fil
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list DutStates %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

@@ -280,7 +280,7 @@ func (c *testCommonFlags) validateArgs(f *flag.FlagSet, args []string, mainArgTy
 	}
 
 	if len(errors) > 0 {
-		return cmdlib.NewUsageError(*f, strings.Join(errors, "\n"))
+		return cmdlib.NewUsageError(*f, "%s", strings.Join(errors, "\n"))
 	}
 	return nil
 }
@@ -664,7 +664,7 @@ func (c *testCommonFlags) verifyFleetTestsPolicy(ctx context.Context, ufsClient 
 			if resp.TestStatus.Code == ufsapi.TestStatus_NOT_A_PUBLIC_BOARD || resp.TestStatus.Code == ufsapi.TestStatus_NOT_A_PUBLIC_IMAGE ||
 				resp.TestStatus.Code == ufsapi.TestStatus_INVALID_QS_ACCOUNT {
 				// No tests can be run with Invalid Board, Image or QsAccount so returning early to avoid unnecessary calls to UFS
-				return nil, fmt.Errorf(resp.TestStatus.Message)
+				return nil, fmt.Errorf("%s", resp.TestStatus.Message)
 			}
 			results.testValidationErrors = append(results.testValidationErrors, resp.TestStatus.Message)
 		}

@@ -550,7 +550,7 @@ type UnimplementedStatsServer struct {
 }
 
 func (*UnimplementedStatsServer) FetchMetrics(context.Context, *FetchMetricsRequest) (*FetchMetricsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FetchMetrics not implemented")
+	return nil, status.Error(codes.Unimplemented, "method FetchMetrics not implemented")
 }
 
 func RegisterStatsServer(s prpc.Registrar, srv StatsServer) {

@@ -97,7 +97,7 @@ func (c *updateVlan) innerRun(a subcommands.Application, args []string, env subc
 	var vlan ufspb.Vlan
 	c.parseArgs(&vlan)
 	if !ufsUtil.ValidateTags(vlan.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	if err := utils.PrintExistingVlan(ctx, ic, vlan.Name); err != nil {
 		return err

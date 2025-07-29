@@ -86,6 +86,8 @@ func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcom
 	}
 	return cmdlib.NewUsageError(
 		c.Flags,
-		"skylab audit has been removed! Please use:\n\nshivas audit-duts "+strings.Join(options, " ")+" "+strings.Join(hosts, " ")+"\n",
+		"skylab audit has been removed! Please use:\n\nshivas audit-duts %s %s\n",
+		strings.Join(options, " "),
+		strings.Join(hosts, " "),
 	)
 }

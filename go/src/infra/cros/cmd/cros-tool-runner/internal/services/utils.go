@@ -101,7 +101,7 @@ func createProvisionInput(state *api.CrosProvisionRequest, dir string) error {
 	if err := marshaler.Marshal(f, state); err != nil {
 		return errors.Annotate(err, "create input").Err()
 	}
-	log.Printf("cros-provision request:" + state.String())
+	log.Printf("cros-provision request: %s", state.String())
 
 	err = f.Close()
 	return errors.WrapIf(err, "create input")

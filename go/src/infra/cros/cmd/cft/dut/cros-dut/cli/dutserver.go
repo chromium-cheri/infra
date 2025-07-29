@@ -114,7 +114,7 @@ func (s *DutServiceServer) FetchFile(req *api.FetchFileRequest, stream api.DutSe
 	if exists, stderr, err := s.runCmdOutput(stream.Context(), conn, dutssh.PathExistsCommand(fetchFile)); err != nil {
 		return status.Errorf(codes.FailedPrecondition, "Failed to check for file: %s", stderr)
 	} else if exists != "1" {
-		return status.Errorf(codes.NotFound, "file not present on device.")
+		return status.Error(codes.NotFound, "file not present on device.")
 	}
 
 	session, err := conn.NewSession(stream.Context())
@@ -163,7 +163,7 @@ func (s *DutServiceServer) FetchCrashes(req *api.FetchCrashesRequest, stream api
 	if exists, stderr, err := s.runCmdOutput(stream.Context(), conn, dutssh.PathExistsCommand(s.serializerPath)); err != nil {
 		return status.Errorf(codes.FailedPrecondition, "Failed to check crash_serializer existence: %s", stderr)
 	} else if exists != "1" {
-		return status.Errorf(codes.NotFound, "crash_serializer not present on device.")
+		return status.Error(codes.NotFound, "crash_serializer not present on device.")
 	}
 
 	session, err := conn.NewSession(stream.Context())

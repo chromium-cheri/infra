@@ -86,7 +86,7 @@ func QueryDracByPropertyName(ctx context.Context, propertyName, id string, keysO
 	var entities []*DracEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Debugf(ctx, "No dracs found for the query: %s", id)
@@ -186,7 +186,7 @@ func ListDracs(ctx context.Context, pageSize int32, pageToken string, filterMap 
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List Dracs %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

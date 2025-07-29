@@ -35,7 +35,7 @@ func GetDutState(ctx context.Context, id, hostname string) (*chromeosLab.DutStat
 		return nil, err
 	}
 	if len(dutStates) == 0 {
-		return nil, status.Errorf(codes.NotFound, fmt.Sprintf("Dut State not found for %s.", hostname))
+		return nil, status.Error(codes.NotFound, fmt.Sprintf("Dut State not found for %s.", hostname))
 	}
 	return dutStates[0], nil
 }
@@ -95,7 +95,7 @@ func listDutStatesWithExperimentalACLs(ctx context.Context, pageSize int32, page
 func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab.DutState, error) {
 	f := func(ctx context.Context) error {
 		if ds == nil {
-			return status.Errorf(codes.InvalidArgument, "dut state must not be null.")
+			return status.Error(codes.InvalidArgument, "dut state must not be null.")
 		}
 		// It's not ok that no such DUT (machine lse) exists in UFS.
 		machineLSE, err := inventory.GetMachineLSE(ctx, ds.GetHostname())
@@ -143,7 +143,7 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 func UpdateDutStateWithMasks(ctx context.Context, maskSet map[string]bool, ds *chromeosLab.DutState) (*chromeosLab.DutState, error) {
 	f := func(ctx context.Context) error {
 		if ds == nil {
-			return status.Errorf(codes.InvalidArgument, "dut state must not be null.")
+			return status.Error(codes.InvalidArgument, "dut state must not be null.")
 		}
 		// It's not ok that no such DUT (machine lse) exists in UFS.
 		machineLSE, err := inventory.GetMachineLSE(ctx, ds.GetHostname())

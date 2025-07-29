@@ -152,14 +152,14 @@ func (b *setupProject) Run(a subcommands.Application, args []string, env subcomm
 	LogOut("Google Terms of Service: %s", googleTermsOfService)
 
 	if err := b.validate(); err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 1
 	}
 
 	ctx := context.Background()
 	gsClient, err := gs.NewProdClient(ctx, nil)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 2
 	}
 
@@ -167,18 +167,18 @@ func (b *setupProject) Run(a subcommands.Application, args []string, env subcomm
 	if b.buildspec == "" || b.allProjects {
 		gitcookiesPath, err := b.resolveGitCookiesPath()
 		if err != nil {
-			LogErr(err.Error())
+			LogErr("%s", err.Error())
 			return 3
 		}
 		gitilesClient, err = gitiles.NewProdAPIClient(ctx, chromeInternalReviewHost, gitcookiesPath)
 		if err != nil {
-			LogErr(err.Error())
+			LogErr("%s", err.Error())
 			return 4
 		}
 	}
 
 	if err := b.setupProject(ctx, gsClient, gitilesClient); err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 5
 	}
 
@@ -384,8 +384,8 @@ func (b *setupProject) setupProject(ctx context.Context, gsClient gs.Client, git
 				// If we're running with --all-projects, we don't necessarily want
 				// to fail if a buildspec is missing for one specific project.
 				if gerrs.Is(err, shared.ErrObjectNotExist) {
-					LogOut(fmt.Sprintf("buildspec doesn't exist for %s. continuing with best effort for other projects...",
-						file.project))
+					LogOut("buildspec doesn't exist for %s. continuing with best effort for other projects...",
+						file.project)
 					continue
 				}
 			}
@@ -400,10 +400,10 @@ func (b *setupProject) setupProject(ctx context.Context, gsClient gs.Client, git
 	}
 
 	if b.buildspec != "" {
-		LogOut("You are syncing to a per-project/program buildspec, make sure " +
-			"that you've run the equivalent of:" +
-			"\n\nrepo init -u https://chromium.googlesource.com/chromiumos/manifest-versions -b main" +
-			fmt.Sprintf(" -m %s", b.buildspec) + "\n\n")
+		LogOut("You are syncing to a per-project/program buildspec, make sure "+
+			"that you've run the equivalent of:"+
+			"\n\nrepo init -u https://chromium.googlesource.com/chromiumos/manifest-versions -b main"+
+			" -m %s\n\n", b.buildspec)
 		LogOut("Local manifest setup complete, sync new projects with:" +
 			"\n\nrepo sync --force-sync -j48")
 	} else {

@@ -224,21 +224,21 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 	if err != nil {
 		resp.ExitInfo.ErrorMessage = err.Error()
 		stream.Send(resp)
-		return status.Errorf(codes.FailedPrecondition, err.Error())
+		return status.Error(codes.FailedPrecondition, err.Error())
 	}
 
 	c, err := s.clientPool.Get(addr)
 	if err != nil {
 		resp.ExitInfo.ErrorMessage = err.Error()
 		_ = stream.Send(resp)
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+		return status.Errorf(codes.FailedPrecondition, "ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err)
 	}
 	defer s.clientPool.Put(addr, c)
 	session, err := c.NewSession()
 	if err != nil {
 		resp.ExitInfo.ErrorMessage = err.Error()
 		_ = stream.Send(resp)
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err))
+		return status.Errorf(codes.FailedPrecondition, "ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), err)
 	}
 	defer session.Close()
 
@@ -247,11 +247,11 @@ func (s *Server) ExecDutCommand(req *tls.ExecDutCommandRequest, stream tls.Commo
 	// Setup the stdout, stderr readers.
 	stdoutReader, stdoutReaderErr := session.StdoutPipe()
 	if stdoutReaderErr != nil {
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stdoutReaderErr))
+		return status.Errorf(codes.FailedPrecondition, "ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stdoutReaderErr)
 	}
 	stderrReader, stderrReaderErr := session.StderrPipe()
 	if stderrReaderErr != nil {
-		return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stderrReaderErr))
+		return status.Errorf(codes.FailedPrecondition, "ExecDutCommand %s %#v: %s", req.GetName(), req.GetCommand(), stderrReaderErr)
 	}
 
 	// Reading stdout of session and stream to client.
@@ -379,7 +379,7 @@ func (s *Server) FetchCrashes(req *tls.FetchCrashesRequest, stream tls.Common_Fe
 	if exists, err := pathExists(c, serializerPath); err != nil {
 		return status.Errorf(codes.FailedPrecondition, "Failed to check crash_serializer existence: %s", err.Error())
 	} else if !exists {
-		return status.Errorf(codes.Unimplemented, "crash_serializer not present on device")
+		return status.Error(codes.Unimplemented, "crash_serializer not present on device")
 	}
 
 	session, err := c.NewSession()

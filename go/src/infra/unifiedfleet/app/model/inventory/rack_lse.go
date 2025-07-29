@@ -81,7 +81,7 @@ func QueryRackLSEByPropertyName(ctx context.Context, propertyName, id string, ke
 	var entities []*RackLSEEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No rackLSEs found for the query: %s", id)
@@ -159,7 +159,7 @@ func ListRackLSEs(ctx context.Context, pageSize int32, pageToken string, filterM
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List RackLSEs %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

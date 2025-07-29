@@ -115,7 +115,7 @@ func QueryVMByPropertyName(ctx context.Context, propertyName, id string, keysOnl
 	var entities []*VMEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No vms found for the query: %s=%s", propertyName, id)
@@ -333,7 +333,7 @@ func runVMListQuery(ctx context.Context, q *datastore.Query, pageSize int32, req
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List VMs: %s", err)
-		return nil, "", status.Errorf(codes.Internal, err.Error())
+		return nil, "", status.Error(codes.Internal, err.Error())
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

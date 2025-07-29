@@ -123,7 +123,7 @@ func QueryRPMByPropertyName(ctx context.Context, propertyName, id string, keysOn
 	var entities []*RPMEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No rpms found for the query: %s", id)
@@ -182,7 +182,7 @@ func ListRPMs(ctx context.Context, pageSize int32, pageToken string, filterMap m
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List RPMs %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

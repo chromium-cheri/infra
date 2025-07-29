@@ -30,7 +30,7 @@ type PublicBoardModelDataEntity struct {
 // AddPublicBoardModelData adds a public board name and its corresponding models in the datastore.
 func AddPublicBoardModelData(ctx context.Context, board string, models []string, hasPrivateModels bool) (*PublicBoardModelDataEntity, error) {
 	if board == "" {
-		return nil, status.Errorf(codes.Internal, "Empty board")
+		return nil, status.Error(codes.Internal, "Empty board")
 	}
 
 	entity := &PublicBoardModelDataEntity{
@@ -54,7 +54,7 @@ func GetPublicBoardModelData(ctx context.Context, board string) (*PublicBoardMod
 	if err := datastore.Get(ctx, entity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
 			errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-			return nil, status.Errorf(codes.NotFound, errorMsg)
+			return nil, status.Error(codes.NotFound, errorMsg)
 		}
 		return nil, err
 	}

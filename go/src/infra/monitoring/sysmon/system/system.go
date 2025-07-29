@@ -222,7 +222,7 @@ func updateCPUMetrics(c context.Context) error {
 		return err
 	}
 	if len(cpuTimes) < 1 {
-		return status.Errorf(codes.OutOfRange, "cpu.Times(false) returned no entries")
+		return status.Error(codes.OutOfRange, "cpu.Times(false) returned no entries")
 	}
 
 	if lastCPUTimes == nil {

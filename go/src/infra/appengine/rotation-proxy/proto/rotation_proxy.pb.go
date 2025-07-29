@@ -725,13 +725,13 @@ type UnimplementedRotationProxyServiceServer struct {
 }
 
 func (*UnimplementedRotationProxyServiceServer) BatchUpdateRotations(context.Context, *BatchUpdateRotationsRequest) (*BatchUpdateRotationsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchUpdateRotations not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchUpdateRotations not implemented")
 }
 func (*UnimplementedRotationProxyServiceServer) GetRotation(context.Context, *GetRotationRequest) (*Rotation, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetRotation not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetRotation not implemented")
 }
 func (*UnimplementedRotationProxyServiceServer) BatchGetRotations(context.Context, *BatchGetRotationsRequest) (*BatchGetRotationsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchGetRotations not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchGetRotations not implemented")
 }
 
 func RegisterRotationProxyServiceServer(s prpc.Registrar, srv RotationProxyServiceServer) {

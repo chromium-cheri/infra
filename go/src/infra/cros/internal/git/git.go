@@ -176,7 +176,7 @@ func CreateBranch(gitRepo, branch string) error {
 		if strings.Contains(output.Stderr, "not a valid branch name") {
 			return fmt.Errorf("%s is not a valid branch name", branch)
 		}
-		return fmt.Errorf(output.Stderr)
+		return fmt.Errorf("%s", output.Stderr)
 	}
 	return err
 }
@@ -193,7 +193,7 @@ func CreateTrackingBranch(gitRepo, branch string, remoteRef RemoteRef) error {
 		if strings.Contains(output.Stderr, "not a valid branch name") {
 			return fmt.Errorf("%s is not a valid branch name", branch)
 		}
-		return fmt.Errorf(output.Stderr)
+		return fmt.Errorf("%s", output.Stderr)
 	}
 	return err
 }
@@ -202,13 +202,13 @@ func CreateTrackingBranch(gitRepo, branch string, remoteRef RemoteRef) error {
 // Returns the sha1 of the commit.
 func CommitAll(gitRepo, commitMsg string) (string, error) {
 	if output, err := RunGit(gitRepo, []string{"add", "-A"}); err != nil {
-		return "", fmt.Errorf(output.Stderr)
+		return "", fmt.Errorf("%s", output.Stderr)
 	}
 	if output, err := RunGit(gitRepo, []string{"commit", "-m", commitMsg}); err != nil {
 		if strings.Contains(output.Stdout, "nothing to commit") {
-			return "", fmt.Errorf(output.Stdout)
+			return "", fmt.Errorf("%s", output.Stdout)
 		}
-		return "", fmt.Errorf(output.Stderr)
+		return "", fmt.Errorf("%s", output.Stderr)
 	}
 	output, err := RunGit(gitRepo, []string{"rev-parse", "HEAD"})
 	if err != nil {
@@ -221,7 +221,7 @@ func CommitAll(gitRepo, commitMsg string) (string, error) {
 // Returns the sha1 of the commit.
 func CommitEmpty(gitRepo, commitMsg string) (string, error) {
 	if output, err := RunGit(gitRepo, []string{"commit", "-m", commitMsg, "--allow-empty"}); err != nil {
-		return "", fmt.Errorf(output.Stderr)
+		return "", fmt.Errorf("%s", output.Stderr)
 	}
 	output, err := RunGit(gitRepo, []string{"rev-parse", "HEAD"})
 	if err != nil {
@@ -309,7 +309,7 @@ func AddRemote(gitRepo, remote, remoteLocation string) error {
 func Checkout(gitRepo, branch string) error {
 	output, err := RunGit(gitRepo, []string{"checkout", branch})
 	if err != nil {
-		return fmt.Errorf(output.Stderr)
+		return fmt.Errorf("%s", output.Stderr)
 	}
 	return err
 }
@@ -366,7 +366,7 @@ func DeleteBranch(gitRepo, branch string, force bool) error {
 
 	if err != nil {
 		if strings.Contains(output.Stderr, "checked out at") {
-			return fmt.Errorf(output.Stderr)
+			return fmt.Errorf("%s", output.Stderr)
 		}
 		if strings.Contains(output.Stderr, "not fully merged") {
 			return fmt.Errorf("branch %s is not fully merged. use the force parameter if you wish to proceed", branch)
@@ -385,7 +385,7 @@ func Clone(remote, dir string, opts ...cloneOpt) error {
 
 	output, err := RunGit(filepath.Dir(dir), cmd)
 	if err != nil {
-		return fmt.Errorf(output.Stderr)
+		return fmt.Errorf("%s", output.Stderr)
 	}
 	return nil
 }
@@ -400,7 +400,7 @@ func Fetch(gitRepo, remote, refspec string, opts ...fetchOpt) error {
 
 	output, err := RunGit(gitRepo, cmd)
 	if err != nil {
-		return fmt.Errorf(output.Stderr)
+		return fmt.Errorf("%s", output.Stderr)
 	}
 	return nil
 }
@@ -412,7 +412,7 @@ func RemoteBranches(gitRepo, remote string) ([]string, error) {
 		if strings.Contains(output.Stderr, "not appear to be a git repository") {
 			return []string{}, fmt.Errorf("%s is not a valid remote", remote)
 		}
-		return []string{}, fmt.Errorf(output.Stderr)
+		return []string{}, fmt.Errorf("%s", output.Stderr)
 	}
 	remotes := []string{}
 	for _, line := range strings.Split(strings.TrimSpace(output.Stdout), "\n") {
@@ -431,7 +431,7 @@ func RemoteHasBranch(gitRepo, remote, branch string) (bool, error) {
 		if strings.Contains(output.Stderr, "not appear to be a git repository") {
 			return false, fmt.Errorf("%s is not a valid remote", remote)
 		}
-		return false, fmt.Errorf(output.Stderr)
+		return false, fmt.Errorf("%s", output.Stderr)
 	}
 	return output.Stdout != "", nil
 }
@@ -443,7 +443,7 @@ func ResolveRemoteSymbolicRef(gitRepo, remote string, ref string) (string, error
 		if strings.Contains(output.Stderr, "not appear to be a git repository") {
 			return "", fmt.Errorf("%s is not a valid remote", remote)
 		}
-		return "", fmt.Errorf(output.Stderr)
+		return "", fmt.Errorf("%s", output.Stderr)
 	}
 	// The output will look like (NB: tabs are separators):
 	// ref: refs/heads/main	HEAD
