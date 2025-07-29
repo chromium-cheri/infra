@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95190e82_a0e6155e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-29T09:29:15Z",
+      "side": 1,
+      "message": "Calling this as a revert CL is misleading. I would call it \"revive clang -M deps scanning for scandeps unsupported files\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f964451_88743935",
         "filename": "/COMMIT_MSG",
         "patchSetId": 12
