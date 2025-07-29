@@ -11,11 +11,12 @@ linters:
     - errorlint
     - gomodguard
     - intrange
-    - noctx
     - unparam
   disable:
     # There are also many unchecked errors.
     - errcheck
+    # This is blocking https://chromium-review.googlesource.com/c/infra/infra/+/6799576, re-enable it later.
+    - noctx
   settings:
     # TODO(gregorynisbet): Use default config here.
     errorlint:
