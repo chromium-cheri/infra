@@ -188,6 +188,6 @@ func readProvisionOutput(filePath string) (*api.CrosProvisionResponse, error) {
 	umrsh := jsonpb.Unmarshaler{AllowUnknownFields: true}
 	err = umrsh.Unmarshal(r, out)
 
-	log.Printf("cros-provision response:" + out.String())
+	log.Printf("cros-provision response:%s", out.String())
 	return out, errors.WrapIf(err, "read output")
 }

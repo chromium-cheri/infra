@@ -145,7 +145,7 @@ func (c *addAttachedDeviceMachine) innerRun(a subcommands.Application, args []st
 	}
 
 	if !ufsUtil.ValidateTags(machineRegistrationReq.Machine.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 
 	res, err := ic.MachineRegistration(ctx, &machineRegistrationReq)

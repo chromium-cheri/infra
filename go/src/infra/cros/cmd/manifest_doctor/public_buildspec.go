@@ -77,29 +77,29 @@ func (b *publicBuildspec) Run(a subcommands.Application, args []string, env subc
 	ctx := context.Background()
 	authOpts, err := b.authFlags.Options()
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 2
 	}
 	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 3
 	}
 
 	gsClient, err := gs.NewProdClient(ctx, authedClient)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 4
 	}
 
 	gerritClient, err := gerrit.NewClient(authedClient)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 5
 	}
 
 	if err := b.CreatePublicBuildspecs(ctx, gsClient, gerritClient); err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 6
 	}
 
@@ -162,7 +162,7 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 			internalBuildspecs, err = gsClient.List(ctx, b.internalBuildspecsGSBucket, watchPath)
 		}
 		if err != nil {
-			LogErr(errors.Annotate(err, "failed to list internal buildspecs for dir %s, skipping...", watchPath).Err().Error())
+			LogErr("%s", errors.Annotate(err, "failed to list internal buildspecs for dir %s, skipping...", watchPath).Err().Error())
 			errs = append(errs, err)
 			continue
 		}
@@ -172,7 +172,7 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 			// If legacy, also fetch list of existing external buildspecs.
 			legacyExternalBuildspecs, err := gerritClient.ListFiles(ctx, chromeExternalHost, externalManifestVersionsProject, "HEAD", watchPath)
 			if err != nil && !strings.Contains(err.Error(), "NotFound") {
-				LogErr(errors.Annotate(err, "failed to list external buildspecs for dir %s in %s, skipping...", watchPath, externalManifestVersionsProject).Err().Error())
+				LogErr("%s", errors.Annotate(err, "failed to list external buildspecs for dir %s in %s, skipping...", watchPath, externalManifestVersionsProject).Err().Error())
 				errs = append(errs, err)
 				continue
 			}
@@ -185,7 +185,7 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 		externalPath := watchPath
 		externalBuildspecs, err := gsClient.List(ctx, b.externalBuildspecsGSBucket, externalPath)
 		if err != nil {
-			LogErr(errors.Annotate(err, "failed to list external buildspecs for dir %s, skipping...", externalPath).Err().Error())
+			LogErr("%s", errors.Annotate(err, "failed to list external buildspecs for dir %s, skipping...", externalPath).Err().Error())
 			errs = append(errs, err)
 		}
 		externalBuildspecMap := make(map[string]bool, len(externalBuildspecs))
@@ -209,19 +209,19 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 				internalPath := lgs.MakePath(b.internalBuildspecsGSBucket, internalBuildspec)
 				buildspecData, err := gsClient.Read(internalPath)
 				if err != nil {
-					LogErr(errors.Annotate(err, "failed to read internal buildspec %s", internalBuildspec).Err().Error())
+					LogErr("%s", errors.Annotate(err, "failed to read internal buildspec %s", internalBuildspec).Err().Error())
 					errs = append(errs, err)
 					continue
 				}
 				buildspec, err = repo.ParseManifest(buildspecData)
 				if err != nil {
-					LogErr(errors.Annotate(err, "failed to parse repo manifest for buildspec %s", internalBuildspec).Err().Error())
+					LogErr("%s", errors.Annotate(err, "failed to parse repo manifest for buildspec %s", internalBuildspec).Err().Error())
 					errs = append(errs, err)
 					continue
 				}
 			}
 			if err != nil {
-				LogErr(errors.Annotate(err, "failed to load internal buildspec %s", internalBuildspec).Err().Error())
+				LogErr("%s", errors.Annotate(err, "failed to load internal buildspec %s", internalBuildspec).Err().Error())
 				errs = append(errs, err)
 				continue
 			}
@@ -230,13 +230,13 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 			if b.readFromManifestVersions && b.push {
 				uploadPath := lgs.MakePath(b.internalBuildspecsGSBucket, internalBuildspec)
 				if err := WriteManifestToGS(gsClient, uploadPath, buildspec); err != nil {
-					LogErr(errors.Annotate(err, "failed to write internal buildspec to %s", string(uploadPath)).Err().Error())
+					LogErr("%s", errors.Annotate(err, "failed to write internal buildspec to %s", string(uploadPath)).Err().Error())
 					errs = append(errs, err)
 					continue
 				}
 				// If we're uploading a legacy buildspec, set the create time metadata.
 				if err := b.setCreateTimeMetadata(ctx, gsClient, gerritClient, uploadPath); err != nil {
-					LogErr(err.Error())
+					LogErr("%s", err.Error())
 					errs = append(errs, err)
 					continue
 				}
@@ -247,14 +247,14 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 			if _, ok := legacyExternalBuildspecMap[externalBuildspec]; ok {
 				uploadPath, err := b.copyExternalBuildspec(ctx, gsClient, gerritClient, externalBuildspec)
 				if err != nil {
-					LogErr(err.Error())
+					LogErr("%s", err.Error())
 					errs = append(errs, err)
 					continue
 				}
 				if uploadPath != "" {
 					if err := b.setCreateTimeMetadata(ctx, gsClient, gerritClient, uploadPath); err != nil {
 						// If we're uploading a legacy buildspec, set the create time metadata.
-						LogErr(err.Error())
+						LogErr("%s", err.Error())
 						errs = append(errs, err)
 						continue
 					}
@@ -264,14 +264,14 @@ func (b *publicBuildspec) CreatePublicBuildspecs(ctx context.Context, gsClient g
 				LogOut("Attempting to create external buildspec %s for %s...", externalBuildspec, internalBuildspec)
 				uploadPath := lgs.MakePath(b.externalBuildspecsGSBucket, externalBuildspec)
 				if err := createPublicBuildspec(gsClient, gerritClient, buildspec, uploadPath, b.push); err != nil {
-					LogErr(errors.Annotate(err, "failed to create external buildspec %s", externalBuildspec).Err().Error())
+					LogErr("%s", errors.Annotate(err, "failed to create external buildspec %s", externalBuildspec).Err().Error())
 					errs = append(errs, err)
 					continue
 				}
 				if b.readFromManifestVersions {
 					// If we're uploading a legacy buildspec, set the create time metadata.
 					if err := b.setCreateTimeMetadata(ctx, gsClient, gerritClient, uploadPath); err != nil {
-						LogErr(err.Error())
+						LogErr("%s", err.Error())
 						errs = append(errs, err)
 						continue
 					}

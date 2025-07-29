@@ -132,7 +132,7 @@ func Put(ctx context.Context, pm proto.Message, nf NewFunc, update bool) (proto.
 		if err == nil {
 			if !existsResults.All() && update {
 				errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-				return status.Errorf(codes.NotFound, errorMsg)
+				return status.Errorf(codes.NotFound, "%s", errorMsg)
 			}
 			if existsResults.All() && !update {
 				return status.Errorf(codes.AlreadyExists, AlreadyExists)
@@ -181,7 +181,7 @@ func PutAll(ctx context.Context, pms []proto.Message, nf NewFunc, update bool) (
 		entity, err := nf(ctx, pm)
 		if err != nil {
 			logging.Errorf(ctx, "Failed to marshal new entity: %s", err)
-			return nil, status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", InternalError, err.Error()))
+			return nil, status.Errorf(codes.Internal, "%s: %s", InternalError, err.Error())
 		}
 		if err := entity.Validate(); err != nil {
 			logging.Errorf(ctx, "Entity did not validate: %s", err)
@@ -191,7 +191,7 @@ func PutAll(ctx context.Context, pms []proto.Message, nf NewFunc, update bool) (
 	}
 	if err := datastore.Put(ctx, entities); err != nil {
 		logging.Errorf(ctx, "Failed to put in datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", InternalError, err.Error()))
+		return nil, status.Errorf(codes.Internal, "%s: %s", InternalError, err.Error())
 	}
 	return pms, nil
 }
@@ -206,7 +206,7 @@ func Get(ctx context.Context, pm proto.Message, nf NewFunc) (proto.Message, erro
 	if err = datastore.Get(ctx, entity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
 			errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-			return nil, status.Errorf(codes.NotFound, errorMsg)
+			return nil, status.Errorf(codes.NotFound, "%s", errorMsg)
 		}
 		logging.Errorf(ctx, "Failed to get entity from datastore: %s", err)
 		return nil, status.Errorf(codes.Internal, InternalError)
@@ -230,7 +230,7 @@ func GetACL(ctx context.Context, pm proto.Message, nf NewRealmEntityFunc, needed
 	if err = datastore.Get(ctx, entity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
 			errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-			return nil, status.Errorf(codes.NotFound, errorMsg)
+			return nil, status.Errorf(codes.NotFound, "%s", errorMsg)
 		}
 		logging.Errorf(ctx, "Failed to get entity from datastore: %s", err)
 		return nil, status.Errorf(codes.Internal, InternalError)
@@ -304,7 +304,7 @@ func Delete(ctx context.Context, pm proto.Message, nf NewFunc) error {
 	entity, err := nf(ctx, pm)
 	if err != nil {
 		logging.Errorf(ctx, "Failed to marshal new entity: %s", err)
-		return status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", InternalError, err.Error()))
+		return status.Errorf(codes.Internal, "%s: %s", InternalError, err.Error())
 	}
 	// Datastore doesn't throw an error if the record doesn't exist.
 	// Check and return err if there is no such entity in the datastore.
@@ -312,14 +312,14 @@ func Delete(ctx context.Context, pm proto.Message, nf NewFunc) error {
 	if err == nil {
 		if !existsResults.All() {
 			errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-			return status.Errorf(codes.NotFound, errorMsg)
+			return status.Errorf(codes.NotFound, "%s", errorMsg)
 		}
 	} else {
 		logging.Debugf(ctx, "Failed to check existence: %s", err)
 	}
 	if err = datastore.Delete(ctx, entity); err != nil {
 		logging.Errorf(ctx, "Failed to delete entity from datastore: %s", err)
-		return status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", InternalError, err.Error()))
+		return status.Errorf(codes.Internal, "%s: %s", InternalError, err.Error())
 	}
 	return nil
 }
@@ -500,7 +500,7 @@ func BatchDelete(ctx context.Context, es []proto.Message, nf NewFunc) error {
 		entity, err := nf(ctx, e)
 		if err != nil {
 			logging.Errorf(ctx, "Failed to marshal new entity: %s", err)
-			return status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", InternalError, err.Error()))
+			return status.Errorf(codes.Internal, "%s: %s", InternalError, err.Error())
 		}
 		checkEntities = append(checkEntities, entity)
 	}
@@ -511,14 +511,14 @@ func BatchDelete(ctx context.Context, es []proto.Message, nf NewFunc) error {
 		for i, entity := range checkEntities {
 			if !exists[i] {
 				errorMsg := fmt.Sprintf("Entity not found: %+v", entity)
-				logging.Errorf(ctx, errorMsg)
-				return status.Errorf(codes.NotFound, errorMsg)
+				logging.Errorf(ctx, "%s", errorMsg)
+				return status.Errorf(codes.NotFound, "%s", errorMsg)
 			}
 		}
 	}
 	if err := datastore.Delete(ctx, checkEntities); err != nil {
 		logging.Errorf(ctx, "Failed to delete entities from datastore: %s", err)
-		return status.Errorf(codes.Internal, fmt.Sprintf("%s: %s", InternalError, err.Error()))
+		return status.Errorf(codes.Internal, "%s: %s", InternalError, err.Error())
 	}
 	return nil
 }
@@ -572,7 +572,7 @@ func BatchDeleteACL(ctx context.Context, es []proto.Message, nf NewRealmEntityFu
 
 	if err := datastore.Delete(ctx, entities); err != nil {
 		logging.Errorf(ctx, "Failed to delete entities from datastore: %s", err)
-		return status.Errorf(codes.Internal, fmt.Sprintf("fail to delete entities with ACL: %s", err.Error()))
+		return status.Errorf(codes.Internal, "fail to delete entities with ACL: %s", err.Error())
 	}
 	return nil
 }

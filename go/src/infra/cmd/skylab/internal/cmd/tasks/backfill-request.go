@@ -141,7 +141,7 @@ func isInFlight(b *bb.Build) bool {
 // validateArgs ensures that the command line arguments are
 func (c *backfillRequestRun) validateArgs() error {
 	if c.Flags.NArg() != 0 {
-		return cmdlib.NewUsageError(c.Flags, fmt.Sprintf("got %d positional arguments, want 0", c.Flags.NArg()))
+		return cmdlib.NewUsageError(c.Flags, "got %d positional arguments, want 0", c.Flags.NArg())
 	}
 	switch {
 	case c.isBuildIDSet() && c.isBuildTagsSet():

@@ -123,17 +123,17 @@ func (b *localManifestBrancher) Run(a subcommands.Application, args []string, en
 	ctx := context.Background()
 	authenticator, err := b.newAuthenticator(ctx)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 2
 	}
 	authToken, err := authenticator.TokenSource()
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 5
 	}
 	client, err := firestore.NewClient(ctx, firestoreProject, option.WithTokenSource(authToken))
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 3
 	}
 	defer client.Close()
@@ -144,16 +144,16 @@ func (b *localManifestBrancher) Run(a subcommands.Application, args []string, en
 
 	authClient, err := authenticator.Client()
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 6
 	}
 	gerritClient, err := gerrit.NewClient(authClient)
 	if err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 7
 	}
 	if err := b.BranchLocalManifests(ctx, fsClient, gerritClient); err != nil {
-		LogErr(err.Error())
+		LogErr("%s", err.Error())
 		return 4
 	}
 
@@ -185,7 +185,7 @@ func (p *prodFirestoreClient) readFirestoreData(ctx context.Context, branch stri
 			docExists = false
 			LogErr("no history for branch %s, not skipping", branch)
 		} else {
-			LogErr(errors.Annotate(err, "failed to get history, attempting all branch/project combos").Err().Error())
+			LogErr("%s", errors.Annotate(err, "failed to get history, attempting all branch/project combos").Err().Error())
 		}
 	} else {
 		// If sucessful, parse the data.
@@ -198,11 +198,11 @@ func (p *prodFirestoreClient) writeFirestoreData(ctx context.Context, branch str
 	bmDoc := p.dsClient.Doc(fmt.Sprintf("%s/%s", firestoreCollection, branch))
 	if docExists {
 		if _, err := bmDoc.Set(ctx, bm); err != nil {
-			LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
+			LogErr("%s", errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
 		}
 	} else {
 		if _, err := bmDoc.Create(ctx, bm); err != nil {
-			LogErr(errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
+			LogErr("%s", errors.Annotate(err, "failed to store optimization data for branch %s", branch).Err().Error())
 		}
 	}
 }

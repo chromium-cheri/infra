@@ -77,19 +77,19 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 	// Do not create a gerritClient for test structs with a mockClient.
 	if r.gerritClient == nil {
 		if err := r.createGerritClient(r.authOpts); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 
 	if err := r.validate(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 
 	// Need to call run first to do LUCI auth / set up other shared constructs.
 	if ret, err := r.run(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return ret
 	}
 
@@ -97,30 +97,30 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 	// This isn't always necessary, but testing is easier if we can always spoof this command's output.
 	userEmail, err := r.getUserEmail(ctx)
 	if err != nil {
-		r.LogErr(errors.Annotate(err, "getting user's email address").Err().Error())
+		r.LogErr("%s", errors.Annotate(err, "getting user's email address").Err().Error())
 		return CmdError
 	}
 
 	// Set properties.
 	propsStruct, err := r.bbClient.GetBuilderInputProps(ctx, r.getBuilderFullName())
 	if err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	if r.branch != "" {
 		if err := bb.SetProperty(propsStruct, "manifest_branch", r.branch); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 	if err := bb.SetProperty(propsStruct, "launch_pupr", r.launchPUpr); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	if r.cqPolicy != "" {
 		branchPolicy := createBranchPolicy(r.cqPolicy, userEmail)
 		if err := bb.SetProperty(propsStruct, "pupr_branch_policy", branchPolicy); err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
@@ -131,12 +131,12 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 	} else {
 		propsFile, err = os.CreateTemp("", "input_props")
 		if err != nil {
-			r.LogErr(err.Error())
+			r.LogErr("%s", err.Error())
 			return CmdError
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		r.LogErr(errors.Annotate(err, "writing input properties to tempfile").Err().Error())
+		r.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if r.propsFile == nil {
@@ -148,7 +148,7 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 		r.bbAddArgs = append(r.bbAddArgs, patchListToBBAddArgs(r.patches)...)
 	}
 	if err := r.runBuilder(ctx); err != nil {
-		r.LogErr(err.Error())
+		r.LogErr("%s", err.Error())
 		return CmdError
 	}
 	return Success
