@@ -5,6 +5,7 @@
 package finder
 
 import (
+	"log"
 	"testing"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -116,7 +117,7 @@ func TestMatchedTestsForSuites(t *testing.T) {
 		"test001": false,
 		"test002": false,
 	}
-	matchedMdList, err := MatchedTestsForSuites(testMetadata, suites)
+	matchedMdList, err := MatchedTestsForSuites(log.Default(), testMetadata, suites)
 	if err != nil {
 		t.Fatal("Failed to call MatchedTestsTestsForSuites: ", err)
 	}
@@ -184,7 +185,7 @@ func TestPartialMatchDeQP(t *testing.T) {
 		"tradefed.cts.CtsDeqpTestCases dEQP-GLES31.info#*": false,
 		"tradefed.cts.CtsDeqpTestCases dEQP-GLES2.info#*":  false,
 	}
-	matchedMdList, err := MatchedTestsForSuites(testMetadataLocal, suites)
+	matchedMdList, err := MatchedTestsForSuites(log.Default(), testMetadataLocal, suites)
 	if err != nil {
 		t.Fatal("Failed to call MatchedTestsTestsForSuites: ", err)
 	}
@@ -250,7 +251,7 @@ func TestPartialMatch(t *testing.T) {
 		"tast.test.001 bar": false,
 		"tast.test.002 bar": false,
 	}
-	matchedMdList, err := MatchedTestsForSuites(testMetadataLocal, suites)
+	matchedMdList, err := MatchedTestsForSuites(log.Default(), testMetadataLocal, suites)
 	if err != nil {
 		t.Fatal("Failed to call MatchedTestsTestsForSuites: ", err)
 	}
@@ -287,7 +288,7 @@ func TestMatchedTestsForSuitesMissing(t *testing.T) {
 			},
 		},
 	}
-	if _, err := MatchedTestsForSuites(testMetadata, suites); err == nil {
+	if _, err := MatchedTestsForSuites(log.Default(), testMetadata, suites); err == nil {
 		t.Fatal("Failed to get error while calling  MatchedTestsTestsForSuites with non-existing test case")
 	}
 }
@@ -311,7 +312,7 @@ func TestMatchedTestsForTestNameInSuites(t *testing.T) {
 		"tast.test.001": false,
 		"tast.test.002": false,
 	}
-	matchedMdList, err := MatchedTestsForSuites(testMetadata, suites)
+	matchedMdList, err := MatchedTestsForSuites(log.Default(), testMetadata, suites)
 	if err != nil {
 		t.Fatal("Failed to call MatchedTestsTestsForSuites: ", err)
 	}
@@ -382,7 +383,7 @@ func TestMatchedTestsForSuitesWithNameSpaces(t *testing.T) {
 		"test with spaces 2": false,
 	}
 
-	matchedMdList, err := MatchedTestsForSuites(testMetadataLocal, suites)
+	matchedMdList, err := MatchedTestsForSuites(log.Default(), testMetadataLocal, suites)
 	if err != nil {
 		t.Fatal("Failed to call MatchedTestsTestsForSuites: ", err)
 	}
@@ -424,7 +425,7 @@ func TestMatchedTestsForTestNameExcludesInSuites(t *testing.T) {
 	expectedTests := map[string]bool{
 		"tast.test.001": false,
 	}
-	matchedMdList, err := MatchedTestsForSuites(testMetadata, suites)
+	matchedMdList, err := MatchedTestsForSuites(log.Default(), testMetadata, suites)
 	if err != nil {
 		t.Fatal("Failed to call MatchedTestsTestsForSuites: ", err)
 	}

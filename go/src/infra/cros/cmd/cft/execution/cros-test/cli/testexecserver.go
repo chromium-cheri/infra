@@ -75,25 +75,25 @@ func runTests(ctx context.Context, logger *log.Logger, resultRootDir, tlwAddr st
 	if shouldPullGcsMD {
 		src, err := finders.GetSourceData(context.Background(), "mobly_priv_artifacts/out")
 		if err != nil {
-			fmt.Printf("err %s", err)
+			logger.Printf("err %s", err)
 		}
 		metadata := finders.TranslateG3SrcToMetadata(src)
 		md = append(md, metadata...)
 
 		androidDir, err := androidBuildArtifactPath(ctx, logger, req, androidBasePath)
 		if err != nil {
-			log.Printf("Failed to determine Android Build Mobly artifact path %v", err)
+			logger.Printf("Failed to determine Android Build Mobly artifact path %v", err)
 		}
 
 		androidMetadata, err := finders.GetAndroidBuildMoblySourceData(ctx, logger, androidBasePath, androidDir)
 		if err != nil {
-			log.Printf("Failed to fetch Android Build Mobly test metadata")
+			logger.Printf("Failed to fetch Android Build Mobly test metadata")
 		}
 		md = append(md, androidMetadata...)
 
 		tfsrc, err := finders.GetTFSourceData(context.Background(), "cros-xts-metadata")
 		if err != nil {
-			log.Println("Unable to fetch data from GCS: ", err)
+			logger.Println("Unable to fetch data from GCS: ", err)
 		}
 		// The source data will not have direct access to the actual proto bindings; thus is in a loose json format
 		// we will translate this into the strict proto format here.
@@ -102,7 +102,7 @@ func runTests(ctx context.Context, logger *log.Logger, resultRootDir, tlwAddr st
 
 	}
 
-	matchedMdList, err := finder.MatchedTestsForSuites(md, req.TestSuites)
+	matchedMdList, err := finder.MatchedTestsForSuites(logger, md, req.TestSuites)
 	if err != nil {
 		return nil, statuserrors.NewStatusError(statuserrors.InvalidArgument,
 			fmt.Errorf("failed to match test metadata: %w", err))

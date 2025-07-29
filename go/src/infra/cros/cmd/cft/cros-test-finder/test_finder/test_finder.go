@@ -190,7 +190,7 @@ func getSelectedTestMetadata(mappingsLoader centralizedsuite.MappingsLoader, met
 		return centralizedSuiteID, selectedTestMetadata, err
 	}
 
-	selectedTestMetadata, err := finder.MatchedTestsForSuites(metadataList, testSuites)
+	selectedTestMetadata, err := finder.MatchedTestsForSuites(log.Default(), metadataList, testSuites)
 	return combineTestSuiteNames(testSuites), selectedTestMetadata, err
 }
 
