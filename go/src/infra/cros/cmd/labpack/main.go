@@ -247,7 +247,7 @@ func checkLeaseAlreadyExpired(
 	lg logger.Logger,
 	leaseID string,
 	pool string,
-	extenderOverride func(context.Context, string, time.Duration, map[string]string) (time.Time, error),
+	extenderOverride func(context.Context, string, time.Duration) (time.Time, error),
 ) error {
 	if leaseID == "" {
 		return errors.New("lease id cannot be empty")
@@ -255,7 +255,7 @@ func checkLeaseAlreadyExpired(
 	if pool == "" {
 		return errors.New("pool cannot be empty")
 	}
-	var extender func(context.Context, string, time.Duration, map[string]string) (time.Time, error)
+	var extender func(context.Context, string, time.Duration) (time.Time, error)
 	switch {
 	case extenderOverride != nil:
 		extender = extenderOverride
@@ -269,7 +269,7 @@ func checkLeaseAlreadyExpired(
 		extender = dmc.Extend
 	}
 
-	_, err := extender(ctx, leaseID, 0, nil)
+	_, err := extender(ctx, leaseID, 0)
 	return errors.WrapIf(err, "early check")
 }
 
@@ -312,7 +312,7 @@ func watchDMLease(ctx context.Context, lg logger.Logger, leaseID string, pool st
 		}
 
 		if time.Since(lastLeaseExtensionTime) >= dm.LeaseExtensionInterval {
-			_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount, nil)
+			_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount)
 			if err != nil {
 				err = errors.Annotate(err, "watching DM lease: sending lease extension request to DM").Err()
 				lg.Infof(err.Error())

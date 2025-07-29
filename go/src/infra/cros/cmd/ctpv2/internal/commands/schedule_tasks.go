@@ -661,17 +661,8 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 			return
 		}
 	}
-	summaries := []string{}
+
 	if leaseID != "" {
-		// this extend is to pass info to DM about which test runner is using the lease, therefore the extend duration is 0
-		_, err := dmc.Extend(ctx, leaseID, 0, getUserPayloadInfoForLeaseExtend(scheduledBuild.GetId()))
-		if err != nil {
-			err = fmt.Errorf("error while extending lease %s with Device Manager: %w", leaseID, err)
-			summaries = append(summaries, fmt.Sprintf("* %s", err))
-			err = fmt.Errorf("%s", strings.Join(summaries, "\n"))
-			setTopLevelError(ctx, step, result, resultsChan, err, attemptNode, scheduledBuild, bbClient)
-			return
-		}
 		step.Log(fmt.Sprintf("Device Manager lease ID: %s", leaseID))
 	}
 
@@ -686,6 +677,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 		return
 	}
 
+	summaries := []string{}
 	if scheduledBuild != nil && scheduledBuild.GetId() != 0 {
 		result.StartTimestamp = time.Now()
 		// Link the scheduled TestRunner to the current CTP builder so that we
@@ -769,8 +761,7 @@ func (cmd *ScheduleTasksCmd) ScheduleAndMonitor(rootCtx context.Context, key str
 			}
 
 			if leaseID != "" && time.Since(lastLeaseExtensionTime) >= dm.LeaseExtensionInterval {
-				// extends the lease
-				_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount, getUserPayloadInfoForLeaseExtend(scheduledBuild.GetId()))
+				_, err = dmc.Extend(ctx, leaseID, dm.LeaseExtensionAmount)
 				if err != nil {
 					err = fmt.Errorf("error while extending lease %s with Device Manager: %w", leaseID, err)
 					summaries = append(summaries, fmt.Sprintf("* %s", err))
@@ -1058,12 +1049,6 @@ func CheckBuildInfoIfBuildEnded(ctx context.Context, statusReq *buildbucketpb.Ge
 	}
 
 	return buildInfo, nil
-}
-
-func getUserPayloadInfoForLeaseExtend(bbid int64) map[string]string {
-	userPayload := make(map[string]string)
-	userPayload["bbid"] = strconv.FormatInt(bbid, 10)
-	return userPayload
 }
 
 func GenerateNewBuildReqForRetry(ctx context.Context, buildReq *data.BuildRequest, retriableTests map[string]bool) *data.BuildRequest {
