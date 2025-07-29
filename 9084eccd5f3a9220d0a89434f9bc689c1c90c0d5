@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8140e033_5d228928",
+        "filename": "go/src/infra/build/siso/build/ninjabuild/ninjabuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-29T05:01:20Z",
+      "side": 1,
+      "message": "I think it is better to avoid implicit behavior change depending on whether `:inputs` label is defined or not. I think that causes unintentional behavior when users don\u0027t notice this feature.",
+      "parentUuid": "c9724dab_58a7917b",
+      "range": {
+        "startLine": 286,
+        "startChar": 5,
+        "endLine": 286,
+        "endChar": 6
+      },
+      "revId": "9084eccd5f3a9220d0a89434f9bc689c1c90c0d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1bffe6a_f0105515",
         "filename": "go/src/infra/build/siso/docs/starlark_config.md",
         "patchSetId": 5
