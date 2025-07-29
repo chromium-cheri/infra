@@ -242,6 +242,7 @@ func getPasit(in *lab.Pasit) *labapi.PasitHost {
 			Id:    d.GetId(),
 			Model: d.GetModel(),
 			Type:  labapi.PasitHost_Device_Type(d.GetType()),
+			Rpm:   getRpm(d.GetRpm()),
 		}
 
 		if d.GetPowerSupply() != nil {

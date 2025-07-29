@@ -146,6 +146,11 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 														Id:    "monitor_1",
 														Model: "MONITOR_XXYY",
 														Type:  lab.Pasit_Device_MONITOR,
+														Rpm: &lab.OSRPM{
+															PowerunitName:   "192.168.231.110",
+															PowerunitOutlet: "1",
+															PowerunitType:   lab.OSRPM_TYPE_IP9850,
+														},
 													},
 													{
 														Id:   "camera_1",
@@ -446,6 +451,14 @@ func TestGetChromeOsDutTopology_single(t *testing.T) {
 									Id:    "monitor_1",
 									Model: "MONITOR_XXYY",
 									Type:  labapi.PasitHost_Device_MONITOR,
+									Rpm: &labapi.RPM{
+										Present: true,
+										PowerUnitHostname: &labapi.IpEndpoint{
+											Address: "192.168.231.110",
+										},
+										PowerUnitOutlet: "1",
+										Type:            labapi.RPMType_RPM_TYPE_IP9850,
+									},
 								},
 								{
 									Id:   "camera_1",
