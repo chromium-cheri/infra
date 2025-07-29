@@ -1170,16 +1170,16 @@ type UnimplementedCoverageServer struct {
 }
 
 func (*UnimplementedCoverageServer) GetProjectDefaultConfig(context.Context, *GetProjectDefaultConfigRequest) (*GetProjectDefaultConfigResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetProjectDefaultConfig not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetProjectDefaultConfig not implemented")
 }
 func (*UnimplementedCoverageServer) GetCoverageSummary(context.Context, *GetCoverageSummaryRequest) (*GetCoverageSummaryResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetCoverageSummary not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetCoverageSummary not implemented")
 }
 func (*UnimplementedCoverageServer) GetAbsoluteCoverageDataOneYear(context.Context, *GetAbsoluteCoverageDataOneYearRequest) (*GetAbsoluteCoverageDataOneYearResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetAbsoluteCoverageDataOneYear not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetAbsoluteCoverageDataOneYear not implemented")
 }
 func (*UnimplementedCoverageServer) GetIncrementalCoverageDataOneYear(context.Context, *GetIncrementalCoverageDataOneYearRequest) (*GetIncrementalCoverageDataOneYearResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetIncrementalCoverageDataOneYear not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetIncrementalCoverageDataOneYear not implemented")
 }
 
 func RegisterCoverageServer(s prpc.Registrar, srv CoverageServer) {

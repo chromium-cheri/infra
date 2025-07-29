@@ -172,7 +172,7 @@ func validateCreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit)
 	seenDuts := make(map[string]bool)
 	for _, lse := range su.GetMachineLSEs() {
 		if seenDuts[lse] {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
 		}
 		seenDuts[lse] = true
 
@@ -181,7 +181,7 @@ func validateCreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit)
 			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", lse).Err()
 		}
 		if len(schedulingUnits) > 0 {
-			return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnits[0].GetName()))
+			return status.Error(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnits[0].GetName()))
 		}
 	}
 	return nil
@@ -205,7 +205,7 @@ func validateUpdateSchedulingUnit(ctx context.Context, oldsu *ufspb.SchedulingUn
 	seenDuts := make(map[string]bool)
 	for _, lse := range su.GetMachineLSEs() {
 		if seenDuts[lse] {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("DUT %s was specified more than once", lse))
 		}
 		seenDuts[lse] = true
 
@@ -215,7 +215,7 @@ func validateUpdateSchedulingUnit(ctx context.Context, oldsu *ufspb.SchedulingUn
 		}
 		for _, schedulingUnit := range schedulingUnits {
 			if schedulingUnit.GetName() != su.GetName() {
-				return status.Errorf(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnit.GetName()))
+				return status.Error(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnit.GetName()))
 			}
 		}
 	}
@@ -276,7 +276,7 @@ func processSchedulingUnitUpdateMask(ctx context.Context, oldSu *ufspb.Schedulin
 			}
 		}
 		if !hasPrimaryDut {
-			return oldSu, status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Primary dut %s is associated with SchedulingUnit's machinelses %s.", oldSu.GetPrimaryDut(), oldSu.GetMachineLSEs()))
+			return oldSu, status.Error(codes.FailedPrecondition, fmt.Sprintf("Primary dut %s is associated with SchedulingUnit's machinelses %s.", oldSu.GetPrimaryDut(), oldSu.GetMachineLSEs()))
 		}
 	}
 	// Return existing/old SchedulingUnit with new updated values.
@@ -340,7 +340,7 @@ func validateLSEsShareHive(ctx context.Context, lseNames []string) error {
 			continue
 		}
 		if hive != h {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("DUTs have different hives: %s - %s", hive, h))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("DUTs have different hives: %s - %s", hive, h))
 		}
 	}
 	return nil

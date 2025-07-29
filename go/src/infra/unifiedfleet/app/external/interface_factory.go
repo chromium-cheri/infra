@@ -88,7 +88,7 @@ func sheetInterfaceFactoryImpl(ctx context.Context) (sheet.ClientInterface, erro
 	// Testing sheet-access@unified-fleet-system-dev.iam.gserviceaccount.com, if works, will move it to config file.
 	sheetSA := config.Get(ctx).GetSheetServiceAccount()
 	if sheetSA == "" {
-		return nil, status.Errorf(codes.FailedPrecondition, "sheet service account is not specified in config")
+		return nil, status.Error(codes.FailedPrecondition, "sheet service account is not specified in config")
 	}
 	t, err := auth.GetRPCTransport(ctx, auth.AsActor, auth.WithServiceAccount(sheetSA), auth.WithScopes(spreadSheetScope...))
 	if err != nil {
@@ -140,7 +140,7 @@ func (es *InterfaceFactory) NewHwidClientInterface(ctx context.Context) (hwid.Cl
 func hwidInterfaceFactoryImpl(ctx context.Context) (hwid.ClientInterface, error) {
 	hwidSA := config.Get(ctx).GetHwidServiceAccount()
 	if hwidSA == "" {
-		return nil, status.Errorf(codes.FailedPrecondition, "hwid service account is not specified in config")
+		return nil, status.Error(codes.FailedPrecondition, "hwid service account is not specified in config")
 	}
 	t, err := auth.GetRPCTransport(ctx, auth.AsActor, auth.WithServiceAccount(hwidSA), auth.WithScopes(authclient.OAuthScopeEmail, hwidEndpointScope))
 	if err != nil {

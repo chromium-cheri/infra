@@ -117,7 +117,7 @@ func ServerMain(cfgLoader *config.Loader) func(*server.Server) error {
 func namespaceInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
 	md, ok := metadata.FromIncomingContext(ctx)
 	if !ok {
-		return nil, status.Errorf(codes.InvalidArgument, "Retrieving metadata failed.")
+		return nil, status.Error(codes.InvalidArgument, "Retrieving metadata failed.")
 	}
 
 	// TODO(eshwarn): this is to check http request from device ticketfiler
@@ -160,14 +160,14 @@ func namespaceInterceptor(ctx context.Context, req any, info *grpc.UnaryServerIn
 func versionInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo, handler grpc.UnaryHandler) (resp any, err error) {
 	md, ok := metadata.FromIncomingContext(ctx)
 	if !ok {
-		return nil, status.Errorf(codes.InvalidArgument, "Retrieving metadata failed.")
+		return nil, status.Error(codes.InvalidArgument, "Retrieving metadata failed.")
 	}
 	user, userAgentExists, userAgentErr := validateUserAgent(ctx, md)
 	if userAgentExists && userAgentErr != nil {
 		return nil, userAgentErr
 	}
 	if !userAgentExists {
-		return nil, status.Errorf(codes.InvalidArgument, "user-agent is not specified in the incoming request")
+		return nil, status.Error(codes.InvalidArgument, "user-agent is not specified in the incoming request")
 	}
 	defer func() {
 		code := codes.OK
@@ -178,7 +178,7 @@ func versionInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo
 	}()
 	if blockSkylabWritesToMachineLSE(info, user) {
 		logging.Infof(ctx, "Blocking useragent: %s RPC: %s", user, info.FullMethod)
-		return nil, status.Errorf(codes.PermissionDenied, "blocking skylab writes to UFS MachineLSE")
+		return nil, status.Error(codes.PermissionDenied, "blocking skylab writes to UFS MachineLSE")
 	}
 	logging.Debugf(ctx, "Successfully pass user-agent version check for user %s", user)
 	resp, err = handler(ctx, req)
@@ -191,14 +191,14 @@ func versionInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo
 func validateUserAgent(ctx context.Context, md metadata.MD) (string, bool, error) {
 	cfg := config.Get(ctx)
 	if cfg == nil {
-		return "", false, status.Errorf(codes.Unavailable,
+		return "", false, status.Error(codes.Unavailable,
 			"Config not found, Try again in a few minutes")
 	}
 	version, ok := md["user-agent"]
 	// Only check version for skylab commands which already set user-agent
 	if ok {
 		if len(version) == 0 || version[0] == "" {
-			return version[0], ok, status.Errorf(codes.FailedPrecondition, "User agent doesn't advertise itself")
+			return version[0], ok, status.Error(codes.FailedPrecondition, "User agent doesn't advertise itself")
 		}
 		// TODO(xixuan): remove this check
 		// Traffic from trawler has a default userAgent "Googlebot/2.1" if no special userAgent is approved yet.
@@ -213,7 +213,7 @@ func validateUserAgent(ctx context.Context, md metadata.MD) (string, bool, error
 				if version_compare.GEQ(version[0], client.GetVersion()) {
 					return version[0], ok, nil
 				} else {
-					return "", ok, status.Errorf(codes.FailedPrecondition,
+					return "", ok, status.Error(codes.FailedPrecondition,
 						fmt.Sprintf("Unsupported client version %s, Please update %s to %s or above", version[0], client.GetName(), client.GetVersion()))
 				}
 			}
@@ -223,7 +223,7 @@ func validateUserAgent(ctx context.Context, md metadata.MD) (string, bool, error
 			logging.Warningf(ctx, "Allow client %s", version)
 			return "", ok, nil
 		} else {
-			return "", ok, status.Errorf(codes.FailedPrecondition, fmt.Sprintf("Unsupported client %s", version[0]))
+			return "", ok, status.Error(codes.FailedPrecondition, fmt.Sprintf("Unsupported client %s", version[0]))
 		}
 	}
 	return version[0], ok, nil

@@ -256,7 +256,7 @@ func (c *leaseFlags) validate(f *flag.FlagSet) error {
 	}
 
 	if len(errors) > 0 {
-		return cmdlib.NewUsageError(*f, strings.Join(errors, "\n"))
+		return cmdlib.NewUsageError(*f, "%s", strings.Join(errors, "\n"))
 	}
 	return nil
 }

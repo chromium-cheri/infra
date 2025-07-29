@@ -161,7 +161,7 @@ func NewApplication(head string, tail ...Expression) Expression {
 func processConjunct(hopper []*exprpb.Expr, e *exprpb.Expr_Call) ([]*exprpb.Expr, error) {
 	for _, item := range e.Args {
 		if _, ok := item.ExprKind.(*exprpb.Expr_CallExpr); !ok {
-			return nil, status.Errorf(codes.Internal, "process conjunct: not a call expression")
+			return nil, status.Error(codes.Internal, "process conjunct: not a call expression")
 		}
 		hopper = append(hopper, item)
 	}

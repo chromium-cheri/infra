@@ -143,28 +143,28 @@ type UnimplementedAssetInstanceServer struct {
 }
 
 func (UnimplementedAssetInstanceServer) Create(context.Context, *CreateAssetInstanceRequest) (*AssetInstanceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Create not implemented")
 }
 func (UnimplementedAssetInstanceServer) Get(context.Context, *GetAssetInstanceRequest) (*AssetInstanceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedAssetInstanceServer) Update(context.Context, *UpdateAssetInstanceRequest) (*AssetInstanceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Update not implemented")
 }
 func (UnimplementedAssetInstanceServer) Delete(context.Context, *DeleteAssetInstanceRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
 }
 func (UnimplementedAssetInstanceServer) List(context.Context, *ListAssetInstancesRequest) (*ListAssetInstancesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+	return nil, status.Error(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedAssetInstanceServer) TriggerDeployment(context.Context, *TriggerDeploymentRequest) (*TriggerDeploymentResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method TriggerDeployment not implemented")
+	return nil, status.Error(codes.Unimplemented, "method TriggerDeployment not implemented")
 }
 func (UnimplementedAssetInstanceServer) FetchLogs(context.Context, *FetchLogsRequest) (*FetchLogsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method FetchLogs not implemented")
+	return nil, status.Error(codes.Unimplemented, "method FetchLogs not implemented")
 }
 func (UnimplementedAssetInstanceServer) TriggerAssetDeletion(context.Context, *emptypb.Empty) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method TriggerAssetDeletion not implemented")
+	return nil, status.Error(codes.Unimplemented, "method TriggerAssetDeletion not implemented")
 }
 func (UnimplementedAssetInstanceServer) mustEmbedUnimplementedAssetInstanceServer() {}
 

@@ -379,7 +379,7 @@ func DeleteRack(ctx context.Context, id string) error {
 			return err
 		}
 		if rack == nil {
-			return status.Errorf(codes.NotFound, ufsds.NotFound)
+			return status.Error(codes.NotFound, ufsds.NotFound)
 		}
 
 		// Check if any other resource references this rack.
@@ -445,7 +445,7 @@ func RenameRack(ctx context.Context, oldName, newName string) (rack *ufspb.Rack,
 	oldRack, err := registration.GetRack(ctx, oldName)
 	// The error type can only be Internal or NotFound
 	if status.Code(err) == codes.NotFound {
-		return nil, status.Errorf(codes.NotFound, ufsds.NotFound)
+		return nil, status.Error(codes.NotFound, ufsds.NotFound)
 	}
 	if err != nil {
 		return nil, errors.Annotate(err, "internal error in getting old rack %s", oldName).Err()
@@ -635,11 +635,11 @@ func ReplaceRack(ctx context.Context, oldRack *ufspb.Rack, newRack *ufspb.Rack) 
 		existsResults, err := datastore.Exists(ctx, entity)
 		if err == nil {
 			if existsResults.All() {
-				return status.Errorf(codes.AlreadyExists, ufsds.AlreadyExists)
+				return status.Error(codes.AlreadyExists, ufsds.AlreadyExists)
 			}
 		} else {
 			logging.Errorf(ctx, "Failed to check existence: %s", err)
-			return status.Errorf(codes.Internal, ufsds.InternalError)
+			return status.Error(codes.Internal, ufsds.InternalError)
 		}
 
 		_, err = registration.BatchUpdateRacks(ctx, []*ufspb.Rack{newRack})
@@ -700,7 +700,7 @@ func validateDeleteRack(ctx context.Context, rack *ufspb.Rack) error {
 			}
 		}
 		logging.Errorf(ctx, errorMsg.String())
-		return status.Errorf(codes.FailedPrecondition, errorMsg.String())
+		return status.Error(codes.FailedPrecondition, errorMsg.String())
 	}
 	return nil
 }

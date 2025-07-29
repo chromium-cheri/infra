@@ -149,7 +149,7 @@ func (c *updateAttachedDeviceHost) innerRun(a subcommands.Application, args []st
 
 	machinelse.Name = ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, machinelse.Name)
 	if !ufsUtil.ValidateTags(machinelse.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 
 	if err = c.validateAttachedDeviceLse(ctx, ic, machinelse); err != nil {
@@ -326,7 +326,7 @@ func (c *updateAttachedDeviceHost) validateAttachedDeviceLse(ctx context.Context
 	}
 
 	if !ufsUtil.ValidateTags(machinelse.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 
 	return nil

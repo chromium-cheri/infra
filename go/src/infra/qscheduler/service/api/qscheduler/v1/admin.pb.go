@@ -1761,25 +1761,25 @@ type UnimplementedQSchedulerAdminServer struct {
 }
 
 func (*UnimplementedQSchedulerAdminServer) CreateSchedulerPool(context.Context, *CreateSchedulerPoolRequest) (*CreateSchedulerPoolResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateSchedulerPool not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateSchedulerPool not implemented")
 }
 func (*UnimplementedQSchedulerAdminServer) CreateAccount(context.Context, *CreateAccountRequest) (*CreateAccountResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateAccount not implemented")
+	return nil, status.Error(codes.Unimplemented, "method CreateAccount not implemented")
 }
 func (*UnimplementedQSchedulerAdminServer) Wipe(context.Context, *WipeRequest) (*WipeResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Wipe not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Wipe not implemented")
 }
 func (*UnimplementedQSchedulerAdminServer) ModAccount(context.Context, *ModAccountRequest) (*ModAccountResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ModAccount not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ModAccount not implemented")
 }
 func (*UnimplementedQSchedulerAdminServer) ModSchedulerPool(context.Context, *ModSchedulerPoolRequest) (*ModSchedulerPoolResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ModSchedulerPool not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ModSchedulerPool not implemented")
 }
 func (*UnimplementedQSchedulerAdminServer) DeleteAccount(context.Context, *DeleteAccountRequest) (*DeleteAccountResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteAccount not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteAccount not implemented")
 }
 func (*UnimplementedQSchedulerAdminServer) DeleteSchedulerPool(context.Context, *DeleteSchedulerPoolRequest) (*DeleteSchedulerPoolResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteSchedulerPool not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteSchedulerPool not implemented")
 }
 
 func RegisterQSchedulerAdminServer(s prpc.Registrar, srv QSchedulerAdminServer) {
@@ -2025,10 +2025,10 @@ type UnimplementedQSchedulerViewServer struct {
 }
 
 func (*UnimplementedQSchedulerViewServer) ListAccounts(context.Context, *ListAccountsRequest) (*ListAccountsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListAccounts not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListAccounts not implemented")
 }
 func (*UnimplementedQSchedulerViewServer) InspectPool(context.Context, *InspectPoolRequest) (*InspectPoolResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method InspectPool not implemented")
+	return nil, status.Error(codes.Unimplemented, "method InspectPool not implemented")
 }
 
 func RegisterQSchedulerViewServer(s prpc.Registrar, srv QSchedulerViewServer) {

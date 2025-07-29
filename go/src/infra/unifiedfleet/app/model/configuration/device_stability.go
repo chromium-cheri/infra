@@ -51,9 +51,9 @@ func GetDeviceStability(ctx context.Context, id string) (*dut.DeviceStability, e
 		return p.(*dut.DeviceStability), nil
 	}
 	if datastore.IsErrNoSuchEntity(err) {
-		return nil, status.Errorf(codes.NotFound, fmt.Sprintf("Entity not found %s", id))
+		return nil, status.Error(codes.NotFound, fmt.Sprintf("Entity not found %s", id))
 	}
-	return nil, status.Errorf(codes.Unknown, fmt.Sprintf("fail to get entity for %s: %s", id, err))
+	return nil, status.Error(codes.Unknown, fmt.Sprintf("fail to get entity for %s: %s", id, err))
 }
 
 func UpdateDeviceStability(ctx context.Context, id string, ds *dut.DeviceStability) error {

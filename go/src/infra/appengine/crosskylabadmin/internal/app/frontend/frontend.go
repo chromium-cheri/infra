@@ -101,7 +101,7 @@ func CheckAccess(c context.Context, _ string, _ proto.Message) (context.Context,
 	case err != nil:
 		return c, status.Errorf(codes.Internal, "can't check ACL - %s", err)
 	case !allow:
-		return c, status.Errorf(codes.PermissionDenied, "permission denied")
+		return c, status.Error(codes.PermissionDenied, "permission denied")
 	}
 	return c, nil
 }
@@ -114,7 +114,7 @@ func versionInterceptor(ctx context.Context, req any, info *grpc.UnaryServerInfo
 	md, ok := metadata.FromIncomingContext(ctx)
 	logging.Debugf(ctx, "version check based on metadata %#v", md)
 	if !ok {
-		return nil, status.Errorf(codes.InvalidArgument, "Retrieving metadata failed.")
+		return nil, status.Error(codes.InvalidArgument, "Retrieving metadata failed.")
 	}
 	version, ok := md["user-agent"]
 	// Only check version for skylab commands which already set user-agent

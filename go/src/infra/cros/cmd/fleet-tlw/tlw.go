@@ -100,7 +100,7 @@ func (s *tlwServer) Close() {
 func (s *tlwServer) OpenDutPort(ctx context.Context, req *tls.OpenDutPortRequest) (*tls.OpenDutPortResponse, error) {
 	addr, err := lookupHost(req.GetName())
 	if err != nil {
-		return nil, status.Errorf(codes.NotFound, err.Error())
+		return nil, status.Errorf(codes.NotFound, "%s", err.Error())
 	}
 	return &tls.OpenDutPortResponse{
 		Address: addr,
@@ -112,15 +112,15 @@ func (s *tlwServer) ExposePortToDut(ctx context.Context, req *tls.ExposePortToDu
 	localServicePort := req.GetLocalPort()
 	dutName := req.GetDutName()
 	if dutName == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "DutName cannot be empty")
+		return nil, status.Error(codes.InvalidArgument, "DutName cannot be empty")
 	}
 	addr, err := lookupHost(dutName)
 	if err != nil {
-		return nil, status.Errorf(codes.FailedPrecondition, err.Error())
+		return nil, status.Errorf(codes.FailedPrecondition, "%s", err.Error())
 	}
 	callerIP, err := getCallerIP(ctx)
 	if err != nil {
-		return nil, status.Errorf(codes.Aborted, err.Error())
+		return nil, status.Errorf(codes.Aborted, "%s", err.Error())
 	}
 	localService := net.JoinHostPort(callerIP, strconv.Itoa(int(localServicePort)))
 	if req.GetRequireRemoteProxy() {
@@ -195,15 +195,15 @@ func (s *tlwServer) exposePortDirectly(dutAddr, localService string) (string, in
 func (s *tlwServer) CacheForDut(ctx context.Context, req *tls.CacheForDutRequest) (*longrunning.Operation, error) {
 	rawURL := req.GetUrl()
 	if rawURL == "" {
-		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported url %s in request", rawURL))
+		return nil, status.Errorf(codes.InvalidArgument, "CacheForDut: unsupported url %s in request", rawURL)
 	}
 	parsedURL, err := url.Parse(rawURL)
 	if err != nil {
-		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported url %s in request", rawURL))
+		return nil, status.Errorf(codes.InvalidArgument, "CacheForDut: unsupported url %s in request", rawURL)
 	}
 	dutName := extractDutName(req.GetDutName())
 	if dutName == "" {
-		return nil, status.Errorf(codes.InvalidArgument, fmt.Sprintf("CacheForDut: unsupported DutName %s in request", dutName))
+		return nil, status.Errorf(codes.InvalidArgument, "CacheForDut: unsupported DutName %s in request", dutName)
 	}
 	op := s.lroMgr.NewOperation()
 	go s.cache(context.TODO(), parsedURL, dutName, op.Name)
@@ -305,7 +305,7 @@ func getSSHClientConfigForProxy(sshSigner ssh.Signer) *ssh.ClientConfig {
 func (s *tlwServer) GetDut(ctx context.Context, req *tls.GetDutRequest) (*tls.Dut, error) {
 	name := req.GetName()
 	if name == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "GetDut: empty name in request")
+		return nil, status.Error(codes.InvalidArgument, "GetDut: empty name in request")
 	}
 	ctx = setupUFSContext(ctx)
 	licenses, err := getUFSDeviceLicenses(ctx, s.ufsClient, name)

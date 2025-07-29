@@ -64,7 +64,7 @@ func UpdateHwidData(ctx context.Context, d *ufspb.HwidData, hwid string) (*HwidD
 	}
 
 	if hwid == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "empty hwid")
+		return nil, status.Error(codes.InvalidArgument, "empty hwid")
 	}
 
 	entity := &HwidDataEntity{
@@ -88,7 +88,7 @@ func UpdateLegacyHwidData(ctx context.Context, d *ufspb.DutLabel, hwid string) (
 	}
 
 	if hwid == "" {
-		return nil, status.Errorf(codes.InvalidArgument, "empty hwid")
+		return nil, status.Error(codes.InvalidArgument, "empty hwid")
 	}
 
 	entity := &HwidDataEntity{
@@ -111,7 +111,7 @@ func GetHwidData(ctx context.Context, hwid string) (*HwidDataEntity, error) {
 	if err := datastore.Get(ctx, entity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
 			errorMsg := fmt.Sprintf("Entity not found %+v", entity)
-			return nil, status.Errorf(codes.NotFound, errorMsg)
+			return nil, status.Error(codes.NotFound, errorMsg)
 		}
 		return nil, err
 	}
@@ -245,7 +245,7 @@ func ListHwidData(ctx context.Context, pageSize int32, pageToken string, filterM
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List HwidData %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

@@ -111,7 +111,7 @@ func ListStateRecords(ctx context.Context, pageSize int32, pageToken string, fil
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to List state records %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

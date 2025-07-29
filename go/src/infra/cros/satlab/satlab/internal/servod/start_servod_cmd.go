@@ -184,7 +184,7 @@ func (c *startServodRun) runOrchestratedCommand(ctx context.Context, d DockerCli
 	_, err = startServodContainer(ctx, d, opts.containerName, dockerArgs)
 
 	if err != nil {
-		return errors.Reason(fmt.Sprintf("Error launching docker container: %s", err)).Err()
+		return errors.Reason("Error launching docker container: %s", err).Err()
 	}
 
 	return nil

@@ -110,19 +110,19 @@ type UnimplementedResourceServer struct {
 }
 
 func (UnimplementedResourceServer) Create(context.Context, *CreateResourceRequest) (*ResourceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Create not implemented")
 }
 func (UnimplementedResourceServer) Get(context.Context, *GetResourceRequest) (*ResourceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedResourceServer) Update(context.Context, *UpdateResourceRequest) (*ResourceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Update not implemented")
 }
 func (UnimplementedResourceServer) Delete(context.Context, *DeleteResourceRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
 }
 func (UnimplementedResourceServer) List(context.Context, *ListResourcesRequest) (*ListResourcesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+	return nil, status.Error(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedResourceServer) mustEmbedUnimplementedResourceServer() {}
 

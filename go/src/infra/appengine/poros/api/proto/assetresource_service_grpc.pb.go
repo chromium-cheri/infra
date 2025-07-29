@@ -110,19 +110,19 @@ type UnimplementedAssetResourceServer struct {
 }
 
 func (UnimplementedAssetResourceServer) Create(context.Context, *CreateAssetResourceRequest) (*AssetResourceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Create not implemented")
 }
 func (UnimplementedAssetResourceServer) Get(context.Context, *GetAssetResourceRequest) (*AssetResourceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Get not implemented")
 }
 func (UnimplementedAssetResourceServer) Update(context.Context, *UpdateAssetResourceRequest) (*AssetResourceModel, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Update not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Update not implemented")
 }
 func (UnimplementedAssetResourceServer) Delete(context.Context, *DeleteAssetResourceRequest) (*emptypb.Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
+	return nil, status.Error(codes.Unimplemented, "method Delete not implemented")
 }
 func (UnimplementedAssetResourceServer) List(context.Context, *ListAssetResourcesRequest) (*ListAssetResourcesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
+	return nil, status.Error(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedAssetResourceServer) mustEmbedUnimplementedAssetResourceServer() {}
 

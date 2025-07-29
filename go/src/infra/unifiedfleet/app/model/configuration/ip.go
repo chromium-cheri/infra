@@ -173,7 +173,7 @@ func QueryIPByPropertyName(ctx context.Context, propertyMap map[string]string) (
 	}
 	if err := datastore.GetAll(ctx, q, &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No ips found for the query: %#v", propertyMap)
@@ -225,7 +225,7 @@ func ListIPs(ctx context.Context, pageSize int32, pageToken string, filterMap ma
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list ips %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()
@@ -284,7 +284,7 @@ func BatchDeleteIPs(ctx context.Context, ids []string) error {
 		checkEntities = append(checkEntities, entity)
 	}
 	if err := datastore.Delete(ctx, checkEntities); err != nil {
-		return status.Errorf(codes.Internal, err.Error())
+		return status.Error(codes.Internal, err.Error())
 	}
 	return nil
 }

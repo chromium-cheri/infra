@@ -133,7 +133,7 @@ func (local *LocalAuthHandler) fetchAccessToken(req *api.AuthorizationRequest) (
 	credentialPath, _ := common.LocateFile(req.GetCredentialPaths())
 	if credentialPath == "" && !allowADC {
 		msg := "Could not find credentials and ADC not enabled"
-		return nil, fmt.Errorf(msg)
+		return nil, fmt.Errorf("%s", msg)
 	}
 	authOpts.ServiceAccountJSONPath = credentialPath
 

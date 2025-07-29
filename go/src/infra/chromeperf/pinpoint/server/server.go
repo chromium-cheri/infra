@@ -93,7 +93,7 @@ func (s *pinpointServer) getRequestingUserEmail(ctx context.Context) (string, er
 	}
 	email, ok := userInfo["email"].(string)
 	if !ok || len(email) == 0 {
-		return "", status.Errorf(codes.PermissionDenied, "missing 'email' field from token")
+		return "", status.Error(codes.PermissionDenied, "missing 'email' field from token")
 	}
 	return email, nil
 }
@@ -133,14 +133,14 @@ func (s *pinpointServer) ScheduleJob(ctx context.Context, r *proto.ScheduleJobRe
 	}
 	switch res.StatusCode {
 	case http.StatusUnauthorized:
-		return nil, status.Errorf(codes.Internal, "Internal error, service not authorized")
+		return nil, status.Error(codes.Internal, "Internal error, service not authorized")
 	case http.StatusBadRequest:
-		return nil, status.Errorf(codes.Internal, "Internal error, service sent an invalid request")
+		return nil, status.Error(codes.Internal, "Internal error, service sent an invalid request")
 	case http.StatusOK:
 		break
 	default:
 		grpclog.Errorf("Got unexpected Status from /api/new: %v", res.Status)
-		return nil, status.Errorf(codes.Internal, "Internal error")
+		return nil, status.Error(codes.Internal, "Internal error")
 	}
 
 	// The response of the legacy service has the following format:
@@ -184,19 +184,19 @@ func (s *pinpointServer) GetJob(ctx context.Context, r *proto.GetJobRequest) (*p
 	u := fmt.Sprintf("%s/api/job/%s?o=STATE", s.legacyPinpointService, legacyID)
 	if _, err := url.Parse(u); err != nil {
 		grpclog.Errorf("Invalid URL: %s", err)
-		return nil, status.Errorf(codes.Internal, "failed to form a valid legacy request")
+		return nil, status.Error(codes.Internal, "failed to form a valid legacy request")
 	}
 	grpclog.Infof("GET %s", u)
 	res, err := s.LegacyClient.Get(u)
 	if err != nil {
 		grpclog.Errorf("HTTP Request Error: %s", err)
-		return nil, status.Errorf(codes.Internal, "failed retrieving job data from legacy service")
+		return nil, status.Error(codes.Internal, "failed retrieving job data from legacy service")
 	}
 	defer res.Body.Close()
 
 	switch res.StatusCode {
 	case http.StatusNotFound:
-		return nil, status.Errorf(codes.NotFound, "job not found")
+		return nil, status.Error(codes.NotFound, "job not found")
 	case http.StatusOK:
 		break
 	default:
@@ -238,7 +238,7 @@ func (s *pinpointServer) ListJobs(ctx context.Context, r *proto.ListJobsRequest)
 	res, err := s.LegacyClient.Get(u)
 	if err != nil {
 		grpclog.Errorf("HTTP Request Error: %s", err)
-		return nil, status.Errorf(codes.Internal, "failed retrieving job data from legacy service")
+		return nil, status.Error(codes.Internal, "failed retrieving job data from legacy service")
 	}
 	defer res.Body.Close()
 
@@ -253,7 +253,7 @@ func (s *pinpointServer) ListJobs(ctx context.Context, r *proto.ListJobsRequest)
 		// Only return an error back to the user if there were no successfully
 		// parsed jobs.
 		if len(jobs) == 0 {
-			return nil, status.Errorf(codes.Internal, "failed to list results from legacy service")
+			return nil, status.Error(codes.Internal, "failed to list results from legacy service")
 		}
 	}
 	return &proto.ListJobsResponse{
@@ -283,13 +283,13 @@ func (s *pinpointServer) CancelJob(ctx context.Context, r *proto.CancelJobReques
 	u := fmt.Sprintf("%s/api/job/cancel?%s", s.legacyPinpointService, query)
 	if _, err := url.Parse(u); err != nil {
 		grpclog.Errorf("Invalid URL: %s", err)
-		return nil, status.Errorf(codes.Internal, "failed to form a valid legacy request")
+		return nil, status.Error(codes.Internal, "failed to form a valid legacy request")
 	}
 	grpclog.Infof("POST %s", u)
 	res, err := s.LegacyClient.Post(u, "", nil)
 	if err != nil {
 		grpclog.Errorf("HTTP Request Error: %s", err)
-		return nil, status.Errorf(codes.Internal, "failed retrieving job data from legacy service")
+		return nil, status.Error(codes.Internal, "failed retrieving job data from legacy service")
 	}
 	res.Body.Close()
 

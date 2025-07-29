@@ -105,7 +105,7 @@ func QueryDHCPConfigByPropertyName(ctx context.Context, propertyName, id string)
 	var entities []DHCPEntity
 	if err := datastore.GetAll(ctx, q.Eq(propertyName, id), &entities); err != nil {
 		logging.Errorf(ctx, "Failed to query from datastore: %s", err)
-		return nil, status.Errorf(codes.Internal, err.Error())
+		return nil, status.Error(codes.Internal, err.Error())
 	}
 	if len(entities) == 0 {
 		logging.Infof(ctx, "No dhcp configs found for the query: %s=%s", propertyName, id)
@@ -157,7 +157,7 @@ func ListDHCPConfigs(ctx context.Context, pageSize int32, pageToken string, filt
 	})
 	if err != nil {
 		logging.Errorf(ctx, "Failed to list dhcp configs %s", err)
-		return nil, "", status.Errorf(codes.Internal, ufsds.InternalError)
+		return nil, "", status.Error(codes.Internal, ufsds.InternalError)
 	}
 	if nextCur != nil {
 		nextPageToken = nextCur.String()

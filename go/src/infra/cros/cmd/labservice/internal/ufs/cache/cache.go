@@ -151,7 +151,7 @@ func (l *Locator) findCacheServerBySubnet(dutName string, client ufsapi.FleetCli
 func findSubnet(dutName string, subnets []Subnet) (Subnet, error) {
 	addr, err := lookupHost(dutName)
 	if err != nil {
-		return Subnet{}, status.Errorf(codes.NotFound, fmt.Sprintf("FindCacheServer: lookup IP of %q: %s", dutName, err.Error()))
+		return Subnet{}, status.Errorf(codes.NotFound, "FindCacheServer: lookup IP of %q: %s", dutName, err.Error())
 	}
 	log.Printf("FindCacheServer: the IP of %q is %q", dutName, addr)
 

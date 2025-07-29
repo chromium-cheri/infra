@@ -2560,34 +2560,34 @@ type UnimplementedIssuesServer struct {
 }
 
 func (*UnimplementedIssuesServer) GetIssue(context.Context, *GetIssueRequest) (*Issue, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetIssue not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetIssue not implemented")
 }
 func (*UnimplementedIssuesServer) BatchGetIssues(context.Context, *BatchGetIssuesRequest) (*BatchGetIssuesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method BatchGetIssues not implemented")
+	return nil, status.Error(codes.Unimplemented, "method BatchGetIssues not implemented")
 }
 func (*UnimplementedIssuesServer) SearchIssues(context.Context, *SearchIssuesRequest) (*SearchIssuesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SearchIssues not implemented")
+	return nil, status.Error(codes.Unimplemented, "method SearchIssues not implemented")
 }
 func (*UnimplementedIssuesServer) ListComments(context.Context, *ListCommentsRequest) (*ListCommentsResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListComments not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListComments not implemented")
 }
 func (*UnimplementedIssuesServer) ModifyIssues(context.Context, *ModifyIssuesRequest) (*ModifyIssuesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ModifyIssues not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ModifyIssues not implemented")
 }
 func (*UnimplementedIssuesServer) ModifyIssueApprovalValues(context.Context, *ModifyIssueApprovalValuesRequest) (*ModifyIssueApprovalValuesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ModifyIssueApprovalValues not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ModifyIssueApprovalValues not implemented")
 }
 func (*UnimplementedIssuesServer) ListApprovalValues(context.Context, *ListApprovalValuesRequest) (*ListApprovalValuesResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ListApprovalValues not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ListApprovalValues not implemented")
 }
 func (*UnimplementedIssuesServer) ModifyCommentState(context.Context, *ModifyCommentStateRequest) (*ModifyCommentStateResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method ModifyCommentState not implemented")
+	return nil, status.Error(codes.Unimplemented, "method ModifyCommentState not implemented")
 }
 func (*UnimplementedIssuesServer) MakeIssueFromTemplate(context.Context, *MakeIssueFromTemplateRequest) (*Issue, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method MakeIssueFromTemplate not implemented")
+	return nil, status.Error(codes.Unimplemented, "method MakeIssueFromTemplate not implemented")
 }
 func (*UnimplementedIssuesServer) MakeIssue(context.Context, *MakeIssueRequest) (*Issue, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method MakeIssue not implemented")
+	return nil, status.Error(codes.Unimplemented, "method MakeIssue not implemented")
 }
 
 func RegisterIssuesServer(s prpc.Registrar, srv IssuesServer) {

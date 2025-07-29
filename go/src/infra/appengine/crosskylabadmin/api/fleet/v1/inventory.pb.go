@@ -1115,16 +1115,16 @@ type UnimplementedInventoryServer struct {
 }
 
 func (*UnimplementedInventoryServer) GetRecoveryVersion(context.Context, *GetRecoveryVersionRequest) (*GetRecoveryVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetRecoveryVersion not implemented")
+	return nil, status.Error(codes.Unimplemented, "method GetRecoveryVersion not implemented")
 }
 func (*UnimplementedInventoryServer) SetSatlabStableVersion(context.Context, *SetSatlabStableVersionRequest) (*SetSatlabStableVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SetSatlabStableVersion not implemented")
+	return nil, status.Error(codes.Unimplemented, "method SetSatlabStableVersion not implemented")
 }
 func (*UnimplementedInventoryServer) DeleteSatlabStableVersion(context.Context, *DeleteSatlabStableVersionRequest) (*DeleteSatlabStableVersionResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteSatlabStableVersion not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DeleteSatlabStableVersion not implemented")
 }
 func (*UnimplementedInventoryServer) DumpStableVersionToDatastore(context.Context, *DumpStableVersionToDatastoreRequest) (*DumpStableVersionToDatastoreResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DumpStableVersionToDatastore not implemented")
+	return nil, status.Error(codes.Unimplemented, "method DumpStableVersionToDatastore not implemented")
 }
 
 func RegisterInventoryServer(s prpc.Registrar, srv InventoryServer) {

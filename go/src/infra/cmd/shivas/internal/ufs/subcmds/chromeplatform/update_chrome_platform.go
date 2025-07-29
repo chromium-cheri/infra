@@ -108,7 +108,7 @@ func (c *updateChromePlatform) innerRun(a subcommands.Application, args []string
 	}
 	chromePlatform.Name = ufsUtil.AddPrefix(ufsUtil.ChromePlatformCollection, chromePlatform.Name)
 	if !ufsUtil.ValidateTags(chromePlatform.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.UpdateChromePlatform(ctx, &ufsAPI.UpdateChromePlatformRequest{
 		ChromePlatform: &chromePlatform,

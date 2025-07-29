@@ -123,17 +123,17 @@ var FilterRegex = regexp.MustCompile(`^([a-z]*\=[a-zA-Z0-9-)(_:.\/]*)(\,[a-zA-Z0
 // Validate validates input requests of RackRegistration.
 func (r *RackRegistrationRequest) Validate() error {
 	if r.Rack == nil {
-		return status.Errorf(codes.InvalidArgument, "Rack "+NilEntity)
+		return status.Error(codes.InvalidArgument, "Rack "+NilEntity)
 	}
 	id := strings.TrimSpace(r.Rack.GetName())
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, "Rack "+EmptyName)
+		return status.Error(codes.InvalidArgument, "Rack "+EmptyName)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Rack %q: %s", id, InvalidCharacters)
 	}
 	if !util.ValidateTags(r.Rack.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.Rack.Name = id
 
@@ -143,7 +143,7 @@ func (r *RackRegistrationRequest) Validate() error {
 			for _, s := range switches {
 				id = strings.TrimSpace(s.GetName())
 				if id == "" {
-					return status.Errorf(codes.InvalidArgument, "Switch "+EmptyName)
+					return status.Error(codes.InvalidArgument, "Switch "+EmptyName)
 				}
 				if !IDRegex.MatchString(id) {
 					return status.Errorf(codes.InvalidArgument, "Switch %q: %s", id, InvalidCharacters)
@@ -156,7 +156,7 @@ func (r *RackRegistrationRequest) Validate() error {
 			for _, kvm := range kvms {
 				id = strings.TrimSpace(kvm.GetName())
 				if id == "" {
-					return status.Errorf(codes.InvalidArgument, "KVM "+EmptyName)
+					return status.Error(codes.InvalidArgument, "KVM "+EmptyName)
 				}
 				if !IDRegex.MatchString(id) {
 					return status.Errorf(codes.InvalidArgument, "KVM %q: %s", id, InvalidCharacters)
@@ -169,7 +169,7 @@ func (r *RackRegistrationRequest) Validate() error {
 			for _, rpm := range rpms {
 				id = strings.TrimSpace(rpm.GetName())
 				if id == "" {
-					return status.Errorf(codes.InvalidArgument, "RPM "+EmptyName)
+					return status.Error(codes.InvalidArgument, "RPM "+EmptyName)
 				}
 				if !IDRegex.MatchString(id) {
 					return status.Errorf(codes.InvalidArgument, "RPM %q: %s", id, InvalidCharacters)
@@ -183,17 +183,17 @@ func (r *RackRegistrationRequest) Validate() error {
 // Validate validates input requests of CreateChromePlatform.
 func (r *CreateChromePlatformRequest) Validate() error {
 	if r.ChromePlatform == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.ChromePlatformId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Chrome Platform %q: %s", id, InvalidCharacters)
 	}
 	if !util.ValidateTags(r.ChromePlatform.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.ChromePlatformId = id
 	return nil
@@ -202,10 +202,10 @@ func (r *CreateChromePlatformRequest) Validate() error {
 // Validate validates input requests of UpdateChromePlatform.
 func (r *UpdateChromePlatformRequest) Validate() error {
 	if r.ChromePlatform == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.ChromePlatform.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(chromePlatformRegex, ChromePlatformNameFormat, r.ChromePlatform.GetName())
 }
@@ -213,7 +213,7 @@ func (r *UpdateChromePlatformRequest) Validate() error {
 // Validate validates input requests of GetDHCPConfig.
 func (r *GetDHCPConfigRequest) Validate() error {
 	if r.GetHostname() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	return nil
 }
@@ -245,11 +245,11 @@ func (r *DeleteChromePlatformRequest) Validate() error {
 // Validate validates input requests of CreateMachineLSEPrototype.
 func (r *CreateMachineLSEPrototypeRequest) Validate() error {
 	if r.MachineLSEPrototype == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.MachineLSEPrototypeId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Host Prototype %q: %s", id, InvalidCharacters)
@@ -261,7 +261,7 @@ func (r *CreateMachineLSEPrototypeRequest) Validate() error {
 // Validate validates input requests of UpdateMachineLSEPrototype.
 func (r *UpdateMachineLSEPrototypeRequest) Validate() error {
 	if r.MachineLSEPrototype == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return validateResourceName(machineLSEPrototypeRegex, MachineLSEPrototypeNameFormat, r.MachineLSEPrototype.GetName())
 }
@@ -279,11 +279,11 @@ func (r *DeleteMachineLSEPrototypeRequest) Validate() error {
 // Validate validates input requests of CreateRackLSEPrototype.
 func (r *CreateRackLSEPrototypeRequest) Validate() error {
 	if r.RackLSEPrototype == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.RackLSEPrototypeId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Rack prototype %q: %s", id, InvalidCharacters)
@@ -295,7 +295,7 @@ func (r *CreateRackLSEPrototypeRequest) Validate() error {
 // Validate validates input requests of UpdateRackLSEPrototype.
 func (r *UpdateRackLSEPrototypeRequest) Validate() error {
 	if r.RackLSEPrototype == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return validateResourceName(rackLSEPrototypeRegex, RackLSEPrototypeNameFormat, r.RackLSEPrototype.GetName())
 }
@@ -313,17 +313,17 @@ func (r *DeleteRackLSEPrototypeRequest) Validate() error {
 // Validate validates input requests of MachineRegistrationRequest.
 func (r *MachineRegistrationRequest) Validate() error {
 	if r.Machine == nil {
-		return status.Errorf(codes.InvalidArgument, "Machine "+NilEntity)
+		return status.Error(codes.InvalidArgument, "Machine "+NilEntity)
 	}
 	id := strings.TrimSpace(r.Machine.GetName())
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, "Machine "+EmptyName)
+		return status.Error(codes.InvalidArgument, "Machine "+EmptyName)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Machine %q: %s", id, InvalidCharacters)
 	}
 	if !util.ValidateTags(r.Machine.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.Machine.Name = id
 	r.Machine.SerialNumber = strings.TrimSpace(r.Machine.SerialNumber)
@@ -334,7 +334,7 @@ func (r *MachineRegistrationRequest) Validate() error {
 			for _, nic := range nics {
 				id = strings.TrimSpace(nic.GetName())
 				if id == "" {
-					return status.Errorf(codes.InvalidArgument, "Nic "+EmptyName)
+					return status.Error(codes.InvalidArgument, "Nic "+EmptyName)
 				}
 				if !IDRegex.MatchString(id) {
 					return status.Errorf(codes.InvalidArgument, "Nic %q: %s", id, InvalidCharacters)
@@ -350,7 +350,7 @@ func (r *MachineRegistrationRequest) Validate() error {
 			if drac != nil {
 				id = strings.TrimSpace(drac.GetName())
 				if id == "" {
-					return status.Errorf(codes.InvalidArgument, "Drac "+EmptyName)
+					return status.Error(codes.InvalidArgument, "Drac "+EmptyName)
 				}
 				if !IDRegex.MatchString(id) {
 					return status.Errorf(codes.InvalidArgument, "Drac %q: %s", id, InvalidCharacters)
@@ -368,10 +368,10 @@ func (r *MachineRegistrationRequest) Validate() error {
 // Validate validates input requests of UpdateMachine.
 func (r *UpdateMachineRequest) Validate() error {
 	if r.Machine == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.Machine.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.Machine.Name = strings.TrimSpace(r.Machine.GetName())
 	r.Machine.SerialNumber = strings.TrimSpace(r.Machine.SerialNumber)
@@ -399,10 +399,10 @@ func (r *RenameMachineRequest) Validate() error {
 // Validate validates input requests of UpdateRack.
 func (r *UpdateRackRequest) Validate() error {
 	if r.Rack == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.Rack.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(rackRegex, RackNameFormat, r.Rack.GetName())
 }
@@ -420,10 +420,10 @@ func (r *DeleteRackRequest) Validate() error {
 // Validate validates input requests of RenameRack.
 func (r *RenameRackRequest) Validate() error {
 	if r.Name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if r.NewName == "" {
-		return status.Errorf(codes.InvalidArgument, "Missing new rack name to rename")
+		return status.Error(codes.InvalidArgument, "Missing new rack name to rename")
 	}
 	if strings.ToLower(r.NewName) != r.NewName {
 		return status.Errorf(codes.InvalidArgument, "Invalid name %s: new rack name should be in all lowercase.", r.NewName)
@@ -434,34 +434,34 @@ func (r *RenameRackRequest) Validate() error {
 // Validate validates input requests of CreateMachineLSE.
 func (r *CreateMachineLSERequest) Validate() error {
 	if r.MachineLSE == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.MachineLSEId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !HostnameRegex.MatchString(id) {
-		return status.Errorf(codes.InvalidArgument, InvalidHostname)
+		return status.Error(codes.InvalidArgument, InvalidHostname)
 	}
 	if r.MachineLSE.GetHostname() == "" {
-		return status.Errorf(codes.InvalidArgument, "Hostname cannot be empty for a host. It must be same as name of the host")
+		return status.Error(codes.InvalidArgument, "Hostname cannot be empty for a host. It must be same as name of the host")
 	}
 	if !HostnameRegex.MatchString(r.MachineLSE.GetHostname()) {
-		return status.Errorf(codes.InvalidArgument, InvalidHostname)
+		return status.Error(codes.InvalidArgument, InvalidHostname)
 	}
 	if r.MachineLSE.GetMachines() == nil || len(r.MachineLSE.GetMachines()) == 0 {
-		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
+		return status.Error(codes.InvalidArgument, EmptyMachineName)
 	}
 	if err := validateNetworkOption(r.GetNetworkOption()); err != nil {
 		return err
 	}
 	for _, machineName := range r.MachineLSE.GetMachines() {
 		if machineName == "" {
-			return status.Errorf(codes.InvalidArgument, EmptyMachineName)
+			return status.Error(codes.InvalidArgument, EmptyMachineName)
 		}
 	}
 	if !util.ValidateTags(r.MachineLSE.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.MachineLSEId = id
 	return nil
@@ -470,10 +470,10 @@ func (r *CreateMachineLSERequest) Validate() error {
 // Validate validates input requests of UpdateMachineLSE.
 func (r *UpdateMachineLSERequest) Validate() error {
 	if r.MachineLSE == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.MachineLSE.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	for k, v := range r.GetNetworkOptions() {
 		if err := validateNetworkOption(v); err != nil {
@@ -491,7 +491,7 @@ func (r *GetMachineLSERequest) Validate() error {
 // Validate validates input requests of GetMachineLSEBySerial.
 func (r *GetMachineLSEBySerialRequest) Validate() error {
 	if r.Serial == "" {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return nil
 }
@@ -500,7 +500,7 @@ func (r *GetMachineLSEBySerialRequest) Validate() error {
 func (r *GetHostDataRequest) Validate() error {
 	r.Serial = strings.TrimSpace(r.Serial)
 	if r.Serial == "" {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return nil
 }
@@ -513,14 +513,14 @@ func (r *DeleteMachineLSERequest) Validate() error {
 // Validate validates input requests of CreateVM.
 func (r *CreateVMRequest) Validate() error {
 	if r.GetVm() == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !HostnameRegex.MatchString(r.GetVm().GetName()) {
 		return status.Errorf(codes.InvalidArgument, "VM name is invalid: %s", InvalidHostname)
 	}
 	id := strings.TrimSpace(r.GetVm().GetMachineLseId())
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyHostName)
+		return status.Error(codes.InvalidArgument, EmptyHostName)
 	}
 	if !HostnameRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Host name is invalid: %s", InvalidHostname)
@@ -528,7 +528,7 @@ func (r *CreateVMRequest) Validate() error {
 	if r.Vm.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.Vm.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.Vm.MacAddress = newMac
 	}
@@ -536,7 +536,7 @@ func (r *CreateVMRequest) Validate() error {
 		return err
 	}
 	if !util.ValidateTags(r.Vm.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.GetVm().MachineLseId = id
 	r.GetVm().Name = strings.TrimSpace(r.GetVm().Name)
@@ -548,7 +548,7 @@ func validateNetworkOption(opt *NetworkOption) error {
 		return nil
 	}
 	if !opt.GetDelete() && opt.GetVlan() == "" && opt.GetIp() == "" {
-		return status.Errorf(codes.InvalidArgument, "Network option doesn't set delete or vlan or ip.")
+		return status.Error(codes.InvalidArgument, "Network option doesn't set delete or vlan or ip.")
 	}
 	return nil
 }
@@ -556,12 +556,12 @@ func validateNetworkOption(opt *NetworkOption) error {
 // Validate validates input requests of UpdateVM.
 func (r *UpdateVMRequest) Validate() error {
 	if r.GetVm() == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if r.Vm.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.Vm.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.Vm.MacAddress = newMac
 	}
@@ -569,7 +569,7 @@ func (r *UpdateVMRequest) Validate() error {
 		return err
 	}
 	if !util.ValidateTags(r.Vm.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(vmRegex, VMNameFormat, r.Vm.GetName())
 }
@@ -587,11 +587,11 @@ func (r *GetVMRequest) Validate() error {
 // Validate validates input requests of CreateRackLSE.
 func (r *CreateRackLSERequest) Validate() error {
 	if r.RackLSE == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.RackLSEId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Rack host %q: %s", id, InvalidCharacters)
@@ -603,7 +603,7 @@ func (r *CreateRackLSERequest) Validate() error {
 // Validate validates input requests of UpdateRackLSE.
 func (r *UpdateRackLSERequest) Validate() error {
 	if r.RackLSE == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return validateResourceName(rackLSERegex, RackLSENameFormat, r.RackLSE.GetName())
 }
@@ -621,11 +621,11 @@ func (r *DeleteRackLSERequest) Validate() error {
 // Validate validates input requests of CreateNic.
 func (r *CreateNicRequest) Validate() error {
 	if r.Nic == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.NicId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Nic %q: %s", id, InvalidCharacters)
@@ -634,7 +634,7 @@ func (r *CreateNicRequest) Validate() error {
 		return err
 	}
 	if r.GetNic().GetMachine() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
+		return status.Error(codes.InvalidArgument, EmptyMachineName)
 	}
 	r.NicId = id
 	return nil
@@ -642,14 +642,14 @@ func (r *CreateNicRequest) Validate() error {
 
 func validateNic(nic *ufspb.Nic) error {
 	if nic.GetMacAddress() == "" {
-		return status.Errorf(codes.InvalidArgument, "nic macAddress cannot be empty")
+		return status.Error(codes.InvalidArgument, "nic macAddress cannot be empty")
 	}
 	if !util.ValidateTags(nic.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	newMac, err := util.ParseMac(nic.GetMacAddress())
 	if err != nil {
-		return status.Errorf(codes.InvalidArgument, err.Error())
+		return status.Error(codes.InvalidArgument, err.Error())
 	}
 	nic.MacAddress = newMac
 	return nil
@@ -674,14 +674,14 @@ func (r *RenameSwitchRequest) Validate() error {
 // Validate validates input requests of UpdateState.
 func (r *UpdateStateRequest) Validate() error {
 	if r.State == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	for _, rg := range resourceRegexs {
 		if err := validateResourceName(rg, "invalid resource name format", r.State.GetResourceName()); err == nil {
 			return nil
 		}
 	}
-	return status.Errorf(codes.InvalidArgument, ResourceFormat)
+	return status.Error(codes.InvalidArgument, ResourceFormat)
 }
 
 // Validate validates input requests of GetState.
@@ -691,20 +691,20 @@ func (r *GetStateRequest) Validate() error {
 			return nil
 		}
 	}
-	return status.Errorf(codes.InvalidArgument, ResourceFormat)
+	return status.Error(codes.InvalidArgument, ResourceFormat)
 }
 
 // Validate validates input requests of UpdateDutState
 func (r *UpdateDutStateRequest) Validate() error {
 	if r.DutState == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if r.GetDutState().GetId() == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	dutID := strings.TrimSpace(r.GetDutState().GetId().GetValue())
 	if dutID == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(dutID) {
 		return status.Errorf(codes.InvalidArgument, "DUT ID %q: %s", dutID, InvalidCharacters)
@@ -717,18 +717,18 @@ func (r *UpdateDutStateRequest) Validate() error {
 
 	if r.GetDutMeta() != nil {
 		if r.GetDutMeta().GetChromeosDeviceId() != dutID {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Mismatched dut ID in DUT meta with dut state: %q", dutID))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("Mismatched dut ID in DUT meta with dut state: %q", dutID))
 		}
 		if r.GetDutMeta().GetHostname() != dutHostname {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Mismatched dut hostname in DUT meta (%q) with dut state %q", r.GetDutMeta().GetHostname(), dutHostname))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("Mismatched dut hostname in DUT meta (%q) with dut state %q", r.GetDutMeta().GetHostname(), dutHostname))
 		}
 	}
 	if r.GetLabMeta() != nil {
 		if r.GetLabMeta().GetChromeosDeviceId() != dutID {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Mismatched dut ID in lab meta with dut state: %q", dutID))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("Mismatched dut ID in lab meta with dut state: %q", dutID))
 		}
 		if r.GetLabMeta().GetHostname() != dutHostname {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("Mismatched dut hostname in lab meta (%q) with dut state %q", r.GetLabMeta().GetHostname(), dutHostname))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("Mismatched dut hostname in lab meta (%q) with dut state %q", r.GetLabMeta().GetHostname(), dutHostname))
 		}
 	}
 
@@ -764,7 +764,7 @@ func (r *UpdateDeviceRecoveryDataRequest) validateDutId() error {
 	}
 	if r.GetResourceType() == UpdateDeviceRecoveryDataRequest_RESOURCE_TYPE_CHROMEOS_DEVICE {
 		if r.GetChromeos().GetDutState() == nil {
-			return status.Errorf(codes.InvalidArgument, NilEntity)
+			return status.Error(codes.InvalidArgument, NilEntity)
 		}
 		// Request device id should match the dut state id
 		if dutStateId := strings.TrimSpace(r.GetChromeos().GetDutState().GetId().GetValue()); dutStateId != dutId {
@@ -781,7 +781,7 @@ func (r *UpdateDeviceRecoveryDataRequest) validateHostname() error {
 	}
 	if r.GetResourceType() == UpdateDeviceRecoveryDataRequest_RESOURCE_TYPE_CHROMEOS_DEVICE {
 		if r.GetChromeos().GetDutState() == nil {
-			return status.Errorf(codes.InvalidArgument, NilEntity)
+			return status.Error(codes.InvalidArgument, NilEntity)
 		}
 		// Request hostname has to match the dut state hostname
 		dutStateHostname := strings.TrimSpace(r.GetChromeos().GetDutState().GetHostname())
@@ -835,10 +835,10 @@ func (r *UpdateDeviceRecoveryDataRequest) validateBluetoothPeerHostnames() error
 // Validate validates input requests of GetDutStateRequest.
 func (r *GetDutStateRequest) Validate() error {
 	if r == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyRequest)
+		return status.Error(codes.InvalidArgument, EmptyRequest)
 	}
 	if r.ChromeosDeviceId == "" && r.Hostname == "" {
-		return status.Errorf(codes.InvalidArgument, "Both Id and hostname are empty")
+		return status.Error(codes.InvalidArgument, "Both Id and hostname are empty")
 	}
 	return nil
 }
@@ -853,7 +853,7 @@ func (r *UpdateTestDataRequest) Validate() error {
 	}
 	if chromeos := r.GetChromeosData(); chromeos != nil {
 		if chromeos.GetDutState() == nil {
-			return status.Errorf(codes.InvalidArgument, NilEntity)
+			return status.Error(codes.InvalidArgument, NilEntity)
 		}
 		// Always use ID and hostname from request for DutStates.
 		if chromeos.GetDutState().GetId() == nil {
@@ -870,7 +870,7 @@ func (r *UpdateTestDataRequest) Validate() error {
 
 func (r *UpdateTestDataRequest) validateDutId() error {
 	if r.GetDeviceId() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(r.GetDeviceId()) {
 		return status.Errorf(codes.InvalidArgument, "DUT ID %q: %s", r.GetDeviceId(), InvalidCharacters)
@@ -880,7 +880,7 @@ func (r *UpdateTestDataRequest) validateDutId() error {
 
 func (r *UpdateTestDataRequest) validateHostname() error {
 	if r.GetHostname() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyHostName)
+		return status.Error(codes.InvalidArgument, EmptyHostName)
 	}
 	return nil
 }
@@ -888,17 +888,17 @@ func (r *UpdateTestDataRequest) validateHostname() error {
 // Validate validates input requests of UpdateNic.
 func (r *UpdateNicRequest) Validate() error {
 	if r.Nic == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if r.Nic.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.Nic.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.Nic.MacAddress = newMac
 	}
 	if !util.ValidateTags(r.Nic.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(nicRegex, NicNameFormat, r.Nic.GetName())
 }
@@ -916,27 +916,27 @@ func (r *DeleteNicRequest) Validate() error {
 // Validate validates input requests of CreateKVM.
 func (r *CreateKVMRequest) Validate() error {
 	if r.KVM == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.KVMId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "KVM %q: %s", id, InvalidCharacters)
 	}
 	if r.GetKVM().GetRack() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyRackName)
+		return status.Error(codes.InvalidArgument, EmptyRackName)
 	}
 	if r.KVM.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.KVM.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.KVM.MacAddress = newMac
 	}
 	if !util.ValidateTags(r.KVM.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.KVMId = id
 	return nil
@@ -945,17 +945,17 @@ func (r *CreateKVMRequest) Validate() error {
 // Validate validates input requests of UpdateKVM.
 func (r *UpdateKVMRequest) Validate() error {
 	if r.KVM == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if r.KVM.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.KVM.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.KVM.MacAddress = newMac
 	}
 	if !util.ValidateTags(r.KVM.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(kvmRegex, KVMNameFormat, r.KVM.GetName())
 }
@@ -973,27 +973,27 @@ func (r *DeleteKVMRequest) Validate() error {
 // Validate validates input requests of CreateRPM.
 func (r *CreateRPMRequest) Validate() error {
 	if r.RPM == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.RPMId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "RPM %q: %s", id, InvalidCharacters)
 	}
 	if r.GetRPM().GetRack() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyRackName)
+		return status.Error(codes.InvalidArgument, EmptyRackName)
 	}
 	if r.RPM.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.RPM.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.RPM.MacAddress = newMac
 	}
 	if !util.ValidateTags(r.RPM.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.RPMId = id
 	return nil
@@ -1002,17 +1002,17 @@ func (r *CreateRPMRequest) Validate() error {
 // Validate validates input requests of UpdateRPM.
 func (r *UpdateRPMRequest) Validate() error {
 	if r.RPM == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if r.RPM.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.RPM.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.RPM.MacAddress = newMac
 	}
 	if !util.ValidateTags(r.RPM.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(rpmRegex, RPMNameFormat, r.RPM.GetName())
 }
@@ -1030,11 +1030,11 @@ func (r *DeleteRPMRequest) Validate() error {
 // Validate validates input requests of CreateDrac.
 func (r *CreateDracRequest) Validate() error {
 	if r.Drac == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.DracId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Drac %q: %s", id, InvalidCharacters)
@@ -1043,7 +1043,7 @@ func (r *CreateDracRequest) Validate() error {
 		return err
 	}
 	if r.GetDrac().GetMachine() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyMachineName)
+		return status.Error(codes.InvalidArgument, EmptyMachineName)
 	}
 	r.DracId = id
 	return nil
@@ -1051,14 +1051,14 @@ func (r *CreateDracRequest) Validate() error {
 
 func validateDrac(drac *ufspb.Drac) error {
 	if drac.GetMacAddress() == "" {
-		return status.Errorf(codes.InvalidArgument, "drac macAddress cannot be empty")
+		return status.Error(codes.InvalidArgument, "drac macAddress cannot be empty")
 	}
 	if !util.ValidateTags(drac.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	newMac, err := util.ParseMac(drac.GetMacAddress())
 	if err != nil {
-		return status.Errorf(codes.InvalidArgument, err.Error())
+		return status.Error(codes.InvalidArgument, err.Error())
 	}
 	drac.MacAddress = newMac
 	return nil
@@ -1067,17 +1067,17 @@ func validateDrac(drac *ufspb.Drac) error {
 // Validate validates input requests of UpdateDrac.
 func (r *UpdateDracRequest) Validate() error {
 	if r.Drac == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if r.Drac.GetMacAddress() != "" {
 		newMac, err := util.ParseMac(r.Drac.GetMacAddress())
 		if err != nil {
-			return status.Errorf(codes.InvalidArgument, err.Error())
+			return status.Error(codes.InvalidArgument, err.Error())
 		}
 		r.Drac.MacAddress = newMac
 	}
 	if !util.ValidateTags(r.Drac.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(dracRegex, DracNameFormat, r.Drac.GetName())
 }
@@ -1095,20 +1095,20 @@ func (r *DeleteDracRequest) Validate() error {
 // Validate validates input requests of CreateSwitch.
 func (r *CreateSwitchRequest) Validate() error {
 	if r.Switch == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.SwitchId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Switch %q: %s", id, InvalidCharacters)
 	}
 	if r.GetSwitch().GetRack() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyRackName)
+		return status.Error(codes.InvalidArgument, EmptyRackName)
 	}
 	if !util.ValidateTags(r.Switch.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.SwitchId = id
 	return nil
@@ -1117,10 +1117,10 @@ func (r *CreateSwitchRequest) Validate() error {
 // Validate validates input requests of UpdateSwitch.
 func (r *UpdateSwitchRequest) Validate() error {
 	if r.Switch == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.Switch.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(switchRegex, SwitchNameFormat, r.Switch.GetName())
 }
@@ -1138,20 +1138,20 @@ func (r *DeleteSwitchRequest) Validate() error {
 // Validate validates input requests of CreateVlan.
 func (r *CreateVlanRequest) Validate() error {
 	if r.Vlan == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.VlanId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Vlan %q: %s", id, InvalidCharacters)
 	}
 	if r.Vlan.GetVlanAddress() == "" {
-		return status.Errorf(codes.InvalidArgument, "Empty cidr block for vlan")
+		return status.Error(codes.InvalidArgument, "Empty cidr block for vlan")
 	}
 	if !util.ValidateTags(r.Vlan.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	r.VlanId = id
 	return nil
@@ -1160,10 +1160,10 @@ func (r *CreateVlanRequest) Validate() error {
 // Validate validates input requests of UpdateVlan.
 func (r *UpdateVlanRequest) Validate() error {
 	if r.Vlan == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.Vlan.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(vlanRegex, VlanNameFormat, r.Vlan.GetName())
 }
@@ -1181,11 +1181,11 @@ func (r *DeleteVlanRequest) Validate() error {
 // Validate validates input requests of CreateAsset
 func (r *CreateAssetRequest) Validate() error {
 	if r.GetAsset() == nil {
-		return status.Errorf(codes.InvalidArgument, "Empty asset")
+		return status.Error(codes.InvalidArgument, "Empty asset")
 	}
 	name := strings.TrimSpace(r.GetAsset().GetName())
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, "Asset name missing")
+		return status.Error(codes.InvalidArgument, "Asset name missing")
 	}
 	if !assetRegex.MatchString(name) {
 		return status.Errorf(codes.InvalidArgument, "Invalid asset name %s", name)
@@ -1194,13 +1194,13 @@ func (r *CreateAssetRequest) Validate() error {
 		return status.Errorf(codes.InvalidArgument, "Asset %q: %s", util.RemovePrefix(name), InvalidCharacters)
 	}
 	if r.GetAsset().GetLocation() == nil {
-		return status.Errorf(codes.InvalidArgument, "Asset location missing")
+		return status.Error(codes.InvalidArgument, "Asset location missing")
 	}
 	if r.GetAsset().GetLocation().GetZone() == ufspb.Zone_ZONE_UNSPECIFIED {
-		return status.Errorf(codes.InvalidArgument, "Lab unspecified")
+		return status.Error(codes.InvalidArgument, "Lab unspecified")
 	}
 	if r.GetAsset().GetLocation().GetRack() == "" {
-		return status.Errorf(codes.InvalidArgument, "Rack missing")
+		return status.Error(codes.InvalidArgument, "Rack missing")
 	}
 	r.GetAsset().Name = name
 	return nil
@@ -1209,7 +1209,7 @@ func (r *CreateAssetRequest) Validate() error {
 // Validate validates input requests of UpdateAsset.
 func (r *UpdateAssetRequest) Validate() error {
 	if r.Asset == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return validateResourceName(assetRegex, AssetNameFormat, r.Asset.GetName())
 }
@@ -1227,10 +1227,10 @@ func (r *DeleteAssetRequest) Validate() error {
 // Validate validates input requests of GetChromeOSDeviceDataRequest.
 func (r *GetChromeOSDeviceDataRequest) Validate() error {
 	if r == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyRequest)
+		return status.Error(codes.InvalidArgument, EmptyRequest)
 	}
 	if r.ChromeosDeviceId == "" && r.Hostname == "" {
-		return status.Errorf(codes.InvalidArgument, "Both Id and hostname are empty")
+		return status.Error(codes.InvalidArgument, "Both Id and hostname are empty")
 	}
 	return nil
 }
@@ -1243,10 +1243,10 @@ func (r *GetMachineLSEDeploymentRequest) Validate() error {
 // Validate validates input requests of UpdateMachineLSEDeploymentRequest.
 func (r *UpdateMachineLSEDeploymentRequest) Validate() error {
 	if r == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyRequest)
+		return status.Error(codes.InvalidArgument, EmptyRequest)
 	}
 	if r.GetMachineLseDeployment().GetSerialNumber() == "" {
-		return status.Errorf(codes.InvalidArgument, "cannot update a deployment record with empty serial number")
+		return status.Error(codes.InvalidArgument, "cannot update a deployment record with empty serial number")
 	}
 	r.MachineLseDeployment.Hostname = strings.TrimSpace(r.MachineLseDeployment.Hostname)
 	r.MachineLseDeployment.SerialNumber = strings.TrimSpace(r.MachineLseDeployment.SerialNumber)
@@ -1256,29 +1256,29 @@ func (r *UpdateMachineLSEDeploymentRequest) Validate() error {
 // Validate validates input requests of CreateCachingService.
 func (r *CreateCachingServiceRequest) Validate() error {
 	if r.CachingService == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.CachingServiceId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !HostnameRegex.MatchString(id) {
-		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("name: %s", InvalidHostname))
+		return status.Error(codes.InvalidArgument, fmt.Sprintf("name: %s", InvalidHostname))
 	}
 	if len(r.GetCachingService().GetServingSubnets()) != 0 && len(r.GetCachingService().GetZones()) != 0 {
 		return status.Error(codes.InvalidArgument, "Cannot specify both subnets and zones.")
 	}
 	switch n := r.GetCachingService().GetPrimaryNode(); {
 	case n == "":
-		return status.Errorf(codes.InvalidArgument, "Empty primary node name.")
+		return status.Error(codes.InvalidArgument, "Empty primary node name.")
 	case !HostnameRegex.MatchString(n):
-		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("primaryNode: %s", InvalidHostname))
+		return status.Error(codes.InvalidArgument, fmt.Sprintf("primaryNode: %s", InvalidHostname))
 	}
 	switch n := r.GetCachingService().GetSecondaryNode(); {
 	case n == "":
-		return status.Errorf(codes.InvalidArgument, "Empty secondary node name.")
+		return status.Error(codes.InvalidArgument, "Empty secondary node name.")
 	case !HostnameRegex.MatchString(n):
-		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("secondaryNode: %s", InvalidHostname))
+		return status.Error(codes.InvalidArgument, fmt.Sprintf("secondaryNode: %s", InvalidHostname))
 	}
 	r.CachingServiceId = id
 	return nil
@@ -1287,21 +1287,21 @@ func (r *CreateCachingServiceRequest) Validate() error {
 // Validate validates input requests of UpdateCachingService.
 func (r *UpdateCachingServiceRequest) Validate() error {
 	if r.CachingService == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	name := strings.TrimSpace(r.GetCachingService().GetName())
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if !cachingServiceRegex.MatchString(name) {
-		return status.Errorf(codes.InvalidArgument, CachingServiceNameFormat)
+		return status.Error(codes.InvalidArgument, CachingServiceNameFormat)
 	}
 
 	if n := r.GetCachingService().GetPrimaryNode(); n != "" && !HostnameRegex.MatchString(n) {
-		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("primaryNode: %s", InvalidHostname))
+		return status.Error(codes.InvalidArgument, fmt.Sprintf("primaryNode: %s", InvalidHostname))
 	}
 	if n := r.GetCachingService().GetSecondaryNode(); n != "" && !HostnameRegex.MatchString(n) {
-		return status.Errorf(codes.InvalidArgument, fmt.Sprintf("secondaryNode: %s", InvalidHostname))
+		return status.Error(codes.InvalidArgument, fmt.Sprintf("secondaryNode: %s", InvalidHostname))
 	}
 	return nil
 }
@@ -1310,10 +1310,10 @@ func (r *UpdateCachingServiceRequest) Validate() error {
 func (r *GetCachingServiceRequest) Validate() error {
 	name := strings.TrimSpace(r.Name)
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if !cachingServiceRegex.MatchString(name) {
-		return status.Errorf(codes.InvalidArgument, CachingServiceNameFormat)
+		return status.Error(codes.InvalidArgument, CachingServiceNameFormat)
 	}
 	return nil
 }
@@ -1322,10 +1322,10 @@ func (r *GetCachingServiceRequest) Validate() error {
 func (r *DeleteCachingServiceRequest) Validate() error {
 	name := strings.TrimSpace(r.Name)
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if !cachingServiceRegex.MatchString(name) {
-		return status.Errorf(codes.InvalidArgument, CachingServiceNameFormat)
+		return status.Error(codes.InvalidArgument, CachingServiceNameFormat)
 	}
 	return nil
 }
@@ -1333,17 +1333,17 @@ func (r *DeleteCachingServiceRequest) Validate() error {
 // Validate validates input requests of CreateSchedulingUnit.
 func (r *CreateSchedulingUnitRequest) Validate() error {
 	if r.SchedulingUnit == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	id := strings.TrimSpace(r.SchedulingUnitId)
 	if id == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if !IDRegex.MatchString(id) {
 		return status.Errorf(codes.InvalidArgument, "Scheduling Unit %q: %s", id, InvalidCharacters)
 	}
 	if !util.ValidateTags(r.SchedulingUnit.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	for _, machineLSE := range r.GetSchedulingUnit().GetMachineLSEs() {
 		if machineLSE == "" {
@@ -1357,10 +1357,10 @@ func (r *CreateSchedulingUnitRequest) Validate() error {
 // Validate validates input requests of UpdateSchedulingUnit.
 func (r *UpdateSchedulingUnitRequest) Validate() error {
 	if r.SchedulingUnit == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	if !util.ValidateTags(r.SchedulingUnit.GetTags()) {
-		return status.Errorf(codes.InvalidArgument, InvalidTags)
+		return status.Error(codes.InvalidArgument, InvalidTags)
 	}
 	return validateResourceName(schedulingUnitRegex, SchedulingUnitNameFormat, r.SchedulingUnit.GetName())
 }
@@ -1373,10 +1373,10 @@ func (r *GetSchedulingUnitRequest) Validate() error {
 // Validate the MachineLSE rename request.
 func (r *RenameMachineLSERequest) Validate() error {
 	if r.Name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if r.NewName == "" {
-		return status.Errorf(codes.InvalidArgument, "Missing new name to rename")
+		return status.Error(codes.InvalidArgument, "Missing new name to rename")
 	}
 	return nil
 }
@@ -1384,10 +1384,10 @@ func (r *RenameMachineLSERequest) Validate() error {
 // Validate the Asset rename request.
 func (r *RenameAssetRequest) Validate() error {
 	if r.Name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if r.NewName == "" {
-		return status.Errorf(codes.InvalidArgument, "Missing new name to rename")
+		return status.Error(codes.InvalidArgument, "Missing new name to rename")
 	}
 	return nil
 }
@@ -1400,7 +1400,7 @@ func (r *DeleteSchedulingUnitRequest) Validate() error {
 func validateResourceName(resourceRegex *regexp.Regexp, resourceNameFormat, name string) error {
 	name = strings.TrimSpace(name)
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if !resourceRegex.MatchString(name) {
 		return status.Errorf(codes.InvalidArgument, "Resource name %q: %s", name, resourceNameFormat)
@@ -1414,10 +1414,10 @@ func validateResourceName(resourceRegex *regexp.Regexp, resourceNameFormat, name
 func validateResourceNameAllowAllCharacters(resourceRegex *regexp.Regexp, resourceNameFormat, name string) error {
 	name = strings.TrimSpace(name)
 	if name == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	if !resourceRegex.MatchString(name) {
-		return status.Errorf(codes.InvalidArgument, resourceNameFormat)
+		return status.Error(codes.InvalidArgument, resourceNameFormat)
 	}
 	return nil
 }
@@ -1429,10 +1429,10 @@ func (r *UpdateConfigBundleRequest) Validate() error {
 		return err
 	}
 	if cb.GetDesignList()[0].GetProgramId().GetValue() == "" {
-		return status.Errorf(codes.InvalidArgument, "cannot update a ConfigBundle with empty program id")
+		return status.Error(codes.InvalidArgument, "cannot update a ConfigBundle with empty program id")
 	}
 	if cb.GetDesignList()[0].GetId().GetValue() == "" {
-		return status.Errorf(codes.InvalidArgument, "cannot update a ConfigBundle with empty design id")
+		return status.Error(codes.InvalidArgument, "cannot update a ConfigBundle with empty design id")
 	}
 	return nil
 }
@@ -1440,14 +1440,14 @@ func (r *UpdateConfigBundleRequest) Validate() error {
 // Validate validates input requests of GetOwnershipData.
 func (r *GetOwnershipDataRequest) Validate() error {
 	if r.GetHostname() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyName)
+		return status.Error(codes.InvalidArgument, EmptyName)
 	}
 	return nil
 }
 
 func validatePageSize(pageSize int32) error {
 	if pageSize < 0 {
-		return status.Errorf(codes.InvalidArgument, InvalidPageSize)
+		return status.Error(codes.InvalidArgument, InvalidPageSize)
 	}
 	return nil
 }
@@ -1470,7 +1470,7 @@ func ValidateResourceKey(resources any, k string) error {
 	vs := ParseResources(resources, k)
 	for _, v := range vs {
 		if !IDRegex.MatchString(v) {
-			return status.Errorf(codes.InvalidArgument, fmt.Sprintf("%s ('%s')", InvalidCharacters, v))
+			return status.Error(codes.InvalidArgument, fmt.Sprintf("%s ('%s')", InvalidCharacters, v))
 		}
 	}
 	return nil
@@ -1481,7 +1481,7 @@ func ValidateFilter(filter string) error {
 	if filter != "" {
 		filter = strings.ReplaceAll(filter, " ", "")
 		if !FilterRegex.MatchString(filter) {
-			return status.Errorf(codes.InvalidArgument, InvalidFilterFormat)
+			return status.Error(codes.InvalidArgument, InvalidFilterFormat)
 		}
 	}
 	return nil
@@ -1519,33 +1519,33 @@ func parse(v reflect.Value, k string) string {
 // Validate validates input requests of GetDeviceDataRequest.
 func (r *GetDeviceDataRequest) Validate() error {
 	if r == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyRequest)
+		return status.Error(codes.InvalidArgument, EmptyRequest)
 	}
 	if r.DeviceId == "" && r.Hostname == "" {
-		return status.Errorf(codes.InvalidArgument, "Both Id and hostname are empty")
+		return status.Error(codes.InvalidArgument, "Both Id and hostname are empty")
 	}
 	return nil
 }
 
 func (r *CreateDefaultWifiRequest) Validate() error {
 	if r == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyRequest)
+		return status.Error(codes.InvalidArgument, EmptyRequest)
 	}
 	if r.GetDefaultWifiId() == "" {
-		return status.Errorf(codes.InvalidArgument, EmptyID)
+		return status.Error(codes.InvalidArgument, EmptyID)
 	}
 	if r.GetDefaultWifi() == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return nil
 }
 
 func (r *GetDefaultWifiRequest) Validate() error {
 	if r == nil {
-		return status.Errorf(codes.InvalidArgument, EmptyRequest)
+		return status.Error(codes.InvalidArgument, EmptyRequest)
 	}
 	if r.GetName() == "" {
-		return status.Errorf(codes.InvalidArgument, "DefaultWifi name is empty")
+		return status.Error(codes.InvalidArgument, "DefaultWifi name is empty")
 	}
 	return nil
 }
@@ -1557,7 +1557,7 @@ func (r *DeleteDefaultWifiRequest) Validate() error {
 // Validate validates input requests of UpdateDefaultWifi.
 func (r *UpdateDefaultWifiRequest) Validate() error {
 	if r.DefaultWifi == nil {
-		return status.Errorf(codes.InvalidArgument, NilEntity)
+		return status.Error(codes.InvalidArgument, NilEntity)
 	}
 	return validateResourceName(defaultWifiRegex, DefaultWifiNameFormat, r.DefaultWifi.GetName())
 }
