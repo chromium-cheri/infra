@@ -55,6 +55,7 @@ func (c *verifyRun) innerRun(a subcommands.Application, args []string, env subco
 	}
 	return cmdlib.NewUsageError(
 		c.Flags,
-		"skylab verify has been removed! Please use:\n\nshivas repair-duts -verify "+strings.Join(hosts, " ")+"\n",
+		"skylab verify has been removed! Please use:\n\nshivas repair-duts -verify %s\n",
+		strings.Join(hosts, " "),
 	)
 }

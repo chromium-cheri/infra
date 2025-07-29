@@ -55,6 +55,7 @@ func (c *repairRun) innerRun(a subcommands.Application, args []string, env subco
 	}
 	return cmdlib.NewUsageError(
 		c.Flags,
-		"skylab repair has been removed! Please use:\n\nshivas repair-duts "+strings.Join(hosts, " ")+"\n",
+		"skylab repair has been removed! Please use:\n\nshivas repair-duts %s\n",
+		strings.Join(hosts, " "),
 	)
 }

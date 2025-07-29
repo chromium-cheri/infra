@@ -94,7 +94,7 @@ func (c *addVlan) innerRun(a subcommands.Application, args []string, env subcomm
 	var vlan ufspb.Vlan
 	c.parseArgs(&vlan)
 	if !ufsUtil.ValidateTags(vlan.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 	res, err := ic.CreateVlan(ctx, &ufsAPI.CreateVlanRequest{
 		Vlan:   &vlan,

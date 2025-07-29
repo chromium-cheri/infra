@@ -293,7 +293,7 @@ func (c *manageChamCmd) cleanAndValidateFlags() error {
 		return nil
 	}
 
-	return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\n%s", strings.Join(errStrs, "\n")))
+	return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s", strings.Join(errStrs, "\n"))
 }
 
 // createChameleon creates a *lab.Chameleon object from manageChamCmd variables.

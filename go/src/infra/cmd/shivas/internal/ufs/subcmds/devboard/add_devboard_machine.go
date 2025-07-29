@@ -105,7 +105,7 @@ func (c *addDevboardMachine) innerRun(a subcommands.Application, args []string, 
 	c.parseArgs(&req)
 
 	if !ufsUtil.ValidateTags(req.Machine.Tags) {
-		return fmt.Errorf(ufsAPI.InvalidTags)
+		return fmt.Errorf("%s", ufsAPI.InvalidTags)
 	}
 
 	res, err := ic.MachineRegistration(ctx, &req)

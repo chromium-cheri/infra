@@ -282,7 +282,7 @@ func (c *manageWifiCmd) cleanAndValidateFlags() error {
 			return err
 		}
 		if len(errStrs) != 0 {
-			return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\n%s", strings.Join(errStrs, "\n")))
+			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s", strings.Join(errStrs, "\n"))
 		}
 		return nil
 	}
@@ -367,7 +367,7 @@ func (c *manageWifiCmd) validateSingleDut(dutName string, routersInput [][]strin
 		errStrs = append(errStrs, errNoRouter)
 	}
 	if len(errStrs) != 0 {
-		return cmdlib.NewQuietUsageError(c.Flags, fmt.Sprintf("Wrong usage!!\n%s", strings.Join(errStrs, "\n")))
+		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s", strings.Join(errStrs, "\n"))
 	}
 	return nil
 }

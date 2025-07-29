@@ -298,7 +298,7 @@ func (c addLabstation) validateArgs() error {
 		}
 
 		if err := validateRPM(c.rpm, c.rpmOutlet, c.rpmType); err != nil {
-			return cmdlib.NewQuietUsageError(c.Flags, err.Error())
+			return cmdlib.NewQuietUsageError(c.Flags, "%s", err.Error())
 		}
 	}
 	return nil

@@ -211,7 +211,7 @@ func (is *InventoryServerImpl) GetDeviceConfig(ctx context.Context, req *api.Get
 	if res == nil || res.GetId() == nil {
 		res = idToDevCfg[fallbackID.String()]
 		if res == nil || res.GetId() == nil {
-			return nil, status.Errorf(codes.NotFound, fmt.Sprintf("device config not found for %+v", req.GetConfigId()))
+			return nil, status.Errorf(codes.NotFound, "device config not found for %+v", req.GetConfigId())
 		}
 	}
 	return res, nil
