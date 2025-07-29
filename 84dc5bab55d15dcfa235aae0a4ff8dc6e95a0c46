@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d17467_6cbd324b",
+        "filename": "recipes/recipes/buildinfra.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-29T07:58:59Z",
+      "side": 1,
+      "message": "Note that LED builds use \"{try, ci}.shadow\" buckets. I personally feel that the assertions to check build project isn\u0027t really necessary at this moment.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 0
+      },
+      "revId": "84dc5bab55d15dcfa235aae0a4ff8dc6e95a0c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
