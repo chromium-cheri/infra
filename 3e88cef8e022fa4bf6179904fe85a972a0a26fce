@@ -22,6 +22,30 @@
       },
       "revId": "3e88cef8e022fa4bf6179904fe85a972a0a26fce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2788e100_d9bc464e",
+        "filename": "infra/config/subprojects/buildinfra.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-07-29T09:30:24Z",
+      "side": 1,
+      "message": "This naming is consistent with luci-go.star, infra.star, dev.star, is it fine for us to diverge?\n\nIt seems notable that dev.star has CI builders for both win10 and win11",
+      "parentUuid": "c4f09d3b_ce506607",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "3e88cef8e022fa4bf6179904fe85a972a0a26fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
