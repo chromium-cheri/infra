@@ -14,6 +14,7 @@ const (
 	CrosDut          = "cros-dut"
 	RdbPublish       = "rdb-publish"
 	ServoNexus       = "servo-nexus"
+	LSNexus          = "lsnexus"
 	CrosServod       = "cros-servod"
 
 	// Device base identifiers.
