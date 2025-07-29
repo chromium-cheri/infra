@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694545bc_b7041096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-07-29T18:37:12Z",
+      "side": 1,
+      "message": "I chose to submit this. It passed everything except for infra-try-win which is notoriously slow.\n\nAlso, I want to make sure that this change gets in before the bump to go1.24.5 which is happening later today.",
+      "revId": "79131487b53ec18c020426a9c00c4b7ae9d80ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
