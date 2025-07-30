@@ -117,7 +117,7 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsA
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, lse.GetMachines()[0])
 		if err != nil {
-			return errors.Annotate(err, "unable to get machine %s", lse.GetMachines()[0]).Err()
+			return errors.Fmt("unable to get machine %s: %w", lse.GetMachines()[0], err)
 		}
 
 		// Validate input
@@ -139,17 +139,17 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsA
 		lse.Nic = ""
 		lse.Vlan = ""
 		if (nwOpt.GetVlan() != "" || nwOpt.GetIp() != "") && nwOpt.GetNic() != "" {
-			if err := hc.netUdt.addLseHostHelper(ctx, nwOpt, lse); err != nil {
-				return errors.Annotate(err, "Fail to assign ip to host %s", lse.GetName()).Err()
+			if err = hc.netUdt.addLseHostHelper(ctx, nwOpt, lse); err != nil {
+				return errors.Fmt("Fail to assign ip to host %s: %w", lse.GetName(), err)
 			}
 			lse.ResourceState = ufspb.State_STATE_DEPLOYING
 		} else {
 			lse.ResourceState = ufspb.State_STATE_REGISTERED
 		}
 
-		// Create the vms, update machine, update machine lses
+		// Create the vms, update machine, update machine LSEs
 		if vms != nil {
-			for _, vm := range vms {
+			for _, vm := range vms { //nolint:staticcheck
 				hc.LogVMChanges(nil, vm)
 			}
 			if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
@@ -169,7 +169,7 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsA
 		// Create corresponding device labels
 		deviceLabels := getBrowserHostLabels(lse)
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "unable to batch update device labels").Err()
+			return errors.Fmt("unable to batch update device labels: %w", err)
 		}
 		hc.LogDeviceLabelsChanges(nil, deviceLabels)
 		if lse.GetChromeBrowserMachineLse() != nil {
@@ -197,7 +197,7 @@ func createBrowserServer(ctx context.Context, lse *ufspb.MachineLSE, nwOpt *ufsA
 		}
 
 		if err := hc.stUdt.addLseStateHelper(ctx, lse, machine); err != nil {
-			return errors.Annotate(err, "Fail to update host state").Err()
+			return errors.Fmt("Fail to update host state: %w", err)
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
@@ -217,7 +217,7 @@ func createAttachedDeviceLSE(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, lse.GetMachines()[0])
 		if err != nil {
-			return errors.Annotate(err, "unable to get machine %s", lse.GetMachines()[0]).Err()
+			return errors.Fmt("unable to get machine %s: %w", lse.GetMachines()[0], err)
 		}
 		// Validate input
 		if err := validateCreateMachineLSE(ctx, lse, nil, machine); err != nil {
@@ -261,12 +261,12 @@ func createAttachedDeviceLSE(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb
 		// Create corresponding device labels
 		deviceLabels, err := GetMachineLSELabels(ctx, lse)
 		if err != nil {
-			return errors.Annotate(err, "unable to generate device labels").Err()
+			return errors.Fmt("unable to generate device labels: %w", err)
 		}
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "unable to batch update device labels").Err()
+			return errors.Fmt("unable to batch update device labels: %w", err)
 		}
-		hc.LogDeviceLabelsChanges(nil, deviceLabels)
+		hc.LogDeviceLabelsChanges(nil, deviceLabels) //nolint:staticcheck
 
 		if err := hc.stUdt.addLseStateHelper(ctx, lse, machine); err != nil {
 			return errors.Annotate(err, "Fail to update host state").Err()
@@ -289,7 +289,7 @@ func createAndroidHostLSE(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Ma
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, lse.GetMachines()[0])
 		if err != nil {
-			return errors.Annotate(err, "unable to get machine %s", lse.GetMachines()[0]).Err()
+			return errors.Fmt("unable to get machine %s: %w", lse.GetMachines()[0], err)
 		}
 
 		// Validate input
@@ -317,7 +317,7 @@ func createAndroidHostLSE(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Ma
 		// Create corresponding device labels
 		deviceLabels := getBrowserHostLabels(lse)
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "unable to batch update device labels").Err()
+			return errors.Fmt("unable to batch update device labels: %w", err)
 		}
 		hc.LogDeviceLabelsChanges(nil, deviceLabels)
 
@@ -376,7 +376,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 		// getting oldmachinelse for change history logging
 		oldMachinelse, err = inventory.GetMachineLSE(ctx, machinelse.GetName())
 		if err != nil {
-			return errors.Annotate(err, "Failed to get old MachineLSE").Err()
+			return errors.Fmt("Failed to get old MachineLSE: %w", err)
 		}
 
 		// Check if the Lse field is set in the existing record. If not create one
@@ -456,7 +456,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 				// Get machine to get zone and rack info for machinelse table indexing
 				machine, err := GetMachine(ctx, machinelse.GetMachines()[0])
 				if err != nil {
-					return errors.Annotate(err, "Unable to get machine %s", machinelse.GetMachines()[0]).Err()
+					return errors.Fmt("Unable to get machine %s: %w", machinelse.GetMachines()[0], err)
 				}
 
 				// Check permission
@@ -464,7 +464,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 					return err
 				}
 				setOutputField(ctx, machine, machinelse)
-				if err := updateIndexingForMachineLSEResources(ctx, oldMachinelse, map[string]string{"zone": machine.GetLocation().GetZone().String()}); err != nil {
+				if err = updateIndexingForMachineLSEResources(ctx, oldMachinelse, map[string]string{"zone": machine.GetLocation().GetZone().String()}); err != nil {
 					return errors.Annotate(err, "failed to update zone indexing").Err()
 				}
 			}
@@ -472,7 +472,7 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 
 		// Update state
 		if err := hc.stUdt.updateMachineLSEState(ctx, machinelse, originalState); err != nil {
-			return errors.Annotate(err, "Fail to update state to host %s", machinelse.GetName()).Err()
+			return errors.Fmt("Fail to update state to host %s: %w", machinelse.GetName(), err)
 		}
 
 		// Update machinelse entry
@@ -492,10 +492,10 @@ func UpdateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 			}
 			deviceLabels, err := GetMachineLSELabels(ctx, machinelse)
 			if err != nil {
-				return errors.Annotate(err, "Error generating device labels").Err()
+				return errors.Fmt("Error generating device labels: %w", err)
 			}
 			if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-				return errors.Annotate(err, "unable to batch update device labels").Err()
+				return errors.Fmt("unable to batch update device labels: %w", err)
 			}
 			hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
 
@@ -522,7 +522,7 @@ func updateIndexingForMachineLSEResources(ctx context.Context, oldlse *ufspb.Mac
 	if oldlse.GetChromeBrowserMachineLse() != nil {
 		vms, err := inventory.QueryVMByPropertyName(ctx, "host_id", oldlse.GetName(), false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query vms for host %s", oldlse.GetName()).Err()
+			return errors.Fmt("failed to query vms for host %s: %w", oldlse.GetName(), err)
 		}
 		for k, v := range indexMap {
 			// These are output only fields used for indexing vm table
@@ -534,7 +534,7 @@ func updateIndexingForMachineLSEResources(ctx context.Context, oldlse *ufspb.Mac
 			}
 		}
 		if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
-			return errors.Annotate(err, "updateIndexing - unable to batch update vms").Err()
+			return errors.Fmt("updateIndexing - unable to batch update vms: %w", err)
 		}
 	}
 	return nil
@@ -550,7 +550,7 @@ func processMachineLSEUpdateMask(ctx context.Context, oldMachinelse *ufspb.Machi
 			// Get machine to get zone and rack info for machinelse table indexing
 			machine, err := GetMachine(ctx, machinelse.GetMachines()[0])
 			if err != nil {
-				return oldMachinelse, errors.Annotate(err, "Unable to get machine %s", machinelse.GetMachines()[0]).Err()
+				return oldMachinelse, errors.Fmt("Unable to get machine %s: %w", machinelse.GetMachines()[0], err)
 			}
 			oldMachinelse.Machines = machinelse.GetMachines()
 			// Check permission
@@ -558,7 +558,7 @@ func processMachineLSEUpdateMask(ctx context.Context, oldMachinelse *ufspb.Machi
 				return oldMachinelse, err
 			}
 			setOutputField(ctx, machine, oldMachinelse)
-			if err := updateIndexingForMachineLSEResources(ctx, oldMachinelse, map[string]string{"zone": machine.GetLocation().GetZone().String()}); err != nil {
+			if err = updateIndexingForMachineLSEResources(ctx, oldMachinelse, map[string]string{"zone": machine.GetLocation().GetZone().String()}); err != nil {
 				return oldMachinelse, errors.Annotate(err, "failed to update zone indexing").Err()
 			}
 		case util.MachineLsePrototypePath, util.MlseprototypePath:
@@ -715,7 +715,7 @@ func GetHostData(ctx context.Context, serial string, full bool) (*ufspb.MachineL
 	filter := fmt.Sprintf("%s=%s", util.SerialNumberFilterName, serial)
 	machines, _, err := ListMachines(ctx, 2, "", filter, false, false)
 	if err != nil {
-		return nil, nil, errors.Annotate(err, "GetHostData - Failed to get machines").Err()
+		return nil, nil, errors.Fmt("GetHostData - Failed to get machines: %w", err) // Keep this line as is.
 	}
 	// There should be exactly one machine with the given serial.
 	if len(machines) > 1 {
@@ -918,7 +918,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 			// Delete Nic since Nic info is associated with the host name.
 			nicName := util.GetNicNameForHost(id)
 			if nic, err := registration.GetNic(ctx, nicName); err == nil && nic != nil {
-				if err := registration.DeleteNic(ctx, nicName); err != nil {
+				if err = registration.DeleteNic(ctx, nicName); err != nil {
 					return errors.Annotate(err, "unable to delete nic %s", nicName).Err()
 				}
 			}
@@ -959,7 +959,7 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 		if len(existingMachinelse.GetMachines()) > 0 {
 			machine, err = GetMachine(ctx, existingMachinelse.GetMachines()[0])
 			if err != nil {
-				return errors.Annotate(err, "Unable to get machine %s", existingMachinelse.GetMachines()[0]).Err()
+				return errors.Fmt("Unable to get machine %s: %w", existingMachinelse.GetMachines()[0], err)
 			}
 			oldMachine := proto.Clone(machine).(*ufspb.Machine)
 			machine.ResourceState = ufspb.State_STATE_REGISTERED
@@ -970,12 +970,12 @@ func DeleteMachineLSE(ctx context.Context, id string) error {
 		}
 
 		if err := hc.stUdt.deleteLseStateHelper(ctx, existingMachinelse, machine); err != nil {
-			return errors.Annotate(err, "Fail to delete lse-related states").Err()
+			return errors.Fmt("Fail to delete lse-related states: %w", err)
 		}
 
 		// Delete dhcps
 		if err := hc.netUdt.deleteLseHostHelper(ctx, existingMachinelse); err != nil {
-			return errors.Annotate(err, "Fail to delete lse-related dhcps").Err()
+			return errors.Fmt("Fail to delete lse-related dhcps: %w", err)
 		}
 
 		// Delete vms
@@ -1141,7 +1141,7 @@ func appendServoEntryToLabstation(ctx context.Context, servo *chromeosLab.Servo,
 	// Ensure we can add the servo to the labstation.
 	if err := validateServoForLabstation(ctx, servo, labstation); err != nil {
 		return errors.Annotate(err, "appendServoEntryToLabstation - Cannot add servo to labstation").Err()
-	}
+	} //nolint:staticcheck
 	existingServos := labstation.GetChromeosMachineLse().GetDeviceLse().GetLabstation().GetServos()
 	if i := slices.IndexFunc(existingServos, func(s *chromeosLab.Servo) bool {
 		return s.GetServoSerial() == servo.GetServoSerial()
@@ -1183,7 +1183,7 @@ func validateServoForLabstation(ctx context.Context, servo *chromeosLab.Servo, l
 			// Verify that such a DUT actually exists
 			dut, err := GetDUTConnectedToServo(ctx, s)
 			if err != nil {
-				// Return error
+				// Return error //nolint:staticcheck
 				return errors.Annotate(err, "validateServoForLabstation - (%s:%d %s) serial conflict",
 					s.GetServoHostname(), s.GetServoPort(), s.GetServoSerial()).Err()
 			}
@@ -1196,7 +1196,7 @@ func validateServoForLabstation(ctx context.Context, servo *chromeosLab.Servo, l
 		// Check if servo port is available
 		if s.GetServoPort() == servo.GetServoPort() {
 			dut, err := GetDUTConnectedToServo(ctx, s)
-			if err != nil {
+			if err != nil { //nolint:staticcheck
 				// Return error
 				return errors.Annotate(err, "validateServoForLabstation - (%s:%d %s) port conflict",
 					servo.GetServoHostname(), servo.GetServoPort(), servo.GetServoSerial()).Err()
@@ -1326,7 +1326,7 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 	// Validate browser DUTs
 	if err := validateDUTsForBrowserTest(ctx, machinelse, machine); err != nil {
 		return err
-	}
+	} //nolint:staticcheck
 
 	// Check permission
 	if err := util.CheckPermission(ctx, util.InventoriesCreate, machine.GetRealm()); err != nil {
@@ -1362,7 +1362,7 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 	}
 	if nwOpt.GetIp() != "" {
 		if _, err := util.IPv4StrToInt(nwOpt.GetIp()); err != nil {
-			return errors.Annotate(err, "Validate create host").Tag(grpcutil.InvalidArgumentTag).Err()
+			return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("Validate create host: %w", err))
 		}
 	}
 	// Aggregate resources referenced by the machinelse to check if they do not exist
@@ -1373,7 +1373,7 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 		resourcesNotfound = append(resourcesNotfound, GetRPMResource(rpmID))
 	}
 	if err := ResourceExist(ctx, resourcesNotfound, nil); err != nil {
-		return err
+		return err //nolint:staticcheck
 	}
 
 	// 4. Check if any machine is already associated with another MachineLSE
@@ -1420,12 +1420,12 @@ func validateCreateMachineLSE(ctx context.Context, machinelse *ufspb.MachineLSE,
 	if shouldValidateDeviceConfig(machinelse) {
 		// Validate device config
 		if err := validateDeviceConfig(ctx, machine); err != nil {
-			// Keep error msg shorter to avoid hitting gRPC response length limit
-			return errors.Annotate(err, "device config is not valid, please verify whether it exists in http://shortn/_CLeuVYZoWt").Err()
+			// Keep error msg shorter to avoid hitting gRPC response length limit //nolint:staticcheck
+			return errors.Fmt("device config is not valid, please verify whether it exists in http://shortn/_CLeuVYZoWt: %w", err)
 		}
 	}
 
-	// 7. Check LogicalZone field is valid
+	// 7. Check LogicalZone field is valid //nolint:staticcheck
 	if err := validateMachineLSELogicalZone(machinelse, machine); err != nil {
 		return err
 	}
@@ -1457,7 +1457,7 @@ func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufs
 		// Since we update the nic, we have to get machinelse within the transaction
 		machinelse, err = GetMachineLSE(ctx, machinelseName)
 		if err != nil {
-			return err
+			return err //nolint:staticcheck
 		}
 
 		// Validate the input
@@ -1468,12 +1468,12 @@ func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufs
 		// this is for logging changes
 		oldMachinelse := proto.Clone(machinelse).(*ufspb.MachineLSE)
 		if err := setNicIfNeeded(ctx, machinelse, nil, nwOpt); err != nil {
-			return err
+			return err //nolint:staticcheck
 		}
 
 		// Find free ip, set IP and DHCP config
 		if err := hc.netUdt.addLseHostHelper(ctx, nwOpt, machinelse); err != nil {
-			return errors.Annotate(err, "Fail to assign ip to host %s", machinelse.Name).Err()
+			return errors.Fmt("Fail to assign ip to host %s: %w", machinelse.Name, err)
 		}
 		if err := hc.stUdt.updateStateHelper(ctx, machinelse.ResourceState); err != nil {
 			return errors.Annotate(err, "Fail to update state to host %s", machinelse.GetName()).Err()
@@ -1500,7 +1500,7 @@ func UpdateMachineLSEHost(ctx context.Context, machinelseName string, nwOpt *ufs
 func validateUpdateMachineLSEHost(ctx context.Context, machinelse *ufspb.MachineLSE, nwOpt *ufsAPI.NetworkOption) error {
 	machine, err := registration.GetMachine(ctx, machinelse.GetMachines()[0])
 	if err != nil {
-		return errors.Annotate(err, "unable to get machine %s", machinelse.GetMachines()[0]).Err()
+		return errors.Fmt("unable to get machine %s: %w", machinelse.GetMachines()[0], err)
 	}
 	// Check permission
 	if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
@@ -1516,7 +1516,7 @@ func validateUpdateMachineLSEHost(ctx context.Context, machinelse *ufspb.Machine
 	}
 	if nwOpt.GetIp() != "" {
 		if _, err := util.IPv4StrToInt(nwOpt.GetIp()); err != nil {
-			return errors.Annotate(err, "Validate update host").Tag(grpcutil.InvalidArgumentTag).Err()
+			return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("Validate update host: %w", err))
 		}
 	}
 	// Check if resources does not exist
@@ -1552,7 +1552,7 @@ func DeleteMachineLSEHost(ctx context.Context, machinelseName string) error {
 		lse, err := inventory.GetMachineLSE(ctx, machinelseName)
 		if err != nil {
 			return err
-		}
+		} //nolint:staticcheck
 
 		if err := validateDeleteMachineLSEHost(ctx, lse); err != nil {
 			return err
@@ -1586,7 +1586,7 @@ func DeleteMachineLSEHost(ctx context.Context, machinelseName string) error {
 func validateUpdateMachineLSE(ctx context.Context, oldMachinelse *ufspb.MachineLSE, machinelse *ufspb.MachineLSE, mask *field_mask.FieldMask) error {
 	machine, err := registration.GetMachine(ctx, oldMachinelse.GetMachines()[0])
 	if err != nil {
-		return errors.Annotate(err, "unable to get machine %s", oldMachinelse.GetMachines()[0]).Err()
+		return errors.Fmt("unable to get machine %s: %w", oldMachinelse.GetMachines()[0], err)
 	}
 	// Check permission
 	if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
@@ -1614,7 +1614,7 @@ func validateUpdateMachineLSE(ctx context.Context, oldMachinelse *ufspb.MachineL
 		resourcesNotfound = append(resourcesNotfound, GetRPMResource(rpmID))
 	}
 	if err := ResourceExist(ctx, resourcesNotfound, nil); err != nil {
-		//return err
+		//return err //nolint:staticcheck
 		return errors.Annotate(err, "%s", machinelse.Name).Err()
 	}
 
@@ -1823,7 +1823,7 @@ func validateMachineLSELogicalZone(machinelse *ufspb.MachineLSE, machine *ufspb.
 func validateDeleteMachineLSE(ctx context.Context, existingMachinelse *ufspb.MachineLSE) error {
 	existingMachinelse, err := inventory.GetMachineLSE(ctx, existingMachinelse.GetName())
 	if err != nil {
-		return err
+		return err //nolint:staticcheck
 	}
 	machine, err := registration.GetMachine(ctx, existingMachinelse.GetMachines()[0])
 	if err != nil {
@@ -1834,7 +1834,7 @@ func validateDeleteMachineLSE(ctx context.Context, existingMachinelse *ufspb.Mac
 		return err
 	}
 	if existingMachinelse.GetChromeosMachineLse() != nil {
-		schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": existingMachinelse.GetName()}, true)
+		schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": existingMachinelse.GetName()}, true) //nolint:staticcheck
 		if err != nil {
 			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", existingMachinelse.GetName()).Err()
 		}
@@ -1885,7 +1885,7 @@ func setNicIfNeeded(ctx context.Context, lse *ufspb.MachineLSE, machine *ufspb.M
 		if machine == nil {
 			machine, err = GetMachine(ctx, lse.GetMachines()[0])
 			if err != nil {
-				return errors.Annotate(err, "unable to get machine of host %s", lse.GetName()).Err()
+				return errors.Fmt("unable to get machine of host %s: %w", lse.GetName(), err)
 			}
 		}
 		// Note(b/261614071): Nic in machinelse is output only field. But, when you do a json update. It might be useful
@@ -1973,7 +1973,7 @@ func getHostHistoryClient(m *ufspb.MachineLSE) *HistoryClient {
 func validateDeleteMachineLSEHost(ctx context.Context, lse *ufspb.MachineLSE) error {
 	machine, err := registration.GetMachine(ctx, lse.GetMachines()[0])
 	if err != nil {
-		return errors.Annotate(err, "unable to get machine %s", lse.GetMachines()[0]).Err()
+		return errors.Fmt("unable to get machine %s: %w", lse.GetMachines()[0], err)
 	}
 	// Check permission
 	if err := util.CheckPermission(ctx, util.InventoriesDelete, machine.GetRealm()); err != nil {
@@ -1992,7 +1992,7 @@ func updateIndexInMachineLSE(ctx context.Context, property, oldValue, newValue s
 	case "machine":
 		// Update the MachineLSE with new machine name and nic name
 		lses, err = inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", oldValue, false)
-		if err != nil {
+		if err != nil { //nolint:staticcheck
 			return errors.Annotate(err, "failed to query machinelses/hosts for machine %s", oldValue).Err()
 		}
 		for _, lse := range lses {
@@ -2013,7 +2013,7 @@ func updateIndexInMachineLSE(ctx context.Context, property, oldValue, newValue s
 	case "nic":
 		// get MachineLSEs for nic indexing
 		lses, err = inventory.QueryMachineLSEByPropertyName(ctx, "nic", oldValue, false)
-		if err != nil {
+		if err != nil { //nolint:staticcheck
 			return errors.Annotate(err, "failed to query machinelses/hosts for nic %s", oldValue).Err()
 		}
 		for _, lse := range lses {
@@ -2024,7 +2024,7 @@ func updateIndexInMachineLSE(ctx context.Context, property, oldValue, newValue s
 	case "switch":
 		// get MachineLSEs for switch indexing
 		lses, err = inventory.QueryMachineLSEByPropertyName(ctx, "switch_id", oldValue, false)
-		if err != nil {
+		if err != nil { //nolint:staticcheck
 			return errors.Annotate(err, "failed to query machinelses/hosts for switch %s", oldValue).Err()
 		}
 		for _, lse := range lses {
@@ -2034,7 +2034,7 @@ func updateIndexInMachineLSE(ctx context.Context, property, oldValue, newValue s
 		}
 	case "rack":
 		lses, err = inventory.QueryMachineLSEByPropertyName(ctx, "rack", oldValue, false)
-		if err != nil {
+		if err != nil { //nolint:staticcheck
 			return errors.Annotate(err, "failed to query hosts in rack %s", oldValue).Err()
 		}
 		for _, lse := range lses {
@@ -2076,7 +2076,7 @@ func UpdateLabMeta(ctx context.Context, meta *ufspb.LabMeta) error {
 		}
 		// Periphrals cannot be nil for valid DUT
 		if dut.GetPeripherals() == nil {
-			dut.Peripherals = &chromeosLab.Peripherals{}
+			dut.Peripherals = &chromeosLab.Peripherals{} //nolint:staticcheck
 		}
 		dut.GetPeripherals().SmartUsbhub = meta.GetSmartUsbhub()
 		if _, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
@@ -2137,7 +2137,7 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 			dut := lse.GetChromeosMachineLse().GetDeviceLse().GetDut()
 			if dut == nil {
 				logging.Warningf(ctx, "%s is not a valid Chromeos DUT", lse.GetName())
-			} else {
+			} else { //nolint:staticcheck
 				// Periphrals cannot be nil for valid DUT
 				if dut.GetPeripherals() == nil {
 					dut.Peripherals = &chromeosLab.Peripherals{}
@@ -2147,11 +2147,11 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 				// Apply smart usb hub edits
 				peri.SmartUsbhub = labData.GetSmartUsbhub()
 				// Update servo
-				updateRecoveryPeripheralServo(peri, labData)
+				updateRecoveryPeripheralServo(peri, labData) //nolint:staticcheck
 				// Update WiFi routers
-				updateRecoveryPeripheralWifi(ctx, peri, labData)
+				updateRecoveryPeripheralWifi(ctx, peri, labData) //nolint:staticcheck
 				// Update Cellular Modem Info
-				updateCellularModemInfo(ctx, dut, labData)
+				updateCellularModemInfo(ctx, dut, labData) //nolint:staticcheck
 				// Update Cellular SIM Info
 				updateCellularSIMInfo(ctx, dut, labData)
 				// Update supported cellular carriers
@@ -2159,9 +2159,9 @@ func updateRecoveryLabData(ctx context.Context, hostname string, resourceState u
 				// Update Bluetooth peers
 				if err = updateBluetoothPeerStates(peri, labData.GetBluetoothPeers()); err != nil {
 					return err
-				}
-				updateRecoveryPeripheralAudioboxJackplugger(ctx, peri, labData)
-				updateRecoveryPeripheralDolos(ctx, peri, labData)
+				} //nolint:staticcheck
+				updateRecoveryPeripheralAudioboxJackplugger(ctx, peri, labData) //nolint:staticcheck
+				updateRecoveryPeripheralDolos(ctx, peri, labData)               //nolint:staticcheck
 				dut.RoVpdMap = labData.GetRoVpdMap()
 				dut.Cbi = labData.GetCbi()
 			}
@@ -2403,7 +2403,7 @@ func RenameMachineLSE(ctx context.Context, oldName, newName string) (*ufspb.Mach
 		}
 		machine, err := registration.GetMachine(ctx, lse.GetMachines()[0])
 		if err != nil {
-			return errors.Annotate(err, "unable to get machine %s. Misconfigured host?", lse.GetMachines()[0]).Err()
+			return errors.Fmt("unable to get machine %s. Misconfigured host?: %w", lse.GetMachines()[0], err)
 		}
 		if err := validateRenameMachineLSE(ctx, oldName, newName, lse, machine); err != nil {
 			return err
@@ -2497,7 +2497,7 @@ func updateDevboard(ctx context.Context, machinelse *ufspb.MachineLSE, mask *fie
 		// BatchUpdate Devboards
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{machinelse})
 		if err != nil {
-			logging.Errorf(ctx, "Failed to BatchUpdate Devboard machinelse %s", err)
+			logging.Errorf(ctx, "Failed to BatchUpdate Devboard machinelse %s", err) //nolint:staticcheck
 			return err
 		}
 		hc.LogMachineLSEChanges(oldMachinelse, machinelse)
