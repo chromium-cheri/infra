@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afafd76_8788b714",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-07-30T19:32:17Z",
+      "side": 1,
+      "message": "led build: https://ci.chromium.org/b/8707893903323009633/infra\n\nsee foil-provision logs:\n\n```\n 2025/07/30 19:19:25 download_artifacts.go:104: \u003cfoil-provision\u003eDownloaded otatools.zip to local path: /tmp/cached-823955932\n 2025/07/30 19:19:26 download_artifacts.go:109: \u003cfoil-provision\u003eDownloaded avbtool binary to local path: /tmp/extracted-3886126074-avbtool\n```",
+      "revId": "f09281708fe042659924e6e516f09b4f25e201a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
