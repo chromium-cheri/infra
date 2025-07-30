@@ -44,8 +44,10 @@ func (c *PostInstallCommand) Execute(log *log.Logger) error {
 	}
 	log.Printf("PostInstallCommand mount Completed")
 
-	if _, err := c.cs.Connection.RunCmd(c.ctx, fmt.Sprintf("%s/postinst", tmpMnt), []string{c.cs.MachineMetadata.RootInfo.PartitionInfo.InactiveRoot}); err != nil {
+	if postinstOutput, err := c.cs.Connection.RunCmd(c.ctx, fmt.Sprintf("%s/postinst", tmpMnt), []string{c.cs.MachineMetadata.RootInfo.PartitionInfo.InactiveRoot}); err != nil {
 		return fmt.Errorf("failed to postinst from inactive root, %w", err)
+	} else {
+		log.Printf("PostInstallCommand output:  %s", postinstOutput)
 	}
 	log.Printf("PostInstallCommand postinst Completed")
 
