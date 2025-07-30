@@ -73,10 +73,10 @@ func (c *StorageClient) Read(ctx context.Context, gsObject GSObject, destFilePat
 	defer cancel()
 
 	reader, err := c.client.Bucket(gsObject.Bucket).Object(gsObject.Object).NewReader(ctx)
-	if err == storage.ErrBucketNotExist {
+	if errors.Is(err, storage.ErrBucketNotExist) {
 		return ErrBucketNotExist
 	}
-	if err == storage.ErrObjectNotExist {
+	if errors.Is(err, storage.ErrObjectNotExist) {
 		return ErrObjectNotExist
 	}
 	if err != nil {

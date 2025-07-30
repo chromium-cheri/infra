@@ -256,7 +256,7 @@ func downloadSources(ctx context.Context, destPath string, sources *metadata.Pub
 
 	err = gsClient.DownloadFile(ctx, sources.GsPath, destPath)
 	if err != nil {
-		if err == storage.ErrObjectNotExist {
+		if errors.Is(err, storage.ErrObjectNotExist) {
 			// Not all builds will have source metadata available.
 			// This is normal.
 			log.Printf("Google storage file %s not found, continuing without sources", sources.GsPath)

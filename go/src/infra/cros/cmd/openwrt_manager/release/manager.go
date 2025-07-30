@@ -139,7 +139,7 @@ func (m *Manager) FetchConfig(ctx context.Context) error {
 	configObjectPath, configObj := m.ConfigObject()
 	reader, err := configObj.NewReader(ctx)
 	if err != nil {
-		if err == storage.ErrObjectNotExist {
+		if errors.Is(err, storage.ErrObjectNotExist) {
 			return err
 		}
 		return fmt.Errorf("failed to open config object %q from GCS: %w", configObjectPath, err)
@@ -324,7 +324,7 @@ func (m *Manager) downloadObjectToFile(ctx context.Context, obj *storage.ObjectH
 	outFileWriter := fileutils.NewContextualWriterWrapper(ctx, dstFile)
 	reader, err := obj.NewReader(ctx)
 	if err != nil {
-		if err == storage.ErrObjectNotExist {
+		if errors.Is(err, storage.ErrObjectNotExist) {
 			return err
 		}
 		return fmt.Errorf("failed to open GCS object: %w", err)

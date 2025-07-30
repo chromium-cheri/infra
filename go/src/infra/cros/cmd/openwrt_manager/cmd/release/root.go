@@ -29,7 +29,7 @@ func RootCmd() *cobra.Command {
 				return fmt.Errorf("failed to initialize a new release manager: %w", err)
 			}
 			if err := releaseManager.FetchConfig(cmd.Context()); err != nil {
-				if err == storage.ErrObjectNotExist {
+				if errors.Is(err, storage.ErrObjectNotExist) {
 					configPath, _ := releaseManager.ConfigObject()
 					answer, err := common.PromptYesNo(cmd.Context(), fmt.Sprintf("No existing wifi router config found at %q.\n\nWant to initialize a new config file?", configPath), false)
 					if err != nil {
