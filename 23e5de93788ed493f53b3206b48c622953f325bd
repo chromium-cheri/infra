@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "753a227e_a24b5d93",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T02:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95190e82_a0e6155e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f964451_88743935",
@@ -70,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbff515a_dc839484",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T02:13:38Z",
+      "side": 1,
+      "message": "we wanted to use modified deps args, not step.cmd.Args,\nand we might want to do that if needed in some edge case?",
+      "parentUuid": "3e8a257f_5c25304f",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 0
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f248e83e_51e5c058",
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7eea1f3_44e23256",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T02:13:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f248e83e_51e5c058",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b76b2cce_a5edfa21",
@@ -106,6 +178,30 @@
       "writtenOn": "2025-07-29T09:39:37Z",
       "side": 1,
       "message": "How about RunsDepsCommand?",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6289983_7ee284bc",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/deps.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T02:13:38Z",
+      "side": 1,
+      "message": "prefer concise name",
+      "parentUuid": "b76b2cce_a5edfa21",
       "range": {
         "startLine": 57,
         "startChar": 5,
