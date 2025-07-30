@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87aa097f_1be0cdc8",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-30T01:55:19Z",
+      "side": 1,
+      "message": "modeled this based on existing implementations",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340f9579_344b03e3",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-30T01:55:19Z",
+      "side": 1,
+      "message": "considering making error here be non-blocking since it\u0027s just cache-hits",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c489010e_972a5ac9",
