@@ -130,6 +130,9 @@ func (local *LocalAuthHandler) fetchAccessToken(req *api.AuthorizationRequest) (
 
 	// Determine credentials source.
 	allowADC := len(req.GetCredentialPaths()) == 0 || slices.Contains(req.GetCredentialPaths(), "ADC")
+	if allowADC {
+		authOpts.GoogleADCPolicy = auth.GoogleADCAllow
+	}
 	credentialPath, _ := common.LocateFile(req.GetCredentialPaths())
 	if credentialPath == "" && !allowADC {
 		msg := "Could not find credentials and ADC not enabled"
