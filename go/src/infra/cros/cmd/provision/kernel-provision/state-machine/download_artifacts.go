@@ -7,11 +7,14 @@
 package statemachine
 
 import (
+	"archive/zip"
 	"context"
 	"fmt"
+	"io"
 	"log"
 	"net/url"
 	"os"
+	"path/filepath"
 	"runtime"
 
 	"google.golang.org/protobuf/types/known/anypb"
@@ -50,6 +53,9 @@ func (s *DownloadArtifactsState) Execute(ctx context.Context, log *log.Logger) (
 	if err := s.downloadFastboot(log, cacheClient); err != nil {
 		return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("downloading fastboot executable: %w", err)
 	}
+	if err := s.downloadAVBTool(log, cacheClient); err != nil {
+		return nil, api.InstallResponse_STATUS_DOWNLOADING_IMAGE_FAILED, fmt.Errorf("downloading avbtool executable: %w", err)
+	}
 	return nil, api.InstallResponse_STATUS_SUCCESS, nil
 }
 
@@ -82,6 +88,32 @@ func (s *DownloadArtifactsState) downloadFastboot(log *log.Logger, cacheClient *
 	return nil
 }
 
+// downloadAVBTool downloads the avbtool binary from the Android OS build, makes it executable,
+// and saves the local path in the KernelProvisionService.
+func (s *DownloadArtifactsState) downloadAVBTool(log *log.Logger, cacheClient *cache.Client) error {
+	// `avbtool` should be included in `otatools.zip`, which should be an artifact of the same build
+	// that produced the OS image.
+	buildID, buildTarget, _, err := common.ParseAndroidPath(s.service.OSImagePath.GetPath())
+	if err != nil {
+		return fmt.Errorf("parsing AL OS image path: %w", err)
+	}
+	otaToolsPath, _, err := cacheClient.DownloadABArtifact(buildID, buildTarget, "otatools.zip")
+	if err != nil {
+		return fmt.Errorf("downloading otatools.zip: %w", err)
+	}
+	log.Printf("Downloaded otatools.zip to local path: %s\n", otaToolsPath)
+	extractedFile, err := extractFileFromZip(otaToolsPath, "bin/avbtool")
+	if err != nil {
+		return fmt.Errorf("failed to extract bin/avbtool from otatools.zip: %w", err)
+	}
+	log.Printf("Downloaded avbtool binary to local path: %s\n", extractedFile)
+	if err := makeExecutable(extractedFile); err != nil {
+		return fmt.Errorf("making avbtool binary executable: %w", err)
+	}
+	s.service.AVBToolPath = extractedFile
+	return nil
+}
+
 // makeExecutable changes a file's mode to be executable by all users.
 func makeExecutable(path string) error {
 	if runtime.GOOS == "windows" {
@@ -97,6 +129,38 @@ func makeExecutable(path string) error {
 		return fmt.Errorf("changing mode of %s from %v to %v: %w", path, currentMode, newMode, err)
 	}
 	return nil
+}
+
+// extractFileFromZip searches for a specific file within a zip archive,
+// extracts it, and saves it to a new temporary file.
+// It returns the path to the extracted file.
+func extractFileFromZip(zipPath, fileToExtract string) (string, error) {
+	r, err := zip.OpenReader(zipPath)
+	if err != nil {
+		return "", fmt.Errorf("failed to open zip file %s: %w", zipPath, err)
+	}
+	defer r.Close()
+
+	for _, f := range r.File {
+		if f.Name != fileToExtract {
+			continue
+		}
+		zippedFile, err := f.Open()
+		if err != nil {
+			return "", fmt.Errorf("failed to open file %s inside zip: %w", fileToExtract, err)
+		}
+		defer zippedFile.Close()
+		tempFile, err := os.CreateTemp("", fmt.Sprintf("extracted-*-%s", filepath.Base(fileToExtract)))
+		if err != nil {
+			return "", fmt.Errorf("failed to create temporary file: %w", err)
+		}
+		_, err = io.Copy(tempFile, zippedFile)
+		if err != nil {
+			return "", fmt.Errorf("failed to copy zip member to temporary file: %w", err)
+		}
+		return tempFile.Name(), nil
+	}
+	return "", fmt.Errorf("file %s not found in zip archive %s", fileToExtract, zipPath)
 }
 
 func (s *DownloadArtifactsState) Next() commonutils.ServiceState {
