@@ -177,6 +177,10 @@ func (s *Server) ReleaseDevice(ctx context.Context, r *api.ReleaseDeviceRequest)
 func (s *Server) ExtendLease(ctx context.Context, r *api.ExtendLeaseRequest) (*api.ExtendLeaseResponse, error) {
 	logging.Debugf(ctx, "ExtendLease: received ExtendLeaseRequest %v", r)
 
+	if r.GetIdempotencyKey() == "" {
+		return nil, status.Error(codes.InvalidArgument, "ExtendLease: idempotency key is required")
+	}
+
 	// Check idempotency of ExtendLeaseRequest. Return request if it is a
 	// duplicate.
 	rsp, err := controller.CheckExtensionIdempotency(ctx, s.ServiceClients.DBClient.Conn, r.GetIdempotencyKey())
