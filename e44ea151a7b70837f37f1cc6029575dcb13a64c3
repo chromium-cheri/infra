@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b54d7fa_0b037332",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-30T02:30:14Z",
+      "side": 1,
+      "message": "\u003e I prefer this as it is more easy to understand what will retry and ho\n\nThen could you elaborate that more in description?\n\n\u003e noticed that luci retry didn\u0027t use randomized jitter.\n\nYou can send patch to luci\u0027s retry package if you want jitter then?",
+      "parentUuid": "10691bc2_dbc99764",
+      "revId": "e44ea151a7b70837f37f1cc6029575dcb13a64c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f80aece_2ec3703b",
         "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
         "patchSetId": 2

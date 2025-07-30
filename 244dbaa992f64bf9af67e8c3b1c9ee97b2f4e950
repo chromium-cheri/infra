@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a0221b_b31d8816",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-30T02:30:14Z",
+      "side": 1,
+      "message": "Better to use bool then?",
+      "range": {
+        "startLine": 69,
+        "startChar": 24,
+        "endLine": 69,
+        "endChar": 36
+      },
+      "revId": "244dbaa992f64bf9af67e8c3b1c9ee97b2f4e950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
