@@ -1,5 +1,5 @@
 module testpkg
 
-go 1.21.9
+go 1.24.3
 
 require example.com v1.0.0
