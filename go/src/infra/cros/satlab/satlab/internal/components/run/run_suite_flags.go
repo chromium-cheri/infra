@@ -40,6 +40,7 @@ type runFlags struct {
 	dynamicTrv2      bool
 	local            bool
 	maxTimeout       bool
+	skipProvisioning bool
 	timeoutMins      int
 	tagIncludes      []string
 	tagExcludes      []string
@@ -71,6 +72,7 @@ func registerRunFlags(c *run) {
 	c.Flags.BoolVar(&c.cft, "cft", true, "whether to use CFT execution framework")
 	c.Flags.BoolVar(&c.trv2, "trv2", false, "whether to use Test Runner v2")
 	c.Flags.BoolVar(&c.dynamicTrv2, "dynamic-trv2", false, "whether to use Dynamic Test Runner v2")
+	c.Flags.BoolVar(&c.skipProvisioning, "skip-provisioning", false, "whether to skip installation of Desktop OS on the DUT before the tests")
 	c.Flags.BoolVar(&c.local, "local", false, "whether to execute tests on local satlab")
 	c.Flags.IntVar(&c.timeoutMins, "timeout-mins", 0, "how many minutes to time build out after")
 	c.Flags.BoolVar(&c.maxTimeout, "max-timeout", false, "DEPRECATED: Use `-timeout-mins` instead")
