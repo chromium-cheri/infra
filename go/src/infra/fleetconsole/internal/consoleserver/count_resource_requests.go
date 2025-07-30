@@ -66,12 +66,19 @@ func (frontend *FleetConsoleFrontend) CountResourceRequests(ctx context.Context,
 	}
 
 	return &fleetconsolerpc.CountResourceRequestsResponse{
-		Total:            int32(total.(int64)),
-		InProgress:       int32(ffInProgress.(int64)),
-		Completed:        int32(ffComplete.(int64)),
-		MaterialSourcing: int32(msInProgress.(int64)),
-		Build:            int32(buildInProgress.(int64)),
-		Qa:               int32(qaInProgress.(int64)),
-		Config:           int32(configInProgress.(int64)),
+		Total:            safeToInt32(total),
+		InProgress:       safeToInt32(ffInProgress),
+		Completed:        safeToInt32(ffComplete),
+		MaterialSourcing: safeToInt32(msInProgress),
+		Build:            safeToInt32(buildInProgress),
+		Qa:               safeToInt32(qaInProgress),
+		Config:           safeToInt32(configInProgress),
 	}, nil
+}
+
+func safeToInt32(v any) int32 {
+	if v == nil {
+		return 0
+	}
+	return int32(v.(int64))
 }
