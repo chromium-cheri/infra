@@ -1315,7 +1315,7 @@ func validateDUTsForBrowserTest(ctx context.Context, machinelse *ufspb.MachineLS
 				util.ChromiumPool, util.RemoveZonePrefix(ufspb.Zone_ZONE_SFO36_OS_CHROMIUM.String()), machine.GetName())
 		}
 		if util.IsInChromePool(pools) != util.IsChromeLegacyHost(machinelse.GetName()) {
-			return status.Error(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and in pool 'chrome'\n")
+			return status.Errorf(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and have pool prefix 'chrome.'\n")
 		}
 	}
 	return nil

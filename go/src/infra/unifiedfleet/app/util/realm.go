@@ -240,6 +240,9 @@ func IsInChromePool(pools []string) bool {
 		if p == ChromePool {
 			return true
 		}
+		if strings.HasPrefix(p, fmt.Sprintf("%s.", ChromePool)) {
+			return true
+		}
 	}
 	return false
 }
