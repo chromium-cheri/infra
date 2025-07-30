@@ -100,7 +100,7 @@ func (cmd *FetchCrashesCmd) Execute(ctx context.Context) error {
 	step, ctx := build.StartStep(ctx, "Fetch crashes from DUT")
 	defer func() { step.End(err) }()
 
-	if cmd.DutServerAddress == nil {
+	if cmd.DutServerAddress == nil || cmd.DutServerAddress.Port == 0 || cmd.DutServerAddress.Address == "" {
 		logging.Infof(ctx, "CrosDut service not available")
 		return nil
 	}
