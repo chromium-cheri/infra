@@ -38,7 +38,7 @@ deps = {
 
       {
         'package': 'infra/tools/cloudbuildhelper/${{os=mac,linux}}-${{arch=amd64}}',
-        'version': 'git_revision:3b9e27bed671c4f4de5ec6c451e83d2e145e126b',
+        'version': 'git_revision:03dcd228407070834a49e65e41c271d54ac8a57d',
       },
 
       # TODO: These should be built via 3pp instead.
