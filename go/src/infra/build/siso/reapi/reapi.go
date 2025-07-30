@@ -29,12 +29,11 @@ import (
 	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/cipd/version"
-
 	"go.chromium.org/infra/build/siso/auth/cred"
 	"go.chromium.org/infra/build/siso/o11y/clog"
 	"go.chromium.org/infra/build/siso/o11y/iometrics"
 	"go.chromium.org/infra/build/siso/reapi/digest"
+	"go.chromium.org/infra/build/siso/version"
 )
 
 // Option contains options of remote exec API.
@@ -432,11 +431,22 @@ func (c *Client) UpdateActionResult(ctx context.Context, d digest.Digest, result
 
 // NewContext returns new context with request metadata.
 func NewContext(ctx context.Context, rmd *rpb.RequestMetadata) context.Context {
-	ver, err := version.GetStartupVersion()
-	if err == nil {
+	cmdver := version.Info
+	switch {
+	case cmdver["cipd_instance_id"] != "":
 		rmd.ToolDetails = &rpb.ToolDetails{
-			ToolName:    ver.PackageName,
-			ToolVersion: ver.InstanceID,
+			ToolName:    cmdver["cipd_package_name"],
+			ToolVersion: cmdver["cipd_instance_id"],
+		}
+	case cmdver["go_module_path"] != "":
+		rmd.ToolDetails = &rpb.ToolDetails{
+			ToolName:    "siso " + cmdver["go_module_path"],
+			ToolVersion: cmdver["go_module_version"],
+		}
+	default:
+		rmd.ToolDetails = &rpb.ToolDetails{
+			ToolName:    "siso",
+			ToolVersion: "unknown",
 		}
 	}
 	// Append metadata to the context.
