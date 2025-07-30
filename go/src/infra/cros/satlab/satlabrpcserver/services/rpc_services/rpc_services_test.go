@@ -1160,7 +1160,24 @@ func TestListEnrolledDutsShouldSuccess(t *testing.T) {
 	ctx := context.Background()
 	// Create a mock data
 	s := createMockServer(t)
-	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(nil, nil)
+	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(
+		&swarmingapi.BotInfoListResponse{
+			Items: []*swarmingapi.BotInfo{
+				{
+					BotId: fmt.Sprintf("%s%s", site.GetBotPrefix(), "satlab-0wgatfqi21498062-jeff137-c"),
+					Dimensions: []*swarmingapi.StringListPair{
+						{
+							Key:   site.LabelBoardTag,
+							Value: []string{"atlas"},
+						},
+						{
+							Key:   site.LabelModelTag,
+							Value: []string{"atlas"},
+						},
+					},
+				},
+			},
+		}, nil)
 
 	s.commandExecutor = shivasTestHelper(true)
 	req := &pb.ListEnrolledDutsRequest{}
@@ -1172,7 +1189,7 @@ func TestListEnrolledDutsShouldSuccess(t *testing.T) {
 	}
 
 	// ignore pb fields in `FirmwareUpdateCommandOutput`
-	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListEnrolledDutsResponse{}, pb.Dut{})
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListEnrolledDutsResponse{}, pb.Dut{}, pb.BotInfo{}, pb.StringListPair{})
 
 	// Create a expected result
 	expected := &pb.ListEnrolledDutsResponse{
@@ -1186,6 +1203,19 @@ func TestListEnrolledDutsShouldSuccess(t *testing.T) {
 				Board:         "atlas",
 				State:         "unknown",
 				HasPermission: true,
+				BotInfo: &pb.BotInfo{
+					BotState: pb.BotInfo_IDLE,
+					Dimensions: []*pb.StringListPair{
+						{
+							Key:    site.LabelBoardTag,
+							Values: []string{"atlas"},
+						},
+						{
+							Key:    site.LabelModelTag,
+							Values: []string{"atlas"},
+						},
+					},
+				},
 			},
 		},
 	}
@@ -1224,7 +1254,24 @@ func TestListConnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 	// Create a mock data
 	s := createMockServer(t)
 
-	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(nil, nil)
+	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(
+		&swarmingapi.BotInfoListResponse{
+			Items: []*swarmingapi.BotInfo{
+				{
+					BotId: fmt.Sprintf("%s%s", site.GetBotPrefix(), "satlab-0wgatfqi21498062-jeff137-c"),
+					Dimensions: []*swarmingapi.StringListPair{
+						{
+							Key:   site.LabelBoardTag,
+							Value: []string{"atlas"},
+						},
+						{
+							Key:   site.LabelModelTag,
+							Value: []string{"atlas"},
+						},
+					},
+				},
+			},
+		}, nil)
 	s.dutService.(*mk.MockDUTServices).On("GetUSBDevicePaths", ctx).Return([]enumeration.USBDevice{}, nil)
 	s.dutService.(*mk.MockDUTServices).On("GetConnectedIPs", ctx).Return([]dut_services.Device{
 		{IP: "192.168.231.222", MACAddress: "00:14:3d:14:c4:02", IsPingable: true, HasTestImage: true, CCDStatus: "Unknown"},
@@ -1246,7 +1293,7 @@ func TestListConnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 	}
 
 	// ignore pb fields in `FirmwareUpdateCommandOutput`
-	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListDutsResponse{}, pb.Dut{})
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListDutsResponse{}, pb.Dut{}, pb.BotInfo{}, pb.StringListPair{})
 	// Create a expected result
 	expected := &pb.ListDutsResponse{
 		Duts: []*pb.Dut{
@@ -1261,9 +1308,21 @@ func TestListConnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 				HasTestImage:  true,
 				MacAddress:    "00:14:3d:14:c4:02",
 				State:         "unknown",
-				BotInfo:       nil,
 				CcdStatus:     "Unknown",
 				HasPermission: true,
+				BotInfo: &pb.BotInfo{
+					BotState: pb.BotInfo_IDLE,
+					Dimensions: []*pb.StringListPair{
+						{
+							Key:    site.LabelBoardTag,
+							Values: []string{"atlas"},
+						},
+						{
+							Key:    site.LabelModelTag,
+							Values: []string{"atlas"},
+						},
+					},
+				},
 			},
 			{
 				Name:          "",
@@ -1301,7 +1360,24 @@ func TestListDisconnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 
 	s := createMockServer(t)
 
-	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(nil, nil)
+	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(
+		&swarmingapi.BotInfoListResponse{
+			Items: []*swarmingapi.BotInfo{
+				{
+					BotId: fmt.Sprintf("%s%s", site.GetBotPrefix(), "satlab-0wgatfqi21498062-jeff137-c"),
+					Dimensions: []*swarmingapi.StringListPair{
+						{
+							Key:   site.LabelBoardTag,
+							Value: []string{"atlas"},
+						},
+						{
+							Key:   site.LabelModelTag,
+							Value: []string{"atlas"},
+						},
+					},
+				},
+			},
+		}, nil)
 	s.dutService.(*mk.MockDUTServices).On("GetUSBDevicePaths", ctx).Return([]enumeration.USBDevice{}, nil)
 	s.dutService.(*mk.MockDUTServices).On("GetConnectedIPs", ctx).Return([]dut_services.Device{
 		{IP: "192.168.231.222", MACAddress: "00:14:3d:14:c4:02", IsPingable: false, HasTestImage: false, CCDStatus: "Unknown"},
@@ -1324,7 +1400,7 @@ func TestListDisconnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 	}
 
 	// ignore pb fields in `FirmwareUpdateCommandOutput`
-	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListDutsResponse{}, pb.Dut{})
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListDutsResponse{}, pb.Dut{}, pb.BotInfo{}, pb.StringListPair{})
 
 	// Create a expected result
 	expected := &pb.ListDutsResponse{
@@ -1342,6 +1418,19 @@ func TestListDisconnectedAndEnrolledDutsShouldSuccess(t *testing.T) {
 				State:         "unknown",
 				CcdStatus:     "Unknown",
 				HasPermission: true,
+				BotInfo: &pb.BotInfo{
+					BotState: pb.BotInfo_IDLE,
+					Dimensions: []*pb.StringListPair{
+						{
+							Key:    site.LabelBoardTag,
+							Values: []string{"atlas"},
+						},
+						{
+							Key:    site.LabelModelTag,
+							Values: []string{"atlas"},
+						},
+					},
+				},
 			},
 			{
 				Name:          "",
@@ -1525,7 +1614,24 @@ func TestListConnectedAndEnrolledDutsWithoutGetBoardAndModelInformationShouldSuc
 
 	// Create a mock data
 	s := createMockServer(t)
-	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(nil, nil)
+	s.swarmingService.(*services.MockISwarmingService).EXPECT().ListBots(ctx, gomock.Any()).Return(
+		&swarmingapi.BotInfoListResponse{
+			Items: []*swarmingapi.BotInfo{
+				{
+					BotId: fmt.Sprintf("%s%s", site.GetBotPrefix(), "satlab-0wgatfqi21498062-jeff137-c"),
+					Dimensions: []*swarmingapi.StringListPair{
+						{
+							Key:   site.LabelBoardTag,
+							Value: []string{"atlas"},
+						},
+						{
+							Key:   site.LabelModelTag,
+							Value: []string{"atlas"},
+						},
+					},
+				},
+			},
+		}, nil)
 	s.dutService.(*mk.MockDUTServices).On("GetUSBDevicePaths", ctx).Return([]enumeration.USBDevice{}, nil)
 	s.dutService.(*mk.MockDUTServices).On("GetConnectedIPs", ctx).Return([]dut_services.Device{
 		{IP: "192.168.231.222", MACAddress: "00:14:3d:14:c4:02", IsPingable: true, HasTestImage: true, CCDStatus: "Unknown"},
@@ -1546,7 +1652,7 @@ func TestListConnectedAndEnrolledDutsWithoutGetBoardAndModelInformationShouldSuc
 	}
 
 	// ignore pb fields in `FirmwareUpdateCommandOutput`
-	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListDutsResponse{}, pb.Dut{})
+	ignorePBFieldOpts := cmpopts.IgnoreUnexported(pb.ListDutsResponse{}, pb.Dut{}, pb.BotInfo{}, pb.StringListPair{})
 	// Create a expected result
 	expected := &pb.ListDutsResponse{
 		Duts: []*pb.Dut{
@@ -1563,6 +1669,19 @@ func TestListConnectedAndEnrolledDutsWithoutGetBoardAndModelInformationShouldSuc
 				State:         "unknown",
 				CcdStatus:     "Unknown",
 				HasPermission: true,
+				BotInfo: &pb.BotInfo{
+					BotState: pb.BotInfo_IDLE,
+					Dimensions: []*pb.StringListPair{
+						{
+							Key:    site.LabelBoardTag,
+							Values: []string{"atlas"},
+						},
+						{
+							Key:    site.LabelModelTag,
+							Values: []string{"atlas"},
+						},
+					},
+				},
 			},
 			{
 				Name:          "",
@@ -2153,6 +2272,14 @@ func TestListConnectedAndEnrolledDutsShouldSuccessWithBotInfo(t *testing.T) {
 						Key:   "drone",
 						Value: []string{"satlab-satlab-id"},
 					},
+					{
+						Key:   site.LabelBoardTag,
+						Value: []string{"atlas"},
+					},
+					{
+						Key:   site.LabelModelTag,
+						Value: []string{"atlas"},
+					},
 				},
 				BotId:       "satlab-0wgatfqi21498062-jeff137-c",
 				IsDead:      false,
@@ -2220,6 +2347,14 @@ func TestListConnectedAndEnrolledDutsShouldSuccessWithBotInfo(t *testing.T) {
 						{
 							Key:    "drone",
 							Values: []string{"satlab-satlab-id"},
+						},
+						{
+							Key:    site.LabelBoardTag,
+							Values: []string{"atlas"},
+						},
+						{
+							Key:    site.LabelModelTag,
+							Values: []string{"atlas"},
 						},
 					},
 				},
