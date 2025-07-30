@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58a78af5_66fd8f9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-07-30T21:03:27Z",
+      "side": 1,
+      "message": "your link is not working for me.",
+      "parentUuid": "72e1333a_459fd3dc",
+      "revId": "74a37a16c8a41fbcc38ae10bc725a0fe0e08b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18fdba8c_ba2f0493",
         "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-30T20:53:09Z",
       "side": 1,
       "message": "why do we need here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 47,
+        "endLine": 269,
+        "endChar": 67
+      },
+      "revId": "74a37a16c8a41fbcc38ae10bc725a0fe0e08b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f722819_a627a989",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2025-07-30T21:03:27Z",
+      "side": 1,
+      "message": "not sure, it\u0027s added by AI to avoid lint error in vscode I think.",
+      "parentUuid": "18fdba8c_ba2f0493",
       "range": {
         "startLine": 269,
         "startChar": 47,
