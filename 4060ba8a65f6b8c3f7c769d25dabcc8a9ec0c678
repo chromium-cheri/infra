@@ -22,6 +22,30 @@
       },
       "revId": "4060ba8a65f6b8c3f7c769d25dabcc8a9ec0c678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ad64bc_237b91d4",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-07-30T09:16:24Z",
+      "side": 1,
+      "message": "+1 here, else we have a case of broken dependency chain that will impede the processing of logs.",
+      "parentUuid": "e5b5e4b4_2970f39b",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 0
+      },
+      "revId": "4060ba8a65f6b8c3f7c769d25dabcc8a9ec0c678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
