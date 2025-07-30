@@ -33,7 +33,7 @@ func (s CrOSPostInstallState) Execute(ctx context.Context, log *log.Logger) (*an
 		commands.NewStopSystemDaemonsCommand(ctx, s.service),
 		commands.NewProvisionStatefulCommand(ctx, s.service),
 		commands.NewRebootCommand(ctx, s.service),
-		commands.NewOverwriteInstalCommand(ctx, s.service),
+		commands.NewOverwriteInstallCommand(ctx, s.service),
 		commands.NewGetRootInfoCommand(ctx, s.service),
 	}
 
