@@ -115,7 +115,7 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 			}
 
 			pool := pools[0]
-			schedukeAPI, err := schedulers.NewSchedukeClientForAutomation(callCtx, pool)
+			schedukeAPI, err := schedulers.NewSchedukeClientAsCredentialsForwarder(callCtx, pool)
 			if err != nil {
 				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
 					UnitName: unitName,
