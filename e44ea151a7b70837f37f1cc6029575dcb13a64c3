@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24adb686_46dce801",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-30T02:17:17Z",
+      "side": 1,
+      "message": "Let me ask for more clarification of motivation of this change in http://b/435024456#comment2.",
+      "revId": "e44ea151a7b70837f37f1cc6029575dcb13a64c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f80aece_2ec3703b",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-30T02:17:17Z",
+      "side": 1,
+      "message": "Add comment for authRetry?",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "e44ea151a7b70837f37f1cc6029575dcb13a64c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
