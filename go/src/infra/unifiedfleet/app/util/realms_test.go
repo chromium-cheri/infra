@@ -139,3 +139,50 @@ func TestToUFSRealm(t *testing.T) {
 		})
 	}
 }
+
+func TestIsInChromePool(t *testing.T) {
+	t.Parallel()
+	tests := []struct {
+		name   string
+		pools  []string
+		wanted bool
+	}{
+		{
+			name:   "empty pools",
+			pools:  []string{},
+			wanted: false,
+		},
+		{
+			name:   "pool is 'chrome'",
+			pools:  []string{"chrome"},
+			wanted: true,
+		},
+		{
+			name:   "pool has 'chrome.' prefix",
+			pools:  []string{"chrome.tests"},
+			wanted: true,
+		},
+		{
+			name:   "multiple pools with 'chrome'",
+			pools:  []string{"other", "chrome"},
+			wanted: true,
+		},
+		{
+			name:   "multiple pools with 'chrome.' prefix",
+			pools:  []string{"other", "chrome.tests"},
+			wanted: true,
+		},
+		{
+			name:   "no matching pools",
+			pools:  []string{"chromium", "other"},
+			wanted: false,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			got := IsInChromePool(tt.pools)
+			assert.Loosely(t, got, should.Equal(tt.wanted))
+		})
+	}
+}
