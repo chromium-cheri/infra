@@ -16,6 +16,24 @@
       "message": "```suggestion\n  ZONE_SFP_87 \u003d 107; // \"sfp_87\" // Zone for SfP assets for partner // Testhaus ID:87;\n  // ZONE_SFP_88 - intentionally skipped\n  // ZONE_SFP_89 - intentionally skipped\n  // ZONE_SFP_90 - intentionally skipped\n```",
       "revId": "cc47bb5e519e54f98e7bfc8b22576bdd4136f0e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c9a97e_3de9c283",
+        "filename": "go/src/infra/unifiedfleet/api/v1/models/location.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-07-30T10:22:26Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "5c4b26c3_ef6a9c7d",
+      "revId": "cc47bb5e519e54f98e7bfc8b22576bdd4136f0e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
