@@ -8,6 +8,9 @@ import (
 	"context"
 	"testing"
 
+	"go.chromium.org/chromiumos/config/go/test/api"
+	dut_api "go.chromium.org/chromiumos/config/go/test/lab/api"
+
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
@@ -20,6 +23,8 @@ import (
 
 type UnsupportedStateKeeper struct {
 	interfaces.StateKeeper
+
+	CrosTestRunnerRequest *api.CrosTestRunnerDynamicRequest
 }
 
 func TestBuildInputValidationCmdDeps_UnsupportedSK(t *testing.T) {
@@ -41,6 +46,124 @@ func TestBuildInputValidationCmdDeps_MissingDeps(t *testing.T) {
 		cmd := commands.NewBuildInputValidationCmd()
 		err := cmd.ExtractDependencies(ctx, sk)
 		assert.Loosely(t, err, should.NotBeNil)
+	})
+}
+
+func TestBuildInputValidationCmdDeps_BadBuildMatch(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Bad Build Match", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		sk := &data.HwTestStateKeeper{
+			ChromeOsBadBuilds: []map[string]string{
+				{"build": "R140-16354.0.0", "board": "brya", "model": "kano"},   // No match
+				{"build": "R140-16355.0.0", "board": "brya", "model": "kano"},   // Match
+				{"build": "R140-16355.0.0", "board": "brya", "model": "redrix"}, // No Match
+			},
+			CrosTestRunnerRequest: &api.CrosTestRunnerDynamicRequest{
+				Params: &api.CrosTestRunnerParams{
+					PrimaryDut: &dut_api.DutModel{
+						BuildTarget: "brya",
+						ModelName:   "kano",
+					},
+					Keyvals: map[string]string{
+						"build": "brya-snapshot/R140-16355.0.0-111786-8708919740588105873",
+					},
+				},
+			},
+		}
+
+		cmd := commands.NewBuildInputValidationCmd()
+		cmd.ExtractDependencies(ctx, sk)
+
+		err := cmd.Execute(ctx)
+		assert.Loosely(t, err, should.NotBeNil)
+	})
+}
+
+func TestBuildInputValidationCmdDeps_BadBuild_NoMatch_DifferentBuild(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Bad Build No Match On Build Id", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		sk := &data.HwTestStateKeeper{
+			ChromeOsBadBuilds: []map[string]string{
+				{"build": "R140-16355.0.0", "board": "brya", "model": "kano"},
+			},
+			CrosTestRunnerRequest: &api.CrosTestRunnerDynamicRequest{
+				Params: &api.CrosTestRunnerParams{
+					PrimaryDut: &dut_api.DutModel{
+						BuildTarget: "brya",
+						ModelName:   "kano",
+					},
+					Keyvals: map[string]string{
+						"build": "brya-snapshot/R140-16356.0.0-111786-8708919740588105873",
+					},
+				},
+			},
+		}
+
+		cmd := commands.NewBuildInputValidationCmd()
+		cmd.ExtractDependencies(ctx, sk)
+
+		err := cmd.Execute(ctx)
+		assert.Loosely(t, err, should.BeNil)
+	})
+}
+
+func TestBuildInputValidationCmdDeps_BadBuild_NoMatch_DifferentDutModel(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Bad Build Match on build id but not DUT model", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		sk := &data.HwTestStateKeeper{
+			ChromeOsBadBuilds: []map[string]string{
+				{"build": "R140-16355.0.0", "board": "brya", "model": "kano"},
+			},
+			CrosTestRunnerRequest: &api.CrosTestRunnerDynamicRequest{
+				Params: &api.CrosTestRunnerParams{
+					PrimaryDut: &dut_api.DutModel{
+						BuildTarget: "brya",
+						ModelName:   "redrix",
+					},
+					Keyvals: map[string]string{
+						"build": "brya-snapshot/R140-16355.0.0-111786-8708919740588105873",
+					},
+				},
+			},
+		}
+
+		cmd := commands.NewBuildInputValidationCmd()
+		cmd.ExtractDependencies(ctx, sk)
+
+		err := cmd.Execute(ctx)
+		assert.Loosely(t, err, should.BeNil)
+	})
+}
+
+func TestBuildInputValidationCmdDeps_BadBuild_NoMatch_DifferentDutBoard(t *testing.T) {
+	t.Parallel()
+	ftt.Run("Bad Build Match on build id but not DUT board", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		sk := &data.HwTestStateKeeper{
+			ChromeOsBadBuilds: []map[string]string{
+				{"build": "R140-16355.0.0", "board": "nissa", "model": "kano"}, // Likely not even possible, but different board same model should fail to match as well.
+			},
+			CrosTestRunnerRequest: &api.CrosTestRunnerDynamicRequest{
+				Params: &api.CrosTestRunnerParams{
+					PrimaryDut: &dut_api.DutModel{
+						BuildTarget: "brya",
+						ModelName:   "redrix",
+					},
+					Keyvals: map[string]string{
+						"build": "brya-snapshot/R140-16355.0.0-111786-8708919740588105873",
+					},
+				},
+			},
+		}
+
+		cmd := commands.NewBuildInputValidationCmd()
+		cmd.ExtractDependencies(ctx, sk)
+
+		err := cmd.Execute(ctx)
+		assert.Loosely(t, err, should.BeNil)
 	})
 }
 
