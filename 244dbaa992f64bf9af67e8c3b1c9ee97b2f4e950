@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c500fb8_93b56322",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-30T02:42:56Z",
+      "side": 1,
+      "message": "```suggestion\nsiso: Replace go.chromium.org/luci/common/retry with a custom retry logic\n```",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 64
+      },
+      "revId": "244dbaa992f64bf9af67e8c3b1c9ee97b2f4e950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29a0221b_b31d8816",
         "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
         "patchSetId": 3
