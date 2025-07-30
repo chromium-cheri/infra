@@ -16,7 +16,7 @@ from recipe_engine import recipe_api
 
 
 # Version of `cloudbuildhelper` to use by default.
-CBH_VERSION = 'git_revision:a3e0efd8e13d9f77fffc7f536da450d9fdd7fd56'
+CBH_VERSION = 'git_revision:3b9e27bed671c4f4de5ec6c451e83d2e145e126b'
 
 
 class CloudBuildHelperApi(recipe_api.RecipeApi):

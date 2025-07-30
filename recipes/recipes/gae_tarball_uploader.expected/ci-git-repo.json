@@ -218,7 +218,7 @@
       "ensure-directory",
       "--mode",
       "0o777",
-      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/d9a7ed2af3d7e8823895c3916da35579f489ee79739eb43530dcda5edea7468b"
+      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/12cb3667bc65a20075f1c9ac3cde2602941832240d4d053a15a9681c7cc439ec"
     ],
     "infra_step": true,
     "luci_context": {
@@ -243,9 +243,9 @@
       "cipd",
       "ensure",
       "-root",
-      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/d9a7ed2af3d7e8823895c3916da35579f489ee79739eb43530dcda5edea7468b",
+      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/12cb3667bc65a20075f1c9ac3cde2602941832240d4d053a15a9681c7cc439ec",
       "-ensure-file",
-      "infra/tools/cloudbuildhelper/${platform} git_revision:a3e0efd8e13d9f77fffc7f536da450d9fdd7fd56",
+      "infra/tools/cloudbuildhelper/${platform} git_revision:3b9e27bed671c4f4de5ec6c451e83d2e145e126b",
       "-max-threads",
       "0",
       "-json-output",
@@ -271,7 +271,7 @@
       "@@@STEP_LOG_LINE@json.output@  \"result\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"\": [@@@",
       "@@@STEP_LOG_LINE@json.output@      {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-git_revision:a3e\",@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"instance_id\": \"resolved-instance_id-of-git_revision:3b9\",@@@",
       "@@@STEP_LOG_LINE@json.output@        \"package\": \"infra/tools/cloudbuildhelper/resolved-platform\"@@@",
       "@@@STEP_LOG_LINE@json.output@      }@@@",
       "@@@STEP_LOG_LINE@json.output@    ]@@@",
@@ -282,7 +282,7 @@
   },
   {
     "cmd": [
-      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/d9a7ed2af3d7e8823895c3916da35579f489ee79739eb43530dcda5edea7468b/cloudbuildhelper",
+      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/12cb3667bc65a20075f1c9ac3cde2602941832240d4d053a15a9681c7cc439ec/cloudbuildhelper",
       "version"
     ],
     "luci_context": {
@@ -304,7 +304,7 @@
   },
   {
     "cmd": [
-      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/d9a7ed2af3d7e8823895c3916da35579f489ee79739eb43530dcda5edea7468b/cloudbuildhelper",
+      "[START_DIR]/cipd_tool/infra/tools/cloudbuildhelper/12cb3667bc65a20075f1c9ac3cde2602941832240d4d053a15a9681c7cc439ec/cloudbuildhelper",
       "upload",
       "[CACHE]/builder/repo/build/gae/target.yaml",
       "-canonical-tag",
