@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"sync"
@@ -43,7 +44,7 @@ func delFromGS(ctx context.Context, bucket *storage.BucketHandle, prefix string,
 				objName := prefix + filepath.ToSlash(filename)
 				errorChan <- retry.Retry(ctx, transient.Only(retry.Default), func() error {
 					if err := bucket.Object(objName).Delete(ctx); err != nil {
-						if err == storage.ErrObjectNotExist {
+						if errors.Is(err, storage.ErrObjectNotExist) {
 							return nil
 						}
 						return fmt.Errorf("Failed to delete object '%s': %w", objName, err)

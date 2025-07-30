@@ -65,7 +65,7 @@ func pathHandler(w http.ResponseWriter, req *http.Request) {
 	if err != nil {
 		log.Printf("failed to fetch attributes for %s: %v", path, err)
 		errString := err.Error()
-		if err == storage.ErrObjectNotExist {
+		if errors.Is(err, storage.ErrObjectNotExist) {
 			http.Error(w, errString, http.StatusNotFound)
 		} else {
 			http.Error(w, errString, http.StatusInternalServerError)

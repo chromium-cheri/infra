@@ -120,7 +120,7 @@ func (s *Storage) Check(ctx context.Context, name string) (*Object, error) {
 	logging.Infof(ctx, "Checking presence of %s...", obj)
 
 	switch attrs, err := s.client.Bucket(s.bucket).Object(obj.Name).Attrs(ctx); {
-	case err == storage.ErrObjectNotExist:
+	case errors.Is(err, storage.ErrObjectNotExist):
 		return nil, nil
 	case err != nil:
 		return nil, errors.Fmt("failed to check object attrs: %w", err)
