@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d417c1_5cab8803",
+        "filename": "go/src/infra/build/siso/build/deps_gcc.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T09:36:41Z",
+      "side": 1,
+      "message": "there was such case before. (dargs is given via siso config)",
+      "parentUuid": "4bfcfff3_141658a7",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 0
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f248e83e_51e5c058",
@@ -250,6 +274,30 @@
       "side": 1,
       "message": "To be honest, `Deps` doesn\u0027t indicate running a command. `RunDeps` at least?",
       "parentUuid": "a6289983_7ee284bc",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 9
+      },
+      "revId": "23e5de93788ed493f53b3206b48c622953f325bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9bc3e7_09004763",
+        "filename": "go/src/infra/build/siso/toolsupport/gccutil/deps.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T09:36:41Z",
+      "side": 1,
+      "message": "It\u0027s function to get deps.",
+      "parentUuid": "0bab2c01_b5b15554",
       "range": {
         "startLine": 57,
         "startChar": 5,
