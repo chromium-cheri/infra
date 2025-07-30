@@ -1315,7 +1315,13 @@ func validateDUTsForBrowserTest(ctx context.Context, machinelse *ufspb.MachineLS
 				util.ChromiumPool, util.RemoveZonePrefix(ufspb.Zone_ZONE_SFO36_OS_CHROMIUM.String()), machine.GetName())
 		}
 		if util.IsInChromePool(pools) != util.IsChromeLegacyHost(machinelse.GetName()) {
+<<<<<<< PATCH SET (cc89d2f701aabf6bd77312a3c58e0184a56071ef UFS: Allow realm check for chrome prefixed pools)
+			return status.Errorf(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and have pool prefix 'chrome.'\n")
+||||||| BASE      (c8122442db827ff309f675ce7c12e49b8a000c24 Roll chromiumos/config from 1b60aee78257 to b10e034a51c2 (1 )
+			return status.Errorf(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and in pool 'chrome'\n")
+=======
 			return status.Error(codes.FailedPrecondition, "chrome DUTs has to have prefix of 'chrome-' and in pool 'chrome'\n")
+>>>>>>> BASE      (eb75e171dba515ec71765cb6a3967be9338ff4a7 siso: remove dependency to go.chromium.org/luci/common/syste)
 		}
 	}
 	return nil
