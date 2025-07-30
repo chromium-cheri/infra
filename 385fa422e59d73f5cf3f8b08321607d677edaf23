@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5438cf6e_3347947b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-30T01:52:00Z",
+      "side": 1,
+      "message": "looking for feedback on if this change makes sense in general",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c489010e_972a5ac9",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-30T01:52:00Z",
+      "side": 1,
+      "message": "does this make sense as a separate phase?",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
