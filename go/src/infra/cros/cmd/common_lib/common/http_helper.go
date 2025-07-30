@@ -123,9 +123,18 @@ func SilentLoginHTTPClient(ctx context.Context, authOpts auth.Options) (*http.Cl
 	return c, nil
 }
 
-// GCPHTTPClient initializes an HTTP client for use in a GCP environment.
+// GCPHTTPClient initializes an HTTP client for use in a GCP environment using luciauth.AsSelf.
 func GCPHTTPClient(ctx context.Context, rpcOpts ...luciauth.RPCOption) (*http.Client, error) {
 	t, err := luciauth.GetRPCTransport(ctx, luciauth.AsSelf, rpcOpts...)
+	if err != nil {
+		return nil, errors.Annotate(err, "creating transport for GAE HTTP client").Err()
+	}
+	return &http.Client{Transport: t}, nil
+}
+
+// GCPHTTPClientAsCredentialsForwarder initializes an HTTP client for use in a GCP environment using luciauth.AsCredentialsForwarder.
+func GCPHTTPClientAsCredentialsForwarder(ctx context.Context, rpcOpts ...luciauth.RPCOption) (*http.Client, error) {
+	t, err := luciauth.GetRPCTransport(ctx, luciauth.AsCredentialsForwarder, rpcOpts...)
 	if err != nil {
 		return nil, errors.Annotate(err, "creating transport for GAE HTTP client").Err()
 	}
