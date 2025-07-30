@@ -85,7 +85,7 @@ enum Lab {
 }
 
 // Zone refers to the different network zones under chrome org
-// Next tag: 108
+// Next tag: 110
 enum Zone {
   ZONE_UNSPECIFIED = 0;
   ZONE_ATLANTA = 1;             // "atl" Building ? Room ?
@@ -200,4 +200,10 @@ enum Zone {
   ZONE_FL1 = 105;
   ZONE_FL2 = 106;
   ZONE_SFP_87 = 107; // "sfp_87" // Zone for SfP assets for partner // Testhaus ID:87;
+  // ZONE_SFP_88 - intentionally skipped
+  // ZONE_SFP_89 - intentionally skipped
+  // ZONE_SFP_90 - intentionally skipped
+  ZONE_SFP_91 = 108; // "sfp_91" // Zone for SfP assets for partner // Testhaus ID:91;
+  // ZONE_SFP_92 - intentionally skipped
+  ZONE_SFP_93 = 109; // "sfp_93" // Zone for SfP assets for partner // Testhaus ID:93;
 }
