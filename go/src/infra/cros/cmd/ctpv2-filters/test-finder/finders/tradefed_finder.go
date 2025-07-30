@@ -37,7 +37,7 @@ func matchTestsForTradefed(testSuites []*api.TestSuite, log *log.Logger, commonP
 	metadata := TranslateTFSrcToMetadata(src)
 	log.Println("Looked for test cases in: ", metadata)
 
-	return finder.MatchedTestsForSuites(metadata, testSuites)
+	return finder.MatchedTestsForSuites(log, metadata, testSuites)
 }
 
 func (ex *TradefedFinder) FindTestsAB(commonParams *commonlib.CommonFilterParams) (*api.InternalTestplan, error) {

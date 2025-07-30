@@ -66,7 +66,7 @@ func matchTestsforAndroidBuildMobly(ctx context.Context, tp *api.InternalTestpla
 	}
 
 	log.Printf("Parsed AndroidBuild metadata: %v", metadata)
-	return finder.MatchedTestsForSuites(metadata, suites)
+	return finder.MatchedTestsForSuites(log, metadata, suites)
 }
 
 func fetchBuildDirectory(ctx context.Context, tp *api.InternalTestplan, log *log.Logger, gcsBasePath string, clientOpts ...option.ClientOption) (string, error) {

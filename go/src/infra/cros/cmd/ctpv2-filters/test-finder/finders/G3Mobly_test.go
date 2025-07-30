@@ -7,6 +7,7 @@ package finders
 
 import (
 	"fmt"
+	"log"
 	"testing"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -47,7 +48,7 @@ func TestSuiteFromTestplan(t *testing.T) {
 		t.Fatalf("got err: %s", err)
 	}
 
-	tests, err := finder.MatchedTestsForSuites(common.GenerateTestMetadata(), suites)
+	tests, err := finder.MatchedTestsForSuites(log.Default(), common.GenerateTestMetadata(), suites)
 	if err != nil {
 		t.Fatalf("got err: %s", err)
 	}

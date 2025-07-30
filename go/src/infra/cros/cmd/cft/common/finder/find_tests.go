@@ -7,6 +7,7 @@ package finder
 
 import (
 	"fmt"
+	"log"
 	"path/filepath"
 	"strings"
 
@@ -129,15 +130,15 @@ func (tm *tagMatcher) match(md *api.TestCaseMetadata) bool {
 }
 
 // MatchedTestsForSuites finds all test metadata that match the specified suites.
-func MatchedTestsForSuites(metadataList []*api.TestCaseMetadata, suites []*api.TestSuite) (tmList []*api.TestCaseMetadata, err error) {
+func MatchedTestsForSuites(log *log.Logger, metadataList []*api.TestCaseMetadata, suites []*api.TestSuite) (tmList []*api.TestCaseMetadata, err error) {
 	// We will allow one metadata object to point to several tests.
 	// this is for the case where we only know about a module level test, and not the children.
 	tests := make(map[string][]string)
 	var tagMatchers []*tagMatcher
 	for _, s := range suites {
 		tcIds := s.GetTestCaseIds()
-		fmt.Println("looking for tcIds", tcIds)
 		if tcIds != nil {
+			log.Println("looking for tcIds", tcIds)
 			for _, t := range tcIds.TestCaseIds {
 				// Here is the given name.
 				clean := getfirstName(t.Value)
@@ -151,6 +152,7 @@ func MatchedTestsForSuites(metadataList []*api.TestCaseMetadata, suites []*api.T
 		}
 		criteria := s.GetTestCaseTagCriteria()
 		if criteria != nil {
+			log.Println("matching on criteria")
 			// create one tag matcher for each test suite that has tags
 			tagMatchers = append(tagMatchers, newTagMatcher(criteria))
 		}

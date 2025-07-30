@@ -36,7 +36,7 @@ func matchTestsforG3Mobly(testSuites []*api.TestSuite, log *log.Logger, commonPa
 	// we will translate this into the strict proto format here.
 	metadata := TranslateG3SrcToMetadata(src)
 
-	return finder.MatchedTestsForSuites(metadata, testSuites)
+	return finder.MatchedTestsForSuites(log, metadata, testSuites)
 }
 
 func (ex *G3MoblyFinder) FindTestsAB(commonParams *commonlib.CommonFilterParams) (*api.InternalTestplan, error) {
