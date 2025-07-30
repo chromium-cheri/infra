@@ -29,7 +29,6 @@ import (
 
 	"go.chromium.org/infra/cmd/shivas/utils"
 	"go.chromium.org/infra/cros/dutstate"
-	"go.chromium.org/infra/cros/satlab/common/asset"
 	"go.chromium.org/infra/cros/satlab/common/dns"
 	"go.chromium.org/infra/cros/satlab/common/dut"
 	"go.chromium.org/infra/cros/satlab/common/dut/shivas"
@@ -893,9 +892,7 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 	d := dut.GetDUT{
 		Racks: satlabRackFilter,
 	}
-	a := asset.GetAsset{
-		Racks: satlabRackFilter,
-	}
+
 	// All Satlab drone names are set as "satlab-<serial number of satlab box>"
 	droneName := fmt.Sprintf("%s-%s", site.Satlab, satlabID)
 	req := &swarmingapi.BotsRequest{
@@ -913,7 +910,7 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 	}
 	botList, err := s.swarmingService.ListBots(ctx, req)
 	if err != nil {
-		logging.Errorf(ctx, "gRPC ListBots failed, couldn't determine swaming bot info", err)
+		logging.Errorf(ctx, "gRPC ListBots failed, couldn't determine swaming bot info, got an error: %v\n", err)
 	}
 
 	HostMap, err := dns.ReadHostsToHostMap(ctx, executor)
@@ -926,12 +923,7 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 		return nil, err
 	}
 
-	assets, err := a.TriggerRun(ctx, executor)
-	if err != nil {
-		return nil, err
-	}
-
-	res := []*pb.Dut{}
+	var res []*pb.Dut
 
 	for _, dut := range duts {
 		e := &pb.Dut{
@@ -947,21 +939,27 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 
 		address := HostMap[dut.Hostname]
 		e.Address = address
-		for _, asset := range assets {
-			if len(dut.Machines) > 0 {
-				if asset.Name == dut.Machines[0] {
-					e.Model = asset.Model
-					e.Board = asset.Info.BuildTarget
-				}
-			}
-		}
 		// Set the swarming bot status information for the DUT
 		if botList != nil && botList.Items != nil {
 			botInfo, err := getBotStatusInfo(ctx, botList.Items, dut.Hostname)
 			if err == nil && botInfo != nil {
+				// We can use the swarming dimensions
+				// to determine the os, board, and model.
+				// If the DUT is not pingable, it is more accuracy.
+				for _, v := range botInfo.Dimensions {
+					if v.Key == site.VersionInfoOSType && collection.Contains(v.Values, "ANDROID") {
+						e.HasAndroidDesktopImage = true
+					}
+					if v.Key == site.LabelBoardTag && len(v.Values) > 0 {
+						e.Board = v.Values[0]
+					}
+					if v.Key == site.LabelModelTag && len(v.Values) > 0 {
+						e.Model = v.Values[0]
+					}
+				}
 				e.BotInfo = botInfo
 			} else {
-				logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting", dut.Hostname, err)
+				logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting, got an error: %v\n", dut.Hostname, err)
 			}
 		}
 
@@ -1035,7 +1033,6 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 			if dut.Address == device.IP {
 				dut.IsPingable = device.IsPingable
 				dut.HasTestImage = device.HasTestImage
-				dut.HasAndroidDesktopImage = device.HasADImage
 				dut.MacAddress = device.MACAddress
 				enrolledIPs = append(enrolledIPs, dut.Address)
 				dut.CcdStatus = device.CCDStatus
