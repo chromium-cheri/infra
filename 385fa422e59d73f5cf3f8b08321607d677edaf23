@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "71e56ba1_482b21ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-30T14:04:46Z",
+      "side": 1,
+      "message": "Hi Hazel, \n\nSorry that I couldn\u0027t have time to review this CL, and will be out of the office for a week from tomorrow. So let me reassign this to other members.\n\n@ukai@google.com @tikuta@chromium.org\nPlease help review this CL.",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87aa097f_1be0cdc8",
         "filename": "go/src/infra/build/siso/build/exec_local.go",
         "patchSetId": 3
