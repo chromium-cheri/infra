@@ -303,13 +303,9 @@ func ListDeviceLeases(ctx context.Context, db *sql.DB, r *api.ListDeviceLeasesRe
 	for _, record := range records {
 		userPayload := make(map[string]string)
 		if record.UserPayload != nil {
-			var p map[string]interface{}
+			var p map[string]string
 			if err := json.Unmarshal(record.UserPayload, &p); err != nil {
 				logging.Warningf(ctx, "ListDeviceLeases: failed to unmarshal user payload for lease %q: %s", record.ID, err)
-			} else {
-				for k, v := range p {
-					userPayload[k] = fmt.Sprintf("%v", v)
-				}
 			}
 		}
 
@@ -389,9 +385,12 @@ func ExtendLease(ctx context.Context, db *sql.DB, r *api.ExtendLeaseRequest) (*a
 	}
 
 	if len(r.GetUserPayload()) > 0 {
-		var oldPayload map[string]interface{}
-		if err := json.Unmarshal(record.UserPayload, &oldPayload); err != nil {
-			return nil, lucierr.Fmt("extend lease %q: unmarshal old user payload: %w", r.GetLeaseId(), err)
+		oldPayload := make(map[string]string)
+		// 'null' is a valid JSON which can set the map variable to `nil`.
+		if record.UserPayload != nil && string(record.UserPayload) != "null" {
+			if err := json.Unmarshal(record.UserPayload, &oldPayload); err != nil {
+				return nil, lucierr.Fmt("extend lease %q: unmarshal old user payload: %w", r.GetLeaseId(), err)
+			}
 		}
 		for k, v := range r.GetUserPayload() {
 			oldPayload[k] = v
