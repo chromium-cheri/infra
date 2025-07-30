@@ -303,8 +303,7 @@ func ListDeviceLeases(ctx context.Context, db *sql.DB, r *api.ListDeviceLeasesRe
 	for _, record := range records {
 		userPayload := make(map[string]string)
 		if record.UserPayload != nil {
-			var p map[string]string
-			if err := json.Unmarshal(record.UserPayload, &p); err != nil {
+			if err := json.Unmarshal(record.UserPayload, &userPayload); err != nil {
 				logging.Warningf(ctx, "ListDeviceLeases: failed to unmarshal user payload for lease %q: %s", record.ID, err)
 			}
 		}
