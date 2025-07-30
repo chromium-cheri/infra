@@ -117,6 +117,30 @@
       },
       "revId": "74a37a16c8a41fbcc38ae10bc725a0fe0e08b0cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af08bb9_df322d54",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T21:10:42Z",
+      "side": 1,
+      "message": "please remove if unclear the needs. to avoid hide alerts.",
+      "parentUuid": "5f722819_a627a989",
+      "range": {
+        "startLine": 269,
+        "startChar": 47,
+        "endLine": 269,
+        "endChar": 67
+      },
+      "revId": "74a37a16c8a41fbcc38ae10bc725a0fe0e08b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
