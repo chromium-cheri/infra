@@ -672,6 +672,9 @@ func (p *plan) done(ctx context.Context, step *Step) {
 			if step.def.IsPhony() {
 				prevNonPhony = step.prevStepID
 			}
+			if step.metrics.skip {
+				prevNonPhony = ""
+			}
 			if s.ReadyToRun(prevNonPhony, out) {
 				p.npendings--
 				nready++
