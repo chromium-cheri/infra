@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e1333a_459fd3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T20:53:09Z",
+      "side": 1,
+      "message": "LGTM \u0026 do we use go.chromium.org/luci/common/errors/error_refactor/main.go for that of just ai?",
+      "revId": "74a37a16c8a41fbcc38ae10bc725a0fe0e08b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18fdba8c_ba2f0493",
+        "filename": "go/src/infra/unifiedfleet/app/controller/machine_lse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T20:53:09Z",
+      "side": 1,
+      "message": "why do we need here?",
+      "range": {
+        "startLine": 269,
+        "startChar": 47,
+        "endLine": 269,
+        "endChar": 67
+      },
+      "revId": "74a37a16c8a41fbcc38ae10bc725a0fe0e08b0cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
