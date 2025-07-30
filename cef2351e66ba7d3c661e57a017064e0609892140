@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e1f2f2_a0e3c21b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T17:31:57Z",
+      "side": 1,
+      "message": "I think this logs can run parallel with other requests on the service so maybe we need add serial from request as part of each log to be able to distinguish one request from another as part of the logs?",
+      "range": {
+        "startLine": 580,
+        "startChar": 2,
+        "endLine": 580,
+        "endChar": 59
+      },
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad11ae90_bc592132",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T17:31:57Z",
+      "side": 1,
+      "message": "can we move it to go/bols-lib as it can be used for satlab also.",
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1b3dff_43116785",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T17:31:57Z",
+      "side": 1,
+      "message": "please ad tests for this file if possible.",
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7324540_1ffaee17",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T17:31:57Z",
+      "side": 1,
+      "message": "is there reason to keep it as part of service? applicable for other functions as well.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21be5643_56b8cc15",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-30T17:31:57Z",
+      "side": 1,
+      "message": "what about other fields?",
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
