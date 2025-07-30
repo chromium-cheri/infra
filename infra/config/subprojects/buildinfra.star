@@ -21,6 +21,30 @@ infra.cq_group(
     repo = REPO_URL,
 )
 
+def ci_builder(name, os):
+    infra.builder(
+        name = name,
+        bucket = "ci",
+        executable = infra.recipe(
+            "buildinfra",
+            use_python3 = True,
+        ),
+        os = os,
+        triggered_by = [
+            luci.gitiles_poller(
+                name = "buildinfra-gitiles-trigger",
+                bucket = "ci",
+                repo = REPO_URL,
+                refs = ["refs/heads/main"],
+            ),
+        ],
+    )
+    luci.console_view_entry(
+        builder = name,
+        console_view = "buildinfra",
+        category = infra.category_from_os(os),
+    )
+
 def try_builder(name, os):
     infra.builder(
         name = name,
@@ -35,6 +59,10 @@ def try_builder(name, os):
         builder = name,
         cq_group = "buildinfra",
     )
+
+ci_builder(name = "buildinfra-continuous-linux", os = "Ubuntu-22.04")
+ci_builder(name = "buildinfra-continuous-mac", os = "Mac-11")
+ci_builder(name = "buildinfra-continuous-win", os = "Windows-10")
 
 try_builder(name = "buildinfra-try-linux", os = "Ubuntu-22.04")
 try_builder(name = "buildinfra-try-mac", os = "Mac-11")
