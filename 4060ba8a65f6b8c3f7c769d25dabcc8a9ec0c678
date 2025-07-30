@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b5e4b4_2970f39b",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-07-30T08:43:37Z",
+      "side": 1,
+      "message": "Would this propagate the previous step of the skipped step? \n\ne.g. \n```\n# Given that step 3 depends on step 2 that depends on step 1\n\nstep 1 -\u003e run\nstep 2 -\u003e skipped\nstep 3 -\u003e run\n\n# The prev step of step 3 should be step 1\n```",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 0
+      },
+      "revId": "4060ba8a65f6b8c3f7c769d25dabcc8a9ec0c678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
