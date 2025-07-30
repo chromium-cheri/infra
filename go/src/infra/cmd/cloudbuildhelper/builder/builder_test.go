@@ -170,6 +170,7 @@ func TestBuilder(t *testing.T) {
 					"_gopath/src/testpkg/helloworld/buildflags_linux.go",
 					"_gopath/src/testpkg/helloworld/curgo.go",
 					"_gopath/src/testpkg/helloworld/fake-app.yaml",
+					"_gopath/src/testpkg/helloworld/fake-module.yaml",
 					"_gopath/src/testpkg/helloworld/main.go",
 					"_gopath/src/testpkg/helloworld/static.txt",
 					"_gopath/src/testpkg/helloworld/static/static.txt",
@@ -213,6 +214,7 @@ func TestBuilder(t *testing.T) {
 					"_gomod/helloworld/buildflags_linux.go",
 					"_gomod/helloworld/curgo.go",
 					"_gomod/helloworld/fake-app.yaml",
+					"_gomod/helloworld/fake-module.yaml",
 					"_gomod/helloworld/main.go",
 					"_gomod/helloworld/static.txt",
 					"_gomod/helloworld/static/static.txt",
@@ -240,6 +242,9 @@ func TestBuilder(t *testing.T) {
   "go_gae_bundles": [
     {
       "app_yaml": "_gomod/helloworld/fake-app.yaml"
+    },
+    {
+      "app_yaml": "_gomod/helloworld/fake-module.yaml"
     }
   ]
 }`, bundledesc.FormatVersion)))
@@ -266,9 +271,12 @@ handlers:
     - script: auto
       secure: always
       url: /.*
-runtime: go111
+runtime: go122
 `))
 
+				// Note: "go 1.21" ultimately comes from fake-module.yaml, since it is
+				// the smallest Go runtime among all 3 inputs. The other two inputs are
+				// go.mod (at "1.24.3") and fake-app.yaml (at "1.22").
 				goMod, err := byName["_gomod/go.mod"].ReadAll()
 				assert.NoErr(t, err)
 				assert.Loosely(t, string(goMod), should.Equal(`module testpkg

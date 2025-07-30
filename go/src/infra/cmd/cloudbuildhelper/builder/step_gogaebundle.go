@@ -49,6 +49,49 @@ const (
 	bundleModules bundleMode = "modules"
 )
 
+type goRuntimeVer struct {
+	major int // usually "1" until Go2 happens (~= never)
+	minor int // e.g. 22
+}
+
+func parseGoRuntimeVer(v string) goRuntimeVer {
+	chunks := strings.Split(v, ".")
+	if len(chunks) < 2 {
+		return goRuntimeVer{}
+	}
+	major, err := strconv.ParseInt(chunks[0], 10, 32)
+	if err != nil {
+		return goRuntimeVer{}
+	}
+	minor, err := strconv.ParseInt(chunks[1], 10, 32)
+	if err != nil {
+		return goRuntimeVer{}
+	}
+	return goRuntimeVer{int(major), int(minor)}
+}
+
+func minGoRuntimeVer(a, b goRuntimeVer) goRuntimeVer {
+	switch {
+	case a.major < b.major:
+		return a
+	case a.major > b.major:
+		return b
+	default:
+		if a.minor < b.minor {
+			return a
+		}
+		return b
+	}
+}
+
+func (v goRuntimeVer) isValid() bool {
+	return v.major != 0 && v.minor != 0
+}
+
+func (v goRuntimeVer) String() string {
+	return fmt.Sprintf("%d.%d", v.major, v.minor)
+}
+
 // runGoGAEBundleBuildStep executes manifest.GoGAEBundleBuildStep.
 func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 	mode := bundleGoPath
@@ -85,12 +128,14 @@ func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 	if runtime != "go" && !strings.HasPrefix(runtime, "go1") {
 		return errors.Fmt("%q is not a supported go runtime", runtime)
 	}
-	var goMinorVer int64
+	var goRuntime goRuntimeVer
 	if strings.HasPrefix(runtime, "go1") {
 		runtime = strings.ReplaceAll(runtime, ".", "")
-		if goMinorVer, err = strconv.ParseInt(runtime[3:], 10, 32); err != nil {
+		minorVer, err := strconv.ParseInt(runtime[3:], 10, 32)
+		if err != nil {
 			return errors.Fmt("can't parse %q: %w", runtime, err)
 		}
+		goRuntime = goRuntimeVer{1, int(minorVer)}
 	}
 
 	// The directory with `main` package.
@@ -98,7 +143,7 @@ func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 
 	// Get a build.Context as if we are building for linux amd64. We primarily use
 	// it to call its MatchFile method to check build tags.
-	bc := buildContext(mainDir, int(goMinorVer))
+	bc := buildContext(mainDir, goRuntime.minor)
 
 	// Load the main package and all its transitive dependencies (they are stored
 	// as a graph of packages.Package that can be accessed via pointer chasing
@@ -120,7 +165,7 @@ func runGoGAEBundleBuildStep(ctx context.Context, inv *stepRunnerInv) error {
 	// existing godep.Deps state (if any) from inv.Output to keep appending to it.
 	var modDeps *godep.Deps
 	if mode == bundleModules {
-		modDeps, err = prepareModDeps(mainPkg.Module, inv.Output)
+		modDeps, err = prepareModDeps(mainPkg.Module, goRuntime, inv.Output)
 		if err != nil {
 			return errors.Fmt("preparing dependency tracker: %w", err)
 		}
@@ -582,7 +627,7 @@ func isStdlib(bc *build.Context, pkg *packages.Package) bool {
 }
 
 // prepareModDeps loads godep.Deps based on the state in the output.
-func prepareModDeps(main *packages.Module, out *fileset.Set) (*godep.Deps, error) {
+func prepareModDeps(main *packages.Module, fromYaml goRuntimeVer, out *fileset.Set) (*godep.Deps, error) {
 	// Existing go.mod with all dependencies of the main module.
 	mainModPath := filepath.Join(main.Dir, "go.mod")
 	mainModBlob, err := os.ReadFile(mainModPath)
@@ -595,13 +640,28 @@ func prepareModDeps(main *packages.Module, out *fileset.Set) (*godep.Deps, error
 	}
 
 	// GAE Cloud Build deployer uses a concrete toolchain version hardcoded in its
-	// configuration. Attempting to ask for another toolchain via go.mod directive
-	// results in a deployment error. Remove references to custom toolchains and
-	// Go patch versions from go.mod to avoid that.
+	// configuration, picking it based on "runtime: ..." value from the app.yaml.
+	// Attempting to ask for another toolchain via go.mod directive results in a
+	// deployment error.
+
+	// Remove references to custom toolchains completely. They are managed
+	// externally.
 	mainMod.Toolchain = nil
+
+	// For "go 1.XXX" directive, pick the lowest version as specified across all
+	// YAMLs in the tarball: the generated go.mod is generally shared by multiple
+	// GAE service YAMLs, if we pick not the lowest version, some of them will
+	// fail to be deployed (e.g. an YAML with "runtime: go122" will fail to be
+	// deployed if go.mod says "go 1.23").
+	//
+	// Note: this will also always strip the patch version (even if fromYaml is
+	// unset). We don't care about it in generated go.mod.
 	if mainMod.Go != nil {
-		if chunks := strings.Split(mainMod.Go.Version, "."); len(chunks) > 2 {
-			mainMod.Go.Version = fmt.Sprintf("%s.%s", chunks[0], chunks[1])
+		if ver := parseGoRuntimeVer(mainMod.Go.Version); ver.isValid() {
+			if fromYaml.isValid() {
+				ver = minGoRuntimeVer(ver, fromYaml)
+			}
+			mainMod.Go.Version = ver.String()
 		}
 	}
 
