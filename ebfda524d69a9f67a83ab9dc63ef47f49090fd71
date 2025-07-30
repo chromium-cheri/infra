@@ -16,6 +16,24 @@
       "message": "typo in filename",
       "revId": "ebfda524d69a9f67a83ab9dc63ef47f49090fd71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f875f2ad_67bf40b2",
+        "filename": "go/src/infra/build/siso/signals/interrpt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T03:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83bc37e4_1ae18488",
+      "revId": "ebfda524d69a9f67a83ab9dc63ef47f49090fd71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
