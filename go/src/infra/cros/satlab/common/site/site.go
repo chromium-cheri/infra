@@ -168,6 +168,7 @@ const (
 	LabelBoardTag             = "label-board"
 	LabelModelTag             = "label-model"
 	LabelImageTag             = "label-image"
+	VersionInfoOSType         = "version_info_os_type"
 	Suite                     = "suite"
 	TestPlan                  = "testplan"
 	TestPlanIDTag             = "test-plan-id"
