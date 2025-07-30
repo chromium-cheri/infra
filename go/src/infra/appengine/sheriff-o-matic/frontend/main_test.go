@@ -55,7 +55,7 @@ func TestMain(t *testing.T) {
 				})
 
 				r, err := io.ReadAll(w.Body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				body := string(r)
 				assert.Loosely(t, w.Code, should.Equal(500))
 				assert.Loosely(t, body, should.NotContainSubstring("som-app"))
@@ -75,7 +75,7 @@ func TestMain(t *testing.T) {
 
 				assert.Loosely(t, w.Code, should.Equal(200))
 				r, err := io.ReadAll(w.Body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				body := string(r)
 				assert.Loosely(t, body, should.NotContainSubstring("som-app"))
 				assert.Loosely(t, body, should.ContainSubstring("Access denied"))
@@ -88,7 +88,7 @@ func TestMain(t *testing.T) {
 					Request: makeGetRequest(c, "/chromium"),
 				})
 				r, err := io.ReadAll(w.Body)
-				assert.Loosely(t, err, should.BeNil)
+				assert.NoErr(t, err)
 				body := string(r)
 				assert.Loosely(t, body, should.ContainSubstring("som-app"))
 				assert.Loosely(t, w.Code, should.Equal(200))

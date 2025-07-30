@@ -58,7 +58,7 @@ func TestUpdateExpectations(t *testing.T) {
 			TestName:     "/third_party/test_name",
 			Expectations: []string{"PASS", "FAIL"},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cl = fs.ToCL()
 		assert.Loosely(t, cl, should.NotBeNil)
@@ -92,7 +92,7 @@ func TestUpdateExpectations(t *testing.T) {
 			Expectations: []string{"PASS", "FAIL"},
 			Dirty:        true,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cl = fs.ToCL()
 		assert.Loosely(t, cl, should.NotBeNil)
@@ -129,7 +129,7 @@ func TestUpdateExpectations(t *testing.T) {
 			Expectations: []string{"PASS", "FAIL"},
 			Dirty:        true,
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cl = fs.ToCL()
 		assert.Loosely(t, cl, should.NotBeNil)
@@ -177,7 +177,7 @@ func TestUpdateExpectations(t *testing.T) {
 			TestName:     "/third_party/test_name1",
 			Expectations: []string{"PASS", "FAIL"},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cl = fs.ToCL()
 		assert.Loosely(t, cl, should.NotBeNil)
@@ -238,7 +238,7 @@ func TestUpdateExpectations(t *testing.T) {
 			TestName:     "/third_party/test_name1",
 			Expectations: []string{"PASS", "FAIL"},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		cl = fs.ToCL()
 		assert.Loosely(t, cl, should.NotBeNil)

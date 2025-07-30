@@ -56,7 +56,7 @@ func TestAnnotation(t *testing.T) {
 					changeS := `{"snoozeTime":123123}`
 					needRefresh, err := ann.Add(c, strings.NewReader(changeS))
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, needRefresh, should.BeFalse)
 					assert.Loosely(t, ann.SnoozeTime, should.Equal(123123))
 					assert.Loosely(t, ann.Bugs, should.BeNil)
@@ -69,7 +69,7 @@ func TestAnnotation(t *testing.T) {
 					t.Run("basic", func(t *ftt.Test) {
 						needRefresh, err := ann.Add(c, strings.NewReader(changeString))
 
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, needRefresh, should.BeTrue)
 						assert.Loosely(t, ann.SnoozeTime, should.BeZero)
 						assert.Loosely(t, ann.Bugs, should.Resemble([]MonorailBug{{BugID: "123123", ProjectID: "chromium"}}))
@@ -78,7 +78,7 @@ func TestAnnotation(t *testing.T) {
 						t.Run("duplicate bugs", func(t *ftt.Test) {
 							cl.Add(time.Hour)
 							needRefresh, err = ann.Add(c, strings.NewReader(changeString))
-							assert.Loosely(t, err, should.BeNil)
+							assert.NoErr(t, err)
 							assert.Loosely(t, needRefresh, should.BeFalse)
 
 							assert.Loosely(t, ann.SnoozeTime, should.BeZero)
@@ -107,7 +107,7 @@ func TestAnnotation(t *testing.T) {
 						needRefresh, err := ann.Add(c, strings.NewReader(changeString))
 						tm := cl.Now()
 
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, needRefresh, should.BeFalse)
 						assert.Loosely(t, ann.SnoozeTime, should.BeZero)
 						assert.Loosely(t, ann.Bugs, should.BeNil)
@@ -141,7 +141,7 @@ func TestAnnotation(t *testing.T) {
 					changeS := `{"snoozeTime":true}`
 					needRefresh, err := ann.Remove(c, strings.NewReader(changeS))
 
-					assert.Loosely(t, err, should.BeNil)
+					assert.NoErr(t, err)
 					assert.Loosely(t, needRefresh, should.BeFalse)
 					assert.Loosely(t, ann.SnoozeTime, should.BeZero)
 					assert.Loosely(t, ann.Bugs, should.Resemble(fakeBugs))
@@ -154,7 +154,7 @@ func TestAnnotation(t *testing.T) {
 					t.Run("basic", func(t *ftt.Test) {
 						needRefresh, err := ann.Remove(c, strings.NewReader(changeString))
 
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, needRefresh, should.BeFalse)
 						assert.Loosely(t, ann.SnoozeTime, should.Equal(100))
 						assert.Loosely(t, ann.Comments, should.Resemble(fakeComments))
@@ -179,7 +179,7 @@ func TestAnnotation(t *testing.T) {
 						changeString := `{"comments":[1]}`
 						needRefresh, err := ann.Remove(c, strings.NewReader(changeString))
 
-						assert.Loosely(t, err, should.BeNil)
+						assert.NoErr(t, err)
 						assert.Loosely(t, needRefresh, should.BeFalse)
 						assert.Loosely(t, ann.SnoozeTime, should.Equal(100))
 						assert.Loosely(t, ann.Bugs, should.Resemble(fakeBugs))
@@ -221,7 +221,7 @@ func TestAlertJSONNonGroupingGetStepName(t *testing.T) {
 			ID: "tree$!project$!bucket$!builder$!step$!0",
 		}
 		stepName, err := ann.GetStepName()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, stepName, should.Equal("step"))
 	})
 	ftt.Run("invalid ID", t, func(t *ftt.Test) {
@@ -248,7 +248,7 @@ func TestAnnotationGetStepName(t *testing.T) {
 			Key:  "chromium.step_name",
 		}
 		stepName, err := ann.GetStepName()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, stepName, should.Equal("step_name"))
 	})
 	ftt.Run("Get step name when tree name containing dot", t, func(t *ftt.Test) {
@@ -257,7 +257,7 @@ func TestAnnotationGetStepName(t *testing.T) {
 			Key:  "chromium.clang.step_name",
 		}
 		stepName, err := ann.GetStepName()
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, stepName, should.Equal("step_name"))
 	})
 	ftt.Run("Get step name invalid", t, func(t *ftt.Test) {

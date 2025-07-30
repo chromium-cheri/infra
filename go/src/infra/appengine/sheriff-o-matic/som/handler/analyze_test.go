@@ -80,7 +80,7 @@ func TestAttachLuciBisectionResults(t *testing.T) {
 				},
 			}
 			err := attachLuciBisectionResults(c, bf, mockClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bf[0].LuciBisectionResult, should.BeNil)
 		})
 
@@ -110,7 +110,7 @@ func TestAttachLuciBisectionResults(t *testing.T) {
 				},
 			}
 			err := attachLuciBisectionResults(c, bf, mockClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bf[0].LuciBisectionResult.IsSupported, should.Equal(false))
 			assert.Loosely(t, bf[0].LuciBisectionResult.Analysis, should.BeNil)
 		})
@@ -141,7 +141,7 @@ func TestAttachLuciBisectionResults(t *testing.T) {
 				},
 			}
 			err := attachLuciBisectionResults(c, bf, mockClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, bf[0].LuciBisectionResult.IsSupported, should.Equal(true))
 			assert.Loosely(t, bf[0].LuciBisectionResult.Analysis.AnalysisId, should.Equal(12345))
 		})
@@ -198,7 +198,7 @@ func TestAttachLuciBisectionResults(t *testing.T) {
 			},
 		}
 		err := attachLuciBisectionResults(c, bf, mockClient)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, bf[0].Reason.Raw.(*analyzer.BqFailure).Tests[0].LUCIBisectionResult, should.BeNil)
 		assert.Loosely(t, bf[0].Reason.Raw.(*analyzer.BqFailure).Tests[1].LUCIBisectionResult, should.Match(&step.LUCIBisectionTestAnalysis{
 			AnalysisID: "2",
@@ -255,7 +255,7 @@ func TestAttachLuciBisectionResults(t *testing.T) {
 			mockClient := &mockBisectionClient{BatchGetTestAnalysesResponses: responses}
 
 			err := attachLuciBisectionResults(c, bf, mockClient)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			for i, b := range bf {
 				assert.Loosely(t, b.Reason.Raw.(*analyzer.BqFailure).Tests[0].LUCIBisectionResult, should.Match(&step.LUCIBisectionTestAnalysis{
 					AnalysisID: fmt.Sprint(i + 1),
@@ -285,6 +285,6 @@ func TestStoreAlertsSummary(t *testing.T) {
 				},
 			},
 		})
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 }

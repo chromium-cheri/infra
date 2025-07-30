@@ -64,7 +64,7 @@ func TestMockBQResults(t *testing.T) {
 		}
 		r := failureRow{}
 		err := mr.Next(&r)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, r.StepName, should.Equal("foo"))
 		assert.Loosely(t, mr.Next(&r), should.Equal(iterator.Done))
 	})
@@ -198,7 +198,7 @@ func TestGenerateSQLQuery(t *testing.T) {
 		`
 		actual, err := generateSQLQuery(c, treeName, "sheriff-o-matic")
 		assert.Loosely(t, formatQuery(actual), should.Equal(formatQuery(expected)))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Test generate SQL query for fuchsia", t, func(t *ftt.Test) {
@@ -244,7 +244,7 @@ func TestGenerateSQLQuery(t *testing.T) {
 		`
 		actual, err := generateSQLQuery(c, treeName, "sheriff-o-matic")
 		assert.Loosely(t, formatQuery(actual), should.Equal(formatQuery(expected)))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Test generate SQL query for angle", t, func(t *ftt.Test) {
@@ -287,7 +287,7 @@ func TestGenerateSQLQuery(t *testing.T) {
 		`
 		actual, err := generateSQLQuery(c, treeName, "sheriff-o-matic")
 		assert.Loosely(t, formatQuery(actual), should.Equal(formatQuery(expected)))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Test generate SQL query for devtools frontend", t, func(t *ftt.Test) {
@@ -329,7 +329,7 @@ func TestGenerateSQLQuery(t *testing.T) {
 		`
 		actual, err := generateSQLQuery(c, treeName, "sheriff-o-matic")
 		assert.Loosely(t, formatQuery(actual), should.Equal(formatQuery(expected)))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Test generate SQL query for invalid tree", t, func(t *ftt.Test) {
@@ -399,7 +399,7 @@ func TestFilterDeletedBuilders(t *testing.T) {
 	ftt.Run("no builder", t, func(t *ftt.Test) {
 		failureRows := []failureRow{}
 		filtered, err := filterDeletedBuildersWithClient(ctx, cl, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, filtered, should.BeEmpty)
 	})
 
@@ -422,7 +422,7 @@ func TestFilterDeletedBuilders(t *testing.T) {
 			},
 		}
 		filtered, err := filterDeletedBuildersWithClient(ctx, cl, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, filtered, should.Resemble([]failureRow{
 			{
 				Project: "chromium",
@@ -461,7 +461,7 @@ func TestFilterDeletedBuilders(t *testing.T) {
 			},
 		}
 		filtered, err := filterDeletedBuildersWithClient(ctx, cl, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, filtered, should.Resemble([]failureRow{
 			{
 				Project: "chromium",
@@ -507,7 +507,7 @@ func TestFilterDeletedBuilders(t *testing.T) {
 			},
 		}
 		filtered, err := filterDeletedBuildersWithClient(ctx, cl, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, filtered, should.Resemble([]failureRow{
 			{
 				Project: "chromium",
@@ -525,7 +525,7 @@ func TestProcessBQResults(t *testing.T) {
 	ftt.Run("smoke", t, func(t *ftt.Test) {
 		failureRows := []failureRow{}
 		got, err := processBQResults(ctx, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, got, should.BeEmpty)
 	})
 
@@ -551,7 +551,7 @@ func TestProcessBQResults(t *testing.T) {
 			},
 		}
 		got, err := processBQResults(ctx, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(1))
 	})
 
@@ -573,7 +573,7 @@ func TestProcessBQResults(t *testing.T) {
 			},
 		}
 		got, err := processBQResults(ctx, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(1))
 	})
 
@@ -608,7 +608,7 @@ func TestProcessBQResults(t *testing.T) {
 			},
 		}
 		got, err := processBQResults(ctx, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(1))
 		reason := got[0].Reason
 		assert.Loosely(t, reason, should.NotBeNil)
@@ -684,7 +684,7 @@ func TestProcessBQResults(t *testing.T) {
 			},
 		}
 		got, err := processBQResults(ctx, failureRows)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(2))
 		reason := got[0].Reason
 		assert.Loosely(t, reason, should.NotBeNil)
@@ -758,7 +758,7 @@ func TestProcessBQResults(t *testing.T) {
 		}
 		got, err := processBQResults(ctx, failureRows)
 		sort.Sort(byStepName(got))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(2))
 
 		reason := got[0].Reason
@@ -843,7 +843,7 @@ func TestProcessBQResults(t *testing.T) {
 		}
 		got, err := processBQResults(ctx, failureRows)
 		sort.Sort(byTests(got))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(2))
 
 		reason := got[0].Reason
@@ -930,7 +930,7 @@ func TestProcessBQResults(t *testing.T) {
 		}
 		got, err := processBQResults(ctx, failureRows)
 		sort.Sort(byTests(got))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(2))
 
 		reason := got[0].Reason
@@ -1021,7 +1021,7 @@ func TestProcessBQResults(t *testing.T) {
 		}
 		got, err := processBQResults(ctx, failureRows)
 		sort.Sort(byFirstFailure(got))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(2))
 
 		reason := got[0].Reason
@@ -1113,7 +1113,7 @@ func TestProcessBQResults(t *testing.T) {
 		}
 		got, err := processBQResults(ctx, failureRows)
 		sort.Sort(byStepName(got))
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(got), should.Equal(2))
 		reason := got[0].Reason
 		assert.Loosely(t, reason, should.NotBeNil)
@@ -1193,7 +1193,7 @@ func TestProcessBQResults(t *testing.T) {
 				PrevCounts: step.Counts{},
 			}
 			got, err := processBQResults(ctx, failureRows)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(got), should.Equal(1))
 			reason := got[0].Reason
 			assert.Loosely(t, reason, should.NotBeNil)
@@ -1272,7 +1272,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			}
 			got, err := processBQResults(ctx, failureRows)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(got), should.Equal(1))
 			reason := got[0].Reason
 			assert.Loosely(t, reason, should.NotBeNil)
@@ -1351,7 +1351,7 @@ func TestProcessBQResults(t *testing.T) {
 				},
 			}
 			got, err := processBQResults(ctx, failureRows)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(got), should.Equal(1))
 			reason := got[0].Reason
 			assert.Loosely(t, reason, should.NotBeNil)
@@ -1702,9 +1702,9 @@ func TestZipUnzipData(t *testing.T) {
 	ftt.Run("zip and unzip data", t, func(t *ftt.Test) {
 		data := []byte("abcdef")
 		zippedData, err := zipData(data)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		unzippedData, err := unzipData(zippedData)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, unzippedData, should.Resemble(data))
 	})
 }
@@ -1712,23 +1712,23 @@ func TestZipUnzipData(t *testing.T) {
 func TestGetFilterFuncForTree(t *testing.T) {
 	ftt.Run("get filter func for tree", t, func(t *ftt.Test) {
 		_, err := getFilterFuncForTree("android")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("chromium")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("chromium.gpu")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("chromium.perf")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("ios")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("chrome_browser_release")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("chromium.clang")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("dawn")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("chromiumos")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		_, err = getFilterFuncForTree("another")
 		assert.Loosely(t, err, should.NotBeNil)
 	})

@@ -33,7 +33,7 @@ func TestGerritClient(t *testing.T) {
 		c = auth.WithState(c, authState)
 		c = withGerritInstance(c, testServer.URL)
 		client, err := getGerritClient(c)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, client, should.NotBeNil)
 	})
 
@@ -77,13 +77,13 @@ func TestGerritClient(t *testing.T) {
 
 		c = withGerritInstance(c, testServer.URL)
 		client, err := getGerritClient(c)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 
 		fileContents := map[string]string{
 			"test_file.txt": "file contents",
 		}
 		changeID, err := createCL(client, "project", "branch", "subject", fileContents)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, created, should.BeTrue)
 		assert.Loosely(t, uploaded, should.BeTrue)
 		assert.Loosely(t, published, should.BeTrue)

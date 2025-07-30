@@ -96,7 +96,7 @@ func TestPostLayoutTestExpectationChangeHandler(t *testing.T) {
 			body, err := json.Marshal(&shortExp{
 				TestName: "test_test/test.html",
 			})
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			ctx := &router.Context{
 				Writer:  w,
 				Request: makePostRequest(c, string(body)),
