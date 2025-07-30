@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f82162e_cbf1b1bb",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-30T18:17:24Z",
+      "side": 1,
+      "message": "smart terminal example: \n```\npre:0 local:310 remote:0 29.8/s local-upload:69\n[3430/45388] 2m03.80s S LINK(DLL) ui_base_dragdrop_mojom.d...base_dragdrop_mojom.dll.lib ui_base_dragdrop_mojom.dll.pdb\n```\n\ndumb terminal example: \n```\n[11/28072] 34.95s F CXX obj/chrome/updater/base/update_block_check_win.obj\n[12/28072] 35.08s U CXX obj/content/common/common/content_navigation_policy.obj\n[12/28072] 35.09s F CXX obj/content/common/common/content_navigation_policy.obj\n[13/28072] 35.26s U CXX obj/chrome/updater/base/app_recover.obj\n[13/28072] 35.28s F CXX obj/chrome/updater/base/app_recover.obj\n```",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c489010e_972a5ac9",
         "filename": "go/src/infra/build/siso/build/step.go",
         "patchSetId": 3
