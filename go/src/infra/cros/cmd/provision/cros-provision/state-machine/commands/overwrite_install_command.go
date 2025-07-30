@@ -15,26 +15,26 @@ import (
 	"go.chromium.org/infra/cros/cmd/provision/cros-provision/service"
 )
 
-type OverwriteInstalCommand struct {
+type OverwriteInstallCommand struct {
 	ctx context.Context
 	cs  *service.CrOSService
 }
 
-func NewOverwriteInstalCommand(ctx context.Context, cs *service.CrOSService) *OverwriteInstalCommand {
-	return &OverwriteInstalCommand{
+func NewOverwriteInstallCommand(ctx context.Context, cs *service.CrOSService) *OverwriteInstallCommand {
+	return &OverwriteInstallCommand{
 		ctx: ctx,
 		cs:  cs,
 	}
 }
 
-func (c *OverwriteInstalCommand) Execute(log *log.Logger) error {
-	log.Printf("Start OverwriteInstalCommand Execute")
+func (c *OverwriteInstallCommand) Execute(log *log.Logger) error {
+	log.Printf("Start OverwriteInstallCommand Execute")
 
 	if c.cs.OverwritePayload == nil {
 		log.Printf("skipping overwrite install, because none was specified.")
 		return nil
 	}
-	log.Printf("OverwriteInstalCommand OverwritePayload Completed")
+	log.Printf("OverwriteInstallCommand OverwritePayload Completed")
 
 	if c.cs.OverwritePayload.HostType == conf.StoragePath_LOCAL || c.cs.OverwritePayload.HostType == conf.StoragePath_HOSTTYPE_UNSPECIFIED {
 		return fmt.Errorf("only GS copying is implemented")
@@ -44,28 +44,28 @@ func (c *OverwriteInstalCommand) Execute(log *log.Logger) error {
 	if err != nil {
 		return fmt.Errorf("failed to download and untar file, %w", err)
 	}
-	log.Printf("OverwriteInstalCommand OverwritePayload.GetPath() Completed")
+	log.Printf("OverwriteInstallCommand OverwritePayload.GetPath() Completed")
 
 	if err := c.cs.Connection.Restart(c.ctx); err != nil {
 		return fmt.Errorf("failed to restart dut, %w", err)
 	}
-	log.Printf("OverwriteInstalCommand Restart Completed")
+	log.Printf("OverwriteInstallCommand Restart Completed")
 	log.Printf("InstallPartitionsCommand Success")
 	return nil
 }
 
-func (c *OverwriteInstalCommand) Revert() error {
+func (c *OverwriteInstallCommand) Revert() error {
 	return nil
 }
 
-func (c *OverwriteInstalCommand) GetErrorMessage() string {
+func (c *OverwriteInstallCommand) GetErrorMessage() string {
 	return "failed to overwrite install"
 }
 
-func (c *OverwriteInstalCommand) GetStatus() api.InstallResponse_Status {
+func (c *OverwriteInstallCommand) GetStatus() api.InstallResponse_Status {
 	return api.InstallResponse_STATUS_PROVISIONING_FAILED
 }
 
-func (c *OverwriteInstalCommand) Retry() bool {
+func (c *OverwriteInstallCommand) Retry() bool {
 	return false
 }
