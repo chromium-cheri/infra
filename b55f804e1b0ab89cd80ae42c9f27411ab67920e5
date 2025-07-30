@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7094abd1_683f7011",
+        "filename": "go/src/infra/cros/cmd/cft/testing/bols_testing/exec/servod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-07-30T18:08:51Z",
+      "side": 1,
+      "message": "nit: This line at the end is a bit redundant, as the function returning nil already indicates success, but I\u0027m good if you like to keep it.",
+      "revId": "b55f804e1b0ab89cd80ae42c9f27411ab67920e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
