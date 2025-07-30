@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10691bc2_dbc99764",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T02:21:26Z",
+      "side": 1,
+      "message": "without android\u0027s request, I prefer this as it is more easy to understand what will retry and how, and noticed that luci retry didn\u0027t use randomized jitter.",
+      "parentUuid": "24adb686_46dce801",
+      "revId": "e44ea151a7b70837f37f1cc6029575dcb13a64c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f80aece_2ec3703b",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-30T02:17:17Z",
       "side": 1,
       "message": "Add comment for authRetry?",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 10
+      },
+      "revId": "e44ea151a7b70837f37f1cc6029575dcb13a64c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8cbed4_01a611ea",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-30T02:21:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f80aece_2ec3703b",
       "range": {
         "startLine": 67,
         "startChar": 1,
