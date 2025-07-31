@@ -31,10 +31,10 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 		return err
 	}
 
-	// err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.host_group, devices)
-	// if err != nil {
-	// 	return err
-	// }
+	err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.hostname, devices)
+	if err != nil {
+		return err
+	}
 
 	err = updateAndroidHostsTable(ctx, tx, host)
 	if err != nil {
@@ -52,6 +52,7 @@ type host struct {
 
 type device struct {
 	id        string
+	hostname  string
 	labName   string
 	hostGroup string
 	runTarget string
@@ -109,6 +110,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 				hostGroup: host_group,
 				runTarget: runTarget,
 				state:     state,
+				hostname:  hostname,
 			}
 		}
 	}

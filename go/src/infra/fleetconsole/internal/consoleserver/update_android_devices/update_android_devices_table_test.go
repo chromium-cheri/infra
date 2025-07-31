@@ -29,14 +29,15 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 		mock.ExpectBegin()
 		mock.ExpectExec(regexp.QuoteMeta(`
 			INSERT INTO android_devices
-				(id, lab_name, host_group, run_target, state)
-			VALUES ($1, $2, $3, $4, $5)
+				(id, lab_name, host_group, run_target, state, hostname)
+			VALUES ($1, $2, $3, $4, $5, $6)
 			ON CONFLICT (id) DO UPDATE SET
 				lab_name=EXCLUDED.lab_name,
 				host_group=EXCLUDED.host_group,
 				run_target=EXCLUDED.run_target,
-				state=EXCLUDED.state
-		`)).WithArgs("device1", "lab1", "hostgroup1", "runtarget1", "state1").WillReturnResult(sqlmock.NewResult(0, 1))
+				state=EXCLUDED.state,
+				hostname=EXCLUDED.hostname
+			`)).WithArgs("device1", "lab1", "hostgroup1", "runtarget1", "state1", "hostname1").WillReturnResult(sqlmock.NewResult(0, 1))
 
 		tx, err := db.BeginTx(ctx, nil)
 		assert.NoErr(t, err)
@@ -47,6 +48,7 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 				hostGroup: "hostgroup1",
 				runTarget: "runtarget1",
 				state:     "state1",
+				hostname:  "hostname1",
 			},
 		}
 		err = updateAndroidDevicesTable(ctx, tx, mockDevices)
