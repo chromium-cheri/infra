@@ -49,6 +49,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03dab7e7_25222412",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-07-31T19:18:09Z",
+      "side": 1,
+      "message": "The current assumption was to skip the bad build check if for some reason there isn\u0027t sufficient information to make the check (mostly for fear of breaking anything)  \n\nDo you think its a safe assumption that this field *should* be populated, in which case we could throw an error?",
+      "parentUuid": "9670149d_e5be1f6e",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 4
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3f3ca2_49a24342",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-07-31T19:18:09Z",
+      "side": 1,
+      "message": "Ah cool! Fixed.",
+      "parentUuid": "d29bd808_9fee4b5f",
+      "range": {
+        "startLine": 133,
+        "startChar": 72,
+        "endLine": 133,
+        "endChar": 89
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a3470f7f_7eb3cf74",
         "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2025-07-31T16:26:56Z",
       "side": 1,
       "message": "Did you mean to display the Type here and below? would %+v work better in this case?",
+      "range": {
+        "startLine": 148,
+        "startChar": 83,
+        "endLine": 148,
+        "endChar": 84
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ffaddd_9ee4a392",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 4192639
+      },
+      "writtenOn": "2025-07-31T19:18:09Z",
+      "side": 1,
+      "message": "Good catch. I misunderstand and thought it formatted it regardless of the Type, not that it out the Type.",
+      "parentUuid": "a3470f7f_7eb3cf74",
       "range": {
         "startLine": 148,
         "startChar": 83,
