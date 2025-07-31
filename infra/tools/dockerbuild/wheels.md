@@ -2253,6 +2253,22 @@ wheel: <
 * *windows-x64-py3.11*
 * *windows-x86-py3.11*
 
+### 45.0.5
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/cryptography/${vpython_platform}"
+  version: "version:45.0.5"
+>
+```
+
+
+* *linux-arm64-py3.11*
+* *mac-arm64-py3.11*
+* *mac-x64-py3.11*
+* *manylinux-x64-py3.11*
+* *windows-x64-py3.11*
+
 ## **db-dtypes**
 
 ### 1.2.0
@@ -2632,6 +2648,20 @@ wheel: <
 wheel: <
   name: "infra/python/wheels/fasteners-py2_py3"
   version: "version:0.14.1"
+>
+```
+
+
+* *universal*
+
+## **fido2-py3**
+
+### 2.0.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/fido2-py3"
+  version: "version:2.0.0"
 >
 ```
 
