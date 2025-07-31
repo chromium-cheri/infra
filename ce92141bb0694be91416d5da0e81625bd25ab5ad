@@ -52,6 +52,24 @@
       "parentUuid": "3ec0bde8_03f1fdc3",
       "revId": "ce92141bb0694be91416d5da0e81625bd25ab5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9e1ce9_b2d06732",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-31T05:26:38Z",
+      "side": 0,
+      "message": "sure, can we move the local-upload -\u003e cache-write rename to separate CL too @ukai@google.com. it will create a lot of noise here",
+      "parentUuid": "4e7283d2_37d1b221",
+      "revId": "ce92141bb0694be91416d5da0e81625bd25ab5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

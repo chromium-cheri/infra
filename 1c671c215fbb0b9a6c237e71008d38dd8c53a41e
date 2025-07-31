@@ -68,6 +68,24 @@
       "message": "better to put it after cacheHitRatio, before fallback?",
       "revId": "1c671c215fbb0b9a6c237e71008d38dd8c53a41e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e774cc_857bf469",
+        "filename": "go/src/infra/build/siso/build/progress.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-31T05:26:38Z",
+      "side": 1,
+      "message": "done in patch-set 6",
+      "parentUuid": "2b8ece6a_fd0744d3",
+      "revId": "1c671c215fbb0b9a6c237e71008d38dd8c53a41e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
