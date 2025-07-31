@@ -35,6 +35,10 @@ linters:
             "github.com/smartystreets/goconvey": {
               "reason": "see go/noconvey-psa for more information",
               "recommendations": ["go.chromium.org/luci/common/testing/ftt"]
+            },
+            "github.com/stretchr/testify/assert": {
+              "reason": "use go.chromium.com/luci/common/testing/truth/assert",
+              "recommendations": ["go.chromium.org/luci/common/testing/truth/assert"]
             }
           }
         ]
