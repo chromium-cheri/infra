@@ -7,6 +7,7 @@ package commands
 import (
 	"context"
 	"fmt"
+	"strings"
 
 	"github.com/gogo/protobuf/jsonpb"
 
@@ -28,6 +29,10 @@ type BuildInputValidationCmd struct {
 	// Deps
 	CftTestRequest        *skylab_test_runner.CFTTestRequest
 	CrosTestRunnerRequest *api.CrosTestRunnerDynamicRequest
+	ChromeOsBadBuilds     []map[string]string
+	Board                 string
+	Model                 string
+	Build                 string
 }
 
 // ExtractDependencies extracts all the command dependencies from state keeper.
@@ -92,6 +97,9 @@ func (cmd *BuildInputValidationCmd) unwrappedExecute(ctx context.Context) error 
 			}
 		}
 
+		// Validate the build
+		err = cmd.validateBuild(ctx)
+
 		return err
 	}
 
@@ -100,8 +108,6 @@ func (cmd *BuildInputValidationCmd) unwrappedExecute(ctx context.Context) error 
 	if err = marsh.Marshal(req, cmd.CftTestRequest); err != nil {
 		err = errors.Annotate(err, "failed to marshal proto").Err()
 	}
-
-	// TODO (azrahman): add inputs validations steps here.
 
 	return err
 }
@@ -119,8 +125,44 @@ func (cmd *BuildInputValidationCmd) extractDepsFromHwTestStateKeeper(ctx context
 		if sk.CftTestRequest != nil && sk.CftTestRequest.GetTranslateTrv2Request() {
 			cmd.CftTestRequest = sk.CftTestRequest
 		}
+
+		// Parse info relevant to determining whether this request is being made for an invalid build/model/target combination.
+		cmd.ChromeOsBadBuilds = sk.ChromeOsBadBuilds
+
+		// Populate Board/Model/Build, assuming sufficient information in the request
+		if build, ok := sk.CrosTestRunnerRequest.Params.Keyvals["build"]; ok {
+			cmd.Build = build
+		} else {
+			return fmt.Errorf("Cmd %q missing dependency: build", cmd.GetCommandType())
+		}
+		if sk.CrosTestRunnerRequest.GetParams().GetPrimaryDut() != nil {
+			cmd.Board = sk.CrosTestRunnerRequest.Params.PrimaryDut.GetBuildTarget()
+			cmd.Model = sk.CrosTestRunnerRequest.Params.PrimaryDut.GetModelName()
+		}
 	}
 
+	return nil
+}
+
+func (cmd *BuildInputValidationCmd) validateBuild(ctx context.Context) error {
+	if cmd.Build == "" {
+		// Cannot check for bad builds if we don't know the current build.
+		logging.Infof(ctx, "Build version not available, skipping bad build check. Cmd: %v", cmd)
+		return nil
+	}
+	logging.Infof(ctx, "Checking for bad builds, current build: %s, board: %s, model: %s, badBuilds: %v", cmd.Build, cmd.Board, cmd.Model, cmd.ChromeOsBadBuilds)
+	for _, badBuild := range cmd.ChromeOsBadBuilds {
+		if !strings.Contains(strings.ToLower(cmd.Build), strings.ToLower(badBuild["build"])) {
+			continue
+		}
+
+		boardMatch := badBuild["board"] == "" || strings.EqualFold(badBuild["board"], cmd.Board)
+		modelMatch := badBuild["model"] == "" || strings.EqualFold(badBuild["model"], cmd.Model)
+
+		if boardMatch && modelMatch {
+			return fmt.Errorf("build %s is listed as a bad build for board %q and model %q", cmd.Build, cmd.Board, cmd.Model)
+		}
+	}
 	return nil
 }
 
