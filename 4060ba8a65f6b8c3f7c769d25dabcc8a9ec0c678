@@ -46,6 +46,30 @@
       },
       "revId": "4060ba8a65f6b8c3f7c769d25dabcc8a9ec0c678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd891fd0_9c888ce2",
+        "filename": "go/src/infra/build/siso/build/plan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T01:10:54Z",
+      "side": 1,
+      "message": "yeah. confirmed with the patchset 2",
+      "parentUuid": "24ad64bc_237b91d4",
+      "range": {
+        "startLine": 675,
+        "startChar": 0,
+        "endLine": 678,
+        "endChar": 0
+      },
+      "revId": "4060ba8a65f6b8c3f7c769d25dabcc8a9ec0c678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
