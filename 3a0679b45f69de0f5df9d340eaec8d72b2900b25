@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29bd808_9fee4b5f",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T16:26:56Z",
+      "side": 1,
+      "message": "Since these are proto messages you can use GetParams().GetPrimaryDut() without the first nil check and it won\u0027t produce any nil pointer errors.",
+      "range": {
+        "startLine": 133,
+        "startChar": 72,
+        "endLine": 133,
+        "endChar": 89
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9670149d_e5be1f6e",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T16:26:56Z",
+      "side": 1,
+      "message": "What\u0027s the expected behavior if these params are not filled? Should this be throwing an error in the case where these fields are missing?",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 4
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3470f7f_7eb3cf74",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T16:26:56Z",
+      "side": 1,
+      "message": "Did you mean to display the Type here and below? would %+v work better in this case?",
+      "range": {
+        "startLine": 148,
+        "startChar": 83,
+        "endLine": 148,
+        "endChar": 84
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc51f953_faa99949",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T16:26:56Z",
+      "side": 1,
+      "message": "Super giga nit. stylistically I prefer to separate logic clauses with a newline to show that they are distinct. Feel free to ignore.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 1
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac6ddff4_35f6e1ad",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T16:26:56Z",
+      "side": 1,
+      "message": "I didn\u0027t know about %q. this is kinda awesome haha.",
+      "range": {
+        "startLine": 161,
+        "startChar": 79,
+        "endLine": 161,
+        "endChar": 81
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
