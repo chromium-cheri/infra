@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca231f4_98d34f19",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T05:17:32Z",
+      "side": 1,
+      "message": "Seconds() returns a floating point number of seconds, but it needs floating point number of duration (nanoseconds) ?",
+      "parentUuid": "a9ff0629_25574ec1",
+      "range": {
+        "startLine": 98,
+        "startChar": 12,
+        "endLine": 98,
+        "endChar": 19
+      },
+      "revId": "05122b129c1a1ab1a8aa07288c657beaaad425e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bef1c4f0_5b57cb5b",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-07-31T05:15:03Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 99,
+        "startChar": 22,
+        "endLine": 99,
+        "endChar": 30
+      },
+      "revId": "05122b129c1a1ab1a8aa07288c657beaaad425e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdc30fb3_c91d7c6a",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T05:17:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bef1c4f0_5b57cb5b",
       "range": {
         "startLine": 99,
         "startChar": 22,
