@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b70270_e762a156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-07-31T16:18:36Z",
+      "side": 1,
+      "message": "I decided to go with a separate recipe module is that I wasn\u0027t able to extract the logic to the file next to the promoter files - tests weren\u0027t able to find the module during import. So it was either recipe module or copy/paste device manager promoter to fleet console promoter.",
+      "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
