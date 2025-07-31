@@ -2638,6 +2638,20 @@ wheel: <
 
 * *universal*
 
+## **fido2**
+
+### 2.0.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/fido2-py2_py3"
+  version: "version:2.0.0"
+>
+```
+
+
+* *universal*
+
 ## **filecheck**
 
 ### 1.0.1
