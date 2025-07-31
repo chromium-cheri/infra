@@ -22,6 +22,30 @@
       },
       "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de3b33f9_0b11355e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-07-31T14:57:57Z",
+      "side": 1,
+      "message": "I was curious about it too but I don\u0027t have a clear idea. This is what Gemini has to say though:\n\n\"That\u0027s a great question. The root cause isn\u0027t that BigQuery\u0027s COUNT function returns nil—it correctly returns 0. The issue is that our query, which\n  is expected to return exactly one row of counts, might be returning zero rows under certain conditions. When our data reader encounters an empty\n  result set, it doesn\u0027t update the target variables, leaving them as the nil value they were initialized with. The safeToInt32 function is a necessary\n  safeguard to handle this case gracefully and prevent a panic, correctly interpreting a nil count as 0.\"\n\n\nSo i think it won\u0027t return any row when we have disjoint filters - which kinda makes sense because there is no row in the database with the filters given.\n\nWe could definitely dig deeper if needed.",
+      "parentUuid": "2c8cbd0b_8e33bef4",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
