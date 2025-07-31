@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"os"
 	"path"
+	"path/filepath"
 
 	conf "go.chromium.org/chromiumos/config/go"
 
@@ -65,7 +66,7 @@ func (client *Client) DownloadABArtifact(buildID, buildTarget, artifactName stri
 	if resp.StatusCode != http.StatusOK {
 		return "", fmt.Sprintf("FLEET: error code while downloading: %s", resp.Status), fmt.Errorf("error %s while downloading Android artifact from %s", resp.Status, downloadURL.String())
 	}
-	out, err := os.CreateTemp(os.TempDir(), "cached-*")
+	out, err := os.CreateTemp(os.TempDir(), fmt.Sprintf("downloaded-*-%s", filepath.Base(artifactName)))
 	if err != nil {
 		return "", "INFRA: unable to create tempfile on host", fmt.Errorf("failed to create a temp file on host: %w", err)
 	}
