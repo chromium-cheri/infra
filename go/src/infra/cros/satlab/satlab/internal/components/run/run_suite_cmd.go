@@ -72,6 +72,7 @@ func (c *run) innerRun(a subcommands.Application, positionalArgs []string, env s
 		SatlabId:         c.satlabId,
 		Desktop:          c.desktop,
 		CFT:              c.cft,
+		SkipProvisioning: c.skipProvisioning,
 		TRV2:             c.trv2,
 		DynamicTRV2:      c.dynamicTrv2,
 		Local:            c.local,

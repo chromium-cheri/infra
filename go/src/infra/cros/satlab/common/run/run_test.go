@@ -277,6 +277,61 @@ func TestCreateCTPBuilder(t *testing.T) {
 				TimeoutMins:         360,
 			},
 		},
+		{
+			&Run{ // suite run with skipProvisioning
+				Suite:            "rlz",
+				Board:            "zork",
+				Model:            "gumboz",
+				Milestone:        "111",
+				Build:            "15329.6.0",
+				SkipProvisioning: true,
+			},
+			&builder.CTPBuilder{
+				AuthOptions: &opt,
+				Board:       "zork",
+				BuilderID: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "testplatform",
+					Builder: "cros_test_platform",
+				},
+				Dimensions:          map[string]string{},
+				Image:               "zork-release/R111-15329.6.0",
+				ImageBucket:         "chromeos-image-archive",
+				Model:               "gumboz",
+				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TimeoutMins:         360,
+				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
+				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
+				SkipProvisioning:    true,
+			},
+		},
+		{
+			&Run{ // suite run without skipProvisioning
+				Suite:     "rlz",
+				Board:     "zork",
+				Model:     "gumboz",
+				Milestone: "111",
+				Build:     "15329.6.0",
+			},
+			&builder.CTPBuilder{
+				AuthOptions: &opt,
+				Board:       "zork",
+				BuilderID: &buildbucketpb.BuilderID{
+					Project: "chromeos",
+					Bucket:  "testplatform",
+					Builder: "cros_test_platform",
+				},
+				Dimensions:          map[string]string{},
+				Image:               "zork-release/R111-15329.6.0",
+				ImageBucket:         "chromeos-image-archive",
+				Model:               "gumboz",
+				TestPlan:            builder.TestPlanForSuites([]string{"rlz"}),
+				TimeoutMins:         360,
+				CTPBuildTags:        map[string]string{"label-suite": "rlz", "test-type": "suite"},
+				TestRunnerBuildTags: map[string]string{"label-suite": "rlz", "test-type": "suite"},
+				SkipProvisioning:    false,
+			},
+		},
 	}
 
 	for _, tc := range tests {

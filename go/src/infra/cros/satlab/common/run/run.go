@@ -69,6 +69,7 @@ type Run struct {
 	TRV2             bool
 	DynamicTRV2      bool
 	Local            bool
+	SkipProvisioning bool
 	TimeoutMins      int
 	TagIncludes      []string
 	TagExcludes      []string
@@ -167,6 +168,7 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 				Model:               c.Model,
 				Pool:                c.Pool,
 				CFT:                 true,
+				SkipProvisioning:    c.SkipProvisioning,
 				RunCtpv2WithQs:      c.RunCtpv2WithQs,
 				TestPlan:            stp,
 				BuilderID:           builderId,
@@ -191,6 +193,7 @@ func (c *Run) createCTPBuilders(ctx context.Context) ([]*builder.CTPBuilder, err
 			Model:               c.Model,
 			Pool:                c.Pool,
 			CFT:                 false,
+			SkipProvisioning:    c.SkipProvisioning,
 			TestPlan:            tp.NonCft,
 			BuilderID:           builderId,
 			Dimensions:          dims,
