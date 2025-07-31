@@ -119,6 +119,24 @@
       "parentUuid": "c489010e_972a5ac9",
       "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbaaa3c_4388094e",
+        "filename": "go/src/infra/build/siso/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-31T05:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4130850_9b15ddd1",
+      "revId": "385fa422e59d73f5cf3f8b08321607d677edaf23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

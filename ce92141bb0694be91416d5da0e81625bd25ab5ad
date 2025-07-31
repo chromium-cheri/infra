@@ -16,6 +16,24 @@
       "message": "Why do you change this test?",
       "revId": "ce92141bb0694be91416d5da0e81625bd25ab5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec0bde8_03f1fdc3",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-07-31T05:07:40Z",
+      "side": 0,
+      "message": "the flag `opt.REExecEnable` was added to codebase after I wrote the unit test. It is simpler to use it here.",
+      "parentUuid": "8df4a3a4_b8709835",
+      "revId": "ce92141bb0694be91416d5da0e81625bd25ab5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
