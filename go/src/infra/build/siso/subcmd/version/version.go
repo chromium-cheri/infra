@@ -11,79 +11,80 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"flag"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
-	"runtime/debug"
 	"strings"
 	"time"
 
-	"github.com/maruel/subcommands"
+	"github.com/google/subcommands"
 
-	"go.chromium.org/luci/cipd/version"
-	"go.chromium.org/luci/common/cli"
-	"go.chromium.org/luci/hardcoded/chromeinfra"
+	"go.chromium.org/infra/build/siso/version"
 )
 
-func Cmd(ver string) *subcommands.Command {
-	return &subcommands.Command{
-		UsageLine: "version",
-		ShortDesc: "prints the executable version",
-		LongDesc:  "Prints the executable version and the CIPD package the executable was installed from (if it was installed via CIPD).",
-		CommandRun: func() subcommands.CommandRun {
-			r := &versionRun{version: ver}
-			r.init()
-			return r
-		},
+const cipdServiceURL = "https://chrome-infra-packages.appspot.com"
+
+func Cmd(ver string) *Command {
+	return &Command{
+		version: ver,
 	}
 }
 
-type versionRun struct {
-	subcommands.CommandRunBase
+func (c *Command) Name() string {
+	return "version"
+}
+
+func (c *Command) Synopsis() string {
+	return "prints the executable version"
+}
+
+func (c *Command) Usage() string {
+	return "Prints the executable version and the CIPD package the executable was installed from (if it was installed via CIPD)."
+}
+
+type Command struct {
 	version string
 	cipdURL string
 }
 
-func (c *versionRun) init() {
-	c.Flags.StringVar(&c.cipdURL, "cipd_url", "", "show version info for this cipd URL.")
+func (c *Command) SetFlags(flagSet *flag.FlagSet) {
+	flagSet.StringVar(&c.cipdURL, "cipd_url", "", "show version info for this cipd URL.")
 }
 
-func (c *versionRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	ctx := cli.GetContext(a, c, env)
-	if len(args) != 0 {
-		fmt.Fprintf(a.GetErr(), "%s: position arguments not expected\n", a.GetName())
-		return 1
+func (c *Command) Execute(ctx context.Context, flagSet *flag.FlagSet, _ ...any) subcommands.ExitStatus {
+	if flagSet.NArg() > 0 {
+		fmt.Fprintf(os.Stderr, "position arguments not expected\n")
+		return subcommands.ExitUsageError
 	}
 	fmt.Println(c.version)
 	cipdURL := c.cipdURL
 	if cipdURL == "" {
-		switch ver, err := version.GetStartupVersion(); {
-		case err != nil:
+		cmdver := version.Info
+		switch {
+		case cmdver["error"] != "":
 			// Note: this is some sort of catastrophic error. If the binary is not
 			// installed via CIPD, err == nil && ver.InstanceID == "".
-			fmt.Fprintf(os.Stderr, "cannot determine CIPD package version: %s\n", err)
+			fmt.Fprintf(os.Stderr, "%s\n", cmdver["error"])
 			return 1
-		case ver.InstanceID == "":
-			buildInfo, ok := debug.ReadBuildInfo()
-			if !ok {
-				return 0
+		case cmdver["cipd_instance_id"] == "":
+			if cmdver["go_version"] != "" {
+				fmt.Printf("go\t%s\n", cmdver["go_version"])
 			}
-			if buildInfo.GoVersion != "" {
-				fmt.Printf("go\t%s\n", buildInfo.GoVersion)
-			}
-			fmt.Printf("mod\t%s\t%s\t%s\n", buildInfo.Main.Path, buildInfo.Main.Version, buildInfo.Main.Sum)
-			for _, s := range buildInfo.Settings {
-				if strings.HasPrefix(s.Key, "vcs.") {
-					fmt.Printf("build\t%s=%s\n", s.Key, s.Value)
+			fmt.Printf("mod\t%s\t%s\t%s\n", cmdver["go_module_path"], cmdver["go_module_version"], cmdver["go_module_sum"])
+			for k, v := range cmdver {
+				if strings.HasPrefix(k, "build_") {
+					k := strings.TrimPrefix(k, "build_")
+					fmt.Printf("build\t%s=%s\n", k, v)
 				}
 			}
 			return 0
 		default:
 			fmt.Println()
-			fmt.Printf("CIPD package name: %s\n", ver.PackageName)
-			fmt.Printf("CIPD instance ID:  %s\n", ver.InstanceID)
-			cipdURL = fmt.Sprintf("%s/p/%s/+/%s", chromeinfra.CIPDServiceURL, ver.PackageName, ver.InstanceID)
+			fmt.Printf("CIPD package name: %s\n", cmdver["cipd_package_name"])
+			fmt.Printf("CIPD instance ID:  %s\n", cmdver["cipd_instance_id"])
+			cipdURL = fmt.Sprintf("%s/p/%s/+/%s", cipdServiceURL, cmdver["cipd_package_name"], cmdver["cipd_instance_id"])
 		}
 	}
 	fmt.Printf("CIPD URL: %s\n", cipdURL)
