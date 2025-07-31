@@ -220,6 +220,7 @@ def update_submodules_mirror(
         triggered_by = None,
         ref_patterns = None,
         push_to_refs_cs = False,
+        custom_vars = None,
         machine_type = None,
         execution_timeout = time.hour):
     properties = {
@@ -230,6 +231,8 @@ def update_submodules_mirror(
         properties["extra_submodules"] = extra_submodules
     if ref_patterns:
         properties["ref_patterns"] = ref_patterns
+    if custom_vars:
+        properties["custom_vars"] = custom_vars
     properties["push_to_refs_cs"] = push_to_refs_cs
     builder(
         name = name,
@@ -476,6 +479,9 @@ update_submodules_mirror(
     ref_patterns = [
         "refs/heads/main",
     ],
+    custom_vars = {
+        "checkout_mutter": True,
+    },
     triggered_by = luci.gitiles_poller(
         name = "codesearch-src-trigger",
         bucket = "codesearch",
