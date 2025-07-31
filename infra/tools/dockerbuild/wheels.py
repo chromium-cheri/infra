@@ -973,6 +973,24 @@ SPECS.update({
             },
             pyversions=['py3'],
         ),
+        # From cryptography 43 requires Rust, but there is no rust compiler
+        # in the container, so package the wheels that are available.
+        Prebuilt(
+            'cryptography',
+            '45.0.5',
+            [
+                'mac-arm64-py3.11',
+                'mac-x64-py3.11',
+                'manylinux-x64-py3.11',
+                'linux-arm64-py3.11',
+                'windows-x64-py3.11',
+            ],
+            arch_map={
+                'linux-arm64-py3.11': ['manylinux2014_aarch64'],
+                'mac-arm64-py3.11': ['macosx_10_9_arm64'],
+            },
+            pyversions=['py3'],
+        ),
         Prebuilt(
             'dm-tree',
             '0.1.8',
@@ -1422,6 +1440,7 @@ SPECS.update({
         Universal('execnet', '2.0.2', pyversions=['py3']),
         Universal('executing', '2.2.0'),
         Universal('fasteners', '0.14.1'),
+        Universal('fido2', '2.0.0', pyversions=['py3']),
         Universal('filelock', '3.0.12', pyversions=['py3']),
         Universal('filelock', '3.12.2', pyversions=['py3']),
         Universal('flask', '1.0.2'),
