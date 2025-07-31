@@ -20,6 +20,7 @@ import (
 	fleet "go.chromium.org/infra/appengine/crosskylabadmin/api/fleet/v1"
 	"go.chromium.org/infra/cmdsupport/cmdlib"
 	"go.chromium.org/infra/cros/satlab/common/site"
+	"go.chromium.org/infra/cros/satlab/common/utils/misc"
 )
 
 // DeleteStableVersionCmd deletes a stable version entry.
@@ -36,6 +37,8 @@ var DeleteStableVersionCmd = &subcommands.Command{
 		r.Flags.StringVar(&r.board, "board", "", `the board or build target (used with model)`)
 		r.Flags.StringVar(&r.model, "model", "", `the model (used with board)`)
 		r.Flags.StringVar(&r.hostname, "hostname", "", `the hostname (used by itself)`)
+		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `weather to delete Desktop OS version)`)
+		r.Flags.BoolVar(&r.deleteFile, "all", false, `weather to remove all stable versions for given board/model)`)
 
 		return r
 	},
@@ -49,9 +52,11 @@ type deleteStableVersionRun struct {
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
 
-	board    string
-	model    string
-	hostname string
+	board      string
+	model      string
+	hostname   string
+	isDesktop  bool
+	deleteFile bool
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -74,18 +79,41 @@ func (c *deleteStableVersionRun) innerRun(ctx context.Context, a subcommands.App
 
 // DeleteStableVersionPartner deletes local stable version.
 func (c *deleteStableVersionRun) deleteStableVersionPartner() error {
-	if c.board == "" {
-		return errors.Reason("Please provide -board").Err()
+	if err := c.validateBoardModelArgs(); err != nil {
+		return err
 	}
-	if c.model == "" {
-		return errors.Reason("Please provide -model").Err()
+	if c.deleteFile {
+		if err := c.deleteStableVersionBoardModelFile(); err != nil {
+			return errors.Fmt("remove whole stable version file: %s", err)
+		}
+		fmt.Println("Successfully deleted local stable version file!")
+		return nil
+	}
+	// Get second target stable version to preserve it.
+	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, !c.isDesktop)
+	if err := c.deleteStableVersionBoardModelFile(); err != nil {
+		return errors.Fmt("remove whole stable version file: %s", err)
+	}
+	fmt.Println("Successfully deleted requested stable version!")
+	if err == nil {
+		// Found the recovery version to preserve.
+		if err := misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory, c.isDesktop); err != nil {
+			return errors.Fmt("write stable version to file for second target: %s", err)
+		}
 	}
 
+	return nil
+}
+
+func (c *deleteStableVersionRun) deleteStableVersionBoardModelFile() error {
+	if err := c.validateBoardModelArgs(); err != nil {
+		return err
+	}
 	fname := fmt.Sprintf("%s%s-%s.json", site.RecoveryVersionDirectory, c.board, c.model)
 	if err := os.Remove(fname); err != nil {
 		return err
 	}
-	fmt.Println("Successfully deleted local stable version!")
+
 	return nil
 }
 
@@ -141,5 +169,15 @@ func (c *deleteStableVersionRun) deleteStableVersionInternal(ctx context.Context
 		return errors.Annotate(err, "delete stable version").Err()
 	}
 	fmt.Fprintf(a.GetOut(), "%s\n", out)
+	return nil
+}
+
+func (c *deleteStableVersionRun) validateBoardModelArgs() error {
+	if c.board == "" {
+		return errors.Reason("Please provide -board").Err()
+	}
+	if c.model == "" {
+		return errors.Reason("Please provide -model").Err()
+	}
 	return nil
 }

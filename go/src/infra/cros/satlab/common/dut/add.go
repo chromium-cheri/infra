@@ -7,7 +7,6 @@ import (
 	"context"
 	"fmt"
 	"io"
-	"os"
 	"regexp"
 	"strings"
 
@@ -52,7 +51,9 @@ type AddDUT struct {
 	Pools                    []string
 	Rpm                      string
 	RpmOutlet                string
+	OSRestriction            string
 
+	IsDesktop        bool
 	IgnoreUFS        bool
 	DeployTags       []string
 	DeploymentTicket string
@@ -220,19 +221,19 @@ func (c *AddDUT) TriggerRun(
 	c.setupZone()
 
 	if site.IsPartner() {
-		if shouldCreateStableVersion(c.Board, c.Model) {
+		if shouldCreateStableVersion(c.Board, c.Model, c.IsDesktop) {
 			service, err := build_service.New(ctx)
 			if err != nil {
 				logging.Errorf(ctx, "failed to set up new Moblab API build connector: %s", err.Error())
 				return errors.Annotate(err, "new Moblab API").Err()
 			}
-			recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.Board, c.Model)
+			recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.Board, c.Model, c.IsDesktop)
 			if err != nil {
 				logging.Errorf(ctx, "failed to find the most stable build: %s", err.Error())
 				return errors.Annotate(err, "find most stable build").Err()
 			}
 
-			err = misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory)
+			err = misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory, c.IsDesktop)
 			if err != nil {
 				logging.Errorf(ctx, "failed to write local stable version: %s", err.Error())
 				return errors.Annotate(err, "stage and write local stable version").Err()
@@ -453,6 +454,9 @@ func makeAddShivasFlags(c *AddDUT) flagmap {
 	if c.Hive != "" {
 		out["hive"] = []string{c.Hive}
 	}
+	if c.IsDesktop {
+		out["os-restriction"] = []string{"ANDROID_ONLY"}
+	}
 	return out
 }
 
@@ -480,8 +484,7 @@ func validateBoardAndModel(board, model string) error {
 	return nil
 }
 
-func shouldCreateStableVersion(board, model string) bool {
-	localStableVersion := fmt.Sprintf("%s%s-%s.json", site.RecoveryVersionDirectory, board, model)
-	_, err := os.Stat(localStableVersion)
+func shouldCreateStableVersion(board, model string, isDesktop bool) bool {
+	_, err := misc.StableVersionFromFile(board, model, isDesktop)
 	return err != nil
 }

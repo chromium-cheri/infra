@@ -25,14 +25,14 @@ func (s *SatlabRpcServiceServer) StableVersion(ctx context.Context, in *pb.Stabl
 		return nil, errors.New("invalid pramaters, missing board or model")
 	}
 
-	recoveryVersion, err := misc.StableVersionFromFile(in.GetBoard(), in.GetModel())
+	recoveryVersion, err := misc.StableVersionFromFile(in.GetBoard(), in.GetModel(), in.GetIsDesktop())
 	if err != nil {
-		recoveryVersion, err = s.buildService.FindMostStableBuildByBoardAndModel(ctx, in.GetBoard(), in.GetModel())
+		recoveryVersion, err = s.buildService.FindMostStableBuildByBoardAndModel(ctx, in.GetBoard(), in.GetModel(), in.GetIsDesktop())
 		if err != nil {
 			return nil, err
 		}
 
-		if err = misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory); err != nil {
+		if err = misc.WriteLocalStableVersion(recoveryVersion, site.RecoveryVersionDirectory, in.GetIsDesktop()); err != nil {
 			logging.Errorf(ctx, "can't write the recovery file")
 		}
 	}

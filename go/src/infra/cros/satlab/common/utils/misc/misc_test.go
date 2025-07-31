@@ -32,16 +32,19 @@ func setupTempStableVersionDir(path string) error {
 }
 
 // TestWriteLocalStableVersion tests stable version file creation
-func TestWriteLocalStableVersion(t *testing.T) {
+func TestWriteLocalStableVersionCrOS(t *testing.T) {
 	t.Parallel()
 
 	rv := &models.RecoveryVersion{
-		Board:     "zork",
-		Model:     "gumboz",
-		OsImage:   "R115-15474.70.0",
-		FwVersion: "Google_Berknip.13434.356.0",
-		FwImage:   "zork-firmware/R87-13434.819.0",
+		Board:       "zork",
+		Model:       "gumboz",
+		OsImage:     "R115-15474.70.0",
+		FwVersion:   "Google_Berknip.13434.356.0",
+		FwImage:     "zork-firmware/R87-13434.819.0",
+		OsImagePath: "zork-release/R115-15474.70.0",
+		DeviceType:  site.ChromeOSType,
 	}
+	rvs := &models.RecoveryVersionList{Versions: []*models.RecoveryVersion{rv}}
 
 	// Perform our test in a temporary file managed by the test framework.
 	path := filepath.Join(t.TempDir(), "tmp", "recovery_versions")
@@ -49,7 +52,7 @@ func TestWriteLocalStableVersion(t *testing.T) {
 	if err := setupTempStableVersionDir(path); err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
-	if err := WriteLocalStableVersion(rv, path); err != nil {
+	if err := WriteLocalStableVersion(rv, path, false); err != nil {
 		t.Errorf("Unexpected err: %v", err)
 	}
 	file := fmt.Sprintf("%s%s-%s.json", path, rv.Board, rv.Model)
@@ -62,10 +65,51 @@ func TestWriteLocalStableVersion(t *testing.T) {
 		t.Errorf("Unexpected err: %v", err)
 	}
 
-	rv2 := &models.RecoveryVersion{}
-	_ = json.Unmarshal([]byte(savedRecoveryVersion), rv2)
+	rvs2 := &models.RecoveryVersionList{}
+	_ = json.Unmarshal([]byte(savedRecoveryVersion), rvs2)
 
-	if !reflect.DeepEqual(rv, rv2) {
+	if !reflect.DeepEqual(rvs, rvs2) {
+		t.Errorf("Recovery version saved incorrectly")
+	}
+}
+
+func TestWriteLocalStableVersionAndroidOS(t *testing.T) {
+	t.Parallel()
+
+	rv := &models.RecoveryVersion{
+		Board:       "zork",
+		Model:       "gumboz",
+		OsImage:     "123456",
+		FwVersion:   "Google_Berknip.13434.356.0",
+		FwImage:     "zork-firmware/R87-13434.819.0",
+		OsImagePath: "android-build/build_explorer/artifacts_list/123456/zork-trunk_staging-userdebug/zork-ota-123456.zip",
+		DeviceType:  site.AndroidOSType,
+	}
+	rvs := &models.RecoveryVersionList{Versions: []*models.RecoveryVersion{rv}}
+
+	// Perform our test in a temporary file managed by the test framework.
+	path := filepath.Join(t.TempDir(), "tmp", "recovery_versions")
+
+	if err := setupTempStableVersionDir(path); err != nil {
+		t.Errorf("Unexpected err: %v", err)
+	}
+	if err := WriteLocalStableVersion(rv, path, true); err != nil {
+		t.Errorf("Unexpected err: %v", err)
+	}
+	file := fmt.Sprintf("%s%s-%s.json", path, rv.Board, rv.Model)
+	if _, err := os.Stat(file); errors.Is(err, os.ErrNotExist) {
+		t.Errorf("Unexpected err: %v", err)
+	}
+
+	savedRecoveryVersion, err := os.ReadFile(file)
+	if err != nil {
+		t.Errorf("Unexpected err: %v", err)
+	}
+
+	rvs2 := &models.RecoveryVersionList{}
+	_ = json.Unmarshal([]byte(savedRecoveryVersion), rvs2)
+
+	if !reflect.DeepEqual(rvs, rvs2) {
 		t.Errorf("Recovery version saved incorrectly")
 	}
 }
@@ -114,7 +158,7 @@ func TestStageAndWriteLocalStableVersionShouldWork(t *testing.T) {
 		FwImage:   fwImage,
 	}
 
-	if err := StageAndWriteLocalStableVersion(ctx, mockBuildService, rv, path); err != nil {
+	if err := StageAndWriteLocalStableVersion(ctx, mockBuildService, rv, path, false); err != nil {
 		t.Errorf("StageAndWriteLocalStableVersion() error = %v", err)
 	}
 

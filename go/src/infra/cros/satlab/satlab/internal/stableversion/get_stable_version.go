@@ -39,6 +39,7 @@ var GetStableVersionCmd = &subcommands.Command{
 		r.Flags.StringVar(&r.board, "board", "", "the board or build target")
 		r.Flags.StringVar(&r.model, "model", "", "the model")
 		r.Flags.StringVar(&r.hostname, "hostname", "", "the hostname")
+		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `weather to get Desktop OS version)`)
 		return r
 	},
 }
@@ -51,9 +52,10 @@ type getStableVersionRun struct {
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
 
-	board    string
-	model    string
-	hostname string
+	board     string
+	model     string
+	hostname  string
+	isDesktop bool
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -80,7 +82,7 @@ func (c *getStableVersionRun) getStableVersionPartner() error {
 	if err := c.validateArgs(); err != nil {
 		return err
 	}
-	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model)
+	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, c.isDesktop)
 	if err != nil {
 		return errors.Annotate(err, "get stable version from file").Err()
 	}

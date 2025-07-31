@@ -36,6 +36,7 @@ var AddDUTCmd = &subcommands.Command{
 
 		c.Flags.StringVar(&c.Address, "address", "", "IP address of host")
 		c.Flags.BoolVar(&c.SkipDNS, "skip-dns", false, "whether to skip updating the DNS")
+		c.Flags.BoolVar(&c.IsDesktop, "desktop", false, "whether to add android desktop DUT")
 		registerAddShivasFlags(c)
 		return c
 	},

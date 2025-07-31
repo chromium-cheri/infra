@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"regexp"
 
 	"github.com/googleapis/gax-go/v2"
 	"github.com/maruel/subcommands"
@@ -27,6 +28,7 @@ import (
 	"go.chromium.org/infra/cros/satlab/common/services/build_service"
 	"go.chromium.org/infra/cros/satlab/common/site"
 	"go.chromium.org/infra/cros/satlab/common/utils/misc"
+	"go.chromium.org/infra/cros/satlab/common/utils/parser"
 )
 
 // If allowSetModelBoard is true, then the user is allowed to create new entries for a host&model.
@@ -43,7 +45,7 @@ var SetStableVersionCmd = &subcommands.Command{
 	LongDesc: `Set the stable version of ChromeOS, Firmware and Firmware Image (aka faftVersion).
 	Here we have two strategies.
 	The first is for partners when the user use a {board, model}.
-	The partner user must also specify all of the {os, fw, fwImage} or none of them. Then we set stable version based on the live OS version.
+	The partner user may also specify some of the {os, fw, fwImage} or none of them. Then we set stable version based on the live OS version.
 	Second is for Googler when user uses a {hostname}. The Google user must also specify {os, fw, fwImage} xor {os, flex}.`,
 	CommandRun: func() subcommands.CommandRun {
 		r := &setStableVersionRun{}
@@ -58,10 +60,11 @@ var SetStableVersionCmd = &subcommands.Command{
 		// )
 
 		r.Flags.StringVar(&r.hostname, "hostname", "", `the hostname (used by itself)`)
-		r.Flags.StringVar(&r.os, "os", "", `the OS version (aka crosVersion) to set (used with {-fw & -fwImage} or {-flex})`)
-		r.Flags.StringVar(&r.fw, "fw", "", `the firmware version (aka firmwareVersion) to set (used with -os & -fwImage)`)
-		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version (aka faftVersion) to set (used with -os & -fw)`)
+		r.Flags.StringVar(&r.os, "os", "", `the OS version (aka crosVersion) to set`)
+		r.Flags.StringVar(&r.fw, "fw", "", `the firmware version (aka firmwareVersion) to set`)
+		r.Flags.StringVar(&r.fwImage, "fwImage", "", `the firmware image version (aka faftVersion) to set`)
 		r.Flags.BoolVar(&r.isFlex, "flex", false, `force to set OS version only (internal users only for ChromeOS Flex)`)
+		r.Flags.BoolVar(&r.isDesktop, "desktop", false, `force to set Desktop OS version (partner users only)`)
 		return r
 	},
 }
@@ -74,13 +77,14 @@ type setStableVersionRun struct {
 	envFlags    site.EnvFlags
 	commonFlags site.CommonFlags
 
-	board    string
-	model    string
-	hostname string
-	os       string
-	fw       string
-	fwImage  string
-	isFlex   bool
+	board     string
+	model     string
+	hostname  string
+	os        string
+	fw        string
+	fwImage   string
+	isFlex    bool
+	isDesktop bool
 }
 
 // Run runs the command, prints the error if there is one, and returns an exit status.
@@ -97,11 +101,17 @@ func (c *setStableVersionRun) Run(a subcommands.Application, args []string, env 
 func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx = utils.SetupContext(ctx, c.envFlags.GetNamespace())
 	stableVersion := &models.RecoveryVersion{
-		Board:     c.board,
-		Model:     c.model,
-		OsImage:   c.os,
-		FwVersion: c.fw,
-		FwImage:   c.fwImage,
+		Board:       c.board,
+		Model:       c.model,
+		OsImage:     c.os,
+		OsImagePath: build_service.CrOSImagePath(c.board, c.os),
+		FwVersion:   c.fw,
+		FwImage:     c.fwImage,
+		DeviceType:  site.ChromeOSType,
+	}
+	if c.isDesktop {
+		stableVersion.DeviceType = site.AndroidOSType
+		stableVersion.OsImagePath = build_service.DesktopOSImagePath(c.board, c.os)
 	}
 
 	var innerRunStrategy func(context.Context, subcommands.Application, []string, subcommands.Env, *models.RecoveryVersion) error
@@ -122,29 +132,69 @@ func (c *setStableVersionRun) innerRun(ctx context.Context, a subcommands.Applic
 
 // InnerRunBoardModel is the implementation of setStableVersion that uses Board/Model and circumvents the cros-inventory call.
 func (c *setStableVersionRun) innerRunBoardModel(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env, rv *models.RecoveryVersion) error {
-
 	fmt.Println("Satlab for Partners user detected...")
-	numArgs, err := c.validateBoardModelArgs()
-	if err != nil {
+	if err := c.validateBoardModelArgs(); err != nil {
 		return err
 	}
-
 	service, err := build_service.New(ctx)
 	if err != nil {
 		return errors.Annotate(err, "new Moblab API connector").Err()
 	}
-	if numArgs == 0 { // If os,fw, and fwImage not provided, use board/model to fetch arbitrary version
-		rv, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model)
-		if err != nil {
-			return errors.Annotate(err, "find most stable build").Err()
-		}
-	} else if numArgs < 3 { // If partial args provided, throw an error
-		return fmt.Errorf("Please provide all or none of the following: -os, -fw, -fwImage")
+	recoveryVersion, err := c.determineRecoveryVersion(ctx, rv, service)
+	if err != nil {
+		return errors.Annotate(err, "determine recovery version").Err()
 	}
-	if err := misc.StageAndWriteLocalStableVersion(ctx, service, rv, site.RecoveryVersionDirectory); err != nil {
+	if err := misc.StageAndWriteLocalStableVersion(ctx, service, recoveryVersion, site.RecoveryVersionDirectory, c.isDesktop); err != nil {
 		return errors.Annotate(err, "stage and write local stable version").Err()
 	}
 	return nil
+}
+
+// DetermineRecoveryVersion uses provided parameters and join them with other recovery version from different sources.
+func (c *setStableVersionRun) determineRecoveryVersion(ctx context.Context, rv *models.RecoveryVersion, service build_service.IBuildService) (*models.RecoveryVersion, error) {
+	if c.os != "" && c.fw != "" && c.fwImage != "" {
+		return rv, nil
+	}
+	if c.os == "" && c.fw == "" && c.fwImage == "" {
+		recoveryVersion, err := service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model, c.isDesktop)
+		if err != nil {
+			return nil, errors.Fmt("find most stable build: %w", err)
+		}
+		return recoveryVersion, nil
+	}
+	// If the user has provided partial input.
+	recoveryVersion, err := misc.StableVersionFromFile(c.board, c.model, c.isDesktop)
+	if err != nil {
+		recoveryVersion, err = service.FindMostStableBuildByBoardAndModel(ctx, c.board, c.model, c.isDesktop)
+		if err != nil {
+			return nil, errors.Fmt("find most stable build: %w", err)
+		}
+	}
+
+	if c.os != "" {
+		recoveryVersion.OsImage = rv.OsImage
+		recoveryVersion.OsImagePath = rv.OsImagePath
+		recoveryVersion.DeviceType = rv.DeviceType
+	}
+	if c.fw != "" {
+		recoveryVersion.FwVersion = rv.FwVersion
+		recoveryVersion.FwImage = rv.FwImage
+		if c.fwImage == "" {
+			fwBuildVersion, err := parser.ExtractFwBuildVersionFrom(c.fw)
+			if err != nil {
+				return nil, errors.Fmt("extract fw build version: %w", err)
+			}
+			recoveryVersion.FwImage, err = service.FindFWPath(ctx, c.board, c.model, fwBuildVersion)
+			if err != nil {
+				return nil, errors.Fmt("find fw image path: %w", err)
+			}
+		}
+	}
+	if c.fwImage != "" {
+		recoveryVersion.FwImage = rv.FwImage
+	}
+
+	return recoveryVersion, nil
 }
 
 // InnerRunHostname is the implementation of setStableVersion for internal Satlab users that requires hostname et al.
@@ -194,27 +244,21 @@ func (c *setStableVersionRun) innerRunHostname(ctx context.Context, a subcommand
 	return nil
 }
 
-func (c *setStableVersionRun) validateBoardModelArgs() (int, error) {
+func (c *setStableVersionRun) validateBoardModelArgs() error {
 	if c.isFlex {
-		return 0, errors.Reason("Please do not use -flex when logged in as a Partner").Err()
+		return errors.Reason("Please do not use -flex when logged in as a Partner").Err()
 	}
 	if c.board == "" {
-		return 0, errors.Reason("Please provide -board").Err()
+		return errors.Reason("Please provide -board").Err()
 	}
 	if c.model == "" {
-		return 0, errors.Reason("Please provide -model").Err()
+		return errors.Reason("Please provide -model").Err()
 	}
-	count := 0
-	if c.os != "" {
-		count++
+	crosVersionRegex := regexp.MustCompile(`R(?P<Milestone>\d+)-(?P<BuildVersion>\d+\.\d+\.\d+)`)
+	if c.os != "" && c.isDesktop == crosVersionRegex.MatchString(c.os) {
+		return errors.Fmt("Please provide OS version compatible with the flag -desktop=%t", c.isDesktop)
 	}
-	if c.fw != "" {
-		count++
-	}
-	if c.fwImage != "" {
-		count++
-	}
-	return count, nil
+	return nil
 }
 
 func (c *setStableVersionRun) validateHostnameArgs() error {
