@@ -94,6 +94,30 @@
       },
       "revId": "d19aef7506003d286bd360cf21fe4ef6c9029491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9274b0_5e6dc5b1",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T04:15:51Z",
+      "side": 1,
+      "message": "seems we still have lots of errors now?\n\n```\nW0731 10:27:10.144615 2630368 fs.go:1004] d58cb445-07ba-4eec-832c-d8ea207bf986 missing out/siso/gen/chrome/browser/resources/settings/preprocessed/people_page/google_services_page.html data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/chrome/browser/resources/settings/preprocessed/people_page/google_services_page.html: no such file or directory\nW0731 10:27:10.145135 2630368 fs.go:1004] 2727ee6a-7604-4ca3-90a6-e12dfc500021 missing out/siso/gen/chrome/browser/resources/settings/preprocessed/people_page/google_services_page.ts data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/chrome/browser/resources/settings/preprocessed/people_page/google_services_page.ts: no such file or directory\nW0731 10:27:10.145923 2630368 fs.go:1004] e14e04f1-04df-4a76-a1b6-fc41a1bc1f91 missing out/siso/gen/chrome/browser/ui/tabs/tab_strip_api/mojom_experiment.ts_typemap_config.validated data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/chrome/browser/ui/tabs/tab_strip_api/mojom_experiment.ts_typemap_config.validated: no such file or directory\nW0731 10:27:10.149136 2630368 fs.go:1004] 809cf638-e377-4625-84b7-a37d37887be6 missing out/siso/gen/components/user_data_importer/mojom/mojom.ts_typemap_config.validated data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/components/user_data_importer/mojom/mojom.ts_typemap_config.validated: no such file or directory\nW0731 10:27:10.169096 2630368 fs.go:1004] c8eb0204-bb84-4e74-8a94-c345195093c0 missing out/siso/gen/chrome/test/data/webui/settings/preprocessed/google_services_page_test.ts data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/chrome/test/data/webui/settings/preprocessed/google_services_page_test.ts: no such file or directory\nW0731 10:27:10.179274 2630368 fs.go:1004] f5d7d616-67d7-4794-ad01-43f535a43169 missing out/siso/gen/chrome/browser/ui/tabs/tab_strip_api/mojom_experiment_blink.ts_typemap_config.validated data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/chrome/browser/ui/tabs/tab_strip_api/mojom_experiment_blink.ts_typemap_config.validated: no such file or directory\nW0731 10:27:10.185883 2630368 fs.go:1004] 34031e8a-3104-4c1f-b965-b39754c83254 missing out/siso/gen/components/user_data_importer/mojom/mojom_blink.ts_typemap_config.validated data: target:\"\": lstat /usr/local/google/home/ukai/src/chromium/src/out/siso/gen/components/user_data_importer/mojom/mojom_blink.ts_typemap_config.validated: no such file or directory\n...\n```",
+      "parentUuid": "e66bf0c3_8002300d",
+      "range": {
+        "startLine": 1039,
+        "startChar": 6,
+        "endLine": 1039,
+        "endChar": 30
+      },
+      "revId": "d19aef7506003d286bd360cf21fe4ef6c9029491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
