@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d623eee3_2a89ff43",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1326157
+      },
+      "writtenOn": "2025-07-31T19:01:37Z",
+      "side": 1,
+      "message": "build: https://ci.chromium.org/b/8707804322794855601/infra\n\nfoil-provision logs: https://logs.chromium.org/logs/chromeos/buildbucket/cr-buildbucket/8707804322794855601/+/u/cros_test_runner/u/step/15/log/3\n\n```\n 2025/07/31 18:58:41 download_artifacts.go:50: \u003cfoil-provision\u003eDownloaded artifact \u0027partition_name:\"boot_a\"  image_path:{host_type:ANDROID_BUILD  path:\"android-build/build_explorer/artifacts_list/13822261/brya/boot.img\"}\u0027 to container at path \u0027/tmp/downloaded-3870063265-boot.img\u0027\n 2025/07/31 18:58:41 download_artifacts.go:50: \u003cfoil-provision\u003eDownloaded artifact \u0027partition_name:\"system_dlkm_a\"  image_path:{host_type:ANDROID_BUILD  path:\"android-build/build_explorer/artifacts_list/13822261/brya/system_dlkm.erofs.img\"}\u0027 to container at path \u0027/tmp/downloaded-3623766134-system_dlkm.erofs.img\u0027\n 2025/07/31 18:58:41 download_artifacts.go:50: \u003cfoil-provision\u003eDownloaded artifact \u0027partition_name:\"vendor_dlkm_a\"  image_path:{host_type:ANDROID_BUILD  path:\"android-build/build_explorer/artifacts_list/13822261/brya/vendor_dlkm.flatten.img\"}\u0027 to container at path \u0027/tmp/downloaded-3569612366-vendor_dlkm.flatten.img\u0027\n 2025/07/31 18:58:41 download_artifacts.go:50: \u003cfoil-provision\u003eDownloaded artifact \u0027partition_name:\"vendor_boot_a\"  image_path:{host_type:ANDROID_BUILD  path:\"android-build/build_explorer/artifacts_list/13822261/brya/initramfs.img\"}  ramdisk_name:\"dlkm\"\u0027 to container at path \u0027/tmp/downloaded-1029675308-initramfs.img\u0027\n 2025/07/31 18:58:41 download_artifacts.go:83: \u003cfoil-provision\u003eDownloaded fastboot binary to local path: /tmp/downloaded-198075912-fastboot\n 2025/07/31 18:58:42 download_artifacts.go:104: \u003cfoil-provision\u003eDownloaded otatools.zip to local path: /tmp/downloaded-3289310064-otatools.zip\n```",
+      "revId": "fcbf356753ae182230ac1e00f1de702800dacba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
