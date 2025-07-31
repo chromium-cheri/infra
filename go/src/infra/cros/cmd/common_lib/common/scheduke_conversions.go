@@ -13,6 +13,7 @@ import (
 	"time"
 
 	structpb "github.com/golang/protobuf/ptypes/struct"
+	structbuilder "google.golang.org/protobuf/types/known/structpb"
 
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -70,8 +71,35 @@ var (
 		"unmanaged_p4":          10,
 		"wificell":              3,
 	}
+	dutLeaserBuilder = &buildbucketpb.BuilderID{
+		Project: "chromeos",
+		Bucket:  "test_runner",
+		Builder: "dut_leaser",
+	}
 	legacyQuotaPools = []string{"MANAGED_POOL_QUOTA", "quota"}
 )
+
+// leaseBBReq returns a Buildbucket ScheduleBuildRequest for a dut_leaser build.
+func leaseBBReq(schedukeDims *schedukepb.SwarmingDimensions, mins int64) (*buildbucketpb.ScheduleBuildRequest, error) {
+	propsMap := map[string]any{"lease_length_minutes": mins}
+	props, err := structbuilder.NewStruct(propsMap)
+	if err != nil {
+		return nil, err
+	}
+	var dims []*buildbucketpb.RequestedDimension
+	for key, vals := range schedukeDims.GetDimsMap() {
+		dims = append(dims, &buildbucketpb.RequestedDimension{
+			Key:   key,
+			Value: strings.Join(vals.GetValues(), "|"),
+		})
+	}
+	return &buildbucketpb.ScheduleBuildRequest{
+		Builder:    dutLeaserBuilder,
+		Properties: props,
+		Dimensions: dims,
+		Priority:   15,
+	}, nil
+}
 
 // getParentBBIDstr searches the bbReq for the parentBuildId field.
 // Can be found in either the CrosTestRunnerDynamicRequest or the CftTestRequest.

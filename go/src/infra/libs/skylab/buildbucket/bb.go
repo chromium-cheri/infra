@@ -139,15 +139,20 @@ func (c *clientImpl) CreateLabpackTask(ctx context.Context, params *ScheduleLabp
 	}
 
 	if sc != nil {
-		t, err := sc.ScheduleTask(ctx, &schedulingapi.ScheduleTaskRequest{
-			DeviceName:         params.UnitName,
-			BuildbucketRequest: bbReq,
-		})
-		if err != nil {
-			return "", -1, errors.Annotate(err, "create labpack task: scheduling task by scheduke").Err()
+		if shouldUseDM, err := sc.ShouldUseDM(ctx); err != nil {
+			fmt.Println("Unable to check whether Scheduke should be used. Falling back to BB scheduler.", err)
+			// return "", -1, errors.Annotate(err, "create labpack task").Err()
+		} else if shouldUseDM {
+			t, err := sc.ScheduleTask(ctx, &schedulingapi.ScheduleTaskRequest{
+				DeviceName:         params.UnitName,
+				BuildbucketRequest: bbReq,
+			})
+			if err != nil {
+				return "", -1, errors.Annotate(err, "create labpack task: scheduling task by scheduke").Err()
+			}
+			fmt.Println("Successfully triggered task via scheduling client, taskID:", t.GetId())
+			return t.GetUrl(), 0, nil
 		}
-		fmt.Println("Successfully triggered task via scheduling client, taskID:", t.GetId())
-		return t.GetUrl(), 0, nil
 	}
 
 	// Fall back to direct scheduling via Buildbucket.
