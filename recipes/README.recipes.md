@@ -8,6 +8,7 @@
   * [cloudkms](#recipe_modules-cloudkms)
   * [codesearch](#recipe_modules-codesearch)
   * [docker](#recipe_modules-docker)
+  * [fleet](#recipe_modules-fleet) &mdash; The purpose of this recipe module is to expose some logic used in other fleet recipes to enable code sharing.
   * [infra_checkout](#recipe_modules-infra_checkout)
   * [infra_cipd](#recipe_modules-infra_cipd)
   * [omahaproxy](#recipe_modules-omahaproxy)
@@ -47,6 +48,8 @@
   * [docker:examples/full](#recipes-docker_examples_full)
   * [docker_image_builder](#recipes-docker_image_builder)
   * [fleet/device_manager_promoter](#recipes-fleet_device_manager_promoter) &mdash; Promote the fleet Device Manager to canary/prod.
+  * [fleet/fleet_console_backend_promoter](#recipes-fleet_fleet_console_backend_promoter) &mdash; Promote the Fleet Console UI backend to canary/prod.
+  * [fleet:examples/full](#recipes-fleet_examples_full)
   * [fleet_systems/dhcp](#recipes-fleet_systems_dhcp) &mdash; Test chrome-golo repo DHCP configs using dhcpd binaries via docker.
   * [gae_tarball_uploader](#recipes-gae_tarball_uploader)
   * [gcs_dep_autoroller](#recipes-gcs_dep_autoroller)
@@ -561,6 +564,12 @@ Args:
   inherit_luci_context: Inherit current LUCI Context (including auth).
       CAUTION: removes network isolation between the container and the
       docker host. Read more https://docs.docker.com/network/host/.
+### *recipe_modules* / [fleet](/recipes/recipe_modules/fleet)
+
+
+The purpose of this recipe module is to expose some logic used in other fleet recipes to enable code sharing.
+
+#### **class [FleetApi](/recipes/recipe_modules/fleet/api.py#7)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 ### *recipe_modules* / [infra\_checkout](/recipes/recipe_modules/infra_checkout)
 
 [DEPS](/recipes/recipe_modules/infra_checkout/__init__.py#7): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/gerrit][depot_tools/recipe_modules/gerrit], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/presubmit][depot_tools/recipe_modules/presubmit], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/findings][recipe_engine/recipe_modules/findings], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step]
@@ -1774,7 +1783,7 @@ Recipe to build windows depot_tools bootstrap zipfile.
 &mdash; **def [RunSteps](/recipes/recipes/docker_image_builder.py#36)(api, arch_type):**
 ### *recipes* / [fleet/device\_manager\_promoter](/recipes/recipes/fleet/device_manager_promoter.py)
 
-[DEPS](/recipes/recipes/fleet/device_manager_promoter.py#14): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
+[DEPS](/recipes/recipes/fleet/device_manager_promoter.py#16): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
 
 
 Promote the fleet Device Manager to canary/prod.
@@ -1782,24 +1791,24 @@ Promote the fleet Device Manager to canary/prod.
 The recipe parse the channel.json to update the canary/prod docker image to the
 same version w/ the staging.
 
-&mdash; **def [RunSteps](/recipes/recipes/fleet/device_manager_promoter.py#128)(api):**
+&mdash; **def [RunSteps](/recipes/recipes/fleet/device_manager_promoter.py#47)(api):**
+### *recipes* / [fleet/fleet\_console\_backend\_promoter](/recipes/recipes/fleet/fleet_console_backend_promoter.py)
 
-&mdash; **def [container\_tag\_to\_git\_version](/recipes/recipes/fleet/device_manager_promoter.py#87)(tag: str):**
+[DEPS](/recipes/recipes/fleet/fleet_console_backend_promoter.py#16): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/git\_cl][depot_tools/recipe_modules/git_cl], [fleet](#recipe_modules-fleet), [recipe\_engine/cipd][recipe_engine/recipe_modules/cipd], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
 
-Parse the container tag and extract the part of git version.
 
-The container tag is like ci-2024.12.05-70377-332cc31, where the last part is
-the git version.
+Promote the Fleet Console UI backend to canary/prod.
 
-&mdash; **def [gen\_channels\_json](/recipes/recipes/fleet/device_manager_promoter.py#33)(service: str, staging='v1', canary='v1', stable='v1'):**
+The recipe parse the channel.json to update the canary/prod docker image to the
+same version w/ the staging.
 
-&mdash; **def [gen\_cl\_description](/recipes/recipes/fleet/device_manager_promoter.py#95)(api, service_name: str, original_version: dict):**
+&mdash; **def [RunSteps](/recipes/recipes/fleet/fleet_console_backend_promoter.py#47)(api):**
+### *recipes* / [fleet:examples/full](/recipes/recipe_modules/fleet/examples/full.py)
 
-Generate the CL description and the gitiles link for the changes.
+[DEPS](/recipes/recipe_modules/fleet/examples/full.py#7): [fleet](#recipe_modules-fleet), [recipe\_engine/properties][recipe_engine/recipe_modules/properties]
 
-&mdash; **def [get\_image\_name](/recipes/recipes/fleet/device_manager_promoter.py#29)(service: str):**
 
-&mdash; **def [try\_update\_service](/recipes/recipes/fleet/device_manager_promoter.py#48)(api, service: str):**
+&mdash; **def [RunSteps](/recipes/recipe_modules/fleet/examples/full.py#12)(api):**
 ### *recipes* / [fleet\_systems/dhcp](/recipes/recipes/fleet_systems/dhcp.py)
 
 [DEPS](/recipes/recipes/fleet_systems/dhcp.py#10): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/tryserver][depot_tools/recipe_modules/tryserver], [docker](#recipe_modules-docker), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step]
