@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8cbd0b_8e33bef4",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-31T13:30:30Z",
+      "side": 1,
+      "message": "thank you for taking care of that!\nI\u0027m wondering a little bit if we are not missing the root cause of the issue. Does it make sense for the counts to be nil in the first place? Do you maybe know what the issue might have been that caused the counts to be nil?",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
