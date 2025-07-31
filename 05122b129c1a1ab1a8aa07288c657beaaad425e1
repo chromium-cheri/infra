@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da25d908_d551c524",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T07:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30781f2d_29ebadba",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "05122b129c1a1ab1a8aa07288c657beaaad425e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ff0629_25574ec1",
@@ -131,6 +155,30 @@
       "writtenOn": "2025-07-31T06:13:17Z",
       "side": 1,
       "message": "We never use it is non float64, aren\u0027t we? Can\u0027t it be a part of the variable?",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 29
+      },
+      "revId": "05122b129c1a1ab1a8aa07288c657beaaad425e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26c70ef0_ce21012e",
+        "filename": "go/src/infra/build/siso/reapi/retry/retry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T07:48:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d97854b_8f764f4c",
       "range": {
         "startLine": 100,
         "startChar": 12,
