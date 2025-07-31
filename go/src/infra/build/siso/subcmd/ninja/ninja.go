@@ -43,7 +43,6 @@ import (
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/cli"
 
@@ -229,8 +228,6 @@ func (c *ninjaCmdRun) Run(a subcommands.Application, args []string, env subcomma
 		var errFlag flagError
 		var errBuild buildError
 		switch {
-		case errors.Is(err, auth.ErrLoginRequired):
-			ui.Default.Errorf("need to login: run `siso login`\n")
 		case errors.Is(err, errNothingToDo):
 			msgPrefix := "Everything is up-to-date"
 			if ui.IsTerminal() {
