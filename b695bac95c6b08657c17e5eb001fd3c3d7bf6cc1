@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0b62a0_32b8170c",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 15,
+        "startChar": 70,
+        "endLine": 15,
+        "endChar": 71
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72dafa39_d156aba0",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "what rpc is going to use it?",
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5375d81_719f054a",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "why do you need reserve if that is a new message?",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201ec150_1a0f5999",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "is it server generated? if yes, please add annotation to show it\n\n```suggestion\n  string name \u003d 1 [(google.api.field_behavior) \u003d OUTPUT_ONLY];\n```",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81281466_d89d16f4",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 2
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebaa3723_33b7880d",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd733a7b_70455203",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55b2f9cc_1c21e523",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 50,
+        "startChar": 73,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914ba4ec_a78702fa",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "nits: maybe group them as device info. of add `device` instead of `dut` for all related fields.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a3b647e_754eb00a",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 61,
+        "startChar": 77,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412e9fe2_cb7b9a4d",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Check Contents: Please remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `ali...\n\nPlease remove the trailing whitespace.\n\nTo rerun the analyzer locally, run: `alint -- -c CheckContents`\n\nFor more information, see go/alint.",
+      "range": {
+        "startLine": 65,
+        "startChar": 70,
+        "endLine": 65,
+        "endChar": 71
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24694e6_25a44697",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-07-31T18:28:49Z",
+      "side": 1,
+      "message": "make it generate by server \n```suggestion\n  google.protobuf.Timestamp created_time \u003d 14 [(google.api.field_behavior) \u003d OUTPUT_ONLY];\n```",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
