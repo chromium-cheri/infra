@@ -88,6 +88,24 @@
       "parentUuid": "fc9e1ce9_b2d06732",
       "revId": "ce92141bb0694be91416d5da0e81625bd25ab5ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28bad6c9_e6726b78",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_trustedlocal_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-31T05:41:27Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "4071099b_948f18b2",
+      "revId": "ce92141bb0694be91416d5da0e81625bd25ab5ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
