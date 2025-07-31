@@ -46,6 +46,30 @@
       },
       "revId": "d19aef7506003d286bd360cf21fe4ef6c9029491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae73bad_c398b29b",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-07-31T03:59:52Z",
+      "side": 1,
+      "message": "I want hard fail if missing input is specified in build. Then we can detect missing input or unnecessary input config earlier.",
+      "parentUuid": "7267d0e4_09910363",
+      "range": {
+        "startLine": 1039,
+        "startChar": 6,
+        "endLine": 1039,
+        "endChar": 30
+      },
+      "revId": "d19aef7506003d286bd360cf21fe4ef6c9029491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
