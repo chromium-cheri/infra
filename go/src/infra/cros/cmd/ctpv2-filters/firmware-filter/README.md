@@ -115,9 +115,10 @@ https://chromium.googlesource.com/infra/infra/+/main/doc/source.md#checkout-code
 
 ```shell
 # If you fetched to somewhere other than ~/infra, change these paths.
-eval `~/infra/infra/go/env.py` && \
-cd ~/infra/infra/go/src/infra && \
-go install go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && \
+  go install go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter )
 ```
 
 The binary will be installed into ~/infra/infra/go/bin
@@ -135,8 +136,10 @@ cipd create -pkg-def ~/infra/infra/build/packages/firmware-filter.yaml -ref $USE
 After you have uploaded to CIPD
 
 ```shell
-cd ~/infra/infra/go/src/infra
-go install go.chromium.org/infra/cros/cmd/container_uprev
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && \
+  go install go.chromium.org/infra/cros/cmd/container_uprev ) && \
 container_uprev cli -label $USER-test -target firmware-filter
 ```
 
@@ -147,19 +150,21 @@ Be sure to note the digest printed by this command.
 ## Lint and formatting
 
 ```
-eval `~/infra/infra/go/env.py` && \
-cd ~/infra/infra/go/src/infra && \
-go fmt go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter && \
-golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter/...
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && \
+  go fmt go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter && \
+  golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter/... )
 ```
 
 ## Unit tests
 
 ```shell
 # If you fetched to somewhere other than ~/infra, change these paths.
-eval `~/infra/infra/go/env.py` && \
-cd ~/infra/infra/go/src/infra && \
-go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/...
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && \
+  go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/... )
 ```
 
 ## Locally

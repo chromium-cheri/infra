@@ -599,13 +599,38 @@ WHERE
 		log.Printf("Listing gs://%s/%s", chromeOSReleasesBucket, firmwarePrefix)
 		fileIter := bucket.Objects(ctx, &storage.Query{Prefix: firmwarePrefix, Delimiter: "/"})
 		fileAttrs, err := fileIter.Next()
-		if err == iterator.Done {
-			return "", fmt.Errorf("artifacts for version %s not found for %s", version, board)
+		if err == nil {
+			return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
 		}
-		if err != nil {
+		if err != iterator.Done {
 			return "", fmt.Errorf("%s.Objects(%s): %w", chromeOSReleasesBucket, firmwarePrefix, err)
 		}
-		return fmt.Sprintf("gs://%s/%s", fileAttrs.Bucket, fileAttrs.Name), nil
+
+		// 7) EC Zephyr build, doesn't contain AP images, but for boards where the firmware is disabled at ToT, this is useful.
+		// gs://chromeos-image-archive/firmware-zephyr-postsubmit-firmware/R140-16367.0.0/
+		bucket = client.Bucket(bucketName)
+		dirName := "firmware-zephyr-postsubmit-firmware/"
+		log.Printf("Listing gs://%s/%s", bucketName, dirName)
+		// Find all the versions in the dir
+		verIter := bucket.Objects(ctx, &storage.Query{Prefix: dirName, Delimiter: "/"})
+		for {
+			verAttrs, err := verIter.Next()
+			if err == iterator.Done {
+				break
+			}
+			if err != nil {
+				return "", fmt.Errorf("%s.Objects(%s): %w", bucketName, dirName, err)
+			}
+			log.Printf("Found version dir gs://%s/%s", bucketName, verAttrs.Prefix)
+			matches := verRe.FindStringSubmatch(verAttrs.Prefix)
+			if matches != nil && matches[2] == version {
+				log.Printf("Found matching version gs://%s/%s", bucketName, verAttrs.Prefix)
+				return fmt.Sprintf("gs://%s/%s", bucketName, verAttrs.Prefix), nil
+			}
+		}
+
+		// No path found.
+		return "", fmt.Errorf("artifacts for version %s not found for %s", version, board)
 	}
 
 	if err := GenerateDynamicInfo(ctx, commonParams, req, specs, log, searchGCS); err != nil {
