@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "647bbb73_62539a75",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T20:41:34Z",
+      "side": 1,
+      "message": "yeah that\u0027s a good question. Technically board should always be populated as a hard requirement in the CTP -\u003e Scheduke level for scheduling purposes so at the very least that\u0027s a fair assumption to make and isn\u0027t the worst to check here IMO. I\u0027ll leave it up to you to decide what you think is best either way should work fine!",
+      "parentUuid": "03dab7e7_25222412",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 4
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3470f7f_7eb3cf74",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Good catch. I misunderstand and thought it formatted it regardless of the Type, not that it out the Type.",
       "parentUuid": "a3470f7f_7eb3cf74",
+      "range": {
+        "startLine": 148,
+        "startChar": 83,
+        "endLine": 148,
+        "endChar": 84
+      },
+      "revId": "3a0679b45f69de0f5df9d340eaec8d72b2900b25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98d6d4f_03c3d8bd",
+        "filename": "go/src/infra/cros/cmd/cros_test_runner/internal/commands/build_input_validation_cmd.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-07-31T20:41:34Z",
+      "side": 1,
+      "message": "Ahh ok yeah. %T is new to me actually but it looks like it functions as type() would in python. %+v will give a pretty verbose printout of the struct though. It won\u0027t pretty print though so if you want an even better printout you can use json.MarshalIndent then just print those results out.",
+      "parentUuid": "f1ffaddd_9ee4a392",
       "range": {
         "startLine": 148,
         "startChar": 83,
