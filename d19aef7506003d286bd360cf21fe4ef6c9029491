@@ -142,6 +142,30 @@
       },
       "revId": "d19aef7506003d286bd360cf21fe4ef6c9029491",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223cb0a7_b61a2f24",
+        "filename": "go/src/infra/build/siso/hashfs/fs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-07-31T04:18:47Z",
+      "side": 1,
+      "message": "then, could you fix them? there are lots of errors now.\n\nI think we might keep it not hard fail now, not to break existing build.",
+      "parentUuid": "0baed2b9_2e6137f8",
+      "range": {
+        "startLine": 1039,
+        "startChar": 6,
+        "endLine": 1039,
+        "endChar": 30
+      },
+      "revId": "d19aef7506003d286bd360cf21fe4ef6c9029491",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
