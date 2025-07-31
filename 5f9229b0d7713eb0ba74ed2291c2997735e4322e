@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebfbda22_abc0125c",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-07-31T17:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f290b5ea_0e7d1ce8",
+      "revId": "5f9229b0d7713eb0ba74ed2291c2997735e4322e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a049565_b70b0153",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-07-30T21:06:00Z",
       "side": 1,
       "message": "excessive whitespace.",
+      "range": {
+        "startLine": 1078,
+        "startChar": 12,
+        "endLine": 1078,
+        "endChar": 14
+      },
+      "revId": "5f9229b0d7713eb0ba74ed2291c2997735e4322e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5784ef50_fb57e068",
+        "filename": "go/src/infra/cros/recovery/recovery_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-07-31T17:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a049565_b70b0153",
       "range": {
         "startLine": 1078,
         "startChar": 12,
