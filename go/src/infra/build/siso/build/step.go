@@ -275,6 +275,8 @@ const (
 	stepRetryWait
 	stepRetryRun
 	stepOutput
+	stepcacheWrite
+	stepcacheWriteWait
 	stepDone
 )
 
@@ -312,6 +314,10 @@ func (s stepPhase) String() string {
 		return "retry"
 	case stepOutput:
 		return "output"
+	case stepcacheWrite:
+		return "cache-write"
+	case stepcacheWriteWait:
+		return "wait-cache-write"
 	case stepDone:
 		return "done"
 	default:
@@ -331,6 +337,8 @@ func (s stepPhase) wait() stepPhase {
 		return stepFallbackWait
 	case stepRetryRun:
 		return stepRetryWait
+	case stepcacheWrite:
+		return stepcacheWriteWait
 	default:
 		return s
 	}
