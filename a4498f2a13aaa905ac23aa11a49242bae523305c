@@ -46,6 +46,30 @@
       },
       "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f02fdf9_bd5e23aa",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3687194
+      },
+      "writtenOn": "2025-07-31T15:21:24Z",
+      "side": 1,
+      "message": "okay, thank you for the research, that makes sense!\nI\u0027m thinking that there might be a bug on our side, as the logic for binding the values is ours, so I\u0027d assume we for some reason don\u0027t bind them in this case. But I think we can take a look at that in the future, your solution LGTM for now.\n\nI would just add a comment there in the code to explain why we are expecting nil, as it might be as confusing as it was for me when seeing the CL, what do you think?",
+      "parentUuid": "de3b33f9_0b11355e",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
