@@ -71,6 +71,11 @@ PROPERTIES = {
             'to refs/cs/ namespace. There is no refs/ cleanup, so this should '
             'be used only on codesearch projects with relatively infrequent '
             'updates.'),
+    'custom_vars':
+        Property(
+            default={},
+            help='A dict of gclient custom variables to be passed to gclient '
+            'evaluate DEPS.'),
 }
 
 COMMIT_USERNAME = 'Submodules bot'
@@ -125,7 +130,7 @@ TEST_CHROMIUMDASH_RESP = [
 
 def RunSteps(api, source_repo, target_repo, extra_submodules, cache_name,
              overlays, internal, with_tags, ref_patterns, refs_to_skip,
-             push_to_refs_cs):
+             push_to_refs_cs, custom_vars):
   _, source_project = api.gitiles.parse_repo_url(source_repo)
 
   # NOTE: This name must match the definition in cr-buildbucket.cfg. Do not
@@ -198,14 +203,21 @@ def RunSteps(api, source_repo, target_repo, extra_submodules, cache_name,
     with api.step.nest('Process ' + ref):
       api.git('checkout', '-f', RefToRemoteRef(ref))
 
-      gclient_spec = [{
+      gclient_solution = {
           'managed': False,
           'name': source_checkout_name,
           'url': source_repo,
           'deps_file': 'DEPS'
-      }]
+      }
+
+      # Combine 'internal' flag's custom_vars with user-provided custom_vars.
+      effective_custom_vars = dict(custom_vars)
       if internal:
-        gclient_spec[0]['custom_vars'] = {'checkout_src_internal': True}
+        effective_custom_vars['checkout_src_internal'] = True
+      if effective_custom_vars:
+        gclient_solution['custom_vars'] = effective_custom_vars
+
+      gclient_spec = [gclient_solution]
       gclient_spec_repr = ("solutions=" + repr(gclient_spec))
       with api.context(cwd=checkout_dir):
         if internal:
@@ -460,6 +472,21 @@ def GenTests(api):
              api.raw_io.stream_output_text(
                  'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\trefs/heads/main',
                  stream='stdout')) +
+         api.step_data(
+             'Process refs/heads/main.gclient evaluate DEPS',
+             api.raw_io.stream_output_text(fake_src_deps, stream='stdout')))
+
+  yield (api.test('with_custom_vars') + api.properties(
+      source_repo='https://chromium.googlesource.com/chromium/src',
+      target_repo='https://chromium.googlesource.com/codesearch/src_mirror',
+      custom_vars={
+          'checkout_src_internal': True,
+          'foo': 'bar'
+      }) + api.step_data(
+          'git ls-remote',
+          api.raw_io.stream_output_text(
+              'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\trefs/heads/main',
+              stream='stdout')) +
          api.step_data(
              'Process refs/heads/main.gclient evaluate DEPS',
              api.raw_io.stream_output_text(fake_src_deps, stream='stdout')))
