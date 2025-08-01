@@ -1202,6 +1202,10 @@ func validateUpdateMachine(ctx context.Context, oldMachine *ufspb.Machine, machi
 	if err := validateKVMPort(ctx, machine.GetName(), machine.GetChromeBrowserMachine().GetKvmInterface()); err != nil {
 		return err
 	}
+	if err := validateRackExist(ctx, machine.GetLocation().GetRack()); err != nil {
+		return err
+	}
+
 	return nil
 }
 

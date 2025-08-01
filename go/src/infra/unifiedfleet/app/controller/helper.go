@@ -580,6 +580,19 @@ func validateReservedIPs(ctx context.Context, vlan *ufspb.Vlan) error {
 	return nil
 }
 
+func validateRackExist(ctx context.Context, rack string) error {
+	if rack == "" {
+		return nil
+	}
+
+	_, err := inventory.GetRackLSE(ctx, rack)
+	if err != nil {
+		return status.Errorf(codes.InvalidArgument, "validateMachineUpdateMask - rack %q does not exist.", rack)
+	}
+
+	return nil
+}
+
 // resetFilter is a helper function for converting filterMap values
 // from shivas format to DataStore format. This mostly applies to enums.
 // Other resetFilter functions should call this function.
