@@ -1889,11 +1889,11 @@ Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
 
 &mdash; **def [build\_main](/recipes/recipes/infra_continuous.py#246)(api, checkout, buildername, project_name, repo_url, rev):**
 
-&mdash; **def [run\_python\_tests](/recipes/recipes/infra_continuous.py#338)(api, checkout, project_name):**
+&mdash; **def [run\_python\_tests](/recipes/recipes/infra_continuous.py#340)(api, checkout, project_name):**
 
 &mdash; **def [should\_run\_python\_tests](/recipes/recipes/infra_continuous.py#197)(api, builder_name):**
 
-&mdash; **def [sort\_variants](/recipes/recipes/infra_continuous.py#316)(p):**
+&mdash; **def [sort\_variants](/recipes/recipes/infra_continuous.py#318)(p):**
 
 Sorts a list of CIPD build variants by "most interesting first".
 
@@ -1911,7 +1911,7 @@ To use this step your UI must have:
   1. A `Makefile` that contains a `build` command.
   2. A `lint` npm script in the `package.json` file.
 
-&mdash; **def [RunFrontendBuildAndLint](/recipes/recipes/infra_frontend_tester.py#174)(api, cwd, app_name):**
+&mdash; **def [RunFrontendBuildAndLint](/recipes/recipes/infra_frontend_tester.py#175)(api, cwd, app_name):**
 
 &mdash; **def [RunFrontendTests](/recipes/recipes/infra_frontend_tester.py#156)(api, cwd, app_name, module_name=None):**
 
@@ -1937,7 +1937,7 @@ then this function will run those commands on the UI too.
 
 &mdash; **def [RunSteps](/recipes/recipes/infra_frontend_tester.py#26)(api):**
 
-&mdash; **def [RunSwarmingUITests](/recipes/recipes/infra_frontend_tester.py#168)(api, root_path):**
+&mdash; **def [RunSwarmingUITests](/recipes/recipes/infra_frontend_tester.py#169)(api, root_path):**
 ### *recipes* / [infra\_repo\_trybot](/recipes/recipes/infra_repo_trybot.py)
 
 [DEPS](/recipes/recipes/infra_repo_trybot.py#11): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/osx\_sdk][depot_tools/recipe_modules/osx_sdk], [infra\_checkout](#recipe_modules-infra_checkout), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/defer][recipe_engine/recipe_modules/defer], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/resultdb][recipe_engine/recipe_modules/resultdb], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/step][recipe_engine/recipe_modules/step]
