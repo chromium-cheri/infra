@@ -234,9 +234,11 @@ func (b *Builder) cacheWrite(ctx context.Context, step *Step) error {
 		step.metrics.CacheWrite = true
 		b.progressStepCacheWrite(ctx, step)
 	} else {
+		step.metrics.CacheWriteErr = true
 		clog.Warningf(ctx, "local upload failed %s: %v", step.cmd.Desc, err)
 	}
-	return err
+	// Ignore on purpose, cache-write error should not fail a build step
+	return nil
 }
 
 func (b *Builder) prepareLocalInputs(ctx context.Context, step *Step) error {
