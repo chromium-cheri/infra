@@ -338,7 +338,7 @@ func New(ctx context.Context, graph Graph, opts Options) (_ *Builder, err error)
 		stepSema:           semaphore.New("step", opts.Limits.Step),
 		preprocSema:        semaphore.New("preproc", opts.Limits.Preproc),
 		scanDepsSema:       semaphore.New("scandeps", opts.Limits.ScanDeps),
-		scanDeps:           scandeps.New(opts.HashFS, graph.InputDeps(ctx)),
+		scanDeps:           scandeps.New(opts.HashFS, graph.InputDeps(ctx), graph.IncludeHints(ctx)),
 		localSema:          semaphore.New("localexec", opts.Limits.Local),
 		localExec:          le,
 		rewrapSema:         semaphore.New("rewrap", opts.Limits.REWrap),

@@ -73,6 +73,15 @@ type Graph interface {
 	// it's "input_deps" in Starlark config.
 	InputDeps(context.Context) map[string][]string
 
+	// IncludeHints returns include hints.
+	// When scandeps includes incpath (exec root relative path),
+	// scandeps will include values as if it were include
+	// `#include value`.
+	// i.e. values is not exec root relative path, but
+	// '"path.h"', or '<path.h>'.
+	// it's "include_hints" in Starlark config.
+	IncludeHints(context.Context) map[string][]string
+
 	// StepLimits returns a map of maximum number of concurrent
 	// steps by pool name.
 	StepLimits(context.Context) map[string]int

@@ -143,6 +143,10 @@ to register handlers and step configs.
          `<target>:inputs` label would be expanded to inputs of `<target>`'s
          inputs, if `<target>:inputs` is not explicitly defined in
          `input_deps`.
+     * `include_hints`
+       * a dict for include hints for scandeps.
+       * key: include path (exec root relative).
+       * values: include names, e.g. `"path.h"` or `<path.h>`.
      * `case_sensitive_inputs`
        * a list of filenames for case sensitive filesystem.
          if "a.txt" and "A.txt" are in this, and "a.txt" is

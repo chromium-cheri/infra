@@ -532,6 +532,11 @@ func (g *Graph) InputDeps(ctx context.Context) map[string][]string {
 	return g.globals.stepConfig.InputDeps
 }
 
+// IncludeHints returns include hints
+func (g *Graph) IncludeHints(ctx context.Context) map[string][]string {
+	return g.globals.stepConfig.IncludeHints
+}
+
 // StepLimits returns a map of maximum number of concurrent steps by pool name.
 func (g *Graph) StepLimits(ctx context.Context) map[string]int {
 	m := make(map[string]int)

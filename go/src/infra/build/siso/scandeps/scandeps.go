@@ -23,17 +23,19 @@ import (
 type ScanDeps struct {
 	fs *filesystem
 
-	inputDeps map[string][]string
+	inputDeps    map[string][]string
+	includeHints map[string][]string
 }
 
 // New creates new ScanDeps.
-func New(hashfs *hashfs.HashFS, inputDeps map[string][]string) *ScanDeps {
+func New(hashfs *hashfs.HashFS, inputDeps, includeHints map[string][]string) *ScanDeps {
 	s := &ScanDeps{
 		fs: &filesystem{
 			hashfs: hashfs,
 			seed:   maphash.MakeSeed(),
 		},
-		inputDeps: inputDeps,
+		inputDeps:    inputDeps,
+		includeHints: includeHints,
 	}
 	hashfs.Notify(s.fs.update)
 	return s
@@ -148,6 +150,13 @@ func (s *ScanDeps) Scan(ctx context.Context, execRoot string, req Request) ([]st
 			}
 			if log.V(1) {
 				clog.Infof(ctx, "include %s -> %s", name, incpath)
+			}
+			if hints, ok := s.includeHints[incpath]; ok {
+				if log.V(1) {
+					logHints := hints
+					clog.Infof(ctx, "add include hints %q", logHints)
+				}
+				scanner.pushInputs(hints...)
 			}
 			if deps, ok := s.inputDeps[incpath]; ok {
 				if log.V(1) {

@@ -91,7 +91,7 @@ func (c *run) run(ctx context.Context) error {
 		return err
 	}
 	fmt.Printf("request=%#v\n", req)
-	inputDeps, err := loadInputDeps(ctx, filepath.Join(c.dir, c.stateDir))
+	inputDeps, includeHints, err := loadInputDeps(ctx, filepath.Join(c.dir, c.stateDir))
 	if err != nil {
 		return err
 	}
@@ -106,7 +106,7 @@ func (c *run) run(ctx context.Context) error {
 		return err
 	}
 
-	s := scandeps.New(hashFS, inputDeps)
+	s := scandeps.New(hashFS, inputDeps, includeHints)
 
 	result, err := s.Scan(ctx, execRoot, req)
 	if err != nil {
@@ -118,27 +118,27 @@ func (c *run) run(ctx context.Context) error {
 	return nil
 }
 
-func loadInputDeps(ctx context.Context, dir string) (map[string][]string, error) {
+func loadInputDeps(ctx context.Context, dir string) (map[string][]string, map[string][]string, error) {
 	buf, err := os.ReadFile(filepath.Join(dir, ".siso_config"))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var stepConfig ninjabuild.StepConfig
 	err = json.Unmarshal(buf, &stepConfig)
 	if err != nil {
-		return nil, fmt.Errorf("load %s/.siso_config: %w", dir, err)
+		return nil, nil, fmt.Errorf("load %s/.siso_config: %w", dir, err)
 	}
 	inputDeps := stepConfig.InputDeps
 
 	buf, err = os.ReadFile(filepath.Join(dir, ".siso_filegroups"))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	var filegroups buildconfig.Filegroups
 	err = json.Unmarshal(buf, &filegroups)
 	if err != nil {
-		return nil, fmt.Errorf("load %s/.filegroups: %w", dir, err)
+		return nil, nil, fmt.Errorf("load %s/.filegroups: %w", dir, err)
 	}
 	maps.Copy(inputDeps, filegroups.Filegroups)
-	return inputDeps, nil
+	return inputDeps, stepConfig.IncludeHints, nil
 }

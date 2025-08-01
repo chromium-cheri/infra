@@ -297,6 +297,15 @@ type StepConfig struct {
 	// label's values are added to expanded input list.
 	InputDeps map[string][]string `json:"input_deps,omitempty"`
 
+	// IncludeHints specifies additional includes for the include file
+	// to scandeps.
+	// When scandeps includes incpath (exec root relative path),
+	// scandeps will include values as if it were include
+	// `#include value`.
+	// i.e. values is not exec root relative path, but
+	// '"path.h"', or '<path.h>'.
+	IncludeHints map[string][]string `json:"include_hints,omitempty"`
+
 	// CaseSensitiveInputs lists case sensitive input filenames.
 	// use these case sensitive filename. apply only for deps?
 	CaseSensitiveInputs []string `json:"case_sensitive_inputs,omitempty"`
