@@ -585,6 +585,7 @@ func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRe
 		TagExcludes:      in.GetTagExcludes(),
 		TestNameIncludes: in.GetTestNameIncludes(),
 		TestNameExcludes: in.GetTestNameExcludes(),
+		Desktop:          in.AndroidDesktop,
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {
