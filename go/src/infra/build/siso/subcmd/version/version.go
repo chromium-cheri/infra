@@ -15,15 +15,15 @@ import (
 	"io"
 	"net/http"
 	"os"
-	"runtime/debug"
 	"strings"
 	"time"
 
 	"github.com/maruel/subcommands"
 
-	"go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
+
+	"go.chromium.org/infra/build/siso/version"
 )
 
 func Cmd(ver string) *subcommands.Command {
@@ -58,32 +58,30 @@ func (c *versionRun) Run(a subcommands.Application, args []string, env subcomman
 	fmt.Println(c.version)
 	cipdURL := c.cipdURL
 	if cipdURL == "" {
-		switch ver, err := version.GetStartupVersion(); {
-		case err != nil:
+		cmdver := version.Info
+		switch {
+		case cmdver["error"] != "":
 			// Note: this is some sort of catastrophic error. If the binary is not
 			// installed via CIPD, err == nil && ver.InstanceID == "".
-			fmt.Fprintf(os.Stderr, "cannot determine CIPD package version: %s\n", err)
+			fmt.Fprintf(os.Stderr, "%s\n", cmdver["error"])
 			return 1
-		case ver.InstanceID == "":
-			buildInfo, ok := debug.ReadBuildInfo()
-			if !ok {
-				return 0
+		case cmdver["cipd_instance_id"] == "":
+			if cmdver["go_version"] != "" {
+				fmt.Printf("go\t%s\n", cmdver["go_version"])
 			}
-			if buildInfo.GoVersion != "" {
-				fmt.Printf("go\t%s\n", buildInfo.GoVersion)
-			}
-			fmt.Printf("mod\t%s\t%s\t%s\n", buildInfo.Main.Path, buildInfo.Main.Version, buildInfo.Main.Sum)
-			for _, s := range buildInfo.Settings {
-				if strings.HasPrefix(s.Key, "vcs.") {
-					fmt.Printf("build\t%s=%s\n", s.Key, s.Value)
+			fmt.Printf("mod\t%s\t%s\t%s\n", cmdver["go_module_path"], cmdver["go_module_version"], cmdver["go_module_sum"])
+			for k, v := range cmdver {
+				if strings.HasPrefix(k, "build_") {
+					k := strings.TrimPrefix(k, "build_")
+					fmt.Printf("build\t%s=%s\n", k, v)
 				}
 			}
 			return 0
 		default:
 			fmt.Println()
-			fmt.Printf("CIPD package name: %s\n", ver.PackageName)
-			fmt.Printf("CIPD instance ID:  %s\n", ver.InstanceID)
-			cipdURL = fmt.Sprintf("%s/p/%s/+/%s", chromeinfra.CIPDServiceURL, ver.PackageName, ver.InstanceID)
+			fmt.Printf("CIPD package name: %s\n", cmdver["cipd_package_name"])
+			fmt.Printf("CIPD instance ID:  %s\n", cmdver["cipd_instance_id"])
+			cipdURL = fmt.Sprintf("%s/p/%s/+/%s", chromeinfra.CIPDServiceURL, cmdver["cipd_package_name"], cmdver["cipd_instance_id"])
 		}
 	}
 	fmt.Printf("CIPD URL: %s\n", cipdURL)

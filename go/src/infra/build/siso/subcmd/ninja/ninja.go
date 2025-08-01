@@ -44,7 +44,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth"
-	"go.chromium.org/luci/cipd/version"
 	"go.chromium.org/luci/common/cli"
 
 	"go.chromium.org/infra/build/siso/auth/cred"
@@ -68,6 +67,7 @@ import (
 	"go.chromium.org/infra/build/siso/toolsupport/soongutil"
 	"go.chromium.org/infra/build/siso/toolsupport/watchmanutil"
 	"go.chromium.org/infra/build/siso/ui"
+	"go.chromium.org/infra/build/siso/version"
 )
 
 // File name of siso metadata file.
@@ -602,29 +602,29 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 
 	clog.Infof(ctx, "siso version %s", c.version)
 	sisoMetadata.SisoVersion = c.version
-	if cmdver, err := version.GetStartupVersion(); err != nil {
-		clog.Warningf(ctx, "cannot determine CIPD package version: %s", err)
-	} else if cmdver.PackageName != "" {
-		clog.Infof(ctx, "CIPD package name: %s", cmdver.PackageName)
-		clog.Infof(ctx, "CIPD instance ID: %s", cmdver.InstanceID)
-		properties.Add("cipd_package_name", cmdver.PackageName)
-		properties.Add("cipd_instance_id", cmdver.InstanceID)
+	cmdver := version.Info
+	if cmdver["error"] != "" {
+		clog.Warningf(ctx, "version err: %v", cmdver["error"])
+	} else if cmdver["cipd_package_name"] != "" {
+		clog.Infof(ctx, "CIPD package name: %s", cmdver["cipd_package_name"])
+		clog.Infof(ctx, "CIPD instance ID: %s", cmdver["cipd_instance_name"])
+		properties.Add("cipd_package_name", cmdver["cipd_package_name"])
+		properties.Add("cipd_instance_id", cmdver["cipd_instance_id"])
 	} else {
-		buildInfo, ok := debug.ReadBuildInfo()
-		if ok {
-			if buildInfo.GoVersion != "" {
-				clog.Infof(ctx, "Go version: %s", buildInfo.GoVersion)
-				properties.Add("go_version", buildInfo.GoVersion)
-			}
-			clog.Infof(ctx, "module %s %s %s", buildInfo.Main.Path, buildInfo.Main.Version, buildInfo.Main.Sum)
-			properties.Add("go_module_path", buildInfo.Main.Path)
-			properties.Add("go_module_version", buildInfo.Main.Version)
-			properties.Add("go_module_sum", buildInfo.Main.Sum)
-			for _, s := range buildInfo.Settings {
-				if strings.HasPrefix(s.Key, "vcs.") || strings.HasPrefix(s.Key, "-") {
-					clog.Infof(ctx, "build_%s=%s", s.Key, s.Value)
-					properties.Add(fmt.Sprintf("build_%s", s.Key), s.Value)
-				}
+		if cmdver["go_version"] != "" {
+			clog.Infof(ctx, "Go version: %s", cmdver["go_version"])
+			properties.Add("go_version", cmdver["go_version"])
+		}
+		if cmdver["go_module_path"] != "" {
+			clog.Infof(ctx, "module %s %s %s", cmdver["go_module_path"], cmdver["go_module_version"], cmdver["go_module_sum"])
+			properties.Add("go_module_path", cmdver["go_module_path"])
+			properties.Add("go_module_version", cmdver["go_module_version"])
+			properties.Add("go_module_sum", cmdver["go_module_sum"])
+		}
+		for k, v := range cmdver {
+			if strings.HasPrefix(k, "build_") {
+				clog.Infof(ctx, "%s=%s", k, v)
+				properties.Add(k, v)
 			}
 		}
 	}
