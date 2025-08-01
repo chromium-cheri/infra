@@ -1036,11 +1036,11 @@ func (hfs *HashFS) Entries(ctx context.Context, root string, inputs []string) ([
 		e := ents[i]
 		d := e.digest()
 		if e.err != nil || (d.IsZero() && e.target == "" && e.directory == nil) {
-			// TODO(b/435555841): hard fail instead
-			if e.entryErrLogged.CompareAndSwap(false, true) {
-				clog.Warningf(ctx, "missing %s data:%v target:%q: %v", fname, e.d, e.target, e.err)
+			err := e.err
+			if err == nil {
+				err = fmt.Errorf("no data")
 			}
-			continue
+			return nil, fmt.Errorf("missing %s data:%v target:%q: %w", fname, e.d, e.target, err)
 		}
 		data := digest.NewData(e.src, d)
 		isExecutable := e.mode&0111 != 0
