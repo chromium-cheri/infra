@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5050441a_7dacf518",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-01T00:38:43Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "98f3f41790938bed33a21b6d7b0452a46a0a1a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9044fa62_4b3cbed8",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-01T00:38:43Z",
+      "side": 1,
+      "message": "please add description.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 30
+      },
+      "revId": "98f3f41790938bed33a21b6d7b0452a46a0a1a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743ca9b1_d808f9c0",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-01T00:38:43Z",
+      "side": 1,
+      "message": "if that is belong to device then please add device suffix also.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "98f3f41790938bed33a21b6d7b0452a46a0a1a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2900c8d0_3b378e95",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-01T00:38:43Z",
+      "side": 1,
+      "message": "nits: if not mistake the value should be `FAILURE_TYPE_UNSPECIFIED` as repeate the name of enum.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "98f3f41790938bed33a21b6d7b0452a46a0a1a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10455f5d_9ff3e7d6",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-01T00:38:43Z",
+      "side": 1,
+      "message": "nits: i think due to enum is FailureType then values should be like:\n- `PROVISIONING` \u003c-- i prefer this as writing `FailureType.PROVISIONING_FAILURE` is reduntant based on go/aip/126\n- `FAILURE_TYPE_PROVISIONING`\n\nalso applied to another values.",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "98f3f41790938bed33a21b6d7b0452a46a0a1a09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

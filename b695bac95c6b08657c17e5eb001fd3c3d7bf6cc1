@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a205885_33a39063",
+        "filename": "go/src/infra/cros/karte/api/failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-01T00:38:43Z",
+      "side": 1,
+      "message": "please create rpc to understand the usage of the proto.",
+      "parentUuid": "2bae9fa0_de66a82b",
+      "revId": "b695bac95c6b08657c17e5eb001fd3c3d7bf6cc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5375d81_719f054a",
         "filename": "go/src/infra/cros/karte/api/failure.proto",
         "patchSetId": 2
