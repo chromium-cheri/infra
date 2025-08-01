@@ -146,7 +146,18 @@ luci.recipe.defaults.use_bbagent.set(True)
 
 # Resources shared by all subprojects.
 
-luci.bucket(name = "ci")
+luci.bucket(
+    name = "ci",
+    bindings = [
+        luci.binding(
+            # Allow ci builders to create nested invocations.
+            roles = "role/resultdb.invocationCreator",
+            users = [
+                "infra-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
+            ],
+        ),
+    ],
+)
 
 # Shadow bucket of `ci`, for led builds.
 # TODO(crbug.com/1420100): Review and fix the permissions.
@@ -161,6 +172,13 @@ luci.bucket(
         luci.binding(
             roles = "role/buildbucket.creator",
             groups = "flex-ci-led-users",
+        ),
+        luci.binding(
+            # Allow ci builders to create nested invocations.
+            roles = "role/resultdb.invocationCreator",
+            users = [
+                "infra-ci-builder@chops-service-accounts.iam.gserviceaccount.com",
+            ],
         ),
     ],
     dynamic = True,
@@ -185,6 +203,13 @@ luci.bucket(
                 "service-account-cq",
             ],
         ),
+        luci.binding(
+            # Allow try builders to create nested invocations.
+            roles = "role/resultdb.invocationCreator",
+            users = [
+                "infra-try-builder@chops-service-accounts.iam.gserviceaccount.com",
+            ],
+        ),
     ],
 )
 
@@ -204,6 +229,13 @@ luci.bucket(
         luci.binding(
             roles = "role/buildbucket.creator",
             groups = "flex-try-led-users",
+        ),
+        luci.binding(
+            # Allow try builders to create nested invocations.
+            roles = "role/resultdb.invocationCreator",
+            users = [
+                "infra-try-builder@chops-service-accounts.iam.gserviceaccount.com",
+            ],
         ),
     ],
     dynamic = True,
