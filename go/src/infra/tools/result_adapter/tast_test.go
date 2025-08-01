@@ -336,10 +336,10 @@ func TestTastConversions(t *testing.T) {
 				Duration:  &duration.Duration{Seconds: 1},
 			}))
 		})
-		t.Run(`Unexpectedly Skipped`, func(t *ftt.Test) {
+		t.Run(`Unexpectedly Skipped TestDidNotRunErr`, func(t *ftt.Test) {
 			jsonLine := genJSONLine(map[string]string{
 				"skipReason": "",
-				"errors":     `[{ "time": "2021-07-26T18:54:38.153491776Z", "file": "dummy.go", "reason": "Test did not run", "stack": "Dummy Failure" }]`,
+				"errors":     `[{ "time": "2021-07-26T18:54:38.153491776Z", "file": "mock.go", "reason": "Test did not run", "stack": "Mock Failure" }]`,
 			})
 			r := &TastResults{
 				BaseDir: "/usr/local/autotest/results/swarming-55970dfb3e7ef210/1/autoserv_test",
@@ -354,6 +354,7 @@ func TestTastConversions(t *testing.T) {
 					FineName:           "lacros",
 					CaseNameComponents: []string{"Basic"},
 				},
+				// Assert that the test is unexpectedly skipped.
 				Expected:    false,
 				Status:      pb.TestStatus_SKIP,
 				SummaryHtml: "<text-artifact artifact-id=\"Test Log\" />",
@@ -363,7 +364,7 @@ func TestTastConversions(t *testing.T) {
 					},
 					"Test Log": {
 						Body: &sinkpb.Artifact_Contents{
-							Contents: []byte("Dummy Failure"),
+							Contents: []byte("Mock Failure"),
 						},
 						ContentType: "text/plain",
 					},
@@ -387,6 +388,64 @@ func TestTastConversions(t *testing.T) {
 					PrimaryErrorMessage: TestDidNotRunErr,
 					Errors: []*pb.FailureReason_Error{
 						{Message: TestDidNotRunErr},
+					},
+				},
+				StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),
+				Duration:  &duration.Duration{Seconds: 1},
+			}))
+		})
+		t.Run(`Unexpectedly Skipped with FailedToRunTastPrefix`, func(t *ftt.Test) {
+			jsonLine := genJSONLine(map[string]string{
+				"skipReason": "",
+				"errors":     `[{ "time": "2021-07-26T18:54:38.153491776Z", "file": "mock.go", "reason": "Failed to run tast for some reason", "stack": "Mock Failure" }]`,
+			})
+			r := &TastResults{
+				BaseDir: "/usr/local/autotest/results/swarming-55970dfb3e7ef210/1/autoserv_test",
+			}
+			err := r.ConvertFromJSON(strings.NewReader(jsonLine))
+			assert.NoErr(t, err)
+			got, err := r.ToProtos(ctx, "", mockCollect, "")
+			assert.NoErr(t, err)
+			assert.Loosely(t, got[0], should.Match(&sinkpb.TestResult{
+				TestId: "tast.lacros.Basic",
+				TestIdStructured: &sinkpb.TestIdentifier{
+					FineName:           "lacros",
+					CaseNameComponents: []string{"Basic"},
+				},
+				// Assert that the test is unexpectedly skipped.
+				Expected:    false,
+				Status:      pb.TestStatus_SKIP,
+				SummaryHtml: "<text-artifact artifact-id=\"Test Log\" />",
+				Artifacts: map[string]*sinkpb.Artifact{
+					"foo": {
+						Body: &sinkpb.Artifact_FilePath{FilePath: "/usr/local/autotest/results/swarming-55970dfb3e7ef210/1/autoserv_test/tast/results/tests/lacros.Basic/foo"},
+					},
+					"Test Log": {
+						Body: &sinkpb.Artifact_Contents{
+							Contents: []byte("Mock Failure"),
+						},
+						ContentType: "text/plain",
+					},
+				},
+				Tags: []*pb.StringPair{
+					pbutil.StringPair("contacts", "user1@google.com,user2@google.com"),
+					pbutil.StringPair(executionOrderTag, "1"),
+					pbutil.StringPair("bug_component", "b:1234"),
+				},
+				TestMetadata: &pb.TestMetadata{
+					Name: "tast.lacros.Basic",
+					BugComponent: &pb.BugComponent{
+						System: &pb.BugComponent_IssueTracker{
+							IssueTracker: &pb.IssueTrackerComponent{
+								ComponentId: 1234,
+							},
+						},
+					},
+				},
+				FailureReason: &pb.FailureReason{
+					PrimaryErrorMessage: FailedToRunTastPrefix + " for some reason",
+					Errors: []*pb.FailureReason_Error{
+						{Message: FailedToRunTastPrefix + " for some reason"},
 					},
 				},
 				StartTime: timestamppb.New(parseTime("2021-07-26T18:53:33.983328614Z")),

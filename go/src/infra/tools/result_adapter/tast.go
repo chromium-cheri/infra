@@ -37,8 +37,12 @@ const (
 	TastNamePrefix = "tast."
 
 	// Magic error for failed tast tests that should be marked as unexpectedly
-	// skipped in order to be mapped to NOSTATUS in Testhaus.
+	// skipped in ResultDB and mapped to NOSTATUS in Testhaus.
 	TestDidNotRunErr = "Test did not run"
+
+	// Magic error for failed tast tests that should be marked as unexpectedly
+	// skipped in ResultDB and mapped to NOSTATUS in Testhaus.
+	FailedToRunTastPrefix = "Failed to run tast"
 )
 
 type TastResults struct {
@@ -297,10 +301,11 @@ func genCaseStatus(c TastCase) (status pb.TestStatus, expected bool) {
 		return pb.TestStatus_SKIP, true
 	}
 
-	// Map TestDidNotRunErr to unexpectedly skipped (NOSTATUS in Testhaus).
-	// See: b/275382856.
+	// Map TestDidNotRunErr and FailedToRunTastPrefix to unexpectedly skipped
+	// (NOSTATUS in Testhaus).
+	// See: b/275382856, b/433419343.
 	for _, err := range c.Errors {
-		if strings.Contains(err.Reason, TestDidNotRunErr) {
+		if strings.Contains(err.Reason, TestDidNotRunErr) || strings.HasPrefix(err.Reason, FailedToRunTastPrefix) {
 			return pb.TestStatus_SKIP, false
 		}
 	}
