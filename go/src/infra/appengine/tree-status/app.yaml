@@ -1,4 +1,4 @@
-runtime: go123
+runtime: go124
 app_engine_apis: true
 instance_class: F4
 service: default
