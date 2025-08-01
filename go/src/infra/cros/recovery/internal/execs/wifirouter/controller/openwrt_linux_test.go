@@ -7,6 +7,7 @@
 package controller
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"os/exec"
@@ -16,6 +17,8 @@ import (
 )
 
 func TestExtractSysupgradeFromArchive(t *testing.T) {
+	ctx := context.Background()
+
 	tests := []struct {
 		fileName    string
 		archiveName string
@@ -77,7 +80,7 @@ func TestExtractSysupgradeFromArchive(t *testing.T) {
 			// and pipes its output to xz for compression.
 			// Command: tar -cf - <sysupgrade_file> | xz > <archive_file>
 			archiveCmdString := fmt.Sprintf("tar -cf - %s | xz > %s", sysupgradeFileName, archiveFileName)
-			cmd := exec.Command("sh", "-c", archiveCmdString)
+			cmd := exec.CommandContext(ctx, "sh", "-c", archiveCmdString)
 			cmd.Dir = sourceDir // Run this command from within the source directory.
 
 			if output, err := cmd.CombinedOutput(); err != nil {
@@ -90,7 +93,7 @@ func TestExtractSysupgradeFromArchive(t *testing.T) {
 			// This is a more secure and robust way to execute the command.
 			c := &OpenWrtRouterController{}
 
-			runCmd := exec.Command("tar",
+			runCmd := exec.CommandContext(ctx, "tar",
 				c.getTarExtractArguments(archiveFileName, sourceDir)...,
 			)
 
