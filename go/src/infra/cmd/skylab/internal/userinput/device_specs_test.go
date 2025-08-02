@@ -70,7 +70,7 @@ func TestGetDeviceSpecsSpecsValidation(t *testing.T) {
 	s := deviceSpecsGetter{
 		inputFunc:    func(b []byte) ([]byte, error) { return b, nil },
 		promptFunc:   p.Handle,
-		validateFunc: func(*inventory.DeviceUnderTest) error { return errors.Reason("invalid").Err() },
+		validateFunc: func(*inventory.DeviceUnderTest) error { return errors.New("invalid") },
 	}
 	initial := inventory.DeviceUnderTest{
 		Common: &inventory.CommonDeviceSpecs{

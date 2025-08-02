@@ -84,7 +84,7 @@ func (c *createSuiteRun) validateArgs() error {
 	}
 
 	if c.orphan {
-		return errors.Reason("-orphan is deprecated").Err()
+		return errors.New("-orphan is deprecated")
 	}
 
 	return nil

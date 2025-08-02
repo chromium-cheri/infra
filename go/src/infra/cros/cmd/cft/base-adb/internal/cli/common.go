@@ -19,5 +19,5 @@ func New() *clier {
 }
 
 func (v *clier) Run(ctx context.Context) error {
-	return errors.Reason("parse args: cli isn't supported yet!").Err()
+	return errors.New("parse args: cli isn't supported yet!")
 }

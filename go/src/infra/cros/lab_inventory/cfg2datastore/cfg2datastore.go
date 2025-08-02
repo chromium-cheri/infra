@@ -35,11 +35,11 @@ func NewGitilesClient(ctx context.Context, host string) (gitiles.GitilesClient, 
 	logging.Debugf(ctx, "Creating a new gitiles client to access %s", host)
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(authclient.OAuthScopeEmail, gitilesapi.OAuthScope))
 	if err != nil {
-		return nil, errors.Annotate(err, "new gitiles client as self").Err()
+		return nil, errors.Fmt("new gitiles client as self: %w", err)
 	}
 	client, err := gitilesapi.NewRESTClient(&http.Client{Transport: t}, host, true)
 	if err != nil {
-		return nil, errors.Annotate(err, "new gitiles client as self").Err()
+		return nil, errors.Fmt("new gitiles client as self: %w", err)
 	}
 	return client, nil
 }
@@ -50,7 +50,7 @@ func downloadDeviceConfigCfg(ctx context.Context, client gitiles.GitilesClient, 
 		return "", err
 	}
 	if rsp == nil {
-		return "", errors.Reason("failed to download device config cfg file from gitiles").Err()
+		return "", errors.New("failed to download device config cfg file from gitiles")
 	}
 	logging.Debugf(ctx, "Device config data downloaded successfully")
 	return rsp.Contents, nil
@@ -121,7 +121,7 @@ func GetCachedCfgByIds(ctx context.Context, entities []EntityInterface) ([]proto
 		}
 		if cfg, err := entities[i].GetMessagePayload(); err != nil {
 			logging.Errorf(ctx, "failed to unmarshal data for %v: %s", entities[i].GetID(), err.Error())
-			newErr.Assign(i, errors.Annotate(err, "unmarshal config data").Err())
+			newErr.Assign(i, errors.Fmt("unmarshal config data: %w", err))
 		} else {
 			result[i] = cfg
 			logging.Debugf(ctx, "successfully got cached config for %v", entities[i].GetID())

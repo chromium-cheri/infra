@@ -117,10 +117,10 @@ func (c *createTestRun) innerRunBB(a subcommands.Application, args []string, env
 func (c *createTestRun) validateForBB() error {
 	// TODO(akeshet): support for all of these arguments, or deprecate them.
 	if c.parentTaskID != "" {
-		return errors.Reason("parent task id not yet supported in -bb mode").Err()
+		return errors.New("parent task id not yet supported in -bb mode")
 	}
 	if len(c.provisionLabels) != 0 {
-		return errors.Reason("freeform provisionable labels not yet supported in -bb mode").Err()
+		return errors.New("freeform provisionable labels not yet supported in -bb mode")
 	}
 	return nil
 }

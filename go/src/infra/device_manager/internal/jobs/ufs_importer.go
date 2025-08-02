@@ -149,7 +149,7 @@ func publishJobMetrics(ctx context.Context, startTime time.Time, lseN int, proje
 func getAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb.MachineLSE, error) {
 	res, err := shivasUtil.BatchList(ctx, ic, listMachineLSEs, []string{}, 0, true, false, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "getAllMachineLSEs").Err()
+		return nil, errors.Fmt("getAllMachineLSEs: %w", err)
 	}
 	lses := make([]*ufspb.MachineLSE, len(res))
 	for i, r := range res {
@@ -169,7 +169,7 @@ func listMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32,
 	}
 	res, err := ic.ListMachineLSEs(ctx, req)
 	if err != nil {
-		return nil, "", errors.Annotate(err, "listMachineLSEs").Err()
+		return nil, "", errors.Fmt("listMachineLSEs: %w", err)
 	}
 	protos := make([]protoadapt.MessageV1, len(res.GetMachineLSEs()))
 	for i, kvm := range res.GetMachineLSEs() {
@@ -182,7 +182,7 @@ func listMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32,
 func getAllSchedulingUnits(ctx context.Context, ic ufsAPI.FleetClient) ([]*ufspb.SchedulingUnit, error) {
 	res, err := shivasUtil.BatchList(ctx, ic, listSchedulingUnits, []string{}, 0, false, true, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "getAllSchedulingUnits").Err()
+		return nil, errors.Fmt("getAllSchedulingUnits: %w", err)
 	}
 	sUnits := make([]*ufspb.SchedulingUnit, len(res))
 	for i, r := range res {

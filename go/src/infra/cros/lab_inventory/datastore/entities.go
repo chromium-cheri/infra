@@ -96,11 +96,11 @@ func NewDeviceManualRepairRecordEntity(r *inv.DeviceManualRepairRecord) (*Device
 	}
 
 	if hostname == "" {
-		return nil, errors.Reason("Hostname cannot be empty").Err()
+		return nil, errors.New("Hostname cannot be empty")
 	} else if assetTag == "" {
-		return nil, errors.Reason("Asset Tag cannot be empty").Err()
+		return nil, errors.New("Asset Tag cannot be empty")
 	} else if createdTime == "" {
-		return nil, errors.Reason("Created Time cannot be empty").Err()
+		return nil, errors.New("Created Time cannot be empty")
 	}
 	content, err := proto.Marshal(r)
 	if err != nil {
@@ -131,11 +131,11 @@ func (e *DeviceManualRepairRecordEntity) UpdateDeviceManualRepairRecordEntity(r 
 	}
 
 	if r.GetHostname() == "" {
-		return errors.Reason("Hostname cannot be empty").Err()
+		return errors.New("Hostname cannot be empty")
 	} else if r.GetAssetTag() == "" {
-		return errors.Reason("Asset Tag cannot be empty").Err()
+		return errors.New("Asset Tag cannot be empty")
 	} else if ptypes.TimestampString(r.GetCreatedTime()) == "" {
-		return errors.Reason("Created Time cannot be empty").Err()
+		return errors.New("Created Time cannot be empty")
 	}
 
 	// Update record if the message is different from the old one.
@@ -161,11 +161,11 @@ func (e *DeviceManualRepairRecordEntity) UpdateDeviceManualRepairRecordEntity(r 
 func GenerateRepairRecordID(hostname string, assetTag string, createdTime string) (string, error) {
 	var err error
 	if hostname == "" {
-		err = errors.Reason("Hostname cannot be empty").Err()
+		err = errors.New("Hostname cannot be empty")
 	} else if assetTag == "" {
-		err = errors.Reason("Asset Tag cannot be empty").Err()
+		err = errors.New("Asset Tag cannot be empty")
 	} else if createdTime == "" {
-		err = errors.Reason("Created Time cannot be empty").Err()
+		err = errors.New("Created Time cannot be empty")
 	}
 
 	return hostname + "-" + assetTag + "-" + createdTime, err

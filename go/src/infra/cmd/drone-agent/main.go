@@ -123,7 +123,7 @@ For "grpc", the format is "host:port" for an OTel collector service.
 			traceBackend = s
 			return nil
 		default:
-			return errors.Reason("invalid value %s. Allowed values are: %s", s, "grpc, none").Err()
+			return errors.Fmt("invalid value %s. Allowed values are: %s", s, "grpc, none")
 		}
 	})
 }

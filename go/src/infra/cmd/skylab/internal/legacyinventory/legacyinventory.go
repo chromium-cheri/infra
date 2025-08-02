@@ -57,7 +57,7 @@ func (c *C) fetchLatestSHA1(ctx context.Context) (string, error) {
 		PageSize:   1,
 	})
 	if err != nil {
-		return "", errors.Annotate(err, "fetch sha1 for %s branch of %s", branch, project).Err()
+		return "", errors.Fmt("fetch sha1 for %s branch of %s: %w", branch, project, err)
 	}
 	if len(resp.Log) == 0 {
 		return "", fmt.Errorf("fetch sha1 for %s branch of %s: empty git-log", branch, project)
@@ -142,7 +142,7 @@ func (c *C) SubmitChange(ctx context.Context, changeInfo *gerritpb.ChangeInfo) e
 		// Mark this error as transient so that the operation will be retried.
 		// Errors in submit are mostly caused because of conflict with a concurrent
 		// change to the inventory.
-		return errors.Annotate(err, "commit file contents").Tag(transient.Tag).Err()
+		return transient.Tag.Apply(errors.Fmt("commit file contents: %w", err))
 	}
 
 	return nil

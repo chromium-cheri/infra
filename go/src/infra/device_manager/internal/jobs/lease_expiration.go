@@ -31,7 +31,7 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 
 	tx, err := serviceClients.DBClient.Conn.BeginTx(ctx, nil)
 	if err != nil {
-		err = errors.Annotate(err, "ExpireLeases: starting database transaction").Err()
+		err = errors.Fmt("ExpireLeases: starting database transaction: %w", err)
 		logging.Errorf(ctx, err.Error())
 		return err
 	}
@@ -40,7 +40,7 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 	// device IDs.
 	leaseIDs, deviceIDs, err := model.ExpireLeasesCron(ctx, tx, readTime)
 	if err != nil {
-		err = errors.Annotate(err, "ExpireLeases: attempting to expire leases in DB").Err()
+		err = errors.Fmt("ExpireLeases: attempting to expire leases in DB: %w", err)
 		logging.Errorf(ctx, err.Error())
 		return err
 	}
@@ -51,7 +51,7 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 	deviceIDs = removeDupeDevices(deviceIDs)
 	updatedDevices, err := constructUpdatedDevices(ctx, deviceIDs)
 	if err != nil {
-		err = errors.Annotate(err, "ExpireLeases: pulling dimensions for released devices").Err()
+		err = errors.Fmt("ExpireLeases: pulling dimensions for released devices: %w", err)
 		logging.Errorf(ctx, err.Error())
 		return err
 	}
@@ -59,7 +59,7 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 	// Mark associated devices as released.
 	err = bulkReleaseDevices(ctx, tx, updatedDevices)
 	if err != nil {
-		err = errors.Annotate(err, "ExpireLeases: committing transaction").Err()
+		err = errors.Fmt("ExpireLeases: committing transaction: %w", err)
 		logging.Errorf(ctx, err.Error())
 		return err
 	}
@@ -70,7 +70,7 @@ func ExpireLeases(ctx context.Context, serviceClients frontend.ServiceClients) e
 
 	// Commit transaction.
 	if err = tx.Commit(); err != nil {
-		err = errors.Annotate(err, "ExpireLeases: committing transaction").Err()
+		err = errors.Fmt("ExpireLeases: committing transaction: %w", err)
 		logging.Errorf(ctx, err.Error())
 		return err
 	}

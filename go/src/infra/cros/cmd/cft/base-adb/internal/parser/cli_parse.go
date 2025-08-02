@@ -56,7 +56,7 @@ func parseServer(ctx context.Context, d []string) (Runner, error) {
 	fs.StringVar(&deviceName, "device", "", "Specify device name for target device.")
 	fs.IntVar(&port, "port", defaultPort, fmt.Sprintf("Specify the port for the server. Default value %d.", defaultPort))
 	if err := fs.Parse(d); err != nil {
-		return nil, errors.Annotate(err, "parse server args").Err()
+		return nil, errors.Fmt("parse server args: %w", err)
 	}
 	return server.New(ctx, logPath, port, deviceName)
 }
@@ -91,7 +91,7 @@ func getRunMode(args []string) (runMode, error) {
 func ParseArgs(ctx context.Context, args []string) (Runner, error) {
 	rm, err := getRunMode(args)
 	if err != nil {
-		return nil, errors.Annotate(err, "parse args").Err()
+		return nil, errors.Fmt("parse args: %w", err)
 	}
 	log.Printf("Detected mode: %s\n", rm)
 	switch rm {
