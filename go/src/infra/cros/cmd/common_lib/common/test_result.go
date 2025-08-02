@@ -136,7 +136,7 @@ func GetValueFromRequestKeyvals(ctx context.Context, cftReq *skylab_test_runner.
 // If invocation name is empty, it constructs the URL based on gcs URL instead.
 func GetTesthausURL(invocationName string, gcsURL string) string {
 	if invocationName != "" {
-		return fmt.Sprintf("%s%s", TesthausURLPrefix, invocationName)
+		return fmt.Sprintf("%s%s", TesthausChromeOSURLPrefix, invocationName)
 	}
 
 	gcsPrefix := "gs://"
@@ -144,7 +144,7 @@ func GetTesthausURL(invocationName string, gcsURL string) string {
 	if strings.HasPrefix(gcsURL, gcsPrefix) {
 		postfix = gcsURL[len(gcsPrefix):]
 	}
-	return fmt.Sprintf("%s%s", TesthausURLPrefix, postfix)
+	return fmt.Sprintf("%s%s", TesthausChromeOSURLPrefix, postfix)
 }
 
 // GetGcsURL gets gcs url where all the artifacts will be uploaded.
