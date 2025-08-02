@@ -58,7 +58,7 @@ func (cmd *TestsExecutionCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -78,7 +78,7 @@ func (cmd *TestsExecutionCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -121,7 +121,7 @@ func (cmd *TestsExecutionCmd) updateHwTestStateKeeper(
 		// storage.
 		rdbTestResult, err := constructTestResultFromStateKeeper(ctx, sk)
 		if err != nil {
-			return errors.Annotate(err, "Cmd %q failed to construct update: TestResultForRdb", cmd.GetCommandType()).Err()
+			return errors.Fmt("Cmd %q failed to construct update: TestResultForRdb: %w", cmd.GetCommandType(), err)
 		}
 		sk.TestResultForRdb = rdbTestResult
 		taskIdentifier := common.NewTaskIdentifier(common.CrosTest)

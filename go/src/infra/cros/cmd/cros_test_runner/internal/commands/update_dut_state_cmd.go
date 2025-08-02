@@ -64,7 +64,7 @@ func (cmd *UpdateDutStateCmd) ExtractDependencies(ctx context.Context, ski inter
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -82,7 +82,7 @@ func (cmd *UpdateDutStateCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -135,7 +135,7 @@ func (cmd *UpdateDutStateCmd) updateDevice(ctx context.Context, deviceId string)
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, hostName),
 	})
 	if err != nil {
-		err = errors.Annotate(err, "failed to retrieve machineLSE for %s", hostName).Err()
+		err = errors.Fmt("failed to retrieve machineLSE for %s: %w", hostName, err)
 		logging.Infof(ctx, err.Error())
 		step.SetSummaryMarkdown(err.Error())
 		return nil
@@ -146,7 +146,7 @@ func (cmd *UpdateDutStateCmd) updateDevice(ctx context.Context, deviceId string)
 		Hostname: hostName,
 	})
 	if err != nil {
-		err = errors.Annotate(err, "failed to get device data for %s", hostName).Err()
+		err = errors.Fmt("failed to get device data for %s: %w", hostName, err)
 		logging.Infof(ctx, err.Error())
 		step.SetSummaryMarkdown(err.Error())
 		return nil

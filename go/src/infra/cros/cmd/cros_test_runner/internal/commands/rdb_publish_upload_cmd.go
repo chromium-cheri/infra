@@ -59,7 +59,7 @@ func (cmd *RdbPublishUploadCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -98,7 +98,7 @@ func (cmd *RdbPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 		var testResultProtoErr error
 		sk.TestResultForRdb, testResultProtoErr = constructTestResultFromStateKeeper(ctx, sk)
 		if testResultProtoErr != nil {
-			return errors.Annotate(testResultProtoErr, "Cmd %q failed to construct dependency: TestResultForRdb", cmd.GetCommandType()).Err()
+			return errors.Fmt("Cmd %q failed to construct dependency: TestResultForRdb: %w", cmd.GetCommandType(), testResultProtoErr)
 		}
 	}
 
@@ -121,12 +121,12 @@ func (cmd *RdbPublishUploadCmd) extractDepsFromHwTestStateKeeper(
 	if sk.CrosTestRunnerRequest != nil {
 		cmd.Sources, err = SourcesFromPrimaryDevice(sk)
 		if err != nil {
-			return errors.Annotate(err, "Cmd %q failed to construct dependency: Sources", cmd.GetCommandType()).Err()
+			return errors.Fmt("Cmd %q failed to construct dependency: Sources: %w", cmd.GetCommandType(), err)
 		}
 	} else {
 		cmd.Sources, err = SourcesFromCFTTestRequest(sk.CftTestRequest)
 		if err != nil {
-			return errors.Annotate(err, "Cmd %q failed to construct dependency: Sources", cmd.GetCommandType()).Err()
+			return errors.Fmt("Cmd %q failed to construct dependency: Sources: %w", cmd.GetCommandType(), err)
 		}
 	}
 
@@ -846,7 +846,7 @@ func SourcesFromPrimaryDevice(sk *data.HwTestStateKeeper) (*testapi_metadata.Pub
 	provisionState := sk.PrimaryDeviceMetadata.GetProvisionState()
 	if provisionState == nil {
 		// Invalid request.
-		return nil, errors.Reason("CFTTestRequest: primary_dut.provision_state missing").Err()
+		return nil, errors.New("CFTTestRequest: primary_dut.provision_state missing")
 	}
 
 	// The path to the system image.
@@ -857,10 +857,10 @@ func SourcesFromPrimaryDevice(sk *data.HwTestStateKeeper) (*testapi_metadata.Pub
 		return nil, nil
 	}
 	if !strings.HasPrefix(imagePath.GetPath(), "gs://") {
-		return nil, errors.Reason("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must start with gs://").Err()
+		return nil, errors.New("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must start with gs://")
 	}
 	if strings.HasSuffix(imagePath.GetPath(), "/") {
-		return nil, errors.Reason("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must not have trailing '/'").Err()
+		return nil, errors.New("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must not have trailing '/'")
 	}
 	return &testapi_metadata.PublishRdbMetadata_Sources{
 		// Path to the file in Google Cloud Storage that contains
@@ -878,12 +878,12 @@ func SourcesFromPrimaryDevice(sk *data.HwTestStateKeeper) (*testapi_metadata.Pub
 // CFT testing request.
 func SourcesFromCFTTestRequest(request *skylab_test_runner.CFTTestRequest) (*testapi_metadata.PublishRdbMetadata_Sources, error) {
 	if request == nil {
-		return nil, errors.Reason("CFTTestRequest: missing").Err()
+		return nil, errors.New("CFTTestRequest: missing")
 	}
 	provisionState := request.GetPrimaryDut().GetProvisionState()
 	if provisionState == nil {
 		// Invalid request.
-		return nil, errors.Reason("CFTTestRequest: primary_dut.provision_state missing").Err()
+		return nil, errors.New("CFTTestRequest: primary_dut.provision_state missing")
 	}
 
 	// The path to the system image.
@@ -894,10 +894,10 @@ func SourcesFromCFTTestRequest(request *skylab_test_runner.CFTTestRequest) (*tes
 		return nil, nil
 	}
 	if !strings.HasPrefix(imagePath.GetPath(), "gs://") {
-		return nil, errors.Reason("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must start with gs://").Err()
+		return nil, errors.New("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must start with gs://")
 	}
 	if strings.HasSuffix(imagePath.GetPath(), "/") {
-		return nil, errors.Reason("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must not have trailing '/'").Err()
+		return nil, errors.New("CFTTestRequest: primary_dut.provision_state.system_image.system_image_path.path: must not have trailing '/'")
 	}
 
 	return &testapi_metadata.PublishRdbMetadata_Sources{

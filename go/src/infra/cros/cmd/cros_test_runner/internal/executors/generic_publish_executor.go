@@ -75,7 +75,7 @@ func (ex *GenericPublishExecutor) genericPublishHandler(
 
 	resp, err := ex.Publish(ctx, client, cmd.PublishRequest.PublishRequest)
 	if err != nil {
-		err = errors.Annotate(err, "Publish cmd err: ").Err()
+		err = errors.Fmt("Publish cmd err: : %w", err)
 	}
 	cmd.PublishResp = resp
 
@@ -137,20 +137,20 @@ func (ex *GenericPublishExecutor) Publish(
 	common.WriteProtoToStepLog(ctx, step, req, "publish request")
 	PublishOp, err := client.Publish(ctx, req, grpc.MaxCallRecvMsgSize(common.MaxPublishMsgSize), grpc.MaxCallSendMsgSize(common.MaxPublishMsgSize))
 	if err != nil {
-		err = errors.Annotate(err, "publish failure: ").Err()
+		err = errors.Fmt("publish failure: : %w", err)
 		return
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, PublishOp)
 	if err != nil {
-		err = errors.Annotate(err, "publish lro failure: ").Err()
+		err = errors.Fmt("publish lro failure: : %w", err)
 		return
 	}
 
 	resp = &testapi.PublishResponse{}
 	if err = opResp.UnmarshalTo(resp); err != nil {
-		err = errors.Annotate(err, "publish lro response unmarshalling failed: ").Err()
+		err = errors.Fmt("publish lro response unmarshalling failed: : %w", err)
 		return
 	}
 

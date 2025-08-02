@@ -65,7 +65,7 @@ func (cmd *FetchCrashesCmd) ExtractDependencies(ctx context.Context, ski interfa
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -88,7 +88,7 @@ func (cmd *FetchCrashesCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -173,7 +173,7 @@ func (cmd *FetchCrashesCmd) fetchCrashes(ctx context.Context) error {
 		if status.Code(err) == codes.Unimplemented {
 			return nil
 		}
-		return errors.Annotate(err, "run FetchCrashes").Err()
+		return errors.Fmt("run FetchCrashes: %w", err)
 	}
 
 	logging.Infof(ctx, "Reading FetchCrashes response")
@@ -226,7 +226,7 @@ readStream:
 			if status.Code(err) == codes.Unimplemented {
 				return nil
 			}
-			return errors.Annotate(err, "read FetchCrashes response").Err()
+			return errors.Fmt("read FetchCrashes response: %w", err)
 		}
 	}
 
@@ -253,7 +253,7 @@ func (cmd *FetchCrashesCmd) removeCrashes(ctx context.Context) error {
 
 	stream, err := cmd.dutClient.ExecCommand(ctx, &req)
 	if err != nil {
-		return errors.Annotate(err, "remove crash files").Err()
+		return errors.Fmt("remove crash files: %w", err)
 	}
 
 	// Ensure command finishes, but don't check exit code -- the find may fail if some directories don't exist, and that's okay.
@@ -266,7 +266,7 @@ readStream:
 		case io.EOF:
 			break readStream
 		default:
-			return errors.Annotate(err, "running ExecDutCommand").Err()
+			return errors.Fmt("running ExecDutCommand: %w", err)
 		}
 	}
 	return nil
@@ -285,7 +285,7 @@ func (cmd *FetchCrashesCmd) processCrash(ctx context.Context, info *testapi.Cras
 	// builds as the crashes are not actionable without its symbols.
 	url, err := cmd.uploadCrash(ctx, fullCrash{info: info, blobs: blobs})
 	if err != nil {
-		return errors.Annotate(err, "uploading crash for %s", info.ExecName).Err()
+		return errors.Fmt("uploading crash for %s: %w", info.ExecName, err)
 	}
 	logging.Infof(ctx, "Uploaded %s", url)
 	return nil
@@ -296,7 +296,7 @@ func (cmd *FetchCrashesCmd) processCrash(ctx context.Context, info *testapi.Cras
 func (cmd *FetchCrashesCmd) uploadCrash(ctx context.Context, crash fullCrash) (string, error) {
 	buf, contentType, err := cmd.formatCrashForUpload(crash)
 	if err != nil {
-		return "", errors.Annotate(err, "build POST form").Err()
+		return "", errors.Fmt("build POST form: %w", err)
 	}
 
 	// Attempt to compress the data, falling back to sending uncompressed
@@ -321,7 +321,7 @@ func (cmd *FetchCrashesCmd) uploadCrash(ctx context.Context, crash fullCrash) (s
 	// specify the Content-Encoding header.
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, crashServerReportUrl, &toUpload)
 	if err != nil {
-		return "", errors.Annotate(err, "creating upload request").Err()
+		return "", errors.Fmt("creating upload request: %w", err)
 	}
 	req.Header.Set("Content-Type", contentType)
 	if didCompress {
@@ -329,14 +329,14 @@ func (cmd *FetchCrashesCmd) uploadCrash(ctx context.Context, crash fullCrash) (s
 	}
 	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
-		return "", errors.Annotate(err, "uploading crash").Err()
+		return "", errors.Fmt("uploading crash: %w", err)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		return "", errors.Fmt("server returned %s", resp.Status)
 	}
 	var id strings.Builder
 	if _, err := io.Copy(&id, resp.Body); err != nil {
-		return "", errors.Annotate(err, "server succeeded but could not read response body").Err()
+		return "", errors.Fmt("server succeeded but could not read response body: %w", err)
 	}
 	resp.Body.Close()
 
@@ -371,11 +371,11 @@ func (cmd *FetchCrashesCmd) formatCrashForUpload(crash fullCrash) (buf bytes.Buf
 	for _, meta := range fieldsToUpload {
 		var fw io.Writer
 		if fw, err = w.CreateFormField(meta.Key); err != nil {
-			err = errors.Annotate(err, "add %s field", meta.Key).Err()
+			err = errors.Fmt("add %s field: %w", meta.Key, err)
 			return
 		}
 		if _, err = io.WriteString(fw, meta.Text); err != nil {
-			err = errors.Annotate(err, "write %s field", meta.Text).Err()
+			err = errors.Fmt("write %s field: %w", meta.Text, err)
 			return
 		}
 	}
@@ -383,11 +383,11 @@ func (cmd *FetchCrashesCmd) formatCrashForUpload(crash fullCrash) (buf bytes.Buf
 	var fw io.Writer
 	for _, b := range crash.blobs {
 		if fw, err = w.CreateFormFile(b.Key, b.Filename); err != nil {
-			err = errors.Annotate(err, "add %s blob", b.Filename).Err()
+			err = errors.Fmt("add %s blob: %w", b.Filename, err)
 			return
 		}
 		if _, err = io.Copy(fw, bytes.NewReader(b.Blob)); err != nil {
-			err = errors.Annotate(err, "write %s field", b.Filename).Err()
+			err = errors.Fmt("write %s field: %w", b.Filename, err)
 			return
 		}
 	}
