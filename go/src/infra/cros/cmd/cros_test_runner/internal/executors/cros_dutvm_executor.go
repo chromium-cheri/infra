@@ -111,7 +111,7 @@ func (ex *CrosDutVmExecutor) dutStartCommandExecution(
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 
 	// Process dut server address.

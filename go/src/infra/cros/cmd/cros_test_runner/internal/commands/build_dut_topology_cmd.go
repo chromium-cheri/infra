@@ -43,7 +43,7 @@ func (cmd *BuildDutTopologyCmd) ExtractDependencies(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -61,7 +61,7 @@ func (cmd *BuildDutTopologyCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil

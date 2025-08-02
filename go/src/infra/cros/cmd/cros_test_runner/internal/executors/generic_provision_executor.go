@@ -212,19 +212,19 @@ func (ex *GenericProvisionExecutor) Install(
 	common.WriteProtoToStepLog(ctx, step, req, "install request")
 	provisionOp, err := client.Install(ctx, req, grpc.EmptyCallOption{})
 	if err != nil {
-		err = errors.Annotate(err, "provision install failure: ").Err()
+		err = errors.Fmt("provision install failure: : %w", err)
 		return
 	}
 
 	opResp, err := common.WaitLro(ctx, lroClient, provisionOp)
 	if err != nil {
-		err = errors.Annotate(err, "provision lro failure: ").Err()
+		err = errors.Fmt("provision lro failure: : %w", err)
 		return
 	}
 
 	resp = &api.InstallResponse{}
 	if err = opResp.UnmarshalTo(resp); err != nil {
-		err = errors.Annotate(err, "provision lro response unmarshalling failed: ").Err()
+		err = errors.Fmt("provision lro response unmarshalling failed: : %w", err)
 		return
 	}
 
