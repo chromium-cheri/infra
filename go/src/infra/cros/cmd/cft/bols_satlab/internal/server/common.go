@@ -66,7 +66,7 @@ func (s *service) Run(ctx context.Context) error {
 	logger.Println("Starting bols on port ", s.port)
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", s.port))
 	if err != nil {
-		return errors.Annotate(err, "start server: create listener at %d", s.port).Err()
+		return errors.Fmt("start server: create listener at %d: %w", s.port, err)
 	}
 	// Log the port _after_ the conn is established server.
 	logger.Println("Started server on address ", l.Addr().String())
