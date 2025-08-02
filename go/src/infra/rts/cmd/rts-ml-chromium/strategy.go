@@ -69,23 +69,23 @@ var (
 func (r *selectRun) selectTests(ctx context.Context, skipTest func(string, string) error) (err error) {
 	// Disable RTS if the number of files is unusual.
 	if len(r.ChangedFiles) < chromium.MinChangedFiles || len(r.ChangedFiles) > chromium.MaxChangedFiles {
-		return errors.Reason(
-			"%d files were changed, which is outside of [%d, %d] range",
-			len(r.ChangedFiles),
-			chromium.MinChangedFiles,
-			chromium.MaxChangedFiles,
-		).Tag(disableRTS).Err()
+		return disableRTS.Apply(errors.
+
+			// Check if any of the changed files requires all tests.
+			Fmt("%d files were changed, which is outside of [%d, %d] range",
+				len(r.ChangedFiles),
+				chromium.MinChangedFiles,
+				chromium.MaxChangedFiles))
+
 	}
 
-	// Check if any of the changed files requires all tests.
 	if !r.IgnoreExceptions {
 		for f := range r.ChangedFiles {
 			if requireAllTestsRegexp.MatchString(f) {
-				return errors.Reason(
-					"%q was changed, which matches regexp %s",
+				return disableRTS.Apply(errors.Fmt("%q was changed, which matches regexp %s",
 					f,
-					requireAllTests,
-				).Tag(disableRTS).Err()
+					requireAllTests))
+
 			}
 		}
 	}
@@ -248,7 +248,7 @@ func (r *createModelRun) evalStrategy() eval.Strategy {
 		for _, f := range in.ChangedFiles {
 			switch {
 			case f.Repo != "https://chromium.googlesource.com/chromium/src":
-				return errors.Reason("unexpected repo %q", f.Repo).Err()
+				return errors.Fmt("unexpected repo %q", f.Repo)
 			case requireAllTestsRegexp.MatchString(f.Path):
 				return nil
 			}
