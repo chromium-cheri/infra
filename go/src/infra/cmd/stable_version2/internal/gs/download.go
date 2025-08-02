@@ -16,14 +16,14 @@ import (
 func (gsc *Client) Download(gsPath gs.Path, localPath string) error {
 	r, err := gsc.C.NewReader(gsPath, 0, -1)
 	if err != nil {
-		return errors.Annotate(err, "download").Err()
+		return errors.Fmt("download: %w", err)
 	}
 	w, err := os.Create(localPath)
 	if err != nil {
-		return errors.Annotate(err, "download").Err()
+		return errors.Fmt("download: %w", err)
 	}
 	if _, err := io.Copy(w, r); err != nil {
-		return errors.Annotate(err, "download %s to %s", gsPath, localPath).Err()
+		return errors.Fmt("download %s to %s: %w", gsPath, localPath, err)
 	}
 	return nil
 }
@@ -32,14 +32,14 @@ func (gsc *Client) Download(gsPath gs.Path, localPath string) error {
 func (gsc *Client) DownloadByteRange(gsPath gs.Path, localPath string, start int64, stop int64) error {
 	r, err := gsc.C.NewReader(gsPath, start, stop)
 	if err != nil {
-		return errors.Annotate(err, "download range").Err()
+		return errors.Fmt("download range: %w", err)
 	}
 	w, err := os.Create(localPath)
 	if err != nil {
-		return errors.Annotate(err, "download range").Err()
+		return errors.Fmt("download range: %w", err)
 	}
 	if _, err := io.Copy(w, r); err != nil {
-		return errors.Annotate(err, "download range [%d, %d) %s to %s", start, stop, gsPath, localPath).Err()
+		return errors.Fmt("download range [%d, %d) %s to %s: %w", start, stop, gsPath, localPath, err)
 	}
 	return nil
 }

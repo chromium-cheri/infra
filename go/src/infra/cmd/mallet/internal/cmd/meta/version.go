@@ -77,15 +77,15 @@ func (c *versionRun) innerRun(a subcommands.Application, args []string, env subc
 func findMalletPackage() (*cipd.Package, error) {
 	d, err := executableDir()
 	if err != nil {
-		return nil, errors.Annotate(err, "find mallet package").Err()
+		return nil, errors.Fmt("find mallet package: %w", err)
 	}
 	root, err := findCIPDRootDir(d)
 	if err != nil {
-		return nil, errors.Annotate(err, "find mallet package").Err()
+		return nil, errors.Fmt("find mallet package: %w", err)
 	}
 	pkgs, err := cipd.InstalledPackages("mallet")(root)
 	if err != nil {
-		return nil, errors.Annotate(err, "find mallet package").Err()
+		return nil, errors.Fmt("find mallet package: %w", err)
 	}
 	for _, p := range pkgs {
 		if !strings.HasPrefix(p.Package, "chromiumos/infra/mallet/") {
@@ -93,5 +93,5 @@ func findMalletPackage() (*cipd.Package, error) {
 		}
 		return &p, nil
 	}
-	return nil, errors.Reason("find mallet package: not found").Err()
+	return nil, errors.New("find mallet package: not found")
 }
