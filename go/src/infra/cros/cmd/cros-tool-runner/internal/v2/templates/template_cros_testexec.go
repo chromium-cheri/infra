@@ -100,6 +100,9 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 
 	// Get GCE Metadata Server env vars
 	envVars = append(envVars, gceMetadataEnvVars()...)
+	creds, _ := common.LocateFile([]string{common.LabDockerKeyFileLocation, common.VMLabDockerKeyFileLocation})
+	envVars = append(envVars, fmt.Sprintf("GOOGLE_APPLICATION_CREDENTIALS=%s", creds))
+	envVars = append(envVars, fmt.Sprintf("JSON_KEY_PATH=%s", creds))
 
 	// Add env vars required by autotest. See b/385219489
 	if value, present := os.LookupEnv(GCSImageStorageServer); present {
@@ -116,7 +119,8 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 	// when docker mount /tmp/test. However, the user that is running cros-test is
 	// chromeos-test inside docker. Hence, the user chromeos-test does not have write
 	// permission in /tmp/test. Therefore, we need to change the owner of the directory.
-	cmd := fmt.Sprintf("sudo --non-interactive chown -R chromeos-test:chromeos-test %s && cros-test server -port %s", "/tmp/test", port)
+	cmd := fmt.Sprintf("sudo --non-interactive chown -R chromeos-test:chromeos-test %s && "+
+		"sudo --non-interactive chown -R chromeos-test:chromeos-test /creds && cros-test server -port %s", "/tmp/test", port)
 	startCommand := []string{"bash", "-c", cmd}
 	if botProvider := common.GetBotProvider(); botProvider == common.BotProviderPVS {
 		if localDockerGID, err := user.LookupGroup("docker"); err == nil {

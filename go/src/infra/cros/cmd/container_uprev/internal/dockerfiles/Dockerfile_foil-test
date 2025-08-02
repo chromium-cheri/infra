@@ -40,7 +40,7 @@ RUN sudo ln -s /usr/local/bin/python3 /usr/bin/python3
 # Config the user
 # dialout added for b/273797484
 # wireshark group used by tshark added for b/434113371
-RUN useradd -m chromeos-test -G dialout, wireshark
+RUN useradd -m chromeos-test -G dialout,wireshark
 RUN echo 'chromeos-test ALL=NOPASSWD:ALL' > /etc/sudoers.d/chromeos-test
 
 # Cros-test binary is static across boards.
@@ -104,8 +104,6 @@ Host * \n\
 '> ~/.ssh/config
 
 # Configure TradeFed environment.
-ENV JSON_KEY_PATH=/creds/service_accounts/skylab-drone.json
-ENV GOOGLE_APPLICATION_CREDENTIALS=/creds/service_accounts/skylab-drone.json
 ENV APE_API_KEY=/tmp/test/gts-arc.json
 ENV TZ=Etc/UTC
 ENV USE_HOST_ADB=true
