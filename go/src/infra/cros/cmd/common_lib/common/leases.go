@@ -116,7 +116,7 @@ func Leases(ctx context.Context, authOpts auth.Options, dev bool) ([]*LeaseInfo,
 func ShouldUseScheduke(ctx context.Context, pool string, authOpts auth.Options) (bool, error) {
 	gc, err := SilentLoginHTTPClient(ctx, authOpts)
 	if err != nil {
-		return false, errors.Annotate(err, "initializing Gerrit client to read Scheduke pools allowlist").Err()
+		return false, errors.Fmt("initializing Gerrit client to read Scheduke pools allowlist: %w", err)
 	}
 	return AnyStringInGerritList(ctx, gc, []string{pool}, SchedukePoolsURL, nil)
 }
