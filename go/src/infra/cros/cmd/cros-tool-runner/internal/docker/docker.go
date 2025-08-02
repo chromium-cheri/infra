@@ -95,7 +95,7 @@ func (d *Docker) MatchingHostPort(ctx context.Context, dockerPort string) (strin
 	stdout, stderr, err := common.RunWithTimeout(ctx, cmd, 2*time.Minute, true)
 	if err != nil {
 		log.Printf(fmt.Sprintf("Could not find port %v for %v: %v", dockerPort, d.Name, err), stdout, stderr)
-		return "", errors.Annotate(err, "find mapped port").Err()
+		return "", errors.Fmt("find mapped port: %w", err)
 	}
 
 	// Expected stdout is of the form "0.0.0.0:12345\n".
@@ -112,7 +112,7 @@ func (d *Docker) Auth(ctx context.Context) (err error) {
 	}
 	log.Printf("Token file: %s", d.TokenFile)
 	if d.Registry == "" {
-		return errors.Reason("docker auth: failed").Err()
+		return errors.New("docker auth: failed")
 	}
 	err = runGcloudConfigList(ctx)
 	if err != nil {
@@ -128,11 +128,11 @@ func (d *Docker) Auth(ctx context.Context) (err error) {
 		// If the login fails, force a full token regen.
 		token, err := GCloudToken(ctx, d.TokenFile, true)
 		if err != nil {
-			return errors.Annotate(err, "GCloudToken force").Err()
+			return errors.Fmt("GCloudToken force: %w", err)
 		}
 		// Then try to auth again, and if THAT fails, err time.
 		if err = auth(ctx, d.Registry, token); err != nil {
-			return errors.Annotate(err, "docker auth").Err()
+			return errors.Fmt("docker auth: %w", err)
 		}
 	}
 	err = configureDockerToGcloudAuth(ctx)
@@ -154,7 +154,7 @@ func auth(ctx context.Context, registry string, token string) error {
 	stdout, stderr, err := common.RunWithTimeoutSpecialLog(ctx, cmd, 1*time.Minute, true, logStr)
 	common.PrintToLog("Login", stdout, stderr)
 	if err != nil {
-		return errors.Annotate(err, "failed running 'docker login'").Err()
+		return errors.Fmt("failed running 'docker login': %w", err)
 	}
 	log.Printf("login successful!")
 	return nil
@@ -171,7 +171,7 @@ func (d *Docker) Remove(ctx context.Context) error {
 	common.PrintToLog(fmt.Sprintf("Remove container %q", d.Name), stdout, stderr)
 	if err != nil {
 		log.Printf("remove container %q failed with error: %s", d.Name, err)
-		return errors.Annotate(err, "remove container %q", d.Name).Err()
+		return errors.Fmt("remove container %q: %w", d.Name, err)
 	}
 	log.Printf("remove container %q: done.", d.Name)
 	return nil
@@ -182,7 +182,7 @@ func (d *Docker) Remove(ctx context.Context) error {
 func (d *Docker) Run(ctx context.Context, block bool, netbind bool, service string) error {
 	out, err := d.runDockerImage(ctx, block, netbind, service)
 	if err != nil {
-		return errors.Annotate(err, "run docker %q", d.Name).Err()
+		return errors.Fmt("run docker %q: %w", d.Name, err)
 	}
 	if d.Detach {
 		d.containerID = strings.TrimSuffix(out, "\n")
@@ -206,9 +206,9 @@ func pullImage(ctx context.Context, image string, service string) (int, error) {
 		if exitErr, ok := err.(*exec.ExitError); ok {
 			exitCode := exitErr.ExitCode()
 
-			return exitCode, errors.Annotate(err, "Pull image").Err()
+			return exitCode, errors.Fmt("Pull image: %w", err)
 		}
-		return 0, errors.Annotate(err, "Pull image").Err()
+		return 0, errors.Fmt("Pull image: %w", err)
 	}
 	log.Printf("pull image %q: successful pulled.", image)
 	logPullTimeProd(ctx, startTime, service)
@@ -235,7 +235,7 @@ func (d *Docker) runDockerImage(ctx context.Context, block bool, netbind bool, s
 	d.PullExitCode = exitCode
 	if err != nil {
 		if common.IsCriticalPullCrash(exitCode) {
-			return "", errors.Annotate(err, "pull docker image failed with a critical ExitCode %d", exitCode).Err()
+			return "", errors.Fmt("pull docker image failed with a critical ExitCode %d: %w", exitCode, err)
 		}
 		log.Printf("Failed to pull image with non-critical failure, so will try to run anyways.")
 	}
@@ -406,7 +406,7 @@ func (d *Docker) logRunTime(ctx context.Context, service string, imageName strin
 		filePath, err = common.FindFile("log.txt", d.LogFileDir)
 
 		if err != nil {
-			return errors.Annotate(err, "failed to find file %s log file; logged timeout as metric", d.LogFileDir).Err()
+			return errors.Fmt("failed to find file %s log file; logged timeout as metric: %w", d.LogFileDir, err)
 		}
 
 		// File found? This is enough signal to show the service started.
@@ -495,7 +495,7 @@ func GCloudToken(ctx context.Context, keyfile string, forceNewAuth bool) (string
 	fileLock := flock.New(lockFile)
 	err := fileLock.Lock()
 	if err != nil {
-		return "", errors.Annotate(err, "failed to get FLock prior to gcloud calls").Err()
+		return "", errors.Fmt("failed to get FLock prior to gcloud calls: %w", err)
 	}
 	defer fileLock.Unlock()
 	log.Println("FLock obtained")
@@ -518,7 +518,7 @@ func gcloudAuth(ctx context.Context, keyfile string) (string, error) {
 	cmd := exec.Command("gcloud", "auth", "print-access-token")
 	out, _, err := common.RunWithTimeout(ctx, cmd, 5*time.Minute, true)
 	if err != nil {
-		return "", errors.Annotate(err, "failed getting gcloud access token.").Err()
+		return "", errors.Fmt("failed getting gcloud access token.: %w", err)
 	}
 	return out, nil
 }
@@ -531,7 +531,7 @@ func configureDockerToGcloudAuth(ctx context.Context) error {
 	stdout, stderr, err := common.RunWithTimeoutSpecialLog(ctx, cmd, 1*time.Minute, true, logStr)
 	common.PrintToLog("configure docker to gcloud auth", stdout, stderr)
 	if err != nil {
-		return errors.Annotate(err, "failed configuring docker to gcloud auth").Err()
+		return errors.Fmt("failed configuring docker to gcloud auth: %w", err)
 	}
 	log.Printf("configured docker to gcloud auth successfully!")
 	return nil
@@ -544,7 +544,7 @@ func runGcloudConfigList(ctx context.Context) error {
 	stdout, stderr, err := common.RunWithTimeoutSpecialLog(ctx, cmd, 1*time.Minute, true, logStr)
 	common.PrintToLog("gcloud config list", stdout, stderr)
 	if err != nil {
-		return errors.Annotate(err, "failed to execute gcloud config list").Err()
+		return errors.Fmt("failed to execute gcloud config list: %w", err)
 	}
 	return nil
 }
@@ -558,7 +558,7 @@ func listAllSAOnBot(ctx context.Context) error {
 	stdout, stderr, err := common.RunWithTimeoutSpecialLog(ctx, cmd, 1*time.Minute, true, logStr)
 	common.PrintToLog("ls -l /creds/service_accounts", stdout, stderr)
 	if err != nil {
-		return errors.Annotate(err, "failed on ls -l /creds/service_accounts").Err()
+		return errors.Fmt("failed on ls -l /creds/service_accounts: %w", err)
 	}
 	return nil
 }
@@ -627,7 +627,7 @@ func readToken(dir string) (string, error) {
 	// decode the base64 encoded auth string.
 	decode, err := base64.StdEncoding.DecodeString(auth)
 	if err != nil {
-		return "", errors.Annotate(err, "error decoding auth token").Err()
+		return "", errors.Fmt("error decoding auth token: %w", err)
 	}
 
 	s := string(decode)
@@ -651,7 +651,7 @@ func activateAccount(ctx context.Context, keyfile string) error {
 		out, stderr, err := common.RunWithTimeout(ctx, cmd, 5*time.Minute, true)
 		if err != nil {
 			log.Printf("Failed running gcloud auth: %s\n%s", err, stderr)
-			return errors.Annotate(err, "gcloud auth").Err()
+			return errors.Fmt("gcloud auth: %w", err)
 		}
 		log.Printf("gcloud auth completed. Result: %s", out)
 	} else if os.IsNotExist(err) {
@@ -660,7 +660,7 @@ func activateAccount(ctx context.Context, keyfile string) error {
 		log.Printf("Skipping gcloud auth as keyfile does not exist")
 	} else {
 		// keyfile may or may not exist. See err for details.
-		return errors.Annotate(err, "error with keyfile").Err()
+		return errors.Fmt("error with keyfile: %w", err)
 	}
 	return nil
 

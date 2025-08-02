@@ -222,7 +222,7 @@ func getDeviceInfo(ctx context.Context, client ufsapi.FleetClient, hostname stri
 	}
 	resp, err := client.GetDeviceData(ctx, req)
 	if err != nil {
-		return nil, errors.Annotate(err, "get device info for %s", hostname).Err()
+		return nil, errors.Fmt("get device info for %s: %w", hostname, err)
 	}
 	return resp, nil
 }
@@ -266,17 +266,17 @@ func hostInfoFromDeviceInfo(deviceInfo *ufsapi.GetDeviceDataResponse) *skylab_lo
 func getDUTTopology(ctx context.Context, hostname string) (*labapi.DutTopology, error) {
 	invService, err := inv.NewClient()
 	if err != nil {
-		return nil, errors.Annotate(err, "Start InventoryServer client").Err()
+		return nil, errors.Fmt("Start InventoryServer client: %w", err)
 	}
 	dutid := &labapi.DutTopology_Id{Value: hostname}
 	stream, err := invService.Client.GetDutTopology(ctx, &labapi.GetDutTopologyRequest{Id: dutid})
 	if err != nil {
-		return nil, errors.Annotate(err, "InventoryServer.GetDutTopology").Err()
+		return nil, errors.Fmt("InventoryServer.GetDutTopology: %w", err)
 	}
 	response := &labapi.GetDutTopologyResponse{}
 	err = stream.RecvMsg(response)
 	if err != nil {
-		return nil, errors.Annotate(err, "InventoryServer get response").Err()
+		return nil, errors.Fmt("InventoryServer get response: %w", err)
 	}
 	inv.CloseClient(invService)
 	return response.GetSuccess().DutTopology, nil
@@ -299,7 +299,7 @@ func writeHostInfo(resultsDir string, dutName string, i *skylab_local_state.Auto
 	p := location.HostInfoFilePath(resultsDir, dutName)
 
 	if err := writeJSONPb(p, i); err != nil {
-		return errors.Annotate(err, "write host info for %s", dutName).Err()
+		return errors.Fmt("write host info for %s: %w", dutName, err)
 	}
 
 	return nil
@@ -319,12 +319,12 @@ func getFullHostInfo(ctx context.Context, deviceInfo *ufsapi.GetDeviceDataRespon
 		if err != nil {
 			// Output error to stdout during testing
 			fmt.Println("Error getting DUT topology: ", err.Error())
-			return nil, nil, errors.Annotate(err, "get dut topology").Err()
+			return nil, nil, errors.Fmt("get dut topology: %w", err)
 		}
 
 		hostInfo, err = convertDutTopologyToHostInfo(labDutTopo)
 		if err != nil {
-			return nil, labDutTopo, errors.Annotate(err, "convert dut topology to host info").Err()
+			return nil, labDutTopo, errors.Fmt("convert dut topology to host info: %w", err)
 		}
 		// Output hostInfo to stdout during development
 		log.Printf("Host info from DutTopology:\n")

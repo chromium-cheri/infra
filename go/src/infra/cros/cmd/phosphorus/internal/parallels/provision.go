@@ -129,17 +129,17 @@ func runTLSProvision(ctx context.Context, dutName, imageGSPath string) error {
 	if err != nil {
 		// Errors here indicate a failure in starting the operation, not failure
 		// in the provision attempt.
-		return errors.Annotate(err, "start TLS Provision").Err()
+		return errors.Fmt("start TLS Provision: %w", err)
 	}
 
 	oc := longrunning.NewOperationsClient(bt.Client)
 	op, err = lro.Wait(ctx, oc, op.GetName())
 	if err != nil {
-		werr := errors.Annotate(err, "run TLS Provision").Err()
+		werr := errors.Fmt("run TLS Provision: %w", err)
 		if _, err := oc.CancelOperation(cancelCtx, &longrunning.CancelOperationRequest{
 			Name: op.GetName(),
 		}); err != nil {
-			return errors.NewMultiError(werr, errors.Annotate(err, "cancel TLS Provision").Err())
+			return errors.NewMultiError(werr, errors.Fmt("cancel TLS Provision: %w", err))
 		}
 		return werr
 	}
