@@ -62,7 +62,7 @@ func (l Lastchange) parseCLI(cwd string, args []string) (match bool, ret lastcha
 		// NOTE: it is possible in lastchange.py to have the first extra arg mean
 		// '--output', but I didn't see any uses like that, so just making it an
 		// error here.
-		err = errors.Reason("lastchange with extra args %q", fs.Args()).Err()
+		err = errors.Fmt("lastchange with extra args %q", fs.Args())
 	}
 
 	// this is weird, but lastchange.py uses it's own path if sourceDir is
@@ -119,7 +119,7 @@ func (l Lastchange) HandleHook(oracle *Oracle, cwd string, action *GclientHook) 
 	if !args.revisionIDOnly {
 		if cpos, ok := footers["Cr-Commit-Position"]; ok {
 			if len(cpos) != 1 {
-				err = errors.Reason("got more than one Cr-Commit-Position value: %v", cpos).Err()
+				err = errors.Fmt("got more than one Cr-Commit-Position value: %v", cpos)
 				return
 			}
 			revision = fmt.Sprintf("%s-%s", revision, cpos[0])

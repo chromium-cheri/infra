@@ -20,12 +20,12 @@ import (
 func ExecuteUpload(ctx context.Context, projectDir ProjectDir, force bool) (*migrator.ReportDump, error) {
 	tweaks, err := LoadTweaks(projectDir)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to load tweaks").Err()
+		return nil, errors.Fmt("failed to load tweaks: %w", err)
 	}
 
 	blob, err := os.ReadFile(projectDir.CommitMessageFile())
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to read the commit message").Err()
+		return nil, errors.Fmt("failed to read the commit message: %w", err)
 	}
 	message := string(blob)
 

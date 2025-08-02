@@ -59,15 +59,15 @@ func (r *cmdInitImpl) validateFlags(ctx context.Context, positionals []string, e
 	var projDir string
 	if len(positionals) == 1 {
 		if projDir, err = filepath.Abs(positionals[0]); err != nil {
-			return errors.Annotate(err, "resolving init path %q", positionals[0]).Err()
+			return errors.Fmt("resolving init path %q: %w", positionals[0], err)
 		}
 	} else {
 		relpath, err := os.Getwd()
 		if err != nil {
-			return errors.Annotate(err, "getting cwd").Err()
+			return errors.Fmt("getting cwd: %w", err)
 		}
 		if projDir, err = filepath.Abs(relpath); err != nil {
-			return errors.Annotate(err, "resolving cwd").Err()
+			return errors.Fmt("resolving cwd: %w", err)
 		}
 	}
 
@@ -82,28 +82,28 @@ func (r *cmdInitImpl) execute(ctx context.Context) error {
 	}
 
 	if err := ensureEmptyDirectory(ctx, string(r.path)); err != nil {
-		return errors.Annotate(err, "ensuring directory %q is empty", r.path).Err()
+		return errors.Fmt("ensuring directory %q is empty: %w", r.path, err)
 	}
 
 	if err := os.MkdirAll(r.path.ConfigDir(), 0777); err != nil {
-		return errors.Annotate(err, "creating config directory").Err()
+		return errors.Fmt("creating config directory: %w", err)
 	}
 
 	plugDir := r.path.PluginDir()
 
 	if err := os.MkdirAll(plugDir, 0777); err != nil {
-		return errors.Annotate(err, "creating scan plugin directory").Err()
+		return errors.Fmt("creating scan plugin directory: %w", err)
 	}
 
 	for path, data := range templates.Plugin() {
 		outPath := filepath.Join(plugDir, path)
 		if err := os.WriteFile(outPath, []byte(data), 0666); err != nil {
-			return errors.Annotate(err, "writing %q", outPath).Err()
+			return errors.Fmt("writing %q: %w", outPath, err)
 		}
 	}
 
 	if err := os.WriteFile(r.path.CommitMessageFile(), templates.CommitMessage(), 0666); err != nil {
-		return errors.Annotate(err, "creating the commit message file").Err()
+		return errors.Fmt("creating the commit message file: %w", err)
 	}
 
 	return os.WriteFile(r.path.ConfigFile(), templates.Config(), 0666)

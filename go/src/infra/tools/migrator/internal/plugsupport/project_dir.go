@@ -120,11 +120,11 @@ func (p ProjectDir) CleanTrash() error {
 func (p ProjectDir) LoadConfigFile() (*migratorpb.Config, error) {
 	blob, err := os.ReadFile(p.ConfigFile())
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to load the migration project config").Err()
+		return nil, errors.Fmt("failed to load the migration project config: %w", err)
 	}
 	var cfg migratorpb.Config
 	if err := (prototext.UnmarshalOptions{}).Unmarshal(blob, &cfg); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal the migration project config %q", p.ConfigFile()).Err()
+		return nil, errors.Fmt("failed to unmarshal the migration project config %q: %w", p.ConfigFile(), err)
 	}
 	return &cfg, nil
 }
@@ -140,7 +140,7 @@ func (p ProjectDir) LoadProjectFilter() (Filter, error) {
 	}
 	filter, err := NewFilter(cfg.ProjectsRe)
 	if err != nil {
-		return nil, errors.Annotate(err, "in projects_re").Err()
+		return nil, errors.Fmt("in projects_re: %w", err)
 	}
 	return filter, nil
 }
@@ -153,7 +153,7 @@ func FindProjectRoot(abspath string) (ProjectDir, error) {
 		if st, err := os.Stat(curPath.ConfigFile()); err == nil {
 			if st.Mode().IsRegular() {
 				if _, err := curPath.LoadConfigFile(); err != nil {
-					return "", errors.Annotate(err, "bad migration project: %q", curPath).Err()
+					return "", errors.Fmt("bad migration project: %q: %w", curPath, err)
 				}
 				return curPath, nil
 			}
@@ -164,5 +164,5 @@ func FindProjectRoot(abspath string) (ProjectDir, error) {
 		}
 		curPath = newPath
 	}
-	return "", errors.Reason("not in a migrator project: %q", abspath).Err()
+	return "", errors.Fmt("not in a migrator project: %q", abspath)
 }

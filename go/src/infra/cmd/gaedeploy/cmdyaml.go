@@ -85,7 +85,7 @@ func (c *cmdYamlRun) exec(ctx context.Context) error {
 	return c.cache.WithTarball(ctx, c.source, func(path string) error {
 		for _, localPath := range c.deployableYaml {
 			if _, err := os.Stat(filepath.Join(path, localPath)); err != nil {
-				return errors.Annotate(err, "bad YAML file %q", localPath).Err()
+				return errors.Fmt("bad YAML file %q: %w", localPath, err)
 			}
 		}
 		return gcloud.Run(ctx, append([]string{

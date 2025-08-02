@@ -62,13 +62,13 @@ func main() {
 func run(ctx context.Context) error {
 	hostname, err := os.Hostname()
 	if err != nil {
-		return errors.Annotate(err, "failed to get hostname").Err()
+		return errors.Fmt("failed to get hostname: %w", err)
 	}
 	botID := strings.Split(hostname, ".")[0]
 
 	user, err := user.Current()
 	if err != nil {
-		return errors.Annotate(err, "failed to get OS user").Err()
+		return errors.Fmt("failed to get OS user: %w", err)
 	}
 
 	logging.Infof(ctx, "Container image: %s", *containerImage)
@@ -77,12 +77,12 @@ func run(ctx context.Context) error {
 
 	au, err := initAuth(ctx)
 	if err != nil {
-		return errors.Annotate(err, "failed to initialize auth client").Err()
+		return errors.Fmt("failed to initialize auth client: %w", err)
 	}
 
 	botZip, err := downloadBotCode(ctx, au, botID)
 	if err != nil {
-		return errors.Annotate(err, "failed to download the bot code").Err()
+		return errors.Fmt("failed to download the bot code: %w", err)
 	}
 
 	// A server that serves OAuth2 token to the swarming bot. The bot uses them
@@ -90,7 +90,7 @@ func run(ctx context.Context) error {
 	// would try to use GCE Identity tokens which are not supported on GKE.
 	stopAuthServer, err := launchAuthServer(ctx, au)
 	if err != nil {
-		return errors.Annotate(err, "failed to launch auth server").Err()
+		return errors.Fmt("failed to launch auth server: %w", err)
 	}
 	defer stopAuthServer()
 
@@ -163,7 +163,7 @@ func run(ctx context.Context) error {
 		shared.botCmd = cmd
 		shared.Unlock()
 		if err != nil {
-			return errors.Annotate(err, "failed to launch the bot process").Err()
+			return errors.Fmt("failed to launch the bot process: %w", err)
 		}
 
 		logging.Infof(ctx, "Waiting for the bot to exit...")
@@ -198,7 +198,7 @@ func initAuth(ctx context.Context) (*auth.Authenticator, error) {
 	au := auth.NewAuthenticator(ctx, auth.SilentLogin, opts)
 	email, err := au.GetEmail()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get service account email").Err()
+		return nil, errors.Fmt("failed to get service account email: %w", err)
 	}
 	logging.Infof(ctx, "Service account: %s", email)
 	return au, nil
@@ -219,7 +219,7 @@ func launchAuthServer(ctx context.Context, au *auth.Authenticator) (stop func(),
 	// This file will be read by get_authentication_headers hook.
 	cfgFile, err := os.Create(*oauth2Config)
 	if err != nil {
-		return nil, errors.Annotate(err, "error creating access token config file").Err()
+		return nil, errors.Fmt("error creating access token config file: %w", err)
 	}
 	defer cfgFile.Close()
 	if err := json.NewEncoder(cfgFile).Encode(&cfg); err != nil {
@@ -275,41 +275,41 @@ func downloadBotCode(ctx context.Context, au *auth.Authenticator, botID string) 
 
 	client, err := au.Client()
 	if err != nil {
-		return "", errors.Annotate(err, "getting auth client").Err()
+		return "", errors.Fmt("getting auth client: %w", err)
 	}
 
 	if err := os.MkdirAll(*botDir, 0777); err != nil {
-		return "", errors.Annotate(err, "failed to create bot dir").Err()
+		return "", errors.Fmt("failed to create bot dir: %w", err)
 	}
 
 	botZip := filepath.Join(*botDir, "swarming_bot.zip")
 	f, err := os.Create(botZip)
 	if err != nil {
-		return "", errors.Annotate(err, "creating bot code zip").Err()
+		return "", errors.Fmt("creating bot code zip: %w", err)
 	}
 	defer f.Close()
 
 	req, err := http.NewRequestWithContext(ctx, "GET", fmt.Sprintf("https://%s/bot_code", *swarmingHost), nil)
 	if err != nil {
-		return "", errors.Annotate(err, "failed to create GET request").Err()
+		return "", errors.Fmt("failed to create GET request: %w", err)
 	}
 	req.Header.Set("X-Luci-Swarming-Bot-ID", botID)
 
 	resp, err := client.Do(req)
 	if err != nil {
-		return "", errors.Annotate(err, "error sending request to get bot code").Err()
+		return "", errors.Fmt("error sending request to get bot code: %w", err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != 200 {
-		return "", errors.Reason("got HTTP %d when fetching bot code zip", resp.StatusCode).Err()
+		return "", errors.Fmt("got HTTP %d when fetching bot code zip", resp.StatusCode)
 	}
 
 	n, err := io.Copy(f, resp.Body)
 	if err != nil {
-		return "", errors.Annotate(err, "failed to fetch bot code zip").Err()
+		return "", errors.Fmt("failed to fetch bot code zip: %w", err)
 	}
 	if err := f.Close(); err != nil {
-		return "", errors.Annotate(err, "failed to flush bot code zip").Err()
+		return "", errors.Fmt("failed to flush bot code zip: %w", err)
 	}
 
 	logging.Infof(ctx, "Fetched bot code zip, %d bytes: %s", n, botZip)

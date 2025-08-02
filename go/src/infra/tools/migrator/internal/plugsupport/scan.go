@@ -164,13 +164,13 @@ func (s *scanner) run(ctx context.Context) error {
 	projectPB := &configpb.ProjectsCfg{}
 	err := cfgclient.Get(ctx, "services/luci-config", "projects.cfg", cfgclient.ProtoText(projectPB), nil)
 	if err != nil {
-		return errors.Annotate(err, "loading luci-config projects.cfg").Err()
+		return errors.Fmt("loading luci-config projects.cfg: %w", err)
 	}
 
 	// Prep all projects for visiting.
 	projectsToVisit, err := s.filterProjects(projectPB.Projects)
 	if err != nil {
-		return errors.Annotate(err, "when applying projects_re filter").Err()
+		return errors.Fmt("when applying projects_re filter: %w", err)
 	}
 	projs := make([]*scannedProject, len(projectsToVisit))
 	for i, projPB := range projectsToVisit {
@@ -275,7 +275,7 @@ func (s *scanner) perProjectContext(ctx context.Context, projID string) (out con
 	logFile, err := os.Create(s.projectDir.ProjectLog(projID))
 	if err != nil {
 		// should never happen, let it fly
-		panic(errors.Annotate(err, "opening logfile").Err())
+		panic(errors.Fmt("opening logfile: %w", err))
 	}
 
 	ctx = teelogger.Use(

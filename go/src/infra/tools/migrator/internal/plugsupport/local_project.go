@@ -91,7 +91,7 @@ func (l *localProject) RegenerateConfigs() {
 	// Attempt to read lucicfg invocation details from project.cfg.
 	f := l.ConfigFiles()["project.cfg"]
 	if f == nil {
-		panic(errors.Reason("no project.cfg in the configs").Err())
+		panic(errors.New("no project.cfg in the configs"))
 	}
 	var cfg configpb.ProjectCfg
 	f.TextPb(&cfg)
@@ -147,7 +147,7 @@ func (l *localConfigFile) RawData() string {
 
 func (l *localConfigFile) TextPb(out proto.Message) {
 	if err := lucipb.UnmarshalTextML(l.RawData(), out); err != nil {
-		panic(errors.Annotate(err, "parsing TEXTPB: %s", l.id).Err())
+		panic(errors.Fmt("parsing TEXTPB: %s: %w", l.id, err))
 	}
 }
 

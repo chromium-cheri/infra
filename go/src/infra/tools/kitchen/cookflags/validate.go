@@ -21,23 +21,23 @@ var (
 // an error.
 func (c *CookFlags) Normalize() error {
 	if c.CheckoutDir == "" {
-		return errors.Reason("empty -checkout-dir").Err()
+		return errors.New("empty -checkout-dir")
 	}
 	switch st, err := os.Stat(c.CheckoutDir); {
 	case os.IsNotExist(err):
-		return errors.Reason("-checkout-dir doesn't exist").Err()
+		return errors.New("-checkout-dir doesn't exist")
 	case !os.IsNotExist(err) && err != nil:
 		return err
 	case err == nil && !st.IsDir():
-		return errors.Reason("-checkout-dir is not a directory").Err()
+		return errors.New("-checkout-dir is not a directory")
 	}
 
 	if c.RecipeName == "" {
-		return errors.Reason("-recipe is required").Err()
+		return errors.New("-recipe is required")
 	}
 
 	if len(c.Properties) > 0 && c.PropertiesFile != "" {
-		return errors.Reason("only one of -properties or -properties-file is allowed").Err()
+		return errors.New("only one of -properties or -properties-file is allowed")
 	}
 
 	if c.TempDir != "" {
@@ -52,21 +52,21 @@ func (c *CookFlags) Normalize() error {
 	// Make sure gerrit hosts indeed look like hostnames.
 	for _, value := range c.KnownGerritHost {
 		if !validHostnameRe.MatchString(value) {
-			return errors.Reason("invalid gerrit hostname %q", value).Err()
+			return errors.Fmt("invalid gerrit hostname %q", value)
 		}
 	}
 
 	if c.CallUpdateBuild {
 		if c.BuildbucketHostname == "" {
-			return errors.Reason("-call-update-build requires -buildbucket-hostname").Err()
+			return errors.New("-call-update-build requires -buildbucket-hostname")
 		}
 		if c.BuildbucketBuildID <= 0 {
-			return errors.Reason("-call-update-build requires a valid -buildbucket-build-id").Err()
+			return errors.New("-call-update-build requires a valid -buildbucket-build-id")
 		}
 	}
 
 	if c.AnnotationURL.IsZero() {
-		return errors.Reason("-logdog-annotation-url is required").Err()
+		return errors.New("-logdog-annotation-url is required")
 	}
 
 	return nil

@@ -116,7 +116,7 @@ func (o *Oracle) AllGitSources() []*inputpb.Source {
 func (o *Oracle) ReadFullString(target string) (string, error) {
 	src, innerPath := o.nearestSource(target)
 	if src == nil {
-		return "", errors.Reason("cannot find Manifest Source for %q", target).Err()
+		return "", errors.Fmt("cannot find Manifest Source for %q", target)
 	}
 
 	for {
@@ -125,7 +125,7 @@ func (o *Oracle) ReadFullString(target string) (string, error) {
 			gits := x.Git
 			ret, err := o.gitRepo(gits.Repo).catblob(gits.Version.Resolved, innerPath)
 			if err != nil {
-				return "", errors.Annotate(err, "cat-file blob %q %q %q", gits.Repo, gits.Version.Resolved, target).Err()
+				return "", errors.Fmt("cat-file blob %q %q %q: %w", gits.Repo, gits.Version.Resolved, target, err)
 			}
 			return ret, nil
 
@@ -174,7 +174,7 @@ func (o *Oracle) ReadFullString(target string) (string, error) {
 		innerPath = path.Join(middlePath, droppedDir, innerPath)
 	}
 
-	return "", errors.Reason("do not know how to ReadFullString(%q) for %q", target, src).Err()
+	return "", errors.Fmt("do not know how to ReadFullString(%q) for %q", target, src)
 }
 
 func (o *Oracle) WalkDirectory(target string, patterns ...string) (fullpaths []string, err error) {
@@ -182,7 +182,7 @@ func (o *Oracle) WalkDirectory(target string, patterns ...string) (fullpaths []s
 
 	src, remainingPath := o.nearestSource(target)
 	if src == nil {
-		return nil, errors.Reason("unable to find source for target %q", target).Err()
+		return nil, errors.Fmt("unable to find source for target %q", target)
 	}
 
 	switch x := src.Content.(type) {
@@ -219,14 +219,14 @@ func (o *Oracle) WalkDirectory(target string, patterns ...string) (fullpaths []s
 		return ret, nil
 	}
 
-	return nil, errors.Reason("do not know how to WalkDirectory(%q) for %q", target, src).Err()
+	return nil, errors.Fmt("do not know how to WalkDirectory(%q) for %q", target, src)
 }
 
 func (o *Oracle) GetCommitObject(target, grepPattern string) (commit *object.Commit, footers strpair.Map, err error) {
 	src, _ := o.nearestSource(target)
 	srcGit := src.GetGit()
 	if srcGit == nil {
-		err = errors.Reason("GetCommitObject only supported for git sources, not %q - %v", target, src).Err()
+		err = errors.Fmt("GetCommitObject only supported for git sources, not %q - %v", target, src)
 		return
 	}
 
@@ -272,12 +272,12 @@ func (o *Oracle) GetCommitObject(target, grepPattern string) (commit *object.Com
 func NewOracle(ctx context.Context, manifest *inputpb.Manifest, args *Args, authenticator *auth.Authenticator) (*Oracle, error) {
 	gitpath := filepath.Join(args.CacheDirectory, "oracle", "git")
 	if err := os.MkdirAll(gitpath, 0700); err != nil {
-		return nil, errors.Annotate(err, "creating cache directory").Err()
+		return nil, errors.Fmt("creating cache directory: %w", err)
 	}
 
 	gcsPath := filepath.Join(args.CacheDirectory, "oracle", "gcs")
 	if err := os.MkdirAll(gcsPath, 0700); err != nil {
-		return nil, errors.Annotate(err, "creating cache directory").Err()
+		return nil, errors.Fmt("creating cache directory: %w", err)
 	}
 
 	ret := &Oracle{

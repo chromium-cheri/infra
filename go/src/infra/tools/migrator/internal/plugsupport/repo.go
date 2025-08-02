@@ -189,7 +189,7 @@ func (r *repo) initialize(ctx context.Context, remoteURL, remoteRef string) (new
 	case err == nil:
 		return false, r.load(ctx, true)
 	default:
-		return false, errors.Annotate(err, "statting checkout").Err()
+		return false, errors.Fmt("statting checkout: %w", err)
 	}
 }
 
@@ -201,10 +201,9 @@ func (r *repo) load(ctx context.Context, writeMetadata bool) error {
 		configRoot := git.read("config", configRootKey(proj.Id))
 		generatedConfigRoot := git.read("config", generatedConfigRootKey(proj.Id))
 		if configRoot == "" || generatedConfigRoot == "" {
-			return errors.Reason(
-				"the checkout %q is lacking LUCI project %q; you may need to rerun the migration with -squeaky -clean flags",
-				r.checkoutID, proj.Id,
-			).Err()
+			return errors.Fmt("the checkout %q is lacking LUCI project %q; you may need to rerun the migration with -squeaky -clean flags",
+				r.checkoutID, proj.Id)
+
 		}
 	}
 
@@ -231,18 +230,18 @@ func (r *repo) create(ctx context.Context, remoteURL, remoteRef string) error {
 	} else if prefix := "refs/branch-heads/"; strings.HasPrefix(remoteRef, prefix) {
 		originRef = strings.Replace(remoteRef, prefix, "refs/remotes/branch-heads/", 1)
 	} else {
-		return errors.Reason("malformed remote ref, must be `refs/heads/` or `refs/branch-heads/`: %q", remoteRef).Err()
+		return errors.Fmt("malformed remote ref, must be `refs/heads/` or `refs/branch-heads/`: %q", remoteRef)
 	}
 
 	// Bail early if the migrator config is broken.
 	migratorCfg, err := r.projectDir.LoadConfigFile()
 	if err != nil {
-		return errors.Annotate(err, "bad migrator config in %q", r.projectDir).Err()
+		return errors.Fmt("bad migrator config in %q: %w", r.projectDir, err)
 	}
 
 	git := gitRunner{ctx: ctx, root: r.projectDir.CheckoutTemp(r.checkoutID)}
 	if err = os.Mkdir(git.root, 0777); err != nil {
-		return errors.Annotate(err, "creating repo checkout").Err()
+		return errors.Fmt("creating repo checkout: %w", err)
 	}
 
 	// "sso://" simplifies authenticating into internal repos.
@@ -251,7 +250,7 @@ func (r *repo) create(ctx context.Context, remoteURL, remoteRef string) error {
 	// Bail early with a clear error message if we have no read access.
 	git.run("ls-remote", remoteURL, remoteRef)
 	if git.err != nil {
-		return errors.Reason("no read access to %q ref %q", remoteURL, remoteRef).Err()
+		return errors.Fmt("no read access to %q ref %q", remoteURL, remoteRef)
 	}
 
 	// Fetch the state into the git guts, but do not check out it yet.
@@ -270,7 +269,7 @@ func (r *repo) create(ctx context.Context, remoteURL, remoteRef string) error {
 	toAdd := stringset.Set{}
 	for _, proj := range r.projects {
 		if err := r.prepRepoForProject(&git, originRef, proj, toAdd); err != nil {
-			return errors.Annotate(err, "when examining LUCI project %q", proj.Id).Err()
+			return errors.Fmt("when examining LUCI project %q: %w", proj.Id, err)
 		}
 	}
 
@@ -345,7 +344,7 @@ func (r *repo) prepRepoForProject(git *gitRunner, originRef string, proj *config
 	blob := git.read("cat-file", "-p", fmt.Sprintf("%s:%s/project.cfg", originRef, generatedRoot))
 	if blob != "" {
 		if err := lucipb.UnmarshalTextML(blob, &projectCfg); err != nil {
-			return errors.Annotate(err, "failed to unmarshal project.cfg").Err()
+			return errors.Fmt("failed to unmarshal project.cfg: %w", err)
 		}
 	}
 
