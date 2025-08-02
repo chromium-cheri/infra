@@ -95,7 +95,7 @@ func (f *firmwareRun) Run(_ subcommands.Application, _ []string, _ subcommands.E
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		f.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
+		f.LogErr("%s", errors.Fmt("writing input properties to tempfile: %w", err).Error())
 		return UnspecifiedError
 	}
 	if f.propsFile == nil {
@@ -137,7 +137,7 @@ func (f *firmwareRun) doesFWBranchHaveBuilder(ctx context.Context, branch string
 	}
 	allFWBuilders, err := f.bbClient.BBBuilders(ctx, bucket)
 	if err != nil {
-		return false, errors.Annotate(err, "querying bb for firmware builders").Err()
+		return false, errors.Fmt("querying bb for firmware builders: %w", err)
 	}
 	return sliceContainsStr(allFWBuilders, getFWBuilderFullName(branch, staging)), nil
 }
