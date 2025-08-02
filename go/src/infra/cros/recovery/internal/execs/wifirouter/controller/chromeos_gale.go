@@ -76,6 +76,7 @@ func (c *ChromeOSGaleRouterController) Features() ([]labapi.WifiRouterFeature, e
 		labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_G,
 		labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_N,
 		labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_IEEE_802_11_AC,
+		labapi.WifiRouterFeature_WIFI_ROUTER_FEATURE_NOT_U6PLUS_ROUTER,
 	}, nil
 }
 
