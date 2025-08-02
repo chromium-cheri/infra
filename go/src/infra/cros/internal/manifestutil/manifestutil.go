@@ -71,7 +71,7 @@ func GetRepoToRemoteBranchToSourceRootFromGitiles(ctx context.Context, gerritCli
 func GetRepoToRemoteBranchToSourceRootFromFile(file string) (map[string]map[string]string, error) {
 	manifests, err := LoadManifestTreeFromFile(file)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to load local manifest %s", file).Err()
+		return nil, errors.Fmt("failed to load local manifest %s: %w", file, err)
 	}
 	repoToSourceRoot := getRepoToRemoteBranchToSourceRootFromLoadedManifests(manifests)
 	log.Printf("Found %d repo to source root mappings from manifest files", len(repoToSourceRoot))

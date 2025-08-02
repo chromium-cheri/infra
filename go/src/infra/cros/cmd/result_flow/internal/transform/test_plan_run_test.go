@@ -299,7 +299,7 @@ func ctpRequestsToStructPB(from map[string]*test_platform.Request) (*structpb.Va
 	for k, r := range from {
 		v, err := marshalPB(r)
 		if err != nil {
-			return nil, errors.Annotate(err, "requests to struct pb (%s)", k).Err()
+			return nil, errors.Fmt("requests to struct pb (%s): %w", k, err)
 		}
 		fs[k] = v
 	}

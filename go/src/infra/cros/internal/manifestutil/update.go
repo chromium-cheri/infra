@@ -169,7 +169,7 @@ func updateManifestElements(reference *repo.Manifest, rawManifest []byte, delete
 	parsedManifest := repo.Manifest{}
 	err := xml.Unmarshal(rawManifest, &parsedManifest)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal manifest").Err()
+		return nil, errors.Fmt("failed to unmarshal manifest: %w", err)
 	}
 	parsedManifest.ResolveImplicitLinks()
 
@@ -241,7 +241,7 @@ func UpdateManifestElementsInFile(path string, reference *repo.Manifest) (bool, 
 	if newData, err := UpdateManifestElements(reference, data); err != nil {
 		return false, err
 	} else if err := os.WriteFile(path, newData, 0644); err != nil {
-		return false, errors.Annotate(err, "failed to write manifest").Err()
+		return false, errors.Fmt("failed to write manifest: %w", err)
 	} else {
 		return !bytes.Equal(data, newData), nil
 	}

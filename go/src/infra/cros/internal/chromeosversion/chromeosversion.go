@@ -249,7 +249,7 @@ func (v *VersionInfo) UpdateVersionFile() error {
 	}
 	// Update version file.
 	if err = os.WriteFile(v.VersionFile, []byte(fileData), 0644); err != nil {
-		return errors.Annotate(err, "could not write version file %s", v.VersionFile).Err()
+		return errors.Fmt("could not write version file %s: %w", v.VersionFile, err)
 	}
 
 	return nil

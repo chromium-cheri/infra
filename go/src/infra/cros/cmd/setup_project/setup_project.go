@@ -136,7 +136,7 @@ func (b *setupProject) validate() error {
 func (b *setupProject) resolveGitCookiesPath() (string, error) {
 	gitCookiesPath, err := osutils.ResolveHomeRelPath(b.gitCookiesPath)
 	if err != nil {
-		return "", errors.Annotate(err, "error resolving gitcookies path").Err()
+		return "", errors.Fmt("error resolving gitcookies path: %w", err)
 	}
 	if !osutils.PathExists(gitCookiesPath) {
 		return "", fmt.Errorf("%s does not exist", gitCookiesPath)
@@ -260,7 +260,7 @@ func (b *setupProject) setupProject(ctx context.Context, gsClient gs.Client, git
 		var err error
 		projects, err = projectsInProgram(ctx, gitilesClient, b.program)
 		if err != nil {
-			return errors.Annotate(err, "error getting all projects for program %s", b.program).Err()
+			return errors.Fmt("error getting all projects for program %s: %w", b.program, err)
 		}
 	} else if b.project != "" {
 		projects = []string{b.project}

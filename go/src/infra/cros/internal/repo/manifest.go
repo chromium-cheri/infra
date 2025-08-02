@@ -397,7 +397,7 @@ func (m *Manifest) GetUniqueProject(name string) (Project, error) {
 func ParseManifest(contents []byte) (*Manifest, error) {
 	manifest := &Manifest{}
 	if err := xml.Unmarshal(contents, manifest); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal data").Err()
+		return nil, errors.Fmt("failed to unmarshal data: %w", err)
 	}
 	return manifest, nil
 }
@@ -406,7 +406,7 @@ func ParseManifest(contents []byte) (*Manifest, error) {
 func (m *Manifest) ToBytes() ([]byte, error) {
 	data, err := xml.MarshalIndent(m, "", "  ")
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to write manifest").Err()
+		return nil, errors.Fmt("failed to write manifest: %w", err)
 	}
 	return data, nil
 }
@@ -428,7 +428,7 @@ func (m *Manifest) Write(path string) error {
 	}
 	err = os.WriteFile(path, data, 0644)
 	if err != nil {
-		return errors.Annotate(err, "failed to write manifest").Err()
+		return errors.Fmt("failed to write manifest: %w", err)
 	}
 	return nil
 }

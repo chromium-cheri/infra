@@ -48,14 +48,14 @@ func (c *Client) getBuildsInner(ctx context.Context, command string, terms []str
 		if strings.Contains(stderr, "not found") {
 			return nil, fmt.Errorf("builder not found")
 		}
-		return nil, errors.Annotate(err, "could not fetch builder.\nstderr:\n%s", stderr).Err()
+		return nil, errors.Fmt("could not fetch builder.\nstderr:\n%s: %w", stderr, err)
 	}
 	buildJSONs := strings.Split(strings.TrimSpace(stdout), "\n")
 	builds := make([]*bbpb.Build, len(buildJSONs))
 	for i, buildJSON := range buildJSONs {
 		var build bbpb.Build
 		if err := protojson.Unmarshal([]byte(buildJSON), &build); err != nil {
-			return nil, errors.Annotate(err, "unmarshaling `bb get` output").Err()
+			return nil, errors.Fmt("unmarshaling `bb get` output: %w", err)
 		}
 		builds[i] = &build
 	}
@@ -73,7 +73,7 @@ func (c *Client) GetBuilderInputProps(ctx context.Context, fullBuilderName strin
 		if strings.Contains(stderr, "not found") {
 			return &structpb.Struct{}, fmt.Errorf("builder not found")
 		}
-		return nil, errors.Annotate(err, "could not fetch builder.\nstderr:\n%s", stderr).Err()
+		return nil, errors.Fmt("could not fetch builder.\nstderr:\n%s: %w", stderr, err)
 	}
 
 	var definition job.Definition_Buildbucket
@@ -88,7 +88,7 @@ func (c *Client) GetBuilderInputProps(ctx context.Context, fullBuilderName strin
 		if _, ok := err.(*json.UnmarshalTypeError); ok && inputProps != nil {
 			return inputProps, nil
 		}
-		return &structpb.Struct{}, errors.Annotate(err, "unmarshaling `led get-builder` output").Err()
+		return &structpb.Struct{}, errors.Fmt("unmarshaling `led get-builder` output: %w", err)
 	}
 	return definitionToInputProperties(definition), nil
 }
@@ -138,7 +138,7 @@ func SetProperty(s *structpb.Struct, key string, value any) error {
 				if len(toProcess) == 0 {
 					structValue, err := structpb.NewValue(value)
 					if err != nil {
-						return errors.Annotate(err, "Could not convert value: ").Err()
+						return errors.Fmt("Could not convert value: : %w", err)
 					}
 					fields[k] = structValue
 					return nil
@@ -165,7 +165,7 @@ func SetProperty(s *structpb.Struct, key string, value any) error {
 		}
 		structValue, err := structpb.NewValue(value)
 		if err != nil {
-			return errors.Annotate(err, "Could not convert value: ").Err()
+			return errors.Fmt("Could not convert value: : %w", err)
 		}
 		fields[toProcess[0]] = structValue
 		return nil

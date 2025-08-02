@@ -45,11 +45,11 @@ func unmarshalStructPB(from *structpb.Value, to proto.Message) (proto.Message, e
 	m := jsonpb.Marshaler{}
 	json, err := m.MarshalToString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "unmarshal Struct PB").Err()
+		return nil, errors.Fmt("unmarshal Struct PB: %w", err)
 	}
 	unmarshaler := jsonpb.Unmarshaler{AllowUnknownFields: true}
 	if err := unmarshaler.Unmarshal(bytes.NewReader([]byte(json)), to); err != nil {
-		return nil, errors.Annotate(err, "unmarshal Struct PB").Err()
+		return nil, errors.Fmt("unmarshal Struct PB: %w", err)
 	}
 	return to, nil
 }
@@ -58,11 +58,11 @@ func structPBStructToMap(from *structpb.Value) (map[string]*structpb.Value, erro
 	switch m := from.Kind.(type) {
 	case *structpb.Value_StructValue:
 		if m.StructValue == nil {
-			return nil, errors.Reason("struct has no fields").Err()
+			return nil, errors.New("struct has no fields")
 		}
 		return m.StructValue.Fields, nil
 	default:
-		return nil, errors.Reason("not a Struct type").Err()
+		return nil, errors.New("not a Struct type")
 	}
 }
 
@@ -73,18 +73,18 @@ func unmarshalCompressedString(from string, to proto.Message) (proto.Message, er
 	}
 	bs, err := base64.StdEncoding.DecodeString(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "unmarshal compressed string to PB").Err()
+		return nil, errors.Fmt("unmarshal compressed string to PB: %w", err)
 	}
 	reader, err := zlib.NewReader(bytes.NewReader(bs))
 	if err != nil {
-		return nil, errors.Annotate(err, "unmarshal compressed string to PB").Err()
+		return nil, errors.Fmt("unmarshal compressed string to PB: %w", err)
 	}
 	bs, err = io.ReadAll(reader)
 	if err != nil {
-		return nil, errors.Annotate(err, "unmarshal compressed string to PB").Err()
+		return nil, errors.Fmt("unmarshal compressed string to PB: %w", err)
 	}
 	if err := proto.Unmarshal(bs, to); err != nil {
-		return nil, errors.Annotate(err, "unmarshal compressed string to PB").Err()
+		return nil, errors.Fmt("unmarshal compressed string to PB: %w", err)
 	}
 	return to, nil
 }

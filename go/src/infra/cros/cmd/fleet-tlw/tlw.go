@@ -54,12 +54,12 @@ type tlwServer struct {
 func newTLWServer(ufsService string, dutSSHSigner ssh.Signer, proxySSHSigner ssh.Signer, serviceAcctJSON string) (*tlwServer, error) {
 	ufsClient, err := ufsapi.NewClient(context.Background(), ufsapi.ServiceName(ufsService), ufsapi.ServiceAccountJSONPath(serviceAcctJSON), ufsapi.UserAgent("fleet-tlw/6.0.0"))
 	if err != nil {
-		return nil, errors.Reason("newTLWServer: %s", err).Err()
+		return nil, errors.Fmt("newTLWServer: %s", err)
 	}
 
 	ce, err := cache.NewEnv(preferredCachingServices, ufsClient)
 	if err != nil {
-		return nil, errors.Reason("newTLWServer: %s", err).Err()
+		return nil, errors.Fmt("newTLWServer: %s", err)
 	}
 	dutSSHSigners := []ssh.Signer{defaultSSHSigner}
 	if dutSSHSigner != nil {
@@ -67,11 +67,11 @@ func newTLWServer(ufsService string, dutSSHSigner ssh.Signer, proxySSHSigner ssh
 	}
 	dutPoolConfig, err := sshpool.FromClientConfig(getSSHClientConfig(dutSSHSigners))
 	if err != nil {
-		return nil, errors.Reason("newTLWServer: %s", err).Err()
+		return nil, errors.Fmt("newTLWServer: %s", err)
 	}
 	proxyPoolConfig, err := sshpool.FromClientConfig(getSSHClientConfigForProxy(proxySSHSigner))
 	if err != nil {
-		return nil, errors.Reason("newTLWServer: %s", err).Err()
+		return nil, errors.Fmt("newTLWServer: %s", err)
 	}
 	s := &tlwServer{
 		lroMgr:    lro.New(),

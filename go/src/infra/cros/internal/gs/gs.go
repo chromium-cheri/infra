@@ -47,7 +47,7 @@ func NewProdClient(ctx context.Context, authedClient *http.Client) (*ProdClient,
 	if authedClient != nil {
 		gsClient, err := gs.NewProdClient(ctx, authedClient.Transport)
 		if err != nil {
-			return nil, errors.Annotate(err, "new Google Storage client").Err()
+			return nil, errors.Fmt("new Google Storage client: %w", err)
 		}
 		plainClient, err := storage.NewClient(ctx, option.WithHTTPClient(&http.Client{
 			Transport: authedClient.Transport,
@@ -74,15 +74,15 @@ func (g *ProdClient) WriteFileToGS(gsPath gs.Path, data []byte) error {
 	}
 	_, err = gsWriter.Write(data)
 	if err != nil {
-		return errors.Annotate(err, "error writing manifest to gs path %v", gsPath).Err()
+		return errors.Fmt("error writing manifest to gs path %v: %w", gsPath, err)
 	}
 
 	if err := gsWriter.Close(); err != nil {
 		var ge *googleapi.Error
 		if gerrs.As(err, &ge) && ge.Code == 404 {
-			return errors.Annotate(err, "GS returned 404, are you sure that bucket %s exists?", gsPath.Bucket()).Err()
+			return errors.Fmt("GS returned 404, are you sure that bucket %s exists?: %w", gsPath.Bucket(), err)
 		} else {
-			return errors.Annotate(err, "error writing manifest to gs path %v", gsPath).Err()
+			return errors.Fmt("error writing manifest to gs path %v: %w", gsPath, err)
 		}
 	}
 
@@ -96,14 +96,14 @@ func (g *ProdClient) Download(gsPath gs.Path, localPath string) error {
 	}
 	r, err := g.client.NewReader(gsPath, 0, -1)
 	if err != nil {
-		return errors.Annotate(err, "download").Err()
+		return errors.Fmt("download: %w", err)
 	}
 	w, err := os.Create(localPath)
 	if err != nil {
-		return errors.Annotate(err, "download").Err()
+		return errors.Fmt("download: %w", err)
 	}
 	if _, err := io.Copy(w, r); err != nil {
-		return errors.Annotate(err, "download %s to %s", gsPath, localPath).Err()
+		return errors.Fmt("download %s to %s: %w", gsPath, localPath, err)
 	}
 	return nil
 }
@@ -129,10 +129,10 @@ func (g *ProdClient) DownloadWithGsutil(ctx context.Context, gsPath gs.Path, loc
 	}
 	f, err := os.Create(localPath)
 	if err != nil {
-		return errors.Annotate(err, "download").Err()
+		return errors.Fmt("download: %w", err)
 	}
 	if _, err := f.Write(stdoutBuf.Bytes()); err != nil {
-		return errors.Annotate(err, "download %s to %s", gsPath, localPath).Err()
+		return errors.Fmt("download %s to %s: %w", gsPath, localPath, err)
 	}
 	return nil
 }
@@ -144,7 +144,7 @@ func (g *ProdClient) Read(gsPath gs.Path) ([]byte, error) {
 	}
 	r, err := g.client.NewReader(gsPath, 0, -1)
 	if err != nil {
-		return nil, errors.Annotate(err, "download").Err()
+		return nil, errors.Fmt("download: %w", err)
 	}
 
 	buf := new(bytes.Buffer)

@@ -30,11 +30,11 @@ func loadManifestTree(file string, getFile func(file string) ([]byte, error), re
 
 	data, err := getFile(file)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to open and read %s", file).Err()
+		return nil, errors.Fmt("failed to open and read %s: %w", file, err)
 	}
 	manifest := &repo.Manifest{}
 	if err = xml.Unmarshal(data, manifest); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal %s", file).Err()
+		return nil, errors.Fmt("failed to unmarshal %s: %w", file, err)
 	}
 	manifest.XMLName = xml.Name{}
 	results[filepath.Base(file)] = manifest
@@ -75,7 +75,7 @@ func loadManifestFromFile(file string, mergeManifests bool) (*repo.Manifest, err
 		path := filepath.Join(filepath.Dir(file), f)
 		data, err := os.ReadFile(path)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to open and read %s", path).Err()
+			return nil, errors.Fmt("failed to open and read %s: %w", path, err)
 		}
 		return data, nil
 	}
@@ -100,7 +100,7 @@ func LoadManifestTreeFromFile(file string) (map[string]*repo.Manifest, error) {
 		path := filepath.Join(filepath.Dir(file), f)
 		data, err := os.ReadFile(path)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to open and read %s", path).Err()
+			return nil, errors.Fmt("failed to open and read %s: %w", path, err)
 		}
 		return data, nil
 	}
@@ -124,7 +124,7 @@ func LoadManifestFromFileWithIncludes(file string) (*repo.Manifest, error) {
 func LoadManifestFromFileRaw(file string) ([]byte, error) {
 	data, err := os.ReadFile(file)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to open and read %s", file).Err()
+		return nil, errors.Fmt("failed to open and read %s: %w", file, err)
 	}
 	return data, nil
 }
@@ -134,14 +134,14 @@ func loadFromGitilesInnerFunc(ctx context.Context, gerritClient gerrit.Client, h
 		path := filepath.Join(filepath.Dir(file), filepath.Base(f))
 		data, err := gerritClient.DownloadFileFromGitiles(ctx, host, project, branch, f, shared.ShortOpts)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to open and read %s", path).Err()
+			return nil, errors.Fmt("failed to open and read %s: %w", path, err)
 		}
 		// If the manifest file just contains another file name, it's a symlink
 		// and we need to follow it.
 		for xmlFileRegex.MatchString(data) {
 			data, err = gerritClient.DownloadFileFromGitiles(ctx, host, project, branch, data, shared.ShortOpts)
 			if err != nil {
-				return nil, errors.Annotate(err, "failed to open and read %s", path).Err()
+				return nil, errors.Fmt("failed to open and read %s: %w", path, err)
 			}
 		}
 		return []byte(data), nil

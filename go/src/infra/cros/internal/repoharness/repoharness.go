@@ -103,7 +103,7 @@ func (r *RepoHarness) runCommand(cmd []string, cwd string) error {
 	var stdoutBuf, stderrBuf bytes.Buffer
 	err := CommandRunnerImpl.RunCommand(ctx, &stdoutBuf, &stderrBuf, cwd, cmd[0], cmd[1:]...)
 	if err != nil {
-		return errors.Annotate(err, "error running command (stderr: %s)", stderrBuf.String()).Err()
+		return errors.Fmt("error running command (stderr: %s): %w", stderrBuf.String(), err)
 	}
 	return nil
 }
@@ -127,11 +127,11 @@ func (r *RepoHarness) Initialize(config *Config) error {
 	// Set up root directory for harness instance.
 	r.harnessRoot, err = os.MkdirTemp("", "repo_harness")
 	if err != nil {
-		return errors.Annotate(err, "failed to create harness root dir").Err()
+		return errors.Fmt("failed to create harness root dir: %w", err)
 	}
 	// Create snapshots/ dir.
 	if err = os.Mkdir(filepath.Join(r.harnessRoot, "snapshots"), dirPerms); err != nil {
-		return errors.Annotate(err, "failed to create harness snapshots dir").Err()
+		return errors.Fmt("failed to create harness snapshots dir: %w", err)
 	}
 
 	// Resolve implicit links in the manifest. We do this so that each project has
@@ -145,7 +145,7 @@ func (r *RepoHarness) Initialize(config *Config) error {
 		// Create directory.
 		err = os.Mkdir(filepath.Join(r.harnessRoot, remoteName), dirPerms)
 		if err != nil {
-			return errors.Annotate(err, "failed to create tmp dir for remote %s", remoteName).Err()
+			return errors.Fmt("failed to create tmp dir for remote %s: %w", remoteName, err)
 		}
 	}
 	// Update Fetch attribute in manifest remotes.
@@ -164,16 +164,16 @@ func (r *RepoHarness) Initialize(config *Config) error {
 		if _, err = os.Stat(projectPath); err != nil {
 			// Create project directory.
 			if err = os.MkdirAll(projectPath, dirPerms); err != nil {
-				return errors.Annotate(err, "failed to create dir for %s", projectLabel).Err()
+				return errors.Fmt("failed to create dir for %s: %w", projectLabel, err)
 			}
 			// Initialize bare repo in project directory.
 			if err = git.Init(projectPath, true); err != nil {
-				return errors.Annotate(err, "failed to init git repo for %s", projectLabel).Err()
+				return errors.Fmt("failed to init git repo for %s: %w", projectLabel, err)
 			}
 
 			// Make an initial commit so that the "main" branch is not unborn.
 			if err = r.CreateRemoteRef(GetRemoteProject(project), "main", ""); err != nil {
-				return errors.Annotate(err, "failed to init git repo for %s", projectLabel).Err()
+				return errors.Fmt("failed to init git repo for %s: %w", projectLabel, err)
 			}
 		}
 		// If revision is set, create that branch too.
@@ -188,7 +188,7 @@ func (r *RepoHarness) Initialize(config *Config) error {
 			// -- if a multicheckout branch is created from refs/heads/main instead of its set
 			// revision, the assert would still pass if the revision itself descends from refs/heads/main.
 			if err = r.CreateRemoteRef(GetRemoteProject(project), revision, ""); err != nil {
-				return errors.Annotate(err, "failed to init git repo for %s", projectLabel).Err()
+				return errors.Fmt("failed to init git repo for %s: %w", projectLabel, err)
 			}
 		}
 	}
@@ -243,20 +243,20 @@ func (r *RepoHarness) createRemoteRefHelper(project RemoteProject, ref string, c
 		}
 		for _, err := range errs {
 			if err != nil {
-				return errors.Annotate(err, "failed to make temp local repo").Err()
+				return errors.Fmt("failed to make temp local repo: %w", err)
 			}
 		}
 		commitMsg := fmt.Sprintf("empty commit for ref %s %s", remoteRef.Remote, remoteRef.Ref)
 		commit, err = git.CommitEmpty(repoPath, commitMsg)
 		if err != nil {
-			return errors.Annotate(err, "failed to make empty commit").Err()
+			return errors.Fmt("failed to make empty commit: %w", err)
 		}
 
 		if err = git.AddRemote(repoPath, project.RemoteName, remoteProjectPath); err != nil {
 			if strings.Contains(err.Error(), "already exists") {
 				err = nil
 			} else {
-				return errors.Annotate(err, "failed to add remote %s to tmp repo", project.RemoteName).Err()
+				return errors.Fmt("failed to add remote %s to tmp repo: %w", project.RemoteName, err)
 			}
 		}
 		remoteRef.Remote = project.RemoteName
@@ -268,7 +268,7 @@ func (r *RepoHarness) createRemoteRefHelper(project RemoteProject, ref string, c
 	if !force {
 		remoteExists, err := git.RemoteHasBranch(repoPath, remoteRef.Remote, remoteRef.Ref)
 		if err != nil {
-			return errors.Annotate(err, "failed to ls-remote remote %s", remoteRef.Remote).Err()
+			return errors.Fmt("failed to ls-remote remote %s: %w", remoteRef.Remote, err)
 		}
 		if remoteExists {
 			return fmt.Errorf("remote ref %s already exists", ref)
@@ -276,7 +276,7 @@ func (r *RepoHarness) createRemoteRefHelper(project RemoteProject, ref string, c
 	}
 
 	if err := git.PushRef(repoPath, commit, remoteRef, git.ForceIf(force)); err != nil {
-		return errors.Annotate(err, "failed to add remote ref %s %s:%s", projectLabel, commit, remoteRef.Ref).Err()
+		return errors.Fmt("failed to add remote ref %s %s:%s: %w", projectLabel, commit, remoteRef.Ref, err)
 	}
 	return nil
 }
@@ -336,7 +336,7 @@ func (r *RepoHarness) AddFiles(project RemoteProject, branch string, files []Fil
 
 	for _, err = range errs {
 		if err != nil {
-			return "", errors.Annotate(err, "failed to add files to %s", projectLabel).Err()
+			return "", errors.Fmt("failed to add files to %s: %w", projectLabel, err)
 		}
 	}
 
@@ -443,7 +443,7 @@ func (r *RepoHarness) ReadFile(project RemoteProject, branch, filePath string) (
 
 	for _, err = range errs {
 		if err != nil {
-			return []byte{}, errors.Annotate(err, "failed to read file %s from %s/%s", filePath, project.RemoteName, branch).Err()
+			return []byte{}, errors.Fmt("failed to read file %s from %s/%s: %w", filePath, project.RemoteName, branch, err)
 		}
 	}
 
@@ -460,22 +460,22 @@ func (r *RepoHarness) Checkout(manifestProject RemoteProject, branch, manifestFi
 
 	checkoutPath := filepath.Join(r.harnessRoot, "my_checkout")
 	if err := os.Mkdir(checkoutPath, dirPerms); err != nil {
-		return "", errors.Annotate(err, "failed to create dir %s", checkoutPath).Err()
+		return "", errors.Fmt("failed to create dir %s: %w", checkoutPath, err)
 	}
 
 	// Create local checkout of manifest repo so that we can sync to a manifest using `repo init`.
 	manifestRepoCheckout := filepath.Join(r.harnessRoot, "manifest-repo")
 	if err := os.Mkdir(manifestRepoCheckout, dirPerms); err != nil {
-		return "", errors.Annotate(err, "failed to create dir %s", manifestRepoCheckout).Err()
+		return "", errors.Fmt("failed to create dir %s: %w", manifestRepoCheckout, err)
 	}
 	if err := git.Clone(r.GetRemotePath(manifestProject), manifestRepoCheckout, git.SingleBranch(), git.Branch(branch)); err != nil {
-		return "", errors.Annotate(err, "failed to clone remote manifest project").Err()
+		return "", errors.Fmt("failed to clone remote manifest project: %w", err)
 	}
 
 	repoPath, cleanup, err := repo.EnsureRepoTool()
 	defer cleanup()
 	if err != nil {
-		return "", errors.Annotate(err, "failed to install repo tool").Err()
+		return "", errors.Fmt("failed to install repo tool: %w", err)
 	}
 
 	initArgs := repo.InitArgs{
@@ -485,10 +485,10 @@ func (r *RepoHarness) Checkout(manifestProject RemoteProject, branch, manifestFi
 	}
 	ctx := context.Background()
 	if err := repo.Init(ctx, checkoutPath, repoPath, initArgs); err != nil {
-		return "", errors.Annotate(err, "failed to repo init").Err()
+		return "", errors.Fmt("failed to repo init: %w", err)
 	}
 	if err := repo.Sync(ctx, checkoutPath, repoPath); err != nil {
-		return "", errors.Annotate(err, "failed to repo sync").Err()
+		return "", errors.Fmt("failed to repo sync: %w", err)
 	}
 
 	r.localCheckout = checkoutPath
@@ -506,7 +506,7 @@ func (r *RepoHarness) ReadCheckoutFile(project *repo.Project, branch, filePath s
 
 	contents, err := os.ReadFile(filepath.Join(projectPath, filePath))
 	if err != nil {
-		return []byte{}, errors.Annotate(err, "failed to read file %s from %s:%s", filePath, projectPath, branch).Err()
+		return []byte{}, errors.Fmt("failed to read file %s from %s:%s: %w", filePath, projectPath, branch, err)
 	}
 	return contents, nil
 }
@@ -534,7 +534,7 @@ func (r *RepoHarness) SnapshotRemotes() error {
 		var err error
 		r.recentRemoteSnapshots[remote.Name], err = r.Snapshot(remotePath)
 		if err != nil {
-			return errors.Annotate(err, "error taking snapshot of remote %s", remote.Name).Err()
+			return errors.Fmt("error taking snapshot of remote %s: %w", remote.Name, err)
 		}
 	}
 

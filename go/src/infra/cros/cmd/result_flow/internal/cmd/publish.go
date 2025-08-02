@@ -107,8 +107,7 @@ func (c *publishRun) pipelineRun(ctx context.Context, ch chan state) {
 
 	if err := message.PublishBuild(ctx, c.genAttributeMap(), c.config, c.clientOpts); err != nil {
 		ch <- state{
-			result_flow.State_FAILED,
-			errors.Annotate(err, "failed to publish build ID %d", c.buildID).Err(),
+			result_flow.State_FAILED, errors.Fmt("failed to publish build ID %d: %w", c.buildID, err),
 		}
 		return
 	}

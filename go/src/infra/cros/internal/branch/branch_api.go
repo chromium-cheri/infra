@@ -68,7 +68,7 @@ func (c *Client) createRemoteBranch(authedClient *http.Client, b GerritProjectBr
 			c.LogOut("branch %s already exists for %s/%s, nothing to do here", b.Branch, b.GerritURL, b.Project)
 			return nil
 		}
-		return errors.Annotate(err, "failed to create branch. Got response %v and branch info %v", string(body), bi).Err()
+		return errors.Fmt("failed to create branch. Got response %v and branch info %v: %w", string(body), bi, err)
 	}
 	return nil
 }
@@ -156,7 +156,7 @@ func CheckSelfGroupMembership(authedClient *http.Client, gerritURL, expectedGrou
 	groups, resp, err := agClient.Accounts.ListGroups("self")
 	defer resp.Body.Close()
 	if err != nil {
-		return false, errors.Annotate(err, "failed to get list of Gerrit groups for self").Err()
+		return false, errors.Fmt("failed to get list of Gerrit groups for self: %w", err)
 	}
 	for _, g := range *groups {
 		if g.Name == expectedGroup {

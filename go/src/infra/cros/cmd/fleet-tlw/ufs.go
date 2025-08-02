@@ -25,7 +25,7 @@ func getUFSDeviceLicenses(ctx context.Context, ufsClient ufsapi.FleetClient, hos
 	})
 	if err != nil {
 		logging.Infof(ctx, "GetUFSDeviceLicense: error when querying MachineLSE for %s", hostname)
-		return nil, errors.Reason("no MachineLSE found for hostname %s", hostname).Tag(grpcutil.NotFoundTag).Err()
+		return nil, grpcutil.NotFoundTag.Apply(errors.Fmt("no MachineLSE found for hostname %s", hostname))
 	}
 	licenses := lse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetLicenses()
 	return convertLicenses(licenses), nil

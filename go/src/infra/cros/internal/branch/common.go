@@ -79,7 +79,7 @@ func (c *Client) ProjectFetchURL(projectPath string) (string, error) {
 	}
 	projectURL, err := url.Parse(remote.Fetch)
 	if err != nil {
-		return "", errors.Annotate(err, "failed to parse fetch location for remote %s", remote.Name).Err()
+		return "", errors.Fmt("failed to parse fetch location for remote %s: %w", remote.Name, err)
 	}
 	projectURL.Path = path.Join(projectURL.Path, project.Name)
 
@@ -89,14 +89,14 @@ func (c *Client) ProjectFetchURL(projectPath string) (string, error) {
 func getProjectCheckoutFromURL(projectURL string, opts *CheckoutOptions) (string, error) {
 	checkoutDir, err := os.MkdirTemp("", "cros-branch-")
 	if err != nil {
-		return "", errors.Annotate(err, "tmp dir could not be created").Err()
+		return "", errors.Fmt("tmp dir could not be created: %w", err)
 	}
 
 	if err := git.Init(checkoutDir, false); err != nil {
 		return "", err
 	}
 	if err := git.AddRemote(checkoutDir, "origin", projectURL); err != nil {
-		return "", errors.Annotate(err, "could not add %s as remote", projectURL).Err()
+		return "", errors.Fmt("could not add %s as remote: %w", projectURL, err)
 	}
 
 	cmd := []string{"fetch", "origin"}
@@ -136,7 +136,7 @@ func (c *Client) GetProjectCheckout(projectPath string, opts *CheckoutOptions) (
 	projectURL, err := c.ProjectFetchURL(projectPath)
 
 	if err != nil {
-		return "", errors.Annotate(err, "failed to get project fetch url").Err()
+		return "", errors.Fmt("failed to get project fetch url: %w", err)
 	}
 	return getProjectCheckoutFromURL(projectURL, opts)
 }
@@ -150,13 +150,13 @@ func (c *Client) InitWorkingManifest(manifestURL, br string) error {
 	var err error
 	c.ManifestCheckout, err = getProjectCheckoutFromURL(manifestURL, opts)
 	if err != nil {
-		return errors.Annotate(err, "could not checkout %s", manifestURL).Err()
+		return errors.Fmt("could not checkout %s: %w", manifestURL, err)
 	}
 
 	if br != "" {
 		err := git.Checkout(c.ManifestCheckout, br)
 		if err != nil {
-			return errors.Annotate(err, "failed to checkout br %s of %s", br, manifestURL).Err()
+			return errors.Fmt("failed to checkout br %s of %s: %w", br, manifestURL, err)
 		}
 	}
 
@@ -165,7 +165,7 @@ func (c *Client) InitWorkingManifest(manifestURL, br string) error {
 	// Read in manifest from file (and resolve includes).
 	manifest, err := manifestutil.LoadManifestFromFileWithIncludes(manifestPath)
 	if err != nil {
-		return errors.Annotate(err, "failed to load manifests").Err()
+		return errors.Fmt("failed to load manifests: %w", err)
 	}
 	manifest.ResolveImplicitLinks()
 	c.WorkingManifest = *manifest

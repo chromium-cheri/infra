@@ -64,7 +64,7 @@ func LoadTestRunnerBuild(ctx context.Context, parentUID string, b *bbpb.Build, b
 	op := prop.GetFields()
 	if rValue, ok := op["request"]; ok {
 		if c.req, err = structPBToTestRunnerRequest(rValue); err != nil {
-			return nil, errors.Annotate(err, "failed to extract test runner request").Err()
+			return nil, errors.Fmt("failed to extract test runner request: %w", err)
 		}
 	}
 	v, ok := getOutputPropertiesValue(b, "compressed_result")
@@ -84,7 +84,7 @@ func LoadTestRunnerBuild(ctx context.Context, parentUID string, b *bbpb.Build, b
 func structPBToTestRunnerRequest(from *structpb.Value) (*runner.Request, error) {
 	res, err := unmarshalStructPB(from, &runner.Request{})
 	if err != nil {
-		return nil, errors.Annotate(err, "struct PB to TestRunner request").Err()
+		return nil, errors.Fmt("struct PB to TestRunner request: %w", err)
 	}
 	request, ok := res.(*runner.Request)
 	if !ok {
@@ -97,7 +97,7 @@ func extractTestRunnerResult(rs *structpb.Value) (*runner.Result, error) {
 	if b64 := rs.GetStringValue(); b64 != "" {
 		pb, err := unmarshalCompressedString(b64, &runner.Result{})
 		if err != nil {
-			return nil, errors.Annotate(err, "extract TestRunner Build Data").Err()
+			return nil, errors.Fmt("extract TestRunner Build Data: %w", err)
 		}
 		result, ok := pb.(*runner.Result)
 		if !ok {
