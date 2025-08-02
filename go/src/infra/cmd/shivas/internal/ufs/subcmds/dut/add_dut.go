@@ -292,7 +292,7 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 	}
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 
@@ -330,7 +330,7 @@ func (c *addDUT) innerRun(a subcommands.Application, args []string, env subcomma
 		realBuilderName := buildbucket.BuilderNamePerHive(utils.DeploymentBuilderName, deployBuilderHive)
 		adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
-			return errors.Annotate(err, "creating Scheduling client").Err()
+			return errors.Fmt("creating Scheduling client: %w", err)
 		}
 		di, err := device.GetDeviceInfo(ctx, ic, unitName)
 		if err != nil {

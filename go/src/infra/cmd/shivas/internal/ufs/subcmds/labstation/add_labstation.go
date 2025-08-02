@@ -182,7 +182,7 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 	}
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 
@@ -200,7 +200,7 @@ func (c *addLabstation) innerRun(a subcommands.Application, args []string, env s
 		realBuilderName := buildbucket.BuilderNamePerHive(utils.DeploymentBuilderName, deployBuilderHive)
 		adminParams, err := utils.PrepareAdminParams(ctx, labstationName, realBuilderName, e.AdminService, ic, authOpts)
 		if err != nil {
-			return errors.Annotate(err, "creating Scheduke client").Err()
+			return errors.Fmt("creating Scheduke client: %w", err)
 		}
 		di, err := device.GetDeviceInfo(ctx, ic, labstationName)
 		if err != nil {
@@ -386,11 +386,11 @@ func (c *addLabstation) addLabstationToUFS(ctx context.Context, ic ufsAPI.FleetC
 func createBBClient(ctx context.Context, authFlags authcli.Flags, envFlags site.EnvFlags) (buildbucket.Client, error) {
 	hc, err := buildbucket.NewHTTPClient(ctx, &authFlags)
 	if err != nil {
-		return nil, errors.Annotate(err, "ensure bb client").Err()
+		return nil, errors.Fmt("ensure bb client: %w", err)
 	}
 	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions(envFlags))
 	if err != nil {
-		return nil, errors.Annotate(err, "ensure bb client").Err()
+		return nil, errors.Fmt("ensure bb client: %w", err)
 	}
 	return bc, nil
 }

@@ -37,7 +37,7 @@ func NewClient(ctx context.Context, hc *http.Client) (*Client, error) {
 // Get returns the content of a spreadsheet's range
 func (c *Client) Get(ctx context.Context, sheet string, ranges []string) (*sheets.Spreadsheet, error) {
 	if c.ss == nil {
-		return nil, errors.Reason("please run NewClient first to initialize the sheets service").Err()
+		return nil, errors.New("please run NewClient first to initialize the sheets service")
 	}
 	return c.ss.Spreadsheets.Get(sheet).Ranges(ranges...).IncludeGridData(true).Context(ctx).Do()
 }

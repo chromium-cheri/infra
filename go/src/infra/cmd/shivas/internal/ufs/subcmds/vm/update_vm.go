@@ -173,7 +173,7 @@ func (c *updateVM) innerRun(a subcommands.Application, args []string, env subcom
 		}),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Unable to update the VM on the host").Err()
+		return errors.Fmt("Unable to update the VM on the host: %w", err)
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	c.printRes(ctx, ic, res)
