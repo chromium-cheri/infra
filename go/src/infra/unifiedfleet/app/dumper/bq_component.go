@@ -101,7 +101,7 @@ func getAllVMMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := controller.ListVMs(ctx, pageSize, startToken, "", false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all vlans").Err()
+			return nil, errors.Fmt("get all vlans: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.VMRow{
@@ -119,7 +119,7 @@ func getAllVMMsgs(ctx context.Context) ([]proto.Message, error) {
 func getAllChromePlatformMsgs(ctx context.Context) ([]proto.Message, error) {
 	platforms, err := configuration.GetAllChromePlatforms(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "get all chrome platforms").Err()
+		return nil, errors.Fmt("get all chrome platforms: %w", err)
 	}
 	msgs := make([]proto.Message, 0)
 	for _, p := range *platforms {
@@ -139,7 +139,7 @@ func getAllVlanMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := controller.ListVlans(ctx, pageSize, startToken, "", false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all vlans").Err()
+			return nil, errors.Fmt("get all vlans: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.VlanRow{
@@ -159,7 +159,7 @@ func getAllRackLSEPrototypeMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := configuration.ListRackLSEPrototypes(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all rack lse prototypes").Err()
+			return nil, errors.Fmt("get all rack lse prototypes: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.RackLSEPrototypeRow{
@@ -179,7 +179,7 @@ func getAllMachineLSEPrototypeMsgs(ctx context.Context) ([]proto.Message, error)
 	for startToken := ""; ; {
 		res, nextToken, err := configuration.ListMachineLSEPrototypes(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all vlans").Err()
+			return nil, errors.Fmt("get all vlans: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.MachineLSEPrototypeRow{
@@ -199,7 +199,7 @@ func getAllDHCPMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := configuration.ListDHCPConfigs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all dhcps").Err()
+			return nil, errors.Fmt("get all dhcps: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.DHCPConfigRow{
@@ -219,7 +219,7 @@ func getAllIPMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := configuration.ListIPs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all dhcps").Err()
+			return nil, errors.Fmt("get all dhcps: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.IPRow{
@@ -239,7 +239,7 @@ func getAllMachineMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListMachines(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all machines").Err()
+			return nil, errors.Fmt("get all machines: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.MachineRow{
@@ -259,7 +259,7 @@ func getAllRackMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListRacks(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all racks").Err()
+			return nil, errors.Fmt("get all racks: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.RackRow{
@@ -279,7 +279,7 @@ func getAllAssetMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListAssets(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all assets").Err()
+			return nil, errors.Fmt("get all assets: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.AssetRow{
@@ -299,7 +299,7 @@ func getAllNlyteAssetMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListNlyteAssets(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all assets").Err()
+			return nil, errors.Fmt("get all assets: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.AssetRow{
@@ -319,7 +319,7 @@ func getAllKVMMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListKVMs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all kvms").Err()
+			return nil, errors.Fmt("get all kvms: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.KVMRow{
@@ -339,7 +339,7 @@ func getAllSwitchMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListSwitches(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all switches").Err()
+			return nil, errors.Fmt("get all switches: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.SwitchRow{
@@ -359,7 +359,7 @@ func getAllRpmMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListRPMs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all rpms").Err()
+			return nil, errors.Fmt("get all rpms: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.RPMRow{
@@ -379,7 +379,7 @@ func getAllNicMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListNics(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all nics").Err()
+			return nil, errors.Fmt("get all nics: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.NicRow{
@@ -399,7 +399,7 @@ func getAllDracMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListDracs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all dracs").Err()
+			return nil, errors.Fmt("get all dracs: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.DracRow{
@@ -419,7 +419,7 @@ func getAllMachineLSEsMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := inventory.ListMachineLSEs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all machine lses").Err()
+			return nil, errors.Fmt("get all machine lses: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.MachineLSERow{
@@ -439,7 +439,7 @@ func getAllMachineLSEDeploymentsMsgs(ctx context.Context) ([]proto.Message, erro
 	for startToken := ""; ; {
 		res, nextToken, err := inventory.ListMachineLSEDeployments(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all machine lse deployments").Err()
+			return nil, errors.Fmt("get all machine lse deployments: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.MachineLSEDeploymentRow{
@@ -459,7 +459,7 @@ func getAllRackLSEMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := inventory.ListRackLSEs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all rack lses").Err()
+			return nil, errors.Fmt("get all rack lses: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.RackLSERow{
@@ -479,7 +479,7 @@ func getAllStateRecordMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := state.ListStateRecords(ctx, pageSize, startToken, nil)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all state records").Err()
+			return nil, errors.Fmt("get all state records: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.StateRecordRow{
@@ -499,7 +499,7 @@ func getAllDutStateRecordMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := state.ListDutStates(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all DutStates").Err()
+			return nil, errors.Fmt("get all DutStates: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.DUTStateRecordRow{
@@ -519,7 +519,7 @@ func getAllCachingServiceMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := caching.ListCachingServices(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all CachingServices").Err()
+			return nil, errors.Fmt("get all CachingServices: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.CachingServiceRow{
@@ -539,7 +539,7 @@ func getAllSchedulingUnitMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := inventory.ListSchedulingUnits(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all SchedulingUnits").Err()
+			return nil, errors.Fmt("get all SchedulingUnits: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.SchedulingUnitRow{
@@ -559,12 +559,12 @@ func getAllDeviceConfigMsgs(ctx context.Context) ([]proto.Message, error) {
 	for startToken := ""; ; {
 		res, nextToken, err := configuration.ListDeviceConfigs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all DeviceConfigs").Err()
+			return nil, errors.Fmt("get all DeviceConfigs: %w", err)
 		}
 		for _, r := range res {
 			ufsCfg, err := crosToUFSDeviceCfgProto(r)
 			if err != nil {
-				return nil, errors.Annotate(err, "fail to convert device config to ufs format: %s", err).Err()
+				return nil, errors.Fmt("fail to convert device config to ufs format: %s: %w", err, err)
 			}
 			msgs = append(msgs, &apibq.DeviceConfigRow{
 				DeviceConfig: ufsCfg,
@@ -596,7 +596,7 @@ func getAllHwidData(ctx context.Context) ([]proto.Message, error) {
 	for {
 		res, nextToken, err := configuration.ListHwidData(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all HwidData").Err()
+			return nil, errors.Fmt("get all HwidData: %w", err)
 		}
 		for _, r := range res {
 			msgs = append(msgs, &apibq.HwidDataRow{

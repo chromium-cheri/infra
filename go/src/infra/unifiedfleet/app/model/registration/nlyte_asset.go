@@ -64,16 +64,16 @@ func (a *NlyteAssetEntity) GetRealm() string {
 func newNlyteAssetEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	a, ok := pm.(*ufspb.Asset)
 	if !ok {
-		return nil, errors.Reason("Invalid asset (proto message is probably not asset or nil)").Err()
+		return nil, errors.New("Invalid asset (proto message is probably not asset or nil)")
 	}
 	if a.GetName() == "" {
-		return nil, errors.Reason("Empty Asset ID").Err()
+		return nil, errors.New("Empty Asset ID")
 	}
 	// Assign realm to the proto. This will allow us to use BQ data with realms
 	a.Realm = util.ToUFSRealm(a.GetLocation().GetZone().String())
 	asset, err := proto.Marshal(a)
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to marshal asset %s", a).Err()
+		return nil, errors.Fmt("Failed to marshal asset %s: %w", a, err)
 	}
 	return &NlyteAssetEntity{
 		Name:        a.GetName(),
@@ -109,7 +109,7 @@ func GetNlyteAssetACL(ctx context.Context, id string) (*ufspb.Asset, error) {
 // CreateNlyteAsset creates an asset record in the datastore using the given asset proto.
 func CreateNlyteAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
 	if asset == nil || asset.Name == "" || asset.Type == ufspb.AssetType_UNDEFINED || asset.Location == nil {
-		return nil, errors.Reason("Invalid Asset [Asset is empty or one or more required fields are missing]").Err()
+		return nil, errors.New("Invalid Asset [Asset is empty or one or more required fields are missing]")
 	}
 	asset.UpdateTime = timestamppb.Now()
 	pm, err := ufsds.Put(ctx, asset, newNlyteAssetEntity, false)

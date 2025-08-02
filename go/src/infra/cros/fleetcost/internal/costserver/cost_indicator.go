@@ -41,7 +41,7 @@ func (f *FleetCostFrontend) CreateCostIndicator(ctx context.Context, request *fl
 	costIndicator := request.GetCostIndicator()
 	entity := entities.NewCostIndicatorEntity(costIndicator)
 	if err := utils.InsertOneWithoutReplacement(ctx, entity, nil); err != nil {
-		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Annotate(err, "create cost indicator").Err())
+		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Fmt("create cost indicator: %w", err))
 	}
 	return &fleetcostAPI.CreateCostIndicatorResponse{
 		CostIndicator: costIndicator,
@@ -54,7 +54,7 @@ func (f *FleetCostFrontend) ListCostIndicators(ctx context.Context, request *fle
 	defer cancel()
 	out, err := entities.ListCostIndicators(ctx, 0, request.GetFilter())
 	if err != nil {
-		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Annotate(err, "list cost indicators").Err())
+		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Fmt("list cost indicators: %w", err))
 	}
 	return &fleetcostAPI.ListCostIndicatorsResponse{
 		CostIndicator: out,
@@ -68,7 +68,7 @@ func (f *FleetCostFrontend) UpdateCostIndicator(ctx context.Context, request *fl
 	entity := entities.NewCostIndicatorEntity(request.GetCostIndicator())
 	out, err := entities.UpdateCostIndicatorEntity(ctx, entity, request.GetUpdateMask().GetPaths())
 	if err != nil {
-		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Annotate(err, "update cost indicator").Err())
+		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Fmt("update cost indicator: %w", err))
 	}
 	return &fleetcostAPI.UpdateCostIndicatorResponse{
 		CostIndicator: out.CostIndicator,
@@ -81,7 +81,7 @@ func (f *FleetCostFrontend) DeleteCostIndicator(ctx context.Context, request *fl
 	defer cancel()
 	entity := entities.NewCostIndicatorEntity(request.GetCostIndicator())
 	if err := utils.DeleteOneIfExists(ctx, entity, nil); err != nil {
-		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Annotate(err, "delete cost indicator").Err())
+		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Fmt("delete cost indicator: %w", err))
 	}
 	return &fleetcostAPI.DeleteCostIndicatorResponse{
 		CostIndicator: entity.CostIndicator,

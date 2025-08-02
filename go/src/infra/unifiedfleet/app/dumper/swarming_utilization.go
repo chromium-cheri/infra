@@ -52,7 +52,7 @@ func newSwarmingClient(c context.Context, host string) (swarmingClient, error) {
 	// trigger privilege) This app is authorized to make those API calls.
 	t, err := auth.GetRPCTransport(c, auth.AsSelf)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get RPC transport for host %s", host).Err()
+		return nil, errors.Fmt("failed to get RPC transport for host %s: %w", host, err)
 	}
 	prpcClient := &prpc.Client{
 		C:    &http.Client{Transport: t},
@@ -85,7 +85,7 @@ func (sc *swarmingClientImpl) listAliveBotsInPool(ctx context.Context, pool stri
 	for range maxSwarmingIterations {
 		resp, err := sc.botsClient.ListBots(ctx, getRequest(cursor))
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to list alive and idle bots in pool %s", pool).Err()
+			return nil, errors.Fmt("failed to list alive and idle bots in pool %s: %w", pool, err)
 		}
 		out = append(out, resp.GetItems()...)
 		cursor = resp.GetCursor()
@@ -105,7 +105,7 @@ func reportSwarmingBotsCronHandler(ctx context.Context) (err error) {
 	cfg := config.Get(ctx)
 	sc, err := newSwarmingClient(ctx, cfg.GetSwarming().GetHost())
 	if err != nil {
-		return errors.Annotate(err, "failed to obtain Swarming client").Err()
+		return errors.Fmt("failed to obtain Swarming client: %w", err)
 	}
 
 	bots, err := sc.listAliveBotsInPool(ctx, cfg.GetSwarming().GetBotPool())

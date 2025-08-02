@@ -51,7 +51,7 @@ func CreateKVM(ctx context.Context, kvm *ufspb.KVM) (*ufspb.KVM, error) {
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
 		if _, err = registration.BatchUpdateKVMs(ctx, []*ufspb.KVM{kvm}); err != nil {
-			return errors.Annotate(err, "Unable to create kvm %s", kvm.Name).Err()
+			return errors.Fmt("Unable to create kvm %s: %w", kvm.Name, err)
 		}
 
 		// Update state
@@ -77,12 +77,12 @@ func UpdateKVM(ctx context.Context, kvm *ufspb.KVM, mask *field_mask.FieldMask) 
 		// Get old/existing KVM
 		oldKVM, err := registration.GetKVM(ctx, kvm.GetName())
 		if err != nil {
-			return errors.Annotate(err, "UpdateKVM - get kvm %s failed", kvm.GetName()).Err()
+			return errors.Fmt("UpdateKVM - get kvm %s failed: %w", kvm.GetName(), err)
 		}
 
 		// Validate the input
 		if err := validateUpdateKVM(ctx, oldKVM, kvm, mask); err != nil {
-			return errors.Annotate(err, "UpdateKVM - validation failed").Err()
+			return errors.Fmt("UpdateKVM - validation failed: %w", err)
 		}
 
 		// Copy for logging
@@ -94,7 +94,7 @@ func UpdateKVM(ctx context.Context, kvm *ufspb.KVM, mask *field_mask.FieldMask) 
 		if mask != nil && len(mask.Paths) > 0 {
 			kvm, err = processKVMUpdateMask(ctx, oldKVM, kvm, mask)
 			if err != nil {
-				return errors.Annotate(err, "UpdateKVM - processing update mask failed").Err()
+				return errors.Fmt("UpdateKVM - processing update mask failed: %w", err)
 			}
 		} else {
 			// This is for complete object input
@@ -106,7 +106,7 @@ func UpdateKVM(ctx context.Context, kvm *ufspb.KVM, mask *field_mask.FieldMask) 
 				// Get rack to associate the kvm
 				rack, err := GetRack(ctx, kvm.GetRack())
 				if err != nil {
-					return errors.Annotate(err, "UpdateKVM - get rack %s failed", kvm.GetRack()).Err()
+					return errors.Fmt("UpdateKVM - get rack %s failed: %w", kvm.GetRack(), err)
 				}
 
 				// check permission for the new rack realm
@@ -123,21 +123,21 @@ func UpdateKVM(ctx context.Context, kvm *ufspb.KVM, mask *field_mask.FieldMask) 
 
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, kvm.GetResourceState()); err != nil {
-			return errors.Annotate(err, "Fail to update state to kvm %s", kvm.GetName()).Err()
+			return errors.Fmt("Fail to update state to kvm %s: %w", kvm.GetName(), err)
 		}
 
 		// Update kvm entry
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err := registration.BatchUpdateKVMs(ctx, []*ufspb.KVM{kvm}); err != nil {
-			return errors.Annotate(err, "UpdateKVM - unable to batch update kvm %s", kvm.Name).Err()
+			return errors.Fmt("UpdateKVM - unable to batch update kvm %s: %w", kvm.Name, err)
 		}
 		hc.LogKVMChanges(oldKVMCopy, kvm)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "UpdateKVM - failed to update kvm %s in datastore", kvm.Name).Err()
+		return nil, errors.Fmt("UpdateKVM - failed to update kvm %s in datastore: %w", kvm.Name, err)
 	}
 	return kvm, nil
 }
@@ -154,7 +154,7 @@ func processKVMUpdateMask(ctx context.Context, oldKVM *ufspb.KVM, kvm *ufspb.KVM
 				// Get rack to associate the kvm
 				rack, err := GetRack(ctx, kvm.GetRack())
 				if err != nil {
-					return oldKVM, errors.Annotate(err, "UpdateKVM - get rack %s failed", kvm.GetRack()).Err()
+					return oldKVM, errors.Fmt("UpdateKVM - get rack %s failed: %w", kvm.GetRack(), err)
 				}
 				// check permission for the new rack realm
 				if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, rack.GetRealm()); err != nil {
@@ -190,7 +190,7 @@ func DeleteKVMHost(ctx context.Context, kvmName string) error {
 			return err
 		}
 		if err := hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_REGISTERED); err != nil {
-			return errors.Annotate(err, "Fail to update state to kvm %s", kvmName).Err()
+			return errors.Fmt("Fail to update state to kvm %s: %w", kvmName, err)
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
@@ -222,19 +222,19 @@ func UpdateKVMHost(ctx context.Context, kvm *ufspb.KVM, nwOpt *ufsAPI.NetworkOpt
 
 		// 4. Update kvm entry to update the update_time
 		if _, err := registration.BatchUpdateKVMs(ctx, []*ufspb.KVM{kvm}); err != nil {
-			return errors.Annotate(err, "UpdateKVMHost - unable to batch update kvm %s", kvm.Name).Err()
+			return errors.Fmt("UpdateKVMHost - unable to batch update kvm %s: %w", kvm.Name, err)
 		}
 
 		// Get the old kvm - oldmachinelse - for change history logging
 		oldKVM, err := GetKVM(ctx, kvm.GetName())
 		if err != nil {
-			return errors.Annotate(err, "Failed to get old KVM").Err()
+			return errors.Fmt("Failed to get old KVM: %w", err)
 		}
 		if kvm.GetResourceState() == ufspb.State_STATE_UNSPECIFIED {
 			kvm.ResourceState = oldKVM.GetResourceState()
 		}
 		if err := hc.stUdt.updateStateHelper(ctx, kvm.GetResourceState()); err != nil {
-			return errors.Annotate(err, "Fail to update state to kvm %s", kvm.GetName()).Err()
+			return errors.Fmt("Fail to update state to kvm %s: %w", kvm.GetName(), err)
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
@@ -263,7 +263,7 @@ func ListKVMs(ctx context.Context, pageSize int32, pageToken, filter string, key
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetKVMIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing kvms").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing kvms: %w", err)
 		}
 	}
 	filterMap = resetStateFilter(filterMap, registration.GetKVMIndexedFieldName)
@@ -283,17 +283,17 @@ func deleteKVMHelper(ctx context.Context, id string, inTransaction bool) error {
 		// Get kvm
 		kvm, err := registration.GetKVM(ctx, id)
 		if err != nil {
-			return errors.Annotate(err, "Unable to get KVM").Err()
+			return errors.Fmt("Unable to get KVM: %w", err)
 		}
 
 		// Validate input
 		if err := validateDeleteKVM(ctx, kvm); err != nil {
-			return errors.Annotate(err, "Validation failed - unable to delete kvm %s", id).Err()
+			return errors.Fmt("Validation failed - unable to delete kvm %s: %w", id, err)
 		}
 
 		// Delete the kvm
 		if err := registration.DeleteKVM(ctx, id); err != nil {
-			return errors.Annotate(err, "Delete failed - unable to delete kvm %s", id).Err()
+			return errors.Fmt("Delete failed - unable to delete kvm %s: %w", id, err)
 		}
 
 		// Update state
@@ -497,7 +497,7 @@ func updateIndexInKVM(ctx context.Context, indexName, oldValue, newValue string,
 	case "rack":
 		newEntities, err = registration.QueryKVMByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query kvms in rack %s", newValue).Err()
+			return errors.Fmt("failed to query kvms in rack %s: %w", newValue, err)
 		}
 		for _, n := range newEntities {
 			oldCopy := proto.Clone(n).(*ufspb.KVM)
@@ -506,7 +506,7 @@ func updateIndexInKVM(ctx context.Context, indexName, oldValue, newValue string,
 		}
 	}
 	if _, err := registration.BatchUpdateKVMs(ctx, newEntities); err != nil {
-		return errors.Annotate(err, "failed to batch update kvms").Err()
+		return errors.Fmt("failed to batch update kvms: %w", err)
 	}
 	return nil
 }

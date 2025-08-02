@@ -62,7 +62,7 @@ func (c *getLabelsUFSCommand) innerRun(ctx context.Context, a subcommands.Applic
 		Hostname: fmt.Sprintf("devicelabels/machineLSEs/%s", c.dutName),
 	})
 	if err != nil {
-		return errors.Annotate(err, "GetLabelsUFS").Err()
+		return errors.Fmt("GetLabelsUFS: %w", err)
 	}
 	showProto(a.GetOut(), resp)
 	return nil

@@ -359,7 +359,7 @@ func ListOwnershipConfigs(ctx context.Context, pageSize int32, pageToken, filter
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetOwnershipIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "failed to read filter for listing Ownerships").Err()
+			return nil, "", errors.Fmt("failed to read filter for listing Ownerships: %w", err)
 		}
 	}
 	commitsh := ""
@@ -798,7 +798,7 @@ func fetchLatestSHA1(ctx context.Context, gitilesC external.GitTilesClient, proj
 		PageSize:   1,
 	})
 	if err != nil {
-		return "", errors.Annotate(err, "fetch sha1 for %s branch of %s", branch, project).Err()
+		return "", errors.Fmt("fetch sha1 for %s branch of %s: %w", branch, project, err)
 	}
 	if len(resp.Log) == 0 {
 		return "", fmt.Errorf("fetch sha1 for %s branch of %s: empty git-log", branch, project)
@@ -818,7 +818,7 @@ func fetchConfigProtoFromGitiles(ctx context.Context, gitilesC external.GitTiles
 		return "", err
 	}
 	if rsp == nil {
-		return "", errors.Reason("downloaded security config was empty").Err()
+		return "", errors.New("downloaded security config was empty")
 	}
 	return rsp.Contents, nil
 }

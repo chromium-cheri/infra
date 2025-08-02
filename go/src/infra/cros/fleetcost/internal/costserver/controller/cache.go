@@ -41,7 +41,7 @@ func ReadValidCachedCostResult(ctx context.Context, hostname string) (*entities.
 	// > fleet cost: get cost result: rpc error: code = FailedPrecondition desc = The query requires an ASC or DESC index for kind CachedCostResultKind and property hostname.
 	//
 	if err := datastore.Get(ctx, entity); err != nil {
-		return entity, errors.Annotate(err, "error looking up cached cost result").Err()
+		return entity, errors.Fmt("error looking up cached cost result: %w", err)
 	}
 	if entity.ExpirationTime.After(now) {
 		return entity, nil

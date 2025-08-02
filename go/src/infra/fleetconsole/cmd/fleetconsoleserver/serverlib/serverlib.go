@@ -103,25 +103,25 @@ func ServerMain(srv *server.Server) error {
 
 	inventoryServiceAddress, err := GetInventoryServiceAddress(srv.Context, consoleFrontend.IsProdEnvironment())
 	if err != nil {
-		return errors.Annotate(err, "failed to get inventory service address").Err()
+		return errors.Fmt("failed to get inventory service address: %w", err)
 	}
 	consoleserver.SetInventoryServiceAddress(consoleFrontend, inventoryServiceAddress)
 
 	adminServiceAddress, err := GetAdminServiceAddress(srv.Context)
 	if err != nil {
-		return errors.Annotate(err, "failed to get admin service address").Err()
+		return errors.Fmt("failed to get admin service address: %w", err)
 	}
 	consoleserver.SetAdminServiceAddress(consoleFrontend, adminServiceAddress)
 
 	inventoryNamespace, err := GetInventoryNamespace(srv.Context)
 	if err != nil {
-		return errors.Annotate(err, "failed to get inventory namespace").Err()
+		return errors.Fmt("failed to get inventory namespace: %w", err)
 	}
 	consoleserver.SetInventoryNamespace(consoleFrontend, inventoryNamespace)
 
 	cipdVersion, err := GetCIPDVersion(srv.Context)
 	if err != nil {
-		return errors.Annotate(err, "failed to get CIPD version").Err()
+		return errors.Fmt("failed to get CIPD version: %w", err)
 	}
 	consoleserver.SetCIPDVersion(consoleFrontend, cipdVersion)
 
@@ -144,7 +144,7 @@ func ServerMain(srv *server.Server) error {
 		_, err := consoleFrontend.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
 			Host: tp,
 		})
-		return errors.Annotate(err, "PUBSUB update-android-devices:").Err()
+		return errors.WrapIf(err, "PUBSUB update-android-devices")
 	})
 
 	logging.Infof(srv.Context, "End initialization of console server.")
@@ -196,7 +196,7 @@ func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagercli
 		deviceManagerAddr = res[0]
 		port, err := strconv.Atoi(res[1])
 		if err != nil {
-			return nil, errors.Annotate(err, "parsing device manager port from flag").Err()
+			return nil, errors.Fmt("parsing device manager port from flag: %w", err)
 		}
 
 		deviceManagerPort = port
@@ -205,7 +205,7 @@ func GetDeviceManagerClient(ctx context.Context, isProd bool) (*devicemanagercli
 	deviceManagerClient, err := devicemanagerclient.NewClient(ctx, auth.AsCredentialsForwarder, deviceManagerAddr, deviceManagerPort, *flags.UseLocalDeviceManager)
 	if err != nil {
 		logging.Errorf(ctx, "encountered error while initializing device manager: %s", err)
-		return nil, errors.Annotate(err, "configuring device manager client").Err()
+		return nil, errors.Fmt("configuring device manager client: %w", err)
 	}
 	return deviceManagerClient, nil
 }
@@ -238,7 +238,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 		ufsAddr = res[0]
 		port, err := strconv.Atoi(res[1])
 		if err != nil {
-			return nil, errors.Annotate(err, "parsing ufs port from flag").Err()
+			return nil, errors.Fmt("parsing ufs port from flag: %w", err)
 		}
 		ufsPort = port
 	}
@@ -246,7 +246,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 	// This stanza is copied from the fleet cost service.
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return nil, errors.Annotate(err, "setting up UFS client").Err()
+		return nil, errors.Fmt("setting up UFS client: %w", err)
 	}
 	httpClient := &http.Client{
 		Transport: t,
@@ -264,7 +264,7 @@ func GetUfsClient(ctx context.Context, isProd bool) (ufsclient.Client, error) {
 // GetAdminServiceAddress returns the Admin Service address.
 func GetAdminServiceAddress(ctx context.Context) (string, error) {
 	if *flags.AdminServiceAddr == "" {
-		return "", errors.Reason("admin service address flag cannot be empty").Err()
+		return "", errors.New("admin service address flag cannot be empty")
 	}
 	logging.Infof(ctx, "parsing admin service address from flag: %s", *flags.AdminServiceAddr)
 	return *flags.AdminServiceAddr, nil
@@ -273,7 +273,7 @@ func GetAdminServiceAddress(ctx context.Context) (string, error) {
 // GetInventoryNamespace returns the Inventory Namespace.
 func GetInventoryNamespace(ctx context.Context) (string, error) {
 	if *flags.InventoryNamespace == "" {
-		return "", errors.Reason("inventory namespace flag cannot be empty").Err()
+		return "", errors.New("inventory namespace flag cannot be empty")
 	}
 	logging.Infof(ctx, "parsing inventory namespace from flag: %s", *flags.InventoryNamespace)
 	return *flags.InventoryNamespace, nil

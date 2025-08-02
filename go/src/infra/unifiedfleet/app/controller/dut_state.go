@@ -116,17 +116,17 @@ func UpdateDutState(ctx context.Context, ds *chromeosLab.DutState) (*chromeosLab
 		oldDS, _ := state.GetDutStateACL(ctx, ds.GetId().GetValue())
 
 		if _, err := state.UpdateDutStates(ctx, []*chromeosLab.DutState{ds}); err != nil {
-			return errors.Annotate(err, "Unable to update dut state for %s", ds.GetId().GetValue()).Err()
+			return errors.Fmt("Unable to update dut state for %s: %w", ds.GetId().GetValue(), err)
 		}
 		hc.LogDutStateChanges(oldDS, ds)
 
 		// Update corresponding device labels for DUTs if applicable
 		if machineLSE != nil && machineLSE.GetChromeosMachineLse() != nil {
 			if err = updateChromeOSDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machineLSE, DutState: ds}, true); err != nil {
-				return errors.Annotate(err, "Error updating device labels").Err()
+				return errors.Fmt("Error updating device labels: %w", err)
 			}
 			if err = updateSchedulingUnitDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machineLSE, DutState: ds}, true); err != nil {
-				return errors.Annotate(err, "Error updating device labels").Err()
+				return errors.Fmt("Error updating device labels: %w", err)
 			}
 		}
 		return hc.SaveChangeEvents(ctx)
@@ -237,17 +237,17 @@ func UpdateDutStateWithMasks(ctx context.Context, maskSet map[string]bool, ds *c
 			newDs.Hostname = ds.GetHostname()
 		}
 		if _, err := state.UpdateDutStates(ctx, []*chromeosLab.DutState{newDs}); err != nil {
-			return errors.Annotate(err, "Unable to update dut state for %s", newDs.GetId().GetValue()).Err()
+			return errors.Fmt("Unable to update dut state for %s: %w", newDs.GetId().GetValue(), err)
 		}
 		hc.LogDutStateChanges(oldDs, newDs)
 
 		// Update corresponding device labels for DUTs if applicable
 		if machineLSE != nil && machineLSE.GetChromeosMachineLse() != nil {
 			if err = updateChromeOSDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machineLSE, DutState: newDs}, true); err != nil {
-				return errors.Annotate(err, "Error updating device labels").Err()
+				return errors.Fmt("Error updating device labels: %w", err)
 			}
 			if err = updateSchedulingUnitDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machineLSE, DutState: newDs}, true); err != nil {
-				return errors.Annotate(err, "Error updating device labels").Err()
+				return errors.Fmt("Error updating device labels: %w", err)
 			}
 		}
 

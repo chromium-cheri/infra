@@ -34,7 +34,7 @@ func NewUFSClientFromServer(ctx context.Context, ufsHostname string, prpcOptions
 	}
 	transport, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return nil, errors.Annotate(err, "NewUFSClientFromServer: failed to get RPC transport to UFS service").Err()
+		return nil, errors.Fmt("NewUFSClientFromServer: failed to get RPC transport to UFS service: %w", err)
 	}
 	httpClient := &http.Client{
 		Transport: transport,
@@ -60,7 +60,7 @@ func SetUFSNamespace(ctx context.Context, namespace string) context.Context {
 func NewUFSClientFromCLI(ctx context.Context, ufsHostname string, authFlags *authcli.Flags, prpcOptions *prpc.Options) (ufsAPI.FleetClient, error) {
 	httpClient, err := cmdlib.NewHTTPClient(ctx, authFlags)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewUFSClientFromCLI").Err()
+		return nil, errors.Fmt("NewUFSClientFromCLI: %w", err)
 	}
 	prpcClient := &prpc.Client{
 		C:       httpClient,

@@ -18,7 +18,7 @@ import (
 
 func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_pubsub.MonitoredRecord) (err error) {
 	if labResource.HostEntry == nil || labResource.HostEntry.Identifier == nil {
-		return errors.Reason("invalid lab resource: host or identifier is nil").Err()
+		return errors.New("invalid lab resource: host or identifier is nil")
 	}
 	host, devices := parseHostAndDevice(ctx, labResource)
 	// devices can be nil if there are no devices

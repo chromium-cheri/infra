@@ -39,12 +39,12 @@ func UpdateConfigBundle(ctx context.Context, cb []byte, mask *field_mask.FieldMa
 	}
 
 	if _, err := configuration.UpdateConfigBundle(ctx, p); err != nil {
-		return nil, errors.Annotate(err, "UpdateConfigBundle unable to update ConfigBundle: %s", id).Err()
+		return nil, errors.Fmt("UpdateConfigBundle unable to update ConfigBundle: %s: %w", id, err)
 	}
 
 	configData, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "UpdateConfigBundle failed to marshal ConfigBundle: %s", p).Err()
+		return nil, errors.Fmt("UpdateConfigBundle failed to marshal ConfigBundle: %s: %w", p, err)
 	}
 
 	return configData, nil

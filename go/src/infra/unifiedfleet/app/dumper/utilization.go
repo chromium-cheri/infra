@@ -107,7 +107,7 @@ func reportUFSInventoryCronHandler(ctx context.Context) (err error) {
 	}
 	// Flush the metrics
 	if err := suMetricState.ParallelFlush(ctx, nil, 32); err != nil {
-		err = errors.Annotate(err, "failed to flush values to monitoring").Err()
+		err = errors.Fmt("failed to flush values to monitoring: %w", err)
 		errs = append(errs, err)
 	}
 	return errors.Append(errs...)
@@ -224,11 +224,11 @@ func getHostWithAttachedDevices(ctx context.Context, lses []*ufspb.MachineLSE) (
 func getMachineForLse(lse *ufspb.MachineLSE, idToMachineMap map[string]*ufspb.Machine) (*ufspb.Machine, error) {
 	machines := lse.GetMachines()
 	if n := len(machines); n != 1 {
-		return nil, errors.Reason("report ufs inventory cron handler: %d machines %v associated with %q", n, machines, lse.GetName()).Err()
+		return nil, errors.Fmt("report ufs inventory cron handler: %d machines %v associated with %q", n, machines, lse.GetName())
 	}
 	machine, ok := idToMachineMap[machines[0]]
 	if !ok {
-		return nil, errors.Reason("report ufs inventory cron handler: machine %s not found for LSE %s", machines[0], lse.GetName()).Err()
+		return nil, errors.Fmt("report ufs inventory cron handler: machine %s not found for LSE %s", machines[0], lse.GetName())
 	}
 	return machine, nil
 }
@@ -313,7 +313,7 @@ func getBucketForSchedulingUnit(su *ufspb.SchedulingUnit, lses []*ufspb.MachineL
 	case ufspb.SchedulingUnit_STRICTLY_PRIMARY_ONLY:
 		// nothing from all DUTs
 	default:
-		return nil, errors.Reason("Unknown SchedulingUnit Expose Type for %s", su.GetName()).Err()
+		return nil, errors.Fmt("Unknown SchedulingUnit Expose Type for %s", su.GetName())
 	}
 	// fields from primary
 	var primaryLse *ufspb.MachineLSE
@@ -326,7 +326,7 @@ func getBucketForSchedulingUnit(su *ufspb.SchedulingUnit, lses []*ufspb.MachineL
 	switch su.GetExposeType() {
 	case ufspb.SchedulingUnit_STRICTLY_PRIMARY_ONLY:
 		if primaryLse == nil {
-			return nil, errors.Reason("Could not find primary MachineLSE %s for scheduling unit %s", su.GetPrimaryDut(), su.GetName()).Err()
+			return nil, errors.Fmt("Could not find primary MachineLSE %s for scheduling unit %s", su.GetPrimaryDut(), su.GetName())
 		}
 		machine, err := getMachineForLse(primaryLse, idToMachineMap)
 		if err != nil {
@@ -337,13 +337,13 @@ func getBucketForSchedulingUnit(su *ufspb.SchedulingUnit, lses []*ufspb.MachineL
 		fallthrough
 	case ufspb.SchedulingUnit_DEFAULT_PLUS_PRIMARY:
 		if primaryLse == nil {
-			return nil, errors.Reason("Could not find primary MachineLSE %s for scheduling unit %s", su.GetPrimaryDut(), su.GetName()).Err()
+			return nil, errors.Fmt("Could not find primary MachineLSE %s for scheduling unit %s", su.GetPrimaryDut(), su.GetName())
 		}
 		b.zone = primaryLse.GetZone()
 	case ufspb.SchedulingUnit_DEFAULT:
 		// nothing from the primary DUT
 	default:
-		return nil, errors.Reason("Unknown SchedulingUnit Expose Type for %s", su.GetName()).Err()
+		return nil, errors.Fmt("Unknown SchedulingUnit Expose Type for %s", su.GetName())
 	}
 	return b, nil
 }
@@ -434,7 +434,7 @@ func getAllMachineLSEs(ctx context.Context, keysOnly bool) ([]*ufspb.MachineLSE,
 	for startToken := ""; ; {
 		res, nextToken, err := inventory.ListMachineLSEs(ctx, pageSize, startToken, nil, keysOnly)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all MachineLSEs").Err()
+			return nil, errors.Fmt("get all MachineLSEs: %w", err)
 		}
 		lses = append(lses, res...)
 		if nextToken == "" {
@@ -450,7 +450,7 @@ func getAllMachines(ctx context.Context, keysOnly bool) ([]*ufspb.Machine, error
 	for startToken := ""; ; {
 		res, nextToken, err := registration.ListMachines(ctx, pageSize, startToken, nil, keysOnly)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all Machines").Err()
+			return nil, errors.Fmt("get all Machines: %w", err)
 		}
 		machines = append(machines, res...)
 		if nextToken == "" {

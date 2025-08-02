@@ -59,11 +59,11 @@ func (e *DracEntity) Validate() error {
 func newDracEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.Drac)
 	if p.GetName() == "" {
-		return nil, errors.Reason("Empty Drac ID").Err()
+		return nil, errors.New("Empty Drac ID")
 	}
 	drac, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal Drac %s", p).Err()
+		return nil, errors.Fmt("fail to marshal Drac %s: %w", p, err)
 	}
 	return &DracEntity{
 		ID:         p.GetName(),

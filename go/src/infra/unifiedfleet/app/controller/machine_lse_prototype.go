@@ -47,7 +47,7 @@ func ListMachineLSEPrototypes(ctx context.Context, pageSize int32, pageToken, fi
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, configuration.GetMachineLSEPrototypeIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing machinelseprototypes").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing machinelseprototypes: %w", err)
 		}
 	}
 	return configuration.ListMachineLSEPrototypes(ctx, pageSize, pageToken, filterMap, keysOnly)

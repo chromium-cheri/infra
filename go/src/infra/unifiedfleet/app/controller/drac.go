@@ -36,12 +36,12 @@ func CreateDrac(ctx context.Context, drac *ufspb.Drac) (*ufspb.Drac, error) {
 		// Get browser machine to associate the drac
 		machine, err := getBrowserMachine(ctx, drac.GetMachine())
 		if err != nil {
-			return errors.Annotate(err, "CreateDrac - failed to get machine %s", drac.GetMachine()).Err()
+			return errors.Fmt("CreateDrac - failed to get machine %s: %w", drac.GetMachine(), err)
 		}
 
 		// Validate input
 		if err := validateCreateDrac(ctx, drac, machine); err != nil {
-			return errors.Annotate(err, "CreateDrac - validation failed").Err()
+			return errors.Fmt("CreateDrac - validation failed: %w", err)
 		}
 
 		// Fill the rack/zone to drac OUTPUT only fields for drac table indexing
@@ -54,7 +54,7 @@ func CreateDrac(ctx context.Context, drac *ufspb.Drac) (*ufspb.Drac, error) {
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
 		if _, err = registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
-			return errors.Annotate(err, "CreateDrac - unable to batch update drac %s", drac.Name).Err()
+			return errors.Fmt("CreateDrac - unable to batch update drac %s: %w", drac.Name, err)
 		}
 
 		// Update state
@@ -65,7 +65,7 @@ func CreateDrac(ctx context.Context, drac *ufspb.Drac) (*ufspb.Drac, error) {
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "CreateDrac - unable to create drac %s", drac.Name).Err()
+		return nil, errors.Fmt("CreateDrac - unable to create drac %s: %w", drac.Name, err)
 	}
 	return drac, nil
 }
@@ -77,7 +77,7 @@ func CreateDrac(ctx context.Context, drac *ufspb.Drac) (*ufspb.Drac, error) {
 func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMask) (*ufspb.Drac, error) {
 	for i, f := range mask.GetPaths() {
 		if !heuristics.LooksLikeFieldMask(f) {
-			return nil, errors.Reason("UpdateDrac - field #%d %q is not valid", i, f).Err()
+			return nil, errors.Fmt("UpdateDrac - field #%d %q is not valid", i, f)
 		}
 	}
 	f := func(ctx context.Context) error {
@@ -86,12 +86,12 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMas
 		// Get old/existing drac
 		oldDrac, err := registration.GetDrac(ctx, drac.GetName())
 		if err != nil {
-			return errors.Annotate(err, "UpdateDrac - get drac %s failed", drac.GetName()).Err()
+			return errors.Fmt("UpdateDrac - get drac %s failed: %w", drac.GetName(), err)
 		}
 
 		// Validate the input
 		if err := validateUpdateDrac(ctx, oldDrac, drac, mask); err != nil {
-			return errors.Annotate(err, "UpdateDrac - validation failed").Err()
+			return errors.Fmt("UpdateDrac - validation failed: %w", err)
 		}
 
 		oldDracCopy := proto.Clone(oldDrac).(*ufspb.Drac)
@@ -103,7 +103,7 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMas
 		if mask != nil && len(mask.Paths) > 0 {
 			drac, err = processDracUpdateMask(ctx, oldDrac, drac, mask)
 			if err != nil {
-				return errors.Annotate(err, "UpdateDrac - processing update mask failed").Err()
+				return errors.Fmt("UpdateDrac - processing update mask failed: %w", err)
 			}
 		} else {
 			// This is for complete object input
@@ -116,7 +116,7 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMas
 				// A drac cannot exist in the system without being associated to a machine.
 				dracs, err := registration.QueryDracByPropertyName(ctx, "machine", drac.GetMachine(), true)
 				if err != nil {
-					return errors.Annotate(err, "UpdateDrac - failed to query old drac for machine %s", drac.GetMachine()).Err()
+					return errors.Fmt("UpdateDrac - failed to query old drac for machine %s: %w", drac.GetMachine(), err)
 				}
 				if len(dracs) > 0 {
 					return status.Error(codes.InvalidArgument, fmt.Sprintf("validateUpdateDrac - There is already a drac %s associated with machine %s.\n"+
@@ -126,7 +126,7 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMas
 				// Get new browser machine to associate the drac
 				machine, err := getBrowserMachine(ctx, drac.GetMachine())
 				if err != nil {
-					return errors.Annotate(err, "UpdateDrac - get browser machine %s failed", drac.GetMachine()).Err()
+					return errors.Fmt("UpdateDrac - get browser machine %s failed: %w", drac.GetMachine(), err)
 				}
 
 				// check permission for the new machine realm
@@ -141,21 +141,21 @@ func UpdateDrac(ctx context.Context, drac *ufspb.Drac, mask *field_mask.FieldMas
 
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, drac.GetResourceState()); err != nil {
-			return errors.Annotate(err, "UpdateDrac - Failed to update state of drac %s", drac.GetName()).Err()
+			return errors.Fmt("UpdateDrac - Failed to update state of drac %s: %w", drac.GetName(), err)
 		}
 
 		// Update drac entry
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err := registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
-			return errors.Annotate(err, "UpdateDrac - unable to batch update drac %s", drac.Name).Err()
+			return errors.Fmt("UpdateDrac - unable to batch update drac %s: %w", drac.Name, err)
 		}
 		hc.LogDracChanges(oldDracCopy, drac)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "UpdateDrac - failed to update drac %s in datastore", drac.Name).Err()
+		return nil, errors.Fmt("UpdateDrac - failed to update drac %s in datastore: %w", drac.Name, err)
 	}
 	return drac, nil
 }
@@ -173,7 +173,7 @@ func processDracUpdateMask(ctx context.Context, oldDrac *ufspb.Drac, drac *ufspb
 				// A drac cannot exist in the system without being associated to a machine.
 				dracs, err := registration.QueryDracByPropertyName(ctx, "machine", drac.GetMachine(), true)
 				if err != nil {
-					return oldDrac, errors.Annotate(err, "UpdateDrac - failed to query old drac for machine %s", drac.GetMachine()).Err()
+					return oldDrac, errors.Fmt("UpdateDrac - failed to query old drac for machine %s: %w", drac.GetMachine(), err)
 				}
 				if len(dracs) > 0 {
 					return oldDrac, status.Error(codes.InvalidArgument, fmt.Sprintf("validateUpdateDrac - There is already a drac %s associated with machine %s.\n"+
@@ -183,7 +183,7 @@ func processDracUpdateMask(ctx context.Context, oldDrac *ufspb.Drac, drac *ufspb
 				// Get new browser machine to associate the drac
 				machine, err := getBrowserMachine(ctx, drac.GetMachine())
 				if err != nil {
-					return oldDrac, errors.Annotate(err, "UpdateDrac - get browser machine %s failed", drac.GetMachine()).Err()
+					return oldDrac, errors.Fmt("UpdateDrac - get browser machine %s failed: %w", drac.GetMachine(), err)
 				}
 				// check permission for the new machine realm
 				if err := util.CheckPermission(ctx, util.RegistrationsUpdate, machine.GetRealm()); err != nil {
@@ -239,11 +239,11 @@ func DeleteDracHost(ctx context.Context, dracName string) error {
 		// Get drac
 		drac, err := registration.GetDrac(ctx, dracName)
 		if err != nil {
-			return errors.Annotate(err, "DeleteDracHost - Unable to get drac").Err()
+			return errors.Fmt("DeleteDracHost - Unable to get drac: %w", err)
 		}
 		// Validate the input
 		if err := validateDeleteDrac(ctx, drac); err != nil {
-			return errors.Annotate(err, "DeleteDracHost - validation failed").Err()
+			return errors.Fmt("DeleteDracHost - validation failed: %w", err)
 		}
 		hc := &HistoryClient{
 			netUdt: &networkUpdater{
@@ -285,7 +285,7 @@ func UpdateDracHost(ctx context.Context, drac *ufspb.Drac, nwOpt *ufsAPI.Network
 
 		// 4. Update drac entry to update the update_time
 		if _, err := registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
-			return errors.Annotate(err, "UpdateDracHost - unable to batch update drac %s", drac.Name).Err()
+			return errors.Fmt("UpdateDracHost - unable to batch update drac %s: %w", drac.Name, err)
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
@@ -314,7 +314,7 @@ func ListDracs(ctx context.Context, pageSize int32, pageToken, filter string, ke
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetDracIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing dracs").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing dracs: %w", err)
 		}
 	}
 	filterMap = resetZoneFilter(filterMap, registration.GetDracIndexedFieldName)
@@ -334,22 +334,22 @@ func deleteDracHelper(ctx context.Context, id string, inTransaction bool) error 
 		// Get drac
 		drac, err := registration.GetDrac(ctx, id)
 		if err != nil {
-			return errors.Annotate(err, "DeleteDrac - Unable to get drac").Err()
+			return errors.Fmt("DeleteDrac - Unable to get drac: %w", err)
 		}
 
 		// Validate the input
 		if err := validateDeleteDrac(ctx, drac); err != nil {
-			return errors.Annotate(err, "DeleteDrac - validation failed").Err()
+			return errors.Fmt("DeleteDrac - validation failed: %w", err)
 		}
 
 		// Delete the drac
 		if err := registration.DeleteDrac(ctx, id); err != nil {
-			return errors.Annotate(err, "DeleteDrac - unable to delete drac %s", id).Err()
+			return errors.Fmt("DeleteDrac - unable to delete drac %s: %w", id, err)
 		}
 
 		// Delete its ip configs
 		if err := hc.netUdt.deleteDHCPHelper(ctx); err != nil {
-			return errors.Annotate(err, "DeleteDrac - unable to delete ip configs for drac %s", id).Err()
+			return errors.Fmt("DeleteDrac - unable to delete ip configs for drac %s: %w", id, err)
 		}
 
 		// Update state
@@ -360,7 +360,7 @@ func deleteDracHelper(ctx context.Context, id string, inTransaction bool) error 
 	}
 	if inTransaction {
 		if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-			return errors.Annotate(err, "DeleteDrac - failed to delete drac in datastore: %s", id).Err()
+			return errors.Fmt("DeleteDrac - failed to delete drac in datastore: %s: %w", id, err)
 		}
 		return nil
 	}
@@ -400,7 +400,7 @@ func validateCreateDrac(ctx context.Context, drac *ufspb.Drac, machine *ufspb.Ma
 	// A drac cannot exist in the system without being associated to a machine.
 	dracs, err := registration.QueryDracByPropertyName(ctx, "machine", drac.GetMachine(), true)
 	if err != nil {
-		return errors.Annotate(err, "validateCreateDrac - failed to query old drac for machine %s", drac.GetMachine()).Err()
+		return errors.Fmt("validateCreateDrac - failed to query old drac for machine %s: %w", drac.GetMachine(), err)
 	}
 	if len(dracs) > 0 {
 		return status.Error(codes.InvalidArgument, fmt.Sprintf("validateCreateDrac - There is already a drac %s associated with machine %s.\n"+
@@ -474,7 +474,7 @@ func validateUpdateDracHost(ctx context.Context, drac *ufspb.Drac, vlanName, ipv
 	}
 	machine, err := registration.GetMachine(ctx, oldDrac.GetMachine())
 	if err != nil {
-		return errors.Annotate(err, "unable to get machine %s", oldDrac.GetMachine()).Err()
+		return errors.Fmt("unable to get machine %s: %w", oldDrac.GetMachine(), err)
 	}
 	// Check permission
 	if err := util.CheckPermission(ctx, util.RegistrationsUpdate, machine.GetRealm()); err != nil {
@@ -544,7 +544,7 @@ func getDracHistoryClient(m *ufspb.Drac) *HistoryClient {
 func validateDeleteDrac(ctx context.Context, drac *ufspb.Drac) error {
 	machine, err := registration.GetMachine(ctx, drac.GetMachine())
 	if err != nil {
-		return errors.Annotate(err, "validateDeleteDrac - unable to get machine %s", drac.GetMachine()).Err()
+		return errors.Fmt("validateDeleteDrac - unable to get machine %s: %w", drac.GetMachine(), err)
 	}
 	// Check permission
 	if err := util.CheckPermission(ctx, util.RegistrationsDelete, machine.GetRealm()); err != nil {
@@ -564,7 +564,7 @@ func updateIndexInDrac(ctx context.Context, property, oldValue, newValue string,
 		// get Dracs for indexing
 		dracs, err = registration.QueryDracByPropertyName(ctx, "machine", oldValue, false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query dracs for machine %s", newValue).Err()
+			return errors.Fmt("failed to query dracs for machine %s: %w", newValue, err)
 		}
 		for _, drac := range dracs {
 			// Copy for logging
@@ -575,7 +575,7 @@ func updateIndexInDrac(ctx context.Context, property, oldValue, newValue string,
 	case "switch":
 		dracs, err = registration.QueryDracByPropertyName(ctx, "switch_id", oldValue, false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query dracs for switch %s", newValue).Err()
+			return errors.Fmt("failed to query dracs for switch %s: %w", newValue, err)
 		}
 		for _, drac := range dracs {
 			oldDracCopy := proto.Clone(drac).(*ufspb.Drac)
@@ -585,7 +585,7 @@ func updateIndexInDrac(ctx context.Context, property, oldValue, newValue string,
 	case "rack":
 		dracs, err := registration.QueryDracByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query dracs in rack %s", oldValue).Err()
+			return errors.Fmt("failed to query dracs in rack %s: %w", oldValue, err)
 		}
 		for _, r := range dracs {
 			oldCopy := proto.Clone(r).(*ufspb.Drac)
@@ -594,7 +594,7 @@ func updateIndexInDrac(ctx context.Context, property, oldValue, newValue string,
 		}
 	}
 	if _, err := registration.BatchUpdateDracs(ctx, dracs); err != nil {
-		return errors.Annotate(err, "updateIndexing - unable to batch update dracs").Err()
+		return errors.Fmt("updateIndexing - unable to batch update dracs: %w", err)
 	}
 	return nil
 }

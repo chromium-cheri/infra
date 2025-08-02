@@ -66,14 +66,14 @@ func (c *getCostResultCommand) innerRun(ctx context.Context, a subcommands.Appli
 	c.commonFlags.VerboseLog(a, "starting get-ci")
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "get cost result command").Err()
+		return errors.Fmt("get cost result command: %w", err)
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Annotate(err, "get cost result").Err()
+			return errors.Fmt("get cost result: %w", err)
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -101,7 +101,7 @@ func (c *getCostResultCommand) innerRun(ctx context.Context, a subcommands.Appli
 	})
 	if err != nil {
 		c.commonFlags.VerboseLog(a, "RPC call failed.")
-		return errors.Annotate(err, "get cost result").Err()
+		return errors.Fmt("get cost result: %w", err)
 	}
 	c.commonFlags.VerboseLog(a, "RPC call succeeded")
 	_, err = showProto(a.GetOut(), resp)

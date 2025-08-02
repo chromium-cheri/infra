@@ -35,7 +35,7 @@ func NewAuthenticatedClient(ctx context.Context, rpcAuthorityKind auth.RPCAuthor
 	}
 	t, err := auth.GetRPCTransport(ctx, rpcAuthorityKind, opts...)
 	if err != nil {
-		return nil, errors.Annotate(err, "setting up auth").Err()
+		return nil, errors.Fmt("setting up auth: %w", err)
 	}
 	httpClient := &http.Client{
 		Transport: t,
