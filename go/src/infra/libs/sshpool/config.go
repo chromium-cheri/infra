@@ -67,7 +67,7 @@ type config struct {
 func (c *config) Load(sshConfigPath string) error {
 	f, err := os.Open(sshConfigPath)
 	if err != nil {
-		return errors.Annotate(err, "load SSH config").Err()
+		return errors.Fmt("load SSH config: %w", err)
 	}
 	defer f.Close()
 	return c.load(f)
@@ -135,7 +135,7 @@ func (c *config) load(r io.Reader) error {
 		case "Host":
 			c.addHostConfig(hc)
 			if hc, err = c.newHostConfig(tokens[1:]); err != nil {
-				return errors.Annotate(err, "load SSH config").Err()
+				return errors.Fmt("load SSH config: %w", err)
 			}
 		default:
 			// Currently, only sections separated by Host specifications are supported.
@@ -144,7 +144,7 @@ func (c *config) load(r io.Reader) error {
 				return fmt.Errorf("load SSH config: unsupported global directive %q", line)
 			}
 			if err = hc.section.parse(tokens); err != nil {
-				return errors.Annotate(err, "load SSH config").Err()
+				return errors.Fmt("load SSH config: %w", err)
 			}
 		}
 	}
@@ -155,7 +155,7 @@ func (c *config) load(r io.Reader) error {
 func (c *config) addClientConfig(expressions []string, clientConfig *ssh.ClientConfig) error {
 	hc, err := c.newHostConfig(expressions)
 	if err != nil {
-		return errors.Annotate(err, "append SSH config").Err()
+		return errors.Fmt("append SSH config: %w", err)
 	}
 	hc.section.clientConfig.Ciphers = clientConfig.Ciphers
 	hc.section.clientConfig.Timeout = clientConfig.Timeout
@@ -173,7 +173,7 @@ func (c *config) newHostConfig(expressions []string) (*hostConfig, error) {
 	for _, expr := range expressions {
 		re, err := regexp.Compile("^" + r.Replace(expr) + "$")
 		if err != nil {
-			return nil, errors.Annotate(err, "new SSH host config").Err()
+			return nil, errors.Fmt("new SSH host config: %w", err)
 		}
 		hostRe = append(hostRe, re)
 	}
@@ -225,7 +225,7 @@ func (s *section) parse(tokens []string) error {
 	case "ConnectTimeout":
 		timeout, err := time.ParseDuration(tokens[1] + "s")
 		if err != nil {
-			return errors.Annotate(err, "parse SSH config").Err()
+			return errors.Fmt("parse SSH config: %w", err)
 		}
 		s.clientConfig.Timeout = timeout
 	case "Hostname":
@@ -237,7 +237,7 @@ func (s *section) parse(tokens []string) error {
 		// Ignored, default port (22) is used.
 	case "ProxyCommand":
 		if err := s.parseProxyCommand(tokens[1:]); err != nil {
-			return errors.Annotate(err, "parse SSH config").Err()
+			return errors.Fmt("parse SSH config: %w", err)
 		}
 	case "StrictHostKeyChecking", "UserKnownHostsFile":
 		// Ignored, InsecureIgnoreHostKey is used for all connections.
@@ -270,7 +270,7 @@ func (s *section) parseProxyCommand(tokens []string) error {
 				case "-CAfile":
 					pem, err := os.ReadFile(value)
 					if err != nil {
-						return errors.Annotate(err, "parse SSH ProxyCommand").Err()
+						return errors.Fmt("parse SSH ProxyCommand: %w", err)
 					}
 					rootCAs := x509.NewCertPool()
 					if ok := rootCAs.AppendCertsFromPEM(pem); !ok {
@@ -348,7 +348,7 @@ func FromClientConfig(clientConfig *ssh.ClientConfig) (Config, error) {
 		auth: clientConfig.Auth,
 	}
 	if err := c.addClientConfig([]string{"*"}, clientConfig); err != nil {
-		return nil, errors.Annotate(err, "from client config").Err()
+		return nil, errors.Fmt("from client config: %w", err)
 	}
 	return c, nil
 }
