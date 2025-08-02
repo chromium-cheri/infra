@@ -59,26 +59,26 @@ func (c *listActionsRun) Run(a subcommands.Application, args []string, env subco
 
 func (c *listActionsRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) > 0 {
-		return errors.Reason("list-actions: positional arguments not supported").Err()
+		return errors.New("list-actions: positional arguments not supported")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	kClient, err := client.NewClient(ctx, c.commonFlags.MustSelectKarteConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	res, err := kClient.ListActions(ctx, &kartepb.ListActionsRequest{
 		PageSize: defaultPageSize,
 		Filter:   c.filter,
 	})
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	b, err := json.MarshalIndent(res, "", "    ")
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	fmt.Fprintf(a.GetOut(), "%s\n", string(b))
 	return nil

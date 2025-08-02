@@ -62,7 +62,7 @@ func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateAct
 	// end time using IDs whose lexicographic sort order takes the current timestamp into account.
 	name, err := identifiers.Get(ctx).IDForAction(ctx, req.GetAction())
 	if err != nil {
-		return nil, errors.Annotate(err, "create action").Err()
+		return nil, errors.Fmt("create action: %w", err)
 	}
 	req.Action.Name = name
 
@@ -70,7 +70,7 @@ func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateAct
 	actionEntity, err := convertActionToActionEntity(req.GetAction())
 	if err != nil {
 		logging.Errorf(ctx, "Error converting action: %s", err)
-		return nil, errors.Annotate(err, "create action").Err()
+		return nil, errors.Fmt("create action: %w", err)
 	}
 	if req.GetAction().GetStoragePolicy().GetStoragePolicy() == kartepb.StoragePolicy_SKIP {
 		logging.Infof(ctx, "Skipping writing action to datastore %q %q", req.GetAction().GetKind(), req.GetAction().GetHostname())
@@ -78,7 +78,7 @@ func (k *karteFrontend) CreateAction(ctx context.Context, req *kartepb.CreateAct
 		logging.Infof(ctx, "Writing action to datastore")
 		if err := PutActionEntities(ctx, actionEntity); err != nil {
 			logging.Errorf(ctx, "error writing action: %s", err)
-			return nil, errors.Annotate(err, "writing action to datastore").Err()
+			return nil, errors.Fmt("writing action to datastore: %w", err)
 		}
 	}
 
@@ -109,7 +109,7 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 	}
 	name, err := identifiers.Get(ctx).IDForObservation(ctx, req.GetObservation())
 	if err != nil {
-		return nil, errors.Annotate(err, "create observation").Err()
+		return nil, errors.Fmt("create observation: %w", err)
 	}
 	req.Observation.Name = name
 
@@ -118,10 +118,10 @@ func (k *karteFrontend) CreateObservation(ctx context.Context, req *kartepb.Crea
 	logging.Infof(ctx, "Creating observation associated with action %q", req.GetObservation().GetActionName())
 	observationEntity, err := convertObservationToObservationEntity(req.GetObservation())
 	if err != nil {
-		return nil, errors.Annotate(err, "create observation").Err()
+		return nil, errors.Fmt("create observation: %w", err)
 	}
 	if err := PutObservationEntities(ctx, observationEntity); err != nil {
-		return nil, errors.Annotate(err, "writing action to datastore").Err()
+		return nil, errors.Fmt("writing action to datastore: %w", err)
 	}
 
 	switch {

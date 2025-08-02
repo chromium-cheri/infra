@@ -57,15 +57,15 @@ func (c *createObservationRun) Run(a subcommands.Application, args []string, env
 // innerRun creates an observation and returns an error.
 func (c *createObservationRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) != 0 {
-		return errors.Reason("positional arguments are not accepted").Err()
+		return errors.New("positional arguments are not accepted")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "create action").Err()
+		return errors.Fmt("create action: %w", err)
 	}
 	kClient, err := client.NewClient(ctx, client.DevConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "create action").Err()
+		return errors.Fmt("create action: %w", err)
 	}
 	observation := &kartepb.Observation{
 		ActionName: c.actionName,
@@ -76,7 +76,7 @@ func (c *createObservationRun) innerRun(ctx context.Context, a subcommands.Appli
 	}
 	out, err := kClient.CreateObservation(ctx, &kartepb.CreateObservationRequest{Observation: observation})
 	if err != nil {
-		return errors.Annotate(err, "create action").Err()
+		return errors.Fmt("create action: %w", err)
 	}
 	fmt.Fprintf(a.GetOut(), "%s\n", out.String())
 	return nil

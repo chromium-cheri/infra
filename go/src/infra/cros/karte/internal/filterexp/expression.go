@@ -80,11 +80,11 @@ func Parse(program string) ([]Expression, error) {
 	}
 	env, err := cel.NewEnv()
 	if err != nil {
-		return nil, errors.Annotate(err, "parse program %q", program).Err()
+		return nil, errors.Fmt("parse program %q: %w", program, err)
 	}
 	ast, issues := env.Parse(program)
 	if err := issues.Err(); err != nil {
-		return nil, errors.Annotate(err, "parse program %q", program).Err()
+		return nil, errors.Fmt("parse program %q: %w", program, err)
 	}
 
 	var out []Expression
@@ -101,7 +101,7 @@ func Parse(program string) ([]Expression, error) {
 		hopper = hopper[0 : len(hopper)-1]
 		v, ok := current.ExprKind.(*exprpb.Expr_CallExpr)
 		if !ok {
-			return nil, errors.Reason("parse program: unexpected expression kind %q", reflect.TypeOf(current).Name()).Err()
+			return nil, errors.Fmt("parse program: unexpected expression kind %q", reflect.TypeOf(current).Name())
 		}
 		c := v.CallExpr
 		switch {
@@ -109,17 +109,17 @@ func Parse(program string) ([]Expression, error) {
 			var err error
 			hopper, err = processConjunct(hopper, c)
 			if err != nil {
-				return nil, errors.Annotate(err, "parse program").Err()
+				return nil, errors.Fmt("parse program: %w", err)
 			}
 		case isComparison(c.Function):
 			var err error
 			item, err := processComparison(out, c)
 			if err != nil {
-				return nil, errors.Annotate(err, "parse program").Err()
+				return nil, errors.Fmt("parse program: %w", err)
 			}
 			out = append(out, item)
 		default:
-			return nil, errors.Reason("parse program: unsupported top-level function %q", c.Function).Err()
+			return nil, errors.Fmt("parse program: unsupported top-level function %q", c.Function)
 		}
 	}
 
@@ -185,13 +185,13 @@ func processComparison(comparisons []Expression, e *exprpb.Expr_Call) (Expressio
 		case *exprpb.Expr_ConstExpr:
 			val, err := extractConstantValue(v.ConstExpr)
 			if err != nil {
-				return nil, errors.Annotate(err, "process comparison").Err()
+				return nil, errors.Fmt("process comparison: %w", err)
 			}
 			newExpr.Tail = append(newExpr.Tail, val)
 		case *exprpb.Expr_IdentExpr:
 			newExpr.Tail = append(newExpr.Tail, NewIdentifier(v.IdentExpr.Name))
 		default:
-			return nil, errors.Reason("process comparison: unknown argument type %q", reflect.TypeOf(item).Name()).Err()
+			return nil, errors.Fmt("process comparison: unknown argument type %q", reflect.TypeOf(item).Name())
 		}
 	}
 	return &newExpr, nil
@@ -204,6 +204,6 @@ func extractConstantValue(e *exprpb.Constant) (Expression, error) {
 	case *exprpb.Constant_StringValue:
 		return NewConstant(v.StringValue), nil
 	default:
-		return nil, errors.Reason("extract constant value: type %q not implemented", reflect.TypeOf(v).Name()).Err()
+		return nil, errors.Fmt("extract constant value: type %q not implemented", reflect.TypeOf(v).Name())
 	}
 }

@@ -31,14 +31,14 @@ type actionRangePersistOptions struct {
 func persistActionRangeImpl(ctx context.Context, a *actionRangePersistOptions) (int, error) {
 	q, err := makeQuery(a)
 	if err != nil {
-		return 0, errors.Annotate(err, "run").Err()
+		return 0, errors.Fmt("run: %w", err)
 	}
 	_, tally, err := persistActions(ctx, a, q.Query)
 	if err != nil {
-		return 0, errors.Annotate(err, "run").Err()
+		return 0, errors.Fmt("run: %w", err)
 	}
 	if err := persistObservations(ctx, a); err != nil {
-		return 0, errors.Annotate(err, "run").Err()
+		return 0, errors.Fmt("run: %w", err)
 	}
 	return tally, nil
 }
@@ -49,13 +49,13 @@ func makeQuery(a *actionRangePersistOptions) (*ActionEntitiesQuery, error) {
 	case a.startID.Before(a.stopID):
 		// Do nothing. makeQuery was called correctly, the stop time is strictly after the start time.
 	case a.startID.Equal(a.stopID):
-		return nil, errors.Reason("make query: rejecting likely erroneous call: start time and stop time are the same %q", a.startID.String()).Err()
+		return nil, errors.Fmt("make query: rejecting likely erroneous call: start time and stop time are the same %q", a.startID.String())
 	default:
-		return nil, errors.Reason("make query: invalid range %q to %q", a.startID.String(), a.stopID.String()).Err()
+		return nil, errors.Fmt("make query: invalid range %q to %q", a.startID.String(), a.stopID.String())
 	}
 	q, err := newActionNameRangeQuery(a.startID, a.stopID)
 	if err != nil {
-		return nil, errors.Annotate(err, "make query").Err()
+		return nil, errors.Fmt("make query: %w", err)
 	}
 	return q, nil
 }
@@ -113,16 +113,16 @@ func persistActions(ctx context.Context, a *actionRangePersistOptions, q *datast
 			insertBatch(ctx, a, hopper)
 		}
 		if err := insertBatch(ctx, a, hopper); err != nil {
-			return errors.Annotate(err, "persist actions").Err()
+			return errors.Fmt("persist actions: %w", err)
 		}
 		hopper = nil
 		return nil
 	})
 	if err != nil {
-		return nil, 0, errors.Annotate(err, "persist actions").Err()
+		return nil, 0, errors.Fmt("persist actions: %w", err)
 	}
 	if err := insertBatch(ctx, a, hopper); err != nil {
-		return nil, 0, errors.Annotate(err, "persist actions").Err()
+		return nil, 0, errors.Fmt("persist actions: %w", err)
 	}
 	logging.Infof(ctx, "Persist actions: offloaded %d records in total", tally)
 	return out, tally, nil
@@ -132,11 +132,11 @@ func persistActions(ctx context.Context, a *actionRangePersistOptions, q *datast
 func persistObservations(ctx context.Context, a *actionRangePersistOptions) error {
 	biggestID, err := identifiers.MakeRawID(a.startID, 0)
 	if err != nil {
-		return errors.Annotate(err, "persist actions").Err()
+		return errors.Fmt("persist actions: %w", err)
 	}
 	smallestID, err := identifiers.MakeRawID(a.stopID, 0)
 	if err != nil {
-		return errors.Annotate(err, "persist actions").Err()
+		return errors.Fmt("persist actions: %w", err)
 	}
 	var hopper []*ObservationEntity
 	query := datastore.NewQuery(ObservationKind).
@@ -151,7 +151,7 @@ func persistObservations(ctx context.Context, a *actionRangePersistOptions) erro
 		hopper = append(hopper, o)
 		if len(hopper) >= defaultBatchSize {
 			if err := insertObservationBatch(ctx, a, hopper); err != nil {
-				return errors.Annotate(err, "offloading records").Err()
+				return errors.Fmt("offloading records: %w", err)
 			}
 			hopper = nil
 		}
@@ -159,7 +159,7 @@ func persistObservations(ctx context.Context, a *actionRangePersistOptions) erro
 	})
 	logging.Errorf(ctx, "exactly %d observations processed for range [%q, %q].", tally, smallestID, biggestID)
 	if rErr != nil {
-		return errors.Annotate(rErr, "persisting observations").Err()
+		return errors.Fmt("persisting observations: %w", rErr)
 	}
 	return insertObservationBatch(ctx, a, hopper)
 }

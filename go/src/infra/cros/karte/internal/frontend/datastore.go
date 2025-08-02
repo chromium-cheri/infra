@@ -76,10 +76,10 @@ func (e *ActionEntity) Normalize() {
 func (e ActionEntity) Validate() error {
 	var errs []error
 	if e.ID == "" {
-		errs = append(errs, errors.Reason("ID cannot be empty").Err())
+		errs = append(errs, errors.New("ID cannot be empty"))
 	}
 	if len(e.ErrorReason) > maxStringFieldLength {
-		errs = append(errs, errors.Reason("ErrorReason is too long").Err())
+		errs = append(errs, errors.New("ErrorReason is too long"))
 	}
 	return errors.Join(errs...)
 }
@@ -87,11 +87,11 @@ func (e ActionEntity) Validate() error {
 // CreateActionKey creates a datastore.Key for an action.
 func CreateActionKey(ctx context.Context, t time.Time, disambiguation uint32) (*datastore.Key, error) {
 	if ok := t.Location() == time.UTC; !ok {
-		return nil, errors.Reason("create action key: location %q must be UTC", t.Location()).Err()
+		return nil, errors.Fmt("create action key: location %q must be UTC", t.Location())
 	}
 	id, err := identifiers.MakeRawID(t, disambiguation)
 	if err != nil {
-		return nil, errors.Annotate(err, "create action key").Err()
+		return nil, errors.Fmt("create action key: %w", err)
 	}
 	return datastore.KeyForObjErr(ctx, &ActionEntity{ID: id})
 }
@@ -319,13 +319,13 @@ const stopToken = "STOP 39c4bb59-2008-49c1-973c-36954c60b92c 6035406e-c3e0-4db7-
 func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*ActionEntity, ActionQueryAncillaryData, error) {
 	var d ActionQueryAncillaryData
 	if q == nil {
-		return nil, d, errors.Reason("next: action entities query cannot be nil").Err()
+		return nil, d, errors.New("next: action entities query cannot be nil")
 	}
 	switch q.Token {
 	case errToken:
-		return nil, d, errors.Reason("next: query is in error state").Err()
+		return nil, d, errors.New("next: query is in error state")
 	case stopToken:
-		return nil, d, errors.Reason("next: query is stopped").Err()
+		return nil, d, errors.New("next: query is stopped")
 	}
 	if batchSize == 0 {
 		batchSize = defaultBatchSize
@@ -336,7 +336,7 @@ func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*Act
 	if q.Token != "" {
 		cursor, err := datastore.DecodeCursor(ctx, q.Token)
 		if err != nil {
-			return nil, ActionQueryAncillaryData{}, errors.Annotate(err, "next action entity: decoding cursor").Err()
+			return nil, ActionQueryAncillaryData{}, errors.Fmt("next action entity: decoding cursor: %w", err)
 		}
 		rootedQuery = q.Query.Start(cursor)
 	}
@@ -359,7 +359,7 @@ func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*Act
 		if len(entities) >= int(batchSize) {
 			tok, err := cb()
 			if err != nil {
-				return errors.Annotate(err, "next action entity (entities: %d)", len(entities)).Err()
+				return errors.Fmt("next action entity (entities: %d): %w", len(entities), err)
 			}
 			q.Token = tok.String()
 			return nil
@@ -369,7 +369,7 @@ func (q *ActionEntitiesQuery) Next(ctx context.Context, batchSize int32) ([]*Act
 	})
 	logging.Infof(ctx, "Version range for batch %v", d)
 	if err != nil {
-		return nil, d, errors.Annotate(err, "next action entity: after running query").Err()
+		return nil, d, errors.Fmt("next action entity: after running query: %w", err)
 	}
 	return entities, d, nil
 }
@@ -388,7 +388,7 @@ func newActionEntitiesQuery(token string, filter string) (*ActionEntitiesQuery, 
 		expr,
 	)
 	if err != nil {
-		return nil, errors.Annotate(err, "make action entities query").Err()
+		return nil, errors.Fmt("make action entities query: %w", err)
 	}
 	return &ActionEntitiesQuery{
 		Token: token,
@@ -401,19 +401,19 @@ func newActionEntitiesQuery(token string, filter string) (*ActionEntitiesQuery, 
 // This query will apply to names strictly in the range [begin, end).
 func newActionNameRangeQuery(begin time.Time, end time.Time) (*ActionEntitiesQuery, error) {
 	if ok := begin.Location() == time.UTC; !ok {
-		return nil, errors.Reason("new action name range query: begin location must be UTC not %q", begin.Location().String()).Err()
+		return nil, errors.Fmt("new action name range query: begin location must be UTC not %q", begin.Location().String())
 	}
 	if ok := end.Location() == time.UTC; !ok {
-		return nil, errors.Reason("new action name range query: end location must be UTC not %q", end.Location().String()).Err()
+		return nil, errors.Fmt("new action name range query: end location must be UTC not %q", end.Location().String())
 	}
 	q := datastore.NewQuery(ActionKind)
 	// The datastore query will actually reject invalid arguments on its own, but we can give the user
 	// a better error message if we check the arguments ourselves.
 	switch {
 	case begin.After(end):
-		return nil, errors.Reason("begin time %v is after end time %v", begin, end).Err()
+		return nil, errors.Fmt("begin time %v is after end time %v", begin, end)
 	case begin.Equal(end):
-		return nil, errors.Reason("rejecting likely erroneous call: begin time %q and end time are equal %q", begin.String(), end.String()).Err()
+		return nil, errors.Fmt("rejecting likely erroneous call: begin time %q and end time are equal %q", begin.String(), end.String())
 	}
 	q = q.Gte("receive_time", begin).Lt("receive_time", end)
 	return &ActionEntitiesQuery{
@@ -442,7 +442,7 @@ func (q *ObservationEntitiesQuery) Next(ctx context.Context, batchSize int32) ([
 	if q.Token != "" {
 		cursor, err := datastore.DecodeCursor(ctx, q.Token)
 		if err != nil {
-			return nil, errors.Annotate(err, "next observation entity").Err()
+			return nil, errors.Fmt("next observation entity: %w", err)
 		}
 		rootedQuery = q.Query.Start(cursor)
 	}
@@ -457,14 +457,14 @@ func (q *ObservationEntitiesQuery) Next(ctx context.Context, batchSize int32) ([
 		if len(entities) >= int(batchSize) {
 			tok, err := cb()
 			if err != nil {
-				return errors.Annotate(err, "next observation entity").Err()
+				return errors.Fmt("next observation entity: %w", err)
 			}
 			nextToken = tok.String()
 		}
 		return nil
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "next observation entity").Err()
+		return nil, errors.Fmt("next observation entity: %w", err)
 	}
 	q.Token = nextToken
 	return entities, nil
@@ -475,14 +475,14 @@ func (q *ObservationEntitiesQuery) Next(ctx context.Context, batchSize int32) ([
 func newObservationEntitiesQuery(token string, filter string) (*ObservationEntitiesQuery, error) {
 	expr, err := filterexp.Parse(filter)
 	if err != nil {
-		return nil, errors.Annotate(err, "make observation entities query").Err()
+		return nil, errors.Fmt("make observation entities query: %w", err)
 	}
 	q, err := filterexp.ApplyConditions(
 		datastore.NewQuery(ObservationKind),
 		expr,
 	)
 	if err != nil {
-		return nil, errors.Annotate(err, "make observation entities query").Err()
+		return nil, errors.Fmt("make observation entities query: %w", err)
 	}
 	return &ObservationEntitiesQuery{
 		Token: token,
@@ -536,7 +536,7 @@ func PutActionEntities(ctx context.Context, entities ...*ActionEntity) error {
 func GetActionEntityByID(ctx context.Context, id string) (*ActionEntity, error) {
 	actionEntity := &ActionEntity{ID: id}
 	if err := datastore.Get(ctx, actionEntity); err != nil {
-		return nil, errors.Annotate(err, "get action entity by id").Err()
+		return nil, errors.Fmt("get action entity by id: %w", err)
 	}
 	return actionEntity, nil
 }
@@ -562,7 +562,7 @@ func PutObservationEntities(ctx context.Context, entities ...*ObservationEntity)
 	// autogenerated behind the scenes.
 	for _, entity := range entities {
 		if entity.ID == "" {
-			return errors.Reason("put action: entity with empty ID").Err()
+			return errors.New("put action: entity with empty ID")
 		}
 	}
 	return datastore.Put(ctx, entities)

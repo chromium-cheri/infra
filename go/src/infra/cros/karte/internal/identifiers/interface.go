@@ -97,7 +97,7 @@ func (s *naiveStrategy) IDForAction(ctx context.Context, _ *kartepb.Action) (str
 	defer s.Unlock()
 	out, err := MakeRawID(clock.Now(ctx).UTC(), s.counter)
 	if err != nil {
-		return "", errors.Annotate(err, "id for action").Err()
+		return "", errors.Fmt("id for action: %w", err)
 	}
 	s.counter -= 1
 	return out, nil
@@ -109,7 +109,7 @@ func (s *naiveStrategy) IDForObservation(ctx context.Context, _ *kartepb.Observa
 	defer s.Unlock()
 	out, err := MakeRawID(clock.Now(ctx).UTC(), s.counter)
 	if err != nil {
-		return "", errors.Annotate(err, "id for observation").Err()
+		return "", errors.Fmt("id for observation: %w", err)
 	}
 	s.counter -= 1
 	return out, nil
@@ -130,7 +130,7 @@ func MakeRawID(t time.Time, disambiguation uint32) (string, error) {
 		return "", errors.New("make id: timestamp is zero")
 	}
 	if ok := t.Location() == time.UTC; !ok {
-		return "", errors.Reason("make id: location must be UTC not %q", t.Location().String()).Err()
+		return "", errors.Fmt("make id: location must be UTC not %q", t.Location().String())
 	}
 
 	// TODO(b/248630633): Add support for sub-seconds.
@@ -144,7 +144,7 @@ func MakeRawID(t time.Time, disambiguation uint32) (string, error) {
 		Disambiguation: disambiguation,
 	}).Encoded()
 	if err != nil {
-		return "", errors.Annotate(err, "make raw id").Err()
+		return "", errors.Fmt("make raw id: %w", err)
 	}
 	return str, nil
 }

@@ -57,15 +57,15 @@ func (c *persistActionRangeRun) Run(a subcommands.Application, args []string, en
 // innerRun validates arguments and performs the RPC call.
 func (c *persistActionRangeRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) != 0 {
-		return errors.Reason("persist action range does not take positional args").Err()
+		return errors.New("persist action range does not take positional args")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "persist action range").Err()
+		return errors.Fmt("persist action range: %w", err)
 	}
 	kClient, err := client.NewClient(ctx, client.DevConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "persist action range").Err()
+		return errors.Fmt("persist action range: %w", err)
 	}
 	marshalIndent := jsonpb.Marshaler{
 		Indent: "  ",
@@ -81,7 +81,7 @@ func (c *persistActionRangeRun) innerRun(ctx context.Context, a subcommands.Appl
 	marshalIndent.Marshal(a.GetErr(), req)
 	res, err := kClient.PersistActionRange(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "persist action range").Err()
+		return errors.Fmt("persist action range: %w", err)
 	}
 	return errors.WrapIf(marshalIndent.Marshal(a.GetErr(), res), "marshal JSON")
 }

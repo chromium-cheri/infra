@@ -14,10 +14,10 @@ import (
 // a no-op.
 func (o *Observation) Save() (map[string]bigquery.Value, string, error) {
 	if o == nil {
-		return nil, "", errors.Reason("action save: refusing to insert empty action").Err()
+		return nil, "", errors.New("action save: refusing to insert empty action")
 	}
 	if o.GetName() == "" {
-		return nil, "", errors.Reason("action save: refusing to insert action with empty name").Err()
+		return nil, "", errors.New("action save: refusing to insert action with empty name")
 	}
 
 	// NOTE: The NoDedupeID feature is experimental.

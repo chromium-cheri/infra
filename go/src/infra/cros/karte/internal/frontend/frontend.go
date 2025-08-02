@@ -50,12 +50,12 @@ func (k *karteFrontend) GetProjectID() string {
 func (k *karteFrontend) ListActions(ctx context.Context, req *kartepb.ListActionsRequest) (*kartepb.ListActionsResponse, error) {
 	q, err := newActionEntitiesQuery(req.GetPageToken(), req.GetFilter())
 	if err != nil {
-		return nil, errors.Annotate(err, "list actions").Err()
+		return nil, errors.Fmt("list actions: %w", err)
 	}
 
 	es, _, err := q.Next(ctx, req.GetPageSize())
 	if err != nil {
-		return nil, errors.Annotate(err, "list actions (page size: %d)", req.GetPageSize()).Err()
+		return nil, errors.Fmt("list actions (page size: %d): %w", req.GetPageSize(), err)
 	}
 	var actions []*kartepb.Action
 	for _, e := range es {
@@ -71,11 +71,11 @@ func (k *karteFrontend) ListActions(ctx context.Context, req *kartepb.ListAction
 func (k *karteFrontend) ListObservations(ctx context.Context, req *kartepb.ListObservationsRequest) (*kartepb.ListObservationsResponse, error) {
 	q, err := newObservationEntitiesQuery(req.GetPageToken(), req.GetFilter())
 	if err != nil {
-		return nil, errors.Annotate(err, "list observations").Err()
+		return nil, errors.Fmt("list observations: %w", err)
 	}
 	es, err := q.Next(ctx, req.GetPageSize())
 	if err != nil {
-		return nil, errors.Annotate(err, "list observations (page size: %d)", req.GetPageSize()).Err()
+		return nil, errors.Fmt("list observations (page size: %d): %w", req.GetPageSize(), err)
 	}
 	var observations []*kartepb.Observation
 	for _, e := range es {
@@ -96,7 +96,7 @@ func (k *karteFrontend) ListObservations(ctx context.Context, req *kartepb.ListO
 func (k *karteFrontend) PersistToBigquery(ctx context.Context, req *kartepb.PersistToBigqueryRequest) (*kartepb.PersistToBigqueryResponse, error) {
 	intervalStart, intervalEnd, err := makeAlignedIntervalStrictlyInPast(time.Now().UTC(), 10*time.Minute)
 	if err != nil {
-		return nil, errors.Annotate(err, "persist to bigquery").Err()
+		return nil, errors.Fmt("persist to bigquery: %w", err)
 	}
 	resp, err := k.PersistActionRange(
 		ctx,
@@ -137,7 +137,7 @@ func InstallServices(k KarteFrontend, srv grpc.ServiceRegistrar) {
 func makeAlignedIntervalStrictlyInPast(t time.Time, d time.Duration) (time.Time, time.Time, error) {
 	var zero time.Time
 	if ok := t.Location() == time.UTC; !ok {
-		return zero, zero, errors.Reason("aligned interval strictly in past: unexpected location %q", t.Location().String()).Err()
+		return zero, zero, errors.Fmt("aligned interval strictly in past: unexpected location %q", t.Location().String())
 	}
 	endTime := t.Truncate(d).UTC()
 	startTime := endTime.Add(-d).UTC()

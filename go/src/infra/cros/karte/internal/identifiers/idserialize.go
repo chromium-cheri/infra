@@ -44,19 +44,19 @@ func (i *idInfo) VersionlessBytes() ([]byte, error) {
 // Encoded converts an idInfo into lex64, which preserves lexicographic order.
 func (i *idInfo) Encoded() (string, error) {
 	if i.Version == "" {
-		return "", errors.Reason("encoded: version cannot be empty").Err()
+		return "", errors.New("encoded: version cannot be empty")
 	}
 	bytes, err := i.VersionlessBytes()
 	if err != nil {
-		return "", errors.Annotate(err, "encoded").Err()
+		return "", errors.Fmt("encoded: %w", err)
 	}
 	encoding, err := lex64.GetEncoding(lex64.V1)
 	if err != nil {
-		return "", errors.Annotate(err, "encode").Err()
+		return "", errors.Fmt("encode: %w", err)
 	}
 	encoded, err := lex64.Encode(encoding, bytes)
 	if err != nil {
-		return "", errors.Annotate(err, "encoded").Err()
+		return "", errors.Fmt("encoded: %w", err)
 	}
 	return fmt.Sprintf("%s%s", i.Version, encoded), nil
 }

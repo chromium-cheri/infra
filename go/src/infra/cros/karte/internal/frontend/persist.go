@@ -34,7 +34,7 @@ func (k *karteFrontend) PersistAction(ctx context.Context, req *kartepb.PersistA
 	ent.ID = id
 	if err := datastore.Get(ctx, &ent); err != nil {
 		logging.Errorf(ctx, "Cannot retrieve action: %s", err)
-		return nil, errors.Annotate(err, "persist action").Err()
+		return nil, errors.Fmt("persist action: %w", err)
 	}
 	valueSaver := ent.ConvertToValueSaver()
 	logging.Infof(ctx, "beginning to insert record to bigquery")
@@ -88,17 +88,17 @@ const timeRanges = 10
 // persistActionRangeImpl is the implementation of persist range action.
 func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersister, req *kartepb.PersistActionRangeRequest) (*kartepb.PersistActionRangeResponse, error) {
 	if req.GetStartVersion() != "" && req.GetStartVersion() != "zzzz" {
-		return nil, errors.Reason("unsupported version %q", req.GetStartVersion()).Err()
+		return nil, errors.Fmt("unsupported version %q", req.GetStartVersion())
 	}
 	if req.GetStopVersion() != "" && req.GetStopVersion() != "zzzz" {
-		return nil, errors.Reason("unsupported version %q", req.GetStopVersion()).Err()
+		return nil, errors.Fmt("unsupported version %q", req.GetStopVersion())
 	}
 
 	start := req.GetStartTime()
 	stop := req.GetStopTime()
 	times, err := splitTimeRange(scalars.ConvertTimestampPtrToTime(start), scalars.ConvertTimestampPtrToTime(stop), timeRanges)
 	if err != nil {
-		return nil, errors.Annotate(err, "persist action range impl").Err()
+		return nil, errors.Fmt("persist action range impl: %w", err)
 	}
 
 	var createdRecords = int32(0)
@@ -117,7 +117,7 @@ func (*karteFrontend) persistActionRangeImpl(ctx context.Context, client bqPersi
 			if err != nil {
 				merrMutex.Lock()
 				defer merrMutex.Unlock()
-				merr = append(merr, errors.Annotate(err, "persist action range impl").Err())
+				merr = append(merr, errors.Fmt("persist action range impl: %w", err))
 				return
 			}
 			atomic.AddInt32(&createdRecords, int32(tally))
@@ -167,22 +167,22 @@ func scaleNanoseconds(nanoseconds int64, scale float64) time.Duration {
 func validateSplitTimeRange(start time.Time, stop time.Time, entries int) (time.Duration, error) {
 	switch {
 	case start.Location() != time.UTC:
-		return 0, errors.Reason("split time range: start time must be UTC not %q", start.Location().String()).Err()
+		return 0, errors.Fmt("split time range: start time must be UTC not %q", start.Location().String())
 	case stop.Location() != time.UTC:
-		return 0, errors.Reason("split time range: stop time must be UTC not %q", start.Location().String()).Err()
+		return 0, errors.Fmt("split time range: stop time must be UTC not %q", start.Location().String())
 	case start.Equal(stop):
-		return 0, errors.Reason("split time range: start time cannot equal stop time %q", start.String()).Err()
+		return 0, errors.Fmt("split time range: start time cannot equal stop time %q", start.String())
 	case start.After(stop):
-		return 0, errors.Reason("split time range: start time cannot occur after stop %q", stop.String()).Err()
+		return 0, errors.Fmt("split time range: start time cannot occur after stop %q", stop.String())
 	case entries <= 0:
-		return 0, errors.Reason("split time range: invalid number of entries %d", entries).Err()
+		return 0, errors.Fmt("split time range: invalid number of entries %d", entries)
 	}
 	duration := stop.Sub(start)
 	switch {
 	case duration.Microseconds() < 1:
-		return 0, errors.Reason("split time range: start %q and stop %q must differ by at least one microsecond", start.String(), stop.String()).Err()
+		return 0, errors.Fmt("split time range: start %q and stop %q must differ by at least one microsecond", start.String(), stop.String())
 	case duration.Hours() > 30*60:
-		return 0, errors.Reason("split time range: start %q and stop %q must differ by at most 30 days", start.String(), stop.String()).Err()
+		return 0, errors.Fmt("split time range: start %q and stop %q must differ by at most 30 days", start.String(), stop.String())
 	}
 	return duration, nil
 }

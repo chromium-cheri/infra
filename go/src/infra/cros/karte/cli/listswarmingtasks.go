@@ -54,15 +54,15 @@ const listSwarmingTasksNumEvents = 1000
 // and then tallies how many of them belong to each swarming task ID.
 func (c *listSwarmingTasksRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) > 0 {
-		return errors.Reason("list-actions: positional arguments not supported").Err()
+		return errors.New("list-actions: positional arguments not supported")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	kClient, err := client.NewClient(ctx, client.DevConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	// Just list the swarming tasks regardless. We *could* only check for plan:... events in Karte, but this is optimistic.
 	res, err := kClient.ListActions(ctx, &kartepb.ListActionsRequest{
@@ -70,7 +70,7 @@ func (c *listSwarmingTasksRun) innerRun(ctx context.Context, a subcommands.Appli
 		Filter:   "",
 	})
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	var swarmingTasks []string
 	swarmingTasksSeenTally := make(map[string]int)
