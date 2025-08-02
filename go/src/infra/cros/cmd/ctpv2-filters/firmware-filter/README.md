@@ -167,6 +167,18 @@ eval `infra/go/env.py` && \
   go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/... )
 ```
 
+## Do all the things
+
+```shell
+cd ~/infra && \
+eval `infra/go/env.py` && \
+( cd infra/go/src/infra && \
+  go fmt go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter && \
+  golangci-lint run --fix cros/cmd/ctpv2-filters/firmware-filter/... && \
+  go test go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter/... && \
+  go install go.chromium.org/infra/cros/cmd/ctpv2-filters/firmware-filter)
+```
+
 ## Locally
 
 1.  Get a request.json from a luci job such as

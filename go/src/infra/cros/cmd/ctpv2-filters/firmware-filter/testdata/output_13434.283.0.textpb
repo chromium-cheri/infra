@@ -4735,6 +4735,10 @@ suite_info {
                 value: "partner-metadata"
               }
               dynamic_deps {
+                key: "startupRequest.lsNexusAddr"
+                value: "lsnexus_primary"
+              }
+              dynamic_deps {
                 key: "startupRequest.servoNexusAddr"
                 value: "servo-nexus_primary"
               }
