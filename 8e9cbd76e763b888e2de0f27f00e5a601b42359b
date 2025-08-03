@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080046da_fe1ddd01",
+        "filename": "go/src/infra/.golangci.yml",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-03T22:12:26Z",
+      "side": 1,
+      "message": "fyi @gregorynisbet@google.com @iannucci@google.com this change needs minor fix for siso presubmit: https://chromium-review.googlesource.com/c/infra/infra/+/6816643",
+      "revId": "8e9cbd76e763b888e2de0f27f00e5a601b42359b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
