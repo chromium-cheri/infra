@@ -2261,6 +2261,26 @@
       "model": "sundance"
     },
     {
+      "device_id": 832,
+      "soc": "Alderlake-N",
+      "form_factor": "CLAMSHELL",
+      "soc_vendor": "Intel",
+      "architecture": "X86_64",
+      "device_type": "DEVICE",
+      "build_targets": "nirva",
+      "model": "telithn50"
+    },
+    {
+      "device_id": 831,
+      "soc": "Alderlake-N",
+      "form_factor": "CLAMSHELL",
+      "soc_vendor": "Intel",
+      "architecture": "X86_64",
+      "device_type": "DEVICE",
+      "build_targets": "nirva",
+      "model": "telticn50"
+    },
+    {
       "device_id": 674,
       "soc": "Alderlake-N",
       "form_factor": "CLAMSHELL",

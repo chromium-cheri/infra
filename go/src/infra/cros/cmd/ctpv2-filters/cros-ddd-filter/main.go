@@ -46,9 +46,13 @@ func (ddd *Filter3D) Executor(req *ctpApi.InternalTestplan, log *log.Logger, com
 	// Convert InternalTestplan to a list of requestTestCaseVariants
 	requests := []*requestTestCaseVariants{}
 	tcSkippedDeps := map[string][]string{}
-	pool := req.SuiteInfo.SuiteMetadata.Pool
+	pool := req.SuiteInfo.SuiteMetadata.GetPool()
+	suiteVariantCategory := ""
 	for _, testCase := range req.TestCases {
-		testCaseName := testCase.Name
+		testCaseName := testCase.GetName()
+		if suiteVariantCategory != "" {
+			testCase.GetMetadata().GetTestCaseInfo().VariantCategory = &ctpApi.DDDVariantCategory{Value: suiteVariantCategory}
+		}
 		dddVariant, skippedDeps := getTestCaseVariantExpression(testCase, log)
 		tcSkippedDeps[testCaseName] = skippedDeps
 		requests = append(requests, &requestTestCaseVariants{
@@ -90,14 +94,14 @@ func (ddd *Filter3D) Executor(req *ctpApi.InternalTestplan, log *log.Logger, com
 			// An equivalent swarming definition if a tuple of device constraints and a build variant software image,
 			ctpTargets := []*ctpApi.SwarmingDefinition{}
 			for _, possibleTargetOfVariant := range variant.Targets {
-				hwid := possibleTargetOfVariant.DeviceId
+				hwid := possibleTargetOfVariant.GetDeviceId()
 
 				// swarming expects board/model to be lowercase.
-				board := strings.ToLower(possibleTargetOfVariant.Info.Board)
-				model := strings.ToLower(possibleTargetOfVariant.Info.Model)
-				imageVariant := possibleTargetOfVariant.Info.ImageVariant
+				board := strings.ToLower(possibleTargetOfVariant.GetInfo().GetBoard())
+				model := strings.ToLower(possibleTargetOfVariant.GetInfo().GetModel())
+				imageVariant := possibleTargetOfVariant.GetInfo().GetImageVariant()
 				formattedLabels := []string{}
-				for _, sl := range possibleTargetOfVariant.Info.SwarmingLabels {
+				for _, sl := range possibleTargetOfVariant.GetInfo().GetSwarmingLabels() {
 					combined := fmt.Sprintf("%s:%s", sl.Label, sl.Value)
 					formattedLabels = append(formattedLabels, combined)
 				}
@@ -105,7 +109,13 @@ func (ddd *Filter3D) Executor(req *ctpApi.InternalTestplan, log *log.Logger, com
 
 				// Check if the solution exists the possible HW dimensions for the suite.
 				// If not, then do not add the hw as a target.
-				possible, foundCache = isPossible(req, board, imageVariant, foundCache, oldProto)
+				possible, foundCache = isPossible(
+					req,
+					board,
+					model,
+					imageVariant,
+					foundCache,
+				)
 				if !possible {
 					continue
 				}
