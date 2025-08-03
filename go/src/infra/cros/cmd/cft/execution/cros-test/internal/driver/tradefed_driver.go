@@ -73,7 +73,7 @@ func detectTradefedType() {
 	}
 }
 
-func isAospTradefed() bool {
+var isAospTradefed = func() bool {
 	return tradefedType == "aosp"
 }
 

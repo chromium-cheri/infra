@@ -311,6 +311,95 @@ func TestGetArchFromBoard(t *testing.T) {
 	})
 }
 
+func TestFormatTestName(t *testing.T) {
+	t.Parallel()
+
+	// We store the original function and restore it after the test finishes to avoid side effects.
+	originalIsAospTradefed := isAospTradefed
+	defer func() {
+		isAospTradefed = originalIsAospTradefed
+	}()
+
+	ftt.Run("FormatTestName test suite", t, func(t *ftt.Test) {
+		testCases := []struct {
+			name     string
+			input    string
+			isAosp   bool
+			expected string
+		}{
+			{
+				name:     "Standard test name without spaces",
+				input:    "test_case_1",
+				isAosp:   false,
+				expected: "test_case_1",
+			},
+			{
+				name:     "Standard test name with spaces",
+				input:    "test case with spaces",
+				isAosp:   false,
+				expected: "\"test case with spaces\"",
+			},
+			{
+				name:     "Standard test name with spaces in AOSP environment",
+				input:    "test case with spaces",
+				isAosp:   true,
+				expected: "test case with spaces",
+			},
+			{
+				name:     "Test name with Tradefed prefix",
+				input:    "tradefed.cts.test_case_2",
+				isAosp:   false,
+				expected: "test_case_2",
+			},
+			{
+				name:     "Test name with Tradefed prefix and spaces",
+				input:    "tradefed.cts.test case two",
+				isAosp:   false,
+				expected: "\"test case two\"",
+			},
+			{
+				name:     "Test name with Tradefed prefix and spaces in AOSP environment",
+				input:    "tradefed.cts.test case two",
+				isAosp:   true,
+				expected: "test case two",
+			},
+			{
+				name:     "Test name with unknown suite prefix",
+				input:    "unknown.test_case_4",
+				isAosp:   false,
+				expected: "unknown.test_case_4",
+			},
+			{
+				name:     "Empty input string",
+				input:    "",
+				isAosp:   false,
+				expected: "",
+			},
+			{
+				name:     "Input is only a suite prefix",
+				input:    "tradefed.cts.",
+				isAosp:   false,
+				expected: "",
+			},
+		}
+
+		for _, tc := range testCases {
+			ftt.Run(tc.name, t.T, func(t *ftt.Test) {
+				// Set the mock behavior for this specific sub-test.
+				isAospTradefed = func() bool {
+					return tc.isAosp
+				}
+
+				// Call the function under test.
+				actual := formatTestName(tc.input)
+
+				// Use truth assertions for a cleaner and more readable check.
+				assert.Loosely(t, actual, should.Equal(tc.expected))
+			})
+		}
+	})
+}
+
 func TestExtractBuildInfoFromTest(t *testing.T) {
 	t.Parallel()
 
