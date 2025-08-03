@@ -34,6 +34,7 @@ class Pools(Enum):
   _CROS_AV_ANALYSIS = 'cros_av_analysis'
   _CROS_FW_QUAL = 'cros_fw_qual'
   _CROSBOLT_SATLAB = 'crosbolt-satlab'
+  _CROSS_DEVICE_MULTI_CB_WIFI = 'cross_device_multi_cb_wifi'
   _CTRP_POOL = 'ctrp-pool'
   _CTS_CAMERABOX = 'cts_camerabox'
   _DANIEL_SATLAB = 'daniel_satlab'
