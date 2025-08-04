@@ -69,6 +69,24 @@
       "parentUuid": "a974786e_f2509007",
       "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "865f13ef_57429c5b",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2025-08-04T17:23:36Z",
+      "side": 1,
+      "message": "I think we can just add AL for now to avoid confusion, and we can always add more later if they nee any addition features. Also I think for for partners we might want to disable ATI link because partner may not have access to it.",
+      "parentUuid": "25ffc9e3_e35f8a4a",
+      "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
