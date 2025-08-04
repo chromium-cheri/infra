@@ -57,10 +57,6 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: setting up Gerrit client").Err()
 	}
-	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
-	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
-	}
 
 	// Determine Scheduke instance to send requests to.
 	baseURL := schedukeProdURL
@@ -81,7 +77,6 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
-		dmPools:            dmPools,
 	}
 
 	// Ping Scheduke base URL to confirm IAM works; don't use exponential backoff
@@ -103,10 +98,6 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 	gc, err := SilentLoginHTTPClient(ctx, gerritAuthOpts)
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForLUCIExe: setting up Gerrit client").Err()
-	}
-	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
-	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -130,7 +121,6 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
-		dmPools:            dmPools,
 	}, nil
 }
 
@@ -142,10 +132,6 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	gc, err := GCPHTTPClient(ctx, gerritRPCOpts)
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: seeting up Gerrit client").Err()
-	}
-	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
-	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: failed to fetch dm pools").Err()
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -166,7 +152,6 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
-		dmPools:            dmPools,
 	}, nil
 }
 
@@ -441,7 +426,8 @@ func (s *SchedukeClient) CancelTasks(taskStateIDs []int64, users, deviceNames []
 // ShouldUseDM returns a bool indicating whether a task request with the given
 // pool should enable the Device Manager experiment.
 func ShouldUseDM(ctx context.Context, c clientThatSendsRequests, pool string, dmPools ...string) (bool, error) {
-	return AnyStringInGerritList(ctx, c, []string{pool}, DmPoolsURL, dmPools)
+	_, exists := DMPools[pool]
+	return exists, nil
 }
 
 // schedukeParams converts a list of task state IDs, users, and device names to
