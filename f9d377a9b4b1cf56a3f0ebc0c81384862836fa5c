@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02650ed9_05e59836",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-04T20:43:08Z",
+      "side": 1,
+      "message": "q: just wonder if we can have something like a `Wrap` function instead of `Fmt` as param for test is extra complication.",
+      "range": {
+        "startLine": 544,
+        "startChar": 21,
+        "endLine": 544,
+        "endChar": 25
+      },
+      "revId": "f9d377a9b4b1cf56a3f0ebc0c81384862836fa5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
