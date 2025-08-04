@@ -22,6 +22,30 @@
       },
       "revId": "7debc17e46d52d7f71d50b8d4d2f02ec257d1ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0d95fe_1001c62a",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-08-04T19:49:18Z",
+      "side": 1,
+      "message": "This is a fleet interface and i don\u0027t want to change their interface here",
+      "parentUuid": "e5f624e9_241a648f",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 1
+      },
+      "revId": "7debc17e46d52d7f71d50b8d4d2f02ec257d1ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
