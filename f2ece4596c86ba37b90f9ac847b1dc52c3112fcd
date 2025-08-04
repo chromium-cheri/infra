@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42520536_9e121729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-04T22:25:57Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "f2ece4596c86ba37b90f9ac847b1dc52c3112fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1964a0be_c2a69c16",
+        "filename": "go/src/infra/cros/karte/api/service.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-04T22:25:57Z",
+      "side": 1,
+      "message": "nits: i think we can uncomment it as needed for implementation before we can uncomment rpc.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 3
+      },
+      "revId": "f2ece4596c86ba37b90f9ac847b1dc52c3112fcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
