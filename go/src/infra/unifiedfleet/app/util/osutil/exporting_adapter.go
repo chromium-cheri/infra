@@ -802,12 +802,12 @@ func createDutLabels(machine *ufspb.Machine, devConfig *deviceconfig.Config, osT
 func AdaptToV1DutSpec(data *ufspb.ChromeOSDeviceData, devConfig *deviceconfig.Config) (dut *inventory.DeviceUnderTest, err error) {
 	defer func() {
 		if r := recover(); r != nil {
-			err = errors.Reason("Recovered from %v\n%s", r, debug.Stack()).Err()
+			err = errors.Fmt("Recovered from %v\n%s", r, debug.Stack())
 		}
 	}()
 
 	if data.GetLabConfig() == nil {
-		return nil, errors.Reason("chromeosdevicedata is nil to adapt").Err()
+		return nil, errors.New("chromeosdevicedata is nil to adapt")
 	}
 	if data.GetLabConfig().GetChromeosMachineLse().GetDeviceLse().GetDut() != nil {
 		return adaptV2DutToV1DutSpec(data, devConfig)

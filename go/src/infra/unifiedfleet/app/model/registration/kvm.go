@@ -58,11 +58,11 @@ func (e *KVMEntity) Validate() error {
 func newKVMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.KVM)
 	if p.GetName() == "" {
-		return nil, errors.Reason("Empty KVM ID").Err()
+		return nil, errors.New("Empty KVM ID")
 	}
 	kvm, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal KVM %s", p).Err()
+		return nil, errors.Fmt("fail to marshal KVM %s: %w", p, err)
 	}
 	return &KVMEntity{
 		ID:               p.GetName(),

@@ -22,7 +22,7 @@ func (frontend *FleetConsoleFrontend) ScheduleBuild(ctx context.Context, req *fl
 
 	bbClient, clientErr := bbclient.CreateBBClient(ctx)
 	if clientErr != nil {
-		return nil, errors.Annotate(clientErr, "ScheduleBuild: failed to create bb client").Err()
+		return nil, errors.Fmt("ScheduleBuild: failed to create bb client: %w", clientErr)
 	}
 
 	params := &buildbucket.ScheduleLabpackTaskParams{
@@ -34,7 +34,7 @@ func (frontend *FleetConsoleFrontend) ScheduleBuild(ctx context.Context, req *fl
 
 	buildURL, buildID, err := bbClient.CreateLabpackTask(ctx, params, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "ScheduleBuild: failed to create labpack task").Err()
+		return nil, errors.Fmt("ScheduleBuild: failed to create labpack task: %w", err)
 	}
 
 	logging.Infof(ctx, "successfully scheduled build %d at %s", buildID, buildURL)

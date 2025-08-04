@@ -42,7 +42,7 @@ func (f *FleetCostFrontend) GetCostResult(ctx context.Context, req *fleetcostAPI
 	}
 	if readErr != nil && !datastore.IsErrNoSuchEntity(readErr) {
 		logging.Errorf(ctx, "Unexpected error while reading from cache for hostname=%q: %s", req.GetHostname(), readErr)
-		return nil, errors.Annotate(readErr, "get cost result").Err()
+		return nil, errors.Fmt("get cost result: %w", readErr)
 	}
 
 	logging.Infof(ctx, "really compute cost for hostname=%q", req.GetHostname())
@@ -64,15 +64,15 @@ func (f *FleetCostFrontend) getCostResultImpl(ctx context.Context, req *fleetcos
 		var err error
 		deviceDataRes, err = f.fleetClient.GetDeviceData(ctx, &ufsAPI.GetDeviceDataRequest{Hostname: req.GetHostname()})
 		if err != nil {
-			return nil, errors.Annotate(err, "get cost result").Err()
+			return nil, errors.Fmt("get cost result: %w", err)
 		}
 	}
 	res, err := controller.CalculateCostForOsResource(ctx, f.fleetClient, deviceDataRes, req)
 	if err != nil {
-		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Annotate(err, "get cost result").Err())
+		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Fmt("get cost result: %w", err))
 	}
 	if err := controller.StoreCachedCostResult(ctx, req.GetHostname(), res); err != nil {
-		logging.Errorf(ctx, "%s\n", errors.Annotate(err, "caching get cost result").Err())
+		logging.Errorf(ctx, "%s\n", errors.Fmt("caching get cost result: %w", err))
 	}
 	return res, nil
 }

@@ -33,7 +33,7 @@ const cacheAge = time.Hour
 func GetHwidData(ctx context.Context, c hwid.ClientInterface, hwid string) (data *ufspb.HwidData, err error) {
 	defer func() {
 		if r := recover(); r != nil {
-			err = errors.Reason("Recovered from %v\n%s", r, debug.Stack()).Err()
+			err = errors.Fmt("Recovered from %v\n%s", r, debug.Stack())
 		}
 	}()
 

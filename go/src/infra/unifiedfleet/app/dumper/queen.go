@@ -55,7 +55,7 @@ func pushToDroneQueen(ctx context.Context) (err error) {
 		// Set keysOnly to true to get only keys. This is faster and consumes less data.
 		lseNameHive, err := inventory.ListAllMachineLSEsNameHive(ctx)
 		if err != nil {
-			err = errors.Annotate(err, "failed to list all MachineLSEs for chrome %s namespace", ns).Err()
+			err = errors.Fmt("failed to list all MachineLSEs for chrome %s namespace: %w", ns, err)
 			logging.Errorf(ctx, err.Error())
 			return err
 		}
@@ -126,7 +126,7 @@ func getAllSchedulingUnits(ctx context.Context, keysOnly bool) ([]*ufspb.Schedul
 	for startToken := ""; ; {
 		res, nextToken, err := inventory.ListSchedulingUnits(ctx, pageSize, startToken, nil, keysOnly)
 		if err != nil {
-			return nil, errors.Annotate(err, "get all SchedulingUnits").Err()
+			return nil, errors.Fmt("get all SchedulingUnits: %w", err)
 		}
 		sUnits = append(sUnits, res...)
 		if nextToken == "" {

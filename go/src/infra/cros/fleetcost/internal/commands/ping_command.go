@@ -54,14 +54,14 @@ func (c *pingCommand) Run(a subcommands.Application, args []string, env subcomma
 func (c *pingCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "ping").Err()
+		return errors.Fmt("ping: %w", err)
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Annotate(err, "ping").Err()
+			return errors.Fmt("ping: %w", err)
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -75,7 +75,7 @@ func (c *pingCommand) innerRun(ctx context.Context, a subcommands.Application, a
 	fleetCostClient := fleetcostAPI.NewFleetCostPRPCClient(prpcClient)
 	resp, err := fleetCostClient.Ping(ctx, &fleetcostAPI.PingRequest{})
 	if err != nil {
-		return errors.Annotate(err, "ping").Err()
+		return errors.Fmt("ping: %w", err)
 	}
 	_, err = showProto(a.GetOut(), resp)
 	return errors.WrapIf(err, "ping")

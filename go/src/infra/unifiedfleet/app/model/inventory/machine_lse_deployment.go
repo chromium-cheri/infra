@@ -54,11 +54,11 @@ func (e *MachineLSEDeploymentEntity) Validate() error {
 func newMachineLSEDeploymentEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.MachineLSEDeployment)
 	if p.GetSerialNumber() == "" {
-		return nil, errors.Reason("Empty MachineLSEDeployment serial number").Err()
+		return nil, errors.New("Empty MachineLSEDeployment serial number")
 	}
 	deploymentInfo, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal deployment info %s", p).Err()
+		return nil, errors.Fmt("fail to marshal deployment info %s: %w", p, err)
 	}
 	return &MachineLSEDeploymentEntity{
 		ID:                   p.GetSerialNumber(),

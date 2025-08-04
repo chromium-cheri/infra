@@ -477,7 +477,7 @@ func (r *UpdateMachineLSERequest) Validate() error {
 	}
 	for k, v := range r.GetNetworkOptions() {
 		if err := validateNetworkOption(v); err != nil {
-			return errors.Annotate(err, "fail to validate host %s", k).Err()
+			return errors.Fmt("fail to validate host %s: %w", k, err)
 		}
 	}
 	return validateResourceName(machineLSERegex, MachineLSENameFormat, r.MachineLSE.GetName())

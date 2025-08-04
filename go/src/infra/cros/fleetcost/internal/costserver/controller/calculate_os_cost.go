@@ -39,11 +39,11 @@ func CalculateCostForOsResource(ctx context.Context, ic ufsAPI.FleetClient, devi
 		resp, err := calculateCostForSingleChromeosDut(ctx, ic, deviceDataRes.GetChromeOsDeviceData(), forgiveMissingEntries, req.GetNoUfs())
 		return resp, errors.WrapIf(err, "calculate ChromeOS device cost")
 	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_ATTACHED_DEVICE:
-		return nil, errors.Reason("%s is an attached device, support is not implemented yet.", hostname).Err()
+		return nil, errors.Fmt("%s is an attached device, support is not implemented yet.", hostname)
 	case ufsAPI.GetDeviceDataResponse_RESOURCE_TYPE_SCHEDULING_UNIT:
-		return nil, errors.Reason("%s is an scheduling unit, support is not implemented yet.", hostname).Err()
+		return nil, errors.Fmt("%s is an scheduling unit, support is not implemented yet.", hostname)
 	default:
-		return nil, errors.Reason("Cannot find a valid resource type for %s: %s", hostname, deviceDataRes.GetResourceType()).Err()
+		return nil, errors.Fmt("Cannot find a valid resource type for %s: %s", hostname, deviceDataRes.GetResourceType())
 	}
 }
 
@@ -77,30 +77,30 @@ func calculateCostForSingleChromeosDut(ctx context.Context, ic ufsAPI.FleetClien
 	// TODO: add a map that convert UFS location to cost indicator location. Hardcode to all for now.
 	location := fleetcostpb.Location_LOCATION_ALL
 	if !noUFS && dut == nil {
-		return nil, utils.MaybeErrorf(ctx, errors.Reason("%s is not a valid ChromeOS DUT", data.GetLabConfig().GetHostname()).Err())
+		return nil, utils.MaybeErrorf(ctx, errors.Fmt("%s is not a valid ChromeOS DUT", data.GetLabConfig().GetHostname()))
 	}
 
 	m := data.GetMachine().GetChromeosMachine()
 
 	sharedCost, err := getSharedCost(ctx, location, forgiveMissingEntries, pool)
 	if err != nil {
-		return nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: shared").Err()
+		return nil, errors.Fmt("calculate cost for single ChromeOS DUT: shared: %w", err)
 	}
 
 	dedicatedCost, err := getDUTDedicatedHardwareCost(ctx, m, servo, location, forgiveMissingEntries, pool)
 	if err != nil {
-		return nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: dedicated").Err()
+		return nil, errors.Fmt("calculate cost for single ChromeOS DUT: dedicated: %w", err)
 	}
 	cloudCost, err := getCloudCost(ctx, location, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "calculate cost for single ChromeOS DUT: cloud").Err()
+		return nil, errors.Fmt("calculate cost for single ChromeOS DUT: cloud: %w", err)
 	}
 
 	// Cost for labstation, which is special
 	if servo.GetServoHostname() != "" {
 		labstationCost, err := getLabstationHardwareCost(ctx, ic, servo.GetServoHostname(), location, forgiveMissingEntries)
 		if err != nil {
-			return nil, utils.MaybeErrorf(ctx, errors.Annotate(err, "calculate cost for single chromeos dut").Err())
+			return nil, utils.MaybeErrorf(ctx, errors.Fmt("calculate cost for single chromeos dut: %w", err))
 		}
 		sharedCost = append(sharedCost, utils.MakeCostReportItem("labstation", labstationCost, labstationCost, "shared"))
 	}
@@ -130,7 +130,7 @@ func calculateCostForSingleChromeosDut(ctx context.Context, ic ufsAPI.FleetClien
 func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostname string, location fleetcostpb.Location, forgiveMissingEntries bool) (float64, error) {
 	data, err := ufsFetcher.GetChromeosDeviceData(ctx, ic, hostname)
 	if err != nil {
-		return 0, utils.MaybeErrorf(ctx, errors.Annotate(err, "get labstation cost").Err())
+		return 0, utils.MaybeErrorf(ctx, errors.Fmt("get labstation cost: %w", err))
 	}
 	m := data.GetMachine().GetChromeosMachine()
 
@@ -144,7 +144,7 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return 0, utils.MaybeErrorf(ctx, errors.Annotate(err, "get labstation cost").Err())
+		return 0, utils.MaybeErrorf(ctx, errors.Fmt("get labstation cost: %w", err))
 	}
 	sharedCost += v
 
@@ -163,14 +163,14 @@ func getLabstationHardwareCost(ctx context.Context, ic ufsAPI.FleetClient, hostn
 
 	labMap, err := ufsFetcher.GetLabstationDutMapping(ctx, ic, []string{hostname})
 	if err != nil {
-		return 0, utils.MaybeErrorf(ctx, errors.Annotate(err, "get labstation cost").Err())
+		return 0, utils.MaybeErrorf(ctx, errors.Fmt("get labstation cost: %w", err))
 	}
 	if l, ok := labMap[hostname]; ok {
 		if len(l) > 0 {
 			return sharedCost / float64(len(l)), nil
 		}
 	}
-	return 0, utils.MaybeErrorf(ctx, errors.Reason("Unable to get number of DUTs under %s", hostname).Err())
+	return 0, utils.MaybeErrorf(ctx, errors.Fmt("Unable to get number of DUTs under %s", hostname))
 }
 
 // getSharedCost gets the shared costs except for labstation costs.
@@ -204,7 +204,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("server acquisition", v, v, "shared"))
 
@@ -217,7 +217,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("server maintenance", v, v, "shared"))
 
@@ -230,7 +230,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("network infra acquisition", v, v, "shared"))
 
@@ -243,7 +243,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("network infra maintenance", v, v, "shared"))
 
@@ -256,7 +256,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("quota faft opex", v, v, "shared"))
 
@@ -269,7 +269,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("connectivity and misc testbeds", v, v, "shared"))
 
@@ -282,7 +282,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("control network racks", v, v, "shared"))
 
@@ -295,7 +295,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("rack setup", v, v, "shared"))
 
@@ -308,7 +308,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("phase deployments", v, v, "shared"))
 
@@ -321,7 +321,7 @@ func getSharedCost(ctx context.Context, location fleetcostpb.Location, forgiveMi
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	sharedCost = append(sharedCost, utils.MakeCostReportItem("annual maintenance", v, v, "shared"))
 
@@ -341,11 +341,11 @@ func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, 
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "dut hardware cost for %q %q %v", m.GetBuildTarget(), location.String(), forgiveMissingEntries).Err()
+		return nil, errors.Fmt("dut hardware cost for %q %q %v: %w", m.GetBuildTarget(), location.String(), forgiveMissingEntries, err)
 	}
 	v, err := normalizeToHourlyCost(ent, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "get shared cost").Err()
+		return nil, errors.Fmt("get shared cost: %w", err)
 	}
 	out = append(out, utils.MakeCostReportItem("dut cost", v, v, "dedicated"))
 	if servo != nil {
@@ -359,7 +359,7 @@ func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, 
 		}, true, forgiveMissingEntries)
 
 		if err != nil {
-			return nil, errors.Annotate(err, "servo cost for %q %q %v", servo.GetServoType(), location.String(), forgiveMissingEntries).Err()
+			return nil, errors.Fmt("servo cost for %q %q %v: %w", servo.GetServoType(), location.String(), forgiveMissingEntries, err)
 		}
 
 		out = append(out, utils.MakeCostReportItem("servo cost", servoCost, servoCost, "dedicated"))
@@ -374,7 +374,7 @@ func getDUTDedicatedHardwareCost(ctx context.Context, m *ufspb.ChromeOSMachine, 
 		Location:      location,
 	}, true, forgiveMissingEntries)
 	if err != nil {
-		return nil, errors.Annotate(err, "testbed cost for %q %v", location.String(), forgiveMissingEntries).Err()
+		return nil, errors.Fmt("testbed cost for %q %v: %w", location.String(), forgiveMissingEntries, err)
 	}
 	out = append(out, utils.MakeCostReportItem("testbed cost", testbed, testbed, "dedicated"))
 

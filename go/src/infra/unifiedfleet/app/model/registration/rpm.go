@@ -57,11 +57,11 @@ func (e *RPMEntity) Validate() error {
 func newRPMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.RPM)
 	if p.GetName() == "" {
-		return nil, errors.Reason("Empty RPM ID").Err()
+		return nil, errors.New("Empty RPM ID")
 	}
 	rpm, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal RPM %s", p).Err()
+		return nil, errors.Fmt("fail to marshal RPM %s: %w", p, err)
 	}
 	return &RPMEntity{
 		ID:         p.GetName(),

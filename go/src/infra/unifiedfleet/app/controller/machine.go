@@ -44,7 +44,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 		hc := GetMachineHistoryClient(machine)
 		// Validate input
 		if err := validateMachineRegistration(ctx, machine); err != nil {
-			return errors.Annotate(err, "validation failed").Err()
+			return errors.Fmt("validation failed: %w", err)
 		}
 
 		// Create nics
@@ -56,7 +56,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 				nic.Zone = machine.GetLocation().GetZone().String()
 			}
 			if _, err := registration.BatchUpdateNics(ctx, nics); err != nil {
-				return errors.Annotate(err, "unable to batch update nics").Err()
+				return errors.Fmt("unable to batch update nics: %w", err)
 			}
 			// We do not save nic objects in machine table
 			machine.GetChromeBrowserMachine().NicObjects = nil
@@ -69,7 +69,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 			drac.Rack = machine.GetLocation().GetRack()
 			drac.Zone = machine.GetLocation().GetZone().String()
 			if _, err := registration.BatchUpdateDracs(ctx, []*ufspb.Drac{drac}); err != nil {
-				return errors.Annotate(err, "unable to batch update drac").Err()
+				return errors.Fmt("unable to batch update drac: %w", err)
 			}
 			// We do not save drac object in machine table
 			machine.GetChromeBrowserMachine().DracObject = nil
@@ -78,7 +78,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 		// Create the machine
 		machine.ResourceState = ufspb.State_STATE_REGISTERED
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return errors.Annotate(err, "unable to batch update machine").Err()
+			return errors.Fmt("unable to batch update machine: %w", err)
 		}
 
 		if machine.GetChromeBrowserMachine() != nil {
@@ -90,7 +90,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 				if util.IsNotFoundError(err) {
 					dr := util.FormatDeploymentRecord("", machine.GetSerialNumber())
 					if _, err := inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{dr}); err != nil {
-						return errors.Annotate(err, "unable to update deployment record").Err()
+						return errors.Fmt("unable to update deployment record: %w", err)
 					}
 					hc.LogMachineLSEDeploymentChanges(nil, dr)
 				}
@@ -106,7 +106,7 @@ func MachineRegistration(ctx context.Context, machine *ufspb.Machine) (*ufspb.Ma
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "MachineRegistration").Err()
+		return nil, errors.Fmt("MachineRegistration: %w", err)
 	}
 	publishMachinesEvent(ctx, "MachineRegistration", false, machine)
 	return machine, nil
@@ -129,12 +129,12 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 		// Get the existing/old machine
 		oldMachine, err = registration.GetMachine(ctx, machine.GetName())
 		if err != nil {
-			return errors.Annotate(err, "get machine %s failed", machine.GetName()).Err()
+			return errors.Fmt("get machine %s failed: %w", machine.GetName(), err)
 		}
 
 		// Validate input
 		if err := validateUpdateMachine(ctx, oldMachine, machine, mask); err != nil {
-			return errors.Annotate(err, "validation failed").Err()
+			return errors.Fmt("validation failed: %w", err)
 		}
 
 		// Copy for logging
@@ -176,7 +176,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 		if mask != nil && len(mask.Paths) > 0 {
 			machine, err = processMachineUpdateMask(ctx, oldMachine, machine, mask, hc)
 			if err != nil {
-				return errors.Annotate(err, "processing update mask failed").Err()
+				return errors.Fmt("processing update mask failed: %w", err)
 			}
 		} else if machine.GetLocation().GetRack() != oldMachine.GetLocation().GetRack() ||
 			machine.GetLocation().GetZone() != oldMachine.GetLocation().GetZone() {
@@ -187,13 +187,13 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 			oldIndexMap := map[string]string{
 				"zone": oldMachine.GetLocation().GetZone().String(), "rack": oldMachine.GetLocation().GetRack()}
 			if err = updateIndexingForMachineResources(ctx, oldMachine, indexMap, oldIndexMap, hc); err != nil {
-				return errors.Annotate(err, "update zone and rack indexing failed").Err()
+				return errors.Fmt("update zone and rack indexing failed: %w", err)
 			}
 		}
 
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, machine.GetResourceState()); err != nil {
-			return errors.Annotate(err, "Fail to update state of machine %s", machine.GetName()).Err()
+			return errors.Fmt("Fail to update state of machine %s: %w", machine.GetName(), err)
 		}
 
 		// Update deployment record if serial number is updated
@@ -215,7 +215,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 				}
 				dr := util.FormatDeploymentRecord(hostname, machine.GetSerialNumber())
 				if _, err := inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{dr}); err != nil {
-					return errors.Annotate(err, "unable to update deployment record").Err()
+					return errors.Fmt("unable to update deployment record: %w", err)
 				}
 				hc.LogMachineLSEDeploymentChanges(nil, dr)
 			}
@@ -224,7 +224,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 					if util.IsNotFoundError(err) {
 						logging.Infof(ctx, "no deployment record for %s", oldMachineCopy.GetSerialNumber())
 					} else {
-						return errors.Annotate(err, "unable to delete deployment record").Err()
+						return errors.Fmt("unable to delete deployment record: %w", err)
 					}
 				}
 				hc.LogMachineLSEDeploymentChanges(&ufspb.MachineLSEDeployment{SerialNumber: oldMachineCopy.GetSerialNumber()}, nil)
@@ -233,7 +233,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 
 		// update the machine
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return errors.Annotate(err, "unable to batch update machine %s", machine.Name).Err()
+			return errors.Fmt("unable to batch update machine %s: %w", machine.Name, err)
 		}
 
 		// update device labels if applicable.
@@ -247,7 +247,7 @@ func UpdateMachine(ctx context.Context, machine *ufspb.Machine, mask *field_mask
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "UpdateMachine").Err()
+		return nil, errors.Fmt("UpdateMachine: %w", err)
 	}
 	if oldMachine.GetChromeBrowserMachine() != nil {
 		// We fill the machine object with its nics/drac from nic/drac table
@@ -295,7 +295,7 @@ func UpdateDutMeta(ctx context.Context, meta *ufspb.DutMeta) error {
 		// Won't update asset as asset will be updated from Inv2 in pre-launch period, which will definitely be correct.
 		// Later when the asset info is updated from HaRT, UpdateDutMeta will be abandoned.
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return errors.Annotate(err, "Unable to update dut meta for %s", machine.Name).Err()
+			return errors.Fmt("Unable to update dut meta for %s: %w", machine.Name, err)
 		}
 		hc.LogMachineChanges(oldMachine, machine)
 		return hc.SaveChangeEvents(ctx)
@@ -345,7 +345,7 @@ func updateRecoveryDutData(ctx context.Context, dutId string, dutData *ufsAPI.Ch
 		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return errors.Annotate(err, "updateRecoveryDutData (%s)", dutId).Err()
+		return errors.Fmt("updateRecoveryDutData (%s): %w", dutId, err)
 	}
 	return nil
 }
@@ -373,7 +373,7 @@ func updateRecoveryMachineHelper(ctx context.Context, machine *ufspb.Machine, du
 	machine.GetChromeosMachine().DlmSkuId = dutData.GetDlmSkuId()
 	machine.GetChromeosMachine().StorageType = dutData.StorageType
 	if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-		return errors.Annotate(err, "Unable to update dut dutData for %s", machine.Name).Err()
+		return errors.Fmt("Unable to update dut dutData for %s: %w", machine.Name, err)
 	}
 	hc.LogMachineChanges(oldMachine, machine)
 	return hc.SaveChangeEvents(ctx)
@@ -398,7 +398,7 @@ func updateRecoveryAssetHelper(ctx context.Context, asset *ufspb.Asset, dutData 
 	asset.GetInfo().Sku = dutData.GetDeviceSku()
 	// Update the asset
 	if _, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset}); err != nil {
-		return errors.Annotate(err, "Unable to update dut asset for %s", asset.Name).Err()
+		return errors.Fmt("Unable to update dut asset for %s: %w", asset.Name, err)
 	}
 	hc.LogAssetChanges(oldAsset, asset)
 	return hc.SaveChangeEvents(ctx)
@@ -422,7 +422,7 @@ func processMachineUpdateMask(ctx context.Context, oldMachine, machine *ufspb.Ma
 			indexMap := map[string]string{"zone": machine.GetLocation().GetZone().String()}
 			oldIndexMap := map[string]string{"zone": oldMachine.GetLocation().GetZone().String()}
 			if err := updateIndexingForMachineResources(ctx, oldMachine, indexMap, oldIndexMap, hc); err != nil {
-				return oldMachine, errors.Annotate(err, "processMachineUpdateMask - failed to update zone indexing").Err()
+				return oldMachine, errors.Fmt("processMachineUpdateMask - failed to update zone indexing: %w", err)
 			}
 			if oldMachine.GetLocation() == nil {
 				oldMachine.Location = &ufspb.Location{}
@@ -436,7 +436,7 @@ func processMachineUpdateMask(ctx context.Context, oldMachine, machine *ufspb.Ma
 			indexMap := map[string]string{"rack": machine.GetLocation().GetRack()}
 			oldIndexMap := map[string]string{"rack": oldMachine.GetLocation().GetRack()}
 			if err := updateIndexingForMachineResources(ctx, oldMachine, indexMap, oldIndexMap, hc); err != nil {
-				return oldMachine, errors.Annotate(err, "processMachineUpdateMask - failed to update rack indexing").Err()
+				return oldMachine, errors.Fmt("processMachineUpdateMask - failed to update rack indexing: %w", err)
 			}
 			if oldMachine.GetLocation() == nil {
 				oldMachine.Location = &ufspb.Location{}
@@ -553,7 +553,7 @@ func updateIndexingForMachineResources(ctx context.Context, oldMachine *ufspb.Ma
 	// get MachineLSEs for indexing
 	machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", oldMachine.GetName(), false)
 	if err != nil {
-		return errors.Annotate(err, "updateIndexing - failed to query machinelses/hosts for machine %s", oldMachine.GetName()).Err()
+		return errors.Fmt("updateIndexing - failed to query machinelses/hosts for machine %s: %w", oldMachine.GetName(), err)
 	}
 	var nics []*ufspb.Nic
 	var dracs []*ufspb.Drac
@@ -563,12 +563,12 @@ func updateIndexingForMachineResources(ctx context.Context, oldMachine *ufspb.Ma
 		// get Nics for indexing
 		nics, err = registration.QueryNicByPropertyName(ctx, "machine", oldMachine.GetName(), false)
 		if err != nil {
-			return errors.Annotate(err, "updateIndexing - failed to query nics for machine %s", oldMachine.GetName()).Err()
+			return errors.Fmt("updateIndexing - failed to query nics for machine %s: %w", oldMachine.GetName(), err)
 		}
 		// get Dracs for indexing
 		dracs, err = registration.QueryDracByPropertyName(ctx, "machine", oldMachine.GetName(), false)
 		if err != nil {
-			return errors.Annotate(err, "updateIndexing - failed to query dracs for machine %s", oldMachine.GetName()).Err()
+			return errors.Fmt("updateIndexing - failed to query dracs for machine %s: %w", oldMachine.GetName(), err)
 		}
 	}
 	var vms []*ufspb.VM
@@ -576,7 +576,7 @@ func updateIndexingForMachineResources(ctx context.Context, oldMachine *ufspb.Ma
 		// get VMs for indexing
 		vms, err = inventory.QueryVMByPropertyName(ctx, "host_id", machinelses[0].GetName(), false)
 		if err != nil {
-			return errors.Annotate(err, "updateIndexing - failed to query vms for host %s", machinelses[0].GetName()).Err()
+			return errors.Fmt("updateIndexing - failed to query vms for host %s: %w", machinelses[0].GetName(), err)
 		}
 	}
 
@@ -610,19 +610,19 @@ func updateIndexingForMachineResources(ctx context.Context, oldMachine *ufspb.Ma
 	}
 
 	if _, err := inventory.BatchUpdateMachineLSEs(ctx, machinelses); err != nil {
-		return errors.Annotate(err, "updateIndexing - unable to batch update machinelses").Err()
+		return errors.Fmt("updateIndexing - unable to batch update machinelses: %w", err)
 	}
 	// update indexing for nic/drac table only for chrome browser machines.
 	if oldMachine.GetChromeBrowserMachine() != nil {
 		if _, err := registration.BatchUpdateNics(ctx, nics); err != nil {
-			return errors.Annotate(err, "updateIndexing - unable to batch update nics").Err()
+			return errors.Fmt("updateIndexing - unable to batch update nics: %w", err)
 		}
 		if _, err := registration.BatchUpdateDracs(ctx, dracs); err != nil {
-			return errors.Annotate(err, "updateIndexing - unable to batch update dracs").Err()
+			return errors.Fmt("updateIndexing - unable to batch update dracs: %w", err)
 		}
 	}
 	if _, err := inventory.BatchUpdateVMs(ctx, vms); err != nil {
-		return errors.Annotate(err, "updateIndexing - unable to batch update vms").Err()
+		return errors.Fmt("updateIndexing - unable to batch update vms: %w", err)
 	}
 	hc.LogMachineLocationChanges(machinelses, nics, dracs, vms, indexMap, oldIndexMap)
 	return nil
@@ -638,7 +638,7 @@ func updateIndexInMachine(ctx context.Context, indexName, oldValue, newValue str
 	case "rack":
 		newEntities, err = registration.QueryMachineByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query machines in rack %s", newValue).Err()
+			return errors.Fmt("failed to query machines in rack %s: %w", newValue, err)
 		}
 		for _, n := range newEntities {
 			oldCopy := proto.Clone(n).(*ufspb.Machine)
@@ -647,7 +647,7 @@ func updateIndexInMachine(ctx context.Context, indexName, oldValue, newValue str
 		}
 	}
 	if _, err := registration.BatchUpdateMachines(ctx, newEntities); err != nil {
-		return errors.Annotate(err, "failed to batch update machines").Err()
+		return errors.Fmt("failed to batch update machines: %w", err)
 	}
 	return nil
 }
@@ -677,7 +677,7 @@ func ListMachines(ctx context.Context, pageSize int32, pageToken, filter string,
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetMachineIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "ListMachines - failed to read filter for listing machines").Err()
+			return nil, "", errors.Fmt("ListMachines - failed to read filter for listing machines: %w", err)
 		}
 	}
 	filterMap = resetStateFilter(filterMap, registration.GetMachineIndexedFieldName)
@@ -767,7 +767,7 @@ func DeleteMachine(ctx context.Context, id string) error {
 
 		// 2. Check if any other resource references this machine.
 		if err = validateDeleteMachine(ctx, machine); err != nil {
-			return errors.Annotate(err, "validation failed").Err()
+			return errors.Fmt("validation failed: %w", err)
 		}
 
 		//Only for a browser machine
@@ -784,12 +784,12 @@ func DeleteMachine(ctx context.Context, id string) error {
 			}
 			for _, nicID := range nicIDs {
 				if err := deleteNicHelper(ctx, nicID, false); err != nil {
-					return errors.Annotate(err, "failed to delete associated nic %s", nicID).Err()
+					return errors.Fmt("failed to delete associated nic %s: %w", nicID, err)
 				}
 			}
 			if dracID != "" {
 				if err := deleteDracHelper(ctx, dracID, false); err != nil {
-					return errors.Annotate(err, "failed to delete associated drac %s", dracID).Err()
+					return errors.Fmt("failed to delete associated drac %s: %w", dracID, err)
 				}
 			}
 		}
@@ -804,7 +804,7 @@ func DeleteMachine(ctx context.Context, id string) error {
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return errors.Annotate(err, "DeleteMachine").Err()
+		return errors.Fmt("DeleteMachine: %w", err)
 	}
 
 	publishMachinesEvent(ctx, "DeleteMachine", true, existingMachine)
@@ -819,7 +819,7 @@ func RenameMachine(ctx context.Context, oldMachineName, newMachineName string) (
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "RenameMachine - failed to rename machine in datastore").Err()
+		return nil, errors.Fmt("RenameMachine - failed to rename machine in datastore: %w", err)
 	}
 	// Nics or Drac info not associated with CrOS machines, yet.
 	if machine.GetChromeBrowserMachine() != nil {
@@ -887,7 +887,7 @@ func renameMachineHelper(ctx context.Context, oldMachineName, newMachineName str
 	// Also Update the machine name in all the nics
 	nics, err := registration.QueryNicByPropertyName(ctx, "machine", oldMachineName, false)
 	if err != nil {
-		return errors.Annotate(err, "failed to query nics for machine %s", oldMachineName).Err()
+		return errors.Fmt("failed to query nics for machine %s: %w", oldMachineName, err)
 	}
 	for _, nic := range nics {
 		// Copy for logging
@@ -895,7 +895,7 @@ func renameMachineHelper(ctx context.Context, oldMachineName, newMachineName str
 		if strings.HasPrefix(nic.GetName(), oldMachineName+":") {
 			// Delete the nic
 			if err := registration.DeleteNic(ctx, nic.GetName()); err != nil {
-				return errors.Annotate(err, "unable to delete nic %s", nic.GetName()).Err()
+				return errors.Fmt("unable to delete nic %s: %w", nic.GetName(), err)
 			}
 			nic.Name = util.GetNewNicNameForRenameMachine(nic.GetName(), oldMachineName, newMachineName)
 		}
@@ -905,17 +905,17 @@ func renameMachineHelper(ctx context.Context, oldMachineName, newMachineName str
 	}
 	// Create/Update the Nic(s) for the machine with new name
 	if _, err = registration.BatchUpdateNics(ctx, newNics); err != nil {
-		return errors.Annotate(err, "unable to batch update nics").Err()
+		return errors.Fmt("unable to batch update nics: %w", err)
 	}
 
 	// Update the MachineLSE with new machine name and new nic name
 	if err := updateIndexInMachineLSE(ctx, "machine", oldMachineName, newMachineName, hc); err != nil {
-		return errors.Annotate(err, "failed to update indexing for hosts").Err()
+		return errors.Fmt("failed to update indexing for hosts: %w", err)
 	}
 
 	// Update Drac with new Machine name
 	if err := updateIndexInDrac(ctx, "machine", oldMachineName, newMachineName, hc); err != nil {
-		return errors.Annotate(err, "failed to update indexing for dracs").Err()
+		return errors.Fmt("failed to update indexing for dracs: %w", err)
 	}
 	return nil
 }
@@ -1046,7 +1046,7 @@ func validateDeleteMachine(ctx context.Context, machine *ufspb.Machine) error {
 func getBrowserMachine(ctx context.Context, machineName string) (*ufspb.Machine, error) {
 	machine, err := registration.GetMachine(ctx, machineName)
 	if err != nil {
-		return nil, errors.Annotate(err, "getBrowserMachine - unable to get browser machine %s", machineName).Err()
+		return nil, errors.Fmt("getBrowserMachine - unable to get browser machine %s: %w", machineName, err)
 	}
 	if machine.GetChromeBrowserMachine() == nil {
 		errorMsg := fmt.Sprintf("Machine %s is not a browser machine.", machineName)
@@ -1424,7 +1424,7 @@ func setDracToMachine(machine *ufspb.Machine, drac *ufspb.Drac) {
 func getDeleteNicIDs(ctx context.Context, machineName string) ([]string, error) {
 	nics, err := registration.QueryNicByPropertyName(ctx, "machine", machineName, true)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to query nics for machine %s", machineName).Err()
+		return nil, errors.Fmt("failed to query nics for machine %s: %w", machineName, err)
 	}
 	nicIDs := make([]string, 0, len(nics))
 	for _, nic := range nics {
@@ -1437,7 +1437,7 @@ func getDeleteNicIDs(ctx context.Context, machineName string) ([]string, error) 
 func getDeleteDracID(ctx context.Context, machineName string) (string, error) {
 	dracs, err := registration.QueryDracByPropertyName(ctx, "machine", machineName, true)
 	if err != nil {
-		return "", errors.Annotate(err, "failed to query dracs for machine %s", machineName).Err()
+		return "", errors.Fmt("failed to query dracs for machine %s: %w", machineName, err)
 	}
 	if len(dracs) > 0 {
 		return dracs[0].GetName(), nil
@@ -1474,10 +1474,10 @@ func updateDeviceLabelsForMachine(ctx context.Context, machine *ufspb.Machine, m
 			logging.Infof(ctx, "fail to get hosts for machine %s", machineId)
 		} else if len(machinelses) != 0 {
 			if err = updateChromeOSDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machinelses[0], Machine: machine}, true); err != nil {
-				return errors.Annotate(err, "Error updating device labels").Err()
+				return errors.Fmt("Error updating device labels: %w", err)
 			}
 			if err = updateSchedulingUnitDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machinelses[0], Machine: machine}, true); err != nil {
-				return errors.Annotate(err, "Error updating device labels").Err()
+				return errors.Fmt("Error updating device labels: %w", err)
 			}
 		}
 	}

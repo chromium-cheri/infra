@@ -27,7 +27,7 @@ func updateAndroidHostsTable(ctx context.Context, tx *sql.Tx, host *host) error 
 		host.hostname, host.host_group, host.state,
 	)
 	if err != nil {
-		return errors.Annotate(err, "failed to update android hosts").Err()
+		return errors.Fmt("failed to update android hosts: %w", err)
 	}
 	return nil
 }

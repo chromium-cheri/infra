@@ -93,8 +93,9 @@ func updateAssetInfoHelper(ctx context.Context, info *ufspb.AssetInfo) error {
 func updateAssetHelper(ctx context.Context, iv2assetinfo *ufspb.AssetInfo) (*ufspb.Asset, error) {
 	ufsAsset, err := registration.GetAsset(ctx, iv2assetinfo.GetAssetTag())
 	if err != nil {
-		return nil, errors.Annotate(err, "updateAssetHelper - Cannot update asset [%v], not found in DS",
-			iv2assetinfo.GetAssetTag()).Err()
+		return nil, errors.Fmt("updateAssetHelper - Cannot update asset [%v], not found in DS: %w",
+			iv2assetinfo.GetAssetTag(), err)
+
 	}
 	hc := &controller.HistoryClient{}
 	// Make a copy for logging purposes
@@ -128,7 +129,7 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 		// realm check since this is an automated process.
 		machine, err := registration.GetMachine(ctx, asset.GetName())
 		if err != nil {
-			return errors.Annotate(err, "updateMachineHelper - Cannot update machine %s", asset.GetName()).Err()
+			return errors.Fmt("updateMachineHelper - Cannot update machine %s: %w", asset.GetName(), err)
 		}
 		hc := controller.GetMachineHistoryClient(machine)
 		oldMachineCopy := proto.Clone(machine).(*ufspb.Machine)
@@ -147,10 +148,10 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 		machine.GetChromeosMachine().WifiBluetooth = asset.GetInfo().GetWifiBluetooth()
 		hc.LogMachineChanges(oldMachineCopy, machine)
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return errors.Annotate(err, "updateMachineHelper - Failed to update machine %s", machine.GetName()).Err()
+			return errors.Fmt("updateMachineHelper - Failed to update machine %s: %w", machine.GetName(), err)
 		}
 		if err := hc.SaveChangeEvents(ctx); err != nil {
-			return errors.Annotate(err, "updateMachineHelper - Failed to save change events for %s", machine.GetName()).Err()
+			return errors.Fmt("updateMachineHelper - Failed to save change events for %s: %w", machine.GetName(), err)
 		}
 	}
 	// If it's not a DUT or Labstation there is no machine to update

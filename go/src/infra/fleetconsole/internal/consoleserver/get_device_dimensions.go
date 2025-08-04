@@ -25,7 +25,7 @@ func (frontend *FleetConsoleFrontend) GetDeviceDimensions(ctx context.Context, r
 	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, errors.Annotate(err, "failed to fetch user realms").Tag(grpcutil.CanceledTag).Err()
+			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch user realms: %w", err))
 		}
 
 		logging.Errorf(ctx, "failed to fetch user realms: %s", err)
@@ -35,7 +35,7 @@ func (frontend *FleetConsoleFrontend) GetDeviceDimensions(ctx context.Context, r
 	labels, err := devicesdb.GetLabels(ctx, sqldb.MustGetDB(ctx), realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, errors.Annotate(err, "failed to fetch label values").Tag(grpcutil.CanceledTag).Err()
+			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch label values: %w", err))
 		}
 
 		logging.Errorf(ctx, "failed to fetch label values: %s", err)
@@ -45,7 +45,7 @@ func (frontend *FleetConsoleFrontend) GetDeviceDimensions(ctx context.Context, r
 	baseDimensions, err := devicesdb.GetBaseDimensions(ctx, sqldb.MustGetDB(ctx), realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, errors.Annotate(err, "failed to fetch base dimension values").Tag(grpcutil.CanceledTag).Err()
+			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch base dimension values: %w", err))
 		}
 
 		logging.Errorf(ctx, "failed to fetch base dimension values: %s", err)

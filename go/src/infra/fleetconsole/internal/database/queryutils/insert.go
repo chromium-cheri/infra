@@ -67,7 +67,7 @@ func (builder *InsertBuilder) Build() (*Query, error) {
 	}
 
 	if len(builder.columns) != len(builder.values) {
-		return nil, errors.Reason("number of columns (%d) does not match number of values (%d)", len(builder.columns), len(builder.values)).Err()
+		return nil, errors.Fmt("number of columns (%d) does not match number of values (%d)", len(builder.columns), len(builder.values))
 	}
 
 	var sb strings.Builder

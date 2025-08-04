@@ -67,16 +67,16 @@ func dumpToBQ(ctx context.Context, bqClient *bigquery.Client, frequency dumperFr
 	}
 	var errs []error
 	if err := dumpConfigurations(ctx, bqClient, curTimeStr, frequency); err != nil {
-		errs = append(errs, errors.Annotate(err, "dump configurations").Err())
+		errs = append(errs, errors.Fmt("dump configurations: %w", err))
 	}
 	if err := dumpRegistration(ctx, bqClient, curTimeStr, frequency); err != nil {
-		errs = append(errs, errors.Annotate(err, "dump registrations").Err())
+		errs = append(errs, errors.Fmt("dump registrations: %w", err))
 	}
 	if err := dumpInventory(ctx, bqClient, curTimeStr, frequency); err != nil {
-		errs = append(errs, errors.Annotate(err, "dump inventories").Err())
+		errs = append(errs, errors.Fmt("dump inventories: %w", err))
 	}
 	if err := dumpState(ctx, bqClient, curTimeStr, frequency); err != nil {
-		errs = append(errs, errors.Annotate(err, "dump states").Err())
+		errs = append(errs, errors.Fmt("dump states: %w", err))
 	}
 	logging.Debugf(ctx, "Dump successfully finished")
 	return errors.Join(errs...)
