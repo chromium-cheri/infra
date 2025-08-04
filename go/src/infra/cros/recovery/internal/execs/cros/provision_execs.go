@@ -25,7 +25,7 @@ import (
 
 const (
 	provisionOSImagePath    = "gs://chromeos-throw-away-bucket/kimjae"
-	provisionOSImageVersion = "v7.0.1-a"
+	provisionOSImageVersion = "v8.0.2"
 )
 
 // provisionExec performs provisioning of the device.
