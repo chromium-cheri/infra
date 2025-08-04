@@ -63,7 +63,7 @@ func (c *printConfigRun) innerRun(a subcommands.Application, args []string, env 
 	ctx := cli.GetContext(a, c, env)
 	tn, err := buildbucket.NormalizeTaskName(c.taskName)
 	if err != nil {
-		return errors.Fmt("local recovery: %w", err)
+		return errors.Annotate(err, "local recovery").Err()
 	}
 	var ds tlw.DUTSetupType
 	switch c.deviceType {
@@ -78,11 +78,11 @@ func (c *printConfigRun) innerRun(a subcommands.Application, args []string, env 
 	case "browser":
 		ds = tlw.DUTSetupType_CROS_BROWSER
 	default:
-		return errors.Fmt("upsupported device type %s", c.deviceType)
+		return errors.Reason("upsupported device type %s", c.deviceType).Err()
 	}
 	config, err := recovery.ParsedDefaultConfiguration(ctx, tn, ds)
 	if err != nil {
-		return errors.Fmt("inner run: %w", err)
+		return errors.Annotate(err, "inner run").Err()
 	}
 	var obj any
 	if c.planName == "" {
@@ -100,7 +100,7 @@ func (c *printConfigRun) innerRun(a subcommands.Application, args []string, env 
 		}
 	}
 	if s, err := json.MarshalIndent(obj, "", "\t"); err != nil {
-		return errors.Fmt("inner run: %w", err)
+		return errors.Annotate(err, "inner run").Err()
 	} else {
 		a.GetOut().Write(s)
 	}
