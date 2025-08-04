@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9c9413_b75487be",
+        "filename": "go/src/infra/build/siso/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T05:44:49Z",
+      "side": 0,
+      "message": "Better to keep this subcommand and show deprecation notice until when we update the document letting users run `siso login`?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 63
+      },
+      "revId": "2c2137c587adf08e72e049a108e1ecc320f29929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

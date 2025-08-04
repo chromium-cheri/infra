@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76417346_3e4f334a",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T05:44:49Z",
+      "side": 1,
+      "message": "What does this mutex protect?",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 3
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ee3c5b_68242ccf",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T05:44:49Z",
+      "side": 1,
+      "message": "sort?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84632c99_22f158d9",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T05:44:49Z",
+      "side": 1,
+      "message": "Why not have this inside ts.flags()?",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 14
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cabeb96_e2f4c579",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T05:44:49Z",
+      "side": 1,
+      "message": "empty string here?",
+      "range": {
+        "startLine": 148,
+        "startChar": 9,
+        "endLine": 148,
+        "endChar": 17
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22c5ce0_379c457f",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T05:44:49Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 153,
+        "startChar": 9,
+        "endLine": 153,
+        "endChar": 17
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
