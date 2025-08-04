@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54d7b72_6fc56b7d",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T23:48:53Z",
+      "side": 1,
+      "message": "wrapped body in anonymous function to capture all errors for metrics. what do you think?",
+      "parentUuid": "1e6bdcfc_d17f4593",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb6e31a_1847561e",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5997587a_1fc7c061",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T23:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb6e31a_1847561e",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ac58b4f_7c9b0fda",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-08-04T08:19:22Z",
       "side": 1,
       "message": "need to return error from this func?",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b7545d_ca3ac12b",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T23:48:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac58b4f_7c9b0fda",
       "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

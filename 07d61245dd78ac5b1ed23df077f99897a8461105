@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5af3be_15e53fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T23:48:53Z",
+      "side": 1,
+      "message": "resolved comments -- wrapped CacheWrite body in anonymous function to capture all errors for metrics",
+      "revId": "07d61245dd78ac5b1ed23df077f99897a8461105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eabf25c_913aa6b8",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T23:48:53Z",
+      "side": 1,
+      "message": "the diff here is to just wrap the body to capture error for logging",
+      "revId": "07d61245dd78ac5b1ed23df077f99897a8461105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
