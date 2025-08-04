@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c384d262_bd7d1f34",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/constants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-08-04T17:06:18Z",
+      "side": 1,
+      "message": "Defined a couple of constants for the repeated parts. If we use project and template we would need to update all callers of GetTesthausURL() and get the project to pass in, instead of only the final step that logs the link",
+      "parentUuid": "f52e1a79_350f93d1",
+      "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a974786e_f2509007",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-02T02:06:21Z",
       "side": 1,
       "message": "Should it just link to the AL one?",
+      "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25ffc9e3_e35f8a4a",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-08-04T17:06:18Z",
+      "side": 1,
+      "message": "There are some features that are not supported in AL, e.g. comparative analysis, GCS path urls. So I\u0027m leaning to keep both for now, but no strong preference.\n\n@prasadv@chromium.org thoughts?",
+      "parentUuid": "a974786e_f2509007",
       "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
