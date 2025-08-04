@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "395a481e_10d65a63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-04T19:37:44Z",
+      "side": 1,
+      "message": "`common_lib/` generally makes sense yeah since it\u0027s widely used but `common_lib/common` is wayy to vague and should just be used for like area wide constant values or super generic tools. This should likely be in something like `common_lib/scheduke/` so that its A) easier to find B) limits others from importing random Scheduke code when looking for the constants file.",
+      "parentUuid": "4a10b91e_24bf21ce",
+      "revId": "120bb5f268509026fcfe8fdf1e34c1b2651dd1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56fe4796_4eac1acd",

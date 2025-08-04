@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f624e9_241a648f",
+        "filename": "go/src/infra/libs/fleet/scheduling/schedulers/scheduke.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-04T19:37:44Z",
+      "side": 1,
+      "message": "nit. but this is a needless wrapper, especially since the inner function is and exported function anyway, and also has an unneeded error return. Either the common.ShouldUseDM function should be here entirely or this function should be removed from this struct.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 1
+      },
+      "revId": "7debc17e46d52d7f71d50b8d4d2f02ec257d1ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
