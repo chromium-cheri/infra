@@ -87,6 +87,24 @@
       "parentUuid": "25ffc9e3_e35f8a4a",
       "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0483dc62_964b6834",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2025-08-04T18:07:16Z",
+      "side": 1,
+      "message": "Ok, overriding it here for simplicity",
+      "parentUuid": "865f13ef_57429c5b",
+      "revId": "13234b9d75df5ea646cdec7d698feb0cd01e7f61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
