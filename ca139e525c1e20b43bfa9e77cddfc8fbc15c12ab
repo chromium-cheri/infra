@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7235ddcc_38deb83c",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T07:55:42Z",
+      "side": 1,
+      "message": "better to move this block after `if !b.allowRemote(step) { return nil }` ?\n\nI see local-update phase in progress even if I enable cache write.",
+      "revId": "ca139e525c1e20b43bfa9e77cddfc8fbc15c12ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62654a0d_182ca921",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T07:55:42Z",
+      "side": 1,
+      "message": "cache write?",
+      "revId": "ca139e525c1e20b43bfa9e77cddfc8fbc15c12ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96a46b9f_8f91be84",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T07:55:42Z",
+      "side": 1,
+      "message": "fix this too?",
+      "revId": "ca139e525c1e20b43bfa9e77cddfc8fbc15c12ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b8f11f3_edde4daa",
         "filename": "go/src/infra/build/siso/build/progress.go",
         "patchSetId": 12
@@ -20,6 +71,23 @@
         "endLine": 176,
         "endChar": 30
       },
+      "revId": "ca139e525c1e20b43bfa9e77cddfc8fbc15c12ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9c91bc_bb98b42f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/testdata/TestBuild_CacheWrite/out/siso/foo.o",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T07:55:42Z",
+      "side": 1,
+      "message": "need to this and other output files checked-in?",
       "revId": "ca139e525c1e20b43bfa9e77cddfc8fbc15c12ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
