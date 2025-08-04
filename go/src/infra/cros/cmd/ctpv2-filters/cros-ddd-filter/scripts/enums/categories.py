@@ -149,3 +149,4 @@ class Categories(Enum):
   _WIRELESS_VENDOR_INTEL = 'Wireless:Vendor:Intel'
   _WIRELESS_VENDOR_MEDIATEK = 'Wireless:Vendor:Mediatek'
   _WIRELESS_WIFI_SOC = 'Wireless:Wifi_Soc'
+  _WIRELESS_WIFICHIPSET = 'Wireless:WifiChipset'
