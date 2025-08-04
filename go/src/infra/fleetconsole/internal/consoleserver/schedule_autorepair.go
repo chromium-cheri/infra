@@ -13,6 +13,7 @@ import (
 	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/bbclient"
@@ -66,6 +67,10 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 		"task:recovery",
 		fleetConsoleClientTag,
 		fmt.Sprintf("version:%s", frontend.cipdVersion),
+	}
+
+	if user := auth.CurrentUser(ctx); user != nil && user.Email != "" {
+		tags = append(tags, fmt.Sprintf("user:%s", user.Email))
 	}
 
 	deepRepair := false
