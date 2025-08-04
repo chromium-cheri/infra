@@ -46,6 +46,30 @@
       },
       "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4571025_192472ed",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T07:54:27Z",
+      "side": 1,
+      "message": "Ah, I think so. Could you also add explanation for contextArgs and args fields in luciAuthTokenSource?",
+      "parentUuid": "a2442347_97de7bd4",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
