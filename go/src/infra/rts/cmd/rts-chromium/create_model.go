@@ -92,7 +92,7 @@ func (r *createModelRun) Run(a subcommands.Application, args []string, env subco
 
 	var err error
 	if r.bqClient, err = chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt)); err != nil {
-		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
+		return r.done(errors.Fmt("failed to create BigQuery client: %w", err))
 	}
 
 	return r.done(r.writeModel(ctx, r.modelDir))
@@ -102,7 +102,7 @@ func (r *createModelRun) Run(a subcommands.Application, args []string, env subco
 func (r *createModelRun) writeModel(ctx context.Context, dir string) error {
 	// Ensure model dir exists.
 	if err := os.MkdirAll(dir, 0777); err != nil {
-		return errors.Annotate(err, "failed to create model dir at %q", dir).Err()
+		return errors.Fmt("failed to create model dir at %q: %w", dir, err)
 	}
 
 	eg, ctx := errgroup.WithContext(ctx)

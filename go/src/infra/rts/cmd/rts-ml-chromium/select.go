@@ -91,7 +91,7 @@ func (r *selectRun) Run(a subcommands.Application, args []string, env subcommand
 	}
 
 	if err := chromium.PrepareOutDir(r.Out, false, "*.filter"); err != nil {
-		return r.Done(errors.Annotate(err, "failed to prepare filter file dir %q", r.Out).Err())
+		return r.Done(errors.Fmt("failed to prepare filter file dir %q: %w", r.Out, err))
 	}
 
 	// Do this check only after existing .filter files are deleted.
@@ -129,14 +129,14 @@ func (r *selectRun) writeFilterFiles(ctx context.Context) error {
 	for target, testNames := range testsToSkip {
 		fileName := filepath.Join(r.Out, target+".filter")
 		if err := chromium.WriteFilterFile(fileName, testNames); err != nil {
-			return errors.Annotate(err, "failed to write %q", fileName).Err()
+			return errors.Fmt("failed to write %q: %w", fileName, err)
 		}
 		fmt.Printf("wrote %s\n", fileName)
 
 		if r.GenerateInverse {
 			invertedFileName := filepath.Join(r.Out, target+"_inverted.filter")
 			if err := chromium.WriteInvertedFilterFile(invertedFileName, testNames); err != nil {
-				return errors.Annotate(err, "failed to write %q", invertedFileName).Err()
+				return errors.Fmt("failed to write %q: %w", invertedFileName, err)
 			}
 			fmt.Printf("wrote %s\n", invertedFileName)
 		}

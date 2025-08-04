@@ -80,7 +80,7 @@ func (r *fileGraphRun) Run(a subcommands.Application, args []string, env subcomm
 
 	var err error
 	if r.bqClient, err = chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt)); err != nil {
-		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
+		return r.done(errors.Fmt("failed to create BigQuery client: %w", err))
 	}
 
 	return r.done(r.writeFileGraphModel(ctx))
@@ -92,7 +92,7 @@ func (r *fileGraphRun) writeFileGraphModel(ctx context.Context) error {
 
 	// Ensure model dir exists.
 	if err := os.MkdirAll(dir, 0777); err != nil {
-		return errors.Annotate(err, "failed to create model dir at %q", dir).Err()
+		return errors.Fmt("failed to create model dir at %q: %w", dir, err)
 	}
 
 	var err error
@@ -101,7 +101,7 @@ func (r *fileGraphRun) writeFileGraphModel(ctx context.Context) error {
 	}
 
 	if err := r.writeFileGraph(ctx, filepath.Join(dir, "graph.fg")); err != nil {
-		return errors.Annotate(err, "failed to write file graph").Err()
+		return errors.Fmt("failed to write file graph: %w", err)
 	}
 
 	return nil

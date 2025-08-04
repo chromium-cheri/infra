@@ -159,14 +159,14 @@ func (r *genTrainingDataRun) GenTrainData(ctx context.Context) error {
 
 	bqClient, err := chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt))
 	if err != nil {
-		return errors.Annotate(err, "failed to create BigQuery client").Err()
+		return errors.Fmt("failed to create BigQuery client: %w", err)
 	}
 
 	currentClCount := 0
 	fmt.Printf("Querying for entries %s through %s\n", r.startDate.String(), r.endDate.String())
 	changelists, err := r.queryResults(ctx, bqClient)
 	if err != nil {
-		return errors.Annotate(err, "failed to retrieve query results").Err()
+		return errors.Fmt("failed to retrieve query results: %w", err)
 	}
 
 	fmt.Printf("Calculating distances\n")
@@ -334,7 +334,7 @@ func (r *genTrainingDataRun) loadAffinityFileGraph(ctx context.Context) error {
 	fmt.Printf("Loading filegraph model\n")
 	gitGraphDir := filepath.Join(r.fileGraphDir, "git-file-graph")
 	if err := r.loadGraph(filepath.Join(gitGraphDir, "graph.fg")); err != nil {
-		return errors.Annotate(err, "failed to load file graph").Err()
+		return errors.Fmt("failed to load file graph: %w", err)
 	}
 	// Note: Not using the edge reader since each distance is created as a
 	// separate feature
