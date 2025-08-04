@@ -11,7 +11,6 @@ import (
 	schedukepb "go.chromium.org/chromiumos/config/go/test/scheduling"
 	"go.chromium.org/luci/auth"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/errors"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 )
@@ -109,16 +108,6 @@ func Leases(ctx context.Context, authOpts auth.Options, dev bool) ([]*LeaseInfo,
 	}
 
 	return info, fullInfoRetrieved, nil
-}
-
-// ShouldUseScheduke returns a bool indicating whether a lease request in the
-// pool should use this Scheduke API.
-func ShouldUseScheduke(ctx context.Context, pool string, authOpts auth.Options) (bool, error) {
-	gc, err := SilentLoginHTTPClient(ctx, authOpts)
-	if err != nil {
-		return false, errors.Annotate(err, "initializing Gerrit client to read Scheduke pools allowlist").Err()
-	}
-	return AnyStringInGerritList(ctx, gc, []string{pool}, SchedukePoolsURL, nil)
 }
 
 func calcRemainingLeaseTime(ls *schedukepb.TaskWithState) float64 {
