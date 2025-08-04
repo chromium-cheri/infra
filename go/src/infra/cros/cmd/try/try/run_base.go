@@ -140,7 +140,7 @@ func (t *tryRunBase) createGerritClient(authOpts auth.Options) error {
 	ctx := context.Background()
 	authedClient, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).Client()
 	if err != nil {
-		return errors.Fmt("Please run `%s auth-login` and sign in with your @google.com account: %w", os.Args[0], err)
+		return errors.Annotate(err, "Please run `%s auth-login` and sign in with your @google.com account", os.Args[0]).Err()
 	}
 	if t.gerritClient, err = gerrit.NewClient(authedClient); err != nil {
 		return err

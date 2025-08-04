@@ -99,7 +99,7 @@ func includeAllAncestors(ctx context.Context, client gerrit.Client, patches []st
 		// Example for crrev.com/c/4279215: [4279218, 4279217, 4279216, 4279215, 4279214, 4279213, 4279212, 4279211, 4279210]}}.
 		relatedChanges, err := client.GetRelatedChanges(ctx, host, changeNumber)
 		if err != nil {
-			return []string{}, errors.Fmt("GetRelatedChanges(ctx, %s, %d):: %w", host, changeNumber, err)
+			return []string{}, errors.Annotate(err, "GetRelatedChanges(ctx, %s, %d):", host, changeNumber).Err()
 		}
 		numberOfRelatedChanges := len(relatedChanges)
 		if numberOfRelatedChanges == 0 {

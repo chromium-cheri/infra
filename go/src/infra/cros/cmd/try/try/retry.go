@@ -234,7 +234,7 @@ func (r *retryRun) getChildBuildInfo(ctx context.Context, parentBuildOutputProps
 
 		buildData, err := r.bbClient.GetBuild(ctx, bbid)
 		if err != nil {
-			return nil, errors.Fmt("Could not get output props for %s: %w", bbid, err)
+			return nil, errors.Annotate(err, "Could not get output props for %s", bbid).Err()
 		}
 		originalBuildInputProps := buildData.GetInput().GetProperties()
 		if originalBuildInputProps.AsMap()["recipe"] != "build_release" {
@@ -249,7 +249,7 @@ func (r *retryRun) getChildBuildInfo(ctx context.Context, parentBuildOutputProps
 			}
 			buildData, err = r.bbClient.GetBuild(ctx, bbid)
 			if err != nil {
-				return nil, errors.Fmt("Could not get output props for %s: %w", bbid, err)
+				return nil, errors.Annotate(err, "Could not get output props for %s", bbid).Err()
 			}
 		}
 		originalBuildOutputProps := buildData.GetOutput().GetProperties()
@@ -592,7 +592,7 @@ func (r *retryRun) innerRun() (string, int) {
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		r.LogErr("%s", errors.Fmt("writing input properties to tempfile: %w", err).Error())
+		r.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return "", UnspecifiedError
 	}
 	if commit := buildData.GetInput().GetGitilesCommit(); commit != nil {

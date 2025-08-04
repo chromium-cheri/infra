@@ -97,7 +97,7 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 	// This isn't always necessary, but testing is easier if we can always spoof this command's output.
 	userEmail, err := r.getUserEmail(ctx)
 	if err != nil {
-		r.LogErr("%s", errors.Fmt("getting user's email address: %w", err).Error())
+		r.LogErr("%s", errors.Annotate(err, "getting user's email address").Err().Error())
 		return CmdError
 	}
 
@@ -136,7 +136,7 @@ func (r *chromiumOSSDKRun) Run(_ subcommands.Application, _ []string, _ subcomma
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		r.LogErr("%s", errors.Fmt("writing input properties to tempfile: %w", err).Error())
+		r.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if r.propsFile == nil {

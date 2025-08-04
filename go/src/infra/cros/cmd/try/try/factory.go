@@ -99,7 +99,7 @@ func (f *factoryRun) Run(_ subcommands.Application, _ []string, _ subcommands.En
 	defer propsFile.Close()
 
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		f.LogErr("%s", errors.Fmt("writing input properties to tempfile: %w", err).Error())
+		f.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	f.bbAddArgs = append(f.bbAddArgs, "-p", fmt.Sprintf("@%s", propsFile.Name()))
@@ -138,7 +138,7 @@ func (f *factoryRun) doesFactoryBranchHaveBuilder(ctx context.Context, branch st
 	}
 	allFactoryBuilders, err := f.bbClient.BBBuilders(ctx, bucket)
 	if err != nil {
-		return false, errors.Fmt("querying bb for factory builders: %w", err)
+		return false, errors.Annotate(err, "querying bb for factory builders").Err()
 	}
 	return sliceContainsStr(allFactoryBuilders, getFactoryBuilderFullName(branch, staging)), nil
 }

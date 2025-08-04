@@ -144,7 +144,7 @@ func ServerMain(srv *server.Server) error {
 		_, err := consoleFrontend.UpdateAndroidDevices(ctx, &fleetconsolerpc.UpdateAndroidDevicesRequest{
 			Host: tp,
 		})
-		return errors.WrapIf(err, "PUBSUB update-android-devices")
+		return errors.Annotate(err, "PUBSUB update-android-devices:").Err()
 	})
 
 	logging.Infof(srv.Context, "End initialization of console server.")

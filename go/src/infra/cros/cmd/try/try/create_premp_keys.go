@@ -107,7 +107,7 @@ func (f *createPreMPKeysRun) Run(_ subcommands.Application, _ []string, _ subcom
 		}
 	}
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		f.LogErr("%s", errors.Fmt("writing input properties to tempfile: %w", err).Error())
+		f.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if f.propsFile == nil {

@@ -230,7 +230,7 @@ func (r *releaseRun) innerRun(_ subcommands.Application, _ []string, _ subcomman
 	}
 	r.LogOutIfVerbose("Running with the following props: %v", propsStruct)
 	if err := bb.WriteStructToFile(propsStruct, propsFile); err != nil {
-		r.LogErr("%s", errors.Fmt("writing input properties to tempfile: %w", err).Error())
+		r.LogErr("%s", errors.Annotate(err, "writing input properties to tempfile").Err().Error())
 		return UnspecifiedError
 	}
 	if r.propsFile == nil {
