@@ -16,6 +16,46 @@
       "message": "I decided to go with a separate recipe module is that I wasn\u0027t able to extract the logic to the file next to the promoter files - tests weren\u0027t able to find the module during import. So it was either recipe module or copy/paste device manager promoter to fleet console promoter.",
       "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c108c66a_9ad17835",
+        "filename": "recipes/recipe_modules/fleet/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-04T20:03:10Z",
+      "side": 1,
+      "message": "can just do `pass` instead of an init method",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "694cb891_9726729f",
+        "filename": "recipes/recipe_modules/fleet/examples/full.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-04T20:03:10Z",
+      "side": 1,
+      "message": "can be empty.. is this file even necessary?",
+      "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
