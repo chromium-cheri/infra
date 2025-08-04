@@ -71,7 +71,7 @@ func (s CrossOverInitState) Execute(ctx context.Context, log *log.Logger) (*anyp
 	// Launch the adb-logcat CIPD binary
 	//
 	// CLEAN(b/408454320): Remove once adb-logcat is containerized.
-	cmd := exec.Command("bash", "-c", bashCMD)
+	cmd := exec.CommandContext(ctx, "bash", "-c", bashCMD)
 	err := cmd.Start()
 	if err != nil {
 		log.Printf("Error launching adb-logcat sidecar, ignoring error: %s", err.Error())
