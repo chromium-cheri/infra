@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f252cd4d_77501409",
+        "filename": "go/src/infra/libs/skylab/buildbucket/tasknames.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-04T15:09:36Z",
+      "side": 1,
+      "message": "For task name at buildbucket level I think we don\u0027t need to differentiate AL v.s. non-AL, so labqual should be good enough.",
+      "revId": "fffeeb58e0e82d9067cc721f032ed54de6c49cbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
