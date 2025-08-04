@@ -106,7 +106,7 @@ func (c *manageBTPsCmd) run(a subcommands.Application, args []string, env subcom
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Fmt("DUT name is not a chromeOS machine: %w", err)
+		return errors.Annotate(err, "DUT name is not a chromeOS machine").Err()
 	}
 
 	var (
@@ -142,7 +142,7 @@ func (c *manageBTPsCmd) newBTPs(current []*lab.BluetoothPeer) ([]*lab.BluetoothP
 	case actionDelete:
 		return c.deleteBTPs(current)
 	default:
-		return nil, errors.Fmt("unknown action %d", c.mode)
+		return nil, errors.Reason("unknown action %d", c.mode).Err()
 	}
 }
 
@@ -162,7 +162,7 @@ func (c *manageBTPsCmd) addBTPs(current []*lab.BluetoothPeer) ([]*lab.BluetoothP
 	for _, btp := range current {
 		h := btp.GetRaspberryPi().GetHostname()
 		if c.hostsMap[h] {
-			return nil, errors.Fmt("BTP host %s already exists", h)
+			return nil, errors.Reason("BTP host %s already exists", h).Err()
 		}
 		ret = append(ret, btp)
 	}
@@ -180,7 +180,7 @@ func (c *manageBTPsCmd) deleteBTPs(current []*lab.BluetoothPeer) ([]*lab.Bluetoo
 
 	for _, h := range c.hostnames {
 		if _, ok := currentMap[h]; !ok {
-			return nil, errors.Fmt("BTP host %s does not exist", h)
+			return nil, errors.Reason("BTP host %s does not exist", h).Err()
 		}
 		delete(currentMap, h)
 	}

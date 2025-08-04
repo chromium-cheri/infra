@@ -2220,7 +2220,7 @@ func getAllChromePlatforms(ctx context.Context, ic UfleetAPI.FleetClient) map[in
 func ParseJSONFile(jsonFile string, pm proto.Message) error {
 	rawText, err := os.ReadFile(jsonFile)
 	if err != nil {
-		return errors.Fmt("parse json file: %w", err)
+		return errors.Annotate(err, "parse json file").Err()
 	}
 	return protojson.Unmarshal(rawText, proto.MessageV2(pm))
 }
@@ -2229,7 +2229,7 @@ func ParseJSONFile(jsonFile string, pm proto.Message) error {
 func ParseTextprotoFile(protoFile string, pm proto.Message) error {
 	rawText, err := os.ReadFile(protoFile)
 	if err != nil {
-		return errors.Fmt("parse prototext file: %w", err)
+		return errors.Annotate(err, "parse prototext file").Err()
 	}
 
 	return prototext.UnmarshalOptions{
@@ -2247,7 +2247,7 @@ func GetNextPage(pageToken string) (bool, error) {
 	b := bufio.NewReaderSize(os.Stdin, 1)
 	input, err := b.ReadByte()
 	if err != nil {
-		return false, errors.Fmt("Error in getting input: %w", err)
+		return false, errors.Annotate(err, "Error in getting input").Err()
 	}
 	// Ctrl-C
 	if input == 3 {

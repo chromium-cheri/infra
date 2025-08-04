@@ -73,7 +73,7 @@ func (c *repairDuts) Run(a subcommands.Application, args []string, env subcomman
 // creates clients, prepares environment, schedules tasks, prints links to swarming UI
 func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subcommands.Env) (err error) {
 	if len(args) == 0 {
-		return errors.New("at least one hostname has to be provided")
+		return errors.Reason("at least one hostname has to be provided").Err()
 	}
 	ctx := cli.GetContext(a, c, env)
 	ns, err := getNamespace(&c.envFlags)
@@ -97,7 +97,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 	})
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Fmt("getting auth opts: %w", err)
+		return errors.Annotate(err, "getting auth opts").Err()
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 

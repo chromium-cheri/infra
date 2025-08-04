@@ -346,7 +346,7 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 	}
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Fmt("getting auth opts: %w", err)
+		return errors.Annotate(err, "getting auth opts").Err()
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, req := range requests {
@@ -362,7 +362,7 @@ func (c *updateDUT) innerRun(a subcommands.Application, args []string, env subco
 			realBuilderName := buildbucket.BuilderNamePerHive(utils.DeploymentBuilderName, deployArgs.deployBuilderHive)
 			adminParams, err := utils.PrepareAdminParams(ctx, unitName, realBuilderName, e.AdminService, ic, authOpts)
 			if err != nil {
-				return errors.Fmt("creating Scheduling client: %w", err)
+				return errors.Annotate(err, "creating Scheduling client").Err()
 			}
 
 			_, _, err = buildbucket.CreateTask(
@@ -575,7 +575,7 @@ func (c *updateDUT) parseArgs() ([]*ufsAPI.UpdateMachineLSERequest, error) {
 // validateDUTFromJSON checks if the input lse represents DUT and ensures servo/rpm/dolos isn't incomplete.
 func (c *updateDUT) validateDUTFromJSON(dutLse *ufspb.MachineLSE) error {
 	if err := utils.IsDUT(dutLse); err != nil {
-		return errors.Fmt("The LSE in %s is not a DUT: %w", c.newSpecsFile, err)
+		return errors.Annotate(err, "The LSE in %s is not a DUT", c.newSpecsFile).Err()
 	}
 	if servo := dutLse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo(); servo != nil {
 		// Avoid incomplete servo updates.
@@ -1204,10 +1204,10 @@ func (c *updateDUT) needToDeploy(ctx context.Context, ic ufsAPI.FleetClient, req
 		if r := recover(); r != nil {
 			if c.newSpecsFile != "" && !utils.IsCSVFile(c.newSpecsFile) {
 				// JSON update might be missing some fields.
-				err = errors.Fmt("getDeployActions - Error: %v. Check %s for errors.", r, c.newSpecsFile)
+				err = errors.Reason("getDeployActions - Error: %v. Check %s for errors.", r, c.newSpecsFile).Err()
 			} else {
 				// InternalError. This should not happen.
-				err = errors.Fmt("getDeployActions - InternalError: %v.", r)
+				err = errors.Reason("getDeployActions - InternalError: %v.", r).Err()
 			}
 			a = false
 			return
@@ -1220,7 +1220,7 @@ func (c *updateDUT) needToDeploy(ctx context.Context, ic ufsAPI.FleetClient, req
 	})
 	// If DUT doesn't exist return error as update will fail.
 	if err != nil {
-		return false, "", errors.Fmt("getDeployActions - Please check if DUT exists before updating. Failed to get DUT %s: %w", newDut.GetName(), err)
+		return false, "", errors.Annotate(err, "getDeployActions - Please check if DUT exists before updating. Failed to get DUT %s", newDut.GetName()).Err()
 	}
 
 	if (c.ateHost != "" && c.ateHost != utils.ClearFieldValue) || (c.ateHost == "" && oldDut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetAteHost() != "") {
@@ -1252,7 +1252,7 @@ func (c *updateDUT) needToDeploy(ctx context.Context, ic ufsAPI.FleetClient, req
 	if c.newSpecsFile != "" && !utils.IsCSVFile(c.newSpecsFile) {
 		// Fail if the target is not a DUT.
 		if err := utils.IsDUT(oldDut); err != nil {
-			return false, deployBuilderHive, errors.Fmt("getDeployActions - %s is not a DUT: %w", oldDut.GetName(), err)
+			return false, deployBuilderHive, errors.Annotate(err, "getDeployActions - %s is not a DUT", oldDut.GetName()).Err()
 		}
 
 		// Check if asset was updated.

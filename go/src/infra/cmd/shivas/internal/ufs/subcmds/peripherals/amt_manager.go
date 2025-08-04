@@ -104,7 +104,7 @@ func (c *manageAmtManagerCmd) run(a subcommands.Application, args []string, env 
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Fmt("not a dut: %w", err)
+		return errors.Annotate(err, "not a dut").Err()
 	}
 
 	if c.commonFlags.Verbose() {
@@ -137,7 +137,7 @@ func (c *manageAmtManagerCmd) cleanAndValidateFlags() error {
 	case actionDelete:
 		c.amtObj = nil
 	default:
-		return errors.Fmt("unknown action: %d", c.mode)
+		return errors.Reason("unknown action: %d", c.mode).Err()
 	}
 	return c.checkErrStr(errStrs)
 }

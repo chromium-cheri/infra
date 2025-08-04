@@ -69,10 +69,10 @@ func (c *reserveDuts) Run(a subcommands.Application, args []string, env subcomma
 
 func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) == 0 {
-		return errors.New("at least one hostname has to be provided")
+		return errors.Reason("at least one hostname has to be provided").Err()
 	}
 	if c.comment == "" {
-		return errors.New("please specify the reason in the comment")
+		return errors.Reason("please specify the reason in the comment").Err()
 	}
 	if err := c.initConfig(); err != nil {
 		return err
@@ -99,7 +99,7 @@ func (c *reserveDuts) innerRun(a subcommands.Application, args []string, env sub
 	})
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Fmt("getting auth opts: %w", err)
+		return errors.Annotate(err, "getting auth opts").Err()
 	}
 	if c.session == "" {
 		c.session = uuid.New().String()
@@ -169,7 +169,7 @@ func (c *reserveDuts) initConfig() error {
 	rc := config.ReserveDutConfig()
 	jsonByte, err := json.Marshal(rc)
 	if err != nil {
-		return errors.Fmt("initConfig json err:: %w", err)
+		return errors.Annotate(err, "initConfig json err:").Err()
 	}
 	c.config = base64.StdEncoding.EncodeToString(jsonByte)
 	return nil

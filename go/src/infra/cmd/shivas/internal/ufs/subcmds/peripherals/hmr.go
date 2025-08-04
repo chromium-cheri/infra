@@ -123,7 +123,7 @@ func (c *manageHmrCmd) run(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Fmt("not a dut: %w", err)
+		return errors.Annotate(err, "not a dut").Err()
 	}
 
 	var (
@@ -152,7 +152,7 @@ func (c *manageHmrCmd) runHmrAction(current *lab.HumanMotionRobot) (*lab.HumanMo
 	case actionDelete:
 		return nil, nil
 	default:
-		return nil, errors.Fmt("unknown action: %d", c.mode)
+		return nil, errors.Reason("unknown action: %d", c.mode).Err()
 	}
 }
 

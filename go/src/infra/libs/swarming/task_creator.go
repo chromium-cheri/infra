@@ -78,16 +78,16 @@ func (t *taskInfo) getID() string {
 func NewTaskCreator(ctx context.Context, authFlags *authcli.Flags, swarmingService string) (*taskCreator, error) {
 	a, err := cmdlib.NewAuthenticator(ctx, authFlags)
 	if err != nil {
-		return nil, errors.Fmt("failed to create TaskCreator. Authenticator error: %w", err)
+		return nil, errors.Annotate(err, "failed to create TaskCreator. Authenticator error").Err()
 	}
 	h, err := a.Client()
 	if err != nil {
-		return nil, errors.Fmt("failed to create TaskCreator. Cannot create http client: %w", err)
+		return nil, errors.Annotate(err, "failed to create TaskCreator. Cannot create http client").Err()
 	}
 
 	service, err := sw.NewClient(h, swarmingService)
 	if err != nil {
-		return nil, errors.Fmt("failed to create TaskCreator. Cannot create API client: %w", err)
+		return nil, errors.Annotate(err, "failed to create TaskCreator. Cannot create API client").Err()
 	}
 
 	tc := &taskCreator{
