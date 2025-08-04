@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f0ffa9_7594cec4",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T07:13:20Z",
+      "side": 1,
+      "message": "This already contains `ts.luciAuthPath`?",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
