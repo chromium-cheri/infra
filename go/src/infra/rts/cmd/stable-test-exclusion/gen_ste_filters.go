@@ -70,17 +70,17 @@ func (r *genSteFilters) Run(a subcommands.Application, args []string, env subcom
 
 	bqClient, err := newBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt))
 	if err != nil {
-		return r.done(errors.Fmt("failed to create BigQuery client: %w", err))
+		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
 	}
 
 	filters, err := r.readQuery(ctx, bqClient)
 	if err != nil {
-		return r.done(errors.Fmt("failed to retrieve query results: %w", err))
+		return r.done(errors.Annotate(err, "failed to retrieve query results").Err())
 	}
 
 	err = r.writeFilterFiles(filters)
 	if err != nil {
-		return r.done(errors.Fmt("failed to create filter files: %w", err))
+		return r.done(errors.Annotate(err, "failed to create filter files").Err())
 	}
 
 	return 0

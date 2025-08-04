@@ -30,7 +30,7 @@ func PrepareOutDir(path string, append bool, clearPattern string) error {
 	}
 	for _, f := range existing {
 		if err := os.Remove(f); err != nil {
-			return errors.Fmt("failed to remove %q: %w", f, err)
+			return errors.Annotate(err, "failed to remove %q", f).Err()
 		}
 	}
 	return nil

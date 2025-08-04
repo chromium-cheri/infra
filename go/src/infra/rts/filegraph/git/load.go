@@ -42,7 +42,7 @@ func Load(ctx context.Context, repoDir string, opt LoadOptions) (*Graph, error) 
 	case opt.Ref == "":
 		opt.Ref = "refs/heads/main"
 	case !strings.HasPrefix(opt.Ref, "refs/"):
-		return nil, errors.New(`opt.Ref must start with "refs/"`)
+		return nil, errors.Reason(`opt.Ref must start with "refs/"`).Err()
 	}
 
 	// Open the cache file and try to read it.
@@ -77,7 +77,7 @@ func Load(ctx context.Context, repoDir string, opt LoadOptions) (*Graph, error) 
 		processed++
 		if processed%1e5 == 0 {
 			if err := cache.write(g); err != nil {
-				return errors.Fmt("failed to write the graph to %q: %w", cache.Name(), err)
+				return errors.Annotate(err, "failed to write the graph to %q", cache.Name()).Err()
 			}
 			dirty = false
 			logging.Infof(ctx, "processed %d commits; currently at %s", processed, g.Commit)
@@ -91,10 +91,10 @@ func Load(ctx context.Context, repoDir string, opt LoadOptions) (*Graph, error) 
 	}
 	switch err := g.Update(ctx, repoDir, tillRev, uopt); {
 	case err != nil:
-		return nil, errors.Fmt("failed to update the graph: %w", err)
+		return nil, errors.Annotate(err, "failed to update the graph").Err()
 	case dirty:
 		if err := cache.write(g); err != nil {
-			return nil, errors.Fmt("failed to write the graph to %q: %w", cache.Name(), err)
+			return nil, errors.Annotate(err, "failed to write the graph to %q", cache.Name()).Err()
 		}
 	}
 	return g, nil

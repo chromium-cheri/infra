@@ -146,7 +146,7 @@ func (w *writer) writeEdges(n *node) error {
 func (w *writer) writeString(s string) error {
 	if w.textMode {
 		if strings.Contains(s, "\n") {
-			return errors.New("linebreak is not supported in text mode")
+			return errors.Reason("linebreak is not supported in text mode").Err()
 		}
 		_, err := fmt.Fprintln(w.w, s)
 		return err

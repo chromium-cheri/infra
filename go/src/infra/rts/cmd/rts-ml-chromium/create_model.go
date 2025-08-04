@@ -129,7 +129,7 @@ func (r *createModelRun) Run(a subcommands.Application, args []string, env subco
 
 	var err error
 	if r.bqClient, err = chromium.NewBQClient(ctx, auth.NewAuthenticator(ctx, auth.InteractiveLogin, *r.authOpt)); err != nil {
-		return r.done(errors.Fmt("failed to create BigQuery client: %w", err))
+		return r.done(errors.Annotate(err, "failed to create BigQuery client").Err())
 	}
 
 	return r.done(r.writeModel(ctx, r.modelDir))
@@ -139,12 +139,12 @@ func (r *createModelRun) Run(a subcommands.Application, args []string, env subco
 func (r *createModelRun) writeModel(ctx context.Context, dir string) error {
 	// Ensure model dir exists.
 	if err := os.MkdirAll(dir, 0777); err != nil {
-		return errors.Fmt("failed to create model dir at %q: %w", dir, err)
+		return errors.Annotate(err, "failed to create model dir at %q", dir).Err()
 	}
 
 	logging.Infof(ctx, "Training the ML model...")
 	if err := trainMlModel(ctx, r.trainingData, dir); err != nil {
-		return errors.Fmt("failed to train the ml model: %w", err)
+		return errors.Annotate(err, "failed to train the ml model").Err()
 	}
 
 	eg, ctx := errgroup.WithContext(ctx)
@@ -180,11 +180,11 @@ func (r *createModelRun) writeFileGraphModel(ctx context.Context, dir string) er
 	}
 
 	if err := r.writeFileGraph(ctx, filepath.Join(dir, "graph.fg")); err != nil {
-		return errors.Fmt("failed to write file graph: %w", err)
+		return errors.Annotate(err, "failed to write file graph").Err()
 	}
 
 	if err := r.writeStrategyConfig(ctx, dir); err != nil {
-		return errors.Fmt("failed to write strategy config: %w", err)
+		return errors.Annotate(err, "failed to write strategy config").Err()
 	}
 
 	return nil
@@ -209,7 +209,7 @@ func (r *createModelRun) writeStrategyConfig(ctx context.Context, dir string) er
 	logging.Infof(ctx, "Collecting the stability info...")
 	testStability, err := getTestIdToStabilityRowMap(ctx, r.bqClient, r.builder, r.testSuite, r.startDate, r.endDate)
 	if err != nil {
-		return errors.Fmt("failed to collect stability info for the eval period: %w", err)
+		return errors.Annotate(err, "failed to collect stability info for the eval period").Err()
 	}
 	r.stabilityMap = testStability
 

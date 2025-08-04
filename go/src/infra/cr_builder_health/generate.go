@@ -52,7 +52,7 @@ type BBClient interface {
 func generate(ctx context.Context, input *healthpb.InputParams) error {
 	bqClient, err := setup(ctx, input)
 	if err != nil {
-		return errors.Fmt("Setup: %w", err)
+		return errors.Annotate(err, "Setup").Err()
 	}
 	defer bqClient.Close()
 
@@ -73,22 +73,22 @@ func generate(ctx context.Context, input *healthpb.InputParams) error {
 
 	rows, err := getMetrics(ctx, bqClient, input)
 	if err != nil {
-		return errors.Fmt("Get metrics: %w", err)
+		return errors.Annotate(err, "Get metrics").Err()
 	}
 
 	rowsWithHealthScores, err := calculateIntermediateHealthScores(ctx, rows, srcConfigs)
 	if err != nil {
-		return errors.Fmt("Calculate intermediate health scores: %w", err)
+		return errors.Annotate(err, "Calculate intermediate health scores").Err()
 	}
 
 	rowsWithIndicators, err := calculateIndicators(ctx, input, rowsWithHealthScores, srcConfigs)
 	if err != nil {
-		return errors.Fmt("Calculate indicators: %w", err)
+		return errors.Annotate(err, "Calculate indicators").Err()
 	}
 
 	err = logIndicators(ctx, rowsWithIndicators)
 	if err != nil {
-		return errors.Fmt("Log indicators: %w", err)
+		return errors.Annotate(err, "Log indicators").Err()
 	}
 
 	if input.DryRun {
@@ -97,17 +97,17 @@ func generate(ctx context.Context, input *healthpb.InputParams) error {
 
 	client, err := bbClient(ctx)
 	if err != nil {
-		return errors.Fmt("Make BB client: %w", err)
+		return errors.Annotate(err, "Make BB client").Err()
 	}
 
 	err = rpcBuildbucket(ctx, rowsWithIndicators, client)
 	if err != nil {
-		return errors.Fmt("RPC buildbucket: %w", err)
+		return errors.Annotate(err, "RPC buildbucket").Err()
 	}
 
 	// Write out to BQ
 	if err = writeIndicators(ctx, bqClient, rowsWithIndicators); err != nil {
-		return errors.Fmt("Write indicators: %w", err)
+		return errors.Annotate(err, "Write indicators").Err()
 	}
 
 	return nil
@@ -122,7 +122,7 @@ func setup(buildCtx context.Context, input *healthpb.InputParams) (*bigquery.Cli
 
 	bqClient, err := bigquery.NewClient(buildCtx, "cr-builder-health-indicators")
 	if err != nil {
-		return nil, errors.Fmt("Initializing BigQuery client: %w", err)
+		return nil, errors.Annotate(err, "Initializing BigQuery client").Err()
 	}
 
 	return bqClient, nil
@@ -172,7 +172,7 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 
 	it, err := q.Read(ctx)
 	if err != nil {
-		return nil, errors.Fmt("BQ query: %w", err)
+		return nil, errors.Annotate(err, "BQ query").Err()
 	}
 
 	var rows []Row
@@ -185,7 +185,7 @@ func getMetrics(buildCtx context.Context, bqClient *bigquery.Client, input *heal
 		}
 		if err != nil {
 			logging.Errorf(ctx, "Partially parsed bad row: %+v", row)
-			return nil, errors.Fmt("Row iterator: %w", err)
+			return nil, errors.Annotate(err, "Row iterator").Err()
 		}
 		logging.Debugf(ctx, "%+v", row)
 		rows = append(rows, row)
@@ -447,7 +447,7 @@ func bbClient(buildCtx context.Context) (buildbucketpb.BuildersClient, error) {
 	authenticator := auth.NewAuthenticator(buildCtx, auth.SilentLogin, auth.Options{})
 	httpClient, err := authenticator.Client()
 	if err != nil {
-		return nil, errors.Fmt("Initializing Auth: %w", err)
+		return nil, errors.Annotate(err, "Initializing Auth").Err()
 	}
 
 	return buildbucketpb.NewBuildersPRPCClient(&prpc.Client{
@@ -496,7 +496,7 @@ func rpcBuildbucket(buildCtx context.Context, rows []Row, client BBClient) error
 	res, err := client.SetBuilderHealth(ctx, req)
 	if err != nil {
 		logging.Errorf(ctx, "Set builder health error result: %+v. Error: %s", res, err)
-		return errors.Fmt("Set builder health: %w", err)
+		return errors.Annotate(err, "Set builder health").Err()
 	}
 
 	nErrors := 0

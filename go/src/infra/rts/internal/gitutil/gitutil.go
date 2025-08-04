@@ -71,7 +71,7 @@ func EnsureSameRepo(files ...string) (repoDir string, err error) {
 
 	// Read the repo dir of the first file.
 	if repoDir, err = TopLevel(files[0]); err != nil {
-		return "", errors.Fmt("file %q: %w", files[0], err)
+		return "", errors.Annotate(err, "file %q", files[0]).Err()
 	}
 
 	// Check the rest of the files concurrently.
@@ -89,9 +89,9 @@ func EnsureSameRepo(files ...string) (repoDir string, err error) {
 			work <- func() error {
 				switch fRepo, err := TopLevel(f); {
 				case err != nil:
-					return errors.Fmt("file %q: %w", f, err)
+					return errors.Annotate(err, "file %q", f).Err()
 				case repoDir != fRepo:
-					return errors.Fmt("%q and %q reside in different git repositories", files[0], f)
+					return errors.Reason("%q and %q reside in different git repositories", files[0], f).Err()
 				default:
 					return nil
 				}

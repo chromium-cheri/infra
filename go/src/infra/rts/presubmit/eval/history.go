@@ -58,7 +58,7 @@ func readHistoryRecords(dir string, callback func(entry []byte) error) error {
 	case err != nil:
 		return err
 	case !st.IsDir():
-		return errors.Fmt("%q is not a directory", dir)
+		return errors.Reason("%q is not a directory", dir).Err()
 	}
 
 	files, err := filepath.Glob(filepath.Join(dir, "*.jsonl.gz"))

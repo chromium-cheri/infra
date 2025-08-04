@@ -74,7 +74,7 @@ func (r *BaseSelectRun) LoadStrategy(cfgFileName string) error {
 	}
 	threshold := chooseThreshold(cfg.Thresholds, r.TargetChangeRecall)
 	if threshold == nil {
-		return errors.Fmt("no threshold for target change recall %.4f", r.TargetChangeRecall)
+		return errors.Reason("no threshold for target change recall %.4f", r.TargetChangeRecall).Err()
 	}
 	r.Strategy.MaxDistance = float64(threshold.MaxDistance)
 	return nil

@@ -213,7 +213,7 @@ func fileInferMlModel(ctx context.Context, rows []*mlExample, modelDir string) (
 	for i, line := range lines {
 		distance, err := strconv.ParseFloat(line, 64)
 		if err != nil {
-			return nil, errors.Fmt("failed to parse a prediction from %q: %w", line, err)
+			return nil, errors.Annotate(err, "failed to parse a prediction from %q", line).Err()
 		}
 
 		// "Distance" and "Failure" have reverse meaning on whether to run
@@ -283,7 +283,7 @@ func ReadCurrentStability(r io.Reader, callback func(*proto.TestStability) error
 		line++
 		testStability := &proto.TestStability{}
 		if err := protojson.Unmarshal(scan.Bytes(), testStability); err != nil {
-			errors.Fmt("failed to parse current stability at line %d: %w", line, err)
+			errors.Annotate(err, "failed to parse current stability at line %d", line).Err()
 			return err
 		}
 		if err := callback(testStability); err != nil {

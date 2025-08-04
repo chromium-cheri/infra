@@ -194,7 +194,7 @@ func (r *baseHistoryRun) fetchResults(ctx context.Context, table *bigquery.Table
 		return err
 	}
 	if err := waitForSuccess(ctx, job); err != nil {
-		return errors.Fmt("extract job %q failed: %w", job.ID(), err)
+		return errors.Annotate(err, "extract job %q failed", job.ID()).Err()
 	}
 
 	// Fetch the extracted files from GCS to the file system.
