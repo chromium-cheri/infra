@@ -45,7 +45,7 @@ const (
 
 // GetHostIP returns the IP address that is accessible from outside the host
 func GetHostIP() (string, error) {
-	cmd := exec.Command("hostname", "-I")
+	cmd := exec.Command("hostname", "-I") //nolint:noctx
 	stdout, stderr, err := RunCommand(context.Background(), cmd, "hostname", nil, true)
 	if err != nil {
 		return "", errors.Annotate(err, "%s: %s", "unable to find localhost IP: ", stderr).Err()
@@ -81,7 +81,7 @@ func GetBotProvider() SwarmingBotProvider {
 // executes `true` that returns nothing. If permission denied, it means SSH is
 // ready. If timeout, we leave it to the following step to detect the error.
 func WaitDutVMBoot(ctx context.Context, ip string) {
-	cmd := exec.Command("/usr/bin/ssh",
+	cmd := exec.Command("/usr/bin/ssh", //nolint:noctx
 		"-o", "ConnectTimeout=120",
 		"-o", "StrictHostKeyChecking=no",
 		"-o", "UserKnownHostsFile=/dev/null",
