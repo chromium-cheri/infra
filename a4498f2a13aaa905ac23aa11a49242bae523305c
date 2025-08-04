@@ -94,6 +94,30 @@
       },
       "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85768979_41bfb87a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_resource_requests.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-04T13:03:59Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "d731cf1e_1832f43a",
+      "range": {
+        "startLine": 69,
+        "startChar": 20,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "a4498f2a13aaa905ac23aa11a49242bae523305c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
