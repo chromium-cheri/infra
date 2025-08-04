@@ -18,7 +18,7 @@ import (
 func rawPRPCClient(ctx context.Context, host string) (*prpc.Client, error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return nil, errors.Fmt("could not create http.RoundTripper: %w", err)
+		return nil, errors.Annotate(err, "could not create http.RoundTripper").Err()
 	}
 	c := &prpc.Client{
 		C:    &http.Client{Transport: t},
