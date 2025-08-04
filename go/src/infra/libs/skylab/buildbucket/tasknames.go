@@ -46,6 +46,8 @@ const (
 	// PostTest is a task that runs a lightweight verifier task during test
 	// teardown. Also known as "ile-de-france".
 	PostTest = "post_test"
+	// Task used to run labqual for al devices before entering the lab.
+	Labqual TaskName = "labqual"
 )
 
 // String returns the name of the task as an argument to the labpack command-line tool.
@@ -84,6 +86,8 @@ func NormalizeTaskName(name string) (TaskName, error) {
 		return MHDeploy, nil
 	case "dry_run", "dry-run":
 		return DryRun, nil
+	case "labqual":
+		return Labqual, nil
 	case "custom":
 		return Custom, nil
 	}
@@ -104,6 +108,7 @@ func ValidateTaskName(tn TaskName) error {
 	case DeepRecovery:
 	case Deploy:
 	case MHDeploy:
+	case Labqual:
 	case Custom:
 	default:
 		return fmt.Errorf("validate task name: %q is not a valid task name", tn)
@@ -145,6 +150,11 @@ func TaskNameToBuilderNamePerVersion(tn TaskName, v CIPDVersion) string {
 			return "mh_deploy-latest"
 		}
 		return "mh_deploy"
+	case Labqual:
+		if v == CIPDLatest {
+			return "labqual-latest"
+		}
+		return "labqual"
 	default:
 		if v == CIPDLatest {
 			return "custom-latest"
