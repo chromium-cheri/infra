@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06e7b1be_73207718",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-04T18:17:52Z",
+      "side": 1,
+      "message": "Should we consider updating this in our admin task lib instead of here, so that the tag is also added to shivas autorepairs?\n\nOtherwise, if you use this tag to search for autorepair jobs triggered by a user in the Fleet Console, it won\u0027t find tasks scheduled by shivas.",
+      "revId": "8b3ee6bc3349b3f7ed64958fa8dde1dae2b0f64f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
