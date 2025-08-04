@@ -25,7 +25,7 @@ func NewJar(c []*http.Cookie) (*cookiejar.Jar, error) {
 		PublicSuffixList: publicsuffix.List,
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create cookiejar").Err()
+		return nil, errors.Fmt("failed to create cookiejar: %w", err)
 	}
 	for _, c := range c {
 		u := url.URL{
@@ -55,7 +55,7 @@ func Read(r io.Reader) ([]*http.Cookie, error) {
 		}
 		parts := strings.Split(line, "\t")
 		if len(parts) != 7 {
-			return nil, errors.Reason("failed to read cookie file: malformed line %s", line).Err()
+			return nil, errors.Fmt("failed to read cookie file: malformed line %s", line)
 		}
 		var c http.Cookie
 		// See https://unix.stackexchange.com/a/210282 for the format
@@ -68,11 +68,11 @@ func Read(r io.Reader) ([]*http.Cookie, error) {
 		case "FALSE":
 			c.Secure = false
 		default:
-			return nil, errors.Reason("failed to read cookie file: invalid secure value %s", parts[3]).Err()
+			return nil, errors.Fmt("failed to read cookie file: invalid secure value %s", parts[3])
 		}
 		expires, err := strconv.ParseInt(parts[4], 10, 64)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to read cookie file: invalid expiration value %s", parts[4]).Err()
+			return nil, errors.Fmt("failed to read cookie file: invalid expiration value %s: %w", parts[4], err)
 		}
 		c.Expires = time.Unix(expires, 0)
 		c.Name = parts[5]
@@ -80,7 +80,7 @@ func Read(r io.Reader) ([]*http.Cookie, error) {
 		cookies = append(cookies, &c)
 	}
 	if err := scanner.Err(); err != nil {
-		return nil, errors.Annotate(err, "failed to read cookie file").Err()
+		return nil, errors.Fmt("failed to read cookie file: %w", err)
 	}
 	return cookies, nil
 

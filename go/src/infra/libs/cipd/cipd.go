@@ -41,11 +41,11 @@ func InstalledPackages(applicationName string) installedPackagesFunc {
 	return func(root string) ([]Package, error) {
 		out, err := installedPackages(applicationName)(root)
 		if err != nil {
-			return nil, errors.Annotate(err, "get CIPD packages for %s", root).Err()
+			return nil, errors.Fmt("get CIPD packages for %s: %w", root, err)
 		}
 		pkgs, err := unmarshalPackages(out)
 		if err != nil {
-			return nil, errors.Annotate(err, "get CIPD packages for %s", root).Err()
+			return nil, errors.Fmt("get CIPD packages for %s: %w", root, err)
 		}
 		return pkgs, nil
 	}
@@ -64,14 +64,14 @@ func unmarshalPackages(jsonData []byte) ([]Package, error) {
 		Result map[string][]Package `json:"result"`
 	}
 	if err := json.Unmarshal(jsonData, &obj); err != nil {
-		return nil, errors.Annotate(err, "unmarshal packages").Err()
+		return nil, errors.Fmt("unmarshal packages: %w", err)
 	}
 	if obj.Result == nil {
-		return nil, errors.Reason("unmarshal packages: bad JSON").Err()
+		return nil, errors.New("unmarshal packages: bad JSON")
 	}
 	pkgs, ok := obj.Result[""]
 	if !ok {
-		return nil, errors.Reason("unmarshal packages: bad JSON").Err()
+		return nil, errors.New("unmarshal packages: bad JSON")
 	}
 	return pkgs, nil
 }
@@ -81,16 +81,16 @@ func jsonCmdOutput(applicationName string) jsonCmdOutputFunc {
 	return func(cmd *exec.Cmd) ([]byte, error) {
 		f, err := os.CreateTemp("", fmt.Sprintf("%s-cipd-output", applicationName))
 		if err != nil {
-			return nil, errors.Annotate(err, "JSON command output").Err()
+			return nil, errors.Fmt("JSON command output: %w", err)
 		}
 		defer os.Remove(f.Name())
 		cmd.Args = append(cmd.Args, "-json-output", f.Name())
 		if _, err = cmd.Output(); err != nil {
-			return nil, errors.Annotate(err, "JSON command output").Err()
+			return nil, errors.Fmt("JSON command output: %w", err)
 		}
 		out, err := io.ReadAll(f)
 		if err != nil {
-			return nil, errors.Annotate(err, "JSON command output").Err()
+			return nil, errors.Fmt("JSON command output: %w", err)
 		}
 		return out, nil
 	}
@@ -124,16 +124,16 @@ func FindPackage(packageName, cipdInstalledPath string) (*Package, error) {
 func DescribePackage(ctx context.Context, pkg, version string) (*cipd.InstanceDescription, error) {
 	client, err := cipd.NewClientFromEnv(ctx, cipd.ClientOptions{})
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	defer client.Close(ctx)
 	pin, err := client.ResolveVersion(ctx, pkg, version)
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	d, err := client.DescribeInstance(ctx, pin, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	return d, nil
 }
@@ -166,14 +166,14 @@ func UpdatePackage(cipdInstalledPath, refTag string, outWriter io.Writer, errWri
 func findCIPDRootDir(dir string) (string, error) {
 	a, err := filepath.Abs(dir)
 	if err != nil {
-		return "", errors.Annotate(err, "find CIPD root dir").Err()
+		return "", errors.Fmt("find CIPD root dir: %w", err)
 	}
 	for d := a; d != "/"; d = filepath.Dir(d) {
 		if isCIPDRootDir(d) {
 			return d, nil
 		}
 	}
-	return "", errors.Reason("find CIPD root dir: no CIPD root above %s", dir).Err()
+	return "", errors.Fmt("find CIPD root dir: no CIPD root above %s", dir)
 }
 
 func isCIPDRootDir(dir string) bool {
@@ -189,7 +189,7 @@ func isCIPDRootDir(dir string) bool {
 func executableDir() (string, error) {
 	p, err := os.Executable()
 	if err != nil {
-		return "", errors.Annotate(err, "get executable directory").Err()
+		return "", errors.Fmt("get executable directory: %w", err)
 	}
 	return filepath.Dir(p), nil
 }
