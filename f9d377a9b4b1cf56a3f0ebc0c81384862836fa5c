@@ -22,6 +22,30 @@
       },
       "revId": "f9d377a9b4b1cf56a3f0ebc0c81384862836fa5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a6ba7df_fdc68fbc",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2025-08-04T23:36:31Z",
+      "side": 1,
+      "message": "I thought about that; I decided against it because I\u0027m trying to remove the number of layers of \u0027extra stuff\u0027 between us and stdlib. WrapIf made the cut because:\n  * Otherwise it would balloon a bunch of callsites to 3-4 lines\n  * It\u0027s still obvious to reviewers that the behavior deviates from an unconditional production of an error.\n\nWe could still add another thing back for this case if we want though - I\u0027ll start a thread in chat.",
+      "parentUuid": "02650ed9_05e59836",
+      "range": {
+        "startLine": 544,
+        "startChar": 21,
+        "endLine": 544,
+        "endChar": 25
+      },
+      "revId": "f9d377a9b4b1cf56a3f0ebc0c81384862836fa5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
