@@ -33,7 +33,10 @@ const (
 	CpconPublishTestArtifactsDir           = "/tmp/cpcon-publish-test-artifacts/"
 	RdbPublishTestArtifactDir              = "/tmp/rdb-publish-test-artifacts/"
 	CrosTestCqLight                        = "cros-test-cq-light"
-	TesthausURLPrefix                      = "https://tests.chromeos.goog/p/chromeos/logs/unified/"
+	TesthausProjectPrefix                  = "https://tests.chromeos.goog/p/"
+	TesthausLogsSuffix                     = "/logs/unified/"
+	TesthausALURLPrefix                    = TesthausProjectPrefix + "aluminium" + TesthausLogsSuffix
+	TesthausChromeOSURLPrefix              = TesthausProjectPrefix + "chromeos" + TesthausLogsSuffix
 	GcsURLPrefix                           = "https://pantheon.corp.google.com/storage/browser/"
 	HwTestCtrInputPropertyName             = "$chromeos/cros_tool_runner"
 	HwTestTrInputPropertyName              = "$chromeos/cros_test_runner"

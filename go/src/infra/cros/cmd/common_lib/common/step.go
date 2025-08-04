@@ -18,15 +18,21 @@ import (
 func AddLinksToStepSummaryMarkdown(
 	step *build.Step,
 	testhausURL, gcsLink, antsInvocationID string, isProd bool) {
+	isALRun := antsInvocationID != ""
 
 	links := []string{}
 	if testhausURL != "" {
-		links = append(links, fmt.Sprintf("* [Testhaus Link](%s)", testhausURL))
+		if isALRun && strings.HasPrefix(testhausURL, TesthausChromeOSURLPrefix) {
+			ALTesthausURL := TesthausALURLPrefix + strings.TrimPrefix(testhausURL, TesthausChromeOSURLPrefix)
+			links = append(links, fmt.Sprintf("* [Testhaus Link](%s)", ALTesthausURL))
+		} else {
+			links = append(links, fmt.Sprintf("* [Testhaus Link](%s)", testhausURL))
+		}
 	}
 	if gcsLink != "" {
 		links = append(links, fmt.Sprintf("* [Test Artifacts Gcs Link](%s)", gcsLink))
 	}
-	if antsInvocationID != "" {
+	if isALRun {
 		var apiStack string
 		// Append the url field in staging.
 		if !isProd {
