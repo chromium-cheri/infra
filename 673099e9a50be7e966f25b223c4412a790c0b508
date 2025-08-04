@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6515109a_6b703342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T05:10:58Z",
+      "side": 1,
+      "message": "resolved comment and added err count to existing log line",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfe1d29_ddc32848",
+        "filename": "go/src/infra/build/siso/build/builder.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 603,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T05:10:58Z",
+      "side": 1,
+      "message": "added err count to cache-write log entry. example: \n```\nlocal:2 remote:0 cache:0 cache-write:0(err:0) fallback:0 retry:0 skip:1\nfs: ops: 7(err:0) / r:3(err:0) 38B / w:0(err:0) 0B\n```",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
