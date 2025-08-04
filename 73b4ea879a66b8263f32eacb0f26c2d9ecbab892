@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d63b540a_85f6f22d",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T06:47:50Z",
+      "side": 1,
+      "message": "If order is not matter, I prefer sorted by lexicographical order.",
+      "parentUuid": "34a16b44_39e45a84",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 52
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84632c99_22f158d9",
         "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
         "patchSetId": 6
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "deadlock in Email method",
       "parentUuid": "84632c99_22f158d9",
+      "range": {
+        "startLine": 84,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 14
+      },
+      "revId": "73b4ea879a66b8263f32eacb0f26c2d9ecbab892",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87cddd0_8574227e",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-04T06:47:50Z",
+      "side": 1,
+      "message": "Hmm, better to use sync.Once for email then?",
+      "parentUuid": "3d821c87_2b5e630b",
       "range": {
         "startLine": 84,
         "startChar": 3,
