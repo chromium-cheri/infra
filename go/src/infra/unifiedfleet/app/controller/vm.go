@@ -43,7 +43,7 @@ func CreateVM(ctx context.Context, vm *ufspb.VM, nwOpt *ufsAPI.NetworkOption) (*
 		}
 
 		if err := validateCreateVM(ctx, vm, nwOpt, machine); err != nil {
-			return errors.Fmt("Validation error - Failed to create MachineLSE: %w", err)
+			return errors.Annotate(err, "Validation error - Failed to create MachineLSE").Err()
 		}
 
 		vm.Zone = machine.GetLocation().GetZone().String()
@@ -61,23 +61,23 @@ func CreateVM(ctx context.Context, vm *ufspb.VM, nwOpt *ufsAPI.NetworkOption) (*
 		// Update ip configs
 		if nwOpt.GetVlan() != "" || nwOpt.GetIp() != "" {
 			if err := hc.netUdt.addVMHostHelper(ctx, nwOpt, vm); err != nil {
-				return errors.Fmt("Fail to assign ip to vm %s: %w", vm.GetName(), err)
+				return errors.Annotate(err, "Fail to assign ip to vm %s", vm.GetName()).Err()
 			}
 		}
 
 		if _, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm}); err != nil {
-			return errors.Fmt("Failed to create vm %q: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Failed to create vm %q", vm.GetName()).Err()
 		}
 
 		// Create corresponding device labels
 		deviceLabels := GetBrowserVMLabels(vm)
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Fmt("unable to batch update device labels: %w", err)
+			return errors.Annotate(err, "unable to batch update device labels").Err()
 		}
 
 		// Update states
 		if err := hc.stUdt.updateStateHelper(ctx, vm.ResourceState); err != nil {
-			return errors.Fmt("Fail to update state to vm %s: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Fail to update state to vm %s", vm.GetName()).Err()
 		}
 		hc.LogVMChanges(nil, vm)
 		hc.LogDeviceLabelsChanges(nil, deviceLabels)
@@ -98,12 +98,12 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, mask *field_mask.FieldMask) (*u
 		// Get old/existing VM
 		oldVM, err := inventory.GetVM(ctx, vm.GetName())
 		if err != nil {
-			return errors.Fmt("Fail to get existing vm by %s: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Fail to get existing vm by %s", vm.GetName()).Err()
 		}
 
 		// Validate input
 		if err := validateUpdateVM(ctx, oldVM, vm, mask); err != nil {
-			return errors.Fmt("UpdateVM - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateVM - validation failed").Err()
 		}
 
 		// Copy for logging
@@ -116,7 +116,7 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, mask *field_mask.FieldMask) (*u
 		if mask != nil && len(mask.Paths) > 0 {
 			vm, err = processVMUpdateMask(ctx, oldVM, vm, mask)
 			if err != nil {
-				return errors.Fmt("UpdateVM - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateVM - processing update mask failed").Err()
 			}
 		} else {
 			// This is for complete object input
@@ -145,7 +145,7 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, mask *field_mask.FieldMask) (*u
 		}
 		deviceLabels := GetBrowserVMLabels(vm)
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Fmt("unable to batch update device labels: %w", err)
+			return errors.Annotate(err, "unable to batch update device labels").Err()
 		}
 
 		if vm.ResourceState == ufspb.State_STATE_UNSPECIFIED {
@@ -153,11 +153,11 @@ func UpdateVM(ctx context.Context, vm *ufspb.VM, mask *field_mask.FieldMask) (*u
 		}
 		// update state
 		if err := hc.stUdt.updateStateHelper(ctx, vm.GetResourceState()); err != nil {
-			return errors.Fmt("Fail to update state to vm %s: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Fail to update state to vm %s", vm.GetName()).Err()
 		}
 
 		if _, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm}); err != nil {
-			return errors.Fmt("Failed to create vm %q: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Failed to create vm %q", vm.GetName()).Err()
 		}
 		hc.LogVMChanges(oldVMCopy, vm)
 		hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
@@ -193,18 +193,18 @@ func UpdateVMHost(ctx context.Context, newVM *ufspb.VM, nwOpt *ufsAPI.NetworkOpt
 
 		// Find free ip, set IP and DHCP config
 		if err := hc.netUdt.addVMHostHelper(ctx, nwOpt, vm); err != nil {
-			return errors.Fmt("Fail to assign ip to vm %s: %w", vm.Name, err)
+			return errors.Annotate(err, "Fail to assign ip to vm %s", vm.Name).Err()
 		}
 		if newVM.ResourceState != ufspb.State_STATE_UNSPECIFIED && newVM.ResourceState != vm.ResourceState {
 			vm.ResourceState = newVM.GetResourceState()
 		}
 		if err := hc.stUdt.updateStateHelper(ctx, vm.ResourceState); err != nil {
-			return errors.Fmt("Fail to update state to vm %s: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Fail to update state to vm %s", vm.GetName()).Err()
 		}
 
 		// update vm with new vlan info set in prev step by addVMHostHelper
 		if _, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{vm}); err != nil {
-			return errors.Fmt("Failed to update vm %q: %w", vm.GetName(), err)
+			return errors.Annotate(err, "Failed to update vm %q", vm.GetName()).Err()
 		}
 		hc.LogVMChanges(oldVM, vm)
 		return hc.SaveChangeEvents(ctx)
@@ -234,7 +234,7 @@ func validateUpdateVMHost(ctx context.Context, vm *ufspb.VM, vlanName, ipv4Str s
 
 	if ipv4Str != "" {
 		if _, err := util.IPv4StrToInt(ipv4Str); err != nil {
-			return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("Validate create host: %w", err))
+			return errors.Annotate(err, "Validate create host").Tag(grpcutil.InvalidArgumentTag).Err()
 		}
 		return nil
 	}
@@ -267,7 +267,7 @@ func DeleteVMHost(ctx context.Context, vmName string) error {
 		oldVM.Ip = ""
 		oldVM.ResourceState = ufspb.State_STATE_REGISTERED
 		if _, err := inventory.BatchUpdateVMs(ctx, []*ufspb.VM{oldVM}); err != nil {
-			return errors.Fmt("Failed to update vm %q: %w", vmName, err)
+			return errors.Annotate(err, "Failed to update vm %q", vmName).Err()
 		}
 		hc.stUdt.updateStateHelper(ctx, oldVM.ResourceState)
 		hc.LogVMChanges(oldVMCopy, oldVM)
@@ -355,7 +355,7 @@ func DeleteVM(ctx context.Context, id string) error {
 		}
 
 		if err := inventory.DeleteVM(ctx, id); err != nil {
-			return errors.Fmt("Unable to delete vm %s: %w", id, err)
+			return errors.Annotate(err, "Unable to delete vm %s", id).Err()
 		}
 
 		if err := hc.stUdt.deleteStateHelper(ctx); err != nil {
@@ -392,7 +392,7 @@ func ListVMs(ctx context.Context, pageSize int32, pageToken, filter string, keys
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetVMIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing vms: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing vms").Err()
 		}
 	}
 	filterMap = resetStateFilter(filterMap, inventory.GetVMIndexedFieldName)
@@ -400,7 +400,7 @@ func ListVMs(ctx context.Context, pageSize int32, pageToken, filter string, keys
 	filterMap = resetZoneFilter(filterMap, inventory.GetVMIndexedFieldName)
 	filterMap, err = parseIntTypeFilter(filterMap, "cpu_cores", "memory", "storage")
 	if err != nil {
-		return nil, "", errors.Fmt("filter value for cpu_cores, memory, and/or storage cannot be parsed: %w", err)
+		return nil, "", errors.Annotate(err, "filter value for cpu_cores, memory, and/or storage cannot be parsed").Err()
 	}
 	return inventory.ListVMs(ctx, pageSize, pageSize, pageToken, filterMap, keysOnly, nil)
 }
@@ -444,7 +444,7 @@ func validateCreateVM(ctx context.Context, vm *ufspb.VM, nwOpt *ufsAPI.NetworkOp
 	}
 	if nwOpt.GetIp() != "" {
 		if _, err := util.IPv4StrToInt(nwOpt.GetIp()); err != nil {
-			return grpcutil.InvalidArgumentTag.Apply(errors.Fmt("Validate create vm: %w", err))
+			return errors.Annotate(err, "Validate create vm").Tag(grpcutil.InvalidArgumentTag).Err()
 		}
 	}
 	// check if resources does not exist
@@ -530,7 +530,7 @@ func getMachineForHost(ctx context.Context, lseName string) (*ufspb.Machine, err
 	// Get MachineLSE
 	lse, err := inventory.GetMachineLSE(ctx, lseName)
 	if err != nil {
-		return nil, errors.Fmt("Fail to get host by %s: %w", lseName, err)
+		return nil, errors.Annotate(err, "Fail to get host by %s", lseName).Err()
 	}
 	if len(lse.GetMachines()) == 0 {
 		return nil, errors.Fmt("No machine for the host %s", lse.GetName())
@@ -570,7 +570,7 @@ func genNewMacAddress(ctx context.Context) (string, error) {
 			lastMac = curMac
 		}
 	}
-	return "", errors.New("all 4 million MAC addresses for vms are hit")
+	return "", errors.Reason("all 4 million MAC addresses for vms are hit").Err()
 }
 
 func hexPlusOne(hex string) (string, error) {

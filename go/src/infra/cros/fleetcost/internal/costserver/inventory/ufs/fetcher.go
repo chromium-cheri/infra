@@ -20,7 +20,7 @@ import (
 func GetAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, keysOnly bool, sink chan<- protoadapt.MessageV1) ([]*ufspb.MachineLSE, error) {
 	res, err := shivasUtil.BatchList(ctx, ic, listMachineLSEs, []string{}, 0, keysOnly, false, sink)
 	if err != nil {
-		return nil, errors.Fmt("get all chromeos machinelses: %w", err)
+		return nil, errors.Annotate(err, "get all chromeos machinelses").Err()
 	}
 	lses := make([]*ufspb.MachineLSE, len(res))
 	for i, r := range res {
@@ -33,7 +33,7 @@ func GetAllMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, keysOnly bool
 func GetChromeosDeviceData(ctx context.Context, ic ufsAPI.FleetClient, name string) (*ufspb.ChromeOSDeviceData, error) {
 	res, err := ic.GetChromeOSDeviceData(ctx, &ufsAPI.GetChromeOSDeviceDataRequest{Hostname: name})
 	if err != nil {
-		return nil, errors.Fmt("get chromeos device data: %w", err)
+		return nil, errors.Annotate(err, "get chromeos device data").Err()
 	}
 	return res, nil
 }
@@ -42,7 +42,7 @@ func GetChromeosDeviceData(ctx context.Context, ic ufsAPI.FleetClient, name stri
 func GetLabstationDutMapping(ctx context.Context, ic ufsAPI.FleetClient, labs []string) (map[string][]string, error) {
 	res, err := ic.GetDUTsForLabstation(ctx, &ufsAPI.GetDUTsForLabstationRequest{Hostname: labs})
 	if err != nil {
-		return nil, errors.Fmt("get labstation dut mapping: %w", err)
+		return nil, errors.Annotate(err, "get labstation dut mapping").Err()
 	}
 	labMap := make(map[string][]string)
 	for _, item := range res.GetItems() {
@@ -62,7 +62,7 @@ func listMachineLSEs(ctx context.Context, ic ufsAPI.FleetClient, pageSize int32,
 	}
 	res, err := ic.ListMachineLSEs(ctx, req)
 	if err != nil {
-		return nil, "", errors.Fmt("list machine lses: %w", err)
+		return nil, "", errors.Annotate(err, "list machine lses").Err()
 	}
 	protos := make([]protoadapt.MessageV1, len(res.GetMachineLSEs()))
 	for i, kvm := range res.GetMachineLSEs() {

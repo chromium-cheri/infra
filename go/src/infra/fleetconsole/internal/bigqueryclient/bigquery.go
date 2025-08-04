@@ -20,7 +20,7 @@ import (
 func NewBQClient(ctx context.Context, cloudProject string) (*bigquery.Client, error) {
 	tokenSource, err := auth.GetTokenSource(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return nil, errors.Fmt("NewBQClient: failed to get AsSelf credentails: %w", err)
+		return nil, errors.Annotate(err, "NewBQClient: failed to get AsSelf credentails").Err()
 	}
 	client, err := bigquery.NewClient(
 		ctx, cloudProject,

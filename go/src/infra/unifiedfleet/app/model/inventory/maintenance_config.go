@@ -49,7 +49,7 @@ func newMaintenanceConfigEntity(ctx context.Context, pm proto.Message) (ufsds.Fl
 	}
 	maintenanceConfig, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal maintenance config %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal maintenance config %s", p).Err()
 	}
 
 	return &MaintenanceConfigEntity{

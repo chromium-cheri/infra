@@ -119,7 +119,7 @@ func mockDutLabel() *ufspb.DutLabel {
 func fakeUpdateHwidData(ctx context.Context, d *ufspb.HwidData, hwid string, updatedTime time.Time) (*configuration.HwidDataEntity, error) {
 	hwidData, err := proto.Marshal(d)
 	if err != nil {
-		return nil, errors.Fmt("failed to marshal HwidData %s: %w", d, err)
+		return nil, errors.Annotate(err, "failed to marshal HwidData %s", d).Err()
 	}
 
 	if hwid == "" {
@@ -143,7 +143,7 @@ func fakeUpdateHwidData(ctx context.Context, d *ufspb.HwidData, hwid string, upd
 func fakeUpdateLegacyHwidData(ctx context.Context, d *ufspb.DutLabel, hwid string, updatedTime time.Time) (*configuration.HwidDataEntity, error) {
 	dutLabel, err := proto.Marshal(d)
 	if err != nil {
-		return nil, errors.Fmt("failed to marshal DutLabel %s: %w", d, err)
+		return nil, errors.Annotate(err, "failed to marshal DutLabel %s", d).Err()
 	}
 
 	entity := &configuration.HwidDataEntity{

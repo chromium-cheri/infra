@@ -24,10 +24,10 @@ import (
 func CreateCachingService(ctx context.Context, cs *ufspb.CachingService) (*ufspb.CachingService, error) {
 	f := func(ctx context.Context) error {
 		if err := validateCreateCachingService(ctx, cs); err != nil {
-			return errors.Fmt("CreateCachingService - validation failed: %w", err)
+			return errors.Annotate(err, "CreateCachingService - validation failed").Err()
 		}
 		if _, err := caching.BatchUpdateCachingServices(ctx, []*ufspb.CachingService{cs}); err != nil {
-			return errors.Fmt("CreateCachingService - unable to batch update CachingService %s: %w", cs.Name, err)
+			return errors.Annotate(err, "CreateCachingService - unable to batch update CachingService %s", cs.Name).Err()
 		}
 		hc := getCachingServiceHistoryClient(cs)
 		if err := hc.stUdt.updateStateHelper(ctx, cs.GetState()); err != nil {
@@ -37,7 +37,7 @@ func CreateCachingService(ctx context.Context, cs *ufspb.CachingService) (*ufspb
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("CreateCachingService - unable to create CachingService %s: %w", cs.Name, err)
+		return nil, errors.Annotate(err, "CreateCachingService - unable to create CachingService %s", cs.Name).Err()
 	}
 	return cs, nil
 }
@@ -48,11 +48,11 @@ func UpdateCachingService(ctx context.Context, cs *ufspb.CachingService, mask *f
 		// Get old/existing CachingService for logging and partial update.
 		oldCs, err := caching.GetCachingService(ctx, cs.GetName())
 		if err != nil {
-			return errors.Fmt("UpdateCachingService - get CachingService %s failed: %w", cs.GetName(), err)
+			return errors.Annotate(err, "UpdateCachingService - get CachingService %s failed", cs.GetName()).Err()
 		}
 		// Validate the input.
 		if err := validateUpdateCachingService(ctx, oldCs, cs, mask); err != nil {
-			return errors.Fmt("UpdateCachingService - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateCachingService - validation failed").Err()
 		}
 		// Copy for logging.
 		oldCsCopy := oldCs
@@ -67,11 +67,11 @@ func UpdateCachingService(ctx context.Context, cs *ufspb.CachingService, mask *f
 			// Process the field mask to get updated values.
 			cs, err = processCachingServiceUpdateMask(ctx, oldCs, cs, mask)
 			if err != nil {
-				return errors.Fmt("UpdateCachingService - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateCachingService - processing update mask failed").Err()
 			}
 		}
 		if _, err := caching.BatchUpdateCachingServices(ctx, []*ufspb.CachingService{cs}); err != nil {
-			return errors.Fmt("UpdateCachingService - unable to batch update CachingService %s: %w", cs.Name, err)
+			return errors.Annotate(err, "UpdateCachingService - unable to batch update CachingService %s", cs.Name).Err()
 		}
 		hc := getCachingServiceHistoryClient(cs)
 		if err := hc.stUdt.updateStateHelper(ctx, cs.GetState()); err != nil {
@@ -81,7 +81,7 @@ func UpdateCachingService(ctx context.Context, cs *ufspb.CachingService, mask *f
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateCachingService - failed to update CachingService %s in datastore: %w", cs.Name, err)
+		return nil, errors.Annotate(err, "UpdateCachingService - failed to update CachingService %s in datastore", cs.Name).Err()
 	}
 	return cs, nil
 }
@@ -97,10 +97,10 @@ func DeleteCachingService(ctx context.Context, id string) error {
 		// Get the CachingService for logging.
 		cs, err := caching.GetCachingService(ctx, id)
 		if err != nil {
-			return errors.Fmt("DeleteCachingService - get CachingService %s failed: %w", id, err)
+			return errors.Annotate(err, "DeleteCachingService - get CachingService %s failed", id).Err()
 		}
 		if err := caching.DeleteCachingService(ctx, id); err != nil {
-			return errors.Fmt("DeleteCachingService - unable to delete CachingService %s: %w", id, err)
+			return errors.Annotate(err, "DeleteCachingService - unable to delete CachingService %s", id).Err()
 		}
 		hc := getCachingServiceHistoryClient(cs)
 		hc.stUdt.deleteStateHelper(ctx)
@@ -108,7 +108,7 @@ func DeleteCachingService(ctx context.Context, id string) error {
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return errors.Fmt("DeleteCachingService - failed to delete CachingService %s in datastore: %w", id, err)
+		return errors.Annotate(err, "DeleteCachingService - failed to delete CachingService %s in datastore", id).Err()
 	}
 	return nil
 }
@@ -120,7 +120,7 @@ func ListCachingServices(ctx context.Context, pageSize int32, pageToken, filter 
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, caching.GetCachingServiceIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing CachingServices: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing CachingServices").Err()
 		}
 	}
 	filterMap = resetZoneFilter(filterMap, caching.GetCachingServiceIndexedFieldName)

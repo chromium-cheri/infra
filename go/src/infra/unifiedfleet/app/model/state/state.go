@@ -54,11 +54,11 @@ func (e *RecordEntity) Validate() error {
 func newRecordEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.StateRecord)
 	if p.GetResourceName() == "" {
-		return nil, errors.New("Empty resource name in state record")
+		return nil, errors.Reason("Empty resource name in state record").Err()
 	}
 	s, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal state record %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal state record %s", p).Err()
 	}
 	return &RecordEntity{
 		ResourceName: p.GetResourceName(),

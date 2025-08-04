@@ -30,7 +30,7 @@ func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, 
 	db := sqldb.MustGetDB(ctx)
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
-		return nil, errors.Fmt("failed to begin transaction: %w", err)
+		return nil, errors.Annotate(err, "failed to begin transaction").Err()
 	}
 	defer func() {
 		rollbackErr := tx.Rollback()
@@ -46,7 +46,7 @@ func (frontend *FleetConsoleFrontend) UpdateAndroidDevices(ctx context.Context, 
 
 	err = tx.Commit()
 	if err != nil {
-		return nil, errors.Fmt("failed to commit transaction: %w", err)
+		return nil, errors.Annotate(err, "failed to commit transaction").Err()
 	}
 
 	return &fleetconsolerpc.UpdateAndroidDevicesResponse{}, nil

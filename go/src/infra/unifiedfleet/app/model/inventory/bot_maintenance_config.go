@@ -52,7 +52,7 @@ func PutBotMaintenanceConfig(ctx context.Context, maintenanceConfig *ufspb.BotMa
 	}
 	maintenanceConfigBytes, err := proto.Marshal(maintenanceConfig)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal bot maintenance config: %s: %w", maintenanceConfig, err)
+		return nil, errors.Annotate(err, "fail to marshal bot maintenance config: %s", maintenanceConfig).Err()
 	}
 	entity := &BotMaintenanceConfigEntity{
 		Id:                   id,

@@ -38,7 +38,7 @@ func CreateVlan(ctx context.Context, vlan *ufspb.Vlan) (*ufspb.Vlan, error) {
 	f := func(ctx context.Context) error {
 		hc := getVlanHistoryClient(vlan)
 		if err := validateCreateVlan(ctx, vlan); err != nil {
-			return errors.Fmt("CreateVlan - validation failed: %w", err)
+			return errors.Annotate(err, "CreateVlan - validation failed").Err()
 		}
 
 		ips, length, freeStartIP, freeEndIP, reservedNum, err = util.ParseVlan(
@@ -48,7 +48,7 @@ func CreateVlan(ctx context.Context, vlan *ufspb.Vlan) (*ufspb.Vlan, error) {
 			stringOr(vlan.GetFreeEndIp(), vlan.GetFreeEndIpv4Str()),
 		)
 		if err != nil {
-			return errors.Fmt("CreateVlan: %w", err)
+			return errors.Annotate(err, "CreateVlan").Err()
 		}
 		vlan.CapacityIp = int32(length)
 		vlan.ResourceState = ufspb.State_STATE_SERVING
@@ -72,14 +72,14 @@ func CreateVlan(ctx context.Context, vlan *ufspb.Vlan) (*ufspb.Vlan, error) {
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("CreateVlan - unable to create vlan %s: %w", vlan.Name, err)
+		return nil, errors.Annotate(err, "CreateVlan - unable to create vlan %s", vlan.Name).Err()
 	}
 	// Cannot update more than 500 entities in one transaction
 	logging.Debugf(ctx, "Updating %d ips", len(ips))
 	for i := 0; ; i += util.OperationPageSize {
 		end := util.Min(i+util.OperationPageSize, len(ips))
 		if _, err := configuration.BatchUpdateIPs(ctx, ips[i:end]); err != nil {
-			return nil, errors.Fmt("error encountered while writing a batch of IPs: %w", err)
+			return nil, errors.Annotate(err, "error encountered while writing a batch of IPs").Err()
 		}
 		if i+util.OperationPageSize >= len(ips) {
 			break
@@ -99,11 +99,11 @@ func UpdateVlan(ctx context.Context, vlan *ufspb.Vlan, mask *field_mask.FieldMas
 	f := func(ctx context.Context) error {
 		oldVlan, err := configuration.GetVlan(ctx, vlan.GetName())
 		if err != nil {
-			return errors.Fmt("UpdateVlan - fail to get old vlan: %w", err)
+			return errors.Annotate(err, "UpdateVlan - fail to get old vlan").Err()
 		}
 
 		if err := validateUpdateVlan(ctx, oldVlan, vlan, mask); err != nil {
-			return errors.Fmt("UpdateVlan - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateVlan - validation failed").Err()
 		}
 
 		// Copy for logging
@@ -122,13 +122,13 @@ func UpdateVlan(ctx context.Context, vlan *ufspb.Vlan, mask *field_mask.FieldMas
 		if mask != nil && len(mask.Paths) > 0 {
 			vlan, err = processVlanUpdateMask(oldVlan, vlan, mask)
 			if err != nil {
-				return errors.Fmt("UpdateVlan - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateVlan - processing update mask failed").Err()
 			}
 		}
 
 		// update state
 		if err := hc.stUdt.updateStateHelper(ctx, vlan.GetResourceState()); err != nil {
-			return errors.Fmt("Fail to update state to vlan %s: %w", vlan.GetName(), err)
+			return errors.Annotate(err, "Fail to update state to vlan %s", vlan.GetName()).Err()
 		}
 
 		// ip range of the vlan may be changed
@@ -137,20 +137,20 @@ func UpdateVlan(ctx context.Context, vlan *ufspb.Vlan, mask *field_mask.FieldMas
 		}
 
 		if _, err := configuration.BatchUpdateVlans(ctx, []*ufspb.Vlan{vlan}); err != nil {
-			return errors.Fmt("UpdateVlan - unable to batch update vlan %s: %w", vlan.Name, err)
+			return errors.Annotate(err, "UpdateVlan - unable to batch update vlan %s", vlan.Name).Err()
 		}
 		hc.LogVLANChanges(oldVlanCopy, vlan)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateVlan - unable to update vlan %s: %w", vlan.Name, err)
+		return nil, errors.Annotate(err, "UpdateVlan - unable to update vlan %s", vlan.Name).Err()
 	}
 
 	// Update IP table, this is done outside of the transaction as the number of
 	// updates for the IP table can exceed the current transaction batch update limit of 500
 	if err := hc.netUdt.updateIPTable(ctx, vlan); err != nil {
-		return nil, errors.Fmt("UpdateVlan - unable to update IP Table %s: %w", vlan.Name, err)
+		return nil, errors.Annotate(err, "UpdateVlan - unable to update IP Table %s", vlan.Name).Err()
 	}
 	return vlan, hc.SaveChangeEvents(ctx)
 }
@@ -172,7 +172,7 @@ func ListVlans(ctx context.Context, pageSize int32, pageToken, filter string, ke
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, configuration.GetVlanIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing vlans: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing vlans").Err()
 		}
 	}
 	filterMap = resetStateFilter(filterMap, configuration.GetVlanIndexedFieldName)
@@ -187,7 +187,7 @@ func ListIPs(ctx context.Context, pageSize int32, pageToken, filter string, keys
 		var err error
 		filterMap, err = getFilterMap(filter, configuration.GetIPIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing vlans: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing vlans").Err()
 		}
 	}
 	return configuration.ListIPs(ctx, pageSize, pageToken, filterMap, keysOnly)
@@ -204,12 +204,12 @@ func DeleteVlan(ctx context.Context, id string) error {
 
 		vlan, err := configuration.GetVlan(ctx, id)
 		if err != nil {
-			return errors.Fmt("fail to get old vlan: %w", err)
+			return errors.Annotate(err, "fail to get old vlan").Err()
 		}
 
 		err = validateDeleteVlan(ctx, vlan)
 		if err != nil {
-			return errors.Fmt("DeleteVlan - validation failed: %w", err)
+			return errors.Annotate(err, "DeleteVlan - validation failed").Err()
 		}
 
 		if err := configuration.DeleteVlan(ctx, id); err != nil {
@@ -221,7 +221,7 @@ func DeleteVlan(ctx context.Context, id string) error {
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return errors.Fmt("DeleteVlan - unable to delete vlan %s: %w", id, err)
+		return errors.Annotate(err, "DeleteVlan - unable to delete vlan %s", id).Err()
 	}
 	ips, _ := configuration.QueryIPByPropertyName(ctx, map[string]string{
 		"vlan": id,

@@ -56,11 +56,11 @@ func (e *SwitchEntity) Validate() error {
 func newSwitchEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.Switch)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty Switch ID")
+		return nil, errors.Reason("Empty Switch ID").Err()
 	}
 	s, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal Switch %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal Switch %s", p).Err()
 	}
 	return &SwitchEntity{
 		ID:     p.GetName(),

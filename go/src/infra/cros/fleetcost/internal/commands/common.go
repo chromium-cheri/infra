@@ -32,7 +32,7 @@ import (
 func getSecureClient(ctx context.Context, host string, authFlags authcli.Flags) (*http.Client, error) {
 	authOptions, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Fmt("creating secure client: %w", err)
+		return nil, errors.Annotate(err, "creating secure client").Err()
 	}
 	authOptions.UseIDTokens = true
 	if authOptions.Audience == "" {
@@ -41,7 +41,7 @@ func getSecureClient(ctx context.Context, host string, authFlags authcli.Flags) 
 	authenticator := auth.NewAuthenticator(ctx, auth.InteractiveLogin, authOptions)
 	httpClient, err := authenticator.Client()
 	if err != nil {
-		return nil, errors.Fmt("creating secure client: %w", err)
+		return nil, errors.Annotate(err, "creating secure client").Err()
 	}
 	return httpClient, nil
 }
@@ -55,7 +55,7 @@ func showProto(dst io.Writer, message proto.Message) (int, error) {
 		Indent: "  ",
 	}).Marshal(message)
 	if err != nil {
-		return 0, errors.Fmt("show proto: %w", err)
+		return 0, errors.Annotate(err, "show proto").Err()
 	}
 	return dst.Write(append(bytes, byte('\n')))
 }

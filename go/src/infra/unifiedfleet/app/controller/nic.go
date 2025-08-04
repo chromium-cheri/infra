@@ -34,12 +34,12 @@ func CreateNic(ctx context.Context, nic *ufspb.Nic) (*ufspb.Nic, error) {
 		machineName := nic.GetMachine()
 		machine, err := registration.GetMachine(ctx, machineName)
 		if err != nil {
-			return errors.Fmt("CreateNic - machine %s doesn't exist: %w", machineName, err)
+			return errors.Annotate(err, "CreateNic - machine %s doesn't exist", machineName).Err()
 		}
 
 		// Validate the input
 		if err := validateCreateNic(ctx, nic, machine); err != nil {
-			return errors.Fmt("CreateNic - validation failed: %w", err)
+			return errors.Annotate(err, "CreateNic - validation failed").Err()
 		}
 
 		// Fill the rack/zone to nic OUTPUT only fields for indexing nic table
@@ -51,14 +51,14 @@ func CreateNic(ctx context.Context, nic *ufspb.Nic) (*ufspb.Nic, error) {
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
 		if _, err = registration.BatchUpdateNics(ctx, []*ufspb.Nic{nic}); err != nil {
-			return errors.Fmt("CreateNic - unable to batch update nic %s: %w", nic.Name, err)
+			return errors.Annotate(err, "CreateNic - unable to batch update nic %s", nic.Name).Err()
 		}
 		hc.LogNicChanges(nil, nic)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("CreateNic - unable to create nic %s: %w", nic.Name, err)
+		return nil, errors.Annotate(err, "CreateNic - unable to create nic %s", nic.Name).Err()
 	}
 	return nic, nil
 }
@@ -74,12 +74,12 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, mask *field_mask.FieldMask) 
 		// Get old/existing nic
 		oldNic, err := registration.GetNic(ctx, nic.GetName())
 		if err != nil {
-			return errors.Fmt("UpdateNic - get nic %s failed: %w", nic.GetName(), err)
+			return errors.Annotate(err, "UpdateNic - get nic %s failed", nic.GetName()).Err()
 		}
 
 		// Validate the input
 		if err := validateUpdateNic(ctx, oldNic, nic, mask); err != nil {
-			return errors.Fmt("UpdateNic - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateNic - validation failed").Err()
 		}
 
 		oldNicCopy := proto.Clone(oldNic).(*ufspb.Nic)
@@ -91,7 +91,7 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, mask *field_mask.FieldMask) 
 		if mask != nil && len(mask.Paths) > 0 {
 			nic, err = processNicUpdateMask(ctx, oldNic, nic, mask)
 			if err != nil {
-				return errors.Fmt("UpdateNic - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateNic - processing update mask failed").Err()
 			}
 		} else {
 			// This is for complete object input
@@ -131,14 +131,14 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, mask *field_mask.FieldMask) 
 
 		// Update nic entry
 		if _, err := registration.BatchUpdateNics(ctx, []*ufspb.Nic{nic}); err != nil {
-			return errors.Fmt("UpdateNic - unable to batch update nic %s: %w", nic.Name, err)
+			return errors.Annotate(err, "UpdateNic - unable to batch update nic %s", nic.Name).Err()
 		}
 		hc.LogNicChanges(oldNicCopy, nic)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateNic - failed to update nic %s in datastore: %w", nic.Name, err)
+		return nil, errors.Annotate(err, "UpdateNic - failed to update nic %s in datastore", nic.Name).Err()
 	}
 	return nic, nil
 }
@@ -146,7 +146,7 @@ func UpdateNic(ctx context.Context, nic *ufspb.Nic, mask *field_mask.FieldMask) 
 func verifyNewMachine(ctx context.Context, newMachineName string) (*ufspb.Machine, error) {
 	machine, err := registration.GetMachine(ctx, newMachineName)
 	if err != nil {
-		return nil, errors.Fmt("UpdateNic - unable to get machine %s: %w", newMachineName, err)
+		return nil, errors.Annotate(err, "UpdateNic - unable to get machine %s", newMachineName).Err()
 	}
 	// check permission for the new machine realm
 	if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, machine.GetRealm()); err != nil {
@@ -261,7 +261,7 @@ func ListNics(ctx context.Context, pageSize int32, pageToken, filter string, key
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetNicIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing nics: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing nics").Err()
 		}
 	}
 	filterMap = resetZoneFilter(filterMap, registration.GetNicIndexedFieldName)
@@ -279,24 +279,24 @@ func deleteNicHelper(ctx context.Context, id string, inTransaction bool) error {
 
 		nic, err := registration.GetNic(ctx, id)
 		if err != nil {
-			return errors.Fmt("DeleteNic - Unable to get nic: %w", err)
+			return errors.Annotate(err, "DeleteNic - Unable to get nic").Err()
 		}
 
 		// Validate the input
 		if err := validateDeleteNic(ctx, nic); err != nil {
-			return errors.Fmt("DeleteNic - validation failed: %w", err)
+			return errors.Annotate(err, "DeleteNic - validation failed").Err()
 		}
 
 		// Delete the nic
 		if err := registration.DeleteNic(ctx, id); err != nil {
-			return errors.Fmt("DeleteNic - unable to delete nic %s: %w", id, err)
+			return errors.Annotate(err, "DeleteNic - unable to delete nic %s", id).Err()
 		}
 		hc.LogNicChanges(nic, nil)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if inTransaction {
 		if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-			return errors.Fmt("DeleteNic - failed to delete nic in datastore: %s: %w", id, err)
+			return errors.Annotate(err, "DeleteNic - failed to delete nic in datastore: %s", id).Err()
 		}
 		return nil
 	}
@@ -324,12 +324,12 @@ func validateDeleteNic(ctx context.Context, nic *ufspb.Nic) error {
 	if err == nil && machine != nil {
 		// Check permission
 		if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsDelete, machine.GetRealm()); err != nil {
-			return errors.Fmt("validateDeleteNic - no permission to delete for realm %s: %w", machine.GetRealm(), err)
+			return errors.Annotate(err, "validateDeleteNic - no permission to delete for realm %s", machine.GetRealm()).Err()
 		}
 		// Get the machinelse associated with the nic
 		lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", nic.GetMachine(), false)
 		if err != nil {
-			return errors.Fmt("validateDeleteNic - failed to query host by machine %s: %w", nic.GetMachine(), err)
+			return errors.Annotate(err, "validateDeleteNic - failed to query host by machine %s", nic.GetMachine()).Err()
 		}
 		for _, lse := range lses {
 			if lse.GetNic() == nic.GetName() {
@@ -376,7 +376,7 @@ func validateUpdateNic(ctx context.Context, oldNic *ufspb.Nic, nic *ufspb.Nic, m
 	if machine, err := registration.GetMachine(ctx, oldNic.GetMachine()); err == nil && machine != nil {
 		// Check permission
 		if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, machine.GetRealm()); err != nil {
-			return errors.Fmt("validateUpdateNic - no permission to update for realm %s: %w", machine.GetRealm(), err)
+			return errors.Annotate(err, "validateUpdateNic - no permission to update for realm %s", machine.GetRealm()).Err()
 		}
 	} else {
 		logging.Infof(ctx, "Fail to get machine %s for nic %s: %s", oldNic.GetMachine(), oldNic.GetName(), err)
@@ -464,12 +464,12 @@ func RenameNic(ctx context.Context, oldNicName, newNicName string) (*ufspb.Nic, 
 		// Get the old Nic
 		nic, err = registration.GetNic(ctx, oldNicName)
 		if err != nil {
-			return errors.Fmt("Unable to get nic %s: %w", oldNicName, err)
+			return errors.Annotate(err, "Unable to get nic %s", oldNicName).Err()
 		}
 
 		// Validate the input
 		if err := validateRenameNic(ctx, nic, newNicName); err != nil {
-			return errors.Fmt("validation failed: %w", err)
+			return errors.Annotate(err, "validation failed").Err()
 		}
 
 		// Copy for logging
@@ -478,25 +478,25 @@ func RenameNic(ctx context.Context, oldNicName, newNicName string) (*ufspb.Nic, 
 
 		// Update MachineLSE with new nic name
 		if err := updateIndexInMachineLSE(ctx, "nic", oldNicName, newNicName, hc); err != nil {
-			return errors.Fmt("failed to update indexing for hosts: %w", err)
+			return errors.Annotate(err, "failed to update indexing for hosts").Err()
 		}
 
 		// Delete the old nic
 		if err := registration.DeleteNic(ctx, oldNicName); err != nil {
-			return errors.Fmt("unable to delete nic %s: %w", oldNicName, err)
+			return errors.Annotate(err, "unable to delete nic %s", oldNicName).Err()
 		}
 
 		// Create a new nic
 		nic.Name = newNicName
 		if _, err = registration.BatchUpdateNics(ctx, []*ufspb.Nic{nic}); err != nil {
-			return errors.Fmt("unable to batch update nic %s: %w", nic.Name, err)
+			return errors.Annotate(err, "unable to batch update nic %s", nic.Name).Err()
 		}
 
 		hc.LogNicChanges(oldNicCopy, nic)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("failed to rename nic: %s: %w", oldNicName, err)
+		return nil, errors.Annotate(err, "failed to rename nic: %s", oldNicName).Err()
 	}
 	return nic, nil
 }
@@ -528,7 +528,7 @@ func updateIndexInNic(ctx context.Context, property, oldValue, newValue string, 
 	case "switch":
 		nics, err = registration.QueryNicByPropertyName(ctx, "switch_id", oldValue, false)
 		if err != nil {
-			return errors.Fmt("failed to query nics for switch %s: %w", newValue, err)
+			return errors.Annotate(err, "failed to query nics for switch %s", newValue).Err()
 		}
 		for _, nic := range nics {
 			oldNicCopy := proto.Clone(nic).(*ufspb.Nic)
@@ -538,7 +538,7 @@ func updateIndexInNic(ctx context.Context, property, oldValue, newValue string, 
 	case "rack":
 		nics, err := registration.QueryNicByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Fmt("failed to query nics in rack %s: %w", oldValue, err)
+			return errors.Annotate(err, "failed to query nics in rack %s", oldValue).Err()
 		}
 		for _, n := range nics {
 			oldCopy := proto.Clone(n).(*ufspb.Nic)
@@ -547,7 +547,7 @@ func updateIndexInNic(ctx context.Context, property, oldValue, newValue string, 
 		}
 	}
 	if _, err := registration.BatchUpdateNics(ctx, nics); err != nil {
-		return errors.Fmt("unable to batch update nics: %w", err)
+		return errors.Annotate(err, "unable to batch update nics").Err()
 	}
 	return nil
 }

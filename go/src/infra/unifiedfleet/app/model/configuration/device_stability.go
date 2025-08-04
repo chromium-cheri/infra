@@ -59,12 +59,12 @@ func GetDeviceStability(ctx context.Context, id string) (*dut.DeviceStability, e
 func UpdateDeviceStability(ctx context.Context, id string, ds *dut.DeviceStability) error {
 	data, err := proto.Marshal(ds)
 	if err != nil {
-		return errors.Fmt("failed to marshal DeviceStability: %w", err)
+		return errors.Annotate(err, "failed to marshal DeviceStability").Err()
 	}
 
 	dsEntity := DeviceStabilityEntity{ID: id, StabilityData: data, Updated: time.Now().UTC()}
 	if err := datastore.Put(ctx, &dsEntity); err != nil {
-		return errors.Fmt("failed to save device stability into datastore: %w", err)
+		return errors.Annotate(err, "failed to save device stability into datastore").Err()
 	}
 	return nil
 }

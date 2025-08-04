@@ -58,7 +58,7 @@ func (f *FleetCostFrontend) RepopulateCache(ctx context.Context, request *fleetc
 		_, err := ufs.GetAllMachineLSEs(ctx, f.fleetClient, true, machineNameChannel)
 		defer close(machineNameChannel)
 		if err != nil {
-			rErr = errors.Fmt("reading machine LSEs from UFS: %w", err)
+			rErr = errors.Annotate(err, "reading machine LSEs from UFS").Err()
 		}
 	}()
 
@@ -71,13 +71,13 @@ func (f *FleetCostFrontend) RepopulateCache(ctx context.Context, request *fleetc
 	if err != nil {
 		// If we execute this path, then rErr is not reported anywhere.
 		// This is intentional, I think the drawbacks are limited.
-		return nil, errors.Fmt("repopulate cache: %w", err)
+		return nil, errors.Annotate(err, "repopulate cache").Err()
 	}
 
 	logging.Debugf(ctx, "processed %d records total", tally.Load())
 
 	if rErr != nil {
-		return nil, errors.Fmt("repopulate cache: %w", rErr)
+		return nil, errors.Annotate(rErr, "repopulate cache").Err()
 	}
 
 	return &fleetcostAPI.RepopulateCacheResponse{

@@ -51,7 +51,7 @@ func CreateRPM(ctx context.Context, rpm *ufspb.RPM) (*ufspb.RPM, error) {
 		// run within a transaction to make it atomic. Datastore doesn't allow
 		// nested transactions.
 		if _, err = registration.BatchUpdateRPMs(ctx, []*ufspb.RPM{rpm}); err != nil {
-			return errors.Fmt("Unable to create rpm %s: %w", rpm.Name, err)
+			return errors.Annotate(err, "Unable to create rpm %s", rpm.Name).Err()
 		}
 
 		// Update state
@@ -76,12 +76,12 @@ func UpdateRPM(ctx context.Context, rpm *ufspb.RPM, mask *field_mask.FieldMask) 
 		// Get old/existing RPM
 		oldRPM, err := registration.GetRPM(ctx, rpm.GetName())
 		if err != nil {
-			return errors.Fmt("UpdateRPM - get rpm %s failed: %w", rpm.GetName(), err)
+			return errors.Annotate(err, "UpdateRPM - get rpm %s failed", rpm.GetName()).Err()
 		}
 
 		// Validate the input
 		if err := validateUpdateRPM(ctx, oldRPM, rpm, mask); err != nil {
-			return errors.Fmt("UpdateRPM - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateRPM - validation failed").Err()
 		}
 
 		// Copy for logging
@@ -93,7 +93,7 @@ func UpdateRPM(ctx context.Context, rpm *ufspb.RPM, mask *field_mask.FieldMask) 
 		if mask != nil && len(mask.Paths) > 0 {
 			rpm, err = processRPMUpdateMask(ctx, oldRPM, rpm, mask)
 			if err != nil {
-				return errors.Fmt("UpdateRPM - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateRPM - processing update mask failed").Err()
 			}
 		} else {
 			// This is for complete object input
@@ -105,7 +105,7 @@ func UpdateRPM(ctx context.Context, rpm *ufspb.RPM, mask *field_mask.FieldMask) 
 				// Get rack to associate the rpm
 				rack, err := GetRack(ctx, rpm.GetRack())
 				if err != nil {
-					return errors.Fmt("UpdateRPM - get rack %s failed: %w", rpm.GetRack(), err)
+					return errors.Annotate(err, "UpdateRPM - get rack %s failed", rpm.GetRack()).Err()
 				}
 
 				// check permission for the new rack realm
@@ -119,21 +119,21 @@ func UpdateRPM(ctx context.Context, rpm *ufspb.RPM, mask *field_mask.FieldMask) 
 
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, rpm.GetResourceState()); err != nil {
-			return errors.Fmt("Fail to update state to rpm %s: %w", rpm.GetName(), err)
+			return errors.Annotate(err, "Fail to update state to rpm %s", rpm.GetName()).Err()
 		}
 
 		// Update rpm entry
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err := registration.BatchUpdateRPMs(ctx, []*ufspb.RPM{rpm}); err != nil {
-			return errors.Fmt("UpdateRPM - unable to batch update rpm %s: %w", rpm.Name, err)
+			return errors.Annotate(err, "UpdateRPM - unable to batch update rpm %s", rpm.Name).Err()
 		}
 		hc.LogRPMChanges(oldRPMCopy, rpm)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateRPM - failed to update rpm %s in datastore: %w", rpm.Name, err)
+		return nil, errors.Annotate(err, "UpdateRPM - failed to update rpm %s in datastore", rpm.Name).Err()
 	}
 	return rpm, nil
 }
@@ -155,7 +155,7 @@ func ListRPMs(ctx context.Context, pageSize int32, pageToken, filter string, key
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetRPMIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing rpms: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing rpms").Err()
 		}
 	}
 	filterMap = resetStateFilter(filterMap, registration.GetRPMIndexedFieldName)
@@ -179,17 +179,17 @@ func deleteRPMHelper(ctx context.Context, id string, inTransaction bool) error {
 		// Get rpm
 		rpm, err := registration.GetRPM(ctx, id)
 		if err != nil {
-			return errors.Fmt("Unable to get RPM: %w", err)
+			return errors.Annotate(err, "Unable to get RPM").Err()
 		}
 
 		// Validate input
 		if err := validateDeleteRPM(ctx, rpm); err != nil {
-			return errors.Fmt("Validation failed - unable to delete rpm %s: %w", id, err)
+			return errors.Annotate(err, "Validation failed - unable to delete rpm %s", id).Err()
 		}
 
 		// Delete the rpm
 		if err := registration.DeleteRPM(ctx, id); err != nil {
-			return errors.Fmt("Delete failed - unable to delete rpm %s: %w", id, err)
+			return errors.Annotate(err, "Delete failed - unable to delete rpm %s", id).Err()
 		}
 
 		// Update state
@@ -397,7 +397,7 @@ func processRPMUpdateMask(ctx context.Context, oldRPM *ufspb.RPM, rpm *ufspb.RPM
 				// Get rack to associate the rpm
 				rack, err := GetRack(ctx, rpm.GetRack())
 				if err != nil {
-					return oldRPM, errors.Fmt("get rack %s failed: %w", rpm.GetRack(), err)
+					return oldRPM, errors.Annotate(err, "get rack %s failed", rpm.GetRack()).Err()
 				}
 				// check permission for the new rack realm
 				if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, rack.GetRealm()); err != nil {
@@ -431,7 +431,7 @@ func DeleteRPMHost(ctx context.Context, rpmName string) error {
 			return err
 		}
 		if err := hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_REGISTERED); err != nil {
-			return errors.Fmt("Fail to update state to rpm %s: %w", rpmName, err)
+			return errors.Annotate(err, "Fail to update state to rpm %s", rpmName).Err()
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
@@ -463,11 +463,11 @@ func UpdateRPMHost(ctx context.Context, rpm *ufspb.RPM, nwOpt *ufsAPI.NetworkOpt
 
 		// 4. Update rpm entry to update the update_time
 		if _, err := registration.BatchUpdateRPMs(ctx, []*ufspb.RPM{rpm}); err != nil {
-			return errors.Fmt("UpdateRPMHost - unable to batch update rpm %s: %w", rpm.Name, err)
+			return errors.Annotate(err, "UpdateRPMHost - unable to batch update rpm %s", rpm.Name).Err()
 		}
 
 		if err := hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_DEPLOYING); err != nil {
-			return errors.Fmt("Fail to update state to rpm %s: %w", rpm.GetName(), err)
+			return errors.Annotate(err, "Fail to update state to rpm %s", rpm.GetName()).Err()
 		}
 		return hc.SaveChangeEvents(ctx)
 	}
@@ -489,7 +489,7 @@ func updateIndexInRPM(ctx context.Context, indexName, oldValue, newValue string,
 	case "rack":
 		newEntities, err = registration.QueryRPMByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Fmt("failed to query rpms in rack %s: %w", newValue, err)
+			return errors.Annotate(err, "failed to query rpms in rack %s", newValue).Err()
 		}
 		for _, n := range newEntities {
 			oldCopy := proto.Clone(n).(*ufspb.RPM)
@@ -498,7 +498,7 @@ func updateIndexInRPM(ctx context.Context, indexName, oldValue, newValue string,
 		}
 	}
 	if _, err := registration.BatchUpdateRPMs(ctx, newEntities); err != nil {
-		return errors.Fmt("failed to batch update rpms: %w", err)
+		return errors.Annotate(err, "failed to batch update rpms").Err()
 	}
 	return nil
 }

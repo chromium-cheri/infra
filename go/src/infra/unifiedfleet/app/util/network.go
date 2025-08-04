@@ -120,18 +120,18 @@ func getFreeEndIP(freeEndIP string, startIP net.IP, length int) (net.IP, error) 
 func ParseVlan(vlanName, cidr, freeStartIPStr, freeEndIPStr string) ([]*ufspb.IP, int, string, string, int, error) {
 	ip, subnet, err := net.ParseCIDR(cidr)
 	if err != nil {
-		return nil, 0, "", "", 0, errors.Fmt("invalid CIDR block %q for vlan %s", cidr, vlanName)
+		return nil, 0, "", "", 0, errors.Reason("invalid CIDR block %q for vlan %s", cidr, vlanName).Err()
 	}
 	ones, bits := subnet.Mask.Size()
 	length := 1 << (bits - ones)
 	startIP := ip
 	freeStartIP, err := getFreeStartIP(freeStartIPStr, startIP)
 	if err != nil {
-		return nil, 0, "", "", 0, errors.Fmt("computing free start IP %q for vlan %s: %w", freeStartIP, vlanName, err)
+		return nil, 0, "", "", 0, errors.Annotate(err, "computing free start IP %q for vlan %s", freeStartIP, vlanName).Err()
 	}
 	freeEndIP, err := getFreeEndIP(freeEndIPStr, startIP, length)
 	if err != nil {
-		return nil, 0, "", "", 0, errors.Fmt("computing free end IP %q for vlan %s: %w", freeStartIP, vlanName, err)
+		return nil, 0, "", "", 0, errors.Annotate(err, "computing free end IP %q for vlan %s", freeStartIP, vlanName).Err()
 	}
 	used := iputil.IPDiff(freeEndIP, freeStartIP)
 	reservedNum := length - int(used.Int64()) - 1
@@ -149,7 +149,7 @@ func makeIPv4sInVlan(vlanName string, startIP net.IP, length int, freeStartIP ne
 	endIP := iputil.AddToIP(startIP, big.NewInt(int64(length)-1))
 	reservedInitialIPs, err := makeReservedIPsInVlan(vlanName, startIP, iputil.AddToIP(freeStartIP, big.NewInt(-1)), maxPreallocatedVlanSize)
 	if err != nil {
-		return nil, errors.Fmt("reserving initial IPs: %w", err)
+		return nil, errors.Annotate(err, "reserving initial IPs").Err()
 	}
 	var reservedFinalIPs []*ufspb.IP
 	afterFreeEndIP := iputil.AddToIP(freeEndIP, big.NewInt(1))
@@ -158,7 +158,7 @@ func makeIPv4sInVlan(vlanName string, startIP net.IP, length int, freeStartIP ne
 		var err error
 		reservedFinalIPs, err = makeReservedIPsInVlan(vlanName, afterFreeEndIP, endIP, maxPreallocatedVlanSize)
 		if err != nil {
-			return nil, errors.Fmt("reserving final IPs: %w", err)
+			return nil, errors.Annotate(err, "reserving final IPs").Err()
 		}
 	}
 	ips := make([]*ufspb.IP, 0, maxPreallocatedVlanSize)
@@ -218,14 +218,14 @@ func FormatIP(vlanName, ipAddress string, reserve, occupied bool) *ufspb.IP {
 func ipv4Diff(startIPv4 string, endIPv4 string) (uint64, error) {
 	start, err := IPv4StrToInt(startIPv4)
 	if err != nil {
-		return 0, errors.Fmt("diffing IPs %q and %q: %w", startIPv4, endIPv4, err)
+		return 0, errors.Annotate(err, "diffing IPs %q and %q", startIPv4, endIPv4).Err()
 	}
 	end, err := IPv4StrToInt(endIPv4)
 	if err != nil {
-		return 0, errors.Fmt("diffing IPs %q and %q: %w", startIPv4, endIPv4, err)
+		return 0, errors.Annotate(err, "diffing IPs %q and %q", startIPv4, endIPv4).Err()
 	}
 	if start > end {
-		return 0, errors.Fmt("end IP %q precedes start IP %q", endIPv4, startIPv4)
+		return 0, errors.Reason("end IP %q precedes start IP %q", endIPv4, startIPv4).Err()
 	}
 	return uint64(end) - uint64(start), nil
 }
@@ -247,7 +247,7 @@ func IPv4StrToInt(ipAddress string) (uint32, error) {
 		ip = ip.To4()
 	}
 	if ip == nil {
-		return 0, errors.Fmt("invalid IPv4 address %q", ipAddress)
+		return 0, errors.Reason("invalid IPv4 address %q", ipAddress).Err()
 	}
 	return binary.BigEndian.Uint32(ip), nil
 }
@@ -272,7 +272,7 @@ func ParseMac(userMac string) (string, error) {
 	newUserMac := formatMac(userMac)
 	m, err := net.ParseMAC(newUserMac)
 	if err != nil || len(m) != 6 {
-		return "", errors.Fmt("invalid mac address %q (before parsing %q)", newUserMac, userMac)
+		return "", errors.Reason("invalid mac address %q (before parsing %q)", newUserMac, userMac).Err()
 	}
 	bytes := make([]byte, 8)
 	copy(bytes[2:], m)
@@ -304,7 +304,7 @@ func IsMacFormatValid(userMac string) error {
 	newUserMac := formatMac(userMac)
 	m, err := net.ParseMAC(newUserMac)
 	if err != nil || len(m) != 6 {
-		return errors.Fmt("Invalid mac address %q (before parsing %q)", newUserMac, userMac)
+		return errors.Reason("Invalid mac address %q (before parsing %q)", newUserMac, userMac).Err()
 	}
 	return nil
 }

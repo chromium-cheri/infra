@@ -51,7 +51,7 @@ func (c *scheduleBuildCommand) Run(a subcommands.Application, args []string, env
 
 func (c *scheduleBuildCommand) innerRun(ctx context.Context, a subcommands.Application, _ []string, _ subcommands.Env) error {
 	if c.unitID == "" {
-		return errors.New("schedule build - unit-id is required")
+		return errors.Reason("schedule build - unit-id is required").Err()
 	}
 	host, err := c.CommonFlags.Host()
 	if err != nil {

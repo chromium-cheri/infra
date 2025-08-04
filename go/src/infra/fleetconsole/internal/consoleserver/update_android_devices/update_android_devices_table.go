@@ -51,7 +51,7 @@ func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device
 		values...,
 	)
 	if err != nil {
-		return errors.Fmt("failed to update android device: %w", err)
+		return errors.Annotate(err, "failed to update android device").Err()
 	}
 
 	return nil

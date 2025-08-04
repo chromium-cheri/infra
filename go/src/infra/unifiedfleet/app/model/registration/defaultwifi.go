@@ -46,11 +46,11 @@ func newDefaultWifiEntry(ctx context.Context, pm proto.Message) (ufsds.FleetEnti
 	p := pm.(*ufspb.DefaultWifi)
 	name := p.GetName()
 	if name == "" {
-		return nil, errors.New("Empty DefaultWifi name")
+		return nil, errors.Reason("Empty DefaultWifi name").Err()
 	}
 	wifi, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal DefaultWifi %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal DefaultWifi %s", p).Err()
 	}
 	return &DefaultWifiEntry{
 		ID:          name,

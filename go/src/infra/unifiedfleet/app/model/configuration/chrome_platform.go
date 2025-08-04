@@ -53,11 +53,11 @@ func (e *ChromePlatformEntity) Validate() error {
 func newChromePlatformEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.ChromePlatform)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty Chrome Platform ID")
+		return nil, errors.Reason("Empty Chrome Platform ID").Err()
 	}
 	platform, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal ChromePlatform %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal ChromePlatform %s", p).Err()
 	}
 	return &ChromePlatformEntity{
 		ID:           p.GetName(),

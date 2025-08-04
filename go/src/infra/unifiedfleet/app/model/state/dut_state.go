@@ -62,11 +62,11 @@ func (e *DutStateEntity) GetRealm() string {
 func newDutStateEntityRealm(ctx context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
 	p := pm.(*chromeosLab.DutState)
 	if p.GetId().GetValue() == "" {
-		return nil, errors.New("Empty ID in Dut state")
+		return nil, errors.Reason("Empty ID in Dut state").Err()
 	}
 	s, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal DutState %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal DutState %s", p).Err()
 	}
 	return &DutStateEntity{
 		ID:       p.GetId().GetValue(),
@@ -227,7 +227,7 @@ func ListDutStates(ctx context.Context, pageSize int32, pageToken string, filter
 func ListDutStatesACL(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]any, keysOnly bool) (res []*chromeosLab.DutState, nextPageToken string, err error) {
 	err = validateDutStateFilters(filterMap)
 	if err != nil {
-		return nil, "", errors.Fmt("ListDutStatesACL --- cannot validate query: %w", err)
+		return nil, "", errors.Annotate(err, "ListDutStatesACL --- cannot validate query").Err()
 	}
 	userRealms, err := auth.QueryRealms(ctx, util.ConfigurationsList, "", nil)
 	if err != nil {
@@ -284,7 +284,7 @@ func ListDutStatesACL(ctx context.Context, pageSize int32, pageToken string, fil
 func validateDutStateFilters(filterMap map[string][]any) error {
 	for field := range filterMap {
 		if field == "realm" {
-			return errors.Fmt("cannot filter on %s", field)
+			return errors.Reason("cannot filter on %s", field).Err()
 		}
 	}
 

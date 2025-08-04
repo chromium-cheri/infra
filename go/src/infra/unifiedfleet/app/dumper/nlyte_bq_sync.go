@@ -83,7 +83,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 	logging.Infof(ctx, "Setting namespce as OS")
 	ctx, err := util.SetupDatastoreNamespace(ctx, util.OSNamespace)
 	if err != nil {
-		return errors.Fmt("setting DataStore namespace: %w", err)
+		return errors.Annotate(err, "setting DataStore namespace").Err()
 	}
 	client, err := bigquery.NewClient(ctx, "nlyte-tng-prod")
 	if err != nil {
@@ -102,7 +102,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 	}
 	it, err := q.Read(ctx)
 	if err != nil {
-		return errors.Fmt("executing nlyte query: %w", err)
+		return errors.Annotate(err, "executing nlyte query").Err()
 	}
 
 	var merr []error
@@ -115,7 +115,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 			if err := it.Next(&row); err != nil {
 				if !errors.Is(err, iterator.Done) {
 					c <- func() error {
-						return errors.Fmt("reading nlyte query results: %w", err)
+						return errors.Annotate(err, "reading nlyte query results").Err()
 					}
 				}
 				break
@@ -133,7 +133,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 		}
 	})
 	if err != nil {
-		merr = append(merr, errors.Fmt("upcerting Nlyte assets: %w", err))
+		merr = append(merr, errors.Annotate(err, "upcerting Nlyte assets").Err())
 	}
 
 	var token string
@@ -152,7 +152,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 				err = controller.DeleteNlyteAsset(ctx, v.Name)
 				if err != nil {
 					logging.Errorf(ctx, "Unable to remove stale UFS asset %q: %s", v.Name, err)
-					merr = append(merr, errors.Fmt("removing stale asset: %w", err))
+					merr = append(merr, errors.Annotate(err, "removing stale asset").Err())
 				}
 			}
 		}
@@ -160,7 +160,7 @@ func fetchNlyteBigQueryData(ctx context.Context) (rErr error) {
 	}
 	for {
 		if err := datastore.RunInTransaction(ctx, transactionFunc, nil); err != nil {
-			merr = append(merr, errors.Fmt("listing Nlyte assets: %w", err))
+			merr = append(merr, errors.Annotate(err, "listing Nlyte assets").Err())
 		}
 		if token == "" {
 			break

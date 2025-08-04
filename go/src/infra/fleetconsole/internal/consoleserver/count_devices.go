@@ -22,7 +22,7 @@ func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fle
 	realms, err := devicesdb.GetUserRealms(ctx, frontend.cloudProject)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to fetch user realms: %w", err))
+			return nil, errors.Annotate(err, "failed to fetch user realms").Tag(grpcutil.CanceledTag).Err()
 		}
 
 		logging.Errorf(ctx, "failed to fetch user realms: %s", err)
@@ -32,7 +32,7 @@ func (frontend *FleetConsoleFrontend) CountDevices(ctx context.Context, req *fle
 	result, err := devicesdb.CountDevices(ctx, sqldb.MustGetDB(ctx), req.GetFilter(), realms)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count devices: %w", err))
+			return nil, errors.Annotate(err, "failed to count devices").Tag(grpcutil.CanceledTag).Err()
 		}
 
 		logging.Errorf(ctx, "failed to count devices: %s", err)

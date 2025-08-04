@@ -62,7 +62,7 @@ func GetServerInterface(ctx context.Context) (*InterfaceFactory, error) {
 	if esif := ctx.Value(InterfaceFactoryKey); esif != nil {
 		return esif.(*InterfaceFactory), nil
 	}
-	return nil, errors.New("InterfaceFactory not initialized in context")
+	return nil, errors.Reason("InterfaceFactory not initialized in context").Err()
 }
 
 // WithServerInterface adds the external server interface to context.

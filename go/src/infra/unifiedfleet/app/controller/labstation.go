@@ -35,12 +35,12 @@ func CreateLabstation(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Machin
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, lse.GetMachines()[0])
 		if err != nil {
-			return errors.Fmt("unable to get machine %s: %w", lse.GetMachines()[0], err)
+			return errors.Annotate(err, "unable to get machine %s", lse.GetMachines()[0]).Err()
 		}
 
 		// Validate input
 		if err := validateCreateMachineLSE(ctx, lse, nil, machine); err != nil {
-			return errors.Fmt("Validation error - Failed to create labstation: %w", err)
+			return errors.Annotate(err, "Validation error - Failed to create labstation").Err()
 		}
 
 		// Verify RPM fields
@@ -61,16 +61,16 @@ func CreateLabstation(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Machin
 
 		// Create the machinelse
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return errors.Fmt("Fail to update machine %s: %w", machine.GetName(), err)
+			return errors.Annotate(err, "Fail to update machine %s", machine.GetName()).Err()
 		}
 		hc.LogMachineChanges(oldMachine, machine)
 		lse.ResourceState = ufspb.State_STATE_REGISTERED
 		if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse}); err != nil {
-			return errors.Fmt("Failed to BatchUpdate MachineLSEs %s: %w", lse.Name, err)
+			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs %s", lse.Name).Err()
 		}
 
 		if err := hc.stUdt.addLseStateHelper(ctx, lse, machine); err != nil {
-			return errors.Fmt("Fail to update host state: %w", err)
+			return errors.Annotate(err, "Fail to update host state").Err()
 		}
 		hc.LogMachineLSEChanges(nil, lse)
 		return hc.SaveChangeEvents(ctx)
@@ -92,16 +92,16 @@ func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 		// Get the existing MachineLSE(Labstation).
 		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
 		if err != nil {
-			return errors.Fmt("Failed to get existing Labstation: %w", err)
+			return errors.Annotate(err, "Failed to get existing Labstation").Err()
 		}
 		// Validate the input. Not passing the update mask as there is a different validation for labstation.
 		if err := validateUpdateMachineLSE(ctx, oldMachinelse, machinelse, nil); err != nil {
-			return errors.Fmt("Validation error - Failed to update ChromeOSMachineLSEDUT: %w", err)
+			return errors.Annotate(err, "Validation error - Failed to update ChromeOSMachineLSEDUT").Err()
 		}
 
 		// Validate the input from labstation perspective
 		if err := validateUpdateLabstation(ctx, oldMachinelse, machinelse, mask); err != nil {
-			return errors.Fmt("Validation error - Failed to update labstation: %w", err)
+			return errors.Annotate(err, "Validation error - Failed to update labstation").Err()
 		}
 
 		// Assign hostname to the labstation.
@@ -118,13 +118,13 @@ func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 			// Partial update with mask
 			machine, err = GetMachine(ctx, oldMachinelse.GetMachines()[0])
 			if err != nil {
-				return errors.Fmt("unable to get machine %s: %w", oldMachinelse.GetMachines()[0], err)
+				return errors.Annotate(err, "unable to get machine %s", oldMachinelse.GetMachines()[0]).Err()
 			}
 			if err := validateUpdateLabstationMask(ctx, mask, oldMachinelse, machinelse, machine); err != nil {
-				return errors.Fmt("UpdateLabstation - Failed update mask validation: %w", err)
+				return errors.Annotate(err, "UpdateLabstation - Failed update mask validation").Err()
 			}
 			if machinelse, err = processUpdateLabstationMask(ctx, proto.Clone(oldMachinelse).(*ufspb.MachineLSE), machinelse, mask); err != nil {
-				return errors.Fmt("UpdateLabstation - Failed to process update mask: %w", err)
+				return errors.Annotate(err, "UpdateLabstation - Failed to process update mask").Err()
 			}
 		} else {
 			// Full update, Machines cannot be empty.
@@ -172,7 +172,7 @@ func UpdateLabstation(ctx context.Context, machinelse *ufspb.MachineLSE, mask *f
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to update MachineLSE DUT in datastore: %s", err)
-		return nil, errors.Fmt("UpdateLabstation - Failed to update: %w", err)
+		return nil, errors.Annotate(err, "UpdateLabstation - Failed to update").Err()
 	}
 	return machinelse, nil
 }
@@ -255,7 +255,7 @@ func processUpdateLabstationMask(ctx context.Context, oldMachineLSE, newMachineL
 			// Get machine to get zone and rack info for machinelse table indexing
 			machine, err := GetMachine(ctx, newMachineLSE.GetMachines()[0])
 			if err != nil {
-				return oldMachineLSE, errors.Fmt("Unable to get machine %s: %w", newMachineLSE.GetMachines()[0], err)
+				return oldMachineLSE, errors.Annotate(err, "Unable to get machine %s", newMachineLSE.GetMachines()[0]).Err()
 			}
 			// Check if we have permission for the new machine.
 			if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
@@ -369,7 +369,7 @@ func renameLabstation(ctx context.Context, oldName, newName string, lse *ufspb.M
 	}
 	// Delete old state record for host. Avoid deleting machine state.
 	if err := hc.stUdt.deleteLseStateHelper(ctx, lse, nil); err != nil {
-		return nil, errors.Fmt("Fail to delete lse-related states: %w", err)
+		return nil, errors.Annotate(err, "Fail to delete lse-related states").Err()
 	}
 	// Update the host name in all labstation refs
 	lse.Name = newName
@@ -390,11 +390,11 @@ func renameLabstation(ctx context.Context, oldName, newName string, lse *ufspb.M
 	// Update all the MLSEs affected.
 	_, err = inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{lse})
 	if err != nil {
-		return nil, errors.Fmt("Failed to add MachineLSE: %w", err)
+		return nil, errors.Annotate(err, "Failed to add MachineLSE").Err()
 	}
 	// Save all changes to history
 	if err := hc.SaveChangeEvents(ctx); err != nil {
-		return nil, errors.Fmt("Failed to save history: %w", err)
+		return nil, errors.Annotate(err, "Failed to save history").Err()
 	}
 	return lse, nil
 }
@@ -409,7 +409,7 @@ func GetDUTsConnectedToLabstation(ctx context.Context, labstation string) ([]*uf
 		"servo_id", ufsds.GetServoID(labstation, servoPortMin),
 		ufsds.GetServoID(labstation, servoPortMax), false)
 	if err != nil {
-		return nil, errors.Fmt("getDUTsConnectedToLabstation - %s: %w", labstation, err)
+		return nil, errors.Annotate(err, "getDUTsConnectedToLabstation - %s", labstation).Err()
 	}
 	duts := make([]*ufspb.MachineLSE, 0, len(dutMachinelses))
 	for _, d := range dutMachinelses {
@@ -427,7 +427,7 @@ func validateRenameLabstation(ctx context.Context, labstation *ufspb.MachineLSE,
 	for _, dut := range duts {
 		machine, err := registration.GetMachine(ctx, dut.GetMachines()[0])
 		if err != nil {
-			return errors.Fmt("unable to get machine %s. Misconfigured host?: %w", dut.GetMachines()[0], err)
+			return errors.Annotate(err, "unable to get machine %s. Misconfigured host?", dut.GetMachines()[0]).Err()
 		}
 		if err := util.CheckPermission(ctx, util.InventoriesUpdate, machine.GetRealm()); err != nil {
 			return status.Error(codes.PermissionDenied, fmt.Sprintf("Need update permission for %s. It's connected to %s", dut.GetName(), labstation.GetName()))
@@ -449,17 +449,17 @@ func updateServoHostForDUTs(ctx context.Context, labstation *ufspb.MachineLSE, d
 		dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ServoHostname = labstation.GetName()
 		// Validate the update to dut
 		if err := validateUpdateMachineLSE(ctx, dutCpy, dut, nil); err != nil {
-			return errors.Fmt("Failed to rename labstation: %w", err)
+			return errors.Annotate(err, "Failed to rename labstation").Err()
 		}
 		dutHc.LogMachineLSEChanges(dutCpy, dut)
 		hcs = append(hcs, dutHc)
 	}
 	if _, err := inventory.BatchUpdateMachineLSEs(ctx, duts); err != nil {
-		return errors.Fmt("Failed to update duts.: %w", err)
+		return errors.Annotate(err, "Failed to update duts.").Err()
 	}
 	for _, hhc := range hcs {
 		if err := hhc.SaveChangeEvents(ctx); err != nil {
-			return errors.Fmt("Failed to save history: %w", err)
+			return errors.Annotate(err, "Failed to save history").Err()
 		}
 	}
 	return nil

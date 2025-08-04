@@ -741,7 +741,7 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 		}
 		device, err := controller.GetChromeOSDeviceData(ctx, machineId, req.GetHostname())
 		if err != nil {
-			return nil, errors.Fmt("failed to get chromeos device data: %w", err)
+			return nil, errors.Annotate(err, "failed to get chromeos device data").Err()
 		}
 		return &ufsAPI.GetDeviceDataResponse{
 			Resource: &ufsAPI.GetDeviceDataResponse_ChromeOsDeviceData{
@@ -752,7 +752,7 @@ func (fs *FleetServerImpl) GetDeviceData(ctx context.Context, req *ufsAPI.GetDev
 	} else if lse.GetAttachedDeviceLse() != nil {
 		device, err := controller.GetAttachedDeviceData(ctx, lse)
 		if err != nil {
-			return nil, errors.Fmt("failed to get attached device data: %w", err)
+			return nil, errors.Annotate(err, "failed to get attached device data").Err()
 		}
 		return &ufsAPI.GetDeviceDataResponse{
 			Resource: &ufsAPI.GetDeviceDataResponse_AttachedDeviceData{

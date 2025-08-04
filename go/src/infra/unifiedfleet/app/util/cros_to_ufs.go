@@ -80,7 +80,7 @@ func ParseOSDhcpdConf(conf string, topology map[string]*ufspb.Vlan) (*DHCPConf, 
 			}
 			startIP, err := IPv4StrToInt(subnet)
 			if err != nil {
-				return nil, errors.Fmt("fail to parse subnet %s to uint32", subnet)
+				return nil, errors.Reason("fail to parse subnet %s to uint32", subnet).Err()
 			}
 			for range vlan.CapacityIp {
 				ipV4Str := IPv4IntToStr(startIP)
@@ -102,7 +102,7 @@ func ParseOSDhcpdConf(conf string, topology map[string]*ufspb.Vlan) (*DHCPConf, 
 			ips := ipRegexp.FindAllString(line, -1)
 			foundIP := ips[0]
 			if foundHostname == "" {
-				return nil, errors.Fmt("no hostname for the address (%s) ", foundIP)
+				return nil, errors.Reason("no hostname for the address (%s) ", foundIP).Err()
 			}
 			dhcp := &ufspb.DHCPConfig{
 				Hostname:   foundHostname,
@@ -128,7 +128,7 @@ func ParseOSDhcpdConf(conf string, topology map[string]*ufspb.Vlan) (*DHCPConf, 
 		if hostNameRegexp.MatchString(line) {
 			res := strings.Split(strings.TrimSpace(line[0:len(line)-1]), " ")
 			if len(res) != 2 {
-				return nil, errors.Fmt("wrong format of hostname (%s)", line)
+				return nil, errors.Reason("wrong format of hostname (%s)", line).Err()
 			}
 			foundHostname = res[1]
 		}
@@ -137,7 +137,7 @@ func ParseOSDhcpdConf(conf string, topology map[string]*ufspb.Vlan) (*DHCPConf, 
 		if ethernetRegexp.MatchString(line) {
 			macAddr := macAddrRegexp.FindAllString(line, -1)
 			if len(macAddr) > 1 {
-				return nil, errors.Fmt("wrong format of ethernet (%s)", line)
+				return nil, errors.Reason("wrong format of ethernet (%s)", line).Err()
 			}
 			// mac address can be empty, e.g. "hardware ethernet ;"
 			if len(macAddr) == 1 {

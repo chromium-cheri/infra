@@ -251,12 +251,12 @@ func GetResourcePrefix(message proto.Message) (string, error) {
 	m := proto.MessageReflect(message)
 	x, ok := m.Descriptor().Options().(*descriptorpb.MessageOptions)
 	if !ok {
-		return "", errors.New("Unable to read Message Options")
+		return "", errors.Reason("Unable to read Message Options").Err()
 	}
 	y, _ := proto.GetExtension(x, annotations.E_Resource)
 	z, ok := y.(*annotations.ResourceDescriptor)
 	if !ok {
-		return "", errors.New("Resource descriptor not found in proto message")
+		return "", errors.Reason("Resource descriptor not found in proto message").Err()
 	}
 	prefix := collectionsRe.ReplaceAllString(z.Pattern[0], "")
 	return prefix, nil

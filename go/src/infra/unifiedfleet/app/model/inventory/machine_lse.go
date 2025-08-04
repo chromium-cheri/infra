@@ -97,11 +97,11 @@ func newMachineLSERealmEntity(ctx context.Context, pm proto.Message) (ufsds.Real
 func newMachineLSEEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.MachineLSE)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty MachineLSE ID")
+		return nil, errors.Reason("Empty MachineLSE ID").Err()
 	}
 	machineLSE, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal MachineLSE %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal MachineLSE %s", p).Err()
 	}
 	servo := p.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
 	servoID := ufsds.GetServoID(servo.GetServoHostname(), servo.GetServoPort())
@@ -382,7 +382,7 @@ func ListMachineLSEs(ctx context.Context, pageSize int32, pageToken string, filt
 func ListMachineLSEsACL(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]any, keysOnly bool) (res []*ufspb.MachineLSE, nextPageToken string, err error) {
 	err = validateListMachineLSEFilters(filterMap)
 	if err != nil {
-		return nil, "", errors.Fmt("ListMachineLSEsACL -- cannot validate query: %w", err)
+		return nil, "", errors.Annotate(err, "ListMachineLSEsACL -- cannot validate query").Err()
 	}
 
 	userRealms, err := auth.QueryRealms(ctx, util.InventoriesList, "", nil)
@@ -581,7 +581,7 @@ func putMachineLSE(ctx context.Context, machineLSE *ufspb.MachineLSE, update boo
 
 	pm, err := ufsds.Put(ctx, machineLSE, newMachineLSEEntity, update)
 	if err != nil {
-		return nil, errors.Fmt("put machine LSE: %w", err)
+		return nil, errors.Annotate(err, "put machine LSE").Err()
 	}
 	return pm.(*ufspb.MachineLSE), err
 }
@@ -758,7 +758,7 @@ func validateListMachineLSEFilters(filterMap map[string][]any) error {
 		case "hive":
 			continue
 		default:
-			return errors.Fmt("Cannot filter on %s", field)
+			return errors.Reason("Cannot filter on %s", field).Err()
 		}
 	}
 	return nil

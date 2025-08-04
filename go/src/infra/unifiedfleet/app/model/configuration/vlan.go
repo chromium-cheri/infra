@@ -55,11 +55,11 @@ func (e *VlanEntity) Validate() error {
 func newVlanEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.Vlan)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty Vlan ID")
+		return nil, errors.Reason("Empty Vlan ID").Err()
 	}
 	vlan, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal Vlan %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal Vlan %s", p).Err()
 	}
 	zones := make([]string, len(p.GetZones()))
 	for i, z := range p.GetZones() {

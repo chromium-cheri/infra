@@ -55,14 +55,14 @@ func PublishHaRTAssetInfoRequest(ctx context.Context, assets []string) error {
 	conf := config.Get(ctx).GetHart()
 	batchSize := int(conf.GetBatchSize()) // Convert uint32 to int.
 	if batchSize == 0 {
-		return errors.New("PublishHaRTAssetInfoRequest - batch_size cannot be 0. Set correct configuration")
+		return errors.Reason("PublishHaRTAssetInfoRequest - batch_size cannot be 0. Set correct configuration").Err()
 	}
 	proj := conf.GetProject()
 	topic := conf.GetTopic()
 	client, err := pubsub.NewClient(ctx, proj)
 	var top *pubsub.Topic
 	if err != nil {
-		return errors.Fmt("PublishHaRTAssetInfoRequest - Failed to publish asset info update request to %s: %w", proj, err)
+		return errors.Annotate(err, "PublishHaRTAssetInfoRequest - Failed to publish asset info update request to %s", proj).Err()
 	}
 	// Return resources at the end of request
 	defer client.Close()

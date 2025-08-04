@@ -55,7 +55,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack) (*ufspb.Rack, error
 				}
 			}
 			if _, err := registration.BatchUpdateSwitches(ctx, switches); err != nil {
-				return errors.Fmt("Failed to create switches: %w", err)
+				return errors.Annotate(err, "Failed to create switches").Err()
 			}
 			// We do not save switch objects in rack table
 			rack.GetChromeBrowserRack().SwitchObjects = nil
@@ -72,7 +72,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack) (*ufspb.Rack, error
 				}
 			}
 			if _, err := registration.BatchUpdateKVMs(ctx, kvms); err != nil {
-				return errors.Fmt("Failed to create KVMs: %w", err)
+				return errors.Annotate(err, "Failed to create KVMs").Err()
 			}
 			// We do not save kvm objects in rack table
 			rack.GetChromeBrowserRack().KvmObjects = nil
@@ -89,7 +89,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack) (*ufspb.Rack, error
 				}
 			}
 			if _, err := registration.BatchUpdateRPMs(ctx, rpms); err != nil {
-				return errors.Fmt("Failed to create RPMs: %w", err)
+				return errors.Annotate(err, "Failed to create RPMs").Err()
 			}
 			// we do not save rpm objects in rack table
 			rack.GetChromeBrowserRack().RpmObjects = nil
@@ -101,7 +101,7 @@ func RackRegistration(ctx context.Context, rack *ufspb.Rack) (*ufspb.Rack, error
 		// nested transactions.
 		rack.ResourceState = ufspb.State_STATE_REGISTERED
 		if _, err := registration.BatchUpdateRacks(ctx, []*ufspb.Rack{rack}); err != nil {
-			return errors.Fmt("Failed to create rack %s: %w", rack.Name, err)
+			return errors.Annotate(err, "Failed to create rack %s", rack.Name).Err()
 		}
 		if rack.GetChromeBrowserRack() != nil {
 			rack.GetChromeBrowserRack().SwitchObjects = switches
@@ -134,12 +134,12 @@ func UpdateRack(ctx context.Context, rack *ufspb.Rack, mask *field_mask.FieldMas
 		// Get the existing/old rack
 		oldRack, err = registration.GetRack(ctx, rack.GetName())
 		if err != nil {
-			return errors.Fmt("UpdateRack - get rack %s failed: %w", rack.GetName(), err)
+			return errors.Annotate(err, "UpdateRack - get rack %s failed", rack.GetName()).Err()
 		}
 
 		// Validate input
 		if err := validateUpdateRack(ctx, oldRack, rack, mask); err != nil {
-			return errors.Fmt("UpdateRack - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateRack - validation failed").Err()
 		}
 
 		// Copy for logging
@@ -169,7 +169,7 @@ func UpdateRack(ctx context.Context, rack *ufspb.Rack, mask *field_mask.FieldMas
 		if mask != nil && len(mask.Paths) > 0 {
 			rack, err = processRackUpdateMask(ctx, oldRack, rack, mask, hc)
 			if err != nil {
-				return errors.Fmt("UpdateRack - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateRack - processing update mask failed").Err()
 			}
 		} else if rack.GetLocation().GetZone() != oldRack.GetLocation().GetZone() {
 			// this check is for json input with complete update rack
@@ -177,25 +177,25 @@ func UpdateRack(ctx context.Context, rack *ufspb.Rack, mask *field_mask.FieldMas
 			indexMap := map[string]string{"zone": rack.GetLocation().GetZone().String()}
 			oldIndexMap := map[string]string{"zone": oldRack.GetLocation().GetZone().String()}
 			if err = updateIndexingForRackResources(ctx, rack.GetName(), indexMap, oldIndexMap, hc); err != nil {
-				return errors.Fmt("UpdateRack - update zone indexing failed: %w", err)
+				return errors.Annotate(err, "UpdateRack - update zone indexing failed").Err()
 			}
 		}
 
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, rack.GetResourceState()); err != nil {
-			return errors.Fmt("Fail to update state of machine %s: %w", rack.GetName(), err)
+			return errors.Annotate(err, "Fail to update state of machine %s", rack.GetName()).Err()
 		}
 
 		// Update the rack
 		if _, err := registration.BatchUpdateRacks(ctx, []*ufspb.Rack{rack}); err != nil {
-			return errors.Fmt("UpdateRack - unable to batch update rack %s: %w", rack.Name, err)
+			return errors.Annotate(err, "UpdateRack - unable to batch update rack %s", rack.Name).Err()
 		}
 		hc.LogRackChanges(oldRackCopy, rack)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateRack - failed to update rack %s in datastore: %w", rack.Name, err)
+		return nil, errors.Annotate(err, "UpdateRack - failed to update rack %s in datastore", rack.Name).Err()
 	}
 	// We fill the rack object with its switches/kvms/rpms from switch/kvm/rpm table
 	setRack(ctx, rack)
@@ -212,7 +212,7 @@ func processRackUpdateMask(ctx context.Context, oldRack *ufspb.Rack, rack *ufspb
 			indexMap := map[string]string{"zone": rack.GetLocation().GetZone().String()}
 			oldIndexMap := map[string]string{"zone": oldRack.GetLocation().GetZone().String()}
 			if err := updateIndexingForRackResources(ctx, rack.GetName(), indexMap, oldIndexMap, hc); err != nil {
-				return nil, errors.Fmt("processRackUpdateMask - failed to update zone indexing: %w", err)
+				return nil, errors.Annotate(err, "processRackUpdateMask - failed to update zone indexing").Err()
 			}
 			if oldRack.GetLocation() == nil {
 				oldRack.Location = &ufspb.Location{}
@@ -239,17 +239,17 @@ func updateIndexingForRackResources(ctx context.Context, rackName string, indexM
 	// get KVMs for indexing
 	kvms, err := registration.QueryKVMByPropertyName(ctx, "rack", rackName, false)
 	if err != nil {
-		return errors.Fmt("updateIndexingForRackResources - Failed to query kvms for rack %s: %w", rackName, err)
+		return errors.Annotate(err, "updateIndexingForRackResources - Failed to query kvms for rack %s", rackName).Err()
 	}
 	// get RPMs for indexing
 	rpms, err := registration.QueryRPMByPropertyName(ctx, "rack", rackName, false)
 	if err != nil {
-		return errors.Fmt("updateIndexingForRackResources - Failed to query rpms for rack %s: %w", rackName, err)
+		return errors.Annotate(err, "updateIndexingForRackResources - Failed to query rpms for rack %s", rackName).Err()
 	}
 	// get Switches for indexing
 	switches, err := registration.QuerySwitchByPropertyName(ctx, "rack", rackName, false)
 	if err != nil {
-		return errors.Fmt("updateIndexingForRackResources - Failed to query switches for rack %s: %w", rackName, err)
+		return errors.Annotate(err, "updateIndexingForRackResources - Failed to query switches for rack %s", rackName).Err()
 	}
 	for k, v := range indexMap {
 		// These are output only fields used for indexing kvm/rpm/switch table
@@ -267,13 +267,13 @@ func updateIndexingForRackResources(ctx context.Context, rackName string, indexM
 		}
 	}
 	if _, err := registration.BatchUpdateKVMs(ctx, kvms); err != nil {
-		return errors.Fmt("updateIndexingForRackResources - Unable to update kvms: %w", err)
+		return errors.Annotate(err, "updateIndexingForRackResources - Unable to update kvms").Err()
 	}
 	if _, err := registration.BatchUpdateRPMs(ctx, rpms); err != nil {
-		return errors.Fmt("updateIndexingForRackResources - Unable to update rpms: %w", err)
+		return errors.Annotate(err, "updateIndexingForRackResources - Unable to update rpms").Err()
 	}
 	if _, err := registration.BatchUpdateSwitches(ctx, switches); err != nil {
-		return errors.Fmt("updateIndexingForRackResources - Unable to update switches: %w", err)
+		return errors.Annotate(err, "updateIndexingForRackResources - Unable to update switches").Err()
 	}
 	hc.LogRackLocationChanges(kvms, switches, rpms, indexMap, oldIndexMap)
 	return nil
@@ -301,14 +301,14 @@ func ListRacks(ctx context.Context, pageSize int32, pageToken, filter string, ke
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetRackIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing Racks: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing Racks").Err()
 		}
 	}
 	filterMap = resetStateFilter(filterMap, registration.GetRackIndexedFieldName)
 	filterMap = resetZoneFilter(filterMap, registration.GetRackIndexedFieldName)
 	filterMap, err = parseIntTypeFilter(filterMap, "bbnum")
 	if err != nil {
-		return nil, "", errors.Fmt("filter value for bbnum cannot be parsed: %w", err)
+		return nil, "", errors.Annotate(err, "filter value for bbnum cannot be parsed").Err()
 	}
 	racks, nextPageToken, err := listRacksWithExperimentalACLs(ctx, pageSize, pageToken, filterMap, keysOnly)
 	if full && !keysOnly {
@@ -406,17 +406,17 @@ func DeleteRack(ctx context.Context, id string) error {
 			}
 			for _, switchID := range switchIDs {
 				if err := deleteSwitchHelper(ctx, switchID, false); err != nil {
-					return errors.Fmt("Failed to delete associated switch %s: %w", switchID, err)
+					return errors.Annotate(err, "Failed to delete associated switch %s", switchID).Err()
 				}
 			}
 			for _, kvmID := range kvmIDs {
 				if err := deleteKVMHelper(ctx, kvmID, false); err != nil {
-					return errors.Fmt("Failed to delete associated kvm %s: %w", kvmID, err)
+					return errors.Annotate(err, "Failed to delete associated kvm %s", kvmID).Err()
 				}
 			}
 			for _, rpmID := range rpmIDs {
 				if err := deleteRPMHelper(ctx, rpmID, false); err != nil {
-					return errors.Fmt("Failed to delete associated rpm %s: %w", rpmID, err)
+					return errors.Annotate(err, "Failed to delete associated rpm %s", rpmID).Err()
 				}
 			}
 		}
@@ -448,17 +448,17 @@ func RenameRack(ctx context.Context, oldName, newName string) (rack *ufspb.Rack,
 		return nil, status.Error(codes.NotFound, ufsds.NotFound)
 	}
 	if err != nil {
-		return nil, errors.Fmt("internal error in getting old rack %s: %w", oldName, err)
+		return nil, errors.Annotate(err, "internal error in getting old rack %s", oldName).Err()
 	}
 
 	// Check if any other resource references this rack.
 	if err = validateRenameRack(ctx, oldRack, newName); err != nil {
-		return nil, errors.Fmt("validate old rack %s: %w", oldName, err)
+		return nil, errors.Annotate(err, "validate old rack %s", oldName).Err()
 	}
 	hc := getRackClientHistory(oldRack)
 	// Move this function out of transaction as there may be 500+ entities attached to the old rack.
 	if err := renameRackHelper(ctx, oldName, newName, hc); err != nil {
-		return nil, errors.Fmt("update entities attached to old rack: %w", err)
+		return nil, errors.Annotate(err, "update entities attached to old rack").Err()
 	}
 	f := func(ctx context.Context) error {
 		rack = proto.Clone(oldRack).(*ufspb.Rack)
@@ -479,7 +479,7 @@ func RenameRack(ctx context.Context, oldName, newName string) (rack *ufspb.Rack,
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to rename rack: %s", err)
-		return nil, errors.Fmt("failed to rename rack %s to %s: %w", oldName, newName, err)
+		return nil, errors.Annotate(err, "failed to rename rack %s to %s", oldName, newName).Err()
 	}
 	// Log history change events
 	hc.LogRackChanges(&ufspb.Rack{Name: oldName}, &ufspb.Rack{Name: newName})
@@ -546,12 +546,12 @@ func validateRenameRack(ctx context.Context, oldRack *ufspb.Rack, newName string
 func getDeleteSwitchIDs(ctx context.Context, rackName string) ([]string, error) {
 	switches, err := registration.QuerySwitchByPropertyName(ctx, "rack", rackName, false)
 	if err != nil {
-		return nil, errors.Fmt("DeleteRack - failed to query switches for rack %s: %w", rackName, err)
+		return nil, errors.Annotate(err, "DeleteRack - failed to query switches for rack %s", rackName).Err()
 	}
 	switchIDs := make([]string, 0, len(switches))
 	for _, s := range switches {
 		if err := validateDeleteSwitch(ctx, s); err != nil {
-			return nil, errors.Fmt("validation failed - Unable to delete switch %s: %w", s.GetName(), err)
+			return nil, errors.Annotate(err, "validation failed - Unable to delete switch %s", s.GetName()).Err()
 		}
 		switchIDs = append(switchIDs, s.GetName())
 	}
@@ -562,12 +562,12 @@ func getDeleteSwitchIDs(ctx context.Context, rackName string) ([]string, error) 
 func getDeleteKVMIDs(ctx context.Context, rackName string) ([]string, error) {
 	kvms, err := registration.QueryKVMByPropertyName(ctx, "rack", rackName, false)
 	if err != nil {
-		return nil, errors.Fmt("DeleteRack - failed to query kvms for rack %s: %w", rackName, err)
+		return nil, errors.Annotate(err, "DeleteRack - failed to query kvms for rack %s", rackName).Err()
 	}
 	var kvmIDs []string
 	for _, kvm := range kvms {
 		if err := validateDeleteKVM(ctx, kvm); err != nil {
-			return nil, errors.Fmt("validation failed - Unable to delete kvm %s: %w", kvm.GetName(), err)
+			return nil, errors.Annotate(err, "validation failed - Unable to delete kvm %s", kvm.GetName()).Err()
 		}
 		kvmIDs = append(kvmIDs, kvm.GetName())
 	}
@@ -578,12 +578,12 @@ func getDeleteKVMIDs(ctx context.Context, rackName string) ([]string, error) {
 func getDeleteRPMIDs(ctx context.Context, rackName string) ([]string, error) {
 	rpms, err := registration.QueryRPMByPropertyName(ctx, "rack", rackName, false)
 	if err != nil {
-		return nil, errors.Fmt("DeleteRack - failed to query rpms for rack %s: %w", rackName, err)
+		return nil, errors.Annotate(err, "DeleteRack - failed to query rpms for rack %s", rackName).Err()
 	}
 	var rpmIDs []string
 	for _, rpm := range rpms {
 		if err := validateDeleteRPM(ctx, rpm); err != nil {
-			return nil, errors.Fmt("validation failed - Unable to delete rpm %s: %w", rpm.GetName(), err)
+			return nil, errors.Annotate(err, "validation failed - Unable to delete rpm %s", rpm.GetName()).Err()
 		}
 		rpmIDs = append(rpmIDs, rpm.GetName())
 	}
@@ -712,7 +712,7 @@ func validateRackBbnum(ctx context.Context, rackName string, bbnum int32) error 
 	}
 	racks, err := registration.QueryRackByPropertyName(ctx, "bbnum", bbnum, true)
 	if err != nil {
-		return errors.Fmt("validateRackBbnum - failed to query rack for bbnum %d: %w", bbnum, err)
+		return errors.Annotate(err, "validateRackBbnum - failed to query rack for bbnum %d", bbnum).Err()
 	}
 	if len(racks) > 0 && racks[0].GetName() != rackName {
 		return status.Error(codes.InvalidArgument, fmt.Sprintf("validateRackBbnum - Rack %s already has bbnum %d.\n", racks[0].GetName(), bbnum))

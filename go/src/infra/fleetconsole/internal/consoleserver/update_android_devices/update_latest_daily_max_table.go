@@ -44,7 +44,7 @@ func UpdateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabName
 			lastestDailyMax.MaxDevicesAllocated,
 		)
 		if err != nil {
-			return errors.Fmt("failed to update android daily max devices with a new row: %w", err)
+			return errors.Annotate(err, "failed to update android daily max devices with a new row").Err()
 		}
 
 		_, err = tx.ExecContext(ctx, `
@@ -81,7 +81,7 @@ func UpdateLatestDailyMaxTable(ctx context.Context, tx *sql.Tx, runTargetLabName
 			lastestDailyMax.PeriodStart,
 		)
 		if err != nil {
-			return errors.Fmt("failed to update android daily max devices: %w", err)
+			return errors.Annotate(err, "failed to update android daily max devices").Err()
 		}
 	}
 
@@ -101,7 +101,7 @@ func getCurrentAllocatedCount(ctx context.Context, tx *sql.Tx, runTargetLabNameH
 		runTargetLabNameHostGroup.LabName, runTargetLabNameHostGroup.HostGroup, runTargetLabNameHostGroup.RunTarget,
 	).Scan(&currentAllocatedCount)
 	if err != nil {
-		return 0, errors.Fmt("failed to get current allocated count: %w", err)
+		return 0, errors.Annotate(err, "failed to get current allocated count").Err()
 	}
 
 	return currentAllocatedCount, nil
@@ -146,7 +146,7 @@ func getLastestDailyMax(ctx context.Context, tx *sql.Tx, runTargetLabNameHostGro
 			PeriodStart:         time.Time{},
 		}
 	} else if err != nil {
-		return nil, errors.Fmt("failed to get lastest daily max: %w", err)
+		return nil, errors.Annotate(err, "failed to get lastest daily max").Err()
 	}
 
 	return lastestDailyMax, nil

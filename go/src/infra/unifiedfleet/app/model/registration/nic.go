@@ -59,11 +59,11 @@ func (e *NicEntity) Validate() error {
 func newNicEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.Nic)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty Nic ID")
+		return nil, errors.Reason("Empty Nic ID").Err()
 	}
 	nic, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal Nic %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal Nic %s", p).Err()
 	}
 	return &NicEntity{
 		ID:         p.GetName(),

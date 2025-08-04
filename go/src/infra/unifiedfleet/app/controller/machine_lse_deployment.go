@@ -38,7 +38,7 @@ func ListMachineLSEDeployments(ctx context.Context, pageSize int32, pageToken, f
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetDeploymentIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing deployment records: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing deployment records").Err()
 		}
 	}
 	return inventory.ListMachineLSEDeployments(ctx, pageSize, pageToken, filterMap, keysOnly)
@@ -69,7 +69,7 @@ func UpdateMachineLSEDeployment(ctx context.Context, dr *ufspb.MachineLSEDeploym
 			// Process the field mask to get updated values.
 			dr, err = processDeploymentUpdateMask(ctx, oldDr, dr, mask)
 			if err != nil {
-				return errors.Fmt("processing update mask failed: %w", err)
+				return errors.Annotate(err, "processing update mask failed").Err()
 			}
 		}
 		if dr.GetHostname() == "" {
@@ -78,13 +78,13 @@ func UpdateMachineLSEDeployment(ctx context.Context, dr *ufspb.MachineLSEDeploym
 
 		logging.Infof(ctx, "The deployment record to update is %#v", dr)
 		if _, err := inventory.UpdateMachineLSEDeployments(ctx, []*ufspb.MachineLSEDeployment{dr}); err != nil {
-			return errors.Fmt("unable to update new deployment record: %s (%s): %w", dr.GetHostname(), dr.GetSerialNumber(), err)
+			return errors.Annotate(err, "unable to update new deployment record: %s (%s)", dr.GetHostname(), dr.GetSerialNumber()).Err()
 		}
 		hc.LogMachineLSEDeploymentChanges(oldDrCopy, dr)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateMachineLSEDeployment: %w", err)
+		return nil, errors.Annotate(err, "UpdateMachineLSEDeployment").Err()
 	}
 	logging.Infof(ctx, "Successfully update deployment record serial number %q (%q)", dr.GetSerialNumber(), dr.GetDeploymentIdentifier())
 	return dr, nil
