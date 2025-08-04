@@ -67,7 +67,7 @@ func PutOwnershipData(ctx context.Context, ownership *ufspb.OwnershipData, name 
 	}
 	ownershipBytes, err := proto.Marshal(ownership)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal Ownership data %s: %w", ownership, err)
+		return nil, errors.Annotate(err, "fail to marshal Ownership data %s", ownership).Err()
 	}
 	entity := &OwnershipDataEntity{
 		Name:          name,

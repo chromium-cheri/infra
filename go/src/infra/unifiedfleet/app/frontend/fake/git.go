@@ -35,7 +35,7 @@ func (gc *GitClient) GetFile(ctx context.Context, path string) (string, error) {
 	} else if path == "test_maintenance_git_path" {
 		return GitData("../frontend/fake/ufs_maintenance_config.cfg")
 	}
-	return "", errors.Fmt("Unspecified mock path %s", path)
+	return "", errors.Reason("Unspecified mock path %s", path).Err()
 }
 
 // SwitchProject mocks git.ClientInterface.SwitchProject()
@@ -60,11 +60,11 @@ func (gc *GitTilesClient) DownloadFile(ctx context.Context, req *gitiles.Downloa
 		if req.Committish == "5201756875e0405c5c44d0e6d97de653b0d6cfca" {
 			return GitilesData("../frontend/fake/ufs_security.cfg")
 		} else {
-			return nil, errors.Fmt("unknown commitsh %s", req.Committish)
+			return nil, errors.Reason("unknown commitsh %s", req.Committish).Err()
 		}
 	}
 
-	return nil, errors.Fmt("unspecified mock path %s", req.Path)
+	return nil, errors.Reason("unspecified mock path %s", req.Path).Err()
 }
 
 // GitData mocks a git file content based on a given filepath

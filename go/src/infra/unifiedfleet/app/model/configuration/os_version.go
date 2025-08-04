@@ -48,11 +48,11 @@ func (e *OSVersionEntity) Validate() error {
 func newOSVersionEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.OSVersion)
 	if p.GetValue() == "" {
-		return nil, errors.New("Empty name for os version")
+		return nil, errors.Reason("Empty name for os version").Err()
 	}
 	msg, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal os version %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal os version %s", p).Err()
 	}
 	return &OSVersionEntity{
 		ID:        p.GetValue(),

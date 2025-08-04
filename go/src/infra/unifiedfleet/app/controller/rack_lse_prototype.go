@@ -47,7 +47,7 @@ func ListRackLSEPrototypes(ctx context.Context, pageSize int32, pageToken string
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, configuration.GetRackLSEPrototypeIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("Failed to read filter for listing racklseprototypes: %w", err)
+			return nil, "", errors.Annotate(err, "Failed to read filter for listing racklseprototypes").Err()
 		}
 	}
 	return configuration.ListRackLSEPrototypes(ctx, pageSize, pageToken, filterMap, keysOnly)

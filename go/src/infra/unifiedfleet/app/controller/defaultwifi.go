@@ -26,17 +26,17 @@ import (
 func CreateDefaultWifi(ctx context.Context, wifi *ufspb.DefaultWifi) (*ufspb.DefaultWifi, error) {
 	f := func(ctx context.Context) error {
 		if err := validateCreateDefaultWifi(ctx, wifi); err != nil {
-			return errors.Fmt("CreateDefaultWifi - validation failed: %w", err)
+			return errors.Annotate(err, "CreateDefaultWifi - validation failed").Err()
 		}
 		if _, err := registration.NonAtomicBatchCreateDefaultWifis(ctx, []*ufspb.DefaultWifi{wifi}); err != nil {
-			return errors.Fmt("Unable to create wifi %s: %w", wifi, err)
+			return errors.Annotate(err, "Unable to create wifi %s", wifi).Err()
 		}
 		hc := getDefaultWifiHistoryClient()
 		hc.logDefaultWifiChanges(nil, wifi)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("CreateDefaultWifi for %s: %w", wifi, err)
+		return nil, errors.Annotate(err, "CreateDefaultWifi for %s", wifi).Err()
 	}
 	return wifi, nil
 }
@@ -90,17 +90,17 @@ func DeleteDefaultWifi(ctx context.Context, id string) error {
 		// Get the DefaultWifi for logging.
 		wifi, err := GetDefaultWifi(ctx, id)
 		if err != nil {
-			return errors.Fmt("DeleteDefaultWifi - get DefaultWifi %s failed: %w", id, err)
+			return errors.Annotate(err, "DeleteDefaultWifi - get DefaultWifi %s failed", id).Err()
 		}
 		if err := registration.DeleteDefaultWifi(ctx, id); err != nil {
-			return errors.Fmt("DeleteDefaultWifi - unable to delete DefaultWifi %s: %w", id, err)
+			return errors.Annotate(err, "DeleteDefaultWifi - unable to delete DefaultWifi %s", id).Err()
 		}
 		hc := getDefaultWifiHistoryClient()
 		hc.logDefaultWifiChanges(wifi, nil)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return errors.Fmt("DeleteDefaultWifi - failed to delete DefaultWifi %s in datastore: %w", id, err)
+		return errors.Annotate(err, "DeleteDefaultWifi - failed to delete DefaultWifi %s in datastore", id).Err()
 	}
 	return nil
 }
@@ -111,11 +111,11 @@ func UpdateDefaultWifi(ctx context.Context, wifi *ufspb.DefaultWifi, mask *field
 		// Get old/existing DefaultWifi for logging and partial update.
 		oldWifi, err := registration.GetDefaultWifi(ctx, wifi.GetName())
 		if err != nil {
-			return errors.Fmt("UpdateDefaultWifi - get DefaultWifi %q failed: %w", wifi.GetName(), err)
+			return errors.Annotate(err, "UpdateDefaultWifi - get DefaultWifi %q failed", wifi.GetName()).Err()
 		}
 		// Validate the input.
 		if err := validateUpdateDefaultWifi(ctx, oldWifi, wifi, mask); err != nil {
-			return errors.Fmt("UpdateDefaultWifi - validation failed: %w", err)
+			return errors.Annotate(err, "UpdateDefaultWifi - validation failed").Err()
 		}
 		// Copy for logging.
 		oldWifiCopy := oldWifi
@@ -130,18 +130,18 @@ func UpdateDefaultWifi(ctx context.Context, wifi *ufspb.DefaultWifi, mask *field
 			// Process the field mask to get updated values.
 			wifi, err = processDefaultWifiUpdateMask(ctx, oldWifi, wifi, mask)
 			if err != nil {
-				return errors.Fmt("UpdateDefaultWifi - processing update mask failed: %w", err)
+				return errors.Annotate(err, "UpdateDefaultWifi - processing update mask failed").Err()
 			}
 		}
 		if _, err := registration.NonAtomicBatchUpdateDefaultWifis(ctx, []*ufspb.DefaultWifi{wifi}); err != nil {
-			return errors.Fmt("UpdateDefaultWifi - unable to batch update DefaultWifi %s: %w", wifi.Name, err)
+			return errors.Annotate(err, "UpdateDefaultWifi - unable to batch update DefaultWifi %s", wifi.Name).Err()
 		}
 		hc := getDefaultWifiHistoryClient()
 		hc.logDefaultWifiChanges(oldWifiCopy, wifi)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateDefaultWifi - failed to update DefaultWifi %s in datastore: %w", wifi.Name, err)
+		return nil, errors.Annotate(err, "UpdateDefaultWifi - failed to update DefaultWifi %s in datastore", wifi.Name).Err()
 	}
 	return wifi, nil
 }

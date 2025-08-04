@@ -69,11 +69,11 @@ func (e *VMEntity) Validate() error {
 func newVMEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.VM)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty VM ID")
+		return nil, errors.Reason("Empty VM ID").Err()
 	}
 	vm, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal VM %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal VM %s", p).Err()
 	}
 
 	poolName := ""

@@ -60,12 +60,12 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 		// Get machine to get zone and rack info for machinelse table indexing
 		machine, err := GetMachine(ctx, machinelse.GetMachines()[0])
 		if err != nil {
-			return errors.Fmt("Unable to get machine %s: %w", machinelse.GetMachines()[0], err)
+			return errors.Annotate(err, "Unable to get machine %s", machinelse.GetMachines()[0]).Err()
 		}
 
 		// Validate input
 		if err := validateCreateMachineLSE(ctx, machinelse, nil, machine); err != nil {
-			return errors.Fmt("Validation error - Failed to Create ChromeOSMachineLSEDUT: %w", err)
+			return errors.Annotate(err, "Validation error - Failed to Create ChromeOSMachineLSEDUT").Err()
 		}
 
 		// Verify RPM fields
@@ -88,7 +88,7 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 			// Check if the Labstation MachineLSE exists in the system.
 			labstationMachinelse, err := getLabstationMachineLSE(ctx, newServo.GetServoHostname())
 			if err != nil {
-				return errors.Fmt("Validation error - Cannot get labstation: %w", err)
+				return errors.Annotate(err, "Validation error - Cannot get labstation").Err()
 			}
 			// Clone a copy for logging.
 			oldLabstationMachineLseCopy := proto.Clone(labstationMachinelse).(*ufspb.MachineLSE)
@@ -125,19 +125,19 @@ func CreateDUT(ctx context.Context, machinelse *ufspb.MachineLSE) (*ufspb.Machin
 
 		// BatchUpdate both DUT (and its machine), and Labstation
 		if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-			return errors.Fmt("Fail to update machine %s: %w", machine.GetName(), err)
+			return errors.Annotate(err, "Fail to update machine %s", machine.GetName()).Err()
 		}
 		hc.LogMachineChanges(oldMachine, machine)
 		machinelse.ResourceState = ufspb.State_STATE_REGISTERED
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, machinelses)
 		if err != nil {
-			return errors.Fmt("Failed to BatchUpdate MachineLSEs: %w", err)
+			return errors.Annotate(err, "Failed to BatchUpdate MachineLSEs").Err()
 		}
 		hc.LogMachineLSEChanges(nil, machinelse)
 
 		// Create corresponding device labels
 		if err = updateChromeOSDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machinelse, Machine: machine}, false); err != nil {
-			return errors.Fmt("Error creating device labels: %w", err)
+			return errors.Annotate(err, "Error creating device labels").Err()
 		}
 
 		// Update states
@@ -175,7 +175,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 		// Get the existing MachineLSE(DUT).
 		oldMachinelse, err := inventory.GetMachineLSE(ctx, machinelse.GetName())
 		if err != nil {
-			return errors.Fmt("Failed to get existing MachineLSE: %w", err)
+			return errors.Annotate(err, "Failed to get existing MachineLSE").Err()
 		}
 		// Validate that we are updating a DUT. Will lead to segfault later otherwise.
 		if oldMachinelse.GetChromeosMachineLse() == nil || oldMachinelse.GetChromeosMachineLse().GetDeviceLse().GetDut() == nil {
@@ -184,7 +184,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 
 		// Validate the input. Not passing the update mask as there is a different validation for dut.
 		if err := validateUpdateMachineLSE(ctx, oldMachinelse, machinelse, nil); err != nil {
-			return errors.Fmt("Validation error - Failed to update ChromeOSMachineLSEDUT: %w", err)
+			return errors.Annotate(err, "Validation error - Failed to update ChromeOSMachineLSEDUT").Err()
 		}
 
 		var machine *ufspb.Machine
@@ -193,7 +193,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 		if mask != nil && len(mask.Paths) > 0 {
 			machine, err = GetMachine(ctx, oldMachinelse.GetMachines()[0])
 			if err != nil {
-				return errors.Fmt("unable to get machine %s: %w", oldMachinelse.GetMachines()[0], err)
+				return errors.Annotate(err, "unable to get machine %s", oldMachinelse.GetMachines()[0]).Err()
 			}
 			if err := validateUpdateMachineLSEDUTMask(ctx, mask, oldMachinelse, machinelse, machine); err != nil {
 				return err
@@ -206,7 +206,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 			// Full update, Machines cannot be empty.
 			if len(machinelse.GetMachines()) > 0 {
 				if len(oldMachinelse.GetMachines()) == 0 {
-					return errors.New("DUT in invalid state. Delete DUT and recreate")
+					return errors.Reason("DUT in invalid state. Delete DUT and recreate").Err()
 				}
 				if machine, err = GetMachine(ctx, machinelse.GetMachines()[0]); err != nil {
 					return err
@@ -346,10 +346,10 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 
 		// Update corresponding device labels
 		if err = updateChromeOSDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machinelse}, true); err != nil {
-			return errors.Fmt("Error updating device labels: %w", err)
+			return errors.Annotate(err, "Error updating device labels").Err()
 		}
 		if err = updateSchedulingUnitDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: machinelse}, true); err != nil {
-			return errors.Fmt("Error updating device labels: %w", err)
+			return errors.Annotate(err, "Error updating device labels").Err()
 		}
 
 		// Update state changes.
@@ -361,7 +361,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
 		logging.Errorf(ctx, "Failed to update MachineLSE DUT in datastore: %s", err)
-		return nil, errors.Fmt("UpdateDUT - failed transaction: %w", err)
+		return nil, errors.Annotate(err, "UpdateDUT - failed transaction").Err()
 	}
 	return machinelse, nil
 }
@@ -385,7 +385,7 @@ func dolosHostValidation(ctx context.Context, newMachineLse *ufspb.MachineLSE, m
 	newDolos := newMachineLse.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetDolos()
 	if newDolos != nil && newDolos.GetHostname() != "" {
 		if _, err := getLabstationMachineLSE(ctx, newDolos.GetHostname()); err != nil {
-			return errors.Fmt("Validation error - Cannot get Dolos host(labstation): %w", err)
+			return errors.Annotate(err, "Validation error - Cannot get Dolos host(labstation)").Err()
 		}
 	}
 	return nil
@@ -398,7 +398,7 @@ func assignServoPortIfMissing(labstation *ufspb.MachineLSE, newServo *chromeosLa
 	if newServo.GetServoPort() != 0 {
 		// If the servo is assigned in an invalid range return error
 		if port := newServo.GetServoPort(); int(port) > servoPortMax || int(port) < servoPortMin {
-			return errors.Fmt("Servo port %v is invalid. Valid servo port range [%v, %v]", port, servoPortMax, servoPortMin)
+			return errors.Reason("Servo port %v is invalid. Valid servo port range [%v, %v]", port, servoPortMax, servoPortMin).Err()
 		}
 		return nil
 	}
@@ -420,7 +420,7 @@ func assignServoPortIfMissing(labstation *ufspb.MachineLSE, newServo *chromeosLa
 			return nil
 		}
 	}
-	return errors.Fmt("Unable to assign a servo port. Check if %s has ports available", labstation.GetHostname())
+	return errors.Reason("Unable to assign a servo port. Check if %s has ports available", labstation.GetHostname()).Err()
 }
 
 // validateDeviceConfig checks if the corresponding device config exists in IV2
@@ -445,7 +445,7 @@ func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine) error {
 	resp, err := devCfgClient.DeviceConfigsExists(ctx, devCfgIds)
 
 	if err != nil {
-		return errors.Fmt("Device config validation failed: %w", err)
+		return errors.Annotate(err, "Device config validation failed").Err()
 	}
 	for i := range resp {
 		if resp[i] {
@@ -460,7 +460,7 @@ func validateDeviceConfig(ctx context.Context, dut *ufspb.Machine) error {
 func extractDeviceConfigID(dut *ufspb.Machine) (*deviceconfig.ConfigId, error) {
 	crosMachine := dut.GetChromeosMachine()
 	if crosMachine == nil {
-		return nil, errors.New("Invalid machine type. Not a chrome OS machine")
+		return nil, errors.Reason("Invalid machine type. Not a chrome OS machine").Err()
 	}
 	// Convert the build target and model to lower case to avoid mismatch due to case.
 	buildTarget := strings.ToLower(crosMachine.GetBuildTarget())
@@ -691,7 +691,7 @@ func processUpdateMachineLSEUpdateMask(ctx context.Context, oldMachineLse, newMa
 			// Get machine to get zone and rack info for machinelse table indexing
 			machine, err := GetMachine(ctx, newMachineLse.GetMachines()[0])
 			if err != nil {
-				return oldMachineLse, errors.Fmt("Unable to get machine %s: %w", newMachineLse.GetMachines()[0], err)
+				return oldMachineLse, errors.Annotate(err, "Unable to get machine %s", newMachineLse.GetMachines()[0]).Err()
 			}
 			oldMachineLse.Machines = newMachineLse.GetMachines()
 			// Check permission
@@ -1059,13 +1059,13 @@ func getChromeOSDeviceDataWithLSEOrMachine(ctx context.Context, updateData *ufsp
 	// If machine is nil, fetch machine based on lse data
 	if machine == nil {
 		if len(lse.GetMachines()) == 0 {
-			return nil, errors.Fmt("MachineLSE %s does not include machine info.", lse.GetName())
+			return nil, errors.Reason("MachineLSE %s does not include machine info.", lse.GetName()).Err()
 		}
 		id := lse.GetMachines()[0]
 		var err error
 		machine, err = GetMachine(ctx, id)
 		if err != nil {
-			return nil, errors.Fmt("Machine for %s not found.: %w", id, err)
+			return nil, errors.Annotate(err, "Machine for %s not found.", id).Err()
 		}
 	}
 
@@ -1300,11 +1300,11 @@ func renameDUT(ctx context.Context, oldName, newName string, lse *ufspb.MachineL
 	newLse := proto.Clone(lse).(*ufspb.MachineLSE)
 	// Delete the old host record
 	if err := inventory.DeleteMachineLSE(ctx, oldName); err != nil {
-		return nil, errors.Fmt("Failed to remove machineLSE: %w", err)
+		return nil, errors.Annotate(err, "Failed to remove machineLSE").Err()
 	}
 	// Delete old state record for host. Avoid deleting machine state.
 	if err := hc.stUdt.deleteLseStateHelper(ctx, lse, nil); err != nil {
-		return nil, errors.Fmt("Fail to delete lse-related states: %w", err)
+		return nil, errors.Annotate(err, "Fail to delete lse-related states").Err()
 	}
 	// Delete device labels
 	deviceLabelsName := util.AddPrefix(util.MachineLSECollection, oldName)
@@ -1312,10 +1312,10 @@ func renameDUT(ctx context.Context, oldName, newName string, lse *ufspb.MachineL
 	if err != nil {
 		logging.Warningf(ctx, "Error getting device labels during renameDUT: %s", err)
 	} else if err := inventory.DeleteDeviceLabels(ctx, deviceLabelsName); err != nil {
-		return nil, errors.Fmt("Failed to delete labels: %w", err)
+		return nil, errors.Annotate(err, "Failed to delete labels").Err()
 	}
 	if err := hc.SaveChangeEvents(ctx); err != nil {
-		return nil, errors.Fmt("Failed to log changes: %w", err)
+		return nil, errors.Annotate(err, "Failed to log changes").Err()
 	}
 
 	// Update the host name
@@ -1324,7 +1324,7 @@ func renameDUT(ctx context.Context, oldName, newName string, lse *ufspb.MachineL
 	newLse.GetChromeosMachineLse().GetDeviceLse().GetDut().Hostname = newName
 
 	if _, err := inventory.BatchUpdateMachineLSEs(ctx, []*ufspb.MachineLSE{newLse}); err != nil {
-		return nil, errors.Fmt("Failed to add MachineLSE: %w", err)
+		return nil, errors.Annotate(err, "Failed to add MachineLSE").Err()
 	}
 	// Update states
 	if err := hc.stUdt.addLseStateHelper(ctx, newLse, machine); err != nil {
@@ -1332,12 +1332,12 @@ func renameDUT(ctx context.Context, oldName, newName string, lse *ufspb.MachineL
 	}
 	// Update corresponding device labels
 	if err := updateChromeOSDeviceLabels(ctx, hc, &ufspb.ChromeOSDeviceData{LabConfig: newLse, Machine: machine}, false); err != nil {
-		return nil, errors.Fmt("Error creating device labels: %w", err)
+		return nil, errors.Annotate(err, "Error creating device labels").Err()
 	}
 
 	hc.LogMachineLSEChanges(lse, newLse)
 	if err := hc.SaveChangeEvents(ctx); err != nil {
-		return nil, errors.Fmt("Failed to save history: %w", err)
+		return nil, errors.Annotate(err, "Failed to save history").Err()
 	}
 	return newLse, nil
 }
@@ -1346,7 +1346,7 @@ func validateRenameDUT(ctx context.Context, oldName, newName string, lse *ufspb.
 	// Check if it's part of scheduling unit. It might be possible to rename these in future.
 	schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": oldName}, true)
 	if err != nil {
-		return errors.Fmt("failed to query SchedulingUnit for machinelses %s: %w", oldName, err)
+		return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", oldName).Err()
 	}
 	if len(schedulingUnits) > 0 {
 		return status.Error(codes.FailedPrecondition, fmt.Sprintf("DUT %s is associated with SchedulingUnit %s. It's not possible to rename this at the moment", oldName, schedulingUnits[0].GetName()))
@@ -1376,7 +1376,7 @@ func GetDUTConnectedToServo(ctx context.Context, servo *chromeosLab.Servo) (*ufs
 func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDataRequest) error {
 	err := validateUpdateRecoveryData(ctx, req.GetHostname())
 	if err != nil {
-		return errors.Fmt("Validation error - Failed call UpdateRecoveryData: %w", err)
+		return errors.Annotate(err, "Validation error - Failed call UpdateRecoveryData").Err()
 	}
 
 	if err := checkDutIdAndHostnameAreAssociated(ctx, req.GetDeviceId(), req.GetHostname()); err != nil {
@@ -1402,7 +1402,7 @@ func UpdateRecoveryData(ctx context.Context, req *ufsAPI.UpdateDeviceRecoveryDat
 			return err
 		}
 	default:
-		return errors.Fmt("updateRecoveryData: unknown resource type (%s)", req.GetResourceType())
+		return errors.Reason("updateRecoveryData: unknown resource type (%s)", req.GetResourceType()).Err()
 	}
 	return nil
 }
@@ -1426,7 +1426,7 @@ func validateUpdateRecoveryData(ctx context.Context, hostname string) error {
 func UpdateTestData(ctx context.Context, req *ufsAPI.UpdateTestDataRequest) error {
 	err := validateUpdateTestData(ctx, req.GetHostname())
 	if err != nil {
-		return errors.Fmt("Validation error - Failed call UpdateTestData: %w", err)
+		return errors.Annotate(err, "Validation error - Failed call UpdateTestData").Err()
 	}
 
 	if err := checkDutIdAndHostnameAreAssociated(ctx, req.GetDeviceId(), req.GetHostname()); err != nil {
@@ -1460,7 +1460,7 @@ func UpdateTestData(ctx context.Context, req *ufsAPI.UpdateTestDataRequest) erro
 func checkDutIdAndHostnameAreAssociated(ctx context.Context, dutId string, hostname string) error {
 	lses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", dutId, true)
 	if err != nil {
-		return errors.Fmt("failed to query host for machine id %s: %w", dutId, err)
+		return errors.Annotate(err, "failed to query host for machine id %s", dutId).Err()
 	}
 	if len(lses) != 1 {
 		return status.Errorf(codes.FailedPrecondition, "there should be exactly 1 machinelse associated id. (%d,%s).", len(lses), dutId)
@@ -1507,10 +1507,10 @@ func updateChromeOSDeviceLabels(ctx context.Context, hc *HistoryClient, updateDa
 	}
 	newDeviceLabels, err = getChromeOSDeviceLabelsWithExistingData(ctx, updateData)
 	if err != nil {
-		return errors.Fmt("updateChromeOSDeviceLabels - Error generating device labels: %w", err)
+		return errors.Annotate(err, "updateChromeOSDeviceLabels - Error generating device labels").Err()
 	}
 	if _, err = inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{newDeviceLabels}); err != nil {
-		return errors.Fmt("updateChromeOSDeviceLabels - Unable to batch update device labels: %w", err)
+		return errors.Annotate(err, "updateChromeOSDeviceLabels - Unable to batch update device labels").Err()
 	}
 	hc.LogDeviceLabelsChanges(oldDeviceLabels, newDeviceLabels)
 	return nil

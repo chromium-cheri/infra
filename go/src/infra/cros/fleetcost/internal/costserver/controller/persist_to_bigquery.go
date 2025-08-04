@@ -48,7 +48,7 @@ func PersistToBigquery(ctx context.Context, projectName string, bqClient bqwrapp
 		}
 		return nil
 	}); err != nil {
-		return errors.Fmt("persisting to bigquery: %w", err)
+		return errors.Annotate(err, "persisting to bigquery").Err()
 	}
 	return nil
 }

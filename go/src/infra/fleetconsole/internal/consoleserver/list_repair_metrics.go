@@ -37,7 +37,7 @@ func (frontend *FleetConsoleFrontend) ListRepairMetrics(ctx context.Context, req
 	results, hasMoreData, err := queryDbListRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter, req.OrderBy, offset, pageSize)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to list repair metrics: %w", err))
+			return nil, errors.Annotate(err, "failed to list repair metrics").Tag(grpcutil.CanceledTag).Err()
 		}
 		logging.Errorf(ctx, "failed to list repair metrics: %s", err)
 		return nil, err
@@ -67,7 +67,7 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 
 	rows, err := db.QueryContext(ctx, query.Statement, query.Parameters...)
 	if err != nil {
-		return nil, false, errors.Fmt("failed to execute query: %w", err)
+		return nil, false, errors.Annotate(err, "failed to execute query").Err()
 	}
 	defer rows.Close()
 
@@ -114,7 +114,7 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 
 	query, err := qBuilder.Build(nil)
 	if err != nil {
-		return nil, errors.Fmt("failed to build query: %w", err)
+		return nil, errors.Annotate(err, "failed to build query").Err()
 	}
 
 	return query, nil

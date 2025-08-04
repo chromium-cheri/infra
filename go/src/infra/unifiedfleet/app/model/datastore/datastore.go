@@ -353,11 +353,11 @@ func Insert(ctx context.Context, es []proto.Message, nf NewFunc, update, upsert 
 			if err == nil {
 				for i, e := range checkEntities {
 					if !exists[i] && update {
-						checkRes[i].LogError(errors.New("No such Object in the datastore"))
+						checkRes[i].LogError(errors.Reason("No such Object in the datastore").Err())
 						continue
 					}
 					if exists[i] && !update {
-						checkRes[i].LogError(errors.New("Object exists in the datastore"))
+						checkRes[i].LogError(errors.Reason("Object exists in the datastore").Err())
 						continue
 					}
 					toAddEntities = append(toAddEntities, e)
@@ -423,7 +423,7 @@ func BatchGet(ctx context.Context, es []proto.Message, nf NewFunc, getID GetIDFu
 		for i, e := range err.(errors.MultiError) {
 			if e != nil {
 				logging.Debugf(ctx, "BatchGet for %s: %s", ids[i], e.Error())
-				return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("Fail to get asset %q: %w", ids[i], e))
+				return nil, errors.Annotate(e, "Fail to get asset %q", ids[i]).Tag(grpcutil.FailedPreconditionTag).Err()
 			}
 		}
 	}
@@ -461,7 +461,7 @@ func BatchGetACL(ctx context.Context, es []proto.Message, nf NewRealmEntityFunc,
 		for i, e := range err.(errors.MultiError) {
 			if e != nil {
 				logging.Debugf(ctx, "BatchGet for %s: %s", ids[i], e.Error())
-				return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("Fail to get asset %q: %w", ids[i], e))
+				return nil, errors.Annotate(e, "Fail to get asset %q", ids[i]).Tag(grpcutil.FailedPreconditionTag).Err()
 			}
 		}
 	}
@@ -548,11 +548,11 @@ func BatchDeleteACL(ctx context.Context, es []proto.Message, nf NewRealmEntityFu
 			for i, e := range err.(errors.MultiError) {
 				if e != nil {
 					logging.Debugf(ctx, "BatchGet for %s: %s", entities[i], e.Error())
-					return grpcutil.FailedPreconditionTag.Apply(errors.Fmt("Fail to get %q: %w", entities[i], e))
+					return errors.Annotate(e, "Fail to get %q", entities[i]).Tag(grpcutil.FailedPreconditionTag).Err()
 				}
 			}
 		} else {
-			return grpcutil.FailedPreconditionTag.Apply(errors.Fmt("Fail to get entity: %w", err))
+			return errors.Annotate(err, "Fail to get entity").Tag(grpcutil.FailedPreconditionTag).Err()
 		}
 	}
 
@@ -603,7 +603,7 @@ func DeleteAll(ctx context.Context, es []proto.Message, nf NewFunc) *OpResults {
 	if err == nil {
 		for i := range checkEntities {
 			if !exists[i] {
-				checkRes[i].LogError(errors.New("Entity not found"))
+				checkRes[i].LogError(errors.Reason("Entity not found").Err())
 			}
 		}
 	}

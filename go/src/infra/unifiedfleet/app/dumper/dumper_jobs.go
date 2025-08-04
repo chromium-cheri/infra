@@ -245,7 +245,7 @@ var Jobs = []*cron.CronTab{
 func InitServer(srv *server.Server) error {
 	// Perform any initialization for the cron jobs
 	if err := initializeUFSInventoryTsmonState(srv); err != nil {
-		return errors.Fmt("Could not initalize tsmon state for reporting UFS inventory: %w", err)
+		return errors.Annotate(err, "Could not initalize tsmon state for reporting UFS inventory").Err()
 	}
 
 	// Schedule the cron jobs

@@ -80,14 +80,14 @@ func (c *createCostIndicatorCommand) Run(a subcommands.Application, args []strin
 func (c *createCostIndicatorCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Fmt("create cost indicator command: %w", err)
+		return errors.Annotate(err, "create cost indicator command").Err()
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Fmt("create cost indicator command: %w", err)
+			return errors.Annotate(err, "create cost indicator command").Err()
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -116,11 +116,11 @@ func (c *createCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 		},
 	}
 	if err := validation.ValidateCreateCostIndicatorRequest(request); err != nil {
-		return errors.Fmt("create cost indicator command: %w", err)
+		return errors.Annotate(err, "create cost indicator command").Err()
 	}
 	resp, err := fleetCostClient.CreateCostIndicator(ctx, request)
 	if err != nil {
-		return errors.Fmt("create cost indicator command: %w", err)
+		return errors.Annotate(err, "create cost indicator command").Err()
 	}
 	_, err = showProto(a.GetOut(), resp)
 	return errors.WrapIf(err, "create cost indicator command")

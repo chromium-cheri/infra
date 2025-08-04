@@ -66,14 +66,14 @@ func (c *deleteCostIndicatorCommand) Run(a subcommands.Application, args []strin
 func (c *deleteCostIndicatorCommand) innerRun(ctx context.Context, a subcommands.Application) error {
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Fmt("get cost result command: %w", err)
+		return errors.Annotate(err, "get cost result command").Err()
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Fmt("get cost result: %w", err)
+			return errors.Annotate(err, "get cost result").Err()
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -96,7 +96,7 @@ func (c *deleteCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 	}
 	resp, err := fleetCostClient.DeleteCostIndicator(ctx, request)
 	if err != nil {
-		return errors.Fmt("delete cost result: %w", err)
+		return errors.Annotate(err, "delete cost result").Err()
 	}
 	_, err = showProto(a.GetOut(), resp)
 	return errors.WrapIf(err, "delete cost result")

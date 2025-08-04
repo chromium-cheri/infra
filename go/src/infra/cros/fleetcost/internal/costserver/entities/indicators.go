@@ -132,7 +132,7 @@ func NewCostIndicatorEntity(costIndicator *fleetcostpb.CostIndicator) *CostIndic
 // GetCostIndicatorEntity extracts a cost indicator from the database.
 func GetCostIndicatorEntity(ctx context.Context, entity *CostIndicatorEntity) (*CostIndicatorEntity, error) {
 	if err := datastore.Get(ctx, entity); err != nil {
-		return nil, errors.Fmt("get cost indicator: %w", err)
+		return nil, errors.Annotate(err, "get cost indicator").Err()
 	}
 	return entity, nil
 }
@@ -142,12 +142,12 @@ func ListCostIndicators(ctx context.Context, limit int, filter *fleetcostAPI.Lis
 	var out []*fleetcostpb.CostIndicator
 	query, err := ApplyFilter(datastore.NewQuery(CostIndicatorKind), filter)
 	if err != nil {
-		return nil, errors.Fmt("list cost indicators: %w", err)
+		return nil, errors.Annotate(err, "list cost indicators").Err()
 	}
 	if err := datastore.Run(ctx, query, func(entity *CostIndicatorEntity) {
 		out = append(out, entity.CostIndicator)
 	}); err != nil {
-		return nil, errors.Fmt("list cost indicators: %w", err)
+		return nil, errors.Annotate(err, "list cost indicators").Err()
 	}
 	return out, nil
 }
@@ -189,13 +189,13 @@ func UpdateCostIndicatorEntity(ctx context.Context, entity *CostIndicatorEntity,
 	newEntity := entity
 	if err := datastore.Get(ctx, oldEntity); err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
-			return nil, fleetcosterror.WithDefaultCode(codes.NotFound, errors.Fmt("update cost indicator: %w", err))
+			return nil, fleetcosterror.WithDefaultCode(codes.NotFound, errors.Annotate(err, "update cost indicator").Err())
 		}
-		return nil, errors.Fmt("update cost indicator: %w", err)
+		return nil, errors.Annotate(err, "update cost indicator").Err()
 	}
 	maskutils.UpdateCostIndicatorProto(oldEntity.CostIndicator, newEntity.CostIndicator, fields)
 	if err := datastore.Put(ctx, oldEntity); err != nil {
-		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Fmt("update cost indicator proto: %w", err))
+		return nil, fleetcosterror.WithDefaultCode(codes.Aborted, errors.Annotate(err, "update cost indicator proto").Err())
 	}
 	return oldEntity, nil
 }

@@ -30,13 +30,13 @@ func IndexAssets(ctx context.Context) error {
 		var res []*ufspb.Asset
 		res, *startToken, err = registration.ListAssets(newCtx, pageSize, *startToken, nil, false)
 		if err != nil {
-			return errors.Fmt("indexAssets[%s] -- Failed to list: %w", namespace, err)
+			return errors.Annotate(err, "indexAssets[%s] -- Failed to list", namespace).Err()
 		}
 		logging.Infof(ctx, "indexAssets -- Indexing %v assets in %s", len(res), namespace)
 		// Update the assets back to datastore
 		_, err = registration.BatchUpdateAssets(newCtx, res)
 		if err != nil {
-			return errors.Fmt("indexAssets[%s] -- Failed to update: %w", namespace, err)
+			return errors.Annotate(err, "indexAssets[%s] -- Failed to update", namespace).Err()
 		}
 		return nil
 	}
@@ -52,13 +52,13 @@ func IndexMachines(ctx context.Context) error {
 		var res []*ufspb.Machine
 		res, *startToken, err = registration.ListMachines(newCtx, pageSize, *startToken, nil, false)
 		if err != nil {
-			return errors.Fmt("indexMachines[%s] -- Failed to list: %w", namespace, err)
+			return errors.Annotate(err, "indexMachines[%s] -- Failed to list", namespace).Err()
 		}
 		logging.Infof(ctx, "indexMachines -- Indexing %v machines in %s", len(res), namespace)
 		// Update the machines back to datastore
 		_, err = registration.BatchUpdateMachines(newCtx, res)
 		if err != nil {
-			return errors.Fmt("indexMachines[%s] -- Failed to update: %w", namespace, err)
+			return errors.Annotate(err, "indexMachines[%s] -- Failed to update", namespace).Err()
 		}
 		return nil
 	}
@@ -74,13 +74,13 @@ func indexRacks(ctx context.Context) error {
 		var res []*ufspb.Rack
 		res, *startToken, err = registration.ListRacks(newCtx, pageSize, *startToken, nil, false)
 		if err != nil {
-			return errors.Fmt("indexRacks[%s] -- Failed to list: %w", namespace, err)
+			return errors.Annotate(err, "indexRacks[%s] -- Failed to list", namespace).Err()
 		}
 		logging.Infof(ctx, "indexRacks -- Indexing %v racks in %s", len(res), namespace)
 		// Update the rack back to datastore
 		_, err = registration.BatchUpdateRacks(newCtx, res)
 		if err != nil {
-			return errors.Fmt("indexRacks[%s] -- Failed to update: %w", namespace, err)
+			return errors.Annotate(err, "indexRacks[%s] -- Failed to update", namespace).Err()
 		}
 		return nil
 	}
@@ -121,7 +121,7 @@ func indexMachineLSEs(ctx context.Context) error {
 		var lses []*ufspb.MachineLSE
 		lses, *token, err = inventory.ListMachineLSEs(ctx, pageSize, *token, nil, false)
 		if err != nil {
-			return errors.Fmt("indexMachineLSEs[%s] -- Failed to list: %w", ns, err)
+			return errors.Annotate(err, "indexMachineLSEs[%s] -- Failed to list", ns).Err()
 		}
 		logging.Infof(ctx, "indexMachineLSEs -- Indexing %v MachineLSEs in %s", len(lses), ns)
 		for _, lse := range lses {
@@ -144,7 +144,7 @@ func indexMachineLSEs(ctx context.Context) error {
 		// Update the MachineLSEs back to datastore
 		_, err = inventory.BatchUpdateMachineLSEs(ctx, lses)
 		if err != nil {
-			return errors.Fmt("indexMachineLSEs[%s] -- Failed to update: %w", ns, err)
+			return errors.Annotate(err, "indexMachineLSEs[%s] -- Failed to update", ns).Err()
 		}
 		return nil
 	}
@@ -161,7 +161,7 @@ func indexDutStates(ctx context.Context) error {
 		var dutStates []*chromeosLab.DutState
 		dutStates, *token, err = state.ListDutStates(ctx, pageSize, *token, nil, false)
 		if err != nil {
-			return errors.Fmt("indexDutStates[%s] -- Failed to list: %w", ns, err)
+			return errors.Annotate(err, "indexDutStates[%s] -- Failed to list", ns).Err()
 		}
 		logging.Infof(ctx, "indexDutStates -- Indexing %v DutStates in %s", len(dutStates), ns)
 		for _, dutState := range dutStates {
@@ -178,7 +178,7 @@ func indexDutStates(ctx context.Context) error {
 		}
 		_, err = state.UpdateDutStates(ctx, dutStates)
 		if err != nil {
-			return errors.Fmt("indexDutStates[%s] -- Failed to update: %w", ns, err)
+			return errors.Annotate(err, "indexDutStates[%s] -- Failed to update", ns).Err()
 		}
 		return nil
 	}
@@ -193,7 +193,7 @@ func backfillDeviceLabelsMachineLSEs(ctx context.Context) error {
 		var lses []*ufspb.MachineLSE
 		lses, *token, err = inventory.ListMachineLSEs(ctx, pageSize, *token, nil, false)
 		if err != nil {
-			return errors.Fmt("backfillDeviceLabelsMachineLSEs[%s] -- Failed to list: %w", ns, err)
+			return errors.Annotate(err, "backfillDeviceLabelsMachineLSEs[%s] -- Failed to list", ns).Err()
 		}
 		logging.Infof(ctx, "backfillDeviceLabelsMachineLSEs -- Backfilling %v MachineLSEs in %s", len(lses), ns)
 		deviceLabelsList := make([]*ufspb.DeviceLabels, len(lses))
@@ -207,7 +207,7 @@ func backfillDeviceLabelsMachineLSEs(ctx context.Context) error {
 		// Update the DeviceLabels back to datastore
 		_, err = inventory.BatchUpdateDeviceLabels(ctx, deviceLabelsList)
 		if err != nil {
-			return errors.Fmt("backfillDeviceLabelsMachineLSEs[%s] -- Failed to update: %w", ns, err)
+			return errors.Annotate(err, "backfillDeviceLabelsMachineLSEs[%s] -- Failed to update", ns).Err()
 		}
 		return nil
 	}
@@ -222,7 +222,7 @@ func backfillDeviceLabelsVMs(ctx context.Context) error {
 		var vms []*ufspb.VM
 		vms, *token, err = inventory.ListVMs(ctx, pageSize, pageSize, *token, nil, false, nil)
 		if err != nil {
-			return errors.Fmt("backfillDeviceLabelsVMs[%s] -- Failed to list: %w", ns, err)
+			return errors.Annotate(err, "backfillDeviceLabelsVMs[%s] -- Failed to list", ns).Err()
 		}
 		logging.Infof(ctx, "backfillDeviceLabelsVMs -- Backfilling %v VMs in %s", len(vms), ns)
 		deviceLabelsList := make([]*ufspb.DeviceLabels, len(vms))
@@ -232,7 +232,7 @@ func backfillDeviceLabelsVMs(ctx context.Context) error {
 		// Update the DeviceLabels back to datastore
 		_, err = inventory.BatchUpdateDeviceLabels(ctx, deviceLabelsList)
 		if err != nil {
-			return errors.Fmt("backfillDeviceLabelsVMs[%s] -- Failed to update: %w", ns, err)
+			return errors.Annotate(err, "backfillDeviceLabelsVMs[%s] -- Failed to update", ns).Err()
 		}
 		return nil
 	}
@@ -247,7 +247,7 @@ func backfillDeviceLabelsSchedulingUnits(ctx context.Context) error {
 		var sus []*ufspb.SchedulingUnit
 		sus, *token, err = inventory.ListSchedulingUnits(ctx, pageSize, *token, nil, false)
 		if err != nil {
-			return errors.Fmt("backfillDeviceLabelsSchedulingUnits[%s] -- Failed to list: %w", ns, err)
+			return errors.Annotate(err, "backfillDeviceLabelsSchedulingUnits[%s] -- Failed to list", ns).Err()
 		}
 		logging.Infof(ctx, "backfillDeviceLabelsSchedulingUnits -- Backfilling %v SchedulingUnits in %s", len(sus), ns)
 		deviceLabelsList := make([]*ufspb.DeviceLabels, len(sus))
@@ -261,7 +261,7 @@ func backfillDeviceLabelsSchedulingUnits(ctx context.Context) error {
 		// Update the DeviceLabels back to datastore
 		_, err = inventory.BatchUpdateDeviceLabels(ctx, deviceLabelsList)
 		if err != nil {
-			return errors.Fmt("backfillDeviceLabelsSchedulingUnits[%s] -- Failed to update: %w", ns, err)
+			return errors.Annotate(err, "backfillDeviceLabelsSchedulingUnits[%s] -- Failed to update", ns).Err()
 		}
 		return nil
 	}

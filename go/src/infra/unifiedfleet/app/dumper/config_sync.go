@@ -45,14 +45,14 @@ func syncDeviceConfigs(ctx context.Context) (err error) {
 	}
 	gc, err := es.NewGitTilesInterface(ctx, cronCfg.GetGitilesHost())
 	if err != nil {
-		return errors.Fmt("problem creating gitiles client:: %w", err)
+		return errors.Annotate(err, "problem creating gitiles client:").Err()
 	}
 
 	logging.Debugf(ctx, "Downloading the device config file %s:%s:%s from gitiles repo", cronCfg.Project, cronCfg.Committish, cronCfg.ConfigsPath)
 	var allCfgs deviceconfig.AllConfigs
 	err = fetchConfigProtoFromGitiles(ctx, gc, cronCfg.Project, cronCfg.Committish, cronCfg.ConfigsPath, &allCfgs)
 	if err != nil {
-		return errors.Fmt("failed fetch from %s:%s:%s: %w", cronCfg.Project, cronCfg.Committish, cronCfg.ConfigsPath, err)
+		return errors.Annotate(err, "failed fetch from %s:%s:%s", cronCfg.Project, cronCfg.Committish, cronCfg.ConfigsPath).Err()
 	}
 	logging.Debugf(ctx, "Fetched %d DeviceConfigs from gitiles", len(allCfgs.GetConfigs()))
 
@@ -68,7 +68,7 @@ func syncDeviceConfigs(ctx context.Context) (err error) {
 		}
 	}
 	if len(failed_ns) != 0 {
-		return errors.Fmt("failed to sync DeviceConfigs in the following namespaces: %v", failed_ns)
+		return errors.Reason("failed to sync DeviceConfigs in the following namespaces: %v", failed_ns).Err()
 	}
 	return nil
 }
@@ -99,7 +99,7 @@ func downloadDeviceConfigFromGitiles(ctx context.Context, client external.GitTil
 		return "", err
 	}
 	if rsp == nil {
-		return "", errors.New("downloaded device config was empty")
+		return "", errors.Reason("downloaded device config was empty").Err()
 	}
 	return rsp.Contents, nil
 }
@@ -108,11 +108,11 @@ func downloadDeviceConfigFromGitiles(ctx context.Context, client external.GitTil
 func updateConfigInNamespace(ctx context.Context, cfgs []*deviceconfig.Config, ns string, realmFunc configuration.RealmAssignerFunc) error {
 	ctx, err := util.SetupDatastoreNamespace(ctx, ns)
 	if err != nil {
-		return errors.Fmt("failed to set namespace: %w", err)
+		return errors.Annotate(err, "failed to set namespace").Err()
 	}
 	_, err = configuration.BatchUpdateDeviceConfigs(ctx, cfgs, realmFunc)
 	if err != nil {
-		return errors.Fmt("failed to insert configs to datastore in namespace %s: %w", ns, err)
+		return errors.Annotate(err, "failed to insert configs to datastore in namespace %s", ns).Err()
 	}
 	logging.Debugf(ctx, "Successfully inserted DeviceConfigs to UFS datastore in namespace %s", ns)
 
@@ -124,7 +124,7 @@ func updateConfigInNamespace(ctx context.Context, cfgs []*deviceconfig.Config, n
 	for startToken := ""; ; {
 		res, nextToken, err := configuration.ListDeviceConfigs(ctx, pageSize, startToken, nil, false)
 		if err != nil {
-			return errors.Fmt("get all DeviceConfigs: %w", err)
+			return errors.Annotate(err, "get all DeviceConfigs").Err()
 		}
 		for _, r := range res {
 			if _, ok := cfgMap[configuration.GetDeviceConfigIDStr(r.GetId())]; !ok {

@@ -86,7 +86,7 @@ func (e *MachineEntity) GetRealm() string {
 func newMachineEntityRealm(ctx context.Context, pm proto.Message) (ufsds.RealmEntity, error) {
 	p := pm.(*ufspb.Machine)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty Machine ID")
+		return nil, errors.Reason("Empty Machine ID").Err()
 	}
 	// Assign the realm to the proto. This will help us use this with BQ
 	realm := util.ToUFSRealm(p.GetLocation().GetZone().String())
@@ -94,7 +94,7 @@ func newMachineEntityRealm(ctx context.Context, pm proto.Message) (ufsds.RealmEn
 
 	machine, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal Machine %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal Machine %s", p).Err()
 	}
 
 	var buildTarget string
@@ -321,7 +321,7 @@ func ListMachines(ctx context.Context, pageSize int32, pageToken string, filterM
 func ListMachinesACL(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]any, keysOnly bool) (res []*ufspb.Machine, nextPageToken string, err error) {
 	err = validateListMachineFilters(filterMap)
 	if err != nil {
-		return nil, "", errors.Fmt("ListMachinesACL --- cannot validate query: %w", err)
+		return nil, "", errors.Annotate(err, "ListMachinesACL --- cannot validate query").Err()
 	}
 
 	userRealms, err := auth.QueryRealms(ctx, util.RegistrationsList, "", nil)
@@ -561,7 +561,7 @@ func GetMachineIndexedFieldName(input string) (string, error) {
 func validateListMachineFilters(filterMap map[string][]any) error {
 	for field := range filterMap {
 		if field == "realm" {
-			return errors.Fmt("cannot filter on %s", field)
+			return errors.Reason("cannot filter on %s", field).Err()
 		}
 	}
 	return nil

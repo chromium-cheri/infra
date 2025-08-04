@@ -51,7 +51,7 @@ func UpdateState(ctx context.Context, stateRecord *ufspb.StateRecord) (*ufspb.St
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateState - failed to update %s: %w", stateRecord.GetResourceName(), err)
+		return nil, errors.Annotate(err, "UpdateState - failed to update %s", stateRecord.GetResourceName()).Err()
 	}
 	return stateRecord, nil
 }

@@ -57,11 +57,11 @@ func (e *CSEntity) Validate() error {
 func newCSEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.CachingService)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty CachingService ID")
+		return nil, errors.Reason("Empty CachingService ID").Err()
 	}
 	cs, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal CachingService %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal CachingService %s", p).Err()
 	}
 	return &CSEntity{
 		ID:             p.GetName(),

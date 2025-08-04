@@ -35,7 +35,7 @@ func NlyteAssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Ass
 		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("AddNlyteAsset - unable to update asset %s: %w", asset.GetName(), err)
+		return nil, errors.Annotate(err, "AddNlyteAsset - unable to update asset %s", asset.GetName()).Err()
 	}
 	// Nlyte: Don't try to update asset with info from HaRT
 	return asset, nil
@@ -93,7 +93,7 @@ func UpdateNlyteAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.
 		return nil
 	}
 	if err = datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateNlyteAsset - unable to update asset %s: %w", asset.GetName(), err)
+		return nil, errors.Annotate(err, "UpdateNlyteAsset - unable to update asset %s", asset.GetName()).Err()
 	}
 	return asset, err
 }
@@ -105,7 +105,7 @@ func GetNlyteAsset(ctx context.Context, name string) (*ufspb.Asset, error) {
 	}
 	asset, err := registration.GetNlyteAssetACL(ctx, name)
 	if err != nil {
-		return nil, errors.Fmt("GetNlyteAsset - unable to get asset %s: %w", name, err)
+		return nil, errors.Annotate(err, "GetNlyteAsset - unable to get asset %s", name).Err()
 	}
 	return asset, nil
 }
@@ -115,10 +115,10 @@ func DeleteNlyteAsset(ctx context.Context, name string) error {
 	f := func(ctx context.Context) error {
 		asset, err := registration.GetNlyteAsset(ctx, name)
 		if err != nil {
-			return errors.Fmt("DeleteNlyteAsset - cannot find asset %s: %w", name, err)
+			return errors.Annotate(err, "DeleteNlyteAsset - cannot find asset %s", name).Err()
 		}
 		if err := validateDeleteAsset(ctx, asset); err != nil {
-			return errors.Fmt("DeleteNlyteAsset - failed to delete %s: %w", name, err)
+			return errors.Annotate(err, "DeleteNlyteAsset - failed to delete %s", name).Err()
 		}
 		// delete associated machine
 		// TODO(warrenpw): Nlyte sync doesn't yet create machine entries, want to avoid deleting production data.
@@ -128,7 +128,7 @@ func DeleteNlyteAsset(ctx context.Context, name string) error {
 		// delete the asset
 		err = registration.DeleteNlyteAsset(ctx, name)
 		if err != nil {
-			return errors.Fmt("DeleteNlyteAsset - failed to delete %s: %w", name, err)
+			return errors.Annotate(err, "DeleteNlyteAsset - failed to delete %s", name).Err()
 		}
 		// TODO(warrenpw): Nlyte kind asset history
 		return nil

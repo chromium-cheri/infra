@@ -56,11 +56,11 @@ func (e *RackLSEEntity) Validate() error {
 func newRackLSEEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.RackLSE)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty RackLSE ID")
+		return nil, errors.Reason("Empty RackLSE ID").Err()
 	}
 	rackLSE, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal RackLSE %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal RackLSE %s", p).Err()
 	}
 	return &RackLSEEntity{
 		ID:                 p.GetName(),

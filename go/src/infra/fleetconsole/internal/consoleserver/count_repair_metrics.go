@@ -28,7 +28,7 @@ func (frontend *FleetConsoleFrontend) CountRepairMetrics(ctx context.Context, re
 	result, err := queryDbCountRepairMetrics(ctx, sqldb.MustGetDB(ctx), req.Filter)
 	if err != nil {
 		if errors.Is(err, context.Canceled) {
-			return nil, grpcutil.CanceledTag.Apply(errors.Fmt("failed to count repair metrics: %w", err))
+			return nil, errors.Annotate(err, "failed to count repair metrics").Tag(grpcutil.CanceledTag).Err()
 		}
 		logging.Errorf(ctx, "failed to Count repair metrics: %s", err)
 		return nil, err
@@ -91,17 +91,17 @@ func figureOutFilters(ctx context.Context, db *sql.DB, filters string) (*filterB
 func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) (*fleetconsolerpc.CountRepairMetricsResponse, error) {
 	filterBy, err := figureOutFilters(ctx, db, filters)
 	if err != nil {
-		return nil, errors.Fmt("figureOutFilters: %w", err)
+		return nil, errors.Annotate(err, "figureOutFilters").Err()
 	}
 
 	totalHosts, offlineHosts, err := queryHostsCount(ctx, db, filterBy)
 	if err != nil {
-		return nil, errors.Fmt("queryHostsCount: %w", err)
+		return nil, errors.Annotate(err, "queryHostsCount").Err()
 	}
 
 	totalDevices, offlineDevices, err := queryDevicesCount(ctx, db, filterBy)
 	if err != nil {
-		return nil, errors.Fmt("queryDevicesCount: %w", err)
+		return nil, errors.Annotate(err, "queryDevicesCount").Err()
 	}
 
 	return &fleetconsolerpc.CountRepairMetricsResponse{
@@ -128,7 +128,7 @@ func queryHostsCount(ctx context.Context, db *sql.DB, filterBy *filterBy) (int32
 	var totalHosts, offlineHosts int32
 	err := db.QueryRowContext(ctx, q, queryutils.ToAnySlice(filterBy.uniqueHostGroups)...).Scan(&totalHosts, &offlineHosts)
 	if err != nil {
-		return 0, 0, errors.Fmt("failed to run query: %w", err)
+		return 0, 0, errors.Annotate(err, "failed to run query").Err()
 	}
 
 	return totalHosts, offlineHosts, nil
@@ -167,7 +167,7 @@ func queryDevicesCount(ctx context.Context, db *sql.DB, filterBy *filterBy) (int
 		))...,
 	).Scan(&totalDevices, &offlineDevices)
 	if err != nil {
-		return 0, 0, errors.Fmt("failed to run query: %w", err)
+		return 0, 0, errors.Annotate(err, "failed to run query").Err()
 	}
 
 	return totalDevices, offlineDevices, nil

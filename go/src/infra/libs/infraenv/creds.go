@@ -42,7 +42,7 @@ func findCredentialFile(dirs []string, name string) (string, error) {
 				continue
 			}
 
-			return "", errors.Fmt("failed to check [%s]: %w", candidate, err)
+			return "", errors.Annotate(err, "failed to check [%s]", candidate).Err()
 		}
 
 		return candidate, nil

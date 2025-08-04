@@ -47,7 +47,7 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("AddAsset - unable to update asset %s: %w", asset.GetName(), err)
+		return nil, errors.Annotate(err, "AddAsset - unable to update asset %s", asset.GetName()).Err()
 	}
 	if asset.GetType() == ufspb.AssetType_DUT {
 		// On successful update to datastore, make an asset info request.
@@ -116,7 +116,7 @@ func UpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.Field
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err = datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Fmt("UpdateAsset - unable to update asset %s: %w", asset.GetName(), err)
+		return nil, errors.Annotate(err, "UpdateAsset - unable to update asset %s", asset.GetName()).Err()
 	}
 	return asset, err
 }
@@ -128,7 +128,7 @@ func GetAsset(ctx context.Context, name string) (*ufspb.Asset, error) {
 	}
 	asset, err := registration.GetAssetACL(ctx, name)
 	if err != nil {
-		return nil, errors.Fmt("GetAsset - unable to get asset %s: %w", name, err)
+		return nil, errors.Annotate(err, "GetAsset - unable to get asset %s", name).Err()
 	}
 	return asset, nil
 }
@@ -140,7 +140,7 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken, filter string, k
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetAssetIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Fmt("ListAssets - failed to read filter for listing assets: %w", err)
+			return nil, "", errors.Annotate(err, "ListAssets - failed to read filter for listing assets").Err()
 		}
 	}
 	filterMap = resetZoneFilter(filterMap, registration.GetAssetIndexedFieldName)
@@ -193,24 +193,24 @@ func DeleteAsset(ctx context.Context, name string) error {
 	f := func(ctx context.Context) error {
 		asset, err := registration.GetAsset(ctx, name)
 		if err != nil {
-			return errors.Fmt("DeleteAsset - cannot find asset %s: %w", name, err)
+			return errors.Annotate(err, "DeleteAsset - cannot find asset %s", name).Err()
 		}
 		if err := validateDeleteAsset(ctx, asset); err != nil {
-			return errors.Fmt("DeleteAsset - failed to delete %s: %w", name, err)
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
 		}
 		// delete associated machine
 		if err := deleteMachineHelper(ctx, asset.GetName()); err != nil {
-			return errors.Fmt("DeleteAsset - failed to delete associated machine %s: %w", asset.GetName(), err)
+			return errors.Annotate(err, "DeleteAsset - failed to delete associated machine %s", asset.GetName()).Err()
 		}
 		// delete the asset
 		err = registration.DeleteAsset(ctx, name)
 		if err != nil {
-			return errors.Fmt("DeleteAsset - failed to delete %s: %w", name, err)
+			return errors.Annotate(err, "DeleteAsset - failed to delete %s", name).Err()
 		}
 		hc.LogAssetChanges(asset, nil)
 		err = hc.SaveChangeEvents(ctx)
 		if err != nil {
-			return errors.Fmt("DeleteAsset- unable to record delete history: %w", err)
+			return errors.Annotate(err, "DeleteAsset- unable to record delete history").Err()
 		}
 		return nil
 	}
@@ -232,7 +232,7 @@ func RenameAsset(ctx context.Context, oldName, newName string) (res *ufspb.Asset
 		hc := &HistoryClient{}
 		// Delete the asset.
 		if err := registration.DeleteAsset(ctx, oldName); err != nil {
-			return errors.Fmt("RenameAsset - unable to delete asset %s: %w", oldName, err)
+			return errors.Annotate(err, "RenameAsset - unable to delete asset %s", oldName).Err()
 		}
 		// Rename the asset to the new name given.
 		asset.Name = newName
@@ -246,12 +246,12 @@ func RenameAsset(ctx context.Context, oldName, newName string) (res *ufspb.Asset
 		// Rename the machine if it's a DUT or a Labstation.
 		if asset.GetType() == ufspb.AssetType_DUT || asset.GetType() == ufspb.AssetType_LABSTATION {
 			if _, err := renameMachineInner(ctx, oldName, newName); err != nil {
-				return errors.Fmt("RenameAsset [%s -> %s] - unable to rename machine: %w", oldName, newName, err)
+				return errors.Annotate(err, "RenameAsset [%s -> %s] - unable to rename machine", oldName, newName).Err()
 			}
 		}
 		hc.LogAssetChanges(oldAsset, asset)
 		if err := hc.SaveChangeEvents(ctx); err != nil {
-			return errors.Fmt("RenameAsset - unable to save changes to asset: %w", err)
+			return errors.Annotate(err, "RenameAsset - unable to save changes to asset").Err()
 		}
 		// Return the asset back to the caller
 		res = asset
@@ -272,7 +272,7 @@ func addMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 	machine := CreateMachineFromAsset(asset)
 	hc := GetMachineHistoryClient(machine)
 	if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-		return errors.Fmt("unable to create machine: %w", err)
+		return errors.Annotate(err, "unable to create machine").Err()
 	}
 	hc.LogMachineChanges(nil, machine)
 	hc.stUdt.updateStateHelper(ctx, ufspb.State_STATE_REGISTERED)
@@ -302,7 +302,7 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 	// then delete the associated machine.
 	if asset.GetType() == ufspb.AssetType_SERVO {
 		if err := validateDeleteAsset(ctx, asset); err != nil {
-			return errors.Fmt("failed to update %s to SERVO type as there is a DUT associated with this asset.: %w", asset.GetName(), err)
+			return errors.Annotate(err, "failed to update %s to SERVO type as there is a DUT associated with this asset.", asset.GetName()).Err()
 		}
 		return deleteMachineHelper(ctx, asset.GetName())
 	}
@@ -314,7 +314,7 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 		return err
 	}
 	if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
-		return errors.Fmt("unable to create machine: %w", err)
+		return errors.Annotate(err, "unable to create machine").Err()
 	}
 	hc.LogMachineChanges(oldMachineCopy, machine)
 	return hc.SaveChangeEvents(ctx)
@@ -593,7 +593,7 @@ func UpdateAssetMeta(ctx context.Context, meta *ufspb.DutMeta) error {
 		asset.GetInfo().Sku = meta.GetDeviceSku()
 		// Update the asset
 		if _, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset}); err != nil {
-			return errors.Fmt("Unable to update dut meta for %s: %w", asset.Name, err)
+			return errors.Annotate(err, "Unable to update dut meta for %s", asset.Name).Err()
 		}
 		hc.LogAssetChanges(oldAsset, asset)
 		return hc.SaveChangeEvents(ctx)
@@ -672,7 +672,7 @@ func updateMachineFromAsset(ctx context.Context, machine *ufspb.Machine, asset *
 		oldIndexMap := map[string]string{
 			"zone": machine.GetLocation().GetZone().String(), "rack": machine.GetLocation().GetRack()}
 		if err := updateIndexingForMachineResources(ctx, machine, indexMap, oldIndexMap, hc); err != nil {
-			return errors.Fmt("UpdateAsset - update zone and rack indexing failed: %w", err)
+			return errors.Annotate(err, "UpdateAsset - update zone and rack indexing failed").Err()
 		}
 	}
 
@@ -718,7 +718,7 @@ func updateIndexInAsset(ctx context.Context, indexName, oldValue, newValue strin
 	case "rack":
 		newEntities, err = registration.QueryAssetByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Fmt("failed to query assets in rack %s: %w", newValue, err)
+			return errors.Annotate(err, "failed to query assets in rack %s", newValue).Err()
 		}
 		for _, n := range newEntities {
 			oldCopy := proto.Clone(n).(*ufspb.Asset)
@@ -727,7 +727,7 @@ func updateIndexInAsset(ctx context.Context, indexName, oldValue, newValue strin
 		}
 	}
 	if _, err := registration.BatchUpdateAssets(ctx, newEntities); err != nil {
-		return errors.Fmt("failed to batch update assets: %w", err)
+		return errors.Annotate(err, "failed to batch update assets").Err()
 	}
 	return nil
 }

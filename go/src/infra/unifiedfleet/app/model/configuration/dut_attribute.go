@@ -52,17 +52,17 @@ func (e *DutAttributeEntity) Validate() error {
 func newDutAttributeEntity(ctx context.Context, pm proto.Message) (attrEntity ufsds.FleetEntity, err error) {
 	p, ok := pm.(*api.DutAttribute)
 	if !ok {
-		return nil, errors.Fmt("Failed to create DutAttributeEntity: %s", pm)
+		return nil, errors.Reason("Failed to create DutAttributeEntity: %s", pm).Err()
 	}
 
 	attrData, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("failed to marshal DutAttribute %s: %w", p, err)
+		return nil, errors.Annotate(err, "failed to marshal DutAttribute %s", p).Err()
 	}
 
 	id := p.GetId().GetValue()
 	if id == "" {
-		return nil, errors.New("Empty DutAttribute ID")
+		return nil, errors.Reason("Empty DutAttribute ID").Err()
 	}
 
 	if err := validateDutAttributeId(id); err != nil {
@@ -99,7 +99,7 @@ func GetDutAttribute(ctx context.Context, id string) (rsp *api.DutAttribute, err
 
 	p, ok := pm.(*api.DutAttribute)
 	if !ok {
-		return nil, errors.Fmt("Failed to create DutAttributeEntity: %s", pm)
+		return nil, errors.Reason("Failed to create DutAttributeEntity: %s", pm).Err()
 	}
 	return p, nil
 }
@@ -109,7 +109,7 @@ func ListDutAttributes(ctx context.Context, keysOnly bool) (rsp []*api.DutAttrib
 	var entities []*DutAttributeEntity
 	q := datastore.NewQuery(DutAttributeKind).KeysOnly(keysOnly).FirestoreMode(true)
 	if err = datastore.GetAll(ctx, q, &entities); err != nil {
-		return nil, errors.Fmt("ListDutAttributes error: failed to get DutAttributes: %w", err)
+		return nil, errors.Annotate(err, "ListDutAttributes error: failed to get DutAttributes").Err()
 	}
 	for _, ent := range entities {
 		if keysOnly {

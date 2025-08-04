@@ -48,7 +48,7 @@ func (hc *HwidClient) QueryHwid(ctx context.Context, hwid string) (*ufspb.DutLab
 	if hwid == "test" || hwid == "test-no-cached-hwid-data" {
 		return mockDutLabel(), nil
 	} else if hwid == "test-no-server" {
-		return &ufspb.DutLabel{}, errors.New("Mocked failure; could not query data")
+		return &ufspb.DutLabel{}, errors.Reason("Mocked failure; could not query data").Err()
 	}
-	return &ufspb.DutLabel{}, errors.New("Unspecified mock hwid")
+	return &ufspb.DutLabel{}, errors.Reason("Unspecified mock hwid").Err()
 }

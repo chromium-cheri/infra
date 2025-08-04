@@ -55,11 +55,11 @@ func (e *SchedulingUnitEntity) Validate() error {
 func newSchedulingUnitEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.SchedulingUnit)
 	if p.GetName() == "" {
-		return nil, errors.New("Empty SchedulingUnit ID")
+		return nil, errors.Reason("Empty SchedulingUnit ID").Err()
 	}
 	su, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Fmt("fail to marshal SchedulingUnit %s: %w", p, err)
+		return nil, errors.Annotate(err, "fail to marshal SchedulingUnit %s", p).Err()
 	}
 	return &SchedulingUnitEntity{
 		ID:             p.GetName(),

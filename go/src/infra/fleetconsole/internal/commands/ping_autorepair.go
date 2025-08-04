@@ -50,12 +50,12 @@ func (c *pingAutorepairCommand) Run(a subcommands.Application, args []string, en
 func (c *pingAutorepairCommand) innerRun(ctx context.Context, a subcommands.Application, dutNames []string, env subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Fmt("ping-autorepair - getting host: %w", err)
+		return errors.Annotate(err, "ping-autorepair - getting host").Err()
 	}
 
 	client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 	if err != nil {
-		return errors.Fmt("ping-autorepair - getting console client: %w", err)
+		return errors.Annotate(err, "ping-autorepair - getting console client").Err()
 	}
 
 	req := &fleetconsolerpc.ScheduleAutorepairRequest{
@@ -68,7 +68,7 @@ func (c *pingAutorepairCommand) innerRun(ctx context.Context, a subcommands.Appl
 
 	resp, err := client.ScheduleAutorepair(ctx, req)
 	if err != nil {
-		return errors.Fmt("ping-autorepair - scheduling autorepair: %w", err)
+		return errors.Annotate(err, "ping-autorepair - scheduling autorepair").Err()
 	}
 
 	showProto(a.GetOut(), resp)
