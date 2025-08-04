@@ -8,6 +8,7 @@ package osfs
 
 import (
 	"bytes"
+	"context"
 	"fmt"
 	"io"
 	"os"
@@ -43,7 +44,8 @@ func writeFile(name string, data []byte, perm os.FileMode) error {
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command(executable, "install-helper", "-m", fmt.Sprintf("0%o", perm), "-o", name)
+	ctx := context.Background()
+	cmd := exec.CommandContext(ctx, executable, "install-helper", "-m", fmt.Sprintf("0%o", perm), "-o", name)
 	cmd.Stdin = bytes.NewReader(data)
 	return cmd.Run()
 }
@@ -59,7 +61,8 @@ func openForWrite(name string, perm os.FileMode) (io.WriteCloser, error) {
 	if err != nil {
 		return nil, err
 	}
-	cmd := exec.Command(executable, "install-helper", "-m", fmt.Sprintf("0%o", perm), "-o", name)
+	ctx := context.Background()
+	cmd := exec.CommandContext(ctx, executable, "install-helper", "-m", fmt.Sprintf("0%o", perm), "-o", name)
 	w, err := cmd.StdinPipe()
 	if err != nil {
 		return nil, err

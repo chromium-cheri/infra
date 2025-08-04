@@ -37,7 +37,7 @@ func newStdoutURLSource(ctx context.Context, stdoutURL string) (*stdoutURLSource
 		if !strings.HasSuffix(stdoutURL, "?format=raw") {
 			stdoutURL += "?format=raw"
 		}
-		cmd := exec.Command("luci-auth", "token")
+		cmd := exec.CommandContext(ctx, "luci-auth", "token")
 		out, err := cmd.Output()
 		if err != nil {
 			clog.Warningf(ctx, "failed to get credential by 'luch-auth token': %v", err)
