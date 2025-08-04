@@ -124,7 +124,7 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 }
 
 // NewSchedukeClientForGCP returns a Scheduke client that can be called from a
-// GCP environment.
+// GCP environment, ultimately using luciauth.AsSelf for authentication.
 func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient, error) {
 	// Set Up Gerrit client.
 	gerritRPCOpts := luciauth.WithScopes(GerritAuthScopes...)
@@ -142,6 +142,34 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	// Set up Scheduke client.
 	schedukeRPCOpts := luciauth.WithIDTokenAudience(baseURL)
 	sc, err := GCPHTTPClient(ctx, schedukeRPCOpts)
+	if err != nil {
+		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: setting up Scheduke HTTP client").Err()
+	}
+
+	return &SchedukeClient{
+		ctx:                ctx,
+		baseURL:            baseURL,
+		gerritClient:       gc,
+		schedukeHTTPClient: sc,
+	}, nil
+}
+
+// NewSchedukeClientForGCPAsCredentialsForwarder returns a Scheduke client that can be called from a
+// GCP environment, using luciauth.AsCredentialsForwarder for authentication.
+func NewSchedukeClientForGCPAsCredentialsForwarder(ctx context.Context, pool string) (*SchedukeClient, error) {
+	gc, err := GCPHTTPClientAsCredentialsForwarder(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "NewSchedukeClientForGCPAsCredentialsForwarder: seeting up Gerrit client").Err()
+	}
+
+	// Determine Scheduke instance to send requests to.
+	baseURL := schedukeProdURL
+	if pool == SchedukeDevPool {
+		baseURL = schedukeDevURL
+	}
+
+	// Set up Scheduke client.
+	sc, err := GCPHTTPClientAsCredentialsForwarder(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: setting up Scheduke HTTP client").Err()
 	}
