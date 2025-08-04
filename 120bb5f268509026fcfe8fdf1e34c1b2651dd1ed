@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a10b91e_24bf21ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-08-04T19:29:03Z",
+      "side": 1,
+      "message": "I think it\u0027s placed in infra/common because it\u0027s being referenced from various places as ctp, bb, fleet which are also in infra/infra",
+      "parentUuid": "7cade55c_276480a9",
+      "revId": "120bb5f268509026fcfe8fdf1e34c1b2651dd1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56fe4796_4eac1acd",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f005c9dc_64440808",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/dm_pools.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-08-04T19:29:03Z",
+      "side": 1,
+      "message": "Hmm well since it\u0027s 150 lines and will be removed after a while, i placed it in separate file for easy readability. Moved it to constants.go now",
+      "parentUuid": "56fe4796_4eac1acd",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "120bb5f268509026fcfe8fdf1e34c1b2651dd1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e686213c_99834175",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-04T19:02:54Z",
       "side": 1,
       "message": "The function should be updated to no longer return the error if it\u0027s not possible to throw one.",
+      "range": {
+        "startLine": 403,
+        "startChar": 0,
+        "endLine": 406,
+        "endChar": 1
+      },
+      "revId": "120bb5f268509026fcfe8fdf1e34c1b2651dd1ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a8ad0f_834665da",
+        "filename": "go/src/infra/cros/cmd/common_lib/common/scheduke_client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1557583
+      },
+      "writtenOn": "2025-08-04T19:29:03Z",
+      "side": 1,
+      "message": "updated",
+      "parentUuid": "e686213c_99834175",
       "range": {
         "startLine": 403,
         "startChar": 0,
