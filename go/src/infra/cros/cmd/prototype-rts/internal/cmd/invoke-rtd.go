@@ -49,24 +49,24 @@ func (inv *invokeCmd) innerRun(ctx context.Context) error {
 	// Run the services and retrieve the actual ports they start on.
 	_, progressSinkPort, err := service.LaunchProgressSink(ctx, int32(inv.progressSinkPort))
 	if err != nil {
-		return errors.Annotate(err, "progress sink").Err()
+		return errors.Fmt("progress sink: %w", err)
 	}
 	_, tlsCommonPort, err := service.LaunchTLSCommon(ctx, int32(inv.tlsCommonPort))
 	if err != nil {
-		return errors.Annotate(err, "tls common").Err()
+		return errors.Fmt("tls common: %w", err)
 	}
 	// TODO: Also launch TLW or prototype-tlw
 	logging.Infof(ctx, "Services are running. Invoking RTD.")
 
 	o := rtd.Orchestrator{}
 	if err := o.StartRTDContainer(ctx, inv.imageURI); err != nil {
-		return errors.Annotate(err, "failed StartRTDContainer").Err()
+		return errors.Fmt("failed StartRTDContainer: %w", err)
 	}
 	if err := o.Invoke(ctx, int32(progressSinkPort), int32(tlsCommonPort), inv.rtdCommand); err != nil {
-		return errors.Annotate(err, "failed Invoke").Err()
+		return errors.Fmt("failed Invoke: %w", err)
 	}
 	if err := o.StopRTDContainer(ctx); err != nil {
-		return errors.Annotate(err, "failed StopRTDContainer").Err()
+		return errors.Fmt("failed StopRTDContainer: %w", err)
 	}
 	return nil
 }
