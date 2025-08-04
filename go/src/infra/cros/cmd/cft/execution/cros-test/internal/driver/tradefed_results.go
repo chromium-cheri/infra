@@ -7,6 +7,7 @@ package driver
 
 import (
 	"compress/gzip"
+	"context"
 	"encoding/json"
 	"encoding/xml"
 	"fmt"
@@ -34,6 +35,8 @@ const (
 	incompleteError      = "Module is missing from results or skipped by exclude filter"
 
 	RawStatusKeyName = "raw_status"
+
+	unzipTimeoutSec = 60
 )
 
 //--------------------------------------------------------------
@@ -170,7 +173,9 @@ func uncompressGzip(gzFile string, outFileName string) error {
 	}
 	// Make sure target path exists.
 	targetDir := filepath.Dir(outFileName)
-	cmd := exec.Command("mkdir", "-p", targetDir)
+	ctx, cancel := context.WithTimeout(context.Background(), time.Duration(unzipTimeoutSec)*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, "mkdir", "-p", targetDir)
 	if err = cmd.Run(); err != nil {
 		return fmt.Errorf("error creating target directory: %s, error: %w", targetDir, err)
 	}

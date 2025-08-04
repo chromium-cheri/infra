@@ -107,7 +107,7 @@ func (td *TastDriver) RunTests(ctx context.Context, resultsDir string, req *api.
 	}
 
 	// Run tast.
-	cmd := exec.Command("/usr/bin/tast", genArgList(args)...)
+	cmd := exec.CommandContext(ctx, "/usr/bin/tast", genArgList(args)...)
 	stderr, err := cmd.StderrPipe()
 	if err != nil {
 		return nil, fmt.Errorf("failed to capture tast stderr: %w", err)

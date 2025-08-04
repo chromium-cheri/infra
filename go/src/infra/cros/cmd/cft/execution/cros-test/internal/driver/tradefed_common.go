@@ -146,6 +146,8 @@ func extractBuildInfoFromTest(test *api.TestCase, metadata *api.ExecutionMetadat
 	return
 }
 
+// formatTestName cleans up a fully qualified test name by trimming known prefixes
+// and adding quotes if the name contains spaces (unless in an AOSP environment).
 func formatTestName(fqTestName string) string {
 	testName := fqTestName
 	testName = strings.TrimPrefix(testName, tfprefix)
@@ -154,7 +156,9 @@ func formatTestName(fqTestName string) string {
 	for _, suite := range knownSuites {
 		testName = strings.TrimPrefix(testName, suite+".")
 	}
-	if isAospTradefed() {
+
+	// Add quotes if the name has spaces, but not in the AOSP Tradefed environment.
+	if isAospTradefed() || !strings.Contains(testName, " ") {
 		return testName
 	} else {
 		return fmt.Sprintf("\"%s\"", testName)
