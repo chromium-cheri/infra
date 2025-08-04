@@ -40,10 +40,10 @@ func New(path, sha256hex string) (Source, error) {
 	if sha256hex != "" {
 		var err error
 		if sha256bin, err = hex.DecodeString(sha256hex); err != nil {
-			return nil, errors.Annotate(err, "bad -tarball-sha256, not hex").Err()
+			return nil, errors.Fmt("bad -tarball-sha256, not hex: %w", err)
 		}
 		if len(sha256bin) != sha256.Size {
-			return nil, errors.Reason("bad -tarball-sha256, wrong length").Err()
+			return nil, errors.New("bad -tarball-sha256, wrong length")
 		}
 	}
 
@@ -51,7 +51,7 @@ func New(path, sha256hex string) (Source, error) {
 	// this use case, so require -tarball-sha256 in this case.
 	if strings.HasPrefix(path, "gs://") {
 		if sha256bin == nil {
-			return nil, errors.Reason("-tarball-sha256 is required when using GCS paths").Err()
+			return nil, errors.New("-tarball-sha256 is required when using GCS paths")
 		}
 		return &gsSource{path: path, sha256: sha256bin}, nil
 	}
@@ -62,13 +62,13 @@ func New(path, sha256hex string) (Source, error) {
 	if sha256bin == nil {
 		f, err := os.Open(path)
 		if err != nil {
-			return nil, errors.Annotate(err, "can't open the file to calculate its SHA256").Err()
+			return nil, errors.Fmt("can't open the file to calculate its SHA256: %w", err)
 		}
 		defer f.Close()
 
 		h := sha256.New()
 		if _, err := io.Copy(h, f); err != nil {
-			return nil, errors.Annotate(err, "failed to read %q to calculate its SHA256", path).Err()
+			return nil, errors.Fmt("failed to read %q to calculate its SHA256: %w", path, err)
 		}
 		sha256bin = h.Sum(nil)
 	}

@@ -161,11 +161,11 @@ func NewReportDumpFromCSV(raw io.Reader) (*ReportDump, error) {
 	}
 	version := parseSchemaVersion(header[len(header)-1])
 	if version != "" && version != schemaVersion {
-		return nil, errors.Reason("unexpected version: %q, expected %q",
-			version, schemaVersion).Err()
+		return nil, errors.Fmt("unexpected version: %q, expected %q",
+			version, schemaVersion)
 	}
 	if !strSliceEqual(header, csvHeader) {
-		return nil, errors.Reason("unexpected header: %q", header).Err()
+		return nil, errors.Fmt("unexpected header: %q", header)
 	}
 
 	ret := &ReportDump{}
@@ -182,7 +182,7 @@ func NewReportDumpFromCSV(raw io.Reader) (*ReportDump, error) {
 
 		report, err := NewReportFromCSVRow(row)
 		if err != nil {
-			return nil, errors.Annotate(err, "reading row %d", rowIdx).Err()
+			return nil, errors.Fmt("reading row %d: %w", rowIdx, err)
 		}
 
 		ret.Add(report)

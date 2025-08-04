@@ -179,16 +179,16 @@ func (o *Oracle) PinGit(path, URL, rev string) error {
 
 		lines := strings.Split(strings.TrimSpace(commit_refs), "\n")
 		if len(lines) == 0 {
-			return errors.Reason("No refs match %q", rev).Err()
+			return errors.Fmt("No refs match %q", rev)
 		}
 		if len(lines) > 1 {
-			return errors.Reason("Too many refs match %q", rev).Err()
+			return errors.Fmt("Too many refs match %q", rev)
 		}
 
 		resolved = strings.Split(lines[0], "\t")[0]
 		source = "git remote"
 		if resolved == "" {
-			return errors.Reason("unable to resolve %q %q", URL, rev).Err()
+			return errors.Fmt("unable to resolve %q %q", URL, rev)
 		}
 		Logger.Infof("... Got %q", resolved)
 	}
@@ -252,7 +252,7 @@ func (o *Oracle) pinGcsBlob(path string, blob *inputpb.GCSBlob) error {
 		actualSize := reader.Size()
 		if h.Size != nil {
 			if h.Size.Value != actualSize {
-				return errors.Reason("mismatched GCS blob size - %s - expected %d, got %d", gsurl, h.Size.Value, actualSize).Err()
+				return errors.Fmt("mismatched GCS blob size - %s - expected %d, got %d", gsurl, h.Size.Value, actualSize)
 			}
 		} else {
 			h.Size = &wrapperspb.Int64Value{Value: actualSize}
@@ -277,7 +277,7 @@ func (o *Oracle) pinGcsBlob(path string, blob *inputpb.GCSBlob) error {
 		actualSha2 := sha2hash.Sum(nil)
 		if h.Sha256 != nil {
 			if !bytes.Equal(actualSha2, h.Sha256) {
-				return errors.Reason("mismatched GCS sha2 hash - %s - expected %x, got %x", gsurl, h.Sha256, actualSha2).Err()
+				return errors.Fmt("mismatched GCS sha2 hash - %s - expected %x, got %x", gsurl, h.Sha256, actualSha2)
 			}
 		}
 		h.Sha256 = actualSha2
@@ -285,7 +285,7 @@ func (o *Oracle) pinGcsBlob(path string, blob *inputpb.GCSBlob) error {
 		actualSha1 := sha1hash.Sum(nil)
 		if h.Sha1 != nil {
 			if !bytes.Equal(actualSha1, h.Sha1) {
-				return errors.Reason("mismatched GCS sha1 hash - %s - expected %x, got %x", gsurl, h.Sha1, actualSha1).Err()
+				return errors.Fmt("mismatched GCS sha1 hash - %s - expected %x, got %x", gsurl, h.Sha1, actualSha1)
 			}
 		}
 		h.Sha1 = actualSha1

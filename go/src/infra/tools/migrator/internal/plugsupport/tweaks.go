@@ -38,7 +38,7 @@ func LoadTweaks(projectDir ProjectDir) (*Tweaks, error) {
 	for _, pb := range cfg.Tweaks {
 		filter, err := NewFilter(pb.ProjectsRe)
 		if err != nil {
-			return nil, errors.Annotate(err, "when loading tweaks").Err()
+			return nil, errors.Fmt("when loading tweaks: %w", err)
 		}
 		entries = append(entries, tweaksEntry{
 			filter: filter,

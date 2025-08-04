@@ -28,10 +28,10 @@ func (s *shell) Cd(path string) {
 	abs := filepath.Join(s.root, newRel)
 	st, err := os.Stat(abs)
 	if err != nil {
-		panic(errors.Annotate(err, "Cd(%q) -> /%s", path, newRel).Err())
+		panic(errors.Fmt("Cd(%q) -> /%s: %w", path, newRel, err))
 	}
 	if !st.IsDir() {
-		panic(errors.Reason("Cd(%q) -> /%s: not a directory", path, newRel).Err())
+		panic(errors.Fmt("Cd(%q) -> /%s: not a directory", path, newRel))
 	}
 
 	s.cwd = newRel
@@ -48,7 +48,7 @@ func (s *shell) computeRepoRelative(path string) string {
 		newRel = filepath.Join(s.cwd, path)
 	}
 	if strings.HasPrefix(newRel, ".."+string(filepath.Separator)) {
-		panic(errors.Reason("computeRepoRelative(%q) would leave the repo", path).Err())
+		panic(errors.Fmt("computeRepoRelative(%q) would leave the repo", path))
 	}
 	return newRel
 }
@@ -63,19 +63,19 @@ func (s *shell) ModifyFile(path string, modify func(oldContents string) string, 
 		if len(mode) == 0 {
 			st, err := os.Stat(abspath)
 			if err != nil {
-				panic(errors.Annotate(err, "statting %q", abspath).Err())
+				panic(errors.Fmt("statting %q: %w", abspath, err))
 			}
 			newMode = st.Mode()
 		}
 	} else if !os.IsNotExist(err) {
-		panic(errors.Annotate(err, "while attempting to read/modify/write %q", abspath).Err())
+		panic(errors.Fmt("while attempting to read/modify/write %q: %w", abspath, err))
 	}
 
 	newContent := []byte(modify(string(oldContent)))
 	os.MkdirAll(filepath.Dir(abspath), 0777)
 	err = os.WriteFile(abspath, newContent, newMode)
 	if err != nil {
-		panic(errors.Annotate(err, "writing file %q", abspath).Err())
+		panic(errors.Fmt("writing file %q: %w", abspath, err))
 	}
 }
 
@@ -97,7 +97,7 @@ func (s *shell) Run(name string, args ...string) {
 	cmd.Dir = filepath.Join(s.root, s.cwd)
 	logging.Infof(s.ctx, "%q: Run(%q %q)", cmd.Dir, name, args)
 	if err := redirectIOAndWait(cmd, defaultLogger(s.ctx)); err != nil {
-		panic(errors.Annotate(err, "Run(%q, %q)", name, args).Err())
+		panic(errors.Fmt("Run(%q, %q): %w", name, args, err))
 	}
 }
 
@@ -109,7 +109,7 @@ func (s *shell) Retval(name string, args ...string) int {
 		if exitError, ok := err.(*exec.ExitError); ok {
 			return exitError.ExitCode()
 		}
-		panic(errors.Annotate(err, "Retval(%q, %q)", name, args).Err())
+		panic(errors.Fmt("Retval(%q, %q): %w", name, args, err))
 	}
 	return 0
 }
@@ -121,7 +121,7 @@ func (s *shell) Stdout(name string, args ...string) string {
 	cmd.Stdout = &buffer
 	logging.Infof(s.ctx, "%q: Stdout(%q %q)", cmd.Dir, name, args)
 	if err := redirectIOAndWait(cmd, defaultLogger(s.ctx)); err != nil {
-		panic(errors.Annotate(err, "Stdout(%q, %q)", name, args).Err())
+		panic(errors.Fmt("Stdout(%q, %q): %w", name, args, err))
 	}
 	return buffer.String()
 }

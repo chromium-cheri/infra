@@ -122,7 +122,7 @@ func (o *Oracle) PinVpythonSpec(specPath string) error {
 				LEAKY("Assuming match_tag failure for vpython spec %q - %q: ignoring %q", specPath, wheel.Name, err)
 				err = nil
 			} else {
-				return errors.Annotate(err, "processing %q", specPath).Err()
+				return errors.Fmt("processing %q: %w", specPath, err)
 			}
 		} else {
 			curVenv.Wheel = append(curVenv.Wheel, resolved)

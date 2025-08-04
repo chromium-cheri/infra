@@ -150,7 +150,7 @@ func withConfigClient(ctx context.Context) (context.Context, error) {
 
 	creds, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).PerRPCCredentials()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get credentials to access %s", host).Err()
+		return nil, errors.Fmt("failed to get credentials to access %s: %w", host, err)
 	}
 	iface, err := remote.New(ctx, remote.Options{
 		Host:      host,
@@ -158,7 +158,7 @@ func withConfigClient(ctx context.Context) (context.Context, error) {
 		UserAgent: "cfggrab",
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create config interface").Err()
+		return nil, errors.Fmt("failed to create config interface: %w", err)
 	}
 	return cfgclient.Use(ctx, iface), nil
 }
@@ -202,7 +202,7 @@ func processConfig(outputDir string, msg protoreflect.Message) func(context.Cont
 		if msg != nil {
 			decoded := msg.New().Interface()
 			if err = prototext.Unmarshal(raw, decoded); err != nil {
-				return errors.Annotate(err, "decoding textpb").Err()
+				return errors.Fmt("decoding textpb: %w", err)
 			}
 			raw, err = protojson.MarshalOptions{
 				Multiline:     true,
@@ -210,7 +210,7 @@ func processConfig(outputDir string, msg protoreflect.Message) func(context.Cont
 				UseProtoNames: true,
 			}.Marshal(decoded)
 			if err != nil {
-				return errors.Annotate(err, "encoding jsonpb").Err()
+				return errors.Fmt("encoding jsonpb: %w", err)
 			}
 		}
 

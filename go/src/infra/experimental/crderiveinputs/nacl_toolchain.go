@@ -38,7 +38,7 @@ type naclArchive struct {
 func (n naclArchive) bucketObject() (bucket, object string, err error) {
 	const prefix = "https://storage.googleapis.com/"
 	if !strings.HasPrefix(n.Url, prefix) {
-		err = errors.Reason("archive.Url does not start with %q, got %q", prefix, n.Url).Err()
+		err = errors.Fmt("archive.Url does not start with %q, got %q", prefix, n.Url)
 		return
 	}
 	tokens := strings.SplitN(n.Url[len(prefix):], "/", 2)
@@ -129,7 +129,7 @@ func (n NaclToolchain) HandleHook(oracle *Oracle, cwd string, action *GclientHoo
 
 			archives, ok := revs.PackageTargets[target]
 			if !ok {
-				err = errors.Reason("unable to get archives for package %q - target %q", pkg, target).Err()
+				err = errors.Fmt("unable to get archives for package %q - target %q", pkg, target)
 				return
 			}
 			for _, archive := range archives.Archives {
@@ -152,7 +152,7 @@ func (n NaclToolchain) HandleHook(oracle *Oracle, cwd string, action *GclientHoo
 				case strings.HasSuffix(object, ".tar.bz2"):
 					format = inputpb.GCSArchive_TAR_BZ2
 				default:
-					err = errors.Reason("do not know archive format for %q", object).Err()
+					err = errors.Fmt("do not know archive format for %q", object)
 					return
 				}
 				var sha1hash []byte

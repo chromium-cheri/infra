@@ -62,7 +62,7 @@ func (c *cmdCleanupRun) exec(ctx context.Context) error {
 
 	mods, err := gcloud.List(ctx, c.appID, "")
 	if err != nil {
-		return errors.Annotate(err, "failed to list app versions").Err()
+		return errors.Fmt("failed to list app versions: %w", err)
 	}
 	if len(mods) == 0 {
 		logging.Warningf(ctx, "No GAE modules found, probably a new app")
@@ -77,7 +77,7 @@ func (c *cmdCleanupRun) exec(ctx context.Context) error {
 	sort.Strings(names)
 	for _, mod := range names {
 		if err := cleanupVersions(ctx, c.appID, mod, mods[mod], c.keep, c.dryRun); err != nil {
-			return errors.Annotate(err, "failed to cleanup module %q", mod).Err()
+			return errors.Fmt("failed to cleanup module %q: %w", mod, err)
 		}
 	}
 	return nil

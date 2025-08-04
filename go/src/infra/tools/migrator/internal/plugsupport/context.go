@@ -53,7 +53,7 @@ func (r *ContextConfig) Apply(ctx context.Context) (context.Context, error) {
 	authOpts.Audience = "https://" + r.ConfigServiceHost
 	creds, err := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts).PerRPCCredentials()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create authenticator").Err()
+		return nil, errors.Fmt("failed to create authenticator: %w", err)
 	}
 
 	client, err := cfgclient.New(ctx, cfgclient.Options{
@@ -62,7 +62,7 @@ func (r *ContextConfig) Apply(ctx context.Context) (context.Context, error) {
 		UserAgent:         "migrator",
 	})
 	if err != nil {
-		return ctx, errors.Annotate(err, "cannot configure LUCI Config client").Err()
+		return ctx, errors.Fmt("cannot configure LUCI Config client: %w", err)
 	}
 
 	ctx = cfgclient.Use(ctx, client)

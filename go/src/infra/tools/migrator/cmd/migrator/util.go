@@ -42,11 +42,11 @@ func ensureEmptyDirectory(ctx context.Context, path string) error {
 		case io.EOF:
 			return nil // exists and is empty
 		default:
-			return errors.Annotate(err, "reading directory entries").Err()
+			return errors.Fmt("reading directory entries: %w", err)
 		}
 
 	default:
-		return errors.Annotate(err, "opening %q", path).Err()
+		return errors.Fmt("opening %q: %w", path, err)
 	}
 }
 
@@ -55,7 +55,7 @@ func invokePlugin(ctx context.Context, proj plugsupport.ProjectDir, command plug
 
 	outDir, err := proj.MkTempDir()
 	if err != nil {
-		return errors.Annotate(err, "creating tempdir for plugin compilation").Err()
+		return errors.Fmt("creating tempdir for plugin compilation: %w", err)
 	}
 	plugFile := filepath.Join(outDir, "plug")
 
@@ -72,7 +72,7 @@ func invokePlugin(ctx context.Context, proj plugsupport.ProjectDir, command plug
 		for scanner := bufio.NewScanner(bufio.NewReader(&output)); scanner.Scan(); {
 			logging.Errorf(ctx, "  %s", scanner.Text())
 		}
-		return errors.Annotate(err, "building plugin").Err()
+		return errors.Fmt("building plugin: %w", err)
 	}
 
 	defer proj.CleanTrash()

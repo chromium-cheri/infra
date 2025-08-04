@@ -18,13 +18,13 @@ type recipes string
 func newRecipes(repoRoot string) (recipes, error) {
 	f, err := os.Open(filepath.Join(repoRoot, "infra", "config", "recipes.cfg"))
 	if err != nil {
-		return "", errors.Annotate(err, "opening recipes.cfg").Err()
+		return "", errors.Fmt("opening recipes.cfg: %w", err)
 	}
 	cfg := &struct {
 		RecipesPath string `json:"recipes_path"`
 	}{}
 	if err := json.NewDecoder(f).Decode(cfg); err != nil {
-		return "", errors.Annotate(err, "reading recipes.cfg").Err()
+		return "", errors.Fmt("reading recipes.cfg: %w", err)
 	}
 
 	return recipes(filepath.Join(repoRoot, cfg.RecipesPath)), nil

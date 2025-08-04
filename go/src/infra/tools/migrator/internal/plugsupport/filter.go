@@ -23,7 +23,7 @@ func NewFilter(regexps []string) (Filter, error) {
 		str = "^(" + str + ")$"
 		var err error
 		if regs[i], err = regexp.Compile(str); err != nil {
-			return nil, errors.Annotate(err, "when compiling %q", str).Err()
+			return nil, errors.Fmt("when compiling %q: %w", str, err)
 		}
 	}
 	return func(projectID string) bool {

@@ -363,7 +363,7 @@ func compareLogLines(logLines []logLine, testFailed bool, hashFileCounts map[uin
 func readTargetLogLines(ctx context.Context, info LogsInfo, test, logsName string) ([]logLine, error) {
 	contents, err := readFileContents(ctx, info.LogsURL, logsName, test)
 	if err != nil {
-		return nil, errors.Annotate(err, "download log contents").Err()
+		return nil, errors.Fmt("download log contents: %w", err)
 	}
 	var logLines []logLine
 	for _, line := range strings.Split(string(contents), "\n") {
@@ -402,7 +402,7 @@ func findReferenceLogURLs(ctx context.Context, searchOptions logSearchOptions) (
 	for (remainingFails > 0 || remainingPasses > 0) && currentDate.After(time.Now().AddDate(0, 0, -searchOptions.searchDaysBound)) {
 		logs, err := findDailyLogsToDownload(ctx, currentDate, searchOptions.date, searchOptions.test, searchOptions.targetTaskID, searchOptions.reasonFormat, remainingFails > 0, remainingPasses > 0)
 		if err != nil {
-			return referenceURLs{}, errors.Annotate(err, "find daily reference logs to download").Err()
+			return referenceURLs{}, errors.Fmt("find daily reference logs to download: %w", err)
 		}
 		currentDate = currentDate.AddDate(0, 0, -1)
 		for _, info := range logs {
@@ -433,7 +433,7 @@ func findReferenceLogURLs(ctx context.Context, searchOptions logSearchOptions) (
 func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.Time, test, targetTaskID, reasonFormat string, requireFailTest, requirePassTest bool) ([]LogsInfo, error) {
 	client, err := bigquery.NewClient(ctx, projectID)
 	if err != nil {
-		return nil, errors.Annotate(err, "create client").Err()
+		return nil, errors.Fmt("create client: %w", err)
 	}
 	q := client.Query(`
 			SELECT
@@ -460,7 +460,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 	}
 	logsIterator, err := q.Read(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "read logs information with bigquery").Err()
+		return nil, errors.Fmt("read logs information with bigquery: %w", err)
 	}
 	var logs []LogsInfo
 	for {
@@ -470,7 +470,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 			break
 		}
 		if err != nil {
-			return nil, errors.Annotate(err, "iterate logs").Err()
+			return nil, errors.Fmt("iterate logs: %w", err)
 		}
 		logs = append(logs, info)
 	}
@@ -481,7 +481,7 @@ func findDailyLogsToDownload(ctx context.Context, currentDate, targetDate time.T
 func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (LogsInfo, error) {
 	client, err := bigquery.NewClient(ctx, projectID)
 	if err != nil {
-		return LogsInfo{}, errors.Annotate(err, "create client").Err()
+		return LogsInfo{}, errors.Fmt("create client: %w", err)
 	}
 	q := client.Query(`
 			SELECT
@@ -502,7 +502,7 @@ func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (Lo
 	}
 	logsIterator, err := q.Read(ctx)
 	if err != nil {
-		return LogsInfo{}, errors.Annotate(err, "read logs information with bigquery").Err()
+		return LogsInfo{}, errors.Fmt("read logs information with bigquery: %w", err)
 	}
 	var logs []LogsInfo
 	for {
@@ -512,7 +512,7 @@ func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (Lo
 			break
 		}
 		if err != nil {
-			return LogsInfo{}, errors.Annotate(err, "iterate logs").Err()
+			return LogsInfo{}, errors.Fmt("iterate logs: %w", err)
 		}
 		logs = append(logs, info)
 	}
@@ -529,16 +529,16 @@ func loadTargetLog(ctx context.Context, date time.Time, test, taskID string) (Lo
 func readFileContents(ctx context.Context, logsURL, logsName, test string) ([]byte, error) {
 	client, err := storage.NewClient(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "create client").Err()
+		return nil, errors.Fmt("create client: %w", err)
 	}
 	r, err := client.Bucket(bucketID).Object(createObjectID(logsURL, test, bucketID, logsName)).NewReader(ctx)
 	if err != nil {
-		return nil, errors.Annotate(err, "create reader").Err()
+		return nil, errors.Fmt("create reader: %w", err)
 	}
 	defer r.Close()
 	bytes, err := io.ReadAll(r)
 	if err != nil {
-		return nil, errors.Annotate(err, "read logs file contents").Err()
+		return nil, errors.Fmt("read logs file contents: %w", err)
 	}
 	return bytes, nil
 }

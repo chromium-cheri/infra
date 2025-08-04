@@ -18,7 +18,7 @@ import (
 func ExecuteCommit(ctx context.Context, projectDir ProjectDir) (*migrator.ReportDump, error) {
 	blob, err := os.ReadFile(projectDir.CommitMessageFile())
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to read the commit message").Err()
+		return nil, errors.Fmt("failed to read the commit message: %w", err)
 	}
 	message := string(blob)
 

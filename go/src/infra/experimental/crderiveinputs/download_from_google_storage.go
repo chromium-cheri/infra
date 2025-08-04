@@ -89,7 +89,7 @@ func (d DownloadFromGCS) parseCLI(args []string) (match bool, ret downloadFromGC
 
 	err = fs.Parse(args[idx+1:])
 	if err != nil {
-		err = errors.Annotate(err, "download_from_google_storage").Err()
+		err = errors.Fmt("download_from_google_storage: %w", err)
 		return
 	}
 
@@ -157,7 +157,7 @@ func (d DownloadFromGCS) HandleHook(oracle *Oracle, cwd string, hook *GclientHoo
 
 		if args.extract {
 			if !strings.HasSuffix(output, ".tar.gz") {
-				return true, errors.Reason("download_from_google_storage with `-s --extract` but file does not end with .tar.gz: %q", output).Err()
+				return true, errors.Fmt("download_from_google_storage with `-s --extract` but file does not end with .tar.gz: %q", output)
 			}
 
 			return true, oracle.PinGCSArchive(output, args.bucket, shaContents, &inputpb.GCSBlob_Hash{

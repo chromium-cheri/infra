@@ -33,21 +33,21 @@ func Invoke(ctx context.Context, projectDir ProjectDir, pluginBin string, comman
 	command.ProjectDir = projectDir
 	blob, err := json.Marshal(command)
 	if err != nil {
-		return errors.Annotate(err, "failed to serialize the command").Err()
+		return errors.Fmt("failed to serialize the command: %w", err)
 	}
 
 	// Pass the command through a temp file to avoid occupying the stdin handle.
 	// The plugin may potentially need it.
 	tmpFile, err := os.CreateTemp(projectDir.TrashDir(), "*_cmd.json")
 	if err != nil {
-		return errors.Annotate(err, "failed to create the temp file for the command").Err()
+		return errors.Fmt("failed to create the temp file for the command: %w", err)
 	}
 	_, err = tmpFile.Write(blob)
 	if closeErr := tmpFile.Close(); closeErr != nil {
 		err = closeErr
 	}
 	if err != nil {
-		return errors.Annotate(err, "failed to write to the command temp file").Err()
+		return errors.Fmt("failed to write to the command temp file: %w", err)
 	}
 
 	cmd := exec.CommandContext(ctx, pluginBin, tmpFile.Name())
@@ -57,7 +57,7 @@ func Invoke(ctx context.Context, projectDir ProjectDir, pluginBin string, comman
 	cmd.Stderr = os.Stderr
 
 	if err := cmd.Run(); err != nil {
-		return errors.Annotate(err, "plugin execution failed").Err()
+		return errors.Fmt("plugin execution failed: %w", err)
 	}
 
 	return nil

@@ -58,7 +58,7 @@ func List(ctx context.Context, appID, module string) (Modules, error) {
 		logging.Errorf(ctx, "%s", exitErr.Stderr)
 	}
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to execute gcloud command").Err()
+		return nil, errors.Fmt("failed to execute gcloud command: %w", err)
 	}
 
 	// Note: this is a subset of fields we care about.
@@ -71,7 +71,7 @@ func List(ctx context.Context, appID, module string) (Modules, error) {
 		} `json:"last_deployed_time"`
 	}
 	if err := json.Unmarshal(stdout, &listing); err != nil {
-		return nil, errors.Annotate(err, "bad JSON in gcloud output").Err()
+		return nil, errors.Fmt("bad JSON in gcloud output: %w", err)
 	}
 
 	// Convert to our preferred format.
@@ -90,8 +90,9 @@ func List(ctx context.Context, appID, module string) (Modules, error) {
 
 		depTime, err := time.Parse("2006-01-02 15:04:05-07:00", e.LastDeployedTime.Datetime)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to parse deployment time %q of %s/%s",
-				e.LastDeployedTime.Datetime, e.Service, e.ID).Err()
+			return nil, errors.Fmt("failed to parse deployment time %q of %s/%s: %w",
+				e.LastDeployedTime.Datetime, e.Service, e.ID, err)
+
 		}
 
 		vers[e.ID] = Version{
@@ -125,7 +126,7 @@ func Run(ctx context.Context, cmd []string, cwd string, env environ.Env, dryRun 
 		cmdObj.Env = env.Sorted()
 	}
 	if err := cmdObj.Run(); err != nil {
-		return errors.Annotate(err, "gcloud call failed").Err()
+		return errors.Fmt("gcloud call failed: %w", err)
 	}
 	return nil
 }

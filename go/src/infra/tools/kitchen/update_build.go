@@ -156,11 +156,11 @@ func (b *buildUpdater) run(
 func (b *buildUpdater) updateBuildBytes(ctx context.Context, annBytes []byte) error {
 	ann := &annopb.Step{}
 	if err := proto.Unmarshal(annBytes, ann); err != nil {
-		return errors.Annotate(err, "failed to parse annotation proto").Err()
+		return errors.Fmt("failed to parse annotation proto: %w", err)
 	}
 	req, err := b.ParseAnnotations(ctx, ann)
 	if err != nil {
-		return errors.Annotate(err, "failed to parse UpdateBuild request").Err()
+		return errors.Fmt("failed to parse UpdateBuild request: %w", err)
 	}
 
 	req.Build.Status = buildbucketpb.Status_STARTED
@@ -185,12 +185,12 @@ func (b *buildUpdater) ParseAnnotations(ctx context.Context, ann *annopb.Step) (
 	fullPrefix := fmt.Sprintf("%s/%s", b.annAddr.Project, prefix)
 	steps, err := annotee.ConvertBuildSteps(ctx, ann.Substep, true, b.annAddr.Host, fullPrefix)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to parse steps from an annotation proto").Err()
+		return nil, errors.Fmt("failed to parse steps from an annotation proto: %w", err)
 	}
 
 	props, err := annopb.ExtractProperties(ann)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to extract properties from an annotation proto").Err()
+		return nil, errors.Fmt("failed to extract properties from an annotation proto: %w", err)
 	}
 
 	delete(props.Fields, "buildbucket")
@@ -292,25 +292,25 @@ func outputCommitFromLegacyProperties(props *structpb.Struct) (*buildbucketpb.Gi
 
 	case refRe.MatchString(gotRevision):
 		if cp != "" {
-			return nil, errors.Reason("got_revision is a ref and got_revision_cp is provided; this is unexpected").Err()
+			return nil, errors.New("got_revision is a ref and got_revision_cp is provided; this is unexpected")
 		}
 		ret.Ref = gotRevision
 		return ret, nil
 
 	default:
-		return nil, errors.Reason("unrecognized got_revision format: %q", gotRevision).Err()
+		return nil, errors.Fmt("unrecognized got_revision format: %q", gotRevision)
 	}
 
 	// Parse commit position.
 	if cp != "" {
 		m := commitPositionRe.FindStringSubmatch(cp)
 		if m == nil {
-			return nil, errors.Reason("unexpected got_revision_cp format: %q", cp).Err()
+			return nil, errors.Fmt("unexpected got_revision_cp format: %q", cp)
 		}
 		ret.Ref = m[1]
 		pos, err := strconv.ParseUint(m[2], 10, 32)
 		if err != nil {
-			return nil, errors.Annotate(err, "malformed uint32 in got_revision_cp").Err()
+			return nil, errors.Fmt("malformed uint32 in got_revision_cp: %w", err)
 		}
 		ret.Position = uint32(pos)
 	}

@@ -134,7 +134,7 @@ func (c *cmdBase) doContextExecute(a subcommands.Application, cmd command, args 
 func findProjectDir() (plugsupport.ProjectDir, error) {
 	wd, err := os.Getwd()
 	if err != nil {
-		return "", errors.Annotate(err, "getting working directory").Err()
+		return "", errors.Fmt("getting working directory: %w", err)
 	}
 	return plugsupport.FindProjectRoot(wd)
 }
