@@ -69,13 +69,13 @@ func (c *testStateChangeRun) innerRun(a subcommands.Application, args []string, 
 	ctx := cli.GetContext(a, c, env)
 	ctx = utils.SetupContext(ctx, ufsUtil.OSNamespace)
 	if len(args) == 0 {
-		return errors.Reason("internal run: unit is not specified").Err()
+		return errors.New("internal run: unit is not specified")
 	}
 	e := c.envFlags.Env()
 	maskPaths := []string{"dut.state"}
 	state := dutstate.ConvertToUFSState(dutstate.State(c.newState))
 	if state == ufspb.State_STATE_UNSPECIFIED {
-		return errors.Reason("internal run: state %q does not match any known state", c.newState).Err()
+		return errors.Fmt("internal run: state %q does not match any known state", c.newState)
 	}
 	var repairRequests []ufslab.DutState_RepairRequest
 	if c.needProvision {
@@ -91,7 +91,7 @@ func (c *testStateChangeRun) innerRun(a subcommands.Application, args []string, 
 		maskPaths = append(maskPaths, "dut_state.repair_requests")
 	}
 	if c.needToClean && len(repairRequests) > 0 {
-		return errors.Reason("internal run: cannot set repair requests with clean up request").Err()
+		return errors.New("internal run: cannot set repair requests with clean up request")
 	} else if c.needToClean {
 		// Create a new collection with a single item as an empty collection can be ignored by UFS.
 		repairRequests = []ufslab.DutState_RepairRequest{ufslab.DutState_REPAIR_REQUEST_UNKNOWN}
@@ -99,7 +99,7 @@ func (c *testStateChangeRun) innerRun(a subcommands.Application, args []string, 
 	}
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "internal run").Err()
+		return errors.Fmt("internal run: %w", err)
 	}
 	ic := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
@@ -137,7 +137,7 @@ func (c *testStateChangeRun) innerRun(a subcommands.Application, args []string, 
 		}
 	}
 	if len(failDuts) > 0 {
-		return errors.Reason("internal run: fail to do somethind").Err()
+		return errors.New("internal run: fail to do somethind")
 	}
 	return nil
 }
