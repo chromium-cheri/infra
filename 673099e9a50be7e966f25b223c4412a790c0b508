@@ -33,6 +33,57 @@
       "message": "added err count to cache-write log entry. example: \n```\nlocal:2 remote:0 cache:0 cache-write:0(err:0) fallback:0 retry:0 skip:1\nfs: ops: 7(err:0) / r:3(err:0) 38B / w:0(err:0) 0B\n```",
       "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6bdcfc_d17f4593",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T08:19:22Z",
+      "side": 1,
+      "message": "ok to return err here?",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb6e31a_1847561e",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T08:19:22Z",
+      "side": 1,
+      "message": "ok to return err here?",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac58b4f_7c9b0fda",
+        "filename": "go/src/infra/build/siso/build/exec_local.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T08:19:22Z",
+      "side": 1,
+      "message": "need to return error from this func?",
+      "revId": "673099e9a50be7e966f25b223c4412a790c0b508",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
