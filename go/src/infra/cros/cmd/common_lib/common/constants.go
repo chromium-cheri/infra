@@ -189,7 +189,6 @@ const (
 	ATILink           = "https://android-build.corp.google.com/test_investigate/invocation"
 	PoolConfigsDirURL = "https://chrome-internal.googlesource.com/chromeos/infra/config/+/refs/heads/main/testingconfig/"
 	BlockedPoolsURL   = PoolConfigsDirURL + "blocked_pools.txt?format=text"
-	DmPoolsURL        = PoolConfigsDirURL + "dm_pools.txt?format=text"
 	SchedukePoolsURL  = PoolConfigsDirURL + "ctp2_pools.txt?format=text"
 
 	// Build Experiments
