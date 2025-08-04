@@ -350,7 +350,7 @@ func buildGetReq(board string, branch string, buildID string, targetType string)
 		SortingType:        "creationTimestamp",
 		Successful:         "true",
 		BuildAttemptStatus: "complete",
-		TargetType:         targetType,
+		TargetType:         []string{board + targetType},
 	}
 }
 
