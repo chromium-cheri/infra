@@ -22,6 +22,30 @@
       },
       "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2442347_97de7bd4",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T07:19:29Z",
+      "side": 1,
+      "message": "yes, but better to have \"--\" here?\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/2207820",
+      "parentUuid": "c4f0ffa9_7594cec4",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
