@@ -87,7 +87,7 @@ func HwExecution() {
 		if input.CrosTestRunnerDynamicRequest != nil {
 			metrics.IsDynamic = true
 			// If the request is a CrosTestRunner dynamic request...
-			skylabResult, err = executeHwTestsV2(ctx, nil, input.CrosTestRunnerDynamicRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+			skylabResult, err = executeHwTestsV2(ctx, nil, input.CrosTestRunnerDynamicRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun, chromeOsBadBuilds)
 		} else if input.CftTestRequest.TranslateTrv2Request || shouldRunDynamic(input.CftTestRequest) {
 			metrics.IsDynamic = true
 			// If the request is a CrosTestRunner non-dynamic request with translation flag...
@@ -95,7 +95,7 @@ func HwExecution() {
 			buildExperiments := st.Build().GetInput().GetExperiments()
 			crosTestRunnerRequest, err = commonbuilders.NewDynamicTrv2FromCftBuilder(input.CftTestRequest).BuildRequest(ctx, input.IsAlRun, isPartnerRun, botDims, buildExperiments)
 			if err == nil {
-				skylabResult, err = executeHwTestsV2(ctx, input.CftTestRequest, crosTestRunnerRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun)
+				skylabResult, err = executeHwTestsV2(ctx, input.CftTestRequest, crosTestRunnerRequest, input.CommonConfig, ctrCipdInfo.GetVersion().GetCipdLabel(), input.GetConfig().GetOutput().GetLogDataGsRoot(), invocationName, st, input.IsAlRun, chromeOsBadBuilds)
 			}
 		} else {
 			// If the request is a CrosTestRunner non-dynamic request...
@@ -308,7 +308,8 @@ func executeHwTestsV2(
 	gsRoot string,
 	invocationName string,
 	buildState *build.State,
-	isAlRun bool) (*skylab_test_runner.Result, error) {
+	isAlRun bool,
+	chromeOsBadBuilds []map[string]string) (*skylab_test_runner.Result, error) {
 
 	// Validation
 	if err := validateDeadline(ctx, req.GetParams().GetDeadline()); err != nil {
@@ -387,6 +388,7 @@ func executeHwTestsV2(
 	sk.CompanionDutModels = req.GetParams().GetCompanionDuts()
 	sk.HostIp, _ = common.GetHostIP()
 	sk.IsAlRun = isAlRun
+	sk.ChromeOsBadBuilds = chromeOsBadBuilds
 
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("req", req))
 	common.LogWarningIfErr(ctx, sk.Injectables.Set("botDims", buildState.Build().GetInfra().GetSwarming().GetBotDimensions()))
