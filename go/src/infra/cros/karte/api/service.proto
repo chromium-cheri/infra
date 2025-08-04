@@ -9,6 +9,7 @@ package chromeos.karte;
 import "google/api/annotations.proto";
 import "google/api/field_behavior.proto";
 import "go.chromium.org/infra/cros/karte/api/action.proto";
+import "go.chromium.org/infra/cros/karte/api/failure.proto";
 import "go.chromium.org/infra/cros/karte/api/observation.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -34,6 +35,14 @@ service Karte {
       body: "observation"
     };
   }
+
+  // CreateFailure creates a failure and returns the failure just created.
+  //rpc CreateFailure(CreateFailureRequest) returns (Failure) {
+  //  option (google.api.http) = {
+  //    post: "/v1/failures"
+  //    body: "failure"
+  //  };
+  //}
 
   // PersistAction persists a single action to bigquery directly.
   rpc PersistAction(PersistActionRequest) returns (PersistActionResponse) {
@@ -78,6 +87,11 @@ message CreateActionRequest {
 message CreateObservationRequest {
   // An observation is the observation record being created.
   Observation observation = 1 [(google.api.field_behavior) = REQUIRED];
+}
+
+// CreateFailureRequest creates a single failure.
+message CreateFailureRequest {
+  Failure failure = 1 [(google.api.field_behavior) = REQUIRED];
 }
 
 // PersistActionRequest describes the single action to persist.
