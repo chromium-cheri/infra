@@ -31,7 +31,7 @@ func removeCipdFiles(xcodePackagePath string) error {
 		if _, err := os.Stat(packagePath); err == nil {
 			err := os.RemoveAll(packagePath)
 			if err != nil {
-				return errors.Annotate(err, "failed to remove cipd file %s", packagePath).Err()
+				return errors.Fmt("failed to remove cipd file %s: %w", packagePath, err)
 			}
 		}
 	}
@@ -54,14 +54,14 @@ func unzipXcodeArchive(ctx context.Context, rootDir, xcodePath string) error {
 	// xcode needs to be removed first, if exists
 	if _, err := os.Stat(xcodePath); !os.IsNotExist(err) {
 		if err := os.RemoveAll(xcodePath); err != nil {
-			return errors.Annotate(err, "Failed to remove existing xcode path %s", xcodePath).Err()
+			return errors.Fmt("Failed to remove existing xcode path %s: %w", xcodePath, err)
 		}
 	}
 
 	// search for xcode.xip file
 	files, err := os.ReadDir(rootDir)
 	if err != nil {
-		return errors.Annotate(err, "Unable to read root xip directory %s", rootDir).Err()
+		return errors.Fmt("Unable to read root xip directory %s: %w", rootDir, err)
 	}
 	xipFilePath := ""
 	for _, file := range files {
@@ -72,13 +72,13 @@ func unzipXcodeArchive(ctx context.Context, rootDir, xcodePath string) error {
 	}
 
 	if err := RunCommand(ctx, "/usr/bin/xip", "--expand", xipFilePath); err != nil {
-		return errors.Annotate(err, "Unable to unzip xip file %s", xipFilePath).Err()
+		return errors.Fmt("Unable to unzip xip file %s: %w", xipFilePath, err)
 	}
 
 	// search for Xcode.app and move to the destination path
 	files, err = os.ReadDir(".")
 	if err != nil {
-		return errors.Annotate(err, "Unable to read root xip directory %s", rootDir).Err()
+		return errors.Fmt("Unable to read root xip directory %s: %w", rootDir, err)
 	}
 	// Iterate through the list of files and find the first file with the extension of `.app`.
 	for _, file := range files {
@@ -87,7 +87,7 @@ func unzipXcodeArchive(ctx context.Context, rootDir, xcodePath string) error {
 			err = os.Rename(unzippedXcodePath, xcodePath)
 			if err != nil {
 				os.RemoveAll(unzippedXcodePath)
-				return errors.Annotate(err, "Failed to move Xcode to destination %s %s ", unzippedXcodePath, xcodePath).Err()
+				return errors.Fmt("Failed to move Xcode to destination %s %s : %w", unzippedXcodePath, xcodePath, err)
 			}
 			break
 		}
@@ -142,7 +142,7 @@ func installPackages(ctx context.Context, args InstallPackagesArgs) error {
 	case xcodeArchiveKind:
 		ensureSpec += fmt.Sprintf("%s/%s %s\n", args.cipdPackagePrefix, XcodeArchivePackageName, args.ref)
 	default:
-		return errors.Reason("unknown package kind: %s", args.kind).Err()
+		return errors.Fmt("unknown package kind: %s", args.kind)
 	}
 
 	// Check if `cipd ensure` will do something. Note: `cipd puppet-check-updates`
@@ -167,15 +167,15 @@ func installPackages(ctx context.Context, args InstallPackagesArgs) error {
 		// Remove and create an empty Xcode dir so `cipd ensure` will work to
 		// download a new one.
 		if removeErr := filesystem.RemoveAll(xcodeAppPath); removeErr != nil {
-			return errors.Annotate(removeErr, "failed to remove corrupted Xcode package.").Err()
+			return errors.Fmt("failed to remove corrupted Xcode package.: %w", removeErr)
 		}
 		if err := os.MkdirAll(xcodeAppPath, 0700); err != nil {
-			return errors.Annotate(err, "failed to create a folder %s", xcodeAppPath).Err()
+			return errors.Fmt("failed to create a folder %s: %w", xcodeAppPath, err)
 		}
 	}
 
 	if err := RunWithStdin(ctx, ensureSpec, "cipd", cipdEnsureArgs...); err != nil {
-		return errors.Annotate(err, "failed to install CIPD packages: %s", ensureSpec).Err()
+		return errors.Fmt("failed to install CIPD packages: %s: %w", ensureSpec, err)
 	}
 	// Xcode really wants its files to be user-writable (hangs mysteriously
 	// otherwise). CIPD by default installs everything read-only. Update
@@ -184,7 +184,7 @@ func installPackages(ctx context.Context, args InstallPackagesArgs) error {
 	// TODO(sergeyberezin): remove this once crbug.com/803158 is resolved and all
 	// currently used Xcode versions are re-uploaded.
 	if err := RunCommand(ctx, "chmod", "-R", "u+w", args.rootPath); err != nil {
-		return errors.Annotate(err, "failed to update package permissions in %s for %s", args.rootPath, args.kind).Err()
+		return errors.Fmt("failed to update package permissions in %s for %s: %w", args.rootPath, args.kind, err)
 	}
 	return nil
 }
@@ -226,7 +226,7 @@ func getXcodePath(ctx context.Context) string {
 func setXcodePath(ctx context.Context, xcodeAppPath string) error {
 	err := RunCommand(ctx, "sudo", "/usr/bin/xcode-select", "-s", xcodeAppPath)
 	if err != nil {
-		return errors.Annotate(err, "failed xcode-select -s %s", xcodeAppPath).Err()
+		return errors.Fmt("failed xcode-select -s %s: %w", xcodeAppPath, err)
 	}
 	return nil
 }
@@ -252,7 +252,7 @@ func acceptLicense(ctx context.Context, xcodeAppPath string) error {
 		return RunCommand(ctx, "sudo", "/usr/bin/xcodebuild", "-license", "accept")
 	})
 	if err != nil {
-		return errors.Annotate(err, "failed to accept new license").Err()
+		return errors.Fmt("failed to accept new license: %w", err)
 	}
 	return nil
 }
@@ -261,7 +261,7 @@ func finalizeInstall(ctx context.Context, xcodeAppPath, xcodeVersion, packageIns
 	return RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		err := RunCommand(ctx, "sudo", "/usr/bin/xcodebuild", "-runFirstLaunch")
 		if err != nil {
-			return errors.Annotate(err, "failed when invoking xcodebuild -runFirstLaunch").Err()
+			return errors.Fmt("failed when invoking xcodebuild -runFirstLaunch: %w", err)
 		}
 		// This command is needed to avoid a potential compile time issue.
 		_, err = RunOutput(ctx, "xcrun", "simctl", "list")
@@ -275,10 +275,10 @@ func finalizeInstall(ctx context.Context, xcodeAppPath, xcodeVersion, packageIns
 func checkDeveloperMode(ctx context.Context) error {
 	out, err := RunOutput(ctx, "/usr/sbin/DevToolsSecurity", "-status")
 	if err != nil {
-		return errors.Annotate(err, "failed to run /usr/sbin/DevToolsSecurity -status").Err()
+		return errors.Fmt("failed to run /usr/sbin/DevToolsSecurity -status: %w", err)
 	}
 	if !strings.Contains(out, "Developer mode is currently enabled.") {
-		return errors.Reason("Developer mode is currently disabled! Please use `sudo /usr/sbin/DevToolsSecurity -enable` to enable.").Err()
+		return errors.New("Developer mode is currently disabled! Please use `sudo /usr/sbin/DevToolsSecurity -enable` to enable.")
 	}
 	return nil
 }
@@ -296,7 +296,7 @@ func waitForRuntimesToDelete(ctx context.Context, timeout time.Duration) error {
 
 		out, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "list")
 		if err != nil {
-			return errors.Annotate(err, "failed to list iOS runtimes during deletion wait").Err()
+			return errors.Fmt("failed to list iOS runtimes during deletion wait: %w", err)
 		}
 
 		if !strings.Contains(out, "Deleting") {
@@ -305,7 +305,7 @@ func waitForRuntimesToDelete(ctx context.Context, timeout time.Duration) error {
 		}
 	}
 
-	return errors.Reason("timeout reached while waiting for runtimes to finish deleting").Err()
+	return errors.New("timeout reached while waiting for runtimes to finish deleting")
 }
 
 func deleteUnusedRuntime(ctx context.Context, xcodeAppPath string) error {
@@ -316,11 +316,11 @@ func deleteUnusedRuntime(ctx context.Context, xcodeAppPath string) error {
 		output, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "delete", "-d", MaxRuntimeKeepDays)
 		logging.Warningf(ctx, "Unused runtimes delete command output: %s", output)
 		if err != nil {
-			return errors.Annotate(err, "failed when trying to delete unused runtimes.").Err()
+			return errors.Fmt("failed when trying to delete unused runtimes.: %w", err)
 		}
 
 		if err := waitForRuntimesToDelete(ctx, RuntimeDeletionTimeout); err != nil {
-			return errors.Annotate(err, "error waiting for unused runtimes to delete").Err()
+			return errors.Fmt("error waiting for unused runtimes to delete: %w", err)
 		}
 		return nil
 	})
@@ -341,7 +341,7 @@ type ResolveRuntimeDMGRefArgs struct {
 // the desired runtimeVersion, then runtimeVersion will be used as a second resort.
 func resolveRuntimeDMGRef(ctx context.Context, args ResolveRuntimeDMGRefArgs) (string, error) {
 	if args.xcodeVersion == "" && args.runtimeVersion == "" {
-		err := errors.Reason("Empty Xcode and runtime version to resolve runtime dmg ref.").Err()
+		err := errors.New("Empty Xcode and runtime version to resolve runtime dmg ref.")
 		return "", err
 	}
 	searchRefs := []string{}
@@ -367,7 +367,7 @@ func resolveRuntimeDMGRef(ctx context.Context, args ResolveRuntimeDMGRefArgs) (s
 			logging.Warningf(ctx, "Failed to describe ref: %s. Error: %s", searchRef, err.Error())
 		}
 	}
-	err := errors.Reason("Failed to resolve runtime dmg ref given runtime version: %s, xcode version: %s.", args.runtimeVersion, args.xcodeVersion).Err()
+	err := errors.Fmt("Failed to resolve runtime dmg ref given runtime version: %s, xcode version: %s.", args.runtimeVersion, args.xcodeVersion)
 	return "", err
 }
 
@@ -384,7 +384,7 @@ type RuntimeDMGInstallArgs struct {
 // Resolves and installs the suitable runtime dmg.
 func installRuntimeDMG(ctx context.Context, args RuntimeDMGInstallArgs) error {
 	if err := os.MkdirAll(args.installPath, 0700); err != nil {
-		return errors.Annotate(err, "failed to create a folder %s", args.installPath).Err()
+		return errors.Fmt("failed to create a folder %s: %w", args.installPath, err)
 	}
 
 	packagePath := args.cipdPackagePrefix + "/" + RuntimeTypeToInstallConstants[args.runtimeType].dmgPackageName
@@ -397,7 +397,7 @@ func installRuntimeDMG(ctx context.Context, args RuntimeDMGInstallArgs) error {
 	}
 	ref, err := resolveRuntimeDMGRef(ctx, resolveRuntimeDMGRefArgs)
 	if err != nil {
-		return errors.Annotate(err, "failed to resolve runtime dmg ref").Err()
+		return errors.Fmt("failed to resolve runtime dmg ref: %w", err)
 	}
 
 	installPackagesArgs := InstallPackagesArgs{
@@ -418,19 +418,19 @@ func addRuntimeDMG(ctx context.Context, xcodeAppPath string, dmgFilePath string,
 		// add runtime dmg to Xcode
 		addOutput, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "add", dmgFilePath)
 		if err != nil {
-			return errors.Annotate(err, "failed to add runtime dmg to Xcode").Err()
+			return errors.Fmt("failed to add runtime dmg to Xcode: %w", err)
 		}
 		logging.Warningf(ctx, "Runtime %s added to Xcode", addOutput)
 
 		// get the build version of the added runtime dmg
 		listOutput, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "list", "-j")
 		if err != nil {
-			return errors.Annotate(err, "failed when invoking `xcrun simctl runtime list -j`").Err()
+			return errors.Fmt("failed when invoking `xcrun simctl runtime list -j`: %w", err)
 		}
 		var runtimes map[string]PlatformRuntime
 		err = json.Unmarshal([]byte(listOutput), &runtimes)
 		if err != nil {
-			return errors.Annotate(err, "failed when parsing `xcrun simctl runtime list -j` output").Err()
+			return errors.Fmt("failed when parsing `xcrun simctl runtime list -j` output: %w", err)
 		}
 		overridingBuild := ""
 		runtimeVersion := ""
@@ -442,18 +442,18 @@ func addRuntimeDMG(ctx context.Context, xcodeAppPath string, dmgFilePath string,
 			}
 		}
 		if overridingBuild == "" {
-			return errors.Reason("Unable to find the runtime build id to override with...").Err()
+			return errors.New("Unable to find the runtime build id to override with...")
 		}
 
 		// get the build version of the default runtime
 		matchListOutput, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "match", "list", "-j")
 		if err != nil {
-			return errors.Annotate(err, "failed when invoking `xcrun simctl runtime match list -j`").Err()
+			return errors.Fmt("failed when invoking `xcrun simctl runtime match list -j`: %w", err)
 		}
 		var sdkRuntimes map[string]SDKRuntime
 		err = json.Unmarshal([]byte(matchListOutput), &sdkRuntimes)
 		if err != nil {
-			return errors.Annotate(err, "failed when parsing `xcrun simctl runtime match list -j` output").Err()
+			return errors.Fmt("failed when parsing `xcrun simctl runtime match list -j` output: %w", err)
 		}
 		overriddenBuild := ""
 		// the Sdk key only has the version without patch number
@@ -467,14 +467,14 @@ func addRuntimeDMG(ctx context.Context, xcodeAppPath string, dmgFilePath string,
 			}
 		}
 		if overriddenBuild == "" {
-			return errors.Reason("Unable to find the runtime build id to be overridden...").Err()
+			return errors.New("Unable to find the runtime build id to be overridden...")
 		}
 
 		// Override the default runtime build with the desired one
 		logging.Warningf(ctx, "Overriding runtime %s with %s", overriddenBuild, overridingBuild)
 		err = RunCommand(ctx, "xcrun", "simctl", "runtime", "match", "set", runtimeSdk, overridingBuild, "--sdkBuild", overriddenBuild)
 		if err != nil {
-			return errors.Annotate(err, "failed when trying to override runtime %s with %s", overridingBuild, overriddenBuild).Err()
+			return errors.Fmt("failed when trying to override runtime %s with %s: %w", overridingBuild, overriddenBuild, err)
 		}
 		return nil
 	})
@@ -483,12 +483,12 @@ func addRuntimeDMG(ctx context.Context, xcodeAppPath string, dmgFilePath string,
 func installAndAddRuntimeDMG(ctx context.Context, runtimeDMGInstallArgs RuntimeDMGInstallArgs, xcodeAppPath string) error {
 	// install runtime
 	if err := installRuntimeDMG(ctx, runtimeDMGInstallArgs); err != nil {
-		return errors.Annotate(err, "failed to install runtime dmg %s", runtimeDMGInstallArgs.runtimeVersion).Err()
+		return errors.Fmt("failed to install runtime dmg %s: %w", runtimeDMGInstallArgs.runtimeVersion, err)
 	}
 
 	files, err := os.ReadDir(runtimeDMGInstallArgs.installPath)
 	if err != nil {
-		return errors.Annotate(err, "Unable to read runtime dmg directory %s", runtimeDMGInstallArgs.installPath).Err()
+		return errors.Fmt("Unable to read runtime dmg directory %s: %w", runtimeDMGInstallArgs.installPath, err)
 	}
 	dmgFilePath := ""
 	// Iterate through the list of files and find the first file with the extension of `dmg`.
@@ -500,11 +500,11 @@ func installAndAddRuntimeDMG(ctx context.Context, runtimeDMGInstallArgs RuntimeD
 	}
 
 	if dmgFilePath == "" {
-		return errors.Reason("Unable to locate dmg file in directory %s", runtimeDMGInstallArgs.installPath).Err()
+		return errors.Fmt("Unable to locate dmg file in directory %s", runtimeDMGInstallArgs.installPath)
 	}
 
 	if err = addRuntimeDMG(ctx, xcodeAppPath, dmgFilePath, runtimeDMGInstallArgs.runtimeType); err != nil {
-		return errors.Annotate(err, "failed to add runtime dmg %s to Xcode", dmgFilePath).Err()
+		return errors.Fmt("failed to add runtime dmg %s to Xcode: %w", dmgFilePath, err)
 	}
 	return nil
 }
@@ -527,7 +527,7 @@ func describeRef(ctx context.Context, packagePath, ref string) (string, error) {
 	resolveArgs := []string{"describe", packagePath, "-version", ref}
 	output, err := RunOutput(ctx, "cipd", resolveArgs...)
 	if err != nil {
-		err = errors.Annotate(err, "Error when describing package path %s with ref %s.", packagePath, ref).Err()
+		err = errors.Fmt("Error when describing package path %s with ref %s.: %w", packagePath, ref, err)
 		return "", err
 	}
 	return output, nil
@@ -537,7 +537,7 @@ func describeRef(ctx context.Context, packagePath, ref string) (string, error) {
 func getLatestCFBundleVersion(ctx context.Context, xcodePackagePath, xcodeVersion string) (string, error) {
 	output, err := describeRef(ctx, xcodePackagePath, xcodeVersion)
 	if err != nil {
-		err = errors.Annotate(err, "Error when getting latest CFBundleVersion from cipd").Err()
+		err = errors.Fmt("Error when getting latest CFBundleVersion from cipd: %w", err)
 		return "", err
 	}
 	var cfBundleVersionRegex = regexp.MustCompile(`cf_bundle_version:(\d+\.?\d*)`)
@@ -545,7 +545,7 @@ func getLatestCFBundleVersion(ctx context.Context, xcodePackagePath, xcodeVersio
 	if len(result) > 0 {
 		return result[1], nil
 	}
-	return "", errors.Reason("Unable to parse CFBundleVersion from cipd describe output %s", output).Err()
+	return "", errors.Fmt("Unable to parse CFBundleVersion from cipd describe output %s", output)
 }
 func shouldReInstallXcode(ctx context.Context, xcodeAppPath, xcodeVersion string) (bool, error) {
 	_, _, buildVersion, err := getXcodeVersion(filepath.Join(xcodeAppPath, "Contents", "version.plist"))
@@ -582,11 +582,11 @@ func getLatestRuntimeBuild(ctx context.Context, runtimeDMGPackagePath, runtimeVe
 	}
 	ref, err := resolveRuntimeDMGRef(ctx, resolveRuntimeDMGRefArgs)
 	if err != nil {
-		return "", errors.Annotate(err, "failed to resolve runtime dmg ref").Err()
+		return "", errors.Fmt("failed to resolve runtime dmg ref: %w", err)
 	}
 	output, err := describeRef(ctx, runtimeDMGPackagePath, ref)
 	if err != nil {
-		err = errors.Annotate(err, "Error when getting latest %s_runtime_build from cipd", runtimeType).Err()
+		err = errors.Fmt("Error when getting latest %s_runtime_build from cipd: %w", runtimeType, err)
 		return "", err
 	}
 	var runtimeBuildVersionRegex = regexp.MustCompile(runtimeType + `_runtime_build:(.*)`)
@@ -594,7 +594,7 @@ func getLatestRuntimeBuild(ctx context.Context, runtimeDMGPackagePath, runtimeVe
 	if len(result) > 0 {
 		return result[1], nil
 	}
-	return "", errors.Reason("Unable to parse %s_runtime_build from cipd describe output %s", runtimeType, output).Err()
+	return "", errors.Fmt("Unable to parse %s_runtime_build from cipd describe output %s", runtimeType, output)
 }
 
 // The function takes in an runtimeVersion, e.g. 17.0, and check whether it has already existed
@@ -609,13 +609,13 @@ func shouldInstallRuntime(ctx context.Context, cipdPackagePrefix, runtimeVersion
 	err = RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		output, err := RunOutput(ctx, "xcrun", "simctl", "runtime", "list", "-j")
 		if err != nil {
-			return errors.Annotate(err, "failed when invoking `xcrun simctl runtime list -j`").Err()
+			return errors.Fmt("failed when invoking `xcrun simctl runtime list -j`: %w", err)
 		}
 
 		var runtimes map[string]PlatformRuntime
 		err = json.Unmarshal([]byte(output), &runtimes)
 		if err != nil {
-			return errors.Annotate(err, "failed when parsing `xcrun simctl runtime list -j` output").Err()
+			return errors.Fmt("failed when parsing `xcrun simctl runtime list -j` output: %w", err)
 		}
 		for _, runtime := range runtimes {
 			if strings.EqualFold(runtimeBuildOnCipd, runtime.Build) {
@@ -637,10 +637,10 @@ func installMetalToolchainIfNeeded(ctx context.Context, xcodeAppPath string) err
 	err := RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		output, err := RunOutput(ctx, "xcodebuild", "-showComponent", "MetalToolchain", "-json")
 		if err != nil {
-			return errors.Annotate(err, "failed to check MetalToolchain status").Err()
+			return errors.Fmt("failed to check MetalToolchain status: %w", err)
 		}
 		if err := json.Unmarshal([]byte(output), &status); err != nil {
-			return errors.Annotate(err, "failed to parse MetalToolchain status JSON %s", output).Err()
+			return errors.Fmt("failed to parse MetalToolchain status JSON %s: %w", output, err)
 		}
 		return nil
 	})
@@ -654,7 +654,7 @@ func installMetalToolchainIfNeeded(ctx context.Context, xcodeAppPath string) err
 			return RunCommand(ctx, "xcodebuild", "-downloadComponent", "MetalToolchain")
 		})
 		if err != nil {
-			return errors.Annotate(err, "failed to download MetalToolchain").Err()
+			return errors.Fmt("failed to download MetalToolchain: %w", err)
 		}
 		logging.Infof(ctx, "Metal toolchain downloaded successfully.")
 	} else {
@@ -667,7 +667,7 @@ func installMetalToolchainIfNeeded(ctx context.Context, xcodeAppPath string) err
 // unless |args.withRuntime| is False.
 func installXcode(ctx context.Context, args InstallArgs) error {
 	if err := os.MkdirAll(args.xcodeAppPath, 0700); err != nil {
-		return errors.Annotate(err, "failed to create a folder %s", args.xcodeAppPath).Err()
+		return errors.Fmt("failed to create a folder %s: %w", args.xcodeAppPath, err)
 	}
 	shouldInstallXcode := true
 
@@ -690,7 +690,7 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	}
 	if shouldInstallXcode {
 		if args.kind == xcodeArchiveKind {
-			return errors.Reason("Downloading Xcode in archive format is no longer supported").Err()
+			return errors.New("Downloading Xcode in archive format is no longer supported")
 		} else {
 			installPackagesArgs := InstallPackagesArgs{
 				ref:                args.xcodeVersion,
@@ -724,7 +724,7 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 		if onMacOS14OrLater {
 			logging.Warningf(ctx, "Running gatekeeper checks on Xcode.app...")
 			if err := RunCommand(ctx, "/usr/bin/gktool", "scan", downloadXcodePath); err != nil {
-				ch <- errors.Annotate(err, "Xcode failed to pass gatekeeper check").Err()
+				ch <- errors.Fmt("Xcode failed to pass gatekeeper check: %w", err)
 				return
 			}
 		}
@@ -757,9 +757,9 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 	case <-time.After(MaxXcodeLaunchWaitTime):
 		err := os.RemoveAll(args.xcodeAppPath)
 		if err != nil {
-			return errors.Annotate(err, "failed to remove corrupted Xcode %s", args.xcodeAppPath).Err()
+			return errors.Fmt("failed to remove corrupted Xcode %s: %w", args.xcodeAppPath, err)
 		}
-		return errors.Reason("The downloaded Xcode app is possibly corrupted. The app has been deleted. Please retry...").Err()
+		return errors.New("The downloaded Xcode app is possibly corrupted. The app has been deleted. Please retry...")
 	}
 
 	// Install metal toolchain if needed.
@@ -775,16 +775,16 @@ func installXcode(ctx context.Context, args InstallArgs) error {
 					return err
 				}
 			} else if err != nil {
-				return errors.Reason("Could not parse Xcode version %s: %v", args.xcodeVersion, err).Err()
+				return errors.Fmt("Could not parse Xcode version %s: %v", args.xcodeVersion, err)
 			}
 		} else {
-			return errors.Reason("Could not extract major version from Xcode version: %s", args.xcodeVersion).Err()
+			return errors.Fmt("Could not extract major version from Xcode version: %s", args.xcodeVersion)
 		}
 	}
 
 	installConstants, ok := getInstallConstantsFromKind(args.kind)
 	if !ok {
-		return errors.Reason("%s is missing runtime constants. This could mean that you are trying to install an unsupported runtime.", args.kind).Err()
+		return errors.Fmt("%s is missing runtime constants. This could mean that you are trying to install an unsupported runtime.", args.kind)
 	}
 	simulatorDirPath := filepath.Join(args.xcodeAppPath, installConstants.simulatorRuntimeRelPath)
 	simulatorFilePath := filepath.Join(simulatorDirPath, installConstants.simulatorRuntimeFilename)
@@ -852,7 +852,7 @@ func resolveRef(ctx context.Context, packagePath, ref, serviceAccountJSON string
 	}
 	err := RunCommand(ctx, "cipd", resolveArgs...)
 	if err != nil {
-		err = errors.Annotate(err, "Error when resolving package path %s with ref %s.", packagePath, ref).Err()
+		err = errors.Fmt("Error when resolving package path %s with ref %s.: %w", packagePath, ref, err)
 		return err
 	}
 	return nil
@@ -881,7 +881,7 @@ type ResolveRuntimeRefArgs struct {
 // Details: go/ios-runtime-cipd
 func resolveRuntimeRef(ctx context.Context, args ResolveRuntimeRefArgs) (string, error) {
 	if args.xcodeVersion == "" && args.runtimeVersion == "" {
-		err := errors.Reason("Empty Xcode and runtime version to resolve runtime ref.").Err()
+		err := errors.New("Empty Xcode and runtime version to resolve runtime ref.")
 		return "", err
 	}
 	searchRefs := []string{}
@@ -904,7 +904,7 @@ func resolveRuntimeRef(ctx context.Context, args ResolveRuntimeRefArgs) (string,
 			logging.Warningf(ctx, "Failed to resolve ref: %s. Error: %s", searchRef, err.Error())
 		}
 	}
-	err := errors.Reason("Failed to resolve runtime ref given runtime version: %s, xcode version: %s.", args.runtimeVersion, args.xcodeVersion).Err()
+	err := errors.Fmt("Failed to resolve runtime ref given runtime version: %s, xcode version: %s.", args.runtimeVersion, args.xcodeVersion)
 	return "", err
 }
 
@@ -920,7 +920,7 @@ type RuntimeInstallArgs struct {
 // Resolves and installs the suitable runtime.
 func installRuntime(ctx context.Context, args RuntimeInstallArgs) error {
 	if err := os.MkdirAll(args.installPath, 0700); err != nil {
-		return errors.Annotate(err, "failed to create a folder %s", args.installPath).Err()
+		return errors.Fmt("failed to create a folder %s: %w", args.installPath, err)
 	}
 
 	packagePath := args.cipdPackagePrefix + "/" + IosRuntimePackageName
@@ -932,7 +932,7 @@ func installRuntime(ctx context.Context, args RuntimeInstallArgs) error {
 	}
 	ref, err := resolveRuntimeRef(ctx, resolveRuntimeRefArgs)
 	if err != nil {
-		return errors.Annotate(err, "failed to resolve runtime cipd ref. Xcode version: %s, runtime version: %s", args.xcodeVersion, args.runtimeVersion).Err()
+		return errors.Fmt("failed to resolve runtime cipd ref. Xcode version: %s, runtime version: %s: %w", args.xcodeVersion, args.runtimeVersion, err)
 	}
 	installPackagesArgs := InstallPackagesArgs{
 		ref:                ref,

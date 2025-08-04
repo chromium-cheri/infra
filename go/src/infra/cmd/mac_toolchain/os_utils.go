@@ -17,12 +17,12 @@ var MajorVersionRegex = regexp.MustCompile(`(\d+)\..*`)
 func isMacOSVersionOrLater(ctx context.Context, requiredMajorVersion string) (bool, error) {
 	curVersion, err := getCurVersion(ctx)
 	if err != nil {
-		return false, errors.Annotate(err, "failed to get current os version").Err()
+		return false, errors.Fmt("failed to get current os version: %w", err)
 	}
 
 	result := MajorVersionRegex.FindStringSubmatch(curVersion)
 	if len(result) == 0 {
-		return false, errors.Reason("unable to parse MacOS Version from %s", curVersion).Err()
+		return false, errors.Fmt("unable to parse MacOS Version from %s", curVersion)
 	}
 
 	curMajorVersion := result[1]
@@ -41,7 +41,7 @@ func isMacOS14OrLater(ctx context.Context) (bool, error) {
 func getCurVersion(ctx context.Context) (string, error) {
 	out, err := RunOutput(ctx, "sw_vers", "-productVersion")
 	if err != nil {
-		return "", errors.Annotate(err, "failed to run sw_vers -productVersion").Err()
+		return "", errors.Fmt("failed to run sw_vers -productVersion: %w", err)
 	}
 	return out, nil
 }
@@ -57,14 +57,14 @@ func renameDirectory(originDirectoryName string, destinationDirectoryName string
 		// Destination directory exists, remove it
 		err = os.RemoveAll(destinationDirectoryName)
 		if err != nil {
-			return errors.Annotate(err, "Error removing existing directory: %s", destinationDirectoryName).Err()
+			return errors.Fmt("Error removing existing directory: %s: %w", destinationDirectoryName, err)
 		}
 	}
 
 	// Rename the directory
 	err := os.Rename(originDirectoryName, destinationDirectoryName)
 	if err != nil {
-		return errors.Annotate(err, "Error renaming directory.").Err()
+		return errors.Fmt("Error renaming directory.: %w", err)
 	}
 
 	return nil
