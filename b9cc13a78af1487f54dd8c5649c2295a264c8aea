@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14cade1_7695bbb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-04T01:48:34Z",
+      "side": 1,
+      "message": "the failing presubmit seems to just be it not handling dependent CRs since there\u0027s merge conflicts. should pass after https://chromium-review.googlesource.com/c/infra/infra/+/6805159 is merged",
+      "revId": "b9cc13a78af1487f54dd8c5649c2295a264c8aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
