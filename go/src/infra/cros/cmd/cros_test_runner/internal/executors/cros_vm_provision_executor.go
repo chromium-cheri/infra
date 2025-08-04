@@ -350,7 +350,8 @@ func (ex *CrosVMProvisionExecutor) validateLeaseVMResponse(leaseVMResponse *test
 func getDiskSizeByBoard(image string) int64 {
 
 	if strings.Contains(image, "betty") {
-		return 38
+		// 47GiB is more than 50GB, which is required by bruschetta tests.
+		return 47
 	} else if strings.Contains(image, "reven-vmtest") {
 		return 20
 	} else if strings.Contains(image, "amd64-generic") {
