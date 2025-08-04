@@ -70,6 +70,30 @@
       },
       "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b6fa39_4e7e282b",
+        "filename": "go/src/infra/build/siso/auth/cred/luci_auth.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-04T07:58:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4571025_192472ed",
+      "range": {
+        "startLine": 145,
+        "startChar": 67,
+        "endLine": 145,
+        "endChar": 71
+      },
+      "revId": "614e9f99d3df4389b2193f4fac3e6d20583f46f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
