@@ -45,7 +45,6 @@ type SchedukeClient struct {
 	baseURL                          string
 	gerritClient, schedukeHTTPClient *http.Client
 	ctx                              context.Context
-	dmPools                          []string
 }
 
 // NewSchedukeClientForCLI returns a Scheduke client that can be called from a
@@ -56,10 +55,6 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 	gc, err := SilentLoginHTTPClient(ctx, authOpts)
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: setting up Gerrit client").Err()
-	}
-	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
-	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -81,7 +76,6 @@ func NewSchedukeClientForCLI(ctx context.Context, dev bool, authOpts auth.Option
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
-		dmPools:            dmPools,
 	}
 
 	// Ping Scheduke base URL to confirm IAM works; don't use exponential backoff
@@ -103,10 +97,6 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 	gc, err := SilentLoginHTTPClient(ctx, gerritAuthOpts)
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForLUCIExe: setting up Gerrit client").Err()
-	}
-	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
-	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForCLI: failed to fetch dm pools").Err()
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -130,7 +120,6 @@ func NewSchedukeClientForLUCIExe(ctx context.Context, pool string) (*SchedukeCli
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
-		dmPools:            dmPools,
 	}, nil
 }
 
@@ -142,10 +131,6 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 	gc, err := GCPHTTPClient(ctx, gerritRPCOpts)
 	if err != nil {
 		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: seeting up Gerrit client").Err()
-	}
-	dmPools, err := GetPoolsFromURL(ctx, gc, DmPoolsURL)
-	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: failed to fetch dm pools").Err()
 	}
 
 	// Determine Scheduke instance to send requests to.
@@ -166,7 +151,6 @@ func NewSchedukeClientForGCP(ctx context.Context, pool string) (*SchedukeClient,
 		baseURL:            baseURL,
 		gerritClient:       gc,
 		schedukeHTTPClient: sc,
-		dmPools:            dmPools,
 	}, nil
 }
 
@@ -283,15 +267,6 @@ func (s *SchedukeClient) TestRunnerBBReqToSchedukeReq(bbReq *buildbucketpb.Sched
 	asap := asap(qsAccount, periodic)
 	dims, deviceName, pool := dimensionsDeviceNameAndPool(bbReq.GetDimensions())
 
-	var experiments []string
-	useDM, err := ShouldUseDM(s.ctx, s.gerritClient, pool, s.dmPools...)
-	if err != nil {
-		return nil, fmt.Errorf("error checking whether to use DM for pool %s: %w", pool, err)
-	}
-	if useDM {
-		experiments = append(experiments, dmExperiment)
-	}
-
 	schedukeTask := &schedukeapi.TaskRequestEvent{
 		EventTime:                time.Now().UnixMicro(),
 		Deadline:                 deadline.UnixMicro(),
@@ -306,7 +281,6 @@ func (s *SchedukeClient) TestRunnerBBReqToSchedukeReq(bbReq *buildbucketpb.Sched
 		Asap:                     asap,
 		ScheduleBuildRequestJson: compressedReqJSON,
 		DeviceName:               deviceName,
-		Experiments:              experiments,
 		OsType:                   trOSType(tags),
 	}
 
@@ -360,47 +334,23 @@ func (s *SchedukeClient) AdminTaskReqToSchedukeReq(bbReq *buildbucketpb.Schedule
 // Scheduke with the given dimensions and lease length in minutes, for the given
 // user, at the given time.
 func (s *SchedukeClient) LeaseRequest(schedukeDims *schedukeapi.SwarmingDimensions, pool, deviceName, user string, mins int64, t time.Time) (*schedukeapi.KeyedTaskRequestEvents, error) {
-	useDM, err := ShouldUseDM(s.ctx, s.gerritClient, pool, s.dmPools...)
-	if err != nil {
-		return nil, err
-	}
-	var (
-		scheduleBuildReqJSON string
-		experiments          []string
-	)
-	if useDM {
-		experiments = append(experiments, dmExperiment)
-	} else {
-		req, err := leaseBBReq(schedukeDims, mins)
-		if err != nil {
-			return nil, err
-		}
-		reqByes := []byte(protojson.Format(req))
-		scheduleBuildReqJSON, err = compressAndEncodeBBReq(reqByes)
-		if err != nil {
-			return nil, err
-		}
-	}
-
 	return &schedukeapi.KeyedTaskRequestEvents{
 		Events: map[int64]*schedukeapi.TaskRequestEvent{
 			SchedukeTaskKey: {
-				EventTime:                t.UnixMicro(),
-				Deadline:                 t.Add(leaseSchedulingWindow).UnixMicro(),
-				Periodic:                 false,
-				Priority:                 leasePriority,
-				RequestedDimensions:      schedukeDims,
-				RealExecutionMinutes:     mins,
-				MaxExecutionMinutes:      mins,
-				ScheduleBuildRequestJson: scheduleBuildReqJSON,
-				QsAccount:                leasesSchedulingAccount,
-				Pool:                     pool,
-				Bbid:                     0,
-				Asap:                     false,
-				TaskStateId:              0,
-				DeviceName:               deviceName,
-				User:                     user,
-				Experiments:              experiments,
+				EventTime:            t.UnixMicro(),
+				Deadline:             t.Add(leaseSchedulingWindow).UnixMicro(),
+				Periodic:             false,
+				Priority:             leasePriority,
+				RequestedDimensions:  schedukeDims,
+				RealExecutionMinutes: mins,
+				MaxExecutionMinutes:  mins,
+				QsAccount:            leasesSchedulingAccount,
+				Pool:                 pool,
+				Bbid:                 0,
+				Asap:                 false,
+				TaskStateId:          0,
+				DeviceName:           deviceName,
+				User:                 user,
 			},
 		},
 	}, nil
@@ -439,9 +389,10 @@ func (s *SchedukeClient) CancelTasks(taskStateIDs []int64, users, deviceNames []
 }
 
 // ShouldUseDM returns a bool indicating whether a task request with the given
-// pool should enable the Device Manager experiment.
-func ShouldUseDM(ctx context.Context, c clientThatSendsRequests, pool string, dmPools ...string) (bool, error) {
-	return AnyStringInGerritList(ctx, c, []string{pool}, DmPoolsURL, dmPools)
+// pool should go to Scheduke.
+func ShouldUseDM(ctx context.Context, pool string) bool {
+	_, exists := DMPools[pool]
+	return exists
 }
 
 // schedukeParams converts a list of task state IDs, users, and device names to
