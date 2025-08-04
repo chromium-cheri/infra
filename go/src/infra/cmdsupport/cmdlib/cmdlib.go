@@ -22,7 +22,7 @@ import (
 func NewAuthenticator(ctx context.Context, f *authcli.Flags) (*auth.Authenticator, error) {
 	o, err := f.Options()
 	if err != nil {
-		return nil, errors.Fmt("create authenticator: %w", err)
+		return nil, errors.Annotate(err, "create authenticator").Err()
 	}
 	return auth.NewAuthenticator(ctx, auth.SilentLogin, o), nil
 }
@@ -31,11 +31,11 @@ func NewAuthenticator(ctx context.Context, f *authcli.Flags) (*auth.Authenticato
 func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
 	a, err := NewAuthenticator(ctx, f)
 	if err != nil {
-		return nil, errors.Fmt("failed to create HTTP client: %w", err)
+		return nil, errors.Annotate(err, "failed to create HTTP client").Err()
 	}
 	c, err := a.Client()
 	if err != nil {
-		return nil, errors.Fmt("failed to create HTTP client: %w", err)
+		return nil, errors.Annotate(err, "failed to create HTTP client").Err()
 	}
 	return c, nil
 }
@@ -44,7 +44,7 @@ func NewHTTPClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) 
 func NewAuthenticatedTransport(ctx context.Context, f *authcli.Flags) (http.RoundTripper, error) {
 	at, err := NewAuthenticator(ctx, f)
 	if err != nil {
-		return nil, errors.Fmt("create authenticated transport: %w", err)
+		return nil, errors.Annotate(err, "create authenticated transport").Err()
 	}
 	return at.Transport()
 }

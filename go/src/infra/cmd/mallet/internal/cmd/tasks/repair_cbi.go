@@ -57,16 +57,16 @@ func (command *cbiRepairCommandRun) Run(app subcommands.Application, args []stri
 
 func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) == 0 {
-		return errors.New("repair CBI: no host name specified")
+		return errors.Reason("repair CBI: no host name specified").Err()
 	}
 	ctx := cli.GetContext(app, command, env)
 	httpClient, err := buildbucket.NewHTTPClient(ctx, &command.authFlags)
 	if err != nil {
-		return errors.Fmt("repair CBI: %w", err)
+		return errors.Annotate(err, "repair CBI").Err()
 	}
 	buildBucketClient, err := buildbucket.NewClient(ctx, httpClient, site.DefaultPRPCOptions)
 	if err != nil {
-		return errors.Fmt("repair CBI: %w", err)
+		return errors.Annotate(err, "repair CBI").Err()
 	}
 	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       httpClient,
@@ -77,11 +77,11 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 	ctx = metadata.NewOutgoingContext(ctx, md)
 	authOpts, err := command.authFlags.Options()
 	if err != nil {
-		return errors.Fmt("getting auth opts: %w", err)
+		return errors.Annotate(err, "getting auth opts").Err()
 	}
 	plan, err := json.Marshal(config.RecoverCBIFromInventoryConfig())
 	if err != nil {
-		return errors.Fmt("repair CBI: failed to create JSON config: %v", err)
+		return errors.Reason("repair CBI: failed to create JSON config: %v", err).Err()
 	}
 	configuration := b64.StdEncoding.EncodeToString(plan)
 	for _, hostName := range args {
@@ -89,7 +89,7 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 		commandEnv := command.envFlags.Env()
 		deviceInfo, err := device.GetDeviceInfo(ctx, uc, hostName)
 		if err != nil {
-			return errors.Fmt("getting device info for hostname %s: %w", hostName, err)
+			return errors.Annotate(err, "getting device info for hostname %s", hostName).Err()
 		}
 		pools := deviceInfo.Pools
 		if len(pools) == 0 {
@@ -97,7 +97,7 @@ func (command *cbiRepairCommandRun) innerRun(app subcommands.Application, args [
 		}
 		sc, err := schedulers.NewSchedukeClientForCLI(ctx, pools[0], authOpts)
 		if err != nil {
-			return errors.Fmt("initializing Scheduke client: %w", err)
+			return errors.Annotate(err, "initializing Scheduke client").Err()
 		}
 		url, _, err := buildbucket.CreateTask(
 			ctx,
