@@ -142,7 +142,6 @@ func (cmd *PrepareFilterContainersInfoCmd) Execute(ctx context.Context) error {
 		if cmd.IsPartnerRun {
 			filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-firestore", firestoreDB)
 		}
-		filter.GetContainerInfo().BinaryArgs = append(filter.GetContainerInfo().BinaryArgs, "-env", cmd.Environment)
 		// Enable TF plugin in production for internal jobs when LUCI experimental flag is set.
 		if !cmd.IsPartnerRun {
 			addEnableTFPluginFlag(ctx, filter, cmd.Experiments)
