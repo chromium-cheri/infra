@@ -120,19 +120,19 @@ func (c *createActionRun) Run(a subcommands.Application, args []string, env subc
 // innerRun creates an action and returns an error.
 func (c *createActionRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) != 0 {
-		return errors.Reason("positional arguments are not accepted").Err()
+		return errors.New("positional arguments are not accepted")
 	}
 	tally := c.nontrivialActionFields()
 	if tally == 0 {
-		return errors.Reason("refusing to create empty action").Err()
+		return errors.New("refusing to create empty action")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "create action").Err()
+		return errors.Fmt("create action: %w", err)
 	}
 	kClient, err := client.NewClient(ctx, client.DevConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "create action").Err()
+		return errors.Fmt("create action: %w", err)
 	}
 	// TODO(gregorynisbet): Factor this into a separate function.
 	action := &kartepb.Action{}
@@ -153,7 +153,7 @@ func (c *createActionRun) innerRun(ctx context.Context, a subcommands.Applicatio
 	case "t":
 		action.AllowFail = kartepb.Action_ALLOW_FAIL
 	default:
-		return errors.Reason("invalid allowFail value %q", c.allowFail).Err()
+		return errors.Fmt("invalid allowFail value %q", c.allowFail)
 	}
 	switch c.actionType {
 	case "", "u":
@@ -165,11 +165,11 @@ func (c *createActionRun) innerRun(ctx context.Context, a subcommands.Applicatio
 	case "r":
 		action.ActionType = kartepb.Action_ACTION_TYPE_RECOVERY
 	default:
-		return errors.Reason("invalid allowFail value %q", c.actionType).Err()
+		return errors.Fmt("invalid allowFail value %q", c.actionType)
 	}
 	out, err := kClient.CreateAction(ctx, &kartepb.CreateActionRequest{Action: action})
 	if err != nil {
-		return errors.Annotate(err, "create action").Err()
+		return errors.Fmt("create action: %w", err)
 	}
 	fmt.Fprintf(a.GetOut(), "%s\n", out.String())
 	return nil

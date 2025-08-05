@@ -88,7 +88,7 @@ func NewClient(ctx context.Context, c *Config, o ...Option) (kartepb.KarteClient
 	a := auth.NewAuthenticator(ctx, c.loginMode, c.authOption)
 	hc, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "create karte client").Err()
+		return nil, errors.Fmt("create karte client: %w", err)
 	}
 	return kartepb.NewKartePRPCClient(&prpc.Client{
 		C:    hc,
@@ -111,7 +111,7 @@ func NewCronClient(ctx context.Context, c *Config, o ...Option) (kartepb.KarteCr
 	a := auth.NewAuthenticator(ctx, c.loginMode, c.authOption)
 	hc, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "create karte cron client").Err()
+		return nil, errors.Fmt("create karte cron client: %w", err)
 	}
 	return kartepb.NewKarteCronPRPCClient(&prpc.Client{
 		C:    hc,

@@ -35,14 +35,14 @@ func ApplyConditions(q *datastore.Query, conditions []Expression) (*datastore.Qu
 	for _, expr := range conditions {
 		r, err := validateComparison(expr)
 		if err != nil {
-			return nil, errors.Annotate(err, "apply conditions").Err()
+			return nil, errors.Fmt("apply conditions: %w", err)
 		}
 
 		switch r.comparator {
 		case "_==_":
 			q = q.Eq(r.field, r.value)
 		default:
-			return nil, errors.Reason("apply conditions: comparator %q not yet implemented", r.comparator).Err()
+			return nil, errors.Fmt("apply conditions: comparator %q not yet implemented", r.comparator)
 		}
 	}
 

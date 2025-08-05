@@ -55,24 +55,24 @@ func (c *persistSingleActionRun) Run(a subcommands.Application, args []string, e
 // innerRun validates arguments and performs the RPC call.
 func (c *persistSingleActionRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) == 0 {
-		return errors.Reason("persist single action: need an action").Err()
+		return errors.New("persist single action: need an action")
 	}
 	if len(args) > 1 {
-		return errors.Reason("persist single action: multiple actions not supported").Err()
+		return errors.New("persist single action: multiple actions not supported")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	kClient, err := client.NewClient(ctx, c.commonFlags.MustSelectKarteConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "inner run").Err()
+		return errors.Fmt("inner run: %w", err)
 	}
 	res, err := kClient.PersistAction(ctx, &kartepb.PersistActionRequest{
 		ActionId: args[0],
 	})
 	if err != nil {
-		return errors.Annotate(err, "persist single action").Err()
+		return errors.Fmt("persist single action: %w", err)
 	}
 	marshalIndent := jsonpb.Marshaler{
 		Indent: "  ",

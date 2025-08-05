@@ -55,15 +55,15 @@ func (c *cronPersistToBigqueryRun) Run(a subcommands.Application, args []string,
 // innerRun validates arguments and performs the RPC call.
 func (c *cronPersistToBigqueryRun) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if len(args) != 0 {
-		return errors.Reason("persist action range does not take positional args").Err()
+		return errors.New("persist action range does not take positional args")
 	}
 	authOptions, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "persist action range").Err()
+		return errors.Fmt("persist action range: %w", err)
 	}
 	kClient, err := client.NewCronClient(ctx, c.commonFlags.MustSelectKarteConfig(authOptions))
 	if err != nil {
-		return errors.Annotate(err, "persist action range").Err()
+		return errors.Fmt("persist action range: %w", err)
 	}
 	marshalIndent := jsonpb.Marshaler{
 		Indent: "  ",
@@ -72,7 +72,7 @@ func (c *cronPersistToBigqueryRun) innerRun(ctx context.Context, a subcommands.A
 	marshalIndent.Marshal(a.GetErr(), req)
 	res, err := kClient.PersistToBigquery(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "persist action range").Err()
+		return errors.Fmt("persist action range: %w", err)
 	}
 	return errors.WrapIf(marshalIndent.Marshal(a.GetErr(), res), "marshal JSON")
 }

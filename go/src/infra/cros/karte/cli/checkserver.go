@@ -50,7 +50,7 @@ func (c *checkServerRun) innerRun(a subcommands.Application, args []string, env 
 	// TODO(gregorynisbet): Replace hardcoded Karte server with arguments.
 	resp, err := http.Get(fmt.Sprintf("http://%s/hello-world", site.DefaultCLIKarteServer))
 	if err != nil {
-		return errors.Annotate(err, "get request").Err()
+		return errors.Fmt("get request: %w", err)
 	}
 	switch resp.StatusCode {
 	case 200:
@@ -59,7 +59,7 @@ func (c *checkServerRun) innerRun(a subcommands.Application, args []string, env 
 	}
 	_, err = fmt.Fprintf(a.GetOut(), "%#v", resp)
 	if err != nil {
-		return errors.Annotate(err, "printing HTTP response").Err()
+		return errors.Fmt("printing HTTP response: %w", err)
 	}
-	return errors.Reason("check-server: bad status code %d", resp.StatusCode).Err()
+	return errors.Fmt("check-server: bad status code %d", resp.StatusCode)
 }

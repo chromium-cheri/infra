@@ -24,10 +24,10 @@ import (
 // ...
 func (a *Action) Save() (row map[string]bigquery.Value, insertID string, err error) {
 	if a == nil {
-		return nil, "", errors.Reason("action save: refusing to insert empty action").Err()
+		return nil, "", errors.New("action save: refusing to insert empty action")
 	}
 	if a.GetName() == "" {
-		return nil, "", errors.Reason("action save: refusing to insert action with empty name").Err()
+		return nil, "", errors.New("action save: refusing to insert action with empty name")
 	}
 
 	// NOTE: The NoDedupeID feature is experimental.
