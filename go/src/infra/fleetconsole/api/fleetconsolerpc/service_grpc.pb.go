@@ -46,6 +46,7 @@ const (
 	FleetConsole_CountRepairMetrics_FullMethodName                         = "/fleetconsole.FleetConsole/CountRepairMetrics"
 	FleetConsole_GetRepairMetricsDimensions_FullMethodName                 = "/fleetconsole.FleetConsole/GetRepairMetricsDimensions"
 	FleetConsole_ScheduleBuild_FullMethodName                              = "/fleetconsole.FleetConsole/ScheduleBuild"
+	FleetConsole_ConsumeUFSHeartbeat_FullMethodName                        = "/fleetconsole.FleetConsole/ConsumeUFSHeartbeat"
 )
 
 // FleetConsoleClient is the client API for FleetConsole service.
@@ -94,6 +95,7 @@ type FleetConsoleClient interface {
 	GetRepairMetricsDimensions(ctx context.Context, in *GetRepairMetricsDimensionsRequest, opts ...grpc.CallOption) (*GetRepairMetricsDimensionsResponse, error)
 	// ************** MISC ******
 	ScheduleBuild(ctx context.Context, in *ScheduleBuildRequest, opts ...grpc.CallOption) (*ScheduleBuildResponse, error)
+	ConsumeUFSHeartbeat(ctx context.Context, in *ConsumeUFSHeartbeatRequest, opts ...grpc.CallOption) (*ConsumeUFSHeartbeatResponse, error)
 }
 
 type fleetConsoleClient struct {
@@ -324,6 +326,16 @@ func (c *fleetConsoleClient) ScheduleBuild(ctx context.Context, in *ScheduleBuil
 	return out, nil
 }
 
+func (c *fleetConsoleClient) ConsumeUFSHeartbeat(ctx context.Context, in *ConsumeUFSHeartbeatRequest, opts ...grpc.CallOption) (*ConsumeUFSHeartbeatResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ConsumeUFSHeartbeatResponse)
+	err := c.cc.Invoke(ctx, FleetConsole_ConsumeUFSHeartbeat_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FleetConsoleServer is the server API for FleetConsole service.
 // All implementations must embed UnimplementedFleetConsoleServer
 // for forward compatibility.
@@ -370,6 +382,7 @@ type FleetConsoleServer interface {
 	GetRepairMetricsDimensions(context.Context, *GetRepairMetricsDimensionsRequest) (*GetRepairMetricsDimensionsResponse, error)
 	// ************** MISC ******
 	ScheduleBuild(context.Context, *ScheduleBuildRequest) (*ScheduleBuildResponse, error)
+	ConsumeUFSHeartbeat(context.Context, *ConsumeUFSHeartbeatRequest) (*ConsumeUFSHeartbeatResponse, error)
 	mustEmbedUnimplementedFleetConsoleServer()
 }
 
@@ -381,70 +394,73 @@ type FleetConsoleServer interface {
 type UnimplementedFleetConsoleServer struct{}
 
 func (UnimplementedFleetConsoleServer) Ping(context.Context, *PingRequest) (*PingResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method Ping not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method Ping not implemented")
 }
 func (UnimplementedFleetConsoleServer) PingBigQuery(context.Context, *PingBigQueryRequest) (*PingBigQueryResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method PingBigQuery not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method PingBigQuery not implemented")
 }
 func (UnimplementedFleetConsoleServer) PingDeviceManager(context.Context, *PingDeviceManagerRequest) (*PingDeviceManagerResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method PingDeviceManager not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method PingDeviceManager not implemented")
 }
 func (UnimplementedFleetConsoleServer) PingUfs(context.Context, *PingUfsRequest) (*PingUfsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method PingUfs not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method PingUfs not implemented")
 }
 func (UnimplementedFleetConsoleServer) LogFrontend(context.Context, *LogFrontendRequest) (*LogFrontendResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method LogFrontend not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method LogFrontend not implemented")
 }
 func (UnimplementedFleetConsoleServer) ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListDevices not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method ListDevices not implemented")
 }
 func (UnimplementedFleetConsoleServer) GetDeviceDimensions(context.Context, *emptypb.Empty) (*GetDeviceDimensionsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDeviceDimensions not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDeviceDimensions not implemented")
 }
 func (UnimplementedFleetConsoleServer) CountDevices(context.Context, *CountDevicesRequest) (*CountDevicesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountDevices not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method CountDevices not implemented")
 }
 func (UnimplementedFleetConsoleServer) RepopulateCache(context.Context, *RepopulateCacheRequest) (*RepopulateCacheResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RepopulateCache not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method RepopulateCache not implemented")
 }
 func (UnimplementedFleetConsoleServer) PingDB(context.Context, *PingDBRequest) (*PingDBResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method PingDB not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method PingDB not implemented")
 }
 func (UnimplementedFleetConsoleServer) CleanExit(context.Context, *CleanExitRequest) (*CleanExitResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CleanExit not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method CleanExit not implemented")
 }
 func (UnimplementedFleetConsoleServer) ExportDevicesToCSV(context.Context, *ExportDevicesToCSVRequest) (*ExportDevicesToCSVResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ExportDevicesToCSV not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method ExportDevicesToCSV not implemented")
 }
 func (UnimplementedFleetConsoleServer) ScheduleAutorepair(context.Context, *ScheduleAutorepairRequest) (*ScheduleAutorepairResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ScheduleAutorepair not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method ScheduleAutorepair not implemented")
 }
 func (UnimplementedFleetConsoleServer) UpdateAndroidMetrics(context.Context, *UpdateAndroidMetricsRequest) (*UpdateAndroidMetricsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateAndroidMetrics not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateAndroidMetrics not implemented")
 }
 func (UnimplementedFleetConsoleServer) ListResourceRequests(context.Context, *ListResourceRequestsRequest) (*ListResourceRequestsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListResourceRequests not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method ListResourceRequests not implemented")
 }
 func (UnimplementedFleetConsoleServer) CountResourceRequests(context.Context, *CountResourceRequestsRequest) (*CountResourceRequestsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountResourceRequests not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method CountResourceRequests not implemented")
 }
 func (UnimplementedFleetConsoleServer) GetResourceRequestsMultiselectFilterValues(context.Context, *GetResourceRequestsMultiselectFilterValuesRequest) (*GetResourceRequestsMultiselectFilterValuesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetResourceRequestsMultiselectFilterValues not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetResourceRequestsMultiselectFilterValues not implemented")
 }
 func (UnimplementedFleetConsoleServer) UpdateAndroidDevices(context.Context, *UpdateAndroidDevicesRequest) (*UpdateAndroidDevicesResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateAndroidDevices not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateAndroidDevices not implemented")
 }
 func (UnimplementedFleetConsoleServer) ListRepairMetrics(context.Context, *ListRepairMetricsRequest) (*ListRepairMetricsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ListRepairMetrics not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method ListRepairMetrics not implemented")
 }
 func (UnimplementedFleetConsoleServer) CountRepairMetrics(context.Context, *CountRepairMetricsRequest) (*CountRepairMetricsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CountRepairMetrics not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method CountRepairMetrics not implemented")
 }
 func (UnimplementedFleetConsoleServer) GetRepairMetricsDimensions(context.Context, *GetRepairMetricsDimensionsRequest) (*GetRepairMetricsDimensionsResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetRepairMetricsDimensions not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetRepairMetricsDimensions not implemented")
 }
 func (UnimplementedFleetConsoleServer) ScheduleBuild(context.Context, *ScheduleBuildRequest) (*ScheduleBuildResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method ScheduleBuild not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method ScheduleBuild not implemented")
+}
+func (UnimplementedFleetConsoleServer) ConsumeUFSHeartbeat(context.Context, *ConsumeUFSHeartbeatRequest) (*ConsumeUFSHeartbeatResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ConsumeUFSHeartbeat not implemented")
 }
 func (UnimplementedFleetConsoleServer) mustEmbedUnimplementedFleetConsoleServer() {}
 func (UnimplementedFleetConsoleServer) testEmbeddedByValue()                      {}
@@ -863,6 +879,24 @@ func _FleetConsole_ScheduleBuild_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FleetConsole_ConsumeUFSHeartbeat_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ConsumeUFSHeartbeatRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FleetConsoleServer).ConsumeUFSHeartbeat(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FleetConsole_ConsumeUFSHeartbeat_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FleetConsoleServer).ConsumeUFSHeartbeat(ctx, req.(*ConsumeUFSHeartbeatRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FleetConsole_ServiceDesc is the grpc.ServiceDesc for FleetConsole service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -957,6 +991,10 @@ var FleetConsole_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ScheduleBuild",
 			Handler:    _FleetConsole_ScheduleBuild_Handler,
+		},
+		{
+			MethodName: "ConsumeUFSHeartbeat",
+			Handler:    _FleetConsole_ConsumeUFSHeartbeat_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

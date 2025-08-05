@@ -78,6 +78,8 @@ service FleetConsole {
 
   // ************** MISC ******
   rpc ScheduleBuild(ScheduleBuildRequest) returns (ScheduleBuildResponse) {}
+
+  rpc ConsumeUFSHeartbeat(ConsumeUFSHeartbeatRequest) returns (ConsumeUFSHeartbeatResponse) {}
 }
 
 // PingRequest intentionally contains nothing.
@@ -521,4 +523,10 @@ message ScheduleBuildRequest {
 message ScheduleBuildResponse {
   int64 build_id = 1;
   string build_url = 2;
+}
+
+message ConsumeUFSHeartbeatRequest {
+}
+
+message ConsumeUFSHeartbeatResponse {
 }
