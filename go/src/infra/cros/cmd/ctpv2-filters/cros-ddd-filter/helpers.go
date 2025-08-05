@@ -161,52 +161,52 @@ func getAllHwidEntries() []string {
 
 }
 
-func isPossible(in *ctpApi.InternalTestplan, board string, variant string, cache map[string]bool, oldProto bool) (bool, map[string]bool) {
+func isPossible(
+	in *ctpApi.InternalTestplan,
+	board string,
+	model string,
+	imageVariant string,
+	cache map[string]bool,
+) (bool, map[string]bool) {
 	cacheShorthand := board
-	if variant != "" {
-		cacheShorthand = fmt.Sprintf("%s-%s", board, variant)
+	if imageVariant != "" {
+		cacheShorthand = fmt.Sprintf("%s-%s", cacheShorthand, imageVariant)
 	}
-	found, value := cache[cacheShorthand]
-	if found {
-		return value, cache
-	}
-
-	if oldProto {
-
-		infos := in.GetSuiteInfo().GetSuiteMetadata().GetTargetRequirements()
-		for _, HwRequirement := range infos {
-			hwDefs := HwRequirement.GetHwRequirements().GetHwDefinition()
-			if len(hwDefs) == 0 {
-				continue
-			}
-			hwDef := hwDefs[0]
-			inboard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
-			invar := hwDef.GetVariant()
-			if board == inboard {
-				if variant == invar {
-					cache[cacheShorthand] = true
-					return true, cache
-				}
-			}
-		}
+	cacheShorthand = fmt.Sprintf("%s:%s", cacheShorthand, model)
+	if exists, val := cache[cacheShorthand]; exists {
+		return val, cache
 	} else {
-		infos := in.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()
-		for _, HwRequirement := range infos {
-			hwDef := HwRequirement.GetPrimaryTarget().GetSwarmingDef()
-
-			inboard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
-			invar := hwDef.GetVariant()
-			if board == inboard {
-				if variant == invar {
-					cache[cacheShorthand] = true
-					return true, cache
-				}
+		cache[cacheShorthand] = false
+	}
+	for _, HwRequirement := range getSchedulingUnitInfo(in) {
+		hwDef := HwRequirement.GetPrimaryTarget().GetSwarmingDef()
+		inBoard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
+		inModel := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetModelName()
+		inImageVariant := hwDef.GetVariant()
+		if board == inBoard && imageVariant == inImageVariant {
+			// In model is non-empty or matches, include as true in the cache
+			if inModel == "" || inModel == model {
+				cache[cacheShorthand] = true
+				break
 			}
 		}
 	}
+	return cache[cacheShorthand], cache
+}
 
-	cache[cacheShorthand] = false
-	return false, cache
+// getSchedulingUnitInfo parses the SchedulingUnits of an InternalTestPlan
+func getSchedulingUnitInfo(in *ctpApi.InternalTestplan) []*ctpApi.SchedulingUnit {
+	schedUnitOptions := in.SuiteInfo.GetSuiteMetadata().GetSchedulingUnitOptions()
+	schedulingUnits := in.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()
+	infos := []*ctpApi.SchedulingUnit{}
+
+	for _, schedulingUnitOption := range schedUnitOptions {
+		infos = append(infos, schedulingUnitOption.GetSchedulingUnits()...)
+	}
+	if schedulingUnits != nil {
+		infos = append(infos, schedulingUnits...)
+	}
+	return infos
 }
 
 // getClassAndCatDatasetFiles returns a list of filenames from the specified root and filtered by file extensions
