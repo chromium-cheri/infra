@@ -77,16 +77,16 @@ type deviceSpecsGetter struct {
 func (s *deviceSpecsGetter) Get(initial *inventory.DeviceUnderTest, helpText string) (*inventory.DeviceUnderTest, error) {
 	ui, err := serialize(initial)
 	if err != nil {
-		return nil, errors.Annotate(err, "get device specs").Err()
+		return nil, errors.Fmt("get device specs: %w", err)
 	}
 	t, err := fullText(ui, helpText)
 	if err != nil {
-		return nil, errors.Annotate(err, "get device specs").Err()
+		return nil, errors.Fmt("get device specs: %w", err)
 	}
 	for {
 		i, err := s.inputFunc([]byte(t))
 		if err != nil {
-			return nil, errors.Annotate(err, "get device specs").Err()
+			return nil, errors.Fmt("get device specs: %w", err)
 		}
 		t = string(i)
 		d, err := s.parseAndValidate(t)
@@ -128,7 +128,7 @@ func (s *deviceSpecsGetter) parseAndValidate(t string) (*inventory.DeviceUnderTe
 func fullText(userText string, helptext string) (string, error) {
 	e, err := getExample()
 	if err != nil {
-		return "", errors.Annotate(err, "initial text").Err()
+		return "", errors.Fmt("initial text: %w", err)
 	}
 
 	parts := []string{commentLines(header)}
@@ -145,7 +145,7 @@ func parseUserInput(text string) (*inventory.DeviceUnderTest, error) {
 	text = DropCommentLines(text)
 	dut, err := deserialize(text)
 	if err != nil {
-		return nil, errors.Annotate(err, "parse user input").Err()
+		return nil, errors.Fmt("parse user input: %w", err)
 	}
 	return dut, nil
 }
@@ -153,11 +153,11 @@ func parseUserInput(text string) (*inventory.DeviceUnderTest, error) {
 func getExample() (string, error) {
 	e, err := deserialize(example)
 	if err != nil {
-		return "", errors.Annotate(err, "get example").Err()
+		return "", errors.Fmt("get example: %w", err)
 	}
 	t, err := serialize(e)
 	if err != nil {
-		return "", errors.Annotate(err, "get example").Err()
+		return "", errors.Fmt("get example: %w", err)
 	}
 	return t, nil
 }

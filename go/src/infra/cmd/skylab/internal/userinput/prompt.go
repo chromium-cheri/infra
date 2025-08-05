@@ -68,7 +68,7 @@ func getPromptResponse(r io.Reader) (string, error) {
 	b := bufio.NewReader(r)
 	i, err := b.ReadString('\n')
 	if err != nil {
-		return "", errors.Annotate(err, "get prompt response").Err()
+		return "", errors.Fmt("get prompt response: %w", err)
 	}
 	return strings.Trim(strings.ToLower(i), " \n\t"), nil
 }

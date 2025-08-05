@@ -51,7 +51,7 @@ func getDeviceConfigs(ctx context.Context, gc git.ClientInterface, joinedConfigP
 	}
 	var payloads payload.ConfigBundleList
 	if err := luciproto.UnmarshalJSONWithNonStandardFieldMasks([]byte(content), &payloads); err != nil {
-		return nil, errors.Annotate(err, "fail to unmarshal %s", joinedConfigPath).Err()
+		return nil, errors.Fmt("fail to unmarshal %s: %w", joinedConfigPath, err)
 	}
 
 	var allCfgs []*device.Config

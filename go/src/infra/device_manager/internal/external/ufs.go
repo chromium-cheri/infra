@@ -23,11 +23,11 @@ const UFSServiceURI = "ufs.api.cr.dev"
 // NewUFSClient creates a new client to access UFS.
 func NewUFSClient(ctx context.Context, ufsHostname string) (ufsAPI.FleetClient, error) {
 	if ufsHostname == "" {
-		return nil, errors.Reason("NewUFSClient: must provide ufs service hostname").Err()
+		return nil, errors.New("NewUFSClient: must provide ufs service hostname")
 	}
 	t, err := auth.GetRPCTransport(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return nil, errors.Annotate(err, "NewUFSClient: failed to get RPC transport to UFS service").Err()
+		return nil, errors.Fmt("NewUFSClient: failed to get RPC transport to UFS service: %w", err)
 	}
 	return ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C: &http.Client{

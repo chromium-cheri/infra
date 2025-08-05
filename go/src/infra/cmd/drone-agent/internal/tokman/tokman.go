@@ -37,7 +37,7 @@ func Make(a *auth.Authenticator, path string, lifetime time.Duration) (Renewer, 
 		path: path,
 	}
 	if _, err := r.RenewOnce(lifetime); err != nil {
-		return Renewer{}, errors.Annotate(err, "make access token file").Err()
+		return Renewer{}, errors.Fmt("make access token file: %w", err)
 	}
 	return r, nil
 }
@@ -77,10 +77,10 @@ func sleep(ctx context.Context, d time.Duration) {
 func (r Renewer) RenewOnce(lifetime time.Duration) (*oauth2.Token, error) {
 	tok, err := r.a.GetAccessToken(lifetime)
 	if err != nil {
-		return nil, errors.Annotate(err, "renew access token file").Err()
+		return nil, errors.Fmt("renew access token file: %w", err)
 	}
 	if err := writeToken(tok, r.path); err != nil {
-		return nil, errors.Annotate(err, "renew access token file").Err()
+		return nil, errors.Fmt("renew access token file: %w", err)
 	}
 	log.Printf("Access token renewed.")
 	return tok, nil
@@ -92,7 +92,7 @@ func writeToken(t *oauth2.Token, path string) error {
 	tmp := path + ".tmp"
 	f, err := os.Create(tmp)
 	if err != nil {
-		return errors.Annotate(err, "write token").Err()
+		return errors.Fmt("write token: %w", err)
 	}
 	defer f.Close()
 	data := struct {
@@ -101,13 +101,13 @@ func writeToken(t *oauth2.Token, path string) error {
 	}{t.AccessToken, t.Expiry.Unix()}
 	e := json.NewEncoder(f)
 	if err := e.Encode(data); err != nil {
-		return errors.Annotate(err, "write token").Err()
+		return errors.Fmt("write token: %w", err)
 	}
 	if err := f.Close(); err != nil {
-		return errors.Annotate(err, "write token").Err()
+		return errors.Fmt("write token: %w", err)
 	}
 	if err := os.Rename(tmp, path); err != nil {
-		return errors.Annotate(err, "write token").Err()
+		return errors.Fmt("write token: %w", err)
 	}
 	return nil
 }

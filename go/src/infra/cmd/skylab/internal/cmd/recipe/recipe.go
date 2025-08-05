@@ -201,7 +201,7 @@ var nonstandardPoolNames = map[string]test_platform.Request_Params_Scheduling_Ma
 func toSoftwareDependency(provisionableLabel string) (*test_platform.Request_Params_SoftwareDependency, error) {
 	parts := strings.Split(provisionableLabel, ":")
 	if len(parts) != 2 {
-		return nil, errors.Reason("invalid provisionable label %s", provisionableLabel).Err()
+		return nil, errors.Fmt("invalid provisionable label %s", provisionableLabel)
 	}
 	prefix := parts[0]
 	value := parts[1]
@@ -222,7 +222,7 @@ func toSoftwareDependency(provisionableLabel string) (*test_platform.Request_Par
 			RwFirmwareBuild: value,
 		}
 	default:
-		return nil, errors.Reason("invalid provisionable label prefix %s", prefix).Err()
+		return nil, errors.Fmt("invalid provisionable label prefix %s", prefix)
 	}
 	return dep, nil
 }

@@ -28,7 +28,7 @@ func NewPubSubClient(ctx context.Context, cloudProject string) (PubSubClient, er
 	psClient := PubSubClient{}
 	tokenSource, err := auth.GetTokenSource(ctx, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return psClient, errors.Annotate(err, "NewPubSubClient: failed to get AsSelf credentails").Err()
+		return psClient, errors.Fmt("NewPubSubClient: failed to get AsSelf credentails: %w", err)
 	}
 	client, err := pubsub.NewClient(
 		ctx, cloudProject,
