@@ -95,6 +95,13 @@ func TestClassicProvisionConfig(t *testing.T) {
 	verifyConfig("classic-provision", t, config.ClassicProvisionConfig(provisionArgs))
 }
 
+// TestAndroidosProvisionConfig verifies the androidOS provision config.
+func TestAndroidosProvisionConfig(t *testing.T) {
+	t.Parallel()
+	provisionArgs := []string{"os_verion:123456789", "os_image_path:my-suppert=path"}
+	verifyConfig("androidos-provision", t, config.AndroidOSProvisionConfig(provisionArgs))
+}
+
 func mustCreateConfigJSON(c *config.Configuration) io.Reader {
 	b, err := json.Marshal(c)
 	if err != nil {
