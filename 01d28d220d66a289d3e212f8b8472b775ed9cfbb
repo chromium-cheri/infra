@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41bfa049_11e122f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2025-08-05T00:10:18Z",
+      "side": 1,
+      "message": "A couple of tryjobs to test the changes:\n- https://ci.chromium.org/ui/p/infra/builders/try.shadow/luci-go-try-linux/b8707422910195656673/overview\n- https://ci.chromium.org/ui/p/infra/builders/ci.shadow/luci-go-continuous-jammy-64/6/overview\n- https://ci.chromium.org/ui/p/infra/builders/ci.shadow/buildinfra-continuous-linux/1/infra\n- https://ci.chromium.org/ui/p/infra/builders/ci.shadow/infra-continuous-jammy-64/5/overview\n\nThis does not cover all the recipes but does cover buildinfra, luci_go and infra_continuous recipes.",
+      "revId": "01d28d220d66a289d3e212f8b8472b775ed9cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
