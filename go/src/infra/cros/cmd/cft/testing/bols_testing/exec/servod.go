@@ -38,6 +38,9 @@ func verifyServodAPIs(ctx context.Context, logger *log.Logger, a *args, cl bols.
 	if err := verifyServodSetGetLibOpen(ctx, logger, a, cl); err != nil {
 		return err
 	}
+	if err := verifyGetServoTopology(ctx, logger, a, cl); err != nil {
+		return err
+	}
 	return nil
 }
 
@@ -155,4 +158,49 @@ func servodValueToString(value *bols.ServodValue) string {
 	default:
 		return fmt.Sprintf("<unknown type: %T>", v)
 	}
+}
+
+func verifyGetServoTopology(ctx context.Context, logger *log.Logger, a *args, cl bols.BolsServiceClient) (err error) {
+	logger.Println("verifyGetServoTopology: Verifying GetServoTopology for ", a.servoSerial)
+
+	req := &bols.GetServoTopologyRequest{
+		StationId: &bols.StationIdentifier{
+			ServodPort:    int32(a.servodPort),
+			ContainerName: a.servodContainer,
+			ServoSerial:   a.servoSerial,
+		},
+	}
+	resp, err := cl.GetServoTopology(ctx, req)
+	if err != nil {
+		return fmt.Errorf("failed to send GetServoTopology request to BOLS: %w", err)
+	}
+	printServoTopology(logger, resp)
+	logger.Println("verifyGetServoTopology: verification was successful")
+	return nil
+}
+
+func printServoTopology(logger *log.Logger, resp *bols.GetServoTopologyResponse) {
+	logger.Println("Servo Topology:")
+	if resp.GetRoot() != nil {
+		logger.Println("  Root:")
+		printServoTopologyItem(logger, resp.GetRoot(), "    ")
+	}
+	if len(resp.GetChildren()) > 0 {
+		logger.Println("  Children:")
+		for _, child := range resp.GetChildren() {
+			printServoTopologyItem(logger, child, "    ")
+		}
+	}
+}
+
+func printServoTopologyItem(logger *log.Logger, item *bols.ServoTopologyItem, indent string) {
+	if item == nil {
+		return
+	}
+	logger.Printf("%sType: %s\n", indent, item.GetType())
+	logger.Printf("%sSysfs Product: %s\n", indent, item.GetSysfsProduct())
+	logger.Printf("%sSerial: %s\n", indent, item.GetSerial())
+	logger.Printf("%sUSB Hub Port: %s\n", indent, item.GetUsbHubPort())
+	logger.Printf("%sSysfs Path: %s\n", indent, item.GetSysfsPath())
+	logger.Printf("%sFirmware Version: %s\n", indent, item.GetFwVersion())
 }
