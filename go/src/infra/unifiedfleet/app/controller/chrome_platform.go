@@ -36,26 +36,26 @@ func UpdateChromePlatform(ctx context.Context, chromeplatform *ufspb.ChromePlatf
 	f := func(ctx context.Context) error {
 		// Verify request
 		if err := validateUpdateChromePlatform(ctx, chromeplatform, mask); err != nil {
-			return errors.Annotate(err, "UpdateChromePlatform - validation failed").Err()
+			return errors.Fmt("UpdateChromePlatform - validation failed: %w", err)
 		}
 
 		// Get the existing/old platform
 		old, err = configuration.GetChromePlatform(ctx, chromeplatform.GetName())
 		if err != nil {
-			return errors.Annotate(err, "UpdateChromePlatform - get chrome platform %s failed", chromeplatform.GetName()).Err()
+			return errors.Fmt("UpdateChromePlatform - get chrome platform %s failed: %w", chromeplatform.GetName(), err)
 		}
 
 		if old.GetManufacturer() != chromeplatform.GetManufacturer() {
 			// Update machines
 			machines, err := registration.QueryMachineByPropertyName(ctx, "chrome_platform_id", chromeplatform.GetName(), false)
 			if err != nil {
-				return errors.Annotate(err, "UpdateChromePlatform - Failed to query machines by platform id %s", chromeplatform.GetName()).Err()
+				return errors.Fmt("UpdateChromePlatform - Failed to query machines by platform id %s: %w", chromeplatform.GetName(), err)
 			}
 			lses := make([]*ufspb.MachineLSE, 0)
 			for _, m := range machines {
 				machinelses, err := inventory.QueryMachineLSEByPropertyName(ctx, "machine_ids", m.GetName(), false)
 				if err != nil {
-					return errors.Annotate(err, "UpdateChromePlatform - Failed to query machinelse/hosts for machine %s", m.GetName()).Err()
+					return errors.Fmt("UpdateChromePlatform - Failed to query machinelse/hosts for machine %s: %w", m.GetName(), err)
 				}
 				for _, lse := range machinelses {
 					lse.Manufacturer = chromeplatform.GetManufacturer()
@@ -63,7 +63,7 @@ func UpdateChromePlatform(ctx context.Context, chromeplatform *ufspb.ChromePlatf
 				}
 			}
 			if _, err := inventory.BatchUpdateMachineLSEs(ctx, lses); err != nil {
-				return errors.Annotate(err, "UpdateChromePlatform - Unable to update machinelses").Err()
+				return errors.Fmt("UpdateChromePlatform - Unable to update machinelses: %w", err)
 			}
 		}
 
@@ -77,12 +77,12 @@ func UpdateChromePlatform(ctx context.Context, chromeplatform *ufspb.ChromePlatf
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
 		if _, err := configuration.BatchUpdateChromePlatforms(ctx, []*ufspb.ChromePlatform{chromeplatform}); err != nil {
-			return errors.Annotate(err, "UpdateChromePlatform - failed to batch update chrome platforms in datastore: %s", chromeplatform.GetName()).Err()
+			return errors.Fmt("UpdateChromePlatform - failed to batch update chrome platforms in datastore: %s: %w", chromeplatform.GetName(), err)
 		}
 		return nil
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "UpdateChromePlatform - failed to update chrome platform in datastore: %s", chromeplatform.GetName()).Err()
+		return nil, errors.Fmt("UpdateChromePlatform - failed to update chrome platform in datastore: %s: %w", chromeplatform.GetName(), err)
 	}
 	return chromeplatform, nil
 }
@@ -122,7 +122,7 @@ func ListChromePlatforms(ctx context.Context, pageSize int32, pageToken, filter 
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, configuration.GetChromePlatformIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing chromeplatforms").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing chromeplatforms: %w", err)
 		}
 	}
 	return configuration.ListChromePlatforms(ctx, pageSize, pageToken, filterMap, keysOnly)

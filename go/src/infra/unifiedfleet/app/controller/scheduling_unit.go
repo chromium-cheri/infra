@@ -34,10 +34,10 @@ func CreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit) (*ufspb
 		// Create corresponding device labels
 		deviceLabels, err := GetSchedulingUnitLabels(ctx, su, nil)
 		if err != nil {
-			return errors.Annotate(err, "Error generating device labels").Err()
+			return errors.Fmt("Error generating device labels: %w", err)
 		}
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "unable to batch update device labels").Err()
+			return errors.Fmt("unable to batch update device labels: %w", err)
 		}
 		hc := &HistoryClient{}
 		hc.logSchedulingUnitChanges(nil, su)
@@ -45,7 +45,7 @@ func CreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit) (*ufspb
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "unable to create SchedulingUnit %s", su.Name).Err()
+		return nil, errors.Fmt("unable to create SchedulingUnit %s: %w", su.Name, err)
 	}
 	return su, nil
 }
@@ -89,10 +89,10 @@ func UpdateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit, mask *f
 		}
 		deviceLabels, err := GetSchedulingUnitLabels(ctx, su, nil)
 		if err != nil {
-			return errors.Annotate(err, "Error generating device labels").Err()
+			return errors.Fmt("Error generating device labels: %w", err)
 		}
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "unable to batch update device labels").Err()
+			return errors.Fmt("unable to batch update device labels: %w", err)
 		}
 		hc := &HistoryClient{}
 		hc.logSchedulingUnitChanges(oldsuCopy, su)
@@ -100,7 +100,7 @@ func UpdateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit, mask *f
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "failed to update SchedulingUnit %s in datastore", su.Name).Err()
+		return nil, errors.Fmt("failed to update SchedulingUnit %s in datastore: %w", su.Name, err)
 	}
 	return su, nil
 }
@@ -135,7 +135,7 @@ func DeleteSchedulingUnit(ctx context.Context, id string) error {
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return errors.Annotate(err, "failed to delete SchedulingUnit %s in datastore", id).Err()
+		return errors.Fmt("failed to delete SchedulingUnit %s in datastore: %w", id, err)
 	}
 	return nil
 }
@@ -147,7 +147,7 @@ func ListSchedulingUnits(ctx context.Context, pageSize int32, pageToken, filter 
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetSchedulingUnitIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "failed to read filter for listing SchedulingUnits").Err()
+			return nil, "", errors.Fmt("failed to read filter for listing SchedulingUnits: %w", err)
 		}
 	}
 	filterMap = resetSchedulingUnitTypeFilter(filterMap, inventory.GetSchedulingUnitIndexedFieldName)
@@ -178,7 +178,7 @@ func validateCreateSchedulingUnit(ctx context.Context, su *ufspb.SchedulingUnit)
 
 		schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": lse}, true)
 		if err != nil {
-			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", lse).Err()
+			return errors.Fmt("failed to query SchedulingUnit for machinelses %s: %w", lse, err)
 		}
 		if len(schedulingUnits) > 0 {
 			return status.Error(codes.FailedPrecondition, fmt.Sprintf("DUT %s is already associated with SchedulingUnit %s.", lse, schedulingUnits[0].GetName()))
@@ -211,7 +211,7 @@ func validateUpdateSchedulingUnit(ctx context.Context, oldsu *ufspb.SchedulingUn
 
 		schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": lse}, true)
 		if err != nil {
-			return errors.Annotate(err, "failed to query SchedulingUnit for machinelses %s", lse).Err()
+			return errors.Fmt("failed to query SchedulingUnit for machinelses %s: %w", lse, err)
 		}
 		for _, schedulingUnit := range schedulingUnits {
 			if schedulingUnit.GetName() != su.GetName() {
@@ -355,7 +355,7 @@ func updateSchedulingUnitDeviceLabels(ctx context.Context, hc *HistoryClient, up
 	}
 	schedulingUnits, err := inventory.QuerySchedulingUnitByPropertyNames(ctx, map[string]string{"machinelses": lse.GetName()}, false)
 	if err != nil {
-		return errors.Annotate(err, "updateSchedulingUnitDeviceLabels - Failed to query SchedulingUnit for machinelses %s", lse).Err()
+		return errors.Fmt("updateSchedulingUnitDeviceLabels - Failed to query SchedulingUnit for machinelses %s: %w", lse, err)
 	}
 	if len(schedulingUnits) == 0 {
 		return nil
@@ -372,10 +372,10 @@ func updateSchedulingUnitDeviceLabels(ctx context.Context, hc *HistoryClient, up
 	}
 	newDeviceLabels, err = GetSchedulingUnitLabels(ctx, su, []*ufspb.ChromeOSDeviceData{updateData})
 	if err != nil {
-		return errors.Annotate(err, "updateSchedulingUnitDeviceLabels - Error generating device labels").Err()
+		return errors.Fmt("updateSchedulingUnitDeviceLabels - Error generating device labels: %w", err)
 	}
 	if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{newDeviceLabels}); err != nil {
-		return errors.Annotate(err, "updateSchedulingUnitDeviceLabels - Unable to batch update device labels").Err()
+		return errors.Fmt("updateSchedulingUnitDeviceLabels - Unable to batch update device labels: %w", err)
 	}
 	hc.LogDeviceLabelsChanges(oldDeviceLabels, newDeviceLabels)
 	return nil

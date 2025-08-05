@@ -40,12 +40,12 @@ func (l *Loader) RegisterFlags(fs *flag.FlagSet) {
 // Load loads the config from local static config file.
 func (l *Loader) Load(ctx context.Context) (*Config, error) {
 	if l.ConfigPath == "" {
-		return nil, errors.Reason("-config-path is required").Err()
+		return nil, errors.New("-config-path is required")
 	}
 
 	b, err := os.ReadFile(l.ConfigPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to open the config file").Err()
+		return nil, errors.Fmt("failed to open the config file: %w", err)
 	}
 	cfg := &Config{}
 	unmarshalOpts := prototext.UnmarshalOptions{
@@ -60,7 +60,7 @@ func (l *Loader) Load(ctx context.Context) (*Config, error) {
 		// config change.
 		unmarshalOpts.DiscardUnknown = true
 		if err = unmarshalOpts.Unmarshal(b, cfg); err != nil {
-			return nil, errors.Annotate(err, "invalid Config proto message").Err()
+			return nil, errors.Fmt("invalid Config proto message: %w", err)
 		}
 	}
 	l.lastGood.Store(cfg)

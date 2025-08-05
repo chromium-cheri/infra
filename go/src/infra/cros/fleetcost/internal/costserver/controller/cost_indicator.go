@@ -108,13 +108,13 @@ func getCostIndicatorValue(ctx context.Context, attribute *indicatorAttribute, u
 	if !usefallbacks {
 		ent, err := getCostIndicatorValueDirectly(ctx, attribute)
 		if err != nil {
-			return nil, errors.Annotate(err, "error looking up %q", attribute.ErrorHint).Err()
+			return nil, errors.Fmt("error looking up %q: %w", attribute.ErrorHint, err)
 		}
 		return ent, nil
 	}
 	sequence, err := getIndicatorFallbacks(attribute)
 	if err != nil {
-		return nil, errors.Annotate(err, "error looking up %q", attribute.ErrorHint).Err()
+		return nil, errors.Fmt("error looking up %q: %w", attribute.ErrorHint, err)
 	}
 	for _, attribute := range sequence {
 		ent, err := getCostIndicatorValueDirectly(ctx, attribute)
@@ -124,7 +124,7 @@ func getCostIndicatorValue(ctx context.Context, attribute *indicatorAttribute, u
 		case datastore.IsErrNoSuchEntity(err):
 			continue
 		default:
-			return nil, errors.Annotate(err, "error looking up %q", attribute.ErrorHint).Err()
+			return nil, errors.Fmt("error looking up %q: %w", attribute.ErrorHint, err)
 		}
 	}
 
@@ -140,7 +140,7 @@ func getCostIndicatorValue(ctx context.Context, attribute *indicatorAttribute, u
 func getCostIndicatorValueDirectly(ctx context.Context, attribute *indicatorAttribute) (*entities.CostIndicatorEntity, error) {
 	entity := attribute.asEntity()
 	if _, err := entities.GetCostIndicatorEntity(ctx, entity); err != nil {
-		return nil, errors.Annotate(err, "get cost indicator value").Err()
+		return nil, errors.Fmt("get cost indicator value: %w", err)
 	}
 	return entity, nil
 }

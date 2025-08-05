@@ -44,7 +44,7 @@ func dumpChangeEventHelper(ctx context.Context, bqClient *bigquery.Client) error
 	uploader := bqlib.InitBQUploaderWithClient(ctx, bqClient, dataset, "change_events")
 	changes, err := history.GetAllChangeEventEntities(ctx)
 	if err != nil {
-		return errors.Annotate(err, "get all change events' entities").Err()
+		return errors.Fmt("get all change events' entities: %w", err)
 	}
 	msgs := make([]proto.Message, 0)
 	for _, p := range changes {
@@ -308,7 +308,7 @@ func dumpTables(ctx context.Context, bqClient *bigquery.Client, curTimeStr strin
 		default:
 			// Update the metric, if we had an error with the frequency.
 			pipeSnapshotToBQSuccess.Add(ctx, 1, false, ns, name)
-			return errors.Reason("Dumper frequency %v is invalid", frequency).Err()
+			return errors.Fmt("Dumper frequency %v is invalid", frequency)
 		}
 		err = uploadDumpToBQ(ctx, bqClient, msgs, name)
 		if err != nil {

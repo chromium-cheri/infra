@@ -115,14 +115,14 @@ func (c *updateCostIndicatorCommand) getFieldMaskPaths() []string {
 func (c *updateCostIndicatorCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "update cost indicator command").Err()
+		return errors.Fmt("update cost indicator command: %w", err)
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Annotate(err, "update cost indicator command").Err()
+			return errors.Fmt("update cost indicator command: %w", err)
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -153,7 +153,7 @@ func (c *updateCostIndicatorCommand) innerRun(ctx context.Context, a subcommands
 		},
 	})
 	if err != nil {
-		return errors.Annotate(err, "update cost indicator command").Err()
+		return errors.Fmt("update cost indicator command: %w", err)
 	}
 	_, err = showProto(a.GetOut(), resp)
 	return errors.WrapIf(err, "update cost indicator command")

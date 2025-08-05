@@ -60,7 +60,7 @@ func (e *HwidDataEntity) GetDutLabelProto() (proto.Message, error) {
 func UpdateHwidData(ctx context.Context, d *ufspb.HwidData, hwid string) (*HwidDataEntity, error) {
 	hwidData, err := proto.Marshal(d)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to marshal HwidData %s", d).Err()
+		return nil, errors.Fmt("failed to marshal HwidData %s: %w", d, err)
 	}
 
 	if hwid == "" {
@@ -84,7 +84,7 @@ func UpdateHwidData(ctx context.Context, d *ufspb.HwidData, hwid string) (*HwidD
 func UpdateLegacyHwidData(ctx context.Context, d *ufspb.DutLabel, hwid string) (*HwidDataEntity, error) {
 	dutLabel, err := proto.Marshal(d)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to marshal DutLabel %s", d).Err()
+		return nil, errors.Fmt("failed to marshal DutLabel %s: %w", d, err)
 	}
 
 	if hwid == "" {
@@ -136,7 +136,7 @@ func ParseHwidData(ent *HwidDataEntity) (*ufspb.HwidData, error) {
 	}
 	hwidData, ok := entData.(*ufspb.HwidData)
 	if !ok {
-		return nil, errors.Reason("Failed to cast data to HwidData: %s", entData).Err()
+		return nil, errors.Fmt("Failed to cast data to HwidData: %s", entData)
 	}
 
 	// Unmarshaling into the wrong type of proto will not fail. So must check if
@@ -152,7 +152,7 @@ func ParseHwidData(ent *HwidDataEntity) (*ufspb.HwidData, error) {
 		}
 		dutLabel, ok := entData.(*ufspb.DutLabel)
 		if !ok {
-			return nil, errors.Reason("Failed to cast data to DutLabel: %s", entData).Err()
+			return nil, errors.Fmt("Failed to cast data to DutLabel: %s", entData)
 		}
 		data.DutLabel = dutLabel
 		return SetHwidDataWithDutLabels(data), nil

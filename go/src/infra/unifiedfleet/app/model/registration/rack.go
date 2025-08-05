@@ -69,14 +69,14 @@ func (e *RackEntity) GetRealm() string {
 func newRackEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.Rack)
 	if p.GetName() == "" {
-		return nil, errors.Reason("Empty Rack ID").Err()
+		return nil, errors.New("Empty Rack ID")
 	}
 	// Assign the realm to the proto.
 	p.Realm = util.ToUFSRealm(p.GetLocation().GetZone().String())
 
 	rack, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal Rack %s", p).Err()
+		return nil, errors.Fmt("fail to marshal Rack %s: %w", p, err)
 	}
 	return &RackEntity{
 		ID:    p.GetName(),
@@ -286,7 +286,7 @@ func ListRacks(ctx context.Context, pageSize int32, pageToken string, filterMap 
 func ListRacksACL(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]any, keysOnly bool) (res []*ufspb.Rack, nextPageToken string, err error) {
 	err = validateListRackFilters(filterMap)
 	if err != nil {
-		return nil, "", errors.Annotate(err, "ListRacksACL --- cannot validate query").Err()
+		return nil, "", errors.Fmt("ListRacksACL --- cannot validate query: %w", err)
 	}
 	userRealms, err := auth.QueryRealms(ctx, util.RegistrationsList, "", nil)
 	if err != nil {
@@ -428,7 +428,7 @@ func GetRackIndexedFieldName(input string) (string, error) {
 func validateListRackFilters(filterMap map[string][]any) error {
 	for field := range filterMap {
 		if field == "realm" {
-			return errors.Reason("cannot filter on %s", field).Err()
+			return errors.Fmt("cannot filter on %s", field)
 		}
 	}
 

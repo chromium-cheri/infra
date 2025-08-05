@@ -24,7 +24,7 @@ func (sc *SheetClient) Get(ctx context.Context, sheetID string, ranges []string)
 		// It's hardcoded for unittest, please run `make test` in base path /infra/unifiedfleet.
 		return SheetData("../frontend/fake/sheet_data.json")
 	}
-	return nil, errors.Reason("Unspecified mock path %s", sheetID).Err()
+	return nil, errors.Fmt("Unspecified mock path %s", sheetID)
 }
 
 // SheetData returns the fake sheet get API response for other testers

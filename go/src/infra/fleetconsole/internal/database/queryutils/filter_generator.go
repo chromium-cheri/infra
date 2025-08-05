@@ -173,7 +173,7 @@ func (q *QueryBuilder) handleJSONBFieldRestriction(restriction *aip160.Restricti
 	if restriction.Comparator == "=" {
 		value, err := q.jsonArrayHasArgValue(restriction.Arg, column, restriction.Comparable.Member.Fields)
 		if err != nil {
-			return "", errors.Annotate(err, "argument for field %s", column.ExternalName).Err()
+			return "", errors.Fmt("argument for field %s: %w", column.ExternalName, err)
 		}
 		return fmt.Sprintf("(%s -> %s)", column.name, value), nil
 	}
@@ -192,13 +192,13 @@ func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, c
 	case "=", "<", ">", ">=", "<=":
 		argSQL, err = q.argValue(columnName, restriction.Arg)
 		if err != nil {
-			return "", errors.Annotate(err, "argument for field %s", columnName).Err()
+			return "", errors.Fmt("argument for field %s: %w", columnName, err)
 		}
 		return fmt.Sprintf("(%s %s %s)", columnName, restriction.Comparator, argSQL), nil
 	case "!=":
 		argSQL, err = q.argValue(columnName, restriction.Arg)
 		if err != nil {
-			return "", errors.Annotate(err, "argument for field %s", columnName).Err()
+			return "", errors.Fmt("argument for field %s: %w", columnName, err)
 		}
 		return fmt.Sprintf("(%s <> %s)", columnName, argSQL), nil
 	case ":":
@@ -207,7 +207,7 @@ func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, c
 		}
 		argSQL, err = q.argValue(columnName, restriction.Arg)
 		if err != nil {
-			return "", errors.Annotate(err, "argument for field %s", columnName).Err()
+			return "", errors.Fmt("argument for field %s: %w", columnName, err)
 		}
 		return fmt.Sprintf("(%s IN UNNEST(%s))", argSQL, columnName), nil //UNNEST is a BigQuery specific function
 	default:
@@ -277,7 +277,7 @@ func (q *QueryBuilder) compositeArgRestrictionQuery(restriction *aip160.Restrict
 		if argInfo.comparator == "=" {
 			value, err := q.jsonArrayHasComparableValue(restriction.Comparable, argInfo.column, argInfo.fields)
 			if err != nil {
-				return "", errors.Annotate(err, "argument for field %s", argInfo.column.ExternalName).Err()
+				return "", errors.Fmt("argument for field %s: %w", argInfo.column.ExternalName, err)
 			}
 			return fmt.Sprintf("(%s -> %s)", argInfo.column.name, value), nil
 		}
@@ -288,13 +288,13 @@ func (q *QueryBuilder) compositeArgRestrictionQuery(restriction *aip160.Restrict
 	if argInfo.comparator == "=" {
 		arg, err := q.comparableValue(argInfo.column.name, restriction.Comparable)
 		if err != nil {
-			return "", errors.Annotate(err, "argument for field %s", argInfo.column.ExternalName).Err()
+			return "", errors.Fmt("argument for field %s: %w", argInfo.column.ExternalName, err)
 		}
 		return fmt.Sprintf("(%s = %s)", argInfo.column.name, arg), nil
 	} else if argInfo.comparator == "!=" {
 		arg, err := q.comparableValue(argInfo.column.name, restriction.Comparable)
 		if err != nil {
-			return "", errors.Annotate(err, "argument for field %s", argInfo.column.ExternalName).Err()
+			return "", errors.Fmt("argument for field %s: %w", argInfo.column.ExternalName, err)
 		}
 		return fmt.Sprintf("(%s <> %s)", argInfo.column.name, arg), nil
 	} else {

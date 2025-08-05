@@ -61,12 +61,12 @@ func (nu *networkUpdater) deleteHostHelper(ctx context.Context, dhcp *ufspb.DHCP
 	logging.Debugf(ctx, "Found existing dhcp configs for host %s", dhcp.GetHostname())
 	logging.Debugf(ctx, "Deleting dhcp %s (%s)", dhcp.GetHostname(), dhcp.GetIp())
 	if err := configuration.DeleteDHCP(ctx, dhcp.GetHostname()); err != nil {
-		return errors.Annotate(err, "deleteHostHelper - Fail to delete dhcp for hostname %q", dhcp.GetHostname()).Tag(grpcutil.FailedPreconditionTag).Err()
+		return grpcutil.FailedPreconditionTag.Apply(errors.Fmt("deleteHostHelper - Fail to delete dhcp for hostname %q: %w", dhcp.GetHostname(), err))
 	}
 	nu.logChanges(LogDHCPChanges(dhcp, nil))
 	ips, err := configuration.QueryIPByAddress(ctx, dhcp.GetIp())
 	if err != nil {
-		return errors.Annotate(err, "deleteHostHelper - Fail to query ip by ipv4 str: %q", dhcp.GetIp()).Tag(grpcutil.FailedPreconditionTag).Err()
+		return grpcutil.FailedPreconditionTag.Apply(errors.Fmt("deleteHostHelper - Fail to query ip by ipv4 str: %q: %w", dhcp.GetIp(), err))
 	}
 	if ips == nil {
 		return nil
@@ -75,7 +75,7 @@ func (nu *networkUpdater) deleteHostHelper(ctx context.Context, dhcp *ufspb.DHCP
 	ips[0].Occupied = false
 	logging.Debugf(ctx, "Update ip %s to non-occupied", ips[0].GetIpv4Str())
 	if _, err := configuration.BatchUpdateIPs(ctx, ips); err != nil {
-		return errors.Annotate(err, "deleteHostHelper - Fail to update ip: %q (ipv4: %q, vlan %q)", ips[0].GetId(), ips[0].GetIpv4Str(), ips[0].GetVlan()).Tag(grpcutil.FailedPreconditionTag).Err()
+		return grpcutil.FailedPreconditionTag.Apply(errors.Fmt("deleteHostHelper - Fail to update ip: %q (ipv4: %q, vlan %q): %w", ips[0].GetId(), ips[0].GetIpv4Str(), ips[0].GetVlan(), err))
 	}
 	nu.Changes = append(nu.Changes, LogIPChanges(oldIP, ips[0])...)
 	return nil
@@ -84,7 +84,7 @@ func (nu *networkUpdater) deleteHostHelper(ctx context.Context, dhcp *ufspb.DHCP
 func getFreeIPHelper(ctx context.Context, vlanName string) (*ufspb.IP, error) {
 	ips, err := getFreeIP(ctx, vlanName, 1)
 	if err != nil {
-		return nil, errors.Annotate(err, "GetFreeIP").Err()
+		return nil, errors.Fmt("GetFreeIP: %w", err)
 	}
 	if ips[0].GetIpv4Str() == "" {
 		return nil, fmt.Errorf("found invalid ip %q (ipv4 %q) in vlan %s", ips[0].GetId(), ips[0].GetIpv4(), vlanName)
@@ -94,7 +94,7 @@ func getFreeIPHelper(ctx context.Context, vlanName string) (*ufspb.IP, error) {
 	// TODO(b/347309240): Remove this check when this bug is resolved.
 	ipToCheck, err := getSpecifiedIP(ctx, ips[0].GetIpv4Str())
 	if err != nil {
-		return nil, errors.Annotate(err, "encountered error when validating ip %q in vlan %q", ips[0].GetIpv4Str(), vlanName).Err()
+		return nil, errors.Fmt("encountered error when validating ip %q in vlan %q: %w", ips[0].GetIpv4Str(), vlanName, err)
 	}
 	if ipToCheck.GetOccupied() {
 		return nil, fmt.Errorf("internal error: ip %q in vlanName %q is occupied", ips[0], vlanName)
@@ -108,7 +108,7 @@ func getFreeIPHelper(ctx context.Context, vlanName string) (*ufspb.IP, error) {
 func getSpecifiedIP(ctx context.Context, ipv4Str string) (*ufspb.IP, error) {
 	ips, err := configuration.QueryIPByAddress(ctx, ipv4Str)
 	if err != nil {
-		return nil, errors.Annotate(err, "Fail to query ip entity by %s", ipv4Str).Err()
+		return nil, errors.Fmt("Fail to query ip entity by %s: %w", ipv4Str, err)
 	}
 	if len(ips) == 0 {
 		return nil, status.Errorf(codes.InvalidArgument, "IP %s does not exist", ipv4Str)
@@ -123,7 +123,7 @@ func getSpecifiedIP(ctx context.Context, ipv4Str string) (*ufspb.IP, error) {
 	if ips[0].GetOccupied() {
 		dhcps, err := configuration.QueryDHCPConfigByPropertyName(ctx, "ipv4", ipv4Str)
 		if err != nil {
-			return nil, errors.Annotate(err, "IP %s is occupied, but fail to query the corresponding dhcp", ipv4Str).Err()
+			return nil, errors.Fmt("IP %s is occupied, but fail to query the corresponding dhcp: %w", ipv4Str, err)
 		}
 		if dhcps != nil {
 			return nil, status.Errorf(codes.InvalidArgument, "IP %s is occupied by host %s", ipv4Str, dhcps[0].GetHostname())
@@ -144,7 +144,7 @@ func (nu *networkUpdater) updateDHCPWithMac(ctx context.Context, macAddress stri
 	if oldDhcp != nil && oldDhcp.GetMacAddress() != macAddress {
 		dhcp.MacAddress = macAddress
 		if _, err := configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp}); err != nil {
-			return nil, errors.Annotate(err, "updateDHCPWithMac - Failed to update dhcp for host %s (mac %s)", nu.Hostname, macAddress).Tag(grpcutil.FailedPreconditionTag).Err()
+			return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("updateDHCPWithMac - Failed to update dhcp for host %s (mac %s): %w", nu.Hostname, macAddress, err))
 		}
 		nu.logChanges(LogDHCPChanges(oldDhcp, dhcp))
 	}
@@ -171,7 +171,7 @@ func (nu *networkUpdater) renameDHCP(ctx context.Context, oldHost, newHost, newM
 		return nil, err
 	}
 	if _, err := configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp}); err != nil {
-		return nil, errors.Annotate(err, "renameDHCP - Failed to update dhcp from host %q to host %q", oldHost, newHost).Tag(grpcutil.FailedPreconditionTag).Err()
+		return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("renameDHCP - Failed to update dhcp from host %q to host %q: %w", oldHost, newHost, err))
 	}
 	nu.logChanges(LogDHCPChanges(oldDhcp, nil))
 	nu.logChanges(LogDHCPChanges(nil, dhcp))
@@ -186,18 +186,18 @@ func (nu *networkUpdater) addHostHelper(ctx context.Context, vlanName, ipv4Str, 
 	var err error
 	if ipv4Str != "" {
 		if ip, err = getSpecifiedIP(ctx, ipv4Str); err != nil {
-			return nil, errors.Annotate(err, "addHostHelper").Tag(grpcutil.FailedPreconditionTag).Err()
+			return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("addHostHelper: %w", err))
 		}
 	} else {
 		if ip, err = getFreeIPHelper(ctx, vlanName); err != nil {
-			return nil, errors.Annotate(err, "addHostHelper").Tag(grpcutil.FailedPreconditionTag).Err()
+			return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("addHostHelper: %w", err))
 		}
 	}
 
 	oldIP := proto.Clone(ip).(*ufspb.IP)
 	ip.Occupied = true
 	if _, err := configuration.BatchUpdateIPs(ctx, []*ufspb.IP{ip}); err != nil {
-		return nil, errors.Annotate(err, "addHostHelper - Failed to update IP %s (%s)", ip.GetId(), ip.GetIpv4Str()).Tag(grpcutil.FailedPreconditionTag).Err()
+		return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("addHostHelper - Failed to update IP %s (%s): %w", ip.GetId(), ip.GetIpv4Str(), err))
 	}
 	nu.Changes = append(nu.Changes, LogIPChanges(oldIP, ip)...)
 	// TODO(gregorynisbet): Do not ignore this error. Surface it. Also fix the tests.
@@ -209,7 +209,7 @@ func (nu *networkUpdater) addHostHelper(ctx context.Context, vlanName, ipv4Str, 
 		MacAddress: macAddress,
 	}
 	if _, err := configuration.BatchUpdateDHCPs(ctx, []*ufspb.DHCPConfig{dhcp}); err != nil {
-		return nil, errors.Annotate(err, "addHostHelper - Failed to update dhcp for host %s (mac %s)", nu.Hostname, macAddress).Tag(grpcutil.FailedPreconditionTag).Err()
+		return nil, grpcutil.FailedPreconditionTag.Apply(errors.Fmt("addHostHelper - Failed to update dhcp for host %s (mac %s): %w", nu.Hostname, macAddress, err))
 	}
 	nu.logChanges(LogDHCPChanges(oldDhcp, dhcp))
 	return dhcp, nil

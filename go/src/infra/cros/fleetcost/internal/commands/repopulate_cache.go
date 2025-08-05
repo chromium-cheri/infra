@@ -56,14 +56,14 @@ func (c *repopulateCacheCommand) Run(a subcommands.Application, args []string, e
 func (c *repopulateCacheCommand) innerRun(ctx context.Context, a subcommands.Application) error {
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "get cost result command").Err()
+		return errors.Fmt("get cost result command: %w", err)
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Annotate(err, "get cost result").Err()
+			return errors.Fmt("get cost result: %w", err)
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -80,7 +80,7 @@ func (c *repopulateCacheCommand) innerRun(ctx context.Context, a subcommands.App
 	}
 	resp, err := fleetCostClient.RepopulateCache(ctx, request)
 	if err != nil {
-		return errors.Annotate(err, "repopulate cache").Err()
+		return errors.Fmt("repopulate cache: %w", err)
 	}
 	_, err = showProto(a.GetOut(), resp)
 	return errors.WrapIf(err, "repopulate cache")

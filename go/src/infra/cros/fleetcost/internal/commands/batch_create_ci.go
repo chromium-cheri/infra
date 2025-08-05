@@ -64,7 +64,7 @@ func (c *batchCreateCICommand) innerRun(ctx context.Context, a subcommands.Appli
 	}
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "upload model v2 command").Err()
+		return errors.Fmt("upload model v2 command: %w", err)
 	}
 	fh, err := os.Open(c.path)
 	if err != nil {
@@ -83,7 +83,7 @@ func (c *batchCreateCICommand) innerRun(ctx context.Context, a subcommands.Appli
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Annotate(err, "create cost indicator command").Err()
+			return errors.Fmt("create cost indicator command: %w", err)
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -100,7 +100,7 @@ func (c *batchCreateCICommand) innerRun(ctx context.Context, a subcommands.Appli
 		header[i] = strings.TrimSpace(header[i])
 	}
 	if err := validateHeader(header); err != nil {
-		return errors.Annotate(err, "header is invalid").Err()
+		return errors.Fmt("header is invalid: %w", err)
 	}
 	for _, line := range records[1:] {
 		m, err := rowToMap(header, line)
@@ -144,24 +144,24 @@ func uploadRow(ctx context.Context, fleetCostClient fleetcostAPI.FleetCostClient
 	tertiary := m["tertiary"]
 	var cost *money.Money
 	if err := makeMoneyRecorder(&cost)(m["cost"]); err != nil {
-		return errors.Annotate(err, "mistake in cost field %q", m["cost"]).Err()
+		return errors.Fmt("mistake in cost field %q: %w", m["cost"], err)
 	}
 	var costCadence fleetcostpb.CostCadence
 	if err := makeCostCadenceRecorder(&costCadence)(m["cadence"]); err != nil {
-		return errors.Annotate(err, "mistake in cadence field %q", m["cadence"]).Err()
+		return errors.Fmt("mistake in cadence field %q: %w", m["cadence"], err)
 	}
 	var burnoutRate float64
 	if _, err := fmt.Sscan(m["burnout-rate"], &burnoutRate); err != nil {
-		return errors.Annotate(err, "mistake in burnout rate %q", m["burnout-rate"]).Err()
+		return errors.Fmt("mistake in burnout rate %q: %w", m["burnout-rate"], err)
 	}
 	var location fleetcostpb.Location
 	if err := makeLocationRecorder(&location)(m["location"]); err != nil {
-		return errors.Annotate(err, "mistake in location %q", m["location"]).Err()
+		return errors.Fmt("mistake in location %q: %w", m["location"], err)
 	}
 	description := m["decription"]
 	var amortization float64
 	if _, err := fmt.Sscan(m["amortization"], &amortization); err != nil {
-		return errors.Annotate(err, "mistake in amortization %q", m["amortization"]).Err()
+		return errors.Fmt("mistake in amortization %q: %w", m["amortization"], err)
 	}
 	request := &fleetcostAPI.CreateCostIndicatorRequest{
 		CostIndicator: &fleetcostpb.CostIndicator{
@@ -180,11 +180,11 @@ func uploadRow(ctx context.Context, fleetCostClient fleetcostAPI.FleetCostClient
 		},
 	}
 	if err := validation.ValidateCreateCostIndicatorRequest(request); err != nil {
-		return errors.Annotate(err, "create cost indicator command").Err()
+		return errors.Fmt("create cost indicator command: %w", err)
 	}
 	_, err := fleetCostClient.CreateCostIndicator(ctx, request)
 	if err != nil {
-		return errors.Annotate(err, "create cost indicator command").Err()
+		return errors.Fmt("create cost indicator command: %w", err)
 	}
 	return nil
 }

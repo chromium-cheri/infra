@@ -37,11 +37,11 @@ func getGoldenEyeData(ctx context.Context) (retErr error) {
 	logging.Infof(ctx, "reading Golden Eye Data from https://storage.cloud.google.com/%s/%s", GoldenEyeBucketName, GoldenEyeObjectName)
 	r, err := bucket.Object(GoldenEyeObjectName).NewReader(ctx)
 	if err != nil {
-		return errors.Annotate(err, "creating reader for GoldenEye Object %q", GoldenEyeObjectName).Err()
+		return errors.Fmt("creating reader for GoldenEye Object %q: %w", GoldenEyeObjectName, err)
 	}
 	defer func() {
 		if err := r.Close(); err != nil && retErr == nil {
-			retErr = errors.Annotate(err, "closing object reader").Err()
+			retErr = errors.Fmt("closing object reader: %w", err)
 		}
 	}()
 
@@ -58,7 +58,7 @@ func parseGoldenEyeData(ctx context.Context, reader io.Reader) (content *ufspb.G
 	content = &ufspb.GoldenEyeDevices{}
 	err = unmarshaler.Unmarshal(reader, content)
 	if err != nil {
-		return nil, errors.Annotate(err, "unmarshal chunk failed while reading golden eye data for devices").Err()
+		return nil, errors.Fmt("unmarshal chunk failed while reading golden eye data for devices: %w", err)
 	}
 	logging.Infof(ctx, "read Golden Eye Data for %d devices", len(content.Devices))
 	return content, nil

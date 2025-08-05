@@ -54,11 +54,11 @@ func (e *DHCPEntity) Validate() error {
 func newDHCPEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.DHCPConfig)
 	if p.GetHostname() == "" {
-		return nil, errors.Reason("Empty hostname in DHCP").Err()
+		return nil, errors.New("Empty hostname in DHCP")
 	}
 	s, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal DHCPConfig %s", p).Err()
+		return nil, errors.Fmt("fail to marshal DHCPConfig %s: %w", p, err)
 	}
 	return &DHCPEntity{
 		ID:   p.GetHostname(),

@@ -51,7 +51,7 @@ func ListRackLSEs(ctx context.Context, pageSize int32, pageToken, filter string,
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetRackLSEIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing racklses").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing racklses: %w", err)
 		}
 	}
 	return inventory.ListRackLSEs(ctx, pageSize, pageToken, filterMap, keysOnly)

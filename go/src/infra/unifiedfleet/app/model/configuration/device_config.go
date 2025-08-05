@@ -105,14 +105,14 @@ func newDeviceConfig(ctx context.Context, pm proto.Message, realmAssigner RealmA
 
 	// configs must have model and platform
 	if p.Id.GetModelId().GetValue() == "" || p.Id.GetPlatformId().GetValue() == "" {
-		return nil, errors.Reason("invalid device config, platform id and model id must be populated").Err()
+		return nil, errors.New("invalid device config, platform id and model id must be populated")
 	}
 
 	idString := GetDeviceConfigIDStr(p.GetId())
 
 	dc, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to marshal proto: %s", p).Err()
+		return nil, errors.Fmt("failed to marshal proto: %s: %w", p, err)
 	}
 	return &DeviceConfigEntity{
 		ID:           idString,
