@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api/bols"
 
+	lib_bols "go.chromium.org/infra/cros/lib/bols"
 	"go.chromium.org/infra/cros/lib/bols/util"
 	"go.chromium.org/infra/cros/lib/bols/xmlrpc"
 	"go.chromium.org/infra/cros/recovery/docker"
@@ -430,11 +431,11 @@ func (s *service) DMesg(req *bols.DMesgRequest, stream bols.BolsService_DMesgSer
 }
 
 func (s *service) WriteFileByBlock(bols.BolsService_WriteFileByBlockServer) error {
-	return status.Error(codes.Unimplemented, "method WriteFileByBlock not implemented")
+	return status.Errorf(codes.Unimplemented, "method WriteFileByBlock not implemented")
 }
 
 func (s *service) ReadFileByBlock(*bols.ReadFileByBlockRequest, bols.BolsService_ReadFileByBlockServer) error {
-	return status.Error(codes.Unimplemented, "method ReadFileByBlock not implemented")
+	return status.Errorf(codes.Unimplemented, "method ReadFileByBlock not implemented")
 }
 
 func (s *service) RunMount(ctx context.Context, req *bols.RunMountRequest) (*bols.RunMountResponse, error) {
@@ -681,12 +682,139 @@ func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (
 	return rpsn, nil
 }
 
-func (s *service) GetServoTopology(context.Context, *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetServoTopology not implemented")
+func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
+	s.logger.Println("received get servo topology request")
+	if req.GetStationId() == nil {
+		return nil, errors.New("get servo topology: station id cannot be empty")
+	}
+	containerName := req.GetStationId().GetContainerName()
+	if containerName == "" {
+		return nil, errors.New("get servo topology: container name cannot be empty")
+	}
+	servoSerial := req.GetStationId().GetServoSerial()
+	if servoSerial == "" {
+		return nil, errors.New("get servo topology: servo serial cannot be empty")
+	}
+
+	executor, err := NewDockerCommandExecutor(containerName)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("failed to create docker executor: %w", err)
+	}
+	reader := lib_bols.NewServoTopologyReader(executor)
+
+	topology, err := reader.GetServoTopology(ctx, servoSerial)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("failed to get servo topology: %w", err)
+	}
+
+	s.logger.Println("Served GetServoTopology Request Successfully")
+	return topology, nil
 }
 
-func (s *service) UpdateServoFirmware(context.Context, *bols.UpdateServoFirmwareRequest) (*bols.UpdateServoFirmwareResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateServoFirmware not implemented")
+// UpdateServoFirmware update the firmware of a servo device.
+func (s *service) UpdateServoFirmware(ctx context.Context, req *bols.UpdateServoFirmwareRequest) (*bols.UpdateServoFirmwareResponse, error) {
+	s.logger.Println("Receive UpdateServoFirmware Request")
+
+	// 1. Get parameters from request.
+	containerName := req.GetStationId().GetContainerName()
+	forceUpdate := req.GetForce()
+	servoTargetTypes := make(map[string]struct{})
+	for _, t := range req.GetTargets() {
+		servoTargetTypes[t.GetServoType()] = struct{}{}
+	}
+	if len(servoTargetTypes) != 0 {
+		s.logger.Printf("Servo update servo firmware: Only updating servo types: %q's firmware", servoTargetTypes)
+	}
+
+	// 2. Get devices to update.
+	topoReq := &bols.GetServoTopologyRequest{StationId: req.GetStationId()}
+	topoRes, err := s.GetServoTopology(ctx, topoReq)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("failed to get servo topology: %w", err)
+	}
+
+	var devicesToUpdate []*bols.ServoTopologyItem
+	if root := topoRes.GetRoot(); root != nil && root.GetType() != "" {
+		devicesToUpdate = append(devicesToUpdate, root)
+	}
+	devicesToUpdate = append(devicesToUpdate, topoRes.GetChildren()...)
+
+	if len(servoTargetTypes) > 0 {
+		var filteredDevices []*bols.ServoTopologyItem
+		for _, d := range devicesToUpdate {
+			if _, ok := servoTargetTypes[d.GetType()]; ok {
+				filteredDevices = append(filteredDevices, d)
+			}
+		}
+		devicesToUpdate = filteredDevices
+	}
+
+	if len(devicesToUpdate) == 0 {
+		return nil, s.logAndReturnErrorf("servo update servo firmware: the number of servo devices to update fw is 0")
+	}
+
+	c, err := dockerClient(ctx, containerName)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("UpdateServoFirmware: fail to create docker client: %w", err)
+	}
+
+	// 3. Update devices.
+	var failedDevices []*bols.ServoTopologyItem
+	for _, device := range devicesToUpdate {
+		s.logger.Printf("Updating device: %s", device.GetType())
+		err := s.updateDevice(ctx, c, containerName, device, forceUpdate)
+		if err != nil {
+			s.logger.Printf("Failed to update device %s: %v", device.GetType(), err)
+			failedDevices = append(failedDevices, device)
+		}
+	}
+
+	// 4. Return response.
+	if len(failedDevices) > 0 {
+		var failedDeviceTypes []string
+		for _, d := range failedDevices {
+			failedDeviceTypes = append(failedDeviceTypes, d.GetType())
+		}
+		return nil, s.logAndReturnErrorf("servo update servo firmware: failed to update devices: %s", strings.Join(failedDeviceTypes, ", "))
+	}
+
+	s.logger.Println("Served UpdateServoFirmware Request Successfully")
+	return &bols.UpdateServoFirmwareResponse{}, nil
+}
+
+// updateDevice runs the firmware update for a single servo device in a container.
+func (s *service) updateDevice(ctx context.Context, c docker.Client, containerName string, device *bols.ServoTopologyItem, forceUpdate bool) error {
+	var lastErr error
+	err := s.runUpdater(ctx, c, containerName, device, forceUpdate)
+	if err == nil {
+		s.logger.Printf("Successfully updated device %s", device.GetType())
+		return nil
+	}
+	lastErr = err
+	s.logger.Printf("Attempt to update device %s failed: %v", device.GetType(), err)
+
+	return lastErr
+}
+
+// runUpdater executes the servo_updater command in a container.
+func (s *service) runUpdater(ctx context.Context, c docker.Client, containerName string, device *bols.ServoTopologyItem, force bool) error {
+	args := []string{
+		"servo_updater",
+		"-b", device.GetType(),
+		"-s", device.GetSerial(),
+		"--reboot",
+	}
+	if force {
+		args = append(args, "--force")
+	}
+	s.logger.Printf("Executing in container %s: %s", containerName, strings.Join(args, " "))
+	// 5 minute timeout for updater
+	stdout, stderr, err := containerExecCmd(ctx, c, containerName, args, 5*time.Minute)
+	if err != nil {
+		return fmt.Errorf("servo_updater failed: %w, stderr: %s", err, stderr)
+	}
+	s.logger.Printf("servo_updater output: %s", stdout)
+	return nil
 }
 
 func (s *service) RunFutility(ctx context.Context, req *bols.RunFutilityRequest) (*bols.RunFutilityResponse, error) {
@@ -737,19 +865,19 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 }
 
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDolosVersion not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
 }
 
 func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateDolosVersion not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateDolosVersion not implemented")
 }
 
 func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDolosStatus not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDolosStatus not implemented")
 }
 
 func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindDolosUART not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
 }
 
 // Helper functions.
@@ -854,7 +982,7 @@ func containerExecCmd(ctx context.Context, dockerClient docker.Client, dockerCon
 		return res.Stdout, res.Stderr,
 			fmt.Errorf("command %s failed with exit code: %d, stderr: %s", args[0], res.ExitCode, res.Stderr)
 	}
-	return res.Stdout, res.Stderr, nil
+	return strings.TrimSpace(res.Stdout), strings.TrimSpace(res.Stderr), nil
 }
 
 func servodStatus(ctx context.Context, dockerClient docker.Client, dockerContainerName string,
