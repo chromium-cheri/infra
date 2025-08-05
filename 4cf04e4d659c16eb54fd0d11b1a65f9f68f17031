@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "241cdd36_809d7254",
+        "filename": "recipes/recipe_modules/fleet/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-05T12:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c108c66a_9ad17835",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "694cb891_9726729f",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-08-04T20:03:10Z",
       "side": 1,
       "message": "can be empty.. is this file even necessary?",
+      "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ef2d4b_68b6fb4f",
+        "filename": "recipes/recipe_modules/fleet/examples/full.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3806681
+      },
+      "writtenOn": "2025-08-05T12:48:02Z",
+      "side": 1,
+      "message": "Done. \nThis file is necessary in the sense of adding test coverage, even thought it provides only an abstraction for for fleet recipes. Without it, when running `./recipes.py test train` I\u0027m getting:\n```\nERROR: The following modules lack any form of test coverage:\n   fleet\n```\nI will proceed with the merge - if you\u0027d like me to adjust it in any other way, I\u0027ll do that in another CL.",
+      "parentUuid": "694cb891_9726729f",
       "revId": "4cf04e4d659c16eb54fd0d11b1a65f9f68f17031",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
