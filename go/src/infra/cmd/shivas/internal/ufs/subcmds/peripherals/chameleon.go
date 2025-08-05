@@ -124,7 +124,7 @@ func (c *manageChamCmd) run(a subcommands.Application, args []string, env subcom
 		return err
 	}
 	if err := utils.IsDUT(lse); err != nil {
-		return errors.Annotate(err, "DUT name is not a chromeOS machine").Err()
+		return errors.Fmt("DUT name is not a chromeOS machine: %w", err)
 	}
 
 	var (
@@ -157,18 +157,18 @@ func (c *manageChamCmd) newCham(current *lab.Chameleon) (*lab.Chameleon, error) 
 	switch c.mode {
 	case actionAdd:
 		if current != nil && current.GetHostname() != "" {
-			return nil, errors.Reason("There already exist chameleon %s", current.GetHostname()).Err()
+			return nil, errors.Fmt("There already exist chameleon %s", current.GetHostname())
 		}
 		return c.createChameleon(), nil
 	case actionReplace:
 		return c.createChameleon(), nil
 	case actionDelete:
 		if c.hostname != current.GetHostname() {
-			return nil, errors.Reason("deleting hostname %s does not match existing one %s", c.hostname, current.GetHostname()).Err()
+			return nil, errors.Fmt("deleting hostname %s does not match existing one %s", c.hostname, current.GetHostname())
 		}
 		return nil, nil
 	default:
-		return nil, errors.Reason("unknown action %d", c.mode).Err()
+		return nil, errors.Fmt("unknown action %d", c.mode)
 	}
 }
 

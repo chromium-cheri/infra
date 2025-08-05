@@ -275,11 +275,11 @@ func (c *commonFlags) ModifyContext(ctx context.Context) context.Context {
 func (c *installRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.xcodeVersion == "" {
-		errors.Log(ctx, errors.Reason("no Xcode version specified (-xcode-version)").Err())
+		errors.Log(ctx, errors.New("no Xcode version specified (-xcode-version)"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("no output folder specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("no output folder specified (-output-dir)"))
 		return 1
 	}
 	logging.Infof(ctx, "About to install Xcode %s in %s for %s", c.xcodeVersion, c.outputDir, c.kind.String())
@@ -357,7 +357,7 @@ func (c *installRun) Run(a subcommands.Application, args []string, env subcomman
 func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.xcodePath == "" {
-		errors.Log(ctx, errors.Reason("path to Xcode.app is not specified (-xcode-path)").Err())
+		errors.Log(ctx, errors.New("path to Xcode.app is not specified (-xcode-path)"))
 		return 1
 	}
 	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
@@ -381,11 +381,11 @@ func (c *uploadRun) Run(a subcommands.Application, args []string, env subcommand
 func (c *packageRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.xcodePath == "" {
-		errors.Log(ctx, errors.Reason("path to Xcode.app is not specified (-xcode-path)").Err())
+		errors.Log(ctx, errors.New("path to Xcode.app is not specified (-xcode-path)"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("output directory is not specified (-output-dir)"))
 		return 1
 	}
 	c.cipdPackagePrefix = stripLastTrailingSlash(c.cipdPackagePrefix)
@@ -408,7 +408,7 @@ func (c *packageRun) Run(a subcommands.Application, args []string, env subcomman
 func (c *uploadRuntimeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.runtimePath == "" {
-		errors.Log(ctx, errors.Reason("path to iOS runtime is not specified (-runtime-path)").Err())
+		errors.Log(ctx, errors.New("path to iOS runtime is not specified (-runtime-path)"))
 		return 1
 	}
 
@@ -430,19 +430,19 @@ func (c *uploadRuntimeRun) Run(a subcommands.Application, args []string, env sub
 func (c *uploadRuntimeDMGRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.runtimePath == "" {
-		errors.Log(ctx, errors.Reason("path to iOS runtime is not specified (-runtime-path)").Err())
+		errors.Log(ctx, errors.New("path to iOS runtime is not specified (-runtime-path)"))
 		return 1
 	}
 	if c.runtimeVersion == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime version is not specified (-runtime-version)").Err())
+		errors.Log(ctx, errors.New("iOS runtime version is not specified (-runtime-version)"))
 		return 1
 	}
 	if c.runtimeBuild == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime build is not specified (-runtime-build)").Err())
+		errors.Log(ctx, errors.New("iOS runtime build is not specified (-runtime-build)"))
 		return 1
 	}
 	if c.xcodeVersion == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime xcode version is not specified (-xcode-version)").Err())
+		errors.Log(ctx, errors.New("iOS runtime xcode version is not specified (-xcode-version)"))
 		return 1
 	}
 
@@ -467,11 +467,11 @@ func (c *uploadRuntimeDMGRun) Run(a subcommands.Application, args []string, env 
 func (c *uploadXcodeArchiveRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.xcodePath == "" {
-		errors.Log(ctx, errors.Reason("path to xcode archive is not specified (-xcode-path)").Err())
+		errors.Log(ctx, errors.New("path to xcode archive is not specified (-xcode-path)"))
 		return 1
 	}
 	if c.xcodeVersion == "" {
-		errors.Log(ctx, errors.Reason("xcode version is not specified (-xcode-version)").Err())
+		errors.Log(ctx, errors.New("xcode version is not specified (-xcode-version)"))
 		return 1
 	}
 
@@ -494,11 +494,11 @@ func (c *uploadXcodeArchiveRun) Run(a subcommands.Application, args []string, en
 func (c *packageRuntimeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.runtimePath == "" {
-		errors.Log(ctx, errors.Reason("path to iOS runtime is not specified (-runtime-path)").Err())
+		errors.Log(ctx, errors.New("path to iOS runtime is not specified (-runtime-path)"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("output directory is not specified (-output-dir)"))
 		return 1
 	}
 
@@ -521,23 +521,23 @@ func (c *packageRuntimeRun) Run(a subcommands.Application, args []string, env su
 func (c *packageRuntimeDMGRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.runtimePath == "" {
-		errors.Log(ctx, errors.Reason("path to iOS runtime is not specified (-runtime-path)").Err())
+		errors.Log(ctx, errors.New("path to iOS runtime is not specified (-runtime-path)"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("output directory is not specified (-output-dir)"))
 		return 1
 	}
 	if c.runtimeVersion == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime version is not specified (-runtime-version)").Err())
+		errors.Log(ctx, errors.New("iOS runtime version is not specified (-runtime-version)"))
 		return 1
 	}
 	if c.runtimeBuild == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime build is not specified (-runtime-build)").Err())
+		errors.Log(ctx, errors.New("iOS runtime build is not specified (-runtime-build)"))
 		return 1
 	}
 	if c.xcodeVersion == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime xcode version is not specified (-xcode-version)").Err())
+		errors.Log(ctx, errors.New("iOS runtime xcode version is not specified (-xcode-version)"))
 		return 1
 	}
 
@@ -563,15 +563,15 @@ func (c *packageRuntimeDMGRun) Run(a subcommands.Application, args []string, env
 func (c *packageXcodeArchiveRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.xcodePath == "" {
-		errors.Log(ctx, errors.Reason("path to xcode archive is not specified (-xcode-path)").Err())
+		errors.Log(ctx, errors.New("path to xcode archive is not specified (-xcode-path)"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("output directory is not specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("output directory is not specified (-output-dir)"))
 		return 1
 	}
 	if c.xcodeVersion == "" {
-		errors.Log(ctx, errors.Reason("iOS runtime xcode version is not specified (-xcode-version)").Err())
+		errors.Log(ctx, errors.New("iOS runtime xcode version is not specified (-xcode-version)"))
 		return 1
 	}
 
@@ -593,11 +593,11 @@ func (c *packageXcodeArchiveRun) Run(a subcommands.Application, args []string, e
 func (c *installRuntimeRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.runtimeVersion == "" && c.xcodeVersion == "" {
-		errors.Log(ctx, errors.Reason("no runtime or xcode version specified").Err())
+		errors.Log(ctx, errors.New("no runtime or xcode version specified"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("no output folder specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("no output folder specified (-output-dir)"))
 		return 1
 	}
 	logging.Infof(ctx, "About to install runtime %s %s to %s", c.runtimeVersion, c.xcodeVersion, c.outputDir)
@@ -622,11 +622,11 @@ func (c *installRuntimeRun) Run(a subcommands.Application, args []string, env su
 func (c *installRuntimeDMGRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := cli.GetContext(a, c, env)
 	if c.runtimeVersion == "" {
-		errors.Log(ctx, errors.Reason("no runtime version specified").Err())
+		errors.Log(ctx, errors.New("no runtime version specified"))
 		return 1
 	}
 	if c.outputDir == "" {
-		errors.Log(ctx, errors.Reason("no output folder specified (-output-dir)").Err())
+		errors.Log(ctx, errors.New("no output folder specified (-output-dir)"))
 		return 1
 	}
 	logging.Infof(ctx, "About to install runtime DMG %s to %s", c.runtimeVersion, c.outputDir)

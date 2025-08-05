@@ -43,7 +43,7 @@ func (g *gitRepo) resolveSpec(ctx context.Context, spec fetchSpec) (ret []fetchS
 	cmd := exec.CommandContext(ctx, "git", "ls-remote", "--symref", "https://"+g.remoteRepo, spec.ref)
 	out, err := cmd.CombinedOutput()
 	if err != nil {
-		err = errors.Annotate(err, "%s", out).Err()
+		err = errors.Fmt("%s: %w", out, err)
 		return
 	}
 	// output looks like:
@@ -52,7 +52,7 @@ func (g *gitRepo) resolveSpec(ctx context.Context, spec fetchSpec) (ret []fetchS
 
 	lines := strings.Split(strings.TrimSpace(string(out)), "\n")
 	if len(lines) == 0 {
-		err = errors.Reason("unknown ref %q", spec.ref).Err()
+		err = errors.Fmt("unknown ref %q", spec.ref)
 		return
 	}
 

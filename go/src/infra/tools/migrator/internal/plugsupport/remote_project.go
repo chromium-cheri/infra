@@ -97,7 +97,7 @@ func (c *remoteConfigFile) RawData() string {
 
 func (c *remoteConfigFile) TextPb(out proto.Message) {
 	if err := lucipb.UnmarshalTextML(c.RawData(), out); err != nil {
-		panic(errors.Annotate(err, "parsing TEXTPB: %s", c.id).Err())
+		panic(errors.Fmt("parsing TEXTPB: %s: %w", c.id, err))
 	}
 }
 

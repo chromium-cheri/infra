@@ -164,7 +164,9 @@ def RunSteps(api, go_version_variant, run_lint, skip_python_tests):
           api.resultdb.wrap(
               ['vpython3', '-u', co.path / patch_root / 'go' / 'test.py'],
               module_name='%s > //go:go_tests' % project,
-              module_scheme='go'))
+              module_scheme='go',
+              base_variant={'platform': api.platform.name},
+              include=True))
       step.presentation.step_text += (
           '\n'
           'Search with "--- FAIL:" in stdout if this step has test failures.')

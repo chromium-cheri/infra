@@ -97,12 +97,12 @@ func (e *Eval) Run(ctx context.Context, strategy Strategy) (*evalpb.Results, err
 	logging.Infof(ctx, "Evaluating safety...")
 	res, err := e.EvaluateSafety(ctx, strategy)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to evaluate safety").Err()
+		return nil, errors.Fmt("failed to evaluate safety: %w", err)
 	}
 
 	logging.Infof(ctx, "Evaluating efficiency...")
 	if err := e.evaluateEfficiency(ctx, strategy, res); err != nil {
-		return nil, errors.Annotate(err, "failed to evaluate efficiency").Err()
+		return nil, errors.Fmt("failed to evaluate efficiency: %w", err)
 	}
 	return res, nil
 }
@@ -141,7 +141,7 @@ func (e *Eval) EvaluateSafety(ctx context.Context, strategy Strategy) (*evalpb.R
 			in.Timestamp = rej.Timestamp.AsTime()
 			out := &Output{TestVariantAffectedness: make([]rts.Affectedness, len(in.TestVariants))}
 			if err := strategy(ctx, in, out); err != nil {
-				return errors.Annotate(err, "the selection strategy failed").Err()
+				return errors.Fmt("the selection strategy failed: %w", err)
 			}
 
 			// The affectedness of a change is based on the most affected failed test.
@@ -261,7 +261,7 @@ func (e *Eval) evaluateEfficiency(ctx context.Context, strategy Strategy, res *e
 
 			out.TestVariantAffectedness = make([]rts.Affectedness, len(in.TestVariants))
 			if err := strategy(ctx, in, out); err != nil {
-				return errors.Annotate(err, "the selection strategy failed").Err()
+				return errors.Fmt("the selection strategy failed: %w", err)
 			}
 
 			// Record results.

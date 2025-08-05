@@ -218,16 +218,16 @@ func VlanExists(ctx context.Context, ic UfleetAPI.FleetClient, name string) bool
 // IsDUT returns nil if lse represents DUT or returns error with a reason
 func IsDUT(lse *ufspb.MachineLSE) error {
 	if croslse := lse.GetChromeosMachineLse(); croslse == nil {
-		return errors.Reason("Not a ChromeOSMachine").Err()
+		return errors.New("Not a ChromeOSMachine")
 	} else if dlse := croslse.GetDeviceLse(); dlse == nil {
-		return errors.Reason("Missing DeviceLse").Err()
+		return errors.New("Missing DeviceLse")
 	} else if dut := dlse.GetDut(); dut == nil {
-		return errors.Reason("Not a DUT").Err()
+		return errors.New("Not a DUT")
 	} else if p := dut.GetPeripherals(); p == nil {
-		return errors.Reason("Missing Peripherals").Err()
+		return errors.New("Missing Peripherals")
 	}
 	if len(lse.GetMachines()) == 0 {
-		return errors.Reason("Missing Asset").Err()
+		return errors.New("Missing Asset")
 	}
 	return nil
 }
@@ -235,14 +235,14 @@ func IsDUT(lse *ufspb.MachineLSE) error {
 // IsDevboard returns nil if lse represent Devboard  or returns error with a reason
 func IsDevboard(lse *ufspb.MachineLSE) error {
 	if croslse := lse.GetChromeosMachineLse(); croslse == nil {
-		return errors.Reason("Not a ChromeOSMachine").Err()
+		return errors.New("Not a ChromeOSMachine")
 	} else if dlse := croslse.GetDeviceLse(); dlse == nil {
-		return errors.Reason("Missing DeviceLse").Err()
+		return errors.New("Missing DeviceLse")
 	} else if db := dlse.GetDevboard(); db == nil {
-		return errors.Reason("Not a Devboard").Err()
+		return errors.New("Not a Devboard")
 	}
 	if len(lse.GetMachines()) == 0 {
-		return errors.Reason("Missing Asset").Err()
+		return errors.New("Missing Asset")
 	}
 	return nil
 }

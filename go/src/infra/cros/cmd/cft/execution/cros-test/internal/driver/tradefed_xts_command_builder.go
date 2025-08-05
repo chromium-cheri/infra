@@ -214,7 +214,7 @@ func BuildXtsTestCommand(logger *log.Logger, testType string, tests []*api.TestC
 				cmd = append(cmd, "--include-filter", testName)
 			} else {
 				// Format the name in a quote, in case there is a space in it (ie a class execution)
-				cmd = append(cmd, "--cts-params", "--compatibility:include-filter", "--cts-params", testName)
+				cmd = append(cmd, "--cts-params", "--compatibility:include-filter "+testName)
 			}
 		}
 	}

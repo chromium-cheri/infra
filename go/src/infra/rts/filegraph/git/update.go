@@ -38,7 +38,7 @@ func (g *Graph) Update(ctx context.Context, repoDir, rev string, opt UpdateOptio
 
 	return readLog(ctx, repoDir, g.Commit, rev, func(c commit) error {
 		if err := g.apply(c.Files, opt.MaxCommitSize); err != nil {
-			return errors.Annotate(err, "failed to apply commit %s", c.Hash).Err()
+			return errors.Fmt("failed to apply commit %s: %w", c.Hash, err)
 		}
 
 		// TODO(nodir): do not call the callback if we are in the middle of
@@ -73,7 +73,7 @@ func (g *Graph) apply(fileChanges []fileChange, maxFileCount int) error {
 			// And if the file is never coming back, then its relations do not matter.
 
 		case fc.Path2 != "":
-			return errors.Reason("unexpected non-empty path2 %q for file status %c", fc.Path2, fc.Status).Err()
+			return errors.Fmt("unexpected non-empty path2 %q for file status %c", fc.Path2, fc.Status)
 
 		default:
 			files = append(files, g.ensureNode("//"+fc.Path))

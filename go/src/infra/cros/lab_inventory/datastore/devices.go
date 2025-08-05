@@ -47,11 +47,11 @@ func getDutServo(ctx context.Context, d *lab.ChromeOSDevice) (*lab.Servo, error)
 			return nil, nil
 		}
 		logging.Errorf(ctx, "Failed to get entity from datastore: %s", err)
-		return nil, errors.Annotate(err, "Internal error when try to find the device with id: %s", id).Err()
+		return nil, errors.Fmt("Internal error when try to find the device with id: %s: %w", id, err)
 	}
 	var labConfig lab.ChromeOSDevice
 	if err := entity.GetCrosDeviceProto(&labConfig); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal lab config data for %s", id).Err()
+		return nil, errors.Fmt("failed to unmarshal lab config data for %s: %w", id, err)
 	}
 	dut := labConfig.GetDut()
 	if dut == nil {
@@ -78,10 +78,10 @@ func sanityCheckForAdding(ctx context.Context, d *lab.ChromeOSDevice, q *datasto
 	hostname := utils.GetHostname(d)
 	var devs []*DeviceEntity
 	if err := datastore.GetAll(ctx, q.Eq("Hostname", hostname), &devs); err != nil {
-		return errors.Annotate(err, "failed to get host by hostname %s", hostname).Err()
+		return errors.Fmt("failed to get host by hostname %s: %w", hostname, err)
 	}
 	if len(devs) > 0 {
-		return errors.Reason("fail to add device <%s:%s> due to hostname confliction", hostname, id).Err()
+		return errors.Fmt("fail to add device <%s:%s> due to hostname confliction", hostname, id)
 	}
 	newEntity := DeviceEntity{
 		ID:     DeviceEntityID(id),
@@ -89,7 +89,7 @@ func sanityCheckForAdding(ctx context.Context, d *lab.ChromeOSDevice, q *datasto
 	}
 	if !strings.HasPrefix(id, UUIDPrefix) {
 		if err := datastore.Get(ctx, &newEntity); err != datastore.ErrNoSuchEntity {
-			return errors.Reason("failed to add device %s due to ID confliction", newEntity).Err()
+			return errors.Fmt("failed to add device %s due to ID confliction", newEntity)
 		}
 	}
 	return nil
@@ -105,15 +105,15 @@ func GetDevicesByHostnames(ctx context.Context, hostnames []string) DeviceOpResu
 		retrievingResults[i].Entity = &DeviceEntity{Hostname: hostname}
 		var devs []*DeviceEntity
 		if err := datastore.GetAll(ctx, q.Eq("Hostname", hostname), &devs); err != nil {
-			retrievingResults[i].logError(errors.Annotate(err, "failed to get host by hostname %s", hostname).Err())
+			retrievingResults[i].logError(errors.Fmt("failed to get host by hostname %s: %w", hostname, err))
 			continue
 		}
 		if len(devs) == 0 {
-			retrievingResults[i].logError(errors.Reason("No such host: %s", hostname).Err())
+			retrievingResults[i].logError(errors.Fmt("No such host: %s", hostname))
 			continue
 		}
 		if len(devs) > 1 {
-			retrievingResults[i].logError(errors.Reason("multiple hosts found with hostname %s: %v", hostname, devs).Err())
+			retrievingResults[i].logError(errors.Fmt("multiple hosts found with hostname %s: %v", hostname, devs))
 			continue
 		}
 		retrievingResults[i].Entity = devs[0]
@@ -131,16 +131,16 @@ func getDUTServoByHostname(ctx context.Context, hostnames []string) ([]*lab.Serv
 		}
 		var devs []*DeviceEntity
 		if err := datastore.GetAll(ctx, q.Eq("Hostname", hostname), &devs); err != nil {
-			return nil, errors.Annotate(err, "failed to get DUT by hostname %s", hostname).Err()
+			return nil, errors.Fmt("failed to get DUT by hostname %s: %w", hostname, err)
 		} else if len(devs) == 0 {
-			return nil, errors.Reason("No such host: %s", hostname).Err()
+			return nil, errors.Fmt("No such host: %s", hostname)
 		} else if len(devs) > 1 {
-			return nil, errors.Reason("multiple entities found with hostname %s: %v", hostname, devs).Err()
+			return nil, errors.Fmt("multiple entities found with hostname %s: %v", hostname, devs)
 		}
 		entity := devs[0]
 		var devProto lab.ChromeOSDevice
 		if err := entity.GetCrosDeviceProto(&devProto); err != nil {
-			return nil, errors.Annotate(err, "failed to unmarshal lab config data for %s", hostname).Err()
+			return nil, errors.Fmt("failed to unmarshal lab config data for %s: %w", hostname, err)
 		}
 		dut := devProto.GetDut()
 		if dut == nil {
@@ -220,7 +220,7 @@ func GetAllDevices(ctx context.Context) (DeviceOpResults, error) {
 	q := datastore.NewQuery(DeviceKind).Ancestor(fakeAcestorKey(ctx))
 	var devs []*DeviceEntity
 	if err := datastore.GetAll(ctx, q, &devs); err != nil {
-		return nil, errors.Annotate(err, "failed to get all devices").Err()
+		return nil, errors.Fmt("failed to get all devices: %w", err)
 	}
 	result := make([]DeviceOpResult, len(devs))
 	for i, d := range devs {

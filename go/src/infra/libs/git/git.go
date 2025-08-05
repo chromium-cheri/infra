@@ -42,7 +42,7 @@ func NewClient(ctx context.Context, hc *http.Client, gerritHost, gitilesHost, pr
 
 	c := &Client{}
 	if err := c.Init(ctx, hc, gerritHost, gitilesHost, project, branch); err != nil {
-		return nil, errors.Annotate(err, "initialize client").Err()
+		return nil, errors.Fmt("initialize client: %w", err)
 	}
 
 	return c, nil
@@ -59,17 +59,17 @@ func (c *Client) Init(ctx context.Context, hc *http.Client, gerritHost string, g
 	} else {
 		c.gerritC, err = gerritapi.NewRESTClient(hc, gerritHost, true)
 		if err != nil {
-			return errors.Annotate(err, "initialize gerrit").Err()
+			return errors.Fmt("initialize gerrit: %w", err)
 		}
 	}
 	c.gitilesC, err = gitilesapi.NewRESTClient(hc, gitilesHost, true)
 	if err != nil {
-		return errors.Annotate(err, "initialize gitiles").Err()
+		return errors.Fmt("initialize gitiles: %w", err)
 	}
 
 	c.latestSHA1, err = c.fetchLatestSHA1(ctx)
 	if err != nil {
-		return errors.Annotate(err, "get latest sha1 for repo").Err()
+		return errors.Fmt("get latest sha1 for repo: %w", err)
 	}
 
 	return nil
@@ -98,7 +98,7 @@ func (c *Client) GetFile(ctx context.Context, path string) (string, error) {
 	}
 	res, err := c.gitilesC.DownloadFile(ctx, req)
 	if err != nil {
-		return "", errors.Annotate(err, "fail to get file for %s:%s", c.project, c.latestSHA1).Err()
+		return "", errors.Fmt("fail to get file for %s:%s: %w", c.project, c.latestSHA1, err)
 	}
 	if res == nil {
 		panic(fmt.Sprintf("gitiles.DownloadFile unexpectedly returned nil on success path (%s)", path))
@@ -124,7 +124,7 @@ func (c *Client) UpdateFiles(ctx context.Context, subject string, contents map[s
 		BaseCommit: c.latestSHA1,
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "create change").Err()
+		return nil, errors.Fmt("create change: %w", err)
 	}
 	for path, content := range contents {
 		_, err = c.gerritC.ChangeEditFileContent(ctx, &gerritpb.ChangeEditFileContentRequest{
@@ -134,7 +134,7 @@ func (c *Client) UpdateFiles(ctx context.Context, subject string, contents map[s
 			Content:  []byte(content),
 		})
 		if err != nil {
-			return nil, errors.Annotate(err, "change edit file content").Err()
+			return nil, errors.Fmt("change edit file content: %w", err)
 		}
 	}
 	return changeInfo, nil
@@ -176,7 +176,7 @@ func (c *Client) SubmitChange(ctx context.Context, changeInfo *gerritpb.ChangeIn
 		Project: changeInfo.Project,
 	})
 	if err != nil {
-		return "", errors.Annotate(err, "submit file").Err()
+		return "", errors.Fmt("submit file: %w", err)
 	}
 
 	return changeURL(c.gerritHost, c.project, int(newCI.Number))
@@ -189,7 +189,7 @@ func (c *Client) fetchLatestSHA1(ctx context.Context) (string, error) {
 		PageSize:   1,
 	})
 	if err != nil {
-		return "", errors.Annotate(err, "fetch sha1 for %s branch of %s", c.branch, c.project).Err()
+		return "", errors.Fmt("fetch sha1 for %s branch of %s: %w", c.branch, c.project, err)
 	}
 
 	if len(resp.Log) == 0 {

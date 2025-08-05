@@ -26,7 +26,7 @@ type InventoryService struct {
 func NewClient() (*InventoryService, error) {
 	conn, err := grpc.Dial(inventoryServicePort, grpc.WithInsecure())
 	if err != nil {
-		return nil, errors.Annotate(err, "Dial").Err()
+		return nil, errors.Fmt("Dial: %w", err)
 	}
 
 	cl := labapi.NewInventoryServiceClient(conn)

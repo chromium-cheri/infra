@@ -53,10 +53,10 @@ func (g *gitGraph) query(sources ...filegraph.Node) *filegraph.Query {
 
 func (g *gitGraph) Validate() error {
 	if !strings.HasPrefix(g.opt.Ref, "refs/") {
-		return errors.Reason("-ref %q doesn't start with refs/", g.opt.Ref).Err()
+		return errors.Fmt("-ref %q doesn't start with refs/", g.opt.Ref)
 	}
 	if g.opt.MaxCommitSize < 0 {
-		return errors.Reason("-max-commit-size must be non-negative").Err()
+		return errors.New("-max-commit-size must be non-negative")
 	}
 	return nil
 }
@@ -90,7 +90,7 @@ func (g *gitGraph) loadSyncedNodes(ctx context.Context, filePaths ...string) ([]
 		case name == ".":
 			name = "//" // the root
 		case strings.HasPrefix(name, "/") || strings.HasPrefix(name, "../") || strings.HasPrefix(name, "./"):
-			return nil, errors.Reason("unexpected path %q", name).Err()
+			return nil, errors.Fmt("unexpected path %q", name)
 		default:
 			name = "//" + name
 		}
@@ -98,7 +98,7 @@ func (g *gitGraph) loadSyncedNodes(ctx context.Context, filePaths ...string) ([]
 		// Load the node.
 		node := g.Node(name)
 		if node == nil {
-			return nil, errors.Reason("node %q not found", name).Err()
+			return nil, errors.Fmt("node %q not found", name)
 		}
 		nodes[i] = node
 	}

@@ -56,21 +56,21 @@ func main() {
 
 func run(ctx context.Context) error {
 	if *request == "" {
-		return errors.Reason("-request is required").Err()
+		return errors.New("-request is required")
 	}
 	blob, err := os.ReadFile(*request)
 	if err != nil {
-		return errors.Annotate(err, "failed to read -request file").Err()
+		return errors.Fmt("failed to read -request file: %w", err)
 	}
 
 	var req buildbucketpb.ScheduleBuildRequest
 	if err := protojson.Unmarshal(blob, &req); err != nil {
-		return errors.Annotate(err, "failed to unmarshal ScheduleBuildRequest").Err()
+		return errors.Fmt("failed to unmarshal ScheduleBuildRequest: %w", err)
 	}
 
 	httpC, err := auth.NewAuthenticator(ctx, auth.SilentLogin, chromeinfra.DefaultAuthOptions()).Client()
 	if err != nil {
-		return errors.Annotate(err, "creating auth client").Err()
+		return errors.Fmt("creating auth client: %w", err)
 	}
 
 	prpcC := prpc.Client{C: httpC, Host: *buildbucket}

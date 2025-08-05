@@ -30,7 +30,7 @@ type Module struct {
 func ReadYAML(path string) (*Module, error) {
 	blob, err := os.ReadFile(path)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to read the file").Err()
+		return nil, errors.Fmt("failed to read the file: %w", err)
 	}
 	return parseYAML(blob)
 }
@@ -39,7 +39,7 @@ func ReadYAML(path string) (*Module, error) {
 func parseYAML(blob []byte) (*Module, error) {
 	m := &Module{conf: map[string]any{}}
 	if err := yaml.Unmarshal(blob, &m.conf); err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal").Err()
+		return nil, errors.Fmt("failed to unmarshal: %w", err)
 	}
 
 	// Extract module's name, verify it is a string.
@@ -52,7 +52,7 @@ func parseYAML(blob []byte) (*Module, error) {
 	} else if nm, ok := name.(string); ok {
 		m.Name = nm
 	} else {
-		return nil, errors.Reason("bad service name %v, not a string", name).Err()
+		return nil, errors.Fmt("bad service name %v, not a string", name)
 	}
 
 	// Same for "runtime", if present.
@@ -60,7 +60,7 @@ func parseYAML(blob []byte) (*Module, error) {
 		if asStr, ok := runtime.(string); ok {
 			m.Runtime = asStr
 		} else {
-			return nil, errors.Reason("bad runtime %v, not a string", runtime).Err()
+			return nil, errors.Fmt("bad runtime %v, not a string", runtime)
 		}
 	}
 
@@ -112,13 +112,13 @@ func (m *Module) Process(appID string, vars map[string]string) (stringset.Set, e
 	if definedVars != nil {
 		asMap, ok := asStrMap(definedVars)
 		if !ok {
-			return nil, errors.Reason("`luci_gae_vars` section should be a dict or dicts").Err()
+			return nil, errors.New("`luci_gae_vars` section should be a dict or dicts")
 		}
 		varsPerAppID = make(varsDecl, len(asMap))
 		for appID, appVars := range asMap {
 			var ok bool
 			if varsPerAppID[appID], ok = asStrMap(appVars); !ok {
-				return nil, errors.Reason("`luci_gae_vars` section should be a dict or dicts").Err()
+				return nil, errors.New("`luci_gae_vars` section should be a dict or dicts")
 			}
 		}
 	}
@@ -200,11 +200,11 @@ func renderVars(m map[string]any, appID string, decl varsDecl, vals map[string]s
 			} else if _, ok := v.(bool); ok {
 				typ = Bool
 			} else {
-				return nil, nil, errors.Reason("variable %q has unsupported type %T", k, v).Err()
+				return nil, nil, errors.Fmt("variable %q has unsupported type %T", k, v)
 			}
 			// Verify all per-app sections in `decl` agree on the type.
 			if existing := types[k]; existing != Undef && existing != typ {
-				return nil, nil, errors.Reason("variable %q has ambiguous type", k).Err()
+				return nil, nil, errors.Fmt("variable %q has ambiguous type", k)
 			}
 			types[k] = typ
 		}
@@ -217,12 +217,12 @@ func renderVars(m map[string]any, appID string, decl varsDecl, vals map[string]s
 	for k, v := range vals {
 		if types[k] == Int {
 			if _, err := strconv.ParseInt(v, 10, 32); err != nil {
-				return nil, nil, errors.Reason("the value of variable %q is expected to be an integer, got %q", k, v).Err()
+				return nil, nil, errors.Fmt("the value of variable %q is expected to be an integer, got %q", k, v)
 			}
 		}
 		if types[k] == Bool {
 			if _, err := strconv.ParseBool(v); err != nil {
-				return nil, nil, errors.Reason("the value of variable %q is expected to be a boolean, got %q", k, v).Err()
+				return nil, nil, errors.Fmt("the value of variable %q is expected to be a boolean, got %q", k, v)
 			}
 		}
 	}
@@ -278,7 +278,7 @@ func renderVars(m map[string]any, appID string, decl varsDecl, vals map[string]s
 			return fmt.Sprintf("${%s}", key), nil
 		}
 
-		return nil, errors.Reason("a value for variable %q is not provided", key).Err()
+		return nil, errors.Fmt("a value for variable %q is not provided", key)
 	}
 
 	// `visit` doesn't understand map[string]interface{} specifically, it

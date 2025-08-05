@@ -47,7 +47,7 @@ func badlyParsePythonGlobalVars(oracle *Oracle, pyFile string, wantedVars []stri
 		}
 	}
 	if len(gotVars) != len(wantedVarSet) {
-		return nil, errors.Reason("Unable to find all wanted vars %q, got %q", wantedVarSet, gotVars).Err()
+		return nil, errors.Fmt("Unable to find all wanted vars %q, got %q", wantedVarSet, gotVars)
 	}
 
 	return gotVars, nil
@@ -61,7 +61,7 @@ func (c ClangUpdate) GCSParams(oracle *Oracle, file string) (bucket, object stri
 		"win":       "Win",
 	}[oracle.HostOS]
 	if !ok {
-		err = errors.Reason("unknown HostOS for clang update script: %s", oracle.HostOS).Err()
+		err = errors.Fmt("unknown HostOS for clang update script: %s", oracle.HostOS)
 		return
 	}
 	bucket = "chromium-browser-clang"

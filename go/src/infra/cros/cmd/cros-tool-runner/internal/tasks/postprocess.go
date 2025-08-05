@@ -67,24 +67,24 @@ func (c *postProcessCmd) Run(a subcommands.Application, args []string, env subco
 func (c *postProcessCmd) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) (*api.CrosToolRunnerPostTestResponse, error) {
 	ctx, err := useSystemAuth(ctx, &c.authFlags)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read system auth").Err()
+		return nil, errors.Fmt("inner run: read system auth: %w", err)
 	}
 	req, err := readPostProcessRequest(c.inputPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read post-process request").Err()
+		return nil, errors.Fmt("inner run: failed to read post-process request: %w", err)
 	}
 	cm, err := readContainersMetadata(c.imagesPath)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to read containter metadata").Err()
+		return nil, errors.Fmt("inner run: failed to read containter metadata: %w", err)
 	}
 	lookupKey := req.ContainerMetadataKey
 	postProcessContainer, err := findContainer(cm, lookupKey, postprocess.PostProcessName)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to find container").Err()
+		return nil, errors.Fmt("inner run: failed to find container: %w", err)
 	}
 	crosDutContainer, err := findContainer(cm, lookupKey, postprocess.CrostDutName)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: failed to find container").Err()
+		return nil, errors.Fmt("inner run: failed to find container: %w", err)
 	}
 	result, err := postprocess.Run(ctx, req, crosDutContainer, postProcessContainer, c.dockerKeyFile)
 	return result, errors.WrapIf(err, "inner run: failed to find tests")
@@ -95,7 +95,7 @@ func readPostProcessRequest(p string) (*api.CrosToolRunnerPostTestRequest, error
 	in := &api.CrosToolRunnerPostTestRequest{}
 	r, err := os.Open(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "inner run: read post-process request %q", p).Err()
+		return nil, errors.Fmt("inner run: read post-process request %q: %w", p, err)
 	}
 	umrsh := common.JsonPbUnmarshaler()
 	err = umrsh.Unmarshal(r, in)
@@ -108,19 +108,19 @@ func savePostProcessOutput(out *api.CrosToolRunnerPostTestResponse, outputPath s
 		dir := filepath.Dir(outputPath)
 		// Create the directory if it doesn't exist.
 		if err := os.MkdirAll(dir, 0777); err != nil {
-			return errors.Annotate(err, "save post-process output: failed to create directory while saving output").Err()
+			return errors.Fmt("save post-process output: failed to create directory while saving output: %w", err)
 		}
 		f, err := os.Create(outputPath)
 		if err != nil {
-			return errors.Annotate(err, "save post-process output: failed to create file while saving output").Err()
+			return errors.Fmt("save post-process output: failed to create file while saving output: %w", err)
 		}
 		defer f.Close()
 		marshaler := jsonpb.Marshaler{}
 		if err := marshaler.Marshal(f, out); err != nil {
-			return errors.Annotate(err, "save post-process output: failed to marshal result while saving output").Err()
+			return errors.Fmt("save post-process output: failed to marshal result while saving output: %w", err)
 		}
 		if err := f.Close(); err != nil {
-			return errors.Annotate(err, "save post-process output: failed to close file while saving output").Err()
+			return errors.Fmt("save post-process output: failed to close file while saving output: %w", err)
 		}
 	}
 	return nil

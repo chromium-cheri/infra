@@ -61,12 +61,12 @@ func run() error {
 
 	contents, err := os.ReadFile(*defPath)
 	if err != nil {
-		return errors.Annotate(err, "failed to read template file").Err()
+		return errors.Fmt("failed to read template file: %w", err)
 	}
 
 	var template Template
 	if err := proto.UnmarshalTextML(string(contents), &template); err != nil {
-		return errors.Annotate(err, "failed to parse template file").Err()
+		return errors.Fmt("failed to parse template file: %w", err)
 	}
 	template.Labels = append(template.Labels, template.Pri.Label(), template.Type.Label())
 

@@ -20,15 +20,15 @@ import (
 func findStableVersion2Package() (*cipd.Package, error) {
 	d, err := executableDir()
 	if err != nil {
-		return nil, errors.Annotate(err, "find stable_version2 package").Err()
+		return nil, errors.Fmt("find stable_version2 package: %w", err)
 	}
 	root, err := findCIPDRootDir(d)
 	if err != nil {
-		return nil, errors.Annotate(err, "find stable_version2 package").Err()
+		return nil, errors.Fmt("find stable_version2 package: %w", err)
 	}
 	pkgs, err := cipd.InstalledPackages("stable_version2")(root)
 	if err != nil {
-		return nil, errors.Annotate(err, "find stable_version2 package").Err()
+		return nil, errors.Fmt("find stable_version2 package: %w", err)
 	}
 	for _, p := range pkgs {
 		if !strings.HasPrefix(p.Package, "chromiumos/infra/stable_version2/") {
@@ -36,7 +36,7 @@ func findStableVersion2Package() (*cipd.Package, error) {
 		}
 		return &p, nil
 	}
-	return nil, errors.Reason("find stable_version2 package: not found").Err()
+	return nil, errors.New("find stable_version2 package: not found")
 }
 
 // executableDir returns the directory the current executable came
@@ -44,7 +44,7 @@ func findStableVersion2Package() (*cipd.Package, error) {
 func executableDir() (string, error) {
 	p, err := os.Executable()
 	if err != nil {
-		return "", errors.Annotate(err, "get executable directory").Err()
+		return "", errors.Fmt("get executable directory: %w", err)
 	}
 	return filepath.Dir(p), nil
 }
@@ -53,14 +53,14 @@ func executableDir() (string, error) {
 func findCIPDRootDir(dir string) (string, error) {
 	a, err := filepath.Abs(dir)
 	if err != nil {
-		return "", errors.Annotate(err, "find CIPD root dir").Err()
+		return "", errors.Fmt("find CIPD root dir: %w", err)
 	}
 	for d := a; d != "/"; d = filepath.Dir(d) {
 		if isCIPDRootDir(d) {
 			return d, nil
 		}
 	}
-	return "", errors.Reason("find CIPD root dir: no CIPD root above %s", dir).Err()
+	return "", errors.Fmt("find CIPD root dir: no CIPD root above %s", dir)
 }
 
 // isCIPDRootDir heuristically checks whether a given directory looks like a CIPD root directory.
@@ -76,16 +76,16 @@ func isCIPDRootDir(dir string) bool {
 func describe(ctx context.Context, pkg, version string) (*luciCipd.InstanceDescription, error) {
 	client, err := luciCipd.NewClientFromEnv(ctx, luciCipd.ClientOptions{})
 	if err != nil {
-		return nil, errors.Annotate(err, "describe package").Err()
+		return nil, errors.Fmt("describe package: %w", err)
 	}
 	defer client.Close(ctx)
 	pin, err := client.ResolveVersion(ctx, pkg, version)
 	if err != nil {
-		return nil, errors.Annotate(err, "resolve version").Err()
+		return nil, errors.Fmt("resolve version: %w", err)
 	}
 	d, err := client.DescribeInstance(ctx, pin, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "describe instance").Err()
+		return nil, errors.Fmt("describe instance: %w", err)
 	}
 	return d, nil
 }

@@ -34,7 +34,7 @@ func (g *gitRepo) run(args ...string) error {
 	c := exec.CommandContext(g.ctx, "git", args...)
 	c.Dir = g.repopath
 	if err := c.Run(); err != nil {
-		return errors.Annotate(err, "gitRepo{%q}.run(%q)", g.repo, args).Err()
+		return errors.Fmt("gitRepo{%q}.run(%q): %w", g.repo, args, err)
 	}
 	return nil
 }
@@ -44,7 +44,7 @@ func (g *gitRepo) output(args ...string) (string, error) {
 	c.Dir = g.repopath
 	out, err := c.Output()
 	if err != nil {
-		return "", errors.Annotate(err, "gitRepo{%q}.gitOutput(%q)", g.repo, args).Err()
+		return "", errors.Fmt("gitRepo{%q}.gitOutput(%q): %w", g.repo, args, err)
 	}
 	return string(out), err
 }
@@ -107,7 +107,7 @@ func (o *Oracle) gitRepo(repo string) *gitRepo {
 			}
 			c := exec.CommandContext(o.ctx, "git", "-C", path, "init", "--bare")
 			if err := c.Run(); err != nil {
-				panic(errors.Annotate(err, "Oracle.gitDir(%q)", repo).Err())
+				panic(errors.Fmt("Oracle.gitDir(%q): %w", repo, err))
 			}
 		}
 		ret = &gitRepo{

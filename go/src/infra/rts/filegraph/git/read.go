@@ -44,7 +44,7 @@ func (r *reader) readGraph(g *Graph) error {
 	case err != nil:
 		return err
 	case header != magicHeader:
-		return errors.Reason("unexpected header").Err()
+		return errors.New("unexpected header")
 	}
 
 	// Read version.
@@ -52,7 +52,7 @@ func (r *reader) readGraph(g *Graph) error {
 	case err != nil:
 		return err
 	case ver != 0:
-		return errors.Reason("unexpected version %d; expected 0", ver).Err()
+		return errors.Fmt("unexpected version %d; expected 0", ver)
 	}
 
 	// Read the commit.
@@ -64,13 +64,13 @@ func (r *reader) readGraph(g *Graph) error {
 	// Read the nodes.
 	r.ordered = r.ordered[:0]
 	if err := r.readNode(&g.root); err != nil {
-		return errors.Annotate(err, "failed to read nodes").Err()
+		return errors.Fmt("failed to read nodes: %w", err)
 	}
 
 	// Read the total number of edges.
 	totalEdges, err := r.readInt()
 	if err != nil {
-		return errors.Annotate(err, "failed to read the total number of edges").Err()
+		return errors.Fmt("failed to read the total number of edges: %w", err)
 	}
 
 	// Allocate a giant slice for all edges that we are about to read.
@@ -79,7 +79,7 @@ func (r *reader) readGraph(g *Graph) error {
 	// Read the edges.
 	for _, n := range r.ordered {
 		if err := r.readEdges(n); err != nil {
-			return errors.Annotate(err, "failed to read edges").Err()
+			return errors.Fmt("failed to read edges: %w", err)
 		}
 	}
 
@@ -147,7 +147,7 @@ func (r *reader) readEdges(n *node) error {
 		case err != nil:
 			return err
 		case index < 0 || index >= len(r.ordered):
-			return errors.Reason("node index %d is out of bounds", index).Err()
+			return errors.Fmt("node index %d is out of bounds", index)
 		default:
 			n.edges[i].to = r.ordered[index]
 		}

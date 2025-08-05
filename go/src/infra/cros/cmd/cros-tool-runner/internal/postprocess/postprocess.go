@@ -40,7 +40,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPostTestRequest, crosDutCon
 	)
 	artifactDir, err := filepath.Abs(req.ArtifactDir)
 	if err != nil {
-		return nil, errors.Annotate(err, "prepare to run postprocess: failed to resolve artifact directory %v", req.ArtifactDir).Err()
+		return nil, errors.Fmt("prepare to run postprocess: failed to resolve artifact directory %v: %w", req.ArtifactDir, err)
 	}
 	// All artifacts will be in <artifact_dir>/post-process.
 	postProcessDir := path.Join(artifactDir, PostProcessName)
@@ -49,7 +49,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPostTestRequest, crosDutCon
 
 	// Setting up directories.
 	if err := os.MkdirAll(postProcessDir, 0755); err != nil {
-		return nil, errors.Annotate(err, "prepare to run postprocess: failed to create directory %s", postProcessDir).Err()
+		return nil, errors.Fmt("prepare to run postprocess: failed to create directory %s: %w", postProcessDir, err)
 	}
 
 	device := req.GetPrimaryDut()
@@ -67,7 +67,7 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPostTestRequest, crosDutCon
 	crosDutResultsDir, err := ioutil.TempDir(parentTempDir, crosDutResultsTempDir)
 	if err != nil {
 		log.Printf("cros-dut results temp directory creation failed with error: %s", err)
-		return nil, errors.Annotate(err, "create dut service: create temp dir").Err()
+		return nil, errors.Fmt("create dut service: create temp dir: %w", err)
 	}
 
 	log.Printf("--> Starting cros-dut service for %q ...", dutName)
@@ -78,13 +78,13 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPostTestRequest, crosDutCon
 		common.AddContentsToLog("log.txt", crosDutResultsDir, "Reading cros-dut log file.")
 	}()
 	if err != nil {
-		return nil, errors.Annotate(err, "run post process, unable to start dut-service").Err()
+		return nil, errors.Fmt("run post process, unable to start dut-service: %w", err)
 	}
 
 	log.Printf("Post Process: created the %s directory %s", PostProcessName, postProcessDir)
 	request := req.GetRequest()
 	if err := writePostProcessInput(inputFileName, request); err != nil {
-		return nil, errors.Annotate(err, "prepare to run postprocess: failed to create input file %s", inputFileName).Err()
+		return nil, errors.Fmt("prepare to run postprocess: failed to create input file %s: %w", inputFileName, err)
 	}
 
 	if err = services.RunPostProcessCLI(ctx,
@@ -94,15 +94,15 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPostTestRequest, crosDutCon
 		postProcessDir,
 		int32(dutService.ServicePort),
 		tokenFile); err != nil {
-		return nil, errors.Annotate(err, "run postprocess: failed to run %s CLI", PostProcessName).Err()
+		return nil, errors.Fmt("run postprocess: failed to run %s CLI: %w", PostProcessName, err)
 	}
 	resultFileName := path.Join(postProcessDir, "result.json")
 	if _, err := os.Stat(resultFileName); os.IsNotExist(err) {
-		return nil, errors.Reason("process postprocess result: result not found").Err()
+		return nil, errors.New("process postprocess result: result not found")
 	}
 	outp, err := readPostProcessOutput(resultFileName)
 	if err != nil {
-		return nil, errors.Annotate(err, "process postprocess result: failed to read postprocess output").Err()
+		return nil, errors.Fmt("process postprocess result: failed to read postprocess output: %w", err)
 	}
 	return &api.CrosToolRunnerPostTestResponse{
 		Response: outp,
@@ -113,11 +113,11 @@ func Run(ctx context.Context, req *api.CrosToolRunnerPostTestRequest, crosDutCon
 func writePostProcessInput(file string, req *api.RunActivitiesRequest) error {
 	f, err := os.Create(file)
 	if err != nil {
-		return errors.Annotate(err, "fail to create file %v", file).Err()
+		return errors.Fmt("fail to create file %v: %w", file, err)
 	}
 	m := jsonpb.Marshaler{}
 	if err := m.Marshal(f, req); err != nil {
-		return errors.Annotate(err, "fail to marshal request to file %v", file).Err()
+		return errors.Fmt("fail to marshal request to file %v: %w", file, err)
 	}
 	return nil
 }
@@ -126,7 +126,7 @@ func writePostProcessInput(file string, req *api.RunActivitiesRequest) error {
 func readPostProcessOutput(filePath string) (*api.RunActivitiesResponse, error) {
 	r, err := os.Open(filePath)
 	if err != nil {
-		return nil, errors.Annotate(err, "read output").Err()
+		return nil, errors.Fmt("read output: %w", err)
 	}
 	out := &api.RunActivitiesResponse{}
 	umrsh := common.JsonPbUnmarshaler()

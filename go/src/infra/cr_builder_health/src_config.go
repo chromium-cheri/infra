@@ -71,26 +71,26 @@ func getSrcConfig(buildCtx context.Context, gerritHost string, repoHost string, 
 	httpClient, err := authenticator.Client()
 	if err != nil {
 		step.SetSummaryMarkdown("Error in Initializing Auth")
-		return nil, errors.Annotate(err, "Initializing Auth").Err()
+		return nil, errors.Fmt("Initializing Auth: %w", err)
 	}
 
 	client, err := git.NewClient(ctx, httpClient, gerritHost, repoHost, repoName, "main")
 	if err != nil {
 		step.SetSummaryMarkdown("Error in Initializing Gitiles client")
-		return nil, errors.Annotate(err, "Initializing Gitiles client").Err()
+		return nil, errors.Fmt("Initializing Gitiles client: %w", err)
 	}
 
 	srcConfigString, err := client.GetFile(ctx, "infra/config/generated/health-specs/health-specs.json")
 	if err != nil {
 		step.SetSummaryMarkdown("Error in Downloading src config")
-		return nil, errors.Annotate(err, "Downloading src config").Err()
+		return nil, errors.Fmt("Downloading src config: %w", err)
 	}
 
 	var srcConfig SrcConfig
 	err = json.Unmarshal([]byte(srcConfigString), &srcConfig)
 	if err != nil {
 		step.SetSummaryMarkdown("Error in Unmarshalling src config")
-		return nil, errors.Annotate(err, "Unmarshalling src config").Err()
+		return nil, errors.Fmt("Unmarshalling src config: %w", err)
 	}
 
 	return &srcConfig, nil

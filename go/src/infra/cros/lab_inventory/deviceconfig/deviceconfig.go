@@ -79,7 +79,7 @@ func UpdateDatastore(ctx context.Context, client gitiles.GitilesClient, project,
 	var allCfgs device.AllConfigs
 	err := cfg2datastore.DownloadCfgProto(ctx, client, project, committish, path, &allCfgs)
 	if err != nil {
-		return errors.Annotate(err, "UpdateDatastore - %s:%s:%s", project, committish, path).Err()
+		return errors.Fmt("UpdateDatastore - %s:%s:%s: %w", project, committish, path, err)
 	}
 	cfgs := make([]proto.Message, len(allCfgs.GetConfigs()))
 	for i, c := range allCfgs.GetConfigs() {
@@ -93,7 +93,7 @@ func UpdateDatastore(ctx context.Context, client gitiles.GitilesClient, project,
 func UpdateDatastoreFromBoxster(ctx context.Context, gc git.ClientInterface, joinedConfigPath string, client gitiles.GitilesClient, project, committish, path string) error {
 	allDCs, err := getDeviceConfigs(ctx, gc, joinedConfigPath)
 	if err != nil {
-		return errors.Annotate(err, "UpdateDatastoreFromBoxster: fail to read all device configs").Err()
+		return errors.Fmt("UpdateDatastoreFromBoxster: fail to read all device configs: %w", err)
 	}
 	cfgs := make([]proto.Message, len(allDCs))
 	for i, c := range allDCs {

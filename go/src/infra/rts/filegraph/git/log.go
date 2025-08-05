@@ -60,7 +60,7 @@ func readLog(ctx context.Context, repoDir, exclude, rev string, callback func(co
 
 	// Start the process, and do not return until it is exits.
 	if err := cmd.Start(); err != nil {
-		return errors.Annotate(err, "failed to start git-log").Err()
+		return errors.Fmt("failed to start git-log: %w", err)
 	}
 	defer cmd.Wait()
 
@@ -70,7 +70,7 @@ func readLog(ctx context.Context, repoDir, exclude, rev string, callback func(co
 	}
 
 	if err := cmd.Wait(); err != nil {
-		return errors.Annotate(err, "git log failed: %s", stderr).Err()
+		return errors.Fmt("git log failed: %s: %w", stderr, err)
 	}
 	return nil
 }
@@ -132,7 +132,7 @@ func (r *logReader) ReadCommit() (commit, error) {
 	case err != nil:
 		return c, err
 	case b != ' ':
-		return c, errors.Reason("expected ' ', got %d", b).Err()
+		return c, errors.Fmt("expected ' ', got %d", b)
 	}
 
 	// Read the parent hashes, if any.
@@ -147,7 +147,7 @@ func (r *logReader) ReadCommit() (commit, error) {
 	default:
 		// This commit has parents.
 		if c.ParentHashes, err = r.readParentHashes(); err != nil {
-			return c, errors.Annotate(err, "failed to read parent hashes").Err()
+			return c, errors.Fmt("failed to read parent hashes: %w", err)
 		}
 	}
 
@@ -157,7 +157,7 @@ func (r *logReader) ReadCommit() (commit, error) {
 		return c, err
 	case hasFileChanges:
 		if c.Files, err = r.readFileChanges(); err != nil {
-			return c, errors.Annotate(err, "failed to read file changes").Err()
+			return c, errors.Fmt("failed to read file changes: %w", err)
 		}
 	}
 
@@ -212,7 +212,7 @@ func (r *logReader) readFileChange() (fc fileChange, err error) {
 	case err != nil:
 		return fc, err
 	case len(status) == 0:
-		return fc, errors.Reason("unexpectedly empty file status").Err()
+		return fc, errors.New("unexpectedly empty file status")
 	default:
 		// For renames, it might look like R90. We need only the first char.
 		fc.Status = status[0]
@@ -240,7 +240,7 @@ func (r *logReader) readHash() (string, error) {
 	}
 	ret := string(r.hashBuf[:])
 	if !lookLikeHash(ret) {
-		return "", errors.Reason("expected a hash; got %q", ret).Err()
+		return "", errors.Fmt("expected a hash; got %q", ret)
 	}
 	return ret, nil
 }

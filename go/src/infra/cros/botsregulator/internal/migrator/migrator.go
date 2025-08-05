@@ -73,11 +73,11 @@ func (m *migrator) GetMigrationConfig(ctx context.Context) (*protos.Migration, e
 	out := &protos.Migration{}
 	cfg, err := m.cfgClient.GetConfig(ctx, "services/${appid}", migrationFile, false)
 	if err != nil {
-		return nil, errors.Annotate(err, "could not fetch migration file").Err()
+		return nil, errors.Fmt("could not fetch migration file: %w", err)
 	}
 	dest := cfgclient.ProtoText(out)
 	if err := dest(cfg.Content); err != nil {
-		return nil, errors.Annotate(err, "could not parse migration file").Err()
+		return nil, errors.Fmt("could not parse migration file: %w", err)
 	}
 	return out, nil
 }

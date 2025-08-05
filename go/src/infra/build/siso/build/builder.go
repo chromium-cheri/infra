@@ -53,15 +53,17 @@ import (
 	"go.chromium.org/infra/build/siso/runtimex"
 	"go.chromium.org/infra/build/siso/scandeps"
 	"go.chromium.org/infra/build/siso/sync/semaphore"
+	"go.chromium.org/infra/build/siso/toolsupport/gccutil"
 	"go.chromium.org/infra/build/siso/toolsupport/makeutil"
+	"go.chromium.org/infra/build/siso/toolsupport/msvcutil"
 	"go.chromium.org/infra/build/siso/toolsupport/ninjautil"
 	"go.chromium.org/infra/build/siso/ui"
 )
 
 // logging labels's key.
 const (
-	logLabelKeyID        = "id"
-	logLabelKeyBacktrace = "backtrace"
+	logLabelKeyID         = "id"
+	logLabelKeyBacktraces = "backtraces"
 )
 
 // chromium recipe module expects this string.
@@ -338,7 +340,7 @@ func New(ctx context.Context, graph Graph, opts Options) (_ *Builder, err error)
 		stepSema:           semaphore.New("step", opts.Limits.Step),
 		preprocSema:        semaphore.New("preproc", opts.Limits.Preproc),
 		scanDepsSema:       semaphore.New("scandeps", opts.Limits.ScanDeps),
-		scanDeps:           scandeps.New(opts.HashFS, graph.InputDeps(ctx)),
+		scanDeps:           scandeps.New(opts.HashFS, graph.InputDeps(ctx), graph.InputsRequiringClangScandeps(ctx)),
 		localSema:          semaphore.New("localexec", opts.Limits.Local),
 		localExec:          le,
 		rewrapSema:         semaphore.New("rewrap", opts.Limits.REWrap),
@@ -588,9 +590,9 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		var restatLine string
 		if b.reapiclient != nil {
 			// fastdeps / scandeps is only used in siso native mode.
-			if stat.FastDepsSuccess != 0 || stat.FastDepsFailed != 0 || stat.ScanDepsFailed != 0 {
-				depsStatLine = fmt.Sprintf("deps log:%d logErr:%d scanErr:%d\n",
-					stat.FastDepsSuccess, stat.FastDepsFailed, stat.ScanDepsFailed)
+			if stat.FastDepsSuccess != 0 || stat.FastDepsFailed != 0 || stat.ScanDepsFailed != 0 || stat.ClangScanDeps != 0 {
+				depsStatLine = fmt.Sprintf("deps log:%d logErr:%d scanErr:%d cc-M:%d\n",
+					stat.FastDepsSuccess, stat.FastDepsFailed, stat.ScanDepsFailed, stat.ClangScanDeps)
 			}
 			restat := b.reapiclient.IOMetrics().Stats()
 			restatLine = fmt.Sprintf("reapi: ops: %d(err:%d) / r:%d(err:%d) %s / w:%d(err:%d) %s\n",
@@ -600,8 +602,8 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		}
 		if !b.reproxyExec.Used() {
 			// this stats will be shown by reproxy shutdown.
-			msg := fmt.Sprintf("\nlocal:%d remote:%d cache:%d local-upload:%d fallback:%d retry:%d skip:%d\n",
-				stat.Local+stat.NoExec, stat.Remote, stat.CacheHit, stat.LocalUpload, stat.LocalFallback, stat.RemoteRetry, stat.Skipped) +
+			msg := fmt.Sprintf("\nlocal:%d remote:%d cache:%d cache-write:%d fallback:%d retry:%d skip:%d\n",
+				stat.Local+stat.NoExec, stat.Remote, stat.CacheHit, stat.CacheWrite, stat.LocalFallback, stat.RemoteRetry, stat.Skipped) +
 				depsStatLine +
 				restatLine +
 				fsstatLine + "\n"
@@ -615,7 +617,6 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 	}()
 	semas := []*semaphore.Semaphore{
 		b.cache.sema,
-		b.cacheSema,
 		b.localSema,
 		b.remoteSema,
 		b.reproxySema,
@@ -625,6 +626,8 @@ func (b *Builder) Build(ctx context.Context, name string, args ...string) (err e
 		hashfs.ForgetMissingsSemaphore,
 		osfs.LstatSemaphore,
 		reapi.FileSemaphore,
+		gccutil.Semaphore,
+		msvcutil.Semaphore,
 		remoteexec.Semaphore,
 	}
 	b.traceEvents.Start(ctx, semas, []*iometrics.IOMetrics{
@@ -1148,9 +1151,9 @@ func (b *Builder) progressStepFallback(ctx context.Context, step *Step) {
 	b.progress.step(ctx, b, step, progressPrefixFallback+step.cmd.Desc)
 }
 
-// progressStepLocalUpload shows progress of the local-upload step.
-func (b *Builder) progressStepLocalUpload(ctx context.Context, step *Step) {
-	b.progress.step(ctx, b, step, progressPrefixLocalUpload+step.cmd.Desc)
+// progressStepCacheWrite shows progress of the cache-write step.
+func (b *Builder) progressStepCacheWrite(ctx context.Context, step *Step) {
+	b.progress.step(ctx, b, step, progressPrefixCacheWrite+step.cmd.Desc)
 }
 
 var errNotRelocatable = errors.New("request is not relocatable")

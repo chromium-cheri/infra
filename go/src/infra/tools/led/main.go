@@ -85,13 +85,13 @@ func (kitchenSupport) GenerateCommand(ctx context.Context, bb *job.Buildbucket) 
 
 	buildStr, err := (&jsonpb.Marshaler{}).MarshalToString(buildCopy)
 	if err != nil {
-		return nil, errors.Annotate(err, "serializing build").Err()
+		return nil, errors.Fmt("serializing build: %w", err)
 	}
 	buildStr = fmt.Sprintf(`{"build": %s, "hostname": %q}`, buildStr, bb.BbagentArgs.Build.Infra.Buildbucket.Hostname)
 	propStruct.Fields[bbModPropKey] = &structpb.Value{}
 	err = jsonpb.UnmarshalString(buildStr, propStruct.Fields[bbModPropKey])
 	if err != nil {
-		return nil, errors.Annotate(err, "deserializing build").Err()
+		return nil, errors.Fmt("deserializing build: %w", err)
 	}
 	propStruct.Fields["$recipe_engine/runtime"] = &structpb.Value{
 		Kind: &structpb.Value_StructValue{StructValue: &structpb.Struct{
@@ -108,10 +108,10 @@ func (kitchenSupport) GenerateCommand(ctx context.Context, bb *job.Buildbucket) 
 	var jsonBuf bytes.Buffer
 	err = (&jsonpb.Marshaler{}).Marshal(&jsonBuf, propStruct)
 	if err != nil {
-		return nil, errors.Annotate(err, "serializing input properties").Err()
+		return nil, errors.Fmt("serializing input properties: %w", err)
 	}
 	if err := json.Unmarshal(jsonBuf.Bytes(), &kitchenArgs.Properties); err != nil {
-		return nil, errors.Annotate(err, "deserializing input properties").Err()
+		return nil, errors.Fmt("deserializing input properties: %w", err)
 	}
 
 	ret := []string{"kitchen${EXECUTABLE_SUFFIX}", "cook"}
@@ -125,7 +125,7 @@ func (kitchenSupport) FromSwarmingV2(ctx context.Context, in *swarmingpb.NewTask
 	fs := flag.NewFlagSet("kitchen_cook", flag.ContinueOnError)
 	kitchenArgs.Register(fs)
 	if err := fs.Parse(ts.Properties.Command[2:]); err != nil {
-		return errors.Annotate(err, "parsing kitchen cook args").Err()
+		return errors.Fmt("parsing kitchen cook args: %w", err)
 	}
 
 	out.BbagentArgs = &bbpb.BBAgentArgs{
@@ -145,10 +145,10 @@ func (kitchenSupport) FromSwarmingV2(ctx context.Context, in *swarmingpb.NewTask
 
 	blob, err := json.Marshal(bbModProps["build"])
 	if err != nil {
-		return errors.Annotate(err, "%s['build'] -> json", bbModPropKey).Err()
+		return errors.Fmt("%s['build'] -> json: %w", bbModPropKey, err)
 	}
 	if err := jsonpb.Unmarshal(bytes.NewReader(blob), out.BbagentArgs.Build); err != nil {
-		return errors.Annotate(err, "%s['build'] -> jsonpb", bbModPropKey).Err()
+		return errors.Fmt("%s['build'] -> jsonpb: %w", bbModPropKey, err)
 	}
 
 	out.EnsureBasics()
@@ -157,7 +157,7 @@ func (kitchenSupport) FromSwarmingV2(ctx context.Context, in *swarmingpb.NewTask
 	err = jsonpb.UnmarshalString(kitchenArgs.Properties.String(),
 		out.BbagentArgs.Build.Input.Properties)
 	if err != nil {
-		return errors.Annotate(err, "populating properties").Err()
+		return errors.Fmt("populating properties: %w", err)
 	}
 
 	out.WriteProperties(map[string]any{

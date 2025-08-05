@@ -38,7 +38,7 @@ func (eng *recipeEngine) commandRun(ctx context.Context, tdir string, env enviro
 	// Pass properties in a file.
 	propertiesPath := filepath.Join(tdir, "properties.json")
 	if err := encodeJSONToPath(propertiesPath, eng.properties); err != nil {
-		return nil, errors.Annotate(err, "could not write properties file at %q", propertiesPath).Err()
+		return nil, errors.Fmt("could not write properties file at %q: %w", propertiesPath, err)
 	}
 
 	// Build our command (arguments first).
@@ -72,7 +72,7 @@ func prepareRecipeRunWorkDir(workdir string) (string, error) {
 
 	abs, err := filepath.Abs(workdir)
 	if err != nil {
-		return "", errors.Annotate(err, "could not make %q absolute", workdir).Err()
+		return "", errors.Fmt("could not make %q absolute: %w", workdir, err)
 	}
 	workdir = abs
 
@@ -81,7 +81,7 @@ func prepareRecipeRunWorkDir(workdir string) (string, error) {
 		return workdir, ensureDir(workdir)
 
 	case err != nil:
-		return "", errors.Annotate(err, "could not read dir %q", workdir).Err()
+		return "", errors.Fmt("could not read dir %q: %w", workdir, err)
 
 	case hasFiles:
 		return "", errors.Fmt("workdir %q is not empty", workdir)

@@ -190,7 +190,7 @@ func provisionChromeOSBuildLegacy(ctx context.Context, r *phosphorus.PrejobReque
 	desired := chromeOSBuildDependencyOrEmpty(r.SoftwareDependencies).ChromeOSBuild
 	found, err := bc.LoadProvisionableLabel(chromeOSBuildKey)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision chromeos legacy").Err()
+		return nil, errors.Fmt("provision chromeos legacy: %w", err)
 	}
 	if labelAlreadySatisfied(desired, found) {
 		ar, err := resetViaAutoserv(ctx, r)
@@ -198,7 +198,7 @@ func provisionChromeOSBuildLegacy(ctx context.Context, r *phosphorus.PrejobReque
 	}
 
 	if err := bc.ClearProvisionableLabel(chromeOSBuildKey); err != nil {
-		return nil, errors.Annotate(err, "provision chromeos legacy").Err()
+		return nil, errors.Fmt("provision chromeos legacy: %w", err)
 	}
 
 	ar, err := provisionViaAutoserv(ctx, "os", r, []string{fmt.Sprintf("%s:%s", chromeOSBuildKey, desired)})
@@ -206,7 +206,7 @@ func provisionChromeOSBuildLegacy(ctx context.Context, r *phosphorus.PrejobReque
 
 	if desired != "" && prejobSucceeded(resp, err) {
 		if err := bc.SetNonEmptyProvisionableLabel(chromeOSBuildKey, desired); err != nil {
-			return nil, errors.Annotate(err, "provision chromeos legacy").Err()
+			return nil, errors.Fmt("provision chromeos legacy: %w", err)
 		}
 	}
 	return resp, err
@@ -276,13 +276,13 @@ func provisionFirmwareLegacy(ctx context.Context, r *phosphorus.PrejobRequest) (
 	roDesired := roFirmwareBuildDependencyOrEmpty(r.SoftwareDependencies)
 	roFound, err := bc.LoadProvisionableLabel(roFirmwareBuildKey)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision firmware").Err()
+		return nil, errors.Fmt("provision firmware: %w", err)
 	}
 
 	rwDesired := rwFirmwareBuildDependencyOrEmpty(r.SoftwareDependencies)
 	rwFound, err := bc.LoadProvisionableLabel(rwFirmwareBuildKey)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision firmware").Err()
+		return nil, errors.Fmt("provision firmware: %w", err)
 	}
 
 	labels := whichFirmwareLabelsToProvision(roDesired, rwDesired, roFound, rwFound)
@@ -292,10 +292,10 @@ func provisionFirmwareLegacy(ctx context.Context, r *phosphorus.PrejobRequest) (
 	}
 
 	if err := bc.ClearProvisionableLabel(roFirmwareBuildKey); err != nil {
-		return nil, errors.Annotate(err, "provision firmware").Err()
+		return nil, errors.Fmt("provision firmware: %w", err)
 	}
 	if err := bc.ClearProvisionableLabel(rwFirmwareBuildKey); err != nil {
-		return nil, errors.Annotate(err, "provision firmware").Err()
+		return nil, errors.Fmt("provision firmware: %w", err)
 	}
 
 	ar, err := provisionViaAutoserv(ctx, "firmware", r, labels)
@@ -304,12 +304,12 @@ func provisionFirmwareLegacy(ctx context.Context, r *phosphorus.PrejobRequest) (
 	if prejobSucceeded(resp, err) {
 		if roDesired != "" {
 			if err := bc.SetNonEmptyProvisionableLabel(roFirmwareBuildKey, roDesired); err != nil {
-				return nil, errors.Annotate(err, "provision firmware").Err()
+				return nil, errors.Fmt("provision firmware: %w", err)
 			}
 		}
 		if rwDesired != "" {
 			if err := bc.SetNonEmptyProvisionableLabel(rwFirmwareBuildKey, rwDesired); err != nil {
-				return nil, errors.Annotate(err, "provision firmware").Err()
+				return nil, errors.Fmt("provision firmware: %w", err)
 			}
 		}
 	}
@@ -369,7 +369,7 @@ func provisionViaAutoserv(ctx context.Context, tag string, r *phosphorus.PrejobR
 
 	ar, err := atutil.RunAutoserv(ctx, j, p, os.Stdout, nil, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "run provision").Err()
+		return nil, errors.Fmt("run provision: %w", err)
 	}
 	return ar, nil
 }
@@ -389,7 +389,7 @@ func resetViaAutoserv(ctx context.Context, r *phosphorus.PrejobRequest) (*atutil
 	}
 	ar, err := atutil.RunAutoserv(ctx, j, a, os.Stdout, nil, nil)
 	if err != nil {
-		return nil, errors.Annotate(err, "run reset").Err()
+		return nil, errors.Fmt("run reset: %w", err)
 	}
 	return ar, nil
 }
@@ -412,19 +412,19 @@ func provisionChromeOSBuildViaTLS(ctx context.Context, bt *tls.BackgroundTLS, r 
 	hostInfoFileDir := r.Config.GetTask().GetResultsDir()
 	err := atutil.AddProvisionDetailsToHostInfoFile(ctx, bt, hostInfoFileDir, r.DutHostname, desired.ChromeOSBucket, desired.ChromeOSBuild)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+		return nil, errors.Fmt("provision chromeos via tls: %w", err)
 	}
 
 	logging.Infof(ctx, "Copying host file")
 	hostSubDir := fmt.Sprintf("provision_%s_os", r.DutHostname)
 	fullHostPath := filepath.Join(r.Config.Task.ResultsDir, hostSubDir)
 	if err := atutil.LinkHostInfoFile(hostInfoFileDir, fullHostPath, r.DutHostname); err != nil {
-		return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+		return nil, errors.Fmt("provision chromeos via tls: %w", err)
 	}
 
 	logging.Infof(ctx, "Starting to provision Chrome OS via TLS.")
 	if err := bc.ClearProvisionableLabel(chromeOSBuildKey); err != nil {
-		return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+		return nil, errors.Fmt("provision chromeos via tls: %w", err)
 	}
 
 	c := tlsapi.NewCommonClient(bt.Client)
@@ -444,17 +444,17 @@ func provisionChromeOSBuildViaTLS(ctx context.Context, bt *tls.BackgroundTLS, r 
 	if err != nil {
 		// Errors here indicate a failure in starting the operation, not failure
 		// in the provision attempt.
-		return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+		return nil, errors.Fmt("provision chromeos via tls: %w", err)
 	}
 
 	resp, err := waitForOp(ctx, bt, op)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+		return nil, errors.Fmt("provision chromeos via tls: %w", err)
 	}
 
 	if desired.ChromeOSBuild != "" && prejobSucceeded(resp, err) {
 		if err := bc.SetNonEmptyProvisionableLabel(chromeOSBuildKey, desired.ChromeOSBuild); err != nil {
-			return nil, errors.Annotate(err, "provision chromeos via tls").Err()
+			return nil, errors.Fmt("provision chromeos via tls: %w", err)
 		}
 	}
 	return resp, nil
@@ -494,7 +494,7 @@ func provisionLacros(ctx context.Context, bt *tls.BackgroundTLS, r *phosphorus.P
 
 	logging.Infof(ctx, "Starting to provision LaCrOS.")
 	if err := bc.ClearProvisionableLabel(lacrosPathKey); err != nil {
-		return nil, errors.Annotate(err, "provision lacros").Err()
+		return nil, errors.Fmt("provision lacros: %w", err)
 	}
 
 	c := tlsapi.NewCommonClient(bt.Client)
@@ -512,17 +512,17 @@ func provisionLacros(ctx context.Context, bt *tls.BackgroundTLS, r *phosphorus.P
 	if err != nil {
 		// Errors here indicate a failure in starting the operation, not failure
 		// in the provision attempt.
-		return nil, errors.Annotate(err, "provision lacros").Err()
+		return nil, errors.Fmt("provision lacros: %w", err)
 	}
 
 	resp, err := waitForOp(ctx, bt, op)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision lacros").Err()
+		return nil, errors.Fmt("provision lacros: %w", err)
 	}
 
 	if desired != "" && prejobSucceeded(resp, err) {
 		if err := bc.SetNonEmptyProvisionableLabel(lacrosPathKey, desired); err != nil {
-			return nil, errors.Annotate(err, "provision lacros").Err()
+			return nil, errors.Fmt("provision lacros: %w", err)
 		}
 	}
 	return resp, nil

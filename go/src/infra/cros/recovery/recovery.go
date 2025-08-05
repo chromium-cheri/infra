@@ -116,6 +116,10 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 	if err != nil {
 		return errors.Annotate(err, "run resource %q", resource).Err()
 	}
+	dutCopy, err := deepCopyDUT(dut)
+	if err != nil {
+		scopes.PutConfigParam(ctx, "original_dut_info", dutCopy)
+	}
 	if runMetric != nil {
 		runMetric.Board = dut.GetBoard()
 		runMetric.Model = dut.GetModel()
@@ -150,6 +154,23 @@ func runResource(ctx context.Context, resource string, runMetric *metrics.Action
 		return errors.Fmt("run recovery: %w", errors.MultiError(errs))
 	}
 	return nil
+}
+
+// deepCopyDUT creates a deep copy of a *tlw.Dut struct.
+func deepCopyDUT(dut *tlw.Dut) (*tlw.Dut, error) {
+	if dut == nil {
+		return nil, nil
+	}
+	var dutCopy *tlw.Dut
+	data, err := json.Marshal(dut)
+	if err != nil {
+		return nil, err
+	}
+	err = json.Unmarshal(data, &dutCopy)
+	if err != nil {
+		return nil, err
+	}
+	return dutCopy, nil
 }
 
 // retrieveResources retrieves a list of target resources.

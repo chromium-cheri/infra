@@ -139,7 +139,7 @@ func scheduleOneBatch(ctx context.Context, bbClient bbpb.BuildsClient, idx, batc
 	req := generateScheduleRequest(cbs.Builder, cbs.WaitForChildren, batchSize)
 	res, err := bbClient.Batch(ctx, req)
 	if err != nil {
-		return nil, errors.Annotate(err, "batch %d", idx).Err()
+		return nil, errors.Fmt("batch %d: %w", idx, err)
 	}
 
 	summary := make([]string, 0, batchSize)
@@ -156,7 +156,7 @@ func scheduleOneBatch(ctx context.Context, bbClient bbpb.BuildsClient, idx, batc
 	log := step.Log("response")
 	marsh := jsonpb.Marshaler{Indent: "  "}
 	if err = marsh.Marshal(log, res); err != nil {
-		return nil, errors.Annotate(err, "failed to marshal proto").Err()
+		return nil, errors.Fmt("failed to marshal proto: %w", err)
 	}
 
 	secs := randomSecs(cbs.SleepMinSec, cbs.SleepMaxSec)
@@ -226,7 +226,7 @@ func getBuild(ctx context.Context, bbClient bbpb.BuildsClient, bID int64) (bool,
 	}
 	bld, err := bbClient.GetBuild(ctx, req)
 	if err != nil {
-		return false, errors.Annotate(err, "get build %d", bID).Err()
+		return false, errors.Fmt("get build %d: %w", bID, err)
 	}
 	if bld != nil && protoutil.IsEnded(bld.Status) {
 		return true, nil
@@ -290,7 +290,7 @@ func searchBuildStep(ctx context.Context, stepName string, bbClient bbpb.BuildsC
 	log := step.Log("response")
 	marsh := jsonpb.Marshaler{Indent: "  "}
 	if err = marsh.Marshal(log, res); err != nil {
-		return errors.Annotate(err, "failed to marshal proto").Err()
+		return errors.Fmt("failed to marshal proto: %w", err)
 	}
 	secs := randomSecs(sbs.SleepMinSec, sbs.SleepMaxSec)
 	clock.Sleep(ctx, time.Duration(secs)*time.Second)
@@ -380,7 +380,7 @@ func getMostRecentRootBuild(ctx context.Context, bbClient bbpb.BuildsClient) (in
 		return 0, err
 	}
 	if len(res.GetBuilds()) == 0 {
-		return 0, errors.Reason("got empty search build response").Err()
+		return 0, errors.New("got empty search build response")
 	}
 	return res.Builds[0].Id, nil
 }
@@ -426,7 +426,7 @@ func searchBuilds(ctx context.Context, bbClient bbpb.BuildsClient, inputs *fakeb
 
 	for i := range steps {
 		if err := SearchBuildsByGerritChange(ctx, bbClient, sbs, i); err != nil {
-			return errors.Annotate(err, "search build %d", i).Err()
+			return errors.Fmt("search build %d: %w", i, err)
 		}
 	}
 	return nil

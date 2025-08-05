@@ -61,7 +61,7 @@ func Prepare(ctx context.Context, in *Info, mt metrics.Metrics, lg logger.Logger
 
 	ctrInfo, err := ctr.Init(ctx, in.RootDir)
 	if err != nil {
-		return nil, nil, errors.Annotate(err, "prepare cft").Err()
+		return nil, nil, errors.Fmt("prepare cft: %w", err)
 	}
 	closer := func(nCtx context.Context) error {
 		return stop(nCtx, ctrInfo, in, mt, lg)
@@ -95,7 +95,7 @@ func stop(ctx context.Context, ctrInfo ctr.ServiceInfo, in *Info, mt metrics.Met
 	}
 	if err := ctrInfo.Stop(ctx); err != nil {
 		lg.Debugf("CTF stop failed: %s", err)
-		return errors.Annotate(err, "stop cft").Err()
+		return errors.Fmt("stop cft: %w", err)
 	}
 	lg.Infof("CTR stopped!")
 	return nil

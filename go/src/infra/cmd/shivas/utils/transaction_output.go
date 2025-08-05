@@ -23,10 +23,10 @@ func PrintExistingAsset(ctx context.Context, ic ufsAPI.FleetClient, name string)
 		Name: ufsUtil.AddPrefix(ufsUtil.AssetCollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get asset").Err()
+		return nil, errors.Fmt("Failed to get asset: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The asset before delete/update:")
@@ -40,10 +40,10 @@ func PrintExistingMachine(ctx context.Context, ic ufsAPI.FleetClient, name strin
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get machine").Err()
+		return nil, errors.Fmt("Failed to get machine: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The machine before delete/update:")
@@ -57,13 +57,13 @@ func PrintExistingAttachedDeviceMachine(ctx context.Context, ic ufsAPI.FleetClie
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get attached device machine").Err()
+		return nil, errors.Fmt("Failed to get attached device machine: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	if res.GetAttachedDevice() == nil {
-		return nil, errors.Reason("Machine %s is not an attached device machine.", name).Err()
+		return nil, errors.Fmt("Machine %s is not an attached device machine.", name)
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The attached device machine before delete/update:")
@@ -77,13 +77,13 @@ func PrintExistingDevboardMachine(ctx context.Context, ic ufsAPI.FleetClient, na
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineCollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get devboard machine").Err()
+		return nil, errors.Fmt("Failed to get devboard machine: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	if res.GetDevboard() == nil {
-		return nil, errors.Reason("Machine %s is not an devboard machine.", name).Err()
+		return nil, errors.Fmt("Machine %s is not an devboard machine.", name)
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The devboard machine before delete/update:")
@@ -150,10 +150,10 @@ func PrintExistingDrac(ctx context.Context, ic ufsAPI.FleetClient, name string) 
 	})
 
 	if err != nil {
-		return errors.Annotate(err, "Failed to get drac").Err()
+		return errors.Fmt("Failed to get drac: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 
@@ -170,10 +170,10 @@ func PrintExistingNic(ctx context.Context, ic ufsAPI.FleetClient, name string) e
 		Name: ufsUtil.AddPrefix(ufsUtil.NicCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get nic").Err()
+		return errors.Fmt("Failed to get nic: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The nic before delete/update:")
@@ -187,10 +187,10 @@ func PrintExistingRack(ctx context.Context, ic ufsAPI.FleetClient, name string) 
 		Name: ufsUtil.AddPrefix(ufsUtil.RackCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get rack").Err()
+		return errors.Fmt("Failed to get rack: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The rack before delete/update:")
@@ -204,10 +204,10 @@ func PrintExistingKVM(ctx context.Context, ic ufsAPI.FleetClient, name string) e
 		Name: ufsUtil.AddPrefix(ufsUtil.KVMCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get kvm").Err()
+		return errors.Fmt("Failed to get kvm: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The kvm before delete/update:")
@@ -221,10 +221,10 @@ func PrintExistingRPM(ctx context.Context, ic ufsAPI.FleetClient, name string) e
 		Name: ufsUtil.AddPrefix(ufsUtil.RPMCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get rpm").Err()
+		return errors.Fmt("Failed to get rpm: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The rpm before delete/update:")
@@ -238,10 +238,10 @@ func PrintExistingSwitch(ctx context.Context, ic ufsAPI.FleetClient, name string
 		Name: ufsUtil.AddPrefix(ufsUtil.SwitchCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get switch").Err()
+		return errors.Fmt("Failed to get switch: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The switch before delete/update:")
@@ -255,10 +255,10 @@ func PrintExistingHost(ctx context.Context, ic ufsAPI.FleetClient, name string) 
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get host").Err()
+		return nil, errors.Fmt("Failed to get host: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The host before delete/update:")
@@ -273,13 +273,13 @@ func PrintExistingAttachedDeviceHost(ctx context.Context, ic ufsAPI.FleetClient,
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get attached device host").Err()
+		return nil, errors.Fmt("Failed to get attached device host: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	if res.GetAttachedDeviceLse() == nil {
-		return nil, errors.Reason("Host %s is not an attached device host.", name).Err()
+		return nil, errors.Fmt("Host %s is not an attached device host.", name)
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The attached device host before delete/update:")
@@ -293,13 +293,13 @@ func PrintExistingDevboardLSE(ctx context.Context, ic ufsAPI.FleetClient, name s
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, name),
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to get devboard LSE").Err()
+		return nil, errors.Fmt("Failed to get devboard LSE: %w", err)
 	}
 	if res == nil {
-		return nil, errors.Reason("The returned resp is empty").Err()
+		return nil, errors.New("The returned resp is empty")
 	}
 	if res.GetChromeosMachineLse().GetDeviceLse().GetDevboard() == nil {
-		return nil, errors.Reason("Host %s is not a devboard LSE.", name).Err()
+		return nil, errors.Fmt("Host %s is not a devboard LSE.", name)
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The attached device host before delete/update:")
@@ -326,10 +326,10 @@ func PrintExistingDUT(ctx context.Context, ic ufsAPI.FleetClient, name string) e
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSECollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get DUT").Err()
+		return errors.Fmt("Failed to get DUT: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The DUT before delete/update:")
@@ -343,10 +343,10 @@ func PrintExistingVM(ctx context.Context, ic ufsAPI.FleetClient, name string) er
 		Name: ufsUtil.AddPrefix(ufsUtil.VMCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get vm").Err()
+		return errors.Fmt("Failed to get vm: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The vm before delete/update:")
@@ -373,10 +373,10 @@ func PrintExistingVlan(ctx context.Context, ic ufsAPI.FleetClient, name string) 
 		Name: ufsUtil.AddPrefix(ufsUtil.VlanCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get vlan").Err()
+		return errors.Fmt("Failed to get vlan: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The vlan before delete/update:")
@@ -390,10 +390,10 @@ func PrintExistingPlatform(ctx context.Context, ic ufsAPI.FleetClient, name stri
 		Name: ufsUtil.AddPrefix(ufsUtil.ChromePlatformCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get chrome platform").Err()
+		return errors.Fmt("Failed to get chrome platform: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The chrome platform before delete/update:")
@@ -407,10 +407,10 @@ func PrintExistingMachinePrototype(ctx context.Context, ic ufsAPI.FleetClient, n
 		Name: ufsUtil.AddPrefix(ufsUtil.MachineLSEPrototypeCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get machine lse prototype").Err()
+		return errors.Fmt("Failed to get machine lse prototype: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The machine lse prototype before delete/update:")
@@ -424,10 +424,10 @@ func PrintExistingRackPrototype(ctx context.Context, ic ufsAPI.FleetClient, name
 		Name: ufsUtil.AddPrefix(ufsUtil.RackLSEPrototypeCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get rack lse prototype").Err()
+		return errors.Fmt("Failed to get rack lse prototype: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The rack lse prototype before delete/update:")
@@ -441,10 +441,10 @@ func PrintExistingCachingService(ctx context.Context, ic ufsAPI.FleetClient, nam
 		Name: ufsUtil.AddPrefix(ufsUtil.CachingServiceCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get CachingService").Err()
+		return errors.Fmt("Failed to get CachingService: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The CachingService before delete/update:")
@@ -458,10 +458,10 @@ func PrintExistingSchedulingUnit(ctx context.Context, ic ufsAPI.FleetClient, nam
 		Name: ufsUtil.AddPrefix(ufsUtil.SchedulingUnitCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get SchedulingUnit").Err()
+		return errors.Fmt("Failed to get SchedulingUnit: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The SchedulingUnit before delete/update:")
@@ -475,10 +475,10 @@ func PrintExistingDefaultWifi(ctx context.Context, ic ufsAPI.FleetClient, name s
 		Name: ufsUtil.AddPrefix(ufsUtil.DefaultWifiCollection, name),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get DefaultWifi").Err()
+		return errors.Fmt("Failed to get DefaultWifi: %w", err)
 	}
 	if res == nil {
-		return errors.Reason("The returned resp is empty").Err()
+		return errors.New("The returned resp is empty")
 	}
 	res.Name = ufsUtil.RemovePrefix(res.Name)
 	fmt.Println("The DefaultWifi before delete/update:")

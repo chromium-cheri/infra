@@ -49,7 +49,7 @@ func NewClient(ctx context.Context, pool string) (*Client, error) {
 	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
 	hc, err := a.Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "setting up DM PRPC client").Err()
+		return nil, errors.Fmt("setting up DM PRPC client: %w", err)
 	}
 	pc := &prpc.Client{
 		C:    hc,
@@ -63,15 +63,17 @@ func NewClient(ctx context.Context, pool string) (*Client, error) {
 
 // Extend extends the lease with the given ID by the given duration, and returns
 // the new deadline.
-func (c *Client) Extend(ctx context.Context, leaseID string, dur time.Duration) (time.Time, error) {
+func (c *Client) Extend(ctx context.Context, leaseID string, dur time.Duration, userPayload map[string]string) (time.Time, error) {
 	req := &api.ExtendLeaseRequest{
 		LeaseId:        leaseID,
 		ExtendDuration: durationpb.New(dur),
 		IdempotencyKey: uuid.New().String(),
+		UserPayload:    userPayload,
 	}
+
 	res, err := c.pc.ExtendLease(ctx, req)
 	if err != nil {
-		return time.Time{}, errors.Annotate(err, "making ExtendLease request to Device Manager").Err()
+		return time.Time{}, errors.Fmt("making ExtendLease request to Device Manager: %w", err)
 	}
 	return res.ExpirationTime.AsTime(), nil
 }
@@ -81,7 +83,7 @@ func (c *Client) Release(ctx context.Context, leaseID string) error {
 	req := &api.ReleaseDeviceRequest{LeaseId: leaseID}
 	_, err := c.pc.ReleaseDevice(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "making ReleaseDevice request to Device Manager").Err()
+		return errors.Fmt("making ReleaseDevice request to Device Manager: %w", err)
 	}
 	return nil
 }

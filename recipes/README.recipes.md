@@ -1889,11 +1889,11 @@ Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
 
 &mdash; **def [build\_main](/recipes/recipes/infra_continuous.py#246)(api, checkout, buildername, project_name, repo_url, rev):**
 
-&mdash; **def [run\_python\_tests](/recipes/recipes/infra_continuous.py#338)(api, checkout, project_name):**
+&mdash; **def [run\_python\_tests](/recipes/recipes/infra_continuous.py#340)(api, checkout, project_name):**
 
 &mdash; **def [should\_run\_python\_tests](/recipes/recipes/infra_continuous.py#197)(api, builder_name):**
 
-&mdash; **def [sort\_variants](/recipes/recipes/infra_continuous.py#316)(p):**
+&mdash; **def [sort\_variants](/recipes/recipes/infra_continuous.py#318)(p):**
 
 Sorts a list of CIPD build variants by "most interesting first".
 
@@ -1911,7 +1911,7 @@ To use this step your UI must have:
   1. A `Makefile` that contains a `build` command.
   2. A `lint` npm script in the `package.json` file.
 
-&mdash; **def [RunFrontendBuildAndLint](/recipes/recipes/infra_frontend_tester.py#174)(api, cwd, app_name):**
+&mdash; **def [RunFrontendBuildAndLint](/recipes/recipes/infra_frontend_tester.py#175)(api, cwd, app_name):**
 
 &mdash; **def [RunFrontendTests](/recipes/recipes/infra_frontend_tester.py#156)(api, cwd, app_name, module_name=None):**
 
@@ -1937,7 +1937,7 @@ then this function will run those commands on the UI too.
 
 &mdash; **def [RunSteps](/recipes/recipes/infra_frontend_tester.py#26)(api):**
 
-&mdash; **def [RunSwarmingUITests](/recipes/recipes/infra_frontend_tester.py#168)(api, root_path):**
+&mdash; **def [RunSwarmingUITests](/recipes/recipes/infra_frontend_tester.py#169)(api, root_path):**
 ### *recipes* / [infra\_repo\_trybot](/recipes/recipes/infra_repo_trybot.py)
 
 [DEPS](/recipes/recipes/infra_repo_trybot.py#11): [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/osx\_sdk][depot_tools/recipe_modules/osx_sdk], [infra\_checkout](#recipe_modules-infra_checkout), [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/defer][recipe_engine/recipe_modules/defer], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/resultdb][recipe_engine/recipe_modules/resultdb], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/step][recipe_engine/recipe_modules/step]
@@ -2257,45 +2257,45 @@ This recipe executes offline_winpe_customization.
 
 &mdash; **def [RunSteps](/recipes/recipe_modules/zip/examples/full.py#17)(api):**
 
-[depot_tools/recipe_modules/bot_update]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-bot_update
-[depot_tools/recipe_modules/depot_tools]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-depot_tools
-[depot_tools/recipe_modules/gclient]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-gclient
-[depot_tools/recipe_modules/gerrit]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-gerrit
-[depot_tools/recipe_modules/git]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-git
-[depot_tools/recipe_modules/git_cl]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-git_cl
-[depot_tools/recipe_modules/gitiles]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-gitiles
-[depot_tools/recipe_modules/gsutil]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-gsutil
-[depot_tools/recipe_modules/osx_sdk]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-osx_sdk
-[depot_tools/recipe_modules/presubmit]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-presubmit
-[depot_tools/recipe_modules/tryserver]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-tryserver
-[depot_tools/recipe_modules/windows_sdk]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/d85491b0a1dcb82dd8e124a876ecd7e3d50dc5e8/recipes/README.recipes.md#recipe_modules-windows_sdk
-[recipe_engine/recipe_modules/archive]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-archive
-[recipe_engine/recipe_modules/assertions]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-assertions
-[recipe_engine/recipe_modules/bcid_reporter]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-bcid_reporter
-[recipe_engine/recipe_modules/buildbucket]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-buildbucket
-[recipe_engine/recipe_modules/cipd]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-cipd
-[recipe_engine/recipe_modules/commit_position]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-commit_position
-[recipe_engine/recipe_modules/context]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-context
-[recipe_engine/recipe_modules/cv]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-cv
-[recipe_engine/recipe_modules/defer]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-defer
-[recipe_engine/recipe_modules/file]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-file
-[recipe_engine/recipe_modules/findings]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-findings
-[recipe_engine/recipe_modules/futures]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-futures
-[recipe_engine/recipe_modules/golang]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-golang
-[recipe_engine/recipe_modules/json]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-json
-[recipe_engine/recipe_modules/led]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-led
-[recipe_engine/recipe_modules/nodejs]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-nodejs
-[recipe_engine/recipe_modules/path]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-path
-[recipe_engine/recipe_modules/platform]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-platform
-[recipe_engine/recipe_modules/properties]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-properties
-[recipe_engine/recipe_modules/proto]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-proto
-[recipe_engine/recipe_modules/random]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-random
-[recipe_engine/recipe_modules/raw_io]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-raw_io
-[recipe_engine/recipe_modules/resultdb]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-resultdb
-[recipe_engine/recipe_modules/runtime]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-runtime
-[recipe_engine/recipe_modules/service_account]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-service_account
-[recipe_engine/recipe_modules/step]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-step
-[recipe_engine/recipe_modules/time]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-time
-[recipe_engine/recipe_modules/tricium]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-tricium
-[recipe_engine/recipe_modules/url]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/README.recipes.md#recipe_modules-url
-[recipe_engine/wkt/RecipeApi]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/bc06935c888a6251947469304684e85ec9d81d60/recipe_engine/recipe_api.py#433
+[depot_tools/recipe_modules/bot_update]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-bot_update
+[depot_tools/recipe_modules/depot_tools]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-depot_tools
+[depot_tools/recipe_modules/gclient]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-gclient
+[depot_tools/recipe_modules/gerrit]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-gerrit
+[depot_tools/recipe_modules/git]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-git
+[depot_tools/recipe_modules/git_cl]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-git_cl
+[depot_tools/recipe_modules/gitiles]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-gitiles
+[depot_tools/recipe_modules/gsutil]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-gsutil
+[depot_tools/recipe_modules/osx_sdk]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-osx_sdk
+[depot_tools/recipe_modules/presubmit]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-presubmit
+[depot_tools/recipe_modules/tryserver]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-tryserver
+[depot_tools/recipe_modules/windows_sdk]: https://chromium.googlesource.com/chromium/tools/depot_tools.git/+/1feab63934b3848fd38fe3a7df5c68d15bdeebb1/recipes/README.recipes.md#recipe_modules-windows_sdk
+[recipe_engine/recipe_modules/archive]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-archive
+[recipe_engine/recipe_modules/assertions]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-assertions
+[recipe_engine/recipe_modules/bcid_reporter]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-bcid_reporter
+[recipe_engine/recipe_modules/buildbucket]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-buildbucket
+[recipe_engine/recipe_modules/cipd]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-cipd
+[recipe_engine/recipe_modules/commit_position]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-commit_position
+[recipe_engine/recipe_modules/context]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-context
+[recipe_engine/recipe_modules/cv]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-cv
+[recipe_engine/recipe_modules/defer]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-defer
+[recipe_engine/recipe_modules/file]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-file
+[recipe_engine/recipe_modules/findings]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-findings
+[recipe_engine/recipe_modules/futures]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-futures
+[recipe_engine/recipe_modules/golang]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-golang
+[recipe_engine/recipe_modules/json]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-json
+[recipe_engine/recipe_modules/led]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-led
+[recipe_engine/recipe_modules/nodejs]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-nodejs
+[recipe_engine/recipe_modules/path]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-path
+[recipe_engine/recipe_modules/platform]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-platform
+[recipe_engine/recipe_modules/properties]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-properties
+[recipe_engine/recipe_modules/proto]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-proto
+[recipe_engine/recipe_modules/random]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-random
+[recipe_engine/recipe_modules/raw_io]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-raw_io
+[recipe_engine/recipe_modules/resultdb]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-resultdb
+[recipe_engine/recipe_modules/runtime]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-runtime
+[recipe_engine/recipe_modules/service_account]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-service_account
+[recipe_engine/recipe_modules/step]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-step
+[recipe_engine/recipe_modules/time]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-time
+[recipe_engine/recipe_modules/tricium]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-tricium
+[recipe_engine/recipe_modules/url]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/README.recipes.md#recipe_modules-url
+[recipe_engine/wkt/RecipeApi]: https://chromium.googlesource.com/infra/luci/recipes-py.git/+/f301b5a70f1a51ba75c42a4c34f679d98d104eb3/recipe_engine/recipe_api.py#433

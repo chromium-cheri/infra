@@ -174,7 +174,9 @@ func GetServerAddress(endpoint *labapi.IpEndpoint) string {
 // GetFreePort finds an available port on the running OS
 // to prevent collisions between services
 func GetFreePort() uint16 {
-	l, err := net.Listen("tcp", ":0")
+	var lc net.ListenConfig
+	l, err := lc.Listen(context.Background(), "tcp", ":0")
+
 	defer l.Close()
 	if err != nil {
 		log.Fatalf("Failed to get port, %s", err)

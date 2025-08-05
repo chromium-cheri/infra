@@ -38,7 +38,7 @@ func (g *gcepProvider) get(ctx context.Context, configID string) (*gcepAPI.Confi
 		Id: configID,
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "could not GET the config: %s", configID).Err()
+		return nil, errors.Fmt("could not GET the config: %s: %w", configID, err)
 	}
 	return res, nil
 }
@@ -53,7 +53,7 @@ func (g *gcepProvider) update(ctx context.Context, cf *gcepAPI.Config, cfID stri
 		},
 	})
 	if err != nil {
-		return errors.Annotate(err, "could not UPDATE the config: %s", cf).Err()
+		return errors.Fmt("could not UPDATE the config: %s: %w", cf, err)
 	}
 	return nil
 }

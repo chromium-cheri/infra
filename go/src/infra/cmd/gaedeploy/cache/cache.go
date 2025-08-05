@@ -56,14 +56,14 @@ type Cache struct {
 func (c *Cache) WithTarball(ctx context.Context, src source.Source, cb func(path string) error) error {
 	entryDir := filepath.Join(c.Root, hex.EncodeToString(src.SHA256()))
 	if err := os.MkdirAll(entryDir, 0700); err != nil {
-		return errors.Annotate(err, "failed to create a directory for the tarball").Err()
+		return errors.Fmt("failed to create a directory for the tarball: %w", err)
 	}
 
 	// Enter the global critical section to avoid weird cache states when
 	// unpacking the tarball due to concurrent execution of multiple processes.
 	unlockFS, err := lockFS(ctx, filepath.Join(entryDir, "lock"), 5*time.Minute)
 	if err != nil {
-		return errors.Annotate(err, "failed to grab the FS lock").Err()
+		return errors.Fmt("failed to grab the FS lock: %w", err)
 	}
 	unlocked := false
 	unlock := func() {
@@ -85,20 +85,20 @@ func (c *Cache) WithTarball(ctx context.Context, src source.Source, cb func(path
 		m.Touched = now
 	})
 	if err != nil {
-		return errors.Annotate(err, "failed to update the cache metadata file").Err()
+		return errors.Fmt("failed to update the cache metadata file: %w", err)
 	}
 
 	// Fetch and unpack the tarball if haven't done it yet.
 	tarballDir := filepath.Join(entryDir, "data")
 	if _, err := os.Stat(tarballDir); err != nil {
 		if !os.IsNotExist(err) {
-			return errors.Annotate(err, "failed to check presence of the unpacked tarball").Err()
+			return errors.Fmt("failed to check presence of the unpacked tarball: %w", err)
 		}
 
 		// Prepare a temp file to download the tarball into.
 		tmp, err := os.CreateTemp(entryDir, "tmp_*.tar.gz")
 		if err != nil {
-			return errors.Annotate(err, "failed to create a temp file to fetch the tarball into").Err()
+			return errors.Fmt("failed to create a temp file to fetch the tarball into: %w", err)
 		}
 		tmpName := tmp.Name()
 		tmp.Close() // we are only after the file name
@@ -115,7 +115,7 @@ func (c *Cache) WithTarball(ctx context.Context, src source.Source, cb func(path
 		// into `tarballDir` on success.
 		stagingDir, err := os.MkdirTemp(entryDir, "tmp_data_*")
 		if err != nil {
-			return errors.Annotate(err, "failed to create a temp directory to unpack the tarball into").Err()
+			return errors.Fmt("failed to create a temp directory to unpack the tarball into: %w", err)
 		}
 		nukeStagingDir := func() {
 			if err := os.RemoveAll(stagingDir); err != nil {
@@ -133,7 +133,7 @@ func (c *Cache) WithTarball(ctx context.Context, src source.Source, cb func(path
 
 		if err := os.Rename(stagingDir, tarballDir); err != nil {
 			nukeStagingDir()
-			return errors.Annotate(err, "failed to move the staging directory into its final place").Err()
+			return errors.Fmt("failed to move the staging directory into its final place: %w", err)
 		}
 	} else {
 		logging.Infof(ctx, "Found the unpackaged tarball in the cache.")
@@ -153,7 +153,7 @@ func (c *Cache) Trim(ctx context.Context, keep int) error {
 
 	files, err := os.ReadDir(c.Root)
 	if err != nil && !os.IsNotExist(err) {
-		return errors.Annotate(err, "failed to scan the cache directory").Err()
+		return errors.Fmt("failed to scan the cache directory: %w", err)
 	}
 
 	type entry struct {
@@ -205,7 +205,7 @@ func (c *Cache) Trim(ctx context.Context, keep int) error {
 
 	logging.Infof(ctx, "Trimmed %d entries.", done)
 	if done != len(entries)-keep {
-		return errors.Reason("failed to delete some cache entries, see logs").Err()
+		return errors.New("failed to delete some cache entries, see logs")
 	}
 	return nil
 }
@@ -220,12 +220,12 @@ func removeDir(path string) error {
 	if !strings.HasPrefix(base, "del_") {
 		rnd := [8]byte{}
 		if _, err := rand.Read(rnd[:]); err != nil {
-			return errors.Annotate(err, "failed to generate random suffix").Err()
+			return errors.Fmt("failed to generate random suffix: %w", err)
 		}
 		newPath = filepath.Join(dir,
 			fmt.Sprintf("del_%d_%s_%s", os.Getpid(), hex.EncodeToString(rnd[:]), base))
 		if err := os.Rename(path, newPath); err != nil {
-			return errors.Annotate(err, "failed to rename the directory before deleting it").Err()
+			return errors.Fmt("failed to rename the directory before deleting it: %w", err)
 		}
 	}
 	return os.RemoveAll(newPath)

@@ -23,16 +23,16 @@ import (
 func encodeJSONToPath(path string, obj any) (err error) {
 	fd, err := os.Create(path)
 	if err != nil {
-		return errors.Annotate(err, "failed to create output file").Err()
+		return errors.Fmt("failed to create output file: %w", err)
 	}
 	defer func() {
 		closeErr := fd.Close()
 		if closeErr != nil && err == nil {
-			err = errors.Annotate(closeErr, "failed to close output file").Err()
+			err = errors.Fmt("failed to close output file: %w", closeErr)
 		}
 	}()
 	if err = json.NewEncoder(fd).Encode(obj); err != nil {
-		return errors.Annotate(err, "failed to write encoded object").Err()
+		return errors.Fmt("failed to write encoded object: %w", err)
 	}
 	return nil
 }
@@ -41,7 +41,7 @@ func encodeJSONToPath(path string, obj any) (err error) {
 // Returned errors are annotated.
 func ensureDir(path string) error {
 	if err := os.MkdirAll(path, 0755); err != nil && !os.IsExist(err) {
-		return errors.Annotate(err, "could not create temp dir %q", path).Err()
+		return errors.Fmt("could not create temp dir %q: %w", path, err)
 	}
 	return nil
 }
@@ -57,7 +57,7 @@ func dirHasFiles(path string) (bool, error) {
 
 	names, err := dir.Readdirnames(1)
 	if err != nil && err != io.EOF {
-		return false, errors.Annotate(err, "could not read dir %q", path).Err()
+		return false, errors.Fmt("could not read dir %q: %w", path, err)
 	}
 
 	return len(names) > 0, nil

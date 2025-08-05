@@ -51,7 +51,7 @@ type loggerImpl struct {
 // NewLogger creates a custom logger config with custom formatter.
 func NewLogger(ctx context.Context, callDepth int, logDir string, stdLevel logging.Level, format string, createFiles bool) (_ context.Context, _ Logger, rErr error) {
 	if format == "" {
-		return ctx, nil, errors.Reason("create logger: format not specified").Err()
+		return ctx, nil, errors.New("create logger: format not specified")
 	}
 	l := &loggerImpl{
 		logDir:    logDir,
@@ -69,10 +69,10 @@ func NewLogger(ctx context.Context, callDepth int, logDir string, stdLevel loggi
 		var err error
 		// For demo purposes, create two backend for os.Stderr.
 		if filtereds, err = l.createFileLogger(ctx, createFile, filtereds, logging.Info); err != nil {
-			return ctx, l, errors.Annotate(err, "create logger").Err()
+			return ctx, l, errors.Fmt("create logger: %w", err)
 		}
 		if filtereds, err = l.createFileLogger(ctx, createFile, filtereds, logging.Debug); err != nil {
-			return ctx, l, errors.Annotate(err, "create logger").Err()
+			return ctx, l, errors.Fmt("create logger: %w", err)
 		}
 	}
 	stdConfig := gologger.LoggerConfig{
@@ -91,7 +91,7 @@ func (l *loggerImpl) createFileLogger(ctx context.Context, fc fileCreator, filte
 	fn := fmt.Sprintf("log.%s", level)
 	w, c, err := fc(ctx, l.logDir, fn)
 	if err != nil {
-		return filtereds, errors.Annotate(err, "logger for %s", fn).Err()
+		return filtereds, errors.Fmt("logger for %s: %w", fn, err)
 	}
 	// Always register closer first!
 	l.closers = append(l.closers, c)
@@ -146,7 +146,7 @@ func (l *loggerImpl) Errorf(format string, args ...any) {
 // The logger will write only to the last registered step's logger.
 func (l *loggerImpl) RegisterStepLog(ctx context.Context, w io.Writer) (logger.StepLogCloser, error) {
 	if w == nil {
-		return nil, errors.Reason("register step log: writer is nil").Err()
+		return nil, errors.New("register step log: writer is nil")
 	}
 	loggerConfig := &gologger.LoggerConfig{
 		Out:    w,

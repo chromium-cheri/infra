@@ -137,19 +137,19 @@ func parseRepoInput(input stringmapflag.Value) (ret map[string]fetchSpec, err er
 		}
 		var u *url.URL
 		if u, err = url.Parse("https://" + repo); err != nil {
-			err = errors.Annotate(err, "parsing repo %q", repo).Err()
+			err = errors.Fmt("parsing repo %q: %w", repo, err)
 			return
 		}
 		if strings.Contains(u.Host, ":") {
-			err = errors.Reason("parsing repo %q: must not include scheme", repo).Err()
+			err = errors.Fmt("parsing repo %q: must not include scheme", repo)
 			return
 		}
 		if strings.HasSuffix(u.Path, ".git") {
-			err = errors.Reason("parsing repo %q: must not end with .git", repo).Err()
+			err = errors.Fmt("parsing repo %q: must not end with .git", repo)
 			return
 		}
 		if strings.HasSuffix(u.Path, "/") {
-			err = errors.Reason("parsing repo %q: must not end with slash", repo).Err()
+			err = errors.Fmt("parsing repo %q: must not end with slash", repo)
 			return
 		}
 
@@ -161,18 +161,18 @@ func parseRepoInput(input stringmapflag.Value) (ret map[string]fetchSpec, err er
 			case len(toks) == 2:
 				spec.revision, spec.ref = toks[0], toks[1]
 				if spec.ref != "HEAD" && !strings.HasPrefix(spec.ref, "refs/") {
-					err = errors.Reason("parsing repo %q: ref must start with 'refs/', got %q", repo, spec.ref).Err()
+					err = errors.Fmt("parsing repo %q: ref must start with 'refs/', got %q", repo, spec.ref)
 					return
 				}
 			}
 			if spec.revision != "FETCH_HEAD" {
 				var decoded []byte
 				if decoded, err = hex.DecodeString(spec.revision); err != nil {
-					err = errors.Annotate(err, "parsing repo %q: bad revision", repo).Err()
+					err = errors.Fmt("parsing repo %q: bad revision: %w", repo, err)
 					return
 				}
 				if len(decoded) != sha1.Size {
-					err = errors.Reason("parsing repo %q: bad revision: wrong length", repo).Err()
+					err = errors.Fmt("parsing repo %q: bad revision: wrong length", repo)
 					return
 				}
 			}
@@ -190,16 +190,16 @@ func (c *cmdBundle) parseFlags() (err error) {
 
 	c.repos, err = parseRepoInput(c.reposInput)
 	if err != nil {
-		return errors.Annotate(err, "parsing repos").Err()
+		return errors.Fmt("parsing repos: %w", err)
 	}
 
 	if c.localDest != "" {
 		c.localDest, err = filepath.Abs(c.localDest)
 		if err != nil {
-			return errors.Annotate(err, "getting abspath of -local").Err()
+			return errors.Fmt("getting abspath of -local: %w", err)
 		}
 		if err = os.MkdirAll(c.localDest, 0777); err != nil {
-			return errors.Annotate(err, "ensuring -local directory").Err()
+			return errors.Fmt("ensuring -local directory: %w", err)
 		}
 	}
 
@@ -207,18 +207,18 @@ func (c *cmdBundle) parseFlags() (err error) {
 		return errors.New("-package-name-prefix is required")
 	}
 	if err = cipd_common.ValidatePackageName(c.packageNamePrefix); err != nil {
-		return errors.Annotate(err, "validating -package-name-prefix").Err()
+		return errors.Fmt("validating -package-name-prefix: %w", err)
 	}
 
 	if c.packageNameInternalPrefix == "" {
 		return errors.New("-package-name-internal-prefix is required")
 	}
 	if err = cipd_common.ValidatePackageName(c.packageNameInternalPrefix); err != nil {
-		return errors.Annotate(err, "validating -package-name-internal-prefix").Err()
+		return errors.Fmt("validating -package-name-internal-prefix: %w", err)
 	}
 
 	if c.workdir, err = filepath.Abs(c.workdir); err != nil {
-		return errors.Annotate(err, "resolving workdir").Err()
+		return errors.Fmt("resolving workdir: %w", err)
 	}
 
 	return nil
@@ -269,7 +269,7 @@ func (c *cmdBundle) prepPackage(repoName string, specref string, resolvedSpec fe
 		pkg.name = fmt.Sprintf("%s/%s", c.packageNamePrefix, repoName)
 	}
 	if err = cipd_common.ValidatePackageName(pkg.name); err != nil {
-		err = errors.Reason("bug: %q doesn't result in a valid CIPD package", repoName).Err()
+		err = errors.Fmt("bug: %q doesn't result in a valid CIPD package", repoName)
 		return
 	}
 
@@ -284,7 +284,7 @@ func (c *cmdBundle) prepPackage(repoName string, specref string, resolvedSpec fe
 		}
 	}
 	if len(pkg.refs) == 0 {
-		err = errors.Reason("bug: %s doesn't resolve to a valid CIPD ref name", specref).Err()
+		err = errors.Fmt("bug: %s doesn't resolve to a valid CIPD ref name", specref)
 		return
 	}
 
@@ -328,7 +328,7 @@ func (c *cmdBundle) createBundle(ctx context.Context, pkg packageInfo, spec, res
 	if err = repo.git(ctx, "init"); err == nil {
 		// Remove .git/index.lock to solve the file exists error
 		if rmErr := os.Remove(filepath.Join(repo.localPath, ".git", "index.lock")); rmErr != nil && !os.IsNotExist(rmErr) {
-			return errors.Annotate(rmErr, "removing git lockfile").Err()
+			return errors.Fmt("removing git lockfile: %w", rmErr)
 		}
 
 		if err = repo.ensureFetched(ctx, resolvedSpec); err == nil {
@@ -402,7 +402,7 @@ func (c *cmdBundle) run(ctx context.Context) error {
 			ch <- func() error {
 				repoDir, bundleDir, err := c.mkRepoDirs(repoName)
 				if err != nil {
-					return errors.Annotate(err, "making repo dirs").Err()
+					return errors.Fmt("making repo dirs: %w", err)
 				}
 
 				repo := gitRepo{repoDir, repoName}
@@ -414,7 +414,7 @@ func (c *cmdBundle) run(ctx context.Context) error {
 						fspec := fetchSpec{spec.revision, specref}
 						resolvedSpecs, err := repo.resolveSpec(ctx, fspec)
 						if err != nil {
-							err = errors.Annotate(err, "resolving git spec: %+v Reponame:%s", fspec, repoName).Err()
+							err = errors.Fmt("resolving git spec: %+v Reponame:%s: %w", fspec, repoName, err)
 							chSpec <- func() error {
 								return err
 							}

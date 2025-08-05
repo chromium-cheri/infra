@@ -289,12 +289,12 @@ func IsDeviceAvailable(ctx context.Context, state string) bool {
 func stringToDeviceAddress(ctx context.Context, addr string) (*api.DeviceAddress, error) {
 	host, portStr, err := net.SplitHostPort(addr)
 	if err != nil {
-		return &api.DeviceAddress{}, errors.Annotate(err, "failed to split host and port %s", addr).Err()
+		return &api.DeviceAddress{}, errors.Fmt("failed to split host and port %s: %w", addr, err)
 	}
 
 	port, err := strconv.Atoi(portStr)
 	if err != nil {
-		return &api.DeviceAddress{}, errors.Annotate(err, "port %s is not convertible to integer", portStr).Err()
+		return &api.DeviceAddress{}, errors.Fmt("port %s is not convertible to integer: %w", portStr, err)
 	}
 
 	return &api.DeviceAddress{

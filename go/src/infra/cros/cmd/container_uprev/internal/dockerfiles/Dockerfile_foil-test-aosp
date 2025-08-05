@@ -10,7 +10,8 @@ ARG ARTIFACT_DIR="tf_artifact"
 
 # attr, unzip are for CTS specifically.
 # squashfs-tools is for Uprev specifically.
-RUN apt-get update \
+RUN sed -i -e 's/deb.debian.org/archive.debian.org/g' -e 's|security.debian.org/debian-security|archive.debian.org/debian-security|g' -e '/buster-updates/d' /etc/apt/sources.list \
+    && apt-get update \
     && apt-get install -y \
       attr \
       ca-certificates \
@@ -83,8 +84,6 @@ RUN chown -R chromeos-test:chromeos-test /tmp/test/
 
 USER chromeos-test
 
-ENV JSON_KEY_PATH=/creds/service_accounts/skylab-drone.json
-ENV GOOGLE_APPLICATION_CREDENTIALS=/creds/service_accounts/skylab-drone.json
 ENV TZ=Etc/UTC
 ENV USE_HOST_ADB=true
 ENV GLOBAL_LOG_PATH=/tmp/test/logs

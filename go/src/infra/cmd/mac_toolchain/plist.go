@@ -25,13 +25,13 @@ func getXcodeVersion(versionFile string) (cfBundleVersion string, xcodeVersion s
 	var vp versionPlist
 	r, err := os.Open(versionFile)
 	if err != nil {
-		err = errors.Annotate(err, "failed to open %s", versionFile).Err()
+		err = errors.Fmt("failed to open %s: %w", versionFile, err)
 		return
 	}
 	defer r.Close()
 	decoder := plist.NewDecoder(r)
 	if err = decoder.Decode(&vp); err != nil {
-		err = errors.Annotate(err, "failed to decode %s", versionFile).Err()
+		err = errors.Fmt("failed to decode %s: %w", versionFile, err)
 		return
 	}
 
@@ -39,7 +39,7 @@ func getXcodeVersion(versionFile string) (cfBundleVersion string, xcodeVersion s
 	buildVersion = vp.BuildVersion
 	cfBundleVersion = vp.CFBundleVersion
 	if xcodeVersion == "" || buildVersion == "" || cfBundleVersion == "" {
-		err = errors.Reason("Contents/version.plist is missing ProductBuildVersion, CFBundleShortVersionString or CFBundleVersion").Err()
+		err = errors.New("Contents/version.plist is missing ProductBuildVersion, CFBundleShortVersionString or CFBundleVersion")
 		return
 	}
 	return
@@ -52,19 +52,19 @@ func getRuntimeVersion(versionFile string) (cfBundleVersion string, err error) {
 	var vp versionPlist
 	r, err := os.Open(versionFile)
 	if err != nil {
-		err = errors.Annotate(err, "failed to open %s", versionFile).Err()
+		err = errors.Fmt("failed to open %s: %w", versionFile, err)
 		return
 	}
 	defer r.Close()
 	decoder := plist.NewDecoder(r)
 	if err = decoder.Decode(&vp); err != nil {
-		err = errors.Annotate(err, "failed to decode %s", versionFile).Err()
+		err = errors.Fmt("failed to decode %s: %w", versionFile, err)
 		return
 	}
 
 	cfBundleVersion = vp.CFBundleVersion
 	if cfBundleVersion == "" {
-		err = errors.Reason("Contents/version.plist is missing CFBundleVersion").Err()
+		err = errors.New("Contents/version.plist is missing CFBundleVersion")
 		return
 	}
 	return
@@ -79,17 +79,17 @@ func getXcodeLicenseInfo(licenseInfoFile string) (licenseID string, licenseType 
 	var licenseInfo licenseInfoPlist
 	r, err := os.Open(licenseInfoFile)
 	if err != nil {
-		err = errors.Annotate(err, "failed to open %s", licenseInfoFile).Err()
+		err = errors.Fmt("failed to open %s: %w", licenseInfoFile, err)
 		return
 	}
 	defer r.Close()
 	decoder := plist.NewDecoder(r)
 	if err = decoder.Decode(&licenseInfo); err != nil {
-		err = errors.Annotate(err, "failed to decode %s", licenseInfoFile).Err()
+		err = errors.Fmt("failed to decode %s: %w", licenseInfoFile, err)
 		return
 	}
 	if licenseInfo.LicenseID == "" || licenseInfo.LicenseType == "" {
-		err = errors.Reason("Contents/Resources/LicenseInfo.plist is missing licenseID or licenseType").Err()
+		err = errors.New("Contents/Resources/LicenseInfo.plist is missing licenseID or licenseType")
 		return
 	}
 	return licenseInfo.LicenseID, licenseInfo.LicenseType, nil
@@ -104,13 +104,13 @@ func getXcodeAcceptedLicense(plistFile, licenseType string) (licenseID string, e
 	var acceptedLicenses xcodeAcceptedLicenses
 	r, err := os.Open(plistFile)
 	if err != nil {
-		err = errors.Annotate(err, "failed to open %s", plistFile).Err()
+		err = errors.Fmt("failed to open %s: %w", plistFile, err)
 		return
 	}
 	defer r.Close()
 	decoder := plist.NewDecoder(r)
 	if err = decoder.Decode(&acceptedLicenses); err != nil {
-		err = errors.Annotate(err, "failed to decode %s", plistFile).Err()
+		err = errors.Fmt("failed to decode %s: %w", plistFile, err)
 		return
 	}
 	if licenseType == "GM" {
@@ -134,18 +134,18 @@ func getSimulatorVersion(plistFile string) (bundleName string, simRuntimeIdentif
 	var simulatorVersion simulatorVersionPlist
 	r, err := os.Open(plistFile)
 	if err != nil {
-		err = errors.Annotate(err, "failed to open %s", plistFile).Err()
+		err = errors.Fmt("failed to open %s: %w", plistFile, err)
 		return
 	}
 	defer r.Close()
 	decoder := plist.NewDecoder(r)
 	if err = decoder.Decode(&simulatorVersion); err != nil {
-		err = errors.Annotate(err, "failed to decode %s", plistFile).Err()
+		err = errors.Fmt("failed to decode %s: %w", plistFile, err)
 		return
 	}
 
 	if simulatorVersion.BundleName == "" || simulatorVersion.BundleIdentifier == "" {
-		err = errors.Reason("Simulator Info.plist is missing Bundle name or Bundle identifier").Err()
+		err = errors.New("Simulator Info.plist is missing Bundle name or Bundle identifier")
 		return
 	}
 

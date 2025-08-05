@@ -144,12 +144,12 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 	// checkout-dir.
 	recipesPath, err := exec.LookPath(filepath.Join(c.CheckoutDir, "recipes"))
 	if err != nil {
-		return fail(errors.Annotate(err, "could not find bundled recipes").Err())
+		return fail(errors.Fmt("could not find bundled recipes: %w", err))
 	}
 	// LookPath can return an absolute OR relative path. Use Abs to make sure.
 	recipesPath, err = filepath.Abs(recipesPath)
 	if err != nil {
-		return fail(errors.Annotate(err, "could not convert bundled recipes to abspath").Err())
+		return fail(errors.Fmt("could not convert bundled recipes to abspath: %w", err))
 	}
 	c.engine.cmdPrefix = []string{recipesPath}
 
@@ -160,7 +160,7 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 	// they run into MAX_PATH issues.
 	c.engine.workDir, err = prepareRecipeRunWorkDir("k")
 	if err != nil {
-		return fail(errors.Annotate(err, "failed to prepare workdir").Err())
+		return fail(errors.Fmt("failed to prepare workdir: %w", err))
 	}
 
 	// Tell the recipe to write the result protobuf message to a file and read
@@ -171,14 +171,14 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 	// environ of the recipe engine.
 	exported, err := lucictx.ExportInto(c.recipeAuth.Export(ctx, env), c.TempDir)
 	if err != nil {
-		return fail(errors.Annotate(err, "failed to export LUCI_CONTEXT").Err())
+		return fail(errors.Fmt("failed to export LUCI_CONTEXT: %w", err))
 	}
 	defer exported.Close()
 	exported.SetInEnviron(env)
 
 	result.AnnotationUrl = c.AnnotationURL.String()
 	if err = c.runWithLogdogButler(ctx, env, result); err != nil {
-		return fail(errors.Annotate(err, "failed to run recipe").Err())
+		return fail(errors.Fmt("failed to run recipe: %w", err))
 	}
 	setAnnotationText(result.Annotations)
 
@@ -187,21 +187,19 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 	if err != nil {
 		// The recipe result file must exist and be readable.
 		// If it is not, it is a fatal error.
-		return fail(errors.Annotate(err,
-			"could not read recipe result file at %q", c.engine.outputResultJSONFile).Err())
+		return fail(errors.Fmt("could not read recipe result file at %q: %w", c.engine.outputResultJSONFile, err))
 	}
 	defer recipeResultFile.Close()
 
 	if c.RecipeResultByteLimit > 0 {
 		st, err := recipeResultFile.Stat()
 		if err != nil {
-			return fail(errors.Annotate(err,
-				"could not stat recipe result file at %q", c.engine.outputResultJSONFile).Err())
+			return fail(errors.Fmt("could not stat recipe result file at %q: %w", c.engine.outputResultJSONFile, err))
 		}
 
 		if sz := st.Size(); sz > int64(c.RecipeResultByteLimit) {
-			return fail(errors.Reason("recipe result file is %d bytes which is more than %d",
-				sz, c.RecipeResultByteLimit).Err())
+			return fail(errors.Fmt("recipe result file is %d bytes which is more than %d",
+				sz, c.RecipeResultByteLimit))
 		}
 	}
 
@@ -210,7 +208,7 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 		AllowUnknownFields: true,
 	}).Unmarshal(recipeResultFile, result.RecipeResult)
 	if err != nil {
-		return fail(errors.Annotate(err, "could not parse recipe result").Err())
+		return fail(errors.Fmt("could not parse recipe result: %w", err))
 	}
 
 	// TODO(nodir): remove result.
@@ -260,7 +258,7 @@ func (c *cookRun) pathModuleProperties() (map[string]string, error) {
 func (c *cookRun) prepareProperties(env environ.Env) (map[string]any, *kitchenProperties, error) {
 	props, err := parseProperties(c.Properties, c.PropertiesFile)
 	if err != nil {
-		return nil, nil, errors.Annotate(err, "could not parse properties").Err()
+		return nil, nil, errors.Fmt("could not parse properties: %w", err)
 	}
 	if props == nil {
 		props = map[string]any{}
@@ -277,7 +275,7 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]any, *kitchenPr
 	}
 	for _, p := range rejectProperties {
 		if _, ok := props[p]; ok {
-			return nil, nil, errors.Reason("%s property must not be set", p).Err()
+			return nil, nil, errors.Fmt("%s property must not be set", p)
 		}
 	}
 
@@ -294,7 +292,7 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]any, *kitchenPr
 
 	botID, ok := env.Lookup("SWARMING_BOT_ID")
 	if !ok {
-		return nil, nil, errors.Reason("no Swarming bot ID in $SWARMING_BOT_ID").Err()
+		return nil, nil, errors.New("no Swarming bot ID in $SWARMING_BOT_ID")
 	}
 	props["bot_id"] = botID
 
@@ -309,10 +307,10 @@ func (c *cookRun) prepareProperties(env environ.Env) (map[string]any, *kitchenPr
 	if val := props["$kitchen"]; val != nil {
 		blob, err := json.Marshal(val)
 		if err != nil {
-			return nil, nil, errors.Annotate(err, "impossible serialization error").Err()
+			return nil, nil, errors.Fmt("impossible serialization error: %w", err)
 		}
 		if err := json.Unmarshal(blob, kitchenProps); err != nil {
-			return nil, nil, errors.Annotate(err, "failed to deserialize $kitchen properties").Err()
+			return nil, nil, errors.Fmt("failed to deserialize $kitchen properties: %w", err)
 		}
 	}
 	delete(props, "$kitchen")
@@ -370,10 +368,10 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 
 	// Process input.
 	if len(args) != 0 {
-		return fail(errors.Reason("unexpected arguments: %v", args).Err())
+		return fail(errors.Fmt("unexpected arguments: %v", args))
 	}
 	if _, err := os.Getwd(); err != nil {
-		return fail(errors.Reason("failed to resolve CWD: %s", err).Err())
+		return fail(errors.Fmt("failed to resolve CWD: %s", err))
 	}
 	if err := c.normalizeFlags(); err != nil {
 		return fail(err)
@@ -383,7 +381,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 	if c.TempDir == "" {
 		tdir, err := os.MkdirTemp("", "kitchen")
 		if err != nil {
-			return fail(errors.Annotate(err, "failed to create temporary directory").Err())
+			return fail(errors.Fmt("failed to create temporary directory: %w", err))
 		}
 		c.TempDir = tdir
 		defer func() {
@@ -406,7 +404,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 	}
 
 	if err = c.updateEnv(env); err != nil {
-		return fail(errors.Annotate(err, "failed to update the environment").Err())
+		return fail(errors.Fmt("failed to update the environment: %w", err))
 	}
 
 	// Make kitchen use the new $PATH too. This is needed for exec.LookPath called
@@ -416,23 +414,23 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 	// All other env modifications must be performed using 'env' object.
 	path := env.Get("PATH")
 	if err = os.Setenv("PATH", path); err != nil {
-		return fail(errors.Annotate(err, "failed to update process PATH").Err())
+		return fail(errors.Fmt("failed to update process PATH: %w", err))
 	}
 
 	// Read BuildSecrets message from swarming secret bytes.
 	if c.buildSecrets, err = readBuildSecrets(ctx); err != nil {
-		return fail(errors.Annotate(err, "failed to read build secrets").Err())
+		return fail(errors.Fmt("failed to read build secrets: %w", err))
 	}
 	// Get resultdb parameters from the buildbucket property and build secrets.
 	ctx = c.syncResultDBInfo(ctx)
 	if err != nil {
-		return fail(errors.Annotate(err, "failed to sync resultdb info").Err())
+		return fail(errors.Fmt("failed to sync resultdb info: %w", err))
 	}
 
 	// Create systemAuth and recipeAuth authentication contexts, since we are
 	// about to start making authenticated requests now.
 	if err := c.setupAuth(ctx); err != nil {
-		return fail(errors.Annotate(err, "failed to setup auth").Err())
+		return fail(errors.Fmt("failed to setup auth: %w", err))
 	}
 	defer c.recipeAuth.Close(ctx)
 	defer c.systemAuth.Close(ctx)
@@ -444,7 +442,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 	// this code entirely with LUCI runner.
 	c.bu, err = c.newBuildUpdater()
 	if err != nil {
-		return fail(errors.Annotate(err, "failed to create a build updater").Err())
+		return fail(errors.Fmt("failed to create a build updater: %w", err))
 	}
 
 	// Run the recipe.
@@ -452,7 +450,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 
 	req, err := c.bu.ParseAnnotations(ctx, result.Annotations)
 	if err != nil {
-		return fail(errors.Annotate(err, "failed to parse final annotations").Err())
+		return fail(errors.Fmt("failed to parse final annotations: %w", err))
 	}
 
 	// Mark incomplete steps as canceled.
@@ -499,7 +497,7 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) (*bui
 		// The final UpdateBuild call is critical.
 		// If it fails, it is fatal to the build.
 		if err := c.bu.UpdateBuild(ctx, req); err != nil {
-			return fail(errors.Annotate(err, "failed to send final build state to buildbucket").Err())
+			return fail(errors.Fmt("failed to send final build state to buildbucket: %w", err))
 		}
 	}
 
@@ -523,7 +521,7 @@ func (c *cookRun) flushResult(result *buildbucketpb.Build) (err error) {
 
 	defer func() {
 		if err != nil {
-			err = errors.Annotate(err, "could not write result file at %q", c.OutputResultJSONPath).Err()
+			err = errors.Fmt("could not write result file at %q: %w", c.OutputResultJSONPath, err)
 		}
 	}()
 
@@ -534,7 +532,7 @@ func (c *cookRun) flushResult(result *buildbucketpb.Build) (err error) {
 	defer func() {
 		err = f.Close()
 		if err != nil {
-			err = errors.Annotate(err, "could not close file").Err()
+			err = errors.Fmt("could not close file: %w", err)
 		}
 	}()
 	m := jsonpb.Marshaler{EmitDefaults: true}
@@ -554,7 +552,7 @@ func (c *cookRun) updateEnv(env environ.Env) error {
 	// setup by AuthContext).
 	tmp := filepath.Join(c.TempDir, "t")
 	if err := os.Mkdir(tmp, 0700); err != nil && !os.IsExist(err) {
-		return errors.Annotate(err, "failed to create temp dir for the task (%s)", tmp).Err()
+		return errors.Fmt("failed to create temp dir for the task (%s): %w", tmp, err)
 	}
 	for _, v := range []string{"TEMPDIR", "TMPDIR", "TEMP", "TMP", "MAC_CHROMIUM_TMPDIR"} {
 		env.Set(v, tmp)
@@ -566,7 +564,7 @@ func (c *cookRun) updateEnv(env environ.Env) error {
 func (c *cookRun) reportProperties(ctx context.Context, realm string, props any) error {
 	propsJSON, err := json.MarshalIndent(props, "", "  ")
 	if err != nil {
-		return errors.Annotate(err, "could not marshal properties to JSON").Err()
+		return errors.Fmt("could not marshal properties to JSON: %w", err)
 	}
 	log.Infof(ctx, "using %s properties:\n%s", realm, propsJSON)
 	return nil
@@ -623,7 +621,7 @@ func (c *cookRun) setupAuth(ctx context.Context) error {
 		var err error
 		systemCtx, err = lucictx.SwitchLocalAccount(ctx, c.SystemAccount)
 		if err != nil {
-			return errors.Annotate(err, "failed to prepare system auth context").Err()
+			return errors.Fmt("failed to prepare system auth context: %w", err)
 		}
 	}
 	systemAuth := &authctx.Context{
@@ -637,7 +635,7 @@ func (c *cookRun) setupAuth(ctx context.Context) error {
 		KnownGerritHosts:   c.KnownGerritHost,
 	}
 	if err := systemAuth.Launch(systemCtx, c.TempDir); err != nil {
-		return errors.Annotate(err, "failed to start system auth context").Err()
+		return errors.Fmt("failed to start system auth context: %w", err)
 	}
 
 	// Recipes always use the account that is set as default when kitchen starts
@@ -654,7 +652,7 @@ func (c *cookRun) setupAuth(ctx context.Context) error {
 	}
 	if err := recipeAuth.Launch(ctx, c.TempDir); err != nil {
 		systemAuth.Close(ctx) // best effort cleanup
-		return errors.Annotate(err, "failed to start recipe auth context").Err()
+		return errors.Fmt("failed to start recipe auth context: %w", err)
 	}
 
 	// Log the actual service account emails corresponding to each context.
@@ -746,11 +744,11 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 	// Create our stream server instance.
 	streamServer, err := c.getLogDogStreamServer(withNonCancel(ctx))
 	if err != nil {
-		return errors.Annotate(err, "failed to generate stream server").Err()
+		return errors.Fmt("failed to generate stream server: %w", err)
 	}
 
 	if err = streamServer.Listen(); err != nil {
-		return errors.Annotate(err, "failed to listen on stream server").Err()
+		return errors.Fmt("failed to listen on stream server: %w", err)
 	}
 	defer func() {
 		if streamServer != nil {
@@ -775,17 +773,17 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 	// Create a Butler.
 	butlerOutput, err := c.butlerOutput(ctx)
 	if err != nil {
-		return errors.Annotate(err, "failed to create LogDog Output instance").Err()
+		return errors.Fmt("failed to create LogDog Output instance: %w", err)
 	}
 	defer butlerOutput.Close()
 	b, err := c.newButler(withNonCancel(ctx), butlerOutput, env)
 	if err != nil {
-		return errors.Annotate(err, "failed to create Butler instance").Err()
+		return errors.Fmt("failed to create Butler instance: %w", err)
 	}
 	defer func() {
 		b.Activate()
 		if ierr := b.Wait(); ierr != nil {
-			ierr = errors.Annotate(ierr, "failed to Wait() for Butler").Err()
+			ierr = errors.Fmt("failed to Wait() for Butler: %w", ierr)
 			logAnnotatedErr(ctx, ierr)
 
 			// Promote to function output error if we don't have one yet.
@@ -810,26 +808,26 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 
 	proc, err := c.engine.commandRun(procCtx, filepath.Join(c.TempDir, "rr"), env)
 	if err != nil {
-		return errors.Annotate(err, "failed to build recipe command").Err()
+		return errors.Fmt("failed to build recipe command: %w", err)
 	}
 
 	// Build pipes for our STDOUT and STDERR streams.
 	stdout, err := proc.StdoutPipe()
 	if err != nil {
-		return errors.Annotate(err, "failed to get STDOUT pipe").Err()
+		return errors.Fmt("failed to get STDOUT pipe: %w", err)
 	}
 	defer stdout.Close()
 
 	stderr, err := proc.StderrPipe()
 	if err != nil {
-		return errors.Annotate(err, "failed to get STDERR pipe").Err()
+		return errors.Fmt("failed to get STDERR pipe: %w", err)
 	}
 	defer stderr.Close()
 
 	// Start our bootstrapped subprocess.
 	printCommand(ctx, proc)
 	if err = proc.Start(); err != nil {
-		return errors.Annotate(err, "failed to start command").Err()
+		return errors.Fmt("failed to start command: %w", err)
 	}
 
 	// While the subprocess runs, continuously read its output.
@@ -843,7 +841,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 			log.Errorf(ctx, "the subprocess died: %s", werr)
 		}
 
-		return errors.Annotate(err, "failed to read subprocess output").Err()
+		return errors.Fmt("failed to read subprocess output: %w", err)
 	}
 
 	// Wait for the subprocess to finish.
@@ -855,7 +853,7 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 		log.Warningf(ctx, "subprocess exited with code %d", waitRC)
 		res.RecipeExitCode = &build.OptionalInt32{Value: int32(waitRC)}
 	case waitErr != nil:
-		return errors.Annotate(waitErr, "failed to Wait() for process").Err()
+		return errors.Fmt("failed to Wait() for process: %w", waitErr)
 	}
 
 	return nil
@@ -919,13 +917,13 @@ func (c *cookRun) watchSubprocessOutput(ctx context.Context, annStreamName types
 	// Run the process' output streams through Annotee. This will block until
 	// they are all consumed.
 	if err := annoteeProcessor.RunStreams(streams); err != nil {
-		return nil, errors.Annotate(err, "failed to process streams through Annotee").Err()
+		return nil, errors.Fmt("failed to process streams through Annotee: %w", err)
 	}
 
 	// Stop the build updater, if any.
 	if stopBU != nil {
 		if err := stopBU(); err != nil {
-			return nil, errors.Annotate(err, "build updater failed").Err()
+			return nil, errors.Fmt("build updater failed: %w", err)
 		}
 	}
 
@@ -937,7 +935,7 @@ func (c *cookRun) watchSubprocessOutput(ctx context.Context, annStreamName types
 func (c *cookRun) newBuildUpdater() (*buildUpdater, error) {
 	httpClient, err := c.systemAuth.Authenticator().Client()
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to create a system-auth HTTP client for updating build state on the server").Err()
+		return nil, errors.Fmt("failed to create a system-auth HTTP client for updating build state on the server: %w", err)
 	}
 	return &buildUpdater{
 		annAddr:    &c.AnnotationURL,
@@ -981,7 +979,7 @@ func (c *cookRun) syncResultDBInfo(ctx context.Context) context.Context {
 				AllowUnknownFields: true,
 			}).Unmarshal(bytes.NewReader(buildJSON), buildProto)
 			if err != nil {
-				panic(errors.Annotate(err, "while decoding '$recipe_engine/buildbucket' property").Err())
+				panic(errors.Fmt("while decoding '$recipe_engine/buildbucket' property: %w", err))
 			}
 
 			if buildProto.GetInfra().GetResultdb().GetInvocation() != "" {
@@ -1020,13 +1018,13 @@ func parseProperties(properties map[string]any, propertiesFile string) (result m
 	if propertiesFile != "" {
 		b, err := os.ReadFile(propertiesFile)
 		if err != nil {
-			err = errors.Reason("could not read properties file %s\n%s", propertiesFile, err).Err()
+			err = errors.Fmt("could not read properties file %s\n%s", propertiesFile, err)
 			return nil, err
 		}
 		err = json.Unmarshal(b, &result)
 		if err != nil {
-			err = errors.Reason("could not parse JSON from file %s\n%s\n%s",
-				propertiesFile, b, err).Err()
+			err = errors.Fmt("could not parse JSON from file %s\n%s\n%s",
+				propertiesFile, b, err)
 		}
 	}
 	return

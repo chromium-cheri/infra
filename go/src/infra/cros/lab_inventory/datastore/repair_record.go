@@ -128,7 +128,7 @@ func AddDeviceManualRepairRecords(ctx context.Context, records []*invlibs.Device
 			for i, pe := range putEntities {
 				_, exists := existsArr[i]
 				if exists {
-					putResponses[i].logError(errors.Reason("Record exists in the datastore").Err())
+					putResponses[i].logError(errors.New("Record exists in the datastore"))
 					continue
 				}
 				finalEntities = append(finalEntities, pe)

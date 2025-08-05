@@ -93,7 +93,9 @@ def RunSteps(
                         '-fullpath', '-json', './...'
                     ],
                     module_name='infra/luci/luci-go > //:go_tests',
-                    module_scheme='go'))
+                    module_scheme='go',
+                    base_variant={'platform': api.platform.name},
+                    include=True))
           # The race detector requires CGO. We have it only on Linux and OSX.
           if not api.platform.is_win:
             with api.context(env={'CGO_ENABLED': '1'}):
@@ -104,7 +106,11 @@ def RunSteps(
                   ],
                   module_name='infra/luci/luci-go > //:go_tests',
                   module_scheme='go',
-                  base_variant={'race': 'true'})
+                  base_variant={
+                      'race': 'true',
+                      'platform': api.platform.name
+                  },
+                  include=True)
               api.step('go test -race', cmd)
 
 

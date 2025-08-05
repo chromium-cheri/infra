@@ -169,7 +169,7 @@ func captureState(ctx context.Context, appID string) (*modelpb.AppengineState, e
 		Name: fmt.Sprintf("apps/%s", appID),
 	})
 	if err != nil {
-		return state, errors.Annotate(err, "in GetApplication").Err()
+		return state, errors.Fmt("in GetApplication: %w", err)
 	}
 	state.CapturedState = &modelpb.AppengineState_CapturedState{
 		LocationId:      app.LocationId,
@@ -182,7 +182,7 @@ func captureState(ctx context.Context, appID string) (*modelpb.AppengineState, e
 		Parent: app.Name,
 	})
 	if err != nil {
-		return state, errors.Annotate(err, "in ListServices").Err()
+		return state, errors.Fmt("in ListServices: %w", err)
 	}
 
 	for _, service := range services {
@@ -191,7 +191,7 @@ func captureState(ctx context.Context, appID string) (*modelpb.AppengineState, e
 			Parent: service.Name,
 		})
 		if err != nil {
-			return state, errors.Annotate(err, "in ListVersions(%q)", service.Id).Err()
+			return state, errors.Fmt("in ListVersions(%q): %w", service.Id, err)
 		}
 
 		versions := make([]*modelpb.AppengineState_Service_Version, len(vers))

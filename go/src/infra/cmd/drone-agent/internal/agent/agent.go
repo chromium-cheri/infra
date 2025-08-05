@@ -130,17 +130,17 @@ func (a *Agent) registerWithQueen(ctx context.Context) (_ context.Context, _ sta
 	a.log("Registering with queen")
 	res, err := a.Client.ReportDrone(ctx2, a.reportRequest(ctx2, ""))
 	if err != nil {
-		return ctx, nil, errors.Annotate(err, "register with queen").Err()
+		return ctx, nil, errors.Fmt("register with queen: %w", err)
 	}
 	if s := res.GetStatus(); s != api.ReportDroneResponse_OK {
 		// TODO(ayatane): We should handle the potential unknown UUID error specially.
-		return ctx, nil, errors.Reason("register with queen: got unexpected status %v", s).Err()
+		return ctx, nil, errors.Fmt("register with queen: got unexpected status %v", s)
 	}
 
 	// Set up state.
 	uuid := res.GetDroneUuid()
 	if uuid == "" {
-		return ctx, nil, errors.Reason("register with queen: got empty UUID").Err()
+		return ctx, nil, errors.New("register with queen: got empty UUID")
 	}
 	a.log("UUID assigned: %s", uuid)
 	s := a.wrapState(state.New(uuid, hook{
@@ -153,13 +153,13 @@ func (a *Agent) registerWithQueen(ctx context.Context) (_ context.Context, _ sta
 	// Set up expiration context.
 	t, err := ptypes.Timestamp(res.GetExpirationTime())
 	if err != nil {
-		return ctx, nil, errors.Annotate(err, "register with queen: read expiration").Err()
+		return ctx, nil, errors.Fmt("register with queen: read expiration: %w", err)
 	}
 	ctx = s.WithExpire(ctx, t)
 
 	// Do normal report update.
 	if err := applyUpdateToState(res, s); err != nil {
-		return ctx, nil, errors.Annotate(err, "register with queen").Err()
+		return ctx, nil, errors.Fmt("register with queen: %w", err)
 	}
 	return ctx, s, nil
 }
@@ -234,7 +234,7 @@ func (a *Agent) reportDrone(ctx context.Context, s stateInterface) (err error) {
 	defer func() { otil.EndSpan(span, err) }()
 	res, err := a.Client.ReportDrone(ctx, a.reportRequest(ctx, s.UUID()))
 	if err != nil {
-		return errors.Annotate(err, "report to queen").Err()
+		return errors.Fmt("report to queen: %w", err)
 	}
 	switch rs := res.GetStatus(); rs {
 	case api.ReportDroneResponse_OK:
@@ -242,10 +242,10 @@ func (a *Agent) reportDrone(ctx context.Context, s stateInterface) (err error) {
 		s.TerminateAll()
 		return fatalError{reason: "queen returned UNKNOWN_UUID"}
 	default:
-		return errors.Reason("report to queen: got unexpected status %v", rs).Err()
+		return errors.Fmt("report to queen: got unexpected status %v", rs)
 	}
 	if err := applyUpdateToState(res, s); err != nil {
-		return errors.Annotate(err, "report to queen").Err()
+		return errors.Fmt("report to queen: %w", err)
 	}
 	return nil
 }
@@ -254,7 +254,7 @@ func (a *Agent) reportDrone(ctx context.Context, s stateInterface) (err error) {
 func applyUpdateToState(res *api.ReportDroneResponse, s stateInterface) error {
 	t, err := ptypes.Timestamp(res.GetExpirationTime())
 	if err != nil {
-		return errors.Annotate(err, "apply update to state").Err()
+		return errors.Fmt("apply update to state: %w", err)
 	}
 	s.SetExpiration(t)
 	draining := make(map[string]bool)

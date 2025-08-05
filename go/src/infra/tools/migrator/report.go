@@ -137,8 +137,8 @@ func NewReportFromCSVRow(row []string) (ret *Report, err error) {
 	for i, mdata := range row {
 		toks := strings.SplitN(mdata, ":", 2)
 		if len(toks) != 2 {
-			err = errors.Reason("Malformed metadata item %d, expected colon: %q",
-				i, mdata).Err()
+			err = errors.Fmt("Malformed metadata item %d, expected colon: %q",
+				i, mdata)
 			return
 		}
 		MetadataOption(toks[0], toks[1])(ret)

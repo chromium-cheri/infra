@@ -275,8 +275,8 @@ const (
 	stepRetryWait
 	stepRetryRun
 	stepOutput
-	stepLocalUpload
-	stepLocalUploadWait
+	stepCacheWrite
+	stepCacheWriteWait
 	stepDone
 )
 
@@ -314,10 +314,10 @@ func (s stepPhase) String() string {
 		return "retry"
 	case stepOutput:
 		return "output"
-	case stepLocalUpload:
-		return "local-upload"
-	case stepLocalUploadWait:
-		return "wait-local-upload"
+	case stepCacheWrite:
+		return "cache-write"
+	case stepCacheWriteWait:
+		return "wait-cache-write"
 	case stepDone:
 		return "done"
 	default:
@@ -337,8 +337,8 @@ func (s stepPhase) wait() stepPhase {
 		return stepFallbackWait
 	case stepRetryRun:
 		return stepRetryWait
-	case stepLocalUpload:
-		return stepLocalUploadWait
+	case stepCacheWrite:
+		return stepCacheWriteWait
 	default:
 		return s
 	}
@@ -402,14 +402,19 @@ func stepBacktraces(ctx context.Context, step *Step) []string {
 	var locs []string
 	var prev string
 	for s := step.def; s != nil; s = s.Next() {
-		outs := s.Outputs(ctx)
-		loc := stepSpanName(s)
-		if len(outs) > 0 {
-			out := outs[0]
-			if odir := filepath.Dir(out); odir != "." {
-				out = odir
+		var loc string
+		if gnTarget := s.Binding("gn_target"); gnTarget != "" {
+			loc = gnTarget
+		} else {
+			outs := s.Outputs(ctx)
+			loc = stepSpanName(s)
+			if len(outs) > 0 {
+				out := outs[0]
+				if odir := filepath.Dir(out); odir != "." {
+					out = odir
+				}
+				loc = fmt.Sprintf("%s %s", loc, out)
 			}
-			loc = fmt.Sprintf("%s %s", loc, out)
 		}
 		if loc != prev {
 			locs = append(locs, loc)

@@ -111,16 +111,16 @@ func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args [
 	out := &api.CrosToolRunnerProvisionResponse{}
 	ctx, err := useSystemAuth(ctx, &c.authFlags)
 	if err != nil {
-		return out, errors.Annotate(err, "inner run: read system auth").Err()
+		return out, errors.Fmt("inner run: read system auth: %w", err)
 	}
 	req, err := readProvisionRequest(c.inputPath)
 	if err != nil {
-		return out, errors.Annotate(err, "inner run").Err()
+		return out, errors.Fmt("inner run: %w", err)
 	}
 
 	cm, err := readContainersMetadata(c.imagesPath)
 	if err != nil {
-		return out, errors.Annotate(err, "inner run").Err()
+		return out, errors.Fmt("inner run: %w", err)
 	}
 
 	// TODO(otabek): Listen signal to cancel execution by client.
@@ -132,11 +132,11 @@ func (c *runCmd) innerRun(ctx context.Context, a subcommands.Application, args [
 	for i, device := range req.GetDevices() {
 		crosDutContainer, err := findContainer(cm, device.GetContainerMetadataKey(), "cros-dut")
 		if err != nil {
-			return out, errors.Annotate(err, "inner run: failed to find container").Err()
+			return out, errors.Fmt("inner run: failed to find container: %w", err)
 		}
 		crosProvisionContainer, err := findContainer(cm, device.GetContainerMetadataKey(), "cros-provision")
 		if err != nil {
-			return out, errors.Annotate(err, "inner run: failed to find container").Err()
+			return out, errors.Fmt("inner run: failed to find container: %w", err)
 		}
 		g.Go(func() error {
 			result := provision.Run(ctx,
@@ -163,7 +163,7 @@ func readProvisionRequest(p string) (*api.CrosToolRunnerProvisionRequest, error)
 	in := &api.CrosToolRunnerProvisionRequest{}
 	r, err := os.Open(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "read provision request %q", p).Err()
+		return nil, errors.Fmt("read provision request %q: %w", p, err)
 	}
 
 	umrsh := common.JsonPbUnmarshaler()
@@ -177,19 +177,19 @@ func saveOutput(out *api.CrosToolRunnerProvisionResponse, outputPath string) err
 		dir := filepath.Dir(outputPath)
 		// Create the directory if it doesn't exist.
 		if err := os.MkdirAll(dir, 0777); err != nil {
-			return errors.Annotate(err, "save output").Err()
+			return errors.Fmt("save output: %w", err)
 		}
 		f, err := os.Create(outputPath)
 		if err != nil {
-			return errors.Annotate(err, "save output").Err()
+			return errors.Fmt("save output: %w", err)
 		}
 		defer f.Close()
 		marshaler := jsonpb.Marshaler{}
 		if err := marshaler.Marshal(f, out); err != nil {
-			return errors.Annotate(err, "save output").Err()
+			return errors.Fmt("save output: %w", err)
 		}
 		if err := f.Close(); err != nil {
-			return errors.Annotate(err, "save output").Err()
+			return errors.Fmt("save output: %w", err)
 		}
 	}
 	return nil

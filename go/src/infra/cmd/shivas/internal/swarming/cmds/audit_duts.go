@@ -71,7 +71,7 @@ func (c *auditRun) Run(a subcommands.Application, args []string, env subcommands
 func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
 	if len(args) == 0 {
-		return errors.Reason("audit dut: at least one host has to provided").Err()
+		return errors.New("audit dut: at least one host has to provided")
 	}
 	ns, err := getNamespace(&c.envFlags)
 	if err != nil {
@@ -80,16 +80,16 @@ func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcom
 	ctx = utils.SetupContext(ctx, ns)
 	taskNames, err := c.getTaskNames()
 	if err != nil {
-		return errors.Annotate(err, "audit dut").Err()
+		return errors.Fmt("audit dut: %w", err)
 	}
 	e := c.envFlags.Env()
 	hc, err := buildbucket.NewHTTPClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "audit dut").Err()
+		return errors.Fmt("audit dut: %w", err)
 	}
 	bc, err := buildbucket.NewClient(ctx, hc, site.DefaultPRPCOptions(c.envFlags))
 	if err != nil {
-		return errors.Annotate(err, "audit dut").Err()
+		return errors.Fmt("audit dut: %w", err)
 	}
 	uc := ufsAPI.NewFleetPRPCClient(&prpc.Client{
 		C:       hc,
@@ -98,7 +98,7 @@ func (c *auditRun) innerRun(a subcommands.Application, args []string, env subcom
 	})
 	authOpts, err := c.authFlags.Options()
 	if err != nil {
-		return errors.Annotate(err, "getting auth opts").Err()
+		return errors.Fmt("getting auth opts: %w", err)
 	}
 	sessionTag := fmt.Sprintf("admin-session:%s", uuid.New().String())
 	for _, host := range args {
@@ -130,7 +130,7 @@ func (c *auditRun) getTaskNames() ([]string, error) {
 		a = append(a, buildbucket.AuditRPM.String())
 	}
 	if len(a) == 0 {
-		return nil, errors.Reason("get task names: no actions was specified to run").Err()
+		return nil, errors.New("get task names: no actions was specified to run")
 	}
 	return a, nil
 }
@@ -139,7 +139,7 @@ func (c *auditRun) getTaskNames() ([]string, error) {
 func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, gpc device.GetPoolsClient, authOpts auth.Options, e site.Environment, taskName string, host string, latestVersion bool, namespace, adminSession string) (string, error) {
 	tn, err := buildbucket.NormalizeTaskName(taskName)
 	if err != nil {
-		return "", errors.Annotate(err, "schedule audit builder").Err()
+		return "", errors.Fmt("schedule audit builder: %w", err)
 	}
 	v := buildbucket.CIPDProd
 	if latestVersion {
@@ -147,7 +147,7 @@ func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, gpc device
 	}
 	di, err := device.GetDeviceInfo(ctx, gpc, host)
 	if err != nil {
-		return "", errors.Annotate(err, "schedule audit builder for %q", host).Err()
+		return "", errors.Fmt("schedule audit builder for %q: %w", host, err)
 	}
 	p := &buildbucket.Params{
 		BuilderName:    tn.BuilderName(),
@@ -172,7 +172,7 @@ func scheduleAuditBuilder(ctx context.Context, bc buildbucket.Client, gpc device
 	}
 	sc, err := utils.SchedukeClient(ctx, gpc, authOpts, host)
 	if err != nil {
-		return "", errors.Annotate(err, "creating Scheduke client").Err()
+		return "", errors.Fmt("creating Scheduke client: %w", err)
 	}
 	url, _, err := buildbucket.CreateTask(ctx, bc, sc, v, p, "shivas")
 	return url, errors.WrapIf(err, "schedule audit builder")

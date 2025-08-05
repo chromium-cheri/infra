@@ -24,15 +24,15 @@ func (s *adbService) ExecCommand(ctx context.Context, req *api.ADBCommandRequest
 		args = append(args, req.GetArgs()...)
 	}
 	if len(args) == 0 {
-		return nil, errors.Reason("exec command: ADB command or args is not specified").Err()
+		return nil, errors.New("exec command: ADB command or args is not specified")
 	}
 	a, err := runner.New(s.logger)
 	if err != nil {
-		return nil, errors.Annotate(err, "exec command").Err()
+		return nil, errors.Fmt("exec command: %w", err)
 	}
 	r, err := a.Run(ctx, args...)
 	if err != nil {
-		return nil, errors.Annotate(err, "exec command").Err()
+		return nil, errors.Fmt("exec command: %w", err)
 	}
 	return &api.ADBCommandResponse{
 		Stdout:   r.Stdout,

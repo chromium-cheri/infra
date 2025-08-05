@@ -56,7 +56,7 @@ func (r *pathRun) Run(a subcommands.Application, args []string, env subcommands.
 	ctx := cli.GetContext(a, r, env)
 
 	if len(args) != 2 {
-		return r.done(errors.Reason("usage: filegraph path SOURCE_FILE TARGET_FILE").Err())
+		return r.done(errors.New("usage: filegraph path SOURCE_FILE TARGET_FILE"))
 	}
 
 	var startNode filegraph.Node
@@ -78,11 +78,11 @@ func (r *pathRun) Run(a subcommands.Application, args []string, env subcommands.
 		r.Read(bufio.NewReader(f))
 		startNode = r.Graph.Node(args[0])
 		if startNode == nil {
-			return r.done(errors.Reason("source file not found in the filegraph").Err())
+			return r.done(errors.New("source file not found in the filegraph"))
 		}
 		endNode = r.Graph.Node(args[1])
 		if endNode == nil {
-			return r.done(errors.Reason("target file not found in the filegraph").Err())
+			return r.done(errors.New("target file not found in the filegraph"))
 		}
 	}
 
