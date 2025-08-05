@@ -214,16 +214,18 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 	td.logger.Println("Detected test type: ", testType)
 
 	executionMD := &api.ExecutionMetadata{}
-	if len(req.GetTestSuites()) > 0 {
-		executionMD = req.GetTestSuites()[0].GetExecutionMetadata()
+	suites := req.GetTestSuites()
+	if len(suites) > 0 {
+		executionMD = suites[0].GetExecutionMetadata()
 	}
 
-	chromeOS := req.GetPrimary().GetDut().GetChromeos()
+	primary := req.GetPrimary()
+	chromeOS := primary.GetDut().GetChromeos()
 	err = runTradefedTest(ctx, td.logger, tests, serials, resultsDir, executionMD,
 		chromeOS.GetDutModel().GetBuildTarget(),
-		getArgs(req),
+		getArgs(primary.GetDut(), suites),
 		chromeOS.GetDutModel().GetModelName(),
-		chromeOS.GetServo(), req.GetPrimary().GetLsnexusServer())
+		chromeOS.GetServo(), primary.GetLsnexusServer())
 
 	var results *api.CrosTestResponse
 	var artifacts []string
@@ -231,9 +233,9 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 		// Error in test setup, DUT initialization or starting Tradefed command.
 		// In all these cases, we report each request test as "Failed" with
 		// an appropriate error message.
-		results = buildErrorResult(td.logger, testType, req, err)
+		results = buildErrorResult(td.logger, testType, suites, err)
 	} else {
-		results, artifacts = buildTradefedResult(td.logger, testType, req)
+		results, artifacts = buildTradefedResult(td.logger, testType, suites)
 	}
 	if results.GetTestCaseResults() != nil {
 		allRspn.TestCaseResults = append(allRspn.TestCaseResults, results.TestCaseResults...)
@@ -261,9 +263,9 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 
 // appendInvocationDataArgs appends "invocation-data" arguments to the args map
 // based on the ChromeOS DUT information and execution metadata found in the CrosTestRequest.
-func appendInvocationDataArgs(args map[string][]string, req *api.CrosTestRequest) {
-	if req == nil {
-		return // Nothing to process if the request is nil
+func appendInvocationDataArgs(args map[string][]string, dut *labapi.Dut, suites []*api.TestSuite) {
+	if dut == nil && len(suites) == 0 {
+		return // Nothing to process
 	}
 
 	// Helper function to append key-value pairs to invocation data
@@ -274,22 +276,20 @@ func appendInvocationDataArgs(args map[string][]string, req *api.CrosTestRequest
 	}
 
 	// Add ChromeOS related invocation data
-	if primary := req.GetPrimary(); primary != nil {
-		if dut := primary.GetDut(); dut != nil {
-			if chromeOS := dut.GetChromeos(); chromeOS != nil {
-				if dutModel := chromeOS.GetDutModel(); dutModel != nil {
-					appendInvocationData(propBoard, dutModel.GetBuildTarget())
-					appendInvocationData(propModel, dutModel.GetModelName())
-				}
-				appendInvocationData(propSku, chromeOS.GetSku())
+	if dut != nil {
+		if chromeOS := dut.GetChromeos(); chromeOS != nil {
+			if dutModel := chromeOS.GetDutModel(); dutModel != nil {
+				appendInvocationData(propBoard, dutModel.GetBuildTarget())
+				appendInvocationData(propModel, dutModel.GetModelName())
 			}
+			appendInvocationData(propSku, chromeOS.GetSku())
 		}
 	}
 
 	// Find and add account-id from ExecutionMetadata.GetArgs() to invocation-data
-	if len(req.GetTestSuites()) > 0 {
+	if len(suites) > 0 {
 		// Assuming metadata is the same for all test suites
-		if metadata := req.GetTestSuites()[0].GetExecutionMetadata(); metadata != nil {
+		if metadata := suites[0].GetExecutionMetadata(); metadata != nil {
 			for _, arg := range metadata.GetArgs() {
 				if arg.GetFlag() == propAccountID {
 					accID := arg.GetValue()
@@ -305,12 +305,11 @@ func appendInvocationDataArgs(args map[string][]string, req *api.CrosTestRequest
 	}
 }
 
-// getArgs extracts arguments from the test request.
+// getArgs extracts arguments from the test request or test suite execution metadata.
 // It supports multiple values for the same flag (non-unique keys).
-func getArgs(req *api.CrosTestRequest) map[string][]string {
+func getArgs(dut *labapi.Dut, suites []*api.TestSuite) map[string][]string {
 	args := make(map[string][]string)
 
-	suites := req.GetTestSuites()
 	// Check if there are any test suites.
 	if len(suites) > 0 {
 		// Assuming the metadata is the same for all test suites.
@@ -330,7 +329,7 @@ func getArgs(req *api.CrosTestRequest) map[string][]string {
 	}
 	// Append "invocation-data" arguments for the properties to be
 	// set as test results properties
-	appendInvocationDataArgs(args, req)
+	appendInvocationDataArgs(args, dut, suites)
 	return args
 }
 
