@@ -11,6 +11,8 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"sort"
+
 	"testing"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -18,6 +20,7 @@ import (
 	"go.chromium.org/luci/common/testing/ftt"
 	"go.chromium.org/luci/common/testing/truth/assert"
 	"go.chromium.org/luci/common/testing/truth/should"
+	"go.chromium.org/luci/common/system/filesystem"
 
 	commonlib "go.chromium.org/infra/cros/cmd/common_lib/common"
 )
@@ -402,9 +405,7 @@ func TestFormatTestName(t *testing.T) {
 
 func TestExtractBuildInfoFromTest(t *testing.T) {
 	t.Parallel()
-
-	ftt.Run("Test extractBuildInfoFromTest", t, func(t *ftt.Test) {
-		testCases := []struct {
+	testCases := []struct {
 			name            string
 			board           string
 			tags            []string
@@ -462,6 +463,7 @@ func TestExtractBuildInfoFromTest(t *testing.T) {
 			},
 		}
 
+	ftt.Run("Test extractBuildInfoFromTest", t, func(t *ftt.Test) {
 		for _, tc := range testCases {
 			ftt.Run(tc.name, t.T, func(t *ftt.Test) {
 				testCase := createTestCaseWithTags(tc.tags)
@@ -472,6 +474,154 @@ func TestExtractBuildInfoFromTest(t *testing.T) {
 			})
 		}
 	})
+}
+
+func TestAppendSuiteMetadataArgs(t *testing.T) {
+	tests := []struct {
+		name         string
+		suites       []*api.TestSuite
+		initialArgs  map[string][]string
+		expectedArgs map[string][]string
+	}{
+		{
+			name:         "Nil suites",
+			suites:       nil,
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name:         "Empty suites",
+			suites:       []*api.TestSuite{},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name: "Suite with nil metadata",
+			suites: []*api.TestSuite{
+				{ExecutionMetadata: nil},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name: "Suite with no args",
+			suites: []*api.TestSuite{
+				{ExecutionMetadata: &api.ExecutionMetadata{Args: []*api.Arg{}}},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name: "Suite with single arg",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{"flag1": {"value1"}},
+		},
+		{
+			name: "Suite with multiple args",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{"flag1": {"value1"}, "flag2": {"value2"}},
+		},
+		{
+			name: "Suite with arg with multiple values",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+							{Flag: "flag1", Value: "value2"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{"flag1": {"value1", "value2"}},
+		},
+		{
+			name: "Suite with invalid args",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: ""},
+							{Flag: "", Value: "value2"},
+							{Flag: "flag3", Value: "value3"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{"flag3": {"value3"}},
+		},
+		{
+			name: "Non-empty initial args",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{"flag1": {"value1"}},
+			expectedArgs: map[string][]string{"flag1": {"value1"}, "flag2": {"value2"}},
+		},
+		{
+			name: "Multiple suites, only first is used",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+						},
+					},
+				},
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{"flag1": {"value1"}},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			args := make(map[string][]string)
+			for k, v := range tt.initialArgs {
+				args[k] = append([]string(nil), v...)
+			}
+
+			appendSuiteMetadataArgs(args, tt.suites)
+
+			if !reflect.DeepEqual(args, tt.expectedArgs) {
+				t.Errorf("appendSuiteMetadataArgs() for test '%s'\nGOT:  %v\nWANT: %v", tt.name, args, tt.expectedArgs)
+			}
+		})
+	}
 }
 
 func TestAppendInvocationDataArgs(t *testing.T) {
@@ -642,6 +792,174 @@ func TestAppendInvocationDataArgs(t *testing.T) {
 
 			if !reflect.DeepEqual(args, tt.expectedArgs) {
 				t.Errorf("appendInvocationDataArgs() for test '%s'\nGOT:  %v\nWANT: %v", tt.name, args, tt.expectedArgs)
+			}
+		})
+	}
+}
+
+func TestGenerateTestArguments(t *testing.T) {
+	tests := []struct {
+		name         string
+		dut          *labapi.Dut
+		suites       []*api.TestSuite
+		expectedArgs map[string][]string
+	}{
+		{
+			name:         "Nil dut and suites",
+			dut:          nil,
+			suites:       nil,
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name:         "Empty dut and suites",
+			dut:          &labapi.Dut{},
+			suites:       []*api.TestSuite{},
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name: "Only DUT info",
+			dut: &labapi.Dut{
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						DutModel: &labapi.DutModel{BuildTarget: "board", ModelName: "model"},
+						Sku:      "sku",
+					},
+				},
+			},
+			suites: nil,
+			expectedArgs: map[string][]string{
+				commonlib.InvocationDataFlag: {"board=board", "model=model", "sku=sku"},
+			},
+		},
+		{
+			name: "Only suite metadata with generic args",
+			dut:  nil,
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{
+				"flag1": {"value1"},
+				"flag2": {"value2"},
+			},
+		},
+		{
+			name: "Only suite metadata with account_id",
+			dut:  nil,
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: propAccountID, Value: "123"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{
+				propAccountID:                {"123"},
+				commonlib.InvocationDataFlag: {"account_id=123"},
+			},
+		},
+		{
+			name: "DUT info and suite metadata",
+			dut: &labapi.Dut{
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						DutModel: &labapi.DutModel{BuildTarget: "board"},
+					},
+				},
+			},
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+							{Flag: propAccountID, Value: "123"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{
+				"flag1":                      {"value1"},
+				propAccountID:                {"123"},
+				commonlib.InvocationDataFlag: {"board=board", "account_id=123"},
+			},
+		},
+		{
+			name: "Suite with invalid args",
+			dut:  nil,
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "", Value: "value1"},
+							{Flag: "flag2", Value: ""},
+							{Flag: "flag3", Value: "value3"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{
+				"flag3": {"value3"},
+			},
+		},
+		{
+			name: "Multiple suites uses first",
+			dut:  nil,
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{{Flag: "flag1", Value: "value1"}},
+					},
+				},
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{{Flag: "flag2", Value: "value2"}},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{
+				"flag1": {"value1"},
+			},
+		},
+		{
+			name: "Invalid account_id uses default",
+			dut:  nil,
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: propAccountID, Value: "not-a-number"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{
+				propAccountID:                {"not-a-number"},
+				commonlib.InvocationDataFlag: {"account_id=1"},
+			},
+		},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			args := generateTestArguments(tt.dut, tt.suites)
+			// For invocation data, the order is not guaranteed.
+			if invData, ok := args[commonlib.InvocationDataFlag]; ok {
+				sort.Strings(invData)
+			}
+			if expInvData, ok := tt.expectedArgs[commonlib.InvocationDataFlag]; ok {
+				sort.Strings(expInvData)
+			}
+
+			if !reflect.DeepEqual(args, tt.expectedArgs) {
+				t.Errorf("generateTestArguments() for test '%s'\nGOT:  %v\nWANT: %v", tt.name, args, tt.expectedArgs)
 			}
 		})
 	}

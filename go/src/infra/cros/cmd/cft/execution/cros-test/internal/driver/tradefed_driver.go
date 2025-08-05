@@ -13,7 +13,6 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -222,9 +221,10 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 	primaryDut := req.GetPrimary().GetDut()
 	lsnexus := req.GetPrimary().GetLsnexusServer()
 	chromeOS := primaryDut.GetChromeos()
+	args := generateTestArguments(primaryDut, suites)
 	err = runTradefedTest(ctx, td.logger, tests, serials, resultsDir, executionMD,
 		chromeOS.GetDutModel().GetBuildTarget(),
-		getArgs(primaryDut, suites),
+		args,
 		chromeOS.GetDutModel().GetModelName(),
 		chromeOS.GetServo(), lsnexus)
 
@@ -262,78 +262,6 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 	return allRspn, nil
 }
 
-// appendInvocationDataArgs appends "invocation-data" arguments to the args map
-// based on the ChromeOS DUT information and execution metadata found in the CrosTestRequest.
-func appendInvocationDataArgs(args map[string][]string, dut *labapi.Dut, suites []*api.TestSuite) {
-	if dut == nil && len(suites) == 0 {
-		return // Nothing to process
-	}
-
-	// Helper function to append key-value pairs to invocation data
-	appendInvocationData := func(key, value string) {
-		if value != "" {
-			args[commonlib.InvocationDataFlag] = append(args[commonlib.InvocationDataFlag], fmt.Sprintf("%s=%s", key, value))
-		}
-	}
-
-	// Add ChromeOS related invocation data
-	if dut != nil {
-		if chromeOS := dut.GetChromeos(); chromeOS != nil {
-			if dutModel := chromeOS.GetDutModel(); dutModel != nil {
-				appendInvocationData(propBoard, dutModel.GetBuildTarget())
-				appendInvocationData(propModel, dutModel.GetModelName())
-			}
-			appendInvocationData(propSku, chromeOS.GetSku())
-		}
-	}
-
-	// Find and add account-id from ExecutionMetadata.GetArgs() to invocation-data
-	if len(suites) > 0 {
-		// Assuming metadata is the same for all test suites
-		if metadata := suites[0].GetExecutionMetadata(); metadata != nil {
-			for _, arg := range metadata.GetArgs() {
-				if arg.GetFlag() == propAccountID {
-					accID := arg.GetValue()
-					// Attempt to convert to int; if it fails or the string is empty, use the default value 1.
-					if _, err := strconv.Atoi(accID); err != nil || accID == "" {
-						accID = internalAccountID
-					}
-					appendInvocationData(propAccountID, accID)
-					break
-				}
-			}
-		}
-	}
-}
-
-// getArgs extracts arguments from the test request or test suite execution metadata.
-// It supports multiple values for the same flag (non-unique keys).
-func getArgs(dut *labapi.Dut, suites []*api.TestSuite) map[string][]string {
-	args := make(map[string][]string)
-
-	// Check if there are any test suites.
-	if len(suites) > 0 {
-		// Assuming the metadata is the same for all test suites.
-		metadata := suites[0].GetExecutionMetadata()
-		if metadata != nil {
-			rawArgs := metadata.GetArgs()
-			for _, rawArg := range rawArgs {
-				flag := rawArg.GetFlag()
-				value := rawArg.GetValue()
-
-				// Only process if both flag and value are non-empty.
-				if flag != "" && value != "" {
-					args[flag] = append(args[flag], value)
-				}
-			}
-		}
-	}
-	// Append "invocation-data" arguments for the properties to be
-	// set as test results properties
-	appendInvocationDataArgs(args, dut, suites)
-	return args
-}
-
 // Move artifact files to resultsDir, deleting the source files. Supports glob patterns.
 // Doesn't remove source directory, only files/dirs inside.
 func (td *TradefedDriver) moveArtifacts(resultsDir string, artifacts string) {
@@ -349,6 +277,57 @@ func (td *TradefedDriver) moveArtifacts(resultsDir string, artifacts string) {
 			td.logger.Printf("Failed to move %q to: %q, error: %v", match, resultsDir, err)
 		}
 	}
+}
+
+// generateTestArguments generates test arguments from DUT and test suite metadata.
+func generateTestArguments(dut *labapi.Dut, suites []*api.TestSuite) map[string][]string {
+	args := make(map[string][]string)
+
+	// Helper for invocation data
+	appendInvocationData := func(key, value string) {
+		if value != "" {
+			args[commonlib.InvocationDataFlag] = append(args[commonlib.InvocationDataFlag], fmt.Sprintf("%s=%s", key, value))
+		}
+	}
+
+	// Process suite metadata for generic arguments and account_id
+	if len(suites) > 0 {
+		if metadata := suites[0].GetExecutionMetadata(); metadata != nil {
+			foundAccountID := false
+			for _, rawArg := range metadata.GetArgs() {
+				flag := rawArg.GetFlag()
+				value := rawArg.GetValue()
+
+				// Add generic argument
+				if flag != "" && value != "" {
+					args[flag] = append(args[flag], value)
+				}
+
+				// Special handling for account_id for invocation data
+				if !foundAccountID && flag == propAccountID {
+					accID := value
+					if _, err := strconv.Atoi(accID); err != nil || accID == "" {
+						accID = internalAccountID
+					}
+					appendInvocationData(propAccountID, accID)
+					foundAccountID = true
+				}
+			}
+		}
+	}
+
+	// Add ChromeOS DUT info to invocation data
+	if dut != nil {
+		if chromeOS := dut.GetChromeos(); chromeOS != nil {
+			if dutModel := chromeOS.GetDutModel(); dutModel != nil {
+				appendInvocationData(propBoard, dutModel.GetBuildTarget())
+				appendInvocationData(propModel, dutModel.GetModelName())
+			}
+			appendInvocationData(propSku, chromeOS.GetSku())
+		}
+	}
+
+	return args
 }
 
 func moveSingleArtifact(resultsDir string, artifactPath string) error {
