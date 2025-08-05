@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81849970_74a41fab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4120532
+      },
+      "writtenOn": "2025-08-05T00:11:02Z",
+      "side": 1,
+      "message": "cherry-picked exec_local.go changes from https://chromium-review.googlesource.com/c/infra/infra/+/6819372 if this gets merged first",
+      "revId": "aae06becdda70e5cb3643a9a382a6280d23d20a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
