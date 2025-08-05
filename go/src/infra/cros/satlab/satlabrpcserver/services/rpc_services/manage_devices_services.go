@@ -12,6 +12,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"strings"
 
 	pb "go.chromium.org/chromiumos/infra/proto/go/satlabrpcserver"
 	"go.chromium.org/luci/common/logging"
@@ -79,4 +80,28 @@ func (s *SatlabRpcServiceServer) SendMessageToCCDSession(ctx context.Context, re
 	}
 
 	return &pb.SendMessageToCCDSessionResponse{}, nil
+}
+
+// UpdateDevice updates the details of a device based on the provided UpdateDeviceRequest and returns a response or an error.
+func (s *SatlabRpcServiceServer) UpdateDevice(ctx context.Context, in *pb.UpdateDeviceRequest) (*pb.UpdateDeviceResponse, error) {
+	os := dut.None
+	loweredRestriction := strings.ToLower(in.OsRestriction)
+	if loweredRestriction == "any" {
+		os = dut.Any
+	} else if loweredRestriction == "chromeos_only" {
+		os = dut.ChromeOS
+	} else if loweredRestriction == "android_only" {
+		os = dut.AndroidDesktop
+	}
+
+	req := dut.UpdateDUT{
+		Hostname:      in.Hostname,
+		OSRestriction: os,
+	}
+
+	if err := req.TriggerRun(ctx, s.commandExecutor); err != nil {
+		logging.Errorf(ctx, "can't update the DUT, got an error: %s", err.Error())
+	}
+
+	return &pb.UpdateDeviceResponse{}, nil
 }

@@ -14,6 +14,15 @@ import (
 	"go.chromium.org/infra/cros/satlab/common/utils/executor"
 )
 
+type OSRestriction int
+
+const (
+	None OSRestriction = iota
+	Any
+	ChromeOS
+	AndroidDesktop
+)
+
 type UpdateDUT struct {
 	// DUT specification inputs.
 	NewSpecsFile             string
@@ -32,6 +41,7 @@ type UpdateDUT struct {
 	DeploymentTicket         string
 	Tags                     []string
 	Description              string
+	OSRestriction            OSRestriction
 
 	// Deploy task inputs.
 	ForceDeploy bool
@@ -166,6 +176,15 @@ func makeUpdateShivasFlags(c *UpdateDUT) flagmap {
 	}
 	if c.SmartUSBHub {
 		out["smartusbhub"] = []string{}
+	}
+	switch c.OSRestriction {
+	case Any:
+		out["os-restriction"] = []string{"ANY"}
+	case ChromeOS:
+		out["os-restriction"] = []string{"CHROMEOS_ONLY"}
+	case AndroidDesktop:
+		out["os-restriction"] = []string{"ANDROID_ONLY"}
+	default:
 	}
 	if c.Namespace != "" {
 		out["namespace"] = []string{c.Namespace}

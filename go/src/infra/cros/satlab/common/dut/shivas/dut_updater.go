@@ -8,6 +8,8 @@ import (
 	"context"
 	"os/exec"
 
+	"go.chromium.org/luci/common/logging"
+
 	"go.chromium.org/infra/cros/satlab/common/commands"
 	"go.chromium.org/infra/cros/satlab/common/paths"
 	e "go.chromium.org/infra/cros/satlab/common/utils/errors"
@@ -40,6 +42,8 @@ func (u *DUTUpdater) Update(ctx context.Context, args map[string][]string) error
 	}).ToCommand()
 	// We ignore the output here because we don't need any information from
 	// the output now.
-	_, err := u.Executor.CombinedOutput(exec.CommandContext(ctx, command_args[0], command_args[1:]...))
+	cmd := exec.CommandContext(ctx, command_args[0], command_args[1:]...)
+	logging.Infof(ctx, "update dut command: %s", cmd.String())
+	_, err := u.Executor.CombinedOutput(cmd)
 	return e.HandleExitError(err)
 }
