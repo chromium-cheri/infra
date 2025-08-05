@@ -27,7 +27,7 @@ func readContainersMetadata(p string) (*build_api.ContainerMetadata, error) {
 	in := &build_api.ContainerMetadata{}
 	r, err := os.Open(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "read container metadata %q", p).Err()
+		return nil, errors.Fmt("read container metadata %q: %w", p, err)
 	}
 
 	umrsh := common.JsonPbUnmarshaler()
@@ -60,7 +60,7 @@ func findContainer(cm *build_api.ContainerMetadata, lookupKey, name string) (*bu
 func useSystemAuth(ctx context.Context, authFlags *authcli.Flags) (context.Context, error) {
 	authOpts, err := authFlags.Options()
 	if err != nil {
-		return nil, errors.Annotate(err, "switching to system auth").Err()
+		return nil, errors.Fmt("switching to system auth: %w", err)
 	}
 
 	authCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
@@ -81,7 +81,7 @@ func metricsInit(ctx context.Context) error {
 	credsFile := "/creds/service_accounts/service_account_prodx_mon.json"
 
 	if _, err := os.Stat(credsFile); err != nil {
-		return errors.Annotate(err, "failed to find tsmon creds file %s", credsFile).Err()
+		return errors.Fmt("failed to find tsmon creds file %s: %w", credsFile, err)
 	}
 
 	tsmonFlags := tsmon.NewFlags()

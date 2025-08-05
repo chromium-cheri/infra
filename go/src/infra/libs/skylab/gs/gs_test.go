@@ -39,7 +39,7 @@ func (c *fakeInnerClient) NewWriter(p gcgs.Path) (gcgs.Writer, error) {
 	l := string(p)
 	d := filepath.Dir(l)
 	if err := os.MkdirAll(d, 0777); err != nil {
-		return nil, errors.Reason("failed to create directory %s: %s", d, err).Err()
+		return nil, errors.Fmt("failed to create directory %s: %s", d, err)
 	}
 	f, err := os.Create(l)
 	if err != nil {

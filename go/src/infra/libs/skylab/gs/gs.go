@@ -96,7 +96,7 @@ func verifyPaths(localPath string, gsPath string) error {
 		problems = append(problems, fmt.Sprintf("invalid GS path (%s)", gsPath))
 	}
 	if len(problems) > 0 {
-		return errors.Reason("path errors: %s", strings.Join(problems, ", ")).Err()
+		return errors.Fmt("path errors: %s", strings.Join(problems, ", "))
 	}
 	return nil
 }
@@ -156,12 +156,12 @@ func discoverFiles(srcDir string, dstDir gs.Path) ([]*file, errors.MultiError) {
 		// Continue walking the directory tree on errors so that we upload as
 		// many files as possible.
 		if err != nil {
-			merr = append(merr, errors.Annotate(err, "list files to upload: %s", src).Err())
+			merr = append(merr, errors.Fmt("list files to upload: %s: %w", src, err))
 			return nil
 		}
 		relPath, err := filepath.Rel(srcDir, src)
 		if err != nil {
-			merr = append(merr, errors.Annotate(err, "writing from %s to %s", src, dstDir).Err())
+			merr = append(merr, errors.Fmt("writing from %s to %s: %w", src, dstDir, err))
 			return nil
 		}
 		files = append(files, &file{
@@ -215,31 +215,31 @@ func (f *file) Write(ctx context.Context, client gsClient) error {
 
 	r, err := os.Open(f.Src)
 	if err != nil {
-		return errors.Annotate(err, "writing from %s to %s", f.Src, f.Dest).Err()
+		return errors.Fmt("writing from %s to %s: %w", f.Src, f.Dest, err)
 	}
 	defer r.Close()
 
 	writer, err := client.NewWriter(f.Dest)
 	if err != nil {
-		return errors.Annotate(err, "writing from %s to %s", f.Src, f.Dest).Err()
+		return errors.Fmt("writing from %s to %s: %w", f.Src, f.Dest, err)
 	}
 	// Ignore errors as we may have already closed writer by the time this runs.
 	defer writer.Close()
 
 	bs := make([]byte, f.Info.Size())
 	if _, err = r.Read(bs); err != nil {
-		return errors.Annotate(err, "writing from %s to %s", f.Src, f.Dest).Err()
+		return errors.Fmt("writing from %s to %s: %w", f.Src, f.Dest, err)
 	}
 	n, err := writer.Write(bs)
 	if err != nil {
-		return errors.Annotate(err, "writing from %s to %s", f.Src, f.Dest).Err()
+		return errors.Fmt("writing from %s to %s: %w", f.Src, f.Dest, err)
 	}
 	if int64(n) != f.Info.Size() {
-		return errors.Reason("length written to %s does not match source file size", f.Dest).Err()
+		return errors.Fmt("length written to %s does not match source file size", f.Dest)
 	}
 	err = writer.Close()
 	if err != nil {
-		return errors.Annotate(err, "writer for %s failed to close", f.Dest).Err()
+		return errors.Fmt("writer for %s failed to close: %w", f.Dest, err)
 	}
 	return nil
 }

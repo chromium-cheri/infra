@@ -49,12 +49,12 @@ func (b *BackgroundTLS) Close() error {
 func NewBackgroundTLS() (*BackgroundTLS, error) {
 	s, err := StartBackground(fmt.Sprintf("0.0.0.0:%d", droneTLWPort), os.Getenv("PHOSPHORUS_SSH_KEYS_PATH"))
 	if err != nil {
-		return nil, errors.Annotate(err, "start background TLS").Err()
+		return nil, errors.Fmt("start background TLS: %w", err)
 	}
 	c, err := grpc.Dial(s.Address(), grpc.WithInsecure())
 	if err != nil {
 		s.Stop()
-		return nil, errors.Annotate(err, "connect to background TLS").Err()
+		return nil, errors.Fmt("connect to background TLS: %w", err)
 	}
 	return &BackgroundTLS{
 		server: s,

@@ -53,7 +53,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		},
 	}
 	if device == nil || device.GetProvisionState() == nil {
-		res.Err = errors.Reason("run provision: DUT input is empty").Err()
+		res.Err = errors.New("run provision: DUT input is empty")
 		res.Out.Outcome = &api.CrosProvisionResponse_Failure{
 			Failure: &api.InstallFailure{
 				Reason: api.InstallFailure_REASON_INVALID_REQUEST,
@@ -79,7 +79,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 	crosDutResultsDir, err := ioutil.TempDir(parentTempDir, crosDutResultsTempDir)
 	if err != nil {
 		log.Printf("cros-dut results temp directory creation failed with error: %s", err)
-		res.Err = errors.Annotate(err, "create dut service: create temp dir").Err()
+		res.Err = errors.Fmt("create dut service: create temp dir: %w", err)
 		return res
 	}
 
@@ -91,7 +91,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 		common.AddContentsToLog("log.txt", crosDutResultsDir, "Reading cros-dut log file.")
 	}()
 	if err != nil {
-		res.Err = errors.Annotate(err, "run provision").Err()
+		res.Err = errors.Fmt("run provision: %w", err)
 		var reason = api.InstallFailure_REASON_DOCKER_UNABLE_TO_START
 		if dutService.Started {
 			// If the err is nil, and the service is started (noted by the log.txt existing),
@@ -115,7 +115,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 	// Create temp results dir for cros-provision
 	crosProvisionResultsDir, err := ioutil.TempDir(parentTempDir, crosProvisionResultsTempDir)
 	if err != nil {
-		res.Err = errors.Annotate(err, "run provision: create temp dir").Err()
+		res.Err = errors.Fmt("run provision: create temp dir: %w", err)
 		return res
 	}
 
@@ -131,9 +131,9 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 
 	provisionService, err := services.RunProvisionCLI(ctx, crosProvisionContainer, networkName, provisionReq, crosProvisionResultsDir, tokenFile)
 	if err != nil {
-		res.Err = errors.Annotate(err, "run provision").Err()
+		res.Err = errors.Fmt("run provision: %w", err)
 		if common.IsCriticalPullCrash(provisionService.PullExitCode) {
-			res.Err = errors.Annotate(err, "run provision").Err()
+			res.Err = errors.Fmt("run provision: %w", err)
 			res.Out.Outcome = &api.CrosProvisionResponse_Failure{
 				Failure: &api.InstallFailure{
 					Reason: api.InstallFailure_REASON_SERVICE_CONTAINER_UNABLE_TO_PULL,
@@ -154,12 +154,12 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 	common.AddContentsToLog(services.InputFileName, crosProvisionResultsDir, "Reading cros-provision input file.")
 	resultFileName := path.Join(crosProvisionResultsDir, services.OutputFileName)
 	if _, err := os.Stat(resultFileName); os.IsNotExist(err) {
-		res.Err = errors.Reason("run provision: result not found").Err()
+		res.Err = errors.New("run provision: result not found")
 		return res
 	}
 	out, err := readProvisionOutput(resultFileName)
 	if err != nil {
-		res.Err = errors.Annotate(err, "run provision").Err()
+		res.Err = errors.Fmt("run provision: %w", err)
 		return res
 	}
 	log.Printf("result file %s: found. %s", dutName, out)
@@ -181,7 +181,7 @@ func Run(ctx context.Context, device *api.CrosToolRunnerProvisionRequest_Device,
 func readProvisionOutput(filePath string) (*api.CrosProvisionResponse, error) {
 	r, err := os.Open(filePath)
 	if err != nil {
-		return nil, errors.Annotate(err, "read output").Err()
+		return nil, errors.Fmt("read output: %w", err)
 	}
 	out := &api.CrosProvisionResponse{}
 

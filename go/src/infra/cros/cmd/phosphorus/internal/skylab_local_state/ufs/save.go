@@ -32,12 +32,12 @@ var dutStatesSafeForOverwrite = map[dutstate.State]bool{
 func SafeUpdateUFSDUTState(ctx context.Context, authFlags *authcli.Flags, dutName, dutState, ufsService string, repairRequests []string) error {
 	c, err := NewClient(ctx, ufsService, authFlags)
 	if err != nil {
-		return errors.Annotate(err, "save update ufs state").Err()
+		return errors.Fmt("save update ufs state: %w", err)
 	}
 	info := dutstate.Read(ctx, c, dutName)
 	logging.Infof(ctx, "Received DUT state from UFS: %#v", info)
 	if info.DeviceId == "" {
-		return errors.Reason("save update ufs state: deviceId not found").Err()
+		return errors.New("save update ufs state: deviceId not found")
 	}
 	if dutStatesSafeForOverwrite[info.State] {
 		req := &ufsAPI.UpdateTestDataRequest{
@@ -78,7 +78,7 @@ func SafeUpdateUFSDUTState(ctx context.Context, authFlags *authcli.Flags, dutNam
 		req.UpdateMask = &field_mask.FieldMask{Paths: maskPaths}
 		if _, err = c.UpdateTestData(ctx, req); err != nil {
 			logging.Infof(ctx, "Saving states fail: %v", err)
-			return errors.Annotate(err, "save update ufs state").Err()
+			return errors.Fmt("save update ufs state: %w", err)
 		}
 		logging.Infof(ctx, "Successful saved states for %q.", dutName)
 		return nil

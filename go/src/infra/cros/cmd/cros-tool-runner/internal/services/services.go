@@ -117,12 +117,12 @@ func startDutService(ctx context.Context, imagePath, registerName, dutName, netw
 		filePath, err = common.FindFile("log.txt", dir)
 
 		if err != nil {
-			return errors.Annotate(err, "failed to find file cros-dut log file").Err()
+			return errors.Fmt("failed to find file cros-dut log file: %w", err)
 		}
 		d.Started = true
 		dsPort, err = dutServerPort(filePath)
 		if err != nil {
-			return errors.Annotate(err, "failed to extract dut server port from %s", filePath).Err()
+			return errors.Fmt("failed to extract dut server port from %s: %w", filePath, err)
 		}
 		return nil
 	}, &common.PollOptions{Timeout: 5 * time.Minute, Interval: time.Second})
@@ -153,11 +153,11 @@ type DutServerInfo struct {
 func CreateDutServicesForHostNetwork(ctx context.Context, image *build_api.ContainerImageInfo, duts []*labapi.Dut, dir, t string) ([]*DutServerInfo, error) {
 	p, err := createImagePath(image)
 	if err != nil {
-		return nil, errors.Annotate(err, "create dut services for host network: failed to create image path").Err()
+		return nil, errors.Fmt("create dut services for host network: failed to create image path: %w", err)
 	}
 	r, err := createRegistryName(image)
 	if err != nil {
-		return nil, errors.Annotate(err, "create dut services for host network: failed to create registry name").Err()
+		return nil, errors.Fmt("create dut services for host network: failed to create registry name: %w", err)
 	}
 
 	var dockerContainers []*docker.Docker
@@ -177,7 +177,7 @@ func CreateDutServicesForHostNetwork(ctx context.Context, image *build_api.Conta
 		logDir := path.Join(dir, dutID)
 		d, err := startDutService(ctx, p, r, dutID, "host", dut.CacheServer, dutEndPoint(dut), 0, logDir, t)
 		if err != nil {
-			return nil, errors.Annotate(err, "create dut services: failed to run cros-dut").Err()
+			return nil, errors.Fmt("create dut services: failed to run cros-dut: %w", err)
 		}
 		dockerContainers = append(dockerContainers, d)
 		dutServers = append(dutServers, &DutServerInfo{Docker: d, Port: int32(d.ServicePort)})
@@ -193,17 +193,17 @@ func RunProvisionCLI(ctx context.Context, image *build_api.ContainerImageInfo, n
 	// Create directory to provide input files and collect output files.
 	// The directory will also has logs of the provisioning.
 	if err := createProvisionInput(req, dir); err != nil {
-		return nil, errors.Reason("run provision").Err()
+		return nil, errors.New("run provision")
 	}
 	// Path on the drone where service put the logs by default.
 	dockerResultDirName := "/tmp/provisionservice"
 	p, err := createImagePath(image)
 	if err != nil {
-		return nil, errors.Reason("failed to create image for run provision").Err()
+		return nil, errors.New("failed to create image for run provision")
 	}
 	r, err := createRegistryName(image)
 	if err != nil {
-		return nil, errors.Reason("failed to create registry path run provision").Err()
+		return nil, errors.New("failed to create registry path run provision")
 	}
 	dutName := req.Dut.Id.GetValue()
 	d := &docker.Docker{
@@ -233,11 +233,11 @@ func RunProvisionCLI(ctx context.Context, image *build_api.ContainerImageInfo, n
 func RunPostProcessCLI(ctx context.Context, image *build_api.ContainerImageInfo, networkName, inputFileName, postProcessDir string, dutServicePort int32, tokenFile string) error {
 	p, err := createImagePath(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create image for cros-test").Err()
+		return errors.Fmt("failed to create image for cros-test: %w", err)
 	}
 	r, err := createRegistryName(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create registry path for cros-test").Err()
+		return errors.Fmt("failed to create registry path for cros-test: %w", err)
 	}
 	// It is necessary to do sudo here because /tmp/test is owned by root inside docker
 	// when docker mount /tmp/test. However, the user that is running cros-test is
@@ -269,11 +269,11 @@ func RunPostProcessCLI(ctx context.Context, image *build_api.ContainerImageInfo,
 func RunTestCLI(ctx context.Context, image *build_api.ContainerImageInfo, networkName, inputFileName, crosTestDir, resultDir string, tokenFile string) error {
 	p, err := createImagePath(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create image for cros-test").Err()
+		return errors.Fmt("failed to create image for cros-test: %w", err)
 	}
 	r, err := createRegistryName(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create registry path for cros-test").Err()
+		return errors.Fmt("failed to create registry path for cros-test: %w", err)
 	}
 	// It is necessary to do sudo here because /tmp/test is owned by root inside docker
 	// when docker mount /tmp/test. However, the user that is running cros-test is
@@ -330,11 +330,11 @@ func RunTestCLI(ctx context.Context, image *build_api.ContainerImageInfo, networ
 func RunTestFinderCLI(ctx context.Context, image *build_api.ContainerImageInfo, networkName, crosTestFinderDir string, tokenFile string) error {
 	p, err := createImagePath(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create image for cros-test").Err()
+		return errors.Fmt("failed to create image for cros-test: %w", err)
 	}
 	r, err := createRegistryName(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create reigstry path for cros-test-finder").Err()
+		return errors.Fmt("failed to create reigstry path for cros-test-finder: %w", err)
 	}
 	// The files or directories used by cros-test-finder container is set up this way.
 	// File or Directory inside the container   Source
@@ -402,7 +402,7 @@ func endPointToString(endPoint *labapi.IpEndpoint) string {
 func dutServerPort(dutServerLogFileName string) (int, error) {
 	file, err := os.Open(dutServerLogFileName)
 	if err != nil {
-		return 0, errors.Annotate(err, "failed to open cros-dut log file %s", dutServerLogFileName).Err()
+		return 0, errors.Fmt("failed to open cros-dut log file %s: %w", dutServerLogFileName, err)
 	}
 	defer file.Close()
 
@@ -426,18 +426,18 @@ func dutServerPort(dutServerLogFileName string) (int, error) {
 		portStr := address[index+1:]
 		return strconv.Atoi(portStr)
 	}
-	return 0, errors.Reason("failed to extract port from %s", dutServerLogFileName).Err()
+	return 0, errors.Fmt("failed to extract port from %s", dutServerLogFileName)
 
 }
 
 func RunPreProcessCLI(ctx context.Context, image *build_api.ContainerImageInfo, networkName, preProcessDir string, tokenFile string) error {
 	p, err := createImagePath(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create image for pre-process").Err()
+		return errors.Fmt("failed to create image for pre-process: %w", err)
 	}
 	r, err := createRegistryName(image)
 	if err != nil {
-		return errors.Annotate(err, "failed to create reigstry path for pre-process").Err()
+		return errors.Fmt("failed to create reigstry path for pre-process: %w", err)
 	}
 
 	// Mount the host creds.
