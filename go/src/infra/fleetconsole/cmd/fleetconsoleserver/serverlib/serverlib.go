@@ -147,6 +147,12 @@ func ServerMain(srv *server.Server) error {
 		return errors.WrapIf(err, "PUBSUB update-android-devices")
 	})
 
+	pubsub.RegisterJSONPBHandler("ufs-heartbeat-inbox", func(ctx context.Context, msg pubsub.Message, tp *int) error {
+		logging.Infof(ctx, "Pubsub message received: %v", tp)
+
+		return errors.WrapIf(err, "PUBSUB update-android-devices")
+	})
+
 	logging.Infof(srv.Context, "End initialization of console server.")
 	return nil
 }
