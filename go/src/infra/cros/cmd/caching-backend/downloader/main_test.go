@@ -633,16 +633,21 @@ func TestAndroidObject(t *testing.T) {
 	content := "file content"
 	server := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, req *http.Request) {
 		url := req.URL.String()
-		if strings.HasSuffix(url, "?alt=media") {
+		if strings.HasSuffix(url, "/url") {
+			// This is a request for the signed URL.
+			_, _ = rw.Write([]byte(fmt.Sprintf(`{"signedUrl": "http://%s/content"}`, req.Host)))
+		} else if strings.HasSuffix(url, "/content") {
+			// This is a request for the actual content.
 			_, _ = rw.Write([]byte(content))
 		} else {
-			_, _ = rw.Write([]byte(fmt.Sprintf(`{"name": %q, "size": "%d", "contentType": "application/octet-stream"}`, filename, len(content))))
+			// This is a request for the metadata.
+			_, _ = rw.Write([]byte(fmt.Sprintf(`{"buildArtifactMetadata": {"name": %q, "size": "%d", "contentType": "application/octet-stream"}}`, filename, len(content))))
 		}
 	}))
 	defer server.Close()
 
 	client := &androidClient{hc: server.Client(), server: server.URL}
-	obj := &androidObject{client: client, path: "url"}
+	obj := &androidObject{client: client, path: "artifact"}
 	ctx := context.Background()
 	attr, err := obj.Attrs(ctx)
 	if err != nil {
