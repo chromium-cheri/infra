@@ -99,3 +99,17 @@ func PublishHaRTAssetInfoRequest(ctx context.Context, assets []string) error {
 
 	return errors.Join(errs...)
 }
+
+// PublishHeartbeat publishes a heartbeat event (containing no useful information, just that the service is alive) to another project.
+func PublishHeartbeat(ctx context.Context, myProject string, theirProject string) error {
+	client, err := pubsub.NewClient(ctx, theirProject)
+	if err != nil {
+		return errors.Fmt("failed to publish heartbeat %w", err)
+	}
+	topic := client.Topic("heartbeat")
+	_ = topic.Publish(ctx, &pubsub.Message{
+		Data: []byte("null"),
+	})
+
+	return nil
+}
