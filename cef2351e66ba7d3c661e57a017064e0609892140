@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65492928_cae69de7",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-05T21:34:06Z",
+      "side": 1,
+      "message": "Noted in b/428775372#comment3. Will address it after the refactor.",
+      "parentUuid": "04e1f2f2_a0e3c21b",
+      "range": {
+        "startLine": 580,
+        "startChar": 2,
+        "endLine": 580,
+        "endChar": 59
+      },
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad11ae90_bc592132",
         "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
         "patchSetId": 3
@@ -58,6 +82,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede3c179_91361ccb",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-05T21:34:06Z",
+      "side": 1,
+      "message": "I have another CL  https://crrev.com/c/6821388 that is refactoring out the shared part for satlab and labstation into lib/bols.",
+      "parentUuid": "ad11ae90_bc592132",
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b56d1449_96012b93",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-05T21:34:06Z",
+      "side": 1,
+      "message": "Let\u0027s add the tests after the refactored CL https://crrev.com/c/6821388.",
+      "parentUuid": "1b1b3dff_43116785",
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7324540_1ffaee17",
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca890e0_d3125c5b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-05T21:34:06Z",
+      "side": 1,
+      "message": "All servo_topology.go will be moved to lib/bols after  https://crrev.com/c/6821388",
+      "parentUuid": "e7324540_1ffaee17",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 17
+      },
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21be5643_56b8cc15",
@@ -94,6 +178,24 @@
       "writtenOn": "2025-07-30T17:31:57Z",
       "side": 1,
       "message": "what about other fields?",
+      "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3745ee1_6669a86b",
+        "filename": "go/src/infra/cros/cmd/cft/bols_labstation/internal/server/servo_topology.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-05T21:34:06Z",
+      "side": 1,
+      "message": "They are added in a separate CL. https://crrev.com/c/6785328",
+      "parentUuid": "21be5643_56b8cc15",
       "revId": "cef2351e66ba7d3c661e57a017064e0609892140",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
