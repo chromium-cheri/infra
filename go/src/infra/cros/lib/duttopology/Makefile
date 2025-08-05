@@ -1,0 +1,16 @@
+# Copyright 2025 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+.PHONY: default build test
+
+default: build
+
+build:
+	@go vet ./...
+	@go test ./...
+	go build ./...
+
+test:
+	go test ./...
+	go test ../../cmd/cft/execution/cros-test/...

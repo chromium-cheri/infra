@@ -21,6 +21,7 @@ import (
 	c "go.chromium.org/infra/cros/cmd/cft/common/adb"
 	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/common"
 	"go.chromium.org/infra/cros/cmd/cft/execution/cros-test/internal/device"
+	"go.chromium.org/infra/cros/lib/duttopology"
 )
 
 // MoblyDriver runs Mobly tests.
@@ -76,7 +77,7 @@ func buildMoblyCommand(ctx context.Context, logger *log.Logger, test *api.TestCa
 // runMoblyTest executes a Mobly test.
 func runMoblyTest(ctx context.Context, logger *log.Logger, test *api.TestCaseMetadata,
 	serials []string, metadata []*api.Arg, devices []*labapi.Dut, lsnexues map[string]string) error {
-	config := NewMoblyConfig(logger, serials, metadata, devices, lsnexues)
+	config := duttopology.NewMoblyConfig(logger, serials, metadata, devices, lsnexues)
 	if err := config.Write(logger, "/usr/local/mobly"); err != nil {
 		return fmt.Errorf("generating Mobly config: %w", err)
 	}

@@ -1,20 +1,16 @@
-// Copyright 2024 The Chromium Authors
+// Copyright 2025 The Chromium Authors
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package driver implements drivers to execute tests.
-package driver
+package duttopology
 
 import (
-	"encoding/json"
 	"fmt"
 	"log"
 	"os"
 	"path/filepath"
 	"strings"
 
-	"github.com/golang/protobuf/proto"
-	"google.golang.org/protobuf/encoding/protojson"
 	"gopkg.in/yaml.v2"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
@@ -171,13 +167,18 @@ type ConfigParams struct {
 	StarfishParams paramMap
 }
 
-func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg,
-	devices []*labapi.Dut, lsnexues map[string]string) *MoblyTestConfig {
+func NewMoblyConfig(
+	logger *log.Logger,
+	serials []string,
+	metadata []*api.Arg,
+	devices []*labapi.Dut,
+	testParams map[string]string,
+) *MoblyTestConfig {
 	logger.Println("Generating Mobly Test Config")
 	for _, arg := range metadata {
 		logger.Println(arg.Flag, arg.Value)
 	}
-	configParams := ParseMetadata(logger, metadata)
+	configParams := parseMetadata(logger, metadata)
 	logger.Println("After parsing")
 	for k, v := range configParams.TestParams {
 		logger.Println(k, v)
@@ -198,22 +199,22 @@ func NewMoblyConfig(logger *log.Logger, serials []string, metadata []*api.Arg,
 			logger.Println(d, k, v)
 		}
 	}
-	if lsnexues != nil {
+	if len(testParams) > 0 {
 		if configParams.TestParams == nil {
 			configParams.TestParams = make(paramMap)
 		}
-		for k, v := range lsnexues {
+		for k, v := range testParams {
 			configParams.TestParams[k] = v
 		}
 	}
 
 	Controllers := &Controllers{
-		AndroidDevices:    GenerateAndroidDevices(serials, configParams.AndroidParams),
-		OpenWrtDevices:    GenerateOpenWrtDevices(serials, devices, configParams.OpenWrtParams),
-		BtReferenceDevice: GenerateBtReferenceDevices(serials, devices, configParams.BtReferenceParams),
-		PassportHost:      GeneratePassportHost(logger, devices, configParams.PassportParams),
-		ChameleonDevice:   GenerateChameleonDevices(serials, devices, configParams.ChameleonParams),
-		StarfishDevice:    GenerateStarfishDevice(logger, devices, configParams.StarfishParams),
+		AndroidDevices:    generateAndroidDevices(serials, configParams.AndroidParams),
+		OpenWrtDevices:    generateOpenWrtDevices(serials, devices, configParams.OpenWrtParams),
+		BtReferenceDevice: generateBtReferenceDevices(serials, devices, configParams.BtReferenceParams),
+		PassportHost:      generatePassportHost(devices, configParams.PassportParams),
+		ChameleonDevice:   generateChameleonDevices(devices, configParams.ChameleonParams),
+		StarfishDevice:    generateStarfishDevice(devices, configParams.StarfishParams),
 	}
 
 	return &MoblyTestConfig{
@@ -249,7 +250,7 @@ func (c *MoblyTestConfig) Write(logger *log.Logger, dir string) (err error) {
 	return
 }
 
-func GeneratePassportHost(logger *log.Logger, devices []*labapi.Dut, passportParams paramMap) []*PassportHost {
+func generatePassportHost(devices []*labapi.Dut, passportParams paramMap) []*PassportHost {
 	var passportHosts []*PassportHost
 	for _, dut := range devices {
 		if dut.GetChromeos() == nil || dut.GetChromeos().GetPasitHost() == nil {
@@ -274,7 +275,7 @@ func GeneratePassportHost(logger *log.Logger, devices []*labapi.Dut, passportPar
 	return passportHosts
 }
 
-func GenerateStarfishDevice(logger *log.Logger, devices []*labapi.Dut, starfishParams paramMap) []*StarfishDevice {
+func generateStarfishDevice(devices []*labapi.Dut, starfishParams paramMap) []*StarfishDevice {
 	var starfishDevices []*StarfishDevice
 	for _, dut := range devices {
 		if dut.GetChromeos() == nil {
@@ -297,7 +298,7 @@ func GenerateStarfishDevice(logger *log.Logger, devices []*labapi.Dut, starfishP
 	return starfishDevices
 }
 
-func GenerateBtReferenceDevices(serials []string, duts []*labapi.Dut, btReferenceParams []deviceParams) []*BtReferenceDevice {
+func generateBtReferenceDevices(serials []string, duts []*labapi.Dut, btReferenceParams []deviceParams) []*BtReferenceDevice {
 	devices := []*BtReferenceDevice{}
 	deviceKeyToSerial := map[string]string{}
 	for i, serial := range serials {
@@ -362,7 +363,7 @@ func GenerateBtReferenceDevices(serials []string, duts []*labapi.Dut, btReferenc
 	return devices
 }
 
-func GenerateChameleonDevices(serials []string, duts []*labapi.Dut, chameleonParams paramMap) []*ChameleonDevice {
+func generateChameleonDevices(duts []*labapi.Dut, chameleonParams paramMap) []*ChameleonDevice {
 	chameleon_devices := []*ChameleonDevice{}
 
 	for _, dut := range duts {
@@ -378,7 +379,7 @@ func GenerateChameleonDevices(serials []string, duts []*labapi.Dut, chameleonPar
 	return chameleon_devices
 }
 
-func GenerateOpenWrtDevices(serials []string, duts []*labapi.Dut, openWrtParams []deviceParams) []*OpenWrtDevice {
+func generateOpenWrtDevices(serials []string, duts []*labapi.Dut, openWrtParams []deviceParams) []*OpenWrtDevice {
 	devices := []*OpenWrtDevice{}
 	deviceKeyToSerial := map[string]string{}
 	for i, serial := range serials {
@@ -437,7 +438,7 @@ func GenerateOpenWrtDevices(serials []string, duts []*labapi.Dut, openWrtParams 
 	return devices
 }
 
-func GenerateAndroidDevices(serials []string, androidParams []deviceParams) []*AndroidDevice {
+func generateAndroidDevices(serials []string, androidParams []deviceParams) []*AndroidDevice {
 	devices := []*AndroidDevice{}
 
 	androidParamsMap := deviceParamMap(androidParams)
@@ -472,33 +473,33 @@ func GenerateAndroidDevices(serials []string, androidParams []deviceParams) []*A
 	return devices
 }
 
-func ParseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
-	logger.Println("ParseMetadata")
+func parseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
+	logger.Println("parseMetadata")
 	configParams := &ConfigParams{}
 
 	for _, arg := range metadata {
 		switch arg.Flag {
 		case "test-params":
 			logger.Println("test-params")
-			configParams.TestParams = ParseArg(logger, arg, configParams.TestParams)
+			configParams.TestParams = parseArg(logger, arg, configParams.TestParams)
 		case "android-params":
 			logger.Println("android-params")
-			configParams.AndroidParams = ParseDeviceArg(logger, arg)
+			configParams.AndroidParams = parseDeviceArg(logger, arg)
 		case "openwrt-params":
 			logger.Println("openwrt-params")
-			configParams.OpenWrtParams = ParseDeviceArg(logger, arg)
+			configParams.OpenWrtParams = parseDeviceArg(logger, arg)
 		case "btreference-params":
 			logger.Println("btreference-params")
-			configParams.BtReferenceParams = ParseDeviceArg(logger, arg)
+			configParams.BtReferenceParams = parseDeviceArg(logger, arg)
 		case "passport-params":
 			logger.Println("passport-params")
-			configParams.PassportParams = ParseArg(logger, arg, configParams.PassportParams)
+			configParams.PassportParams = parseArg(logger, arg, configParams.PassportParams)
 		case "chameleon-params":
 			logger.Println("chameleon-params")
-			configParams.ChameleonParams = ParseArg(logger, arg, configParams.ChameleonParams)
+			configParams.ChameleonParams = parseArg(logger, arg, configParams.ChameleonParams)
 		case "starfish-params":
 			logger.Println("starfish-params")
-			configParams.StarfishParams = ParseArg(logger, arg, configParams.StarfishParams)
+			configParams.StarfishParams = parseArg(logger, arg, configParams.StarfishParams)
 		case "starfish.carrier":
 			// allow starfish.carrier to be used directly as it's exposed directly to Testhaus (b/337286675).
 			configParams.StarfishParams = combinedParamMap(configParams.StarfishParams, paramMap{arg.Flag: arg.Value})
@@ -507,7 +508,7 @@ func ParseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
 			// Any additional test params dynamically passed in.
 			if strings.HasPrefix(arg.Flag, "extra-test-params") {
 				logger.Println("test-params")
-				configParams.TestParams = ParseArg(logger, arg, configParams.TestParams)
+				configParams.TestParams = parseArg(logger, arg, configParams.TestParams)
 			}
 		}
 	}
@@ -515,8 +516,8 @@ func ParseMetadata(logger *log.Logger, metadata []*api.Arg) *ConfigParams {
 	return configParams
 }
 
-func ParseArg(logger *log.Logger, arg *api.Arg, argMap paramMap) paramMap {
-	logger.Println("ParseArg")
+func parseArg(logger *log.Logger, arg *api.Arg, argMap paramMap) paramMap {
+	logger.Println("parseArg")
 	if argMap == nil {
 		argMap = paramMap{}
 	}
@@ -535,12 +536,12 @@ func ParseArg(logger *log.Logger, arg *api.Arg, argMap paramMap) paramMap {
 		logger.Println(key, value)
 	}
 
-	logger.Println("ParseArg Return")
+	logger.Println("parseArg Return")
 	return argMap
 }
 
-func ParseDeviceArg(logger *log.Logger, arg *api.Arg) []deviceParams {
-	logger.Println("ParseDeviceArg")
+func parseDeviceArg(logger *log.Logger, arg *api.Arg) []deviceParams {
+	logger.Println("parseDeviceArg")
 	argMap := make(map[string]paramMap)
 
 	deviceKey := "all"
@@ -570,37 +571,6 @@ func ParseDeviceArg(logger *log.Logger, arg *api.Arg) []deviceParams {
 		})
 	}
 
-	logger.Println("ParseDeviceArg Return")
+	logger.Println("parseDeviceArg Return")
 	return params
-}
-
-// yamlFriendlyPb converts a protobuf message into an object that, when converted into
-// yaml, can easily be unmarshalled into the original protobuf. Without this,
-// the golang field names will be mangled by the default yaml marshaller.
-//
-//	e.g. go from:
-//	  * DeviceSerial -> deviceserial
-//	to
-//	  * DeviceSerial -> device_serial
-func yamlFriendlyPb(m proto.Message) (any, error) {
-	// If message is empty default to nil.
-	if proto.Size(m) == 0 {
-		return nil, nil
-	}
-
-	marshalOpts := protojson.MarshalOptions{
-		// Optional, but helps keep marshalling in line with the rest of the testbed
-		// .yaml file structs by switching to underscores vs camelCase.
-		UseProtoNames: true,
-	}
-
-	// Convert to .json and then unmarshal into a new object whose fields will now
-	// be marshalled
-	asJson := marshalOpts.Format(proto.MessageV2(m))
-
-	var res any
-	if err := json.Unmarshal([]byte(asJson), &res); err != nil {
-		return nil, err
-	}
-	return res, nil
 }
