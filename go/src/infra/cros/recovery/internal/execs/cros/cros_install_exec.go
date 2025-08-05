@@ -296,16 +296,25 @@ func crosProvisionActionsFromUSBDriveInRecoveryModeExec(ctx context.Context, inf
 		if androidInstall {
 			versionType = version.AndroidOSType
 		}
+
 		log.Debugf(ctx, "Searching version type: %s", versionType)
-		recoveryVersion, err := version.ByResource(ctx, versionType, dut, dut.Name)
-		if err != nil {
-			return errors.Annotate(err, "cros provision actions in recovery mode").Err()
+		osImagePath := am.AsString(ctx, "os_image_path", "")
+		osVersion := am.AsString(ctx, "os_version", "")
+		if osImagePath != "" && osVersion != "" {
+			log.Debugf(ctx, "Using User specified version: %q and %q", osVersion, osImagePath)
+		} else {
+			recoveryVersion, err := version.ByResource(ctx, versionType, dut, dut.Name)
+			if err != nil {
+				return errors.Annotate(err, "cros provision actions in recovery mode").Err()
+			}
+			log.Debugf(ctx, "Received version: %v", recoveryVersion)
+			osVersion = recoveryVersion.GetOsVersion()
+			osImagePath = recoveryVersion.GetOsImagePath()
 		}
-		log.Debugf(ctx, "Received version: %v", recoveryVersion)
+
 		if androidInstall {
-			osVersion := recoveryVersion.GetOsVersion()
 			board := dut.GetBoard()
-			branch, err := extractBranch(recoveryVersion.GetOsImagePath())
+			branch, err := extractBranch(osImagePath)
 			if err != nil {
 				branch = "trunk_staging-userdebug"
 			}
@@ -319,7 +328,7 @@ func crosProvisionActionsFromUSBDriveInRecoveryModeExec(ctx context.Context, inf
 			// The path is modified path which look like `chromeos-image-archive/nami-kernelnext-release/R137-16253.0.0`
 			// where `chromeos-image-archive` is defined by envoroment where it runs.
 			bucket := strings.TrimPrefix(gsCrOSImageBucket, "gs://")
-			path := filepath.Join(bucket, recoveryVersion.GetOsImagePath())
+			path := filepath.Join(bucket, osImagePath)
 			installCMD = fmt.Sprintf("cros-install %s %s", path, cachingIPAddr)
 		}
 	}
