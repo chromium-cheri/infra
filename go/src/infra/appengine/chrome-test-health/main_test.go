@@ -129,7 +129,7 @@ func TestUpdateDailySummary(t *testing.T) {
 			}
 			resp, err := srv.UpdateMetricsTable(ctx, request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 		})
 		t.Run("Bad from date request", func(t *ftt.Test) {
@@ -217,7 +217,7 @@ func TestFetchMetrics(t *testing.T) {
 			}
 			resp, err := srv.FetchTestMetrics(ctx, request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, mock.lastFetchReq, should.Match(request))
 		})
@@ -286,7 +286,7 @@ func TestFetchFileMetrics(t *testing.T) {
 			}
 			resp, err := srv.FetchDirectoryMetrics(ctx, request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, mock.lastFetchDirReq, should.Match(request))
 		})
@@ -366,7 +366,7 @@ func TestGetCoverageSummary(t *testing.T) {
 		}
 		t.Run("Valid request", func(t *ftt.Test) {
 			resp, err := srv.GetCoverageSummary(ctx, request)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, mock.lastGetCoverageSummaryReq, should.Match(request))
 		})
@@ -469,7 +469,7 @@ func TestGetAbsoluteCoverageDataOneYear(t *testing.T) {
 	ftt.Run("Should pass", t, func(t *ftt.Test) {
 		req := request
 		_, err := srv.GetAbsoluteCoverageDataOneYear(ctx, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 	})
 
 	ftt.Run("Should fail", t, func(t *ftt.Test) {
@@ -572,7 +572,7 @@ func TestGetProjectDefaultConfig(t *testing.T) {
 			}
 			resp, err := srv.GetProjectDefaultConfig(ctx, request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, resp, should.NotBeNil)
 			assert.Loosely(t, mock.lastGetProjectDefaultConfigReq, should.Match(request))
 		})

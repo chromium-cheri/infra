@@ -46,7 +46,7 @@ func TestCreateFetchMetricsQuery(t *testing.T) {
 		t.Run("Valid unfiltered request", func(t *ftt.Test) {
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH base AS (
@@ -82,7 +82,7 @@ FROM base`))
 			request.Filter = "linux-rel blink_python_tests"
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH base AS (
@@ -120,7 +120,7 @@ FROM base`))
 			request.Components = []string{}
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH base AS (
@@ -156,7 +156,7 @@ FROM base`))
 			request.FileNames = []string{"filename.html"}
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH base AS (
@@ -196,7 +196,7 @@ FROM base`))
 			request.Dates = append(request.Dates, "2023-07-13")
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "sort_date",
@@ -245,7 +245,7 @@ ORDER BY rank IS NULL, rank ASC`))
 			request.Components = []string{}
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "sort_date",
@@ -293,7 +293,7 @@ ORDER BY rank IS NULL, rank ASC`))
 			request.Sort.Ascending = false
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH tests AS (
@@ -333,7 +333,7 @@ ORDER BY rank IS NULL, rank DESC`))
 		t.Run("Parameterized args", func(t *ftt.Test) {
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "components",
 				Value: []string{"Blink"},
@@ -345,7 +345,7 @@ ORDER BY rank IS NULL, rank DESC`))
 			request.PageOffset = 5
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "page_size",
 				Value: int64(10 + 1),
@@ -361,7 +361,7 @@ ORDER BY rank IS NULL, rank DESC`))
 
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "filter0",
 				Value: "linux-rel",
@@ -380,7 +380,7 @@ ORDER BY rank IS NULL, rank DESC`))
 
 			query, err := client.createFetchMetricsQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name: "dates",
 				Value: []civil.Date{
@@ -438,7 +438,7 @@ func TestCreateUnfilteredDirectoryQuery(t *testing.T) {
 			request.Components = []string{}
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 SELECT
@@ -461,7 +461,7 @@ ORDER BY is_file, node_name ASC`))
 		t.Run("Valid unfiltered request", func(t *ftt.Test) {
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 SELECT
@@ -488,7 +488,7 @@ ORDER BY is_file, node_name ASC`))
 			request.Sort.Ascending = false
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "sort_date",
 				Value: "2023-07-13",
@@ -526,7 +526,7 @@ ORDER BY is_file, s.rank IS NULL, s.rank DESC`))
 		t.Run("Parameterized args", func(t *ftt.Test) {
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "components",
 				Value: []string{"Blink"},
@@ -545,7 +545,7 @@ ORDER BY is_file, s.rank IS NULL, s.rank DESC`))
 
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name: "dates",
 				Value: []civil.Date{
@@ -595,7 +595,7 @@ func TestCreateFilteredDirectoryQuery(t *testing.T) {
 		t.Run("Valid unfiltered request", func(t *ftt.Test) {
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH
@@ -642,7 +642,7 @@ ORDER BY is_file, node_name ASC`))
 			request.Components = []string{}
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query, should.NotBeNil)
 			assert.Loosely(t, query.QueryConfig.Q, should.Match(`
 WITH
@@ -693,7 +693,7 @@ ORDER BY is_file, node_name ASC`))
 
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "sort_date",
 				Value: "2023-07-13",
@@ -753,7 +753,7 @@ ORDER BY is_file, rank IS NULL, rank DESC`))
 		t.Run("Parameterized args", func(t *ftt.Test) {
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "components",
 				Value: []string{"Blink"},
@@ -772,7 +772,7 @@ ORDER BY is_file, rank IS NULL, rank DESC`))
 
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name: "dates",
 				Value: []civil.Date{
@@ -795,7 +795,7 @@ ORDER BY is_file, rank IS NULL, rank DESC`))
 
 			query, err := client.createDirectoryQuery(request)
 
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, query.Parameters, should.ContainMatch(bigquery.QueryParameter{
 				Name:  "filter0",
 				Value: "linux-rel",

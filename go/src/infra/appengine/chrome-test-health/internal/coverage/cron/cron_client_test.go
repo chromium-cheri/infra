@@ -135,7 +135,7 @@ func TestUpdatePresubmitData(t *testing.T) {
 			client.coverageV2DsClient = mockDataClient
 
 			err := client.UpdatePresubmitData(ctx)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Should fail", func(t *ftt.Test) {
@@ -243,7 +243,7 @@ func TestGetPresubmitReportsForLastYear(t *testing.T) {
 		client.coverageV1DsClient = mockDataClient
 
 		data, err := client.getPresubmitReportsOneDay(ctx)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, data, should.HaveLength(1))
 		expectedData := []entities.PresubmitCoverageData{
 			*reports[0],
@@ -380,7 +380,7 @@ func TestCreateCqSummaryDatat(t *testing.T) {
 				"//b/": {CoveredFiles: 1, TotalFiles: 2, IsDir: true},
 			}
 			err := client.createCqSummaryData(context.Background(), time.Now(), int64(1234), int64(1), false, mockData)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 
 		t.Run("Should fail", func(t *ftt.Test) {

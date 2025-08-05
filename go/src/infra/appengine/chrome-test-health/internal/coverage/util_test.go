@@ -52,7 +52,7 @@ func TestGetStructFromCompressedData(t *testing.T) {
 			st := structpb.Struct{}
 			err := getStructFromCompressedData(compressedWellFormedData, &st)
 			jsonStr, _ := json.Marshal(st.Fields)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, string(jsonStr), should.Resemble(str))
 		})
 	})

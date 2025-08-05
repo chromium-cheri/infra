@@ -281,7 +281,7 @@ func TestGetProjectConfig(t *testing.T) {
 				GitilesProject: "chromium/src",
 				GitilesRef:     "refs/heads/main",
 			}))
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 		})
 	})
 }
@@ -344,7 +344,7 @@ func TestGetBuilderOptions(t *testing.T) {
 			config := &api.GetProjectDefaultConfigResponse{}
 			err := client.getBuilderOptions(ctx, "chromium", "chromium.googlesource.com",
 				"chromium/src", finditConfig, config)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, config.BuilderConfig, should.HaveLength(1))
 		})
 	})
@@ -440,7 +440,7 @@ func TestGetProjectDefaultConfig(t *testing.T) {
 			LuciProject: "chromium",
 		}
 		res, err := client.GetProjectDefaultConfig(ctx, &req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, res.GitilesHost, should.Equal("chromium.googlesource.com"))
 		assert.Loosely(t, res.GitilesProject, should.Equal("chromium/src"))
 		assert.Loosely(t, res.GitilesRef, should.Equal("refs/heads/main"))
@@ -495,7 +495,7 @@ func TestGetCoverageSummary(t *testing.T) {
 		t.Run(`with valid params`, func(t *ftt.Test) {
 			commonMock()
 			res, err := client.GetCoverageSummary(ctx, &req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, res, should.NotBeNil)
 			assert.Loosely(t, res.Summary, should.NotBeEmpty)
 		})
@@ -581,7 +581,7 @@ func TestGetCoverageSummaryForComponents(t *testing.T) {
 		}
 
 		res, err := client.GetCoverageSummary(ctx, &req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, res, should.NotBeNil)
 		assert.Loosely(t, res.Summary, should.HaveLength(2))
 	})
@@ -618,7 +618,7 @@ func TestGetCoverageReportsForLastYear(t *testing.T) {
 		client.coverageV1DsClient = mockDataClient
 
 		reports, err := client.getCoverageReportsForLastYear(ctx, "ci", "linux-code-coverage")
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, reports, should.HaveLength(1))
 		expectedReports := []entities.PostsubmitReport{
 			{
@@ -690,7 +690,7 @@ func TestGetIncCoverageReportsForLastYear(t *testing.T) {
 		client.coverageV2DsClient = mockDataClient
 
 		data, err := client.getIncCoverageReportsForLastYear(ctx, "//a/b/", false)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, data, should.HaveLength(2))
 		expectedData := []entities.CQSummaryCoverageData{
 			*reports[0],
@@ -899,7 +899,7 @@ func TestGetAbsoluteCoverageDataOneYear(t *testing.T) {
 				Builder:       "linux-code-coverage",
 			}
 			res, err := client.GetAbsoluteCoverageDataOneYear(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(res.Reports), should.BeGreaterThan(0))
 			expectedRes := &api.GetAbsoluteCoverageDataOneYearResponse{
 				Reports: []*api.AbsoluteCoverage{{Date: "2023-11-17", LinesCovered: 182, TotalLines: 500}},
@@ -916,7 +916,7 @@ func TestGetAbsoluteCoverageDataOneYear(t *testing.T) {
 				Builder:       "linux-code-coverage",
 			}
 			res, err := client.GetAbsoluteCoverageDataOneYear(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(res.Reports), should.BeGreaterThan(0))
 			expectedRes := &api.GetAbsoluteCoverageDataOneYearResponse{
 				Reports: []*api.AbsoluteCoverage{{Date: "2023-11-17", LinesCovered: 123, TotalLines: 300}},
@@ -933,7 +933,7 @@ func TestGetAbsoluteCoverageDataOneYear(t *testing.T) {
 				Builder:       "linux-code-coverage",
 			}
 			res, err := client.GetAbsoluteCoverageDataOneYear(ctx, req)
-			assert.Loosely(t, err, should.BeNil)
+			assert.NoErr(t, err)
 			assert.Loosely(t, len(res.Reports), should.BeGreaterThan(0))
 			expectedRes := &api.GetAbsoluteCoverageDataOneYearResponse{
 				Reports: []*api.AbsoluteCoverage{{Date: "2023-11-17", LinesCovered: 59, TotalLines: 200}},
@@ -1015,7 +1015,7 @@ func TestGetIncrementalCoverageDataOneYear(t *testing.T) {
 			UnitTestsOnly: false,
 		}
 		res, err := client.GetIncrementalCoverageDataOneYear(ctx, req)
-		assert.Loosely(t, err, should.BeNil)
+		assert.NoErr(t, err)
 		assert.Loosely(t, len(res.Reports), should.BeGreaterThan(0))
 		expectedRes := &api.GetIncrementalCoverageDataOneYearResponse{
 			Reports: []*api.IncrementalCoverage{
