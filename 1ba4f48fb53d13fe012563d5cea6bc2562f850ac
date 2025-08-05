@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a48098_736ab2cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-08-05T04:34:20Z",
+      "side": 1,
+      "message": "Main Changes:\ngo/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/main.go - Stub variable for future suiteVariantCategory input.\ngo/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go - Add functionality for filtering models AND to extract schedulingUnits from InternalTestPlan\n\nSecondary Changes:\nDataset Uprevs from ./pre_commit: everything else",
+      "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
