@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5416d960_b15b1947",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T22:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b563d634_386af0f0",
+      "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34a9442_f9503c37",
@@ -31,6 +49,42 @@
       "writtenOn": "2025-08-05T21:29:39Z",
       "side": 1,
       "message": "Add a comment here saying that we\u0027re not sure that SilentLogin is the right policy. I\u0027m not sure it\u0027s the right policy but it\u0027s probably good enough.",
+      "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70e15e7e_7ca9d355",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T22:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34a9442_f9503c37",
+      "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e4ffc6_95bc249a",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T22:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34a9442_f9503c37",
       "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d21fac8f_18ba2fba",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T22:32:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d48e7d5_cc969f74",
+      "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4445d705_f054f79d",
@@ -65,6 +137,24 @@
       "writtenOn": "2025-08-05T21:29:39Z",
       "side": 1,
       "message": "Consider extracting this whole block to a function that just returns a (string, error) pair with the string being the email. Then if you can get the email, add a tag. Otherwise log the error.\n\nI think that will make the code slightly easier to follow.",
+      "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c05693f_f9a1f9a9",
+        "filename": "go/src/infra/libs/fleet/admintask/admintask.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-05T22:32:19Z",
+      "side": 1,
+      "message": "sgtm! will address in future cl. need to merge this before tree closes and push out Shivas for bug bash",
+      "parentUuid": "4445d705_f054f79d",
       "revId": "271e263dcc2a005196430b10e14dc04f794776e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
