@@ -190,9 +190,9 @@ func uncompressGzip(gzFile string, outFileName string) error {
 	return nil
 }
 
-func parseCompatibilityXMLResults(logger *log.Logger, testType string, req *api.CrosTestRequest) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, []string, error) {
+func parseCompatibilityXMLResults(logger *log.Logger, testType string, suites []*api.TestSuite) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, []string, error) {
 	var logsDir []string
-	allTestCases := []*api.TestCaseResult{}
+	var allTestCases []*api.TestCaseResult
 
 	xmlResultFile, err := selectFileByPattern(tfAospResultPath)
 	if err != nil {
@@ -200,19 +200,17 @@ func parseCompatibilityXMLResults(logger *log.Logger, testType string, req *api.
 		xmlResultFile, err = selectFileByPattern(filepath.Join(tfStageLogsPath, "*", "*", tfStageResultPattern))
 		if err != nil {
 			return allTestCases, nil, logsDir, fmt.Errorf("failed to locate result file: %w", err)
-		} else {
-			standardResultFileName := filepath.Join(filepath.Dir(xmlResultFile), filepath.Base(tfAospResultPath))
-			// Unzip stub location XML result file to the standard file name.
-			// This is required by CTS Archiver.
-			logger.Printf("Extracting stub XML result file: %s to: %s",
-				xmlResultFile, standardResultFileName)
-
-			if err = uncompressGzip(xmlResultFile, standardResultFileName); err != nil {
-				return allTestCases, nil, logsDir, fmt.Errorf("failed to prepare result file: %w", err)
-			} else {
-				xmlResultFile = standardResultFileName
-			}
 		}
+		standardResultFileName := filepath.Join(filepath.Dir(xmlResultFile), filepath.Base(tfAospResultPath))
+		// Unzip stub location XML result file to the standard file name.
+		// This is required by CTS Archiver.
+		logger.Printf("Extracting stub XML result file: %s to: %s",
+			xmlResultFile, standardResultFileName)
+
+		if err = uncompressGzip(xmlResultFile, standardResultFileName); err != nil {
+			return allTestCases, nil, logsDir, fmt.Errorf("failed to prepare result file: %w", err)
+		}
+		xmlResultFile = standardResultFileName
 	}
 
 	logsDir = append(logsDir, filepath.Join(filepath.Dir(xmlResultFile), "*"))
@@ -222,7 +220,7 @@ func parseCompatibilityXMLResults(logger *log.Logger, testType string, req *api.
 	if err = parseResultFile(logger, xmlResultFile, &R); err != nil {
 		return allTestCases, nil, logsDir, err
 	}
-	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, R, req)
+	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, R, suites)
 
 	return allTestCases, givenTestCases, logsDir, nil
 }
@@ -365,7 +363,7 @@ func convertToResult(logger *log.Logger, luciResult LuciJSONResult) (Result, err
 	}, nil
 }
 
-func parseLuciJSONResults(logger *log.Logger, testType string, req *api.CrosTestRequest) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, []string, error) {
+func parseLuciJSONResults(logger *log.Logger, testType string, suites []*api.TestSuite) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult, []string, error) {
 	var logsDir []string
 	allTestCases := []*api.TestCaseResult{}
 
@@ -388,7 +386,7 @@ func parseLuciJSONResults(logger *log.Logger, testType string, req *api.CrosTest
 		return allTestCases, nil, logsDir, err
 	}
 
-	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, R, req)
+	allTestCases, givenTestCases := generateTestCaseResult(logger, testType, R, suites)
 
 	// Save location of additional (staged) logs.
 	stagedLogFile, err := selectFileByPattern(filepath.Join(tfStageLogsPath, "*", "*", tfStageLogPattern))
@@ -399,13 +397,13 @@ func parseLuciJSONResults(logger *log.Logger, testType string, req *api.CrosTest
 	return allTestCases, givenTestCases, logsDir, nil
 }
 
-func testResponseNoXMLFound(req *api.CrosTestRequest) *api.CrosTestResponse {
+func testResponseNoXMLFound(suites []*api.TestSuite) *api.CrosTestResponse {
 	r := &api.CrosTestResponse{}
-	if req == nil || req.GetTestSuites() == nil {
+	if suites == nil {
 		return r
 	}
-	for _, suites := range req.GetTestSuites() {
-		for _, testCaseIds := range suites.GetTestCaseIds().GetTestCaseIds() {
+	for _, suite := range suites {
+		for _, testCaseIds := range suite.GetTestCaseIds().GetTestCaseIds() {
 			testCaseResult := buildTcResult(testCaseIds.GetValue(), "", "INCOMPLETE", time.Now().Add(-1*time.Second), 1, "", "")
 			r.TestCaseResults = append(r.TestCaseResults, testCaseResult)
 			r.GivenTestResults = append(r.GivenTestResults, &api.CrosTestResponse_GivenTestResult{
@@ -417,13 +415,13 @@ func testResponseNoXMLFound(req *api.CrosTestRequest) *api.CrosTestResponse {
 	return r
 }
 
-func generateTestCaseResult(logger *log.Logger, testType string, R Result, req *api.CrosTestRequest) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult) {
+func generateTestCaseResult(logger *log.Logger, testType string, R Result, suites []*api.TestSuite) ([]*api.TestCaseResult, []*api.CrosTestResponse_GivenTestResult) {
 	allTestCases := []*api.TestCaseResult{}
 	givenTestCases := []*api.CrosTestResponse_GivenTestResult{}
 	startTimeMs, _ := strconv.ParseInt(R.Start, 10, 64)
 	startTime := time.UnixMilli(startTimeMs)
 	logger.Println("Found n module results:", len(R.Modules))
-	modulesFromReq := getAllModulesFromReq(req)
+	modulesFromReq := getAllModulesFromSuites(suites)
 	for _, module := range R.Modules {
 		moduleName := fmt.Sprintf("tradefed.%s.%s", testType, module.Name)
 		logger.Println("Parsing Module: ", module.Name)
@@ -498,13 +496,13 @@ func generateTestCaseResult(logger *log.Logger, testType string, R Result, req *
 	return allTestCases, givenTestCases
 }
 
-func getAllModulesFromReq(req *api.CrosTestRequest) map[string]struct{} {
+func getAllModulesFromSuites(suites []*api.TestSuite) map[string]struct{} {
 	modules := make(map[string]struct{})
-	if req == nil || req.GetTestSuites() == nil {
+	if suites == nil {
 		return modules
 	}
-	for _, suites := range req.GetTestSuites() {
-		for _, testCaseIds := range suites.GetTestCaseIds().GetTestCaseIds() {
+	for _, suite := range suites {
+		for _, testCaseIds := range suite.GetTestCaseIds().GetTestCaseIds() {
 			// Split on a space, incase the request is module + class.
 			// We need to get back to just the module to make a result for the "parent"
 			modules[moduleNameFromID(testCaseIds.GetValue())] = struct{}{}
@@ -513,14 +511,11 @@ func getAllModulesFromReq(req *api.CrosTestRequest) map[string]struct{} {
 	return modules
 }
 
-func buildErrorResult(logger *log.Logger, testType string, req *api.CrosTestRequest, err error) *api.CrosTestResponse {
+func buildErrorResult(logger *log.Logger, testType string, suites []*api.TestSuite, err error) *api.CrosTestResponse {
 	f := &api.CrosTestResponse{}
-	if req == nil || req.GetTestSuites() == nil {
-		return f
-	}
 	errMsg := fmt.Sprintf("Failed test setup/command: %s", err)
 
-	for _, suites := range req.GetTestSuites() {
+	for _, suites := range suites {
 		for _, testCaseIds := range suites.GetTestCaseIds().GetTestCaseIds() {
 			testCaseResult := buildTcResult(testCaseIds.GetValue(), "", "FAILED", time.Now().Add(-1*time.Second), 1, errMsg, "")
 			f.TestCaseResults = append(f.TestCaseResults, testCaseResult)
@@ -534,7 +529,7 @@ func buildErrorResult(logger *log.Logger, testType string, req *api.CrosTestRequ
 	return f
 }
 
-func buildTradefedResult(logger *log.Logger, testType string, req *api.CrosTestRequest) (*api.CrosTestResponse, []string) {
+func buildTradefedResult(logger *log.Logger, testType string, suites []*api.TestSuite) (*api.CrosTestResponse, []string) {
 	// List of glob patterns of artifacts that should be saved in test results.
 	var logsToSave []string
 
@@ -544,18 +539,18 @@ func buildTradefedResult(logger *log.Logger, testType string, req *api.CrosTestR
 	var err error
 	if testType == "custom" {
 		// For custom tests, we need to try parsing all possible outputs.
-		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseLuciJSONResults(logger, testType, req)
+		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseLuciJSONResults(logger, testType, suites)
 		if err != nil {
-			f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseCompatibilityXMLResults(logger, testType, req)
+			f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseCompatibilityXMLResults(logger, testType, suites)
 		}
 	} else if isNonXtsTest(testType) {
-		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseLuciJSONResults(logger, testType, req)
+		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseLuciJSONResults(logger, testType, suites)
 	} else {
-		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseCompatibilityXMLResults(logger, testType, req)
+		f.TestCaseResults, f.GivenTestResults, logsToSave, err = parseCompatibilityXMLResults(logger, testType, suites)
 	}
 	if err != nil {
 		logger.Println("Failed to locate or parse Tradefed result file: ", err)
-		return testResponseNoXMLFound(req), logsToSave
+		return testResponseNoXMLFound(suites), logsToSave
 	}
 	logger.Println("Found n case results:", len(f.TestCaseResults))
 
