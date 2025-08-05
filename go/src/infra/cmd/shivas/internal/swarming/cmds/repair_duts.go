@@ -110,6 +110,7 @@ func (c *repairDuts) innerRun(a subcommands.Application, args []string, env subc
 			InventoryServiceAddress: e.UnifiedFleetService,
 			InventoryNamespace:      ns,
 			Version:                 buildbucket.CipdVersion(c.latestVersion),
+			AuthOptions:             &authOpts,
 		}
 	}
 
