@@ -7,8 +7,11 @@ package admintask
 
 import (
 	"context"
+	"fmt"
 
+	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
@@ -40,6 +43,22 @@ func (c *Client) ScheduleRepairTask(
 		return nil, errors.Annotate(err, "failed to get device info").Err()
 	}
 
+	finalTags := make([]string, len(t.ExtraTags))
+	copy(finalTags, t.ExtraTags)
+
+	var userEmail string
+	if user := auth.CurrentUser(ctx); user != nil && user.Email != "" {
+		userEmail = user.Email
+	} else if c.AuthOptions != nil {
+		authenticator := luciauth.NewAuthenticator(ctx, luciauth.SilentLogin, *c.AuthOptions)
+		if email, err := authenticator.GetEmail(); err == nil {
+			userEmail = email
+		}
+	}
+
+	if userEmail != "" {
+		finalTags = append(finalTags, fmt.Sprintf("client_user:%s", userEmail))
+	}
 	url, _, err := buildbucket.CreateTask(
 		ctx,
 		c.BBClient,
@@ -56,7 +75,7 @@ func (c *Client) ScheduleRepairTask(
 			InventoryService:   c.InventoryServiceAddress,
 			InventoryNamespace: c.InventoryNamespace,
 			UpdateInventory:    t.UpdateInventory,
-			ExtraTags:          t.ExtraTags,
+			ExtraTags:          finalTags,
 		},
 		ClientTag,
 	)
