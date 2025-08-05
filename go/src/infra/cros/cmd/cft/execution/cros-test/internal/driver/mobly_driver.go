@@ -39,7 +39,7 @@ func (md *MoblyDriver) Name() string {
 }
 
 // buildMoblyCommand constructs the Mobly execution command.
-func buildMoblyCommand(logger *log.Logger, test *api.TestCaseMetadata) (*exec.Cmd, error) {
+func buildMoblyCommand(ctx context.Context, logger *log.Logger, test *api.TestCaseMetadata) (*exec.Cmd, error) {
 	executable, ok := test.GetTestCaseInfo().GetExtraInfo()["executable_name"]
 	if !ok {
 		return nil, fmt.Errorf("missing 'executable_name' in test metadata")
@@ -63,13 +63,13 @@ func buildMoblyCommand(logger *log.Logger, test *api.TestCaseMetadata) (*exec.Cm
 	// enforcing kernel ipv6 support as our lab does not support this generally.
 	// This is currently relevant for the g3 executable.
 	// See b/390240237 for more details.
-	helpCmd := exec.Command(executable, "--helpfull")
+	helpCmd := exec.CommandContext(ctx, executable, "--helpfull")
 	out, _ := helpCmd.CombinedOutput()
 	flagRegex := regexp.MustCompile(`enforce_kernel_ipv6_support`)
 	if flagRegex.MatchString(string(out)) {
 		args = append([]string{"--enforce_kernel_ipv6_support=false"}, args...)
 	}
-	cmd := exec.Command(executable, args...)
+	cmd := exec.CommandContext(ctx, executable, args...)
 	return cmd, nil
 }
 
@@ -81,7 +81,7 @@ func runMoblyTest(ctx context.Context, logger *log.Logger, test *api.TestCaseMet
 		return fmt.Errorf("generating Mobly config: %w", err)
 	}
 
-	cmd, err := buildMoblyCommand(logger, test)
+	cmd, err := buildMoblyCommand(ctx, logger, test)
 	if err != nil {
 		return fmt.Errorf("building Mobly command: %w", err)
 	}

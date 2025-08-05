@@ -73,7 +73,7 @@ func detectTradefedType() {
 	}
 }
 
-func isAospTradefed() bool {
+var isAospTradefed = func() bool {
 	return tradefedType == "aosp"
 }
 
@@ -190,7 +190,7 @@ func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestC
 		baseArgs = append(baseArgs, BuildXtsTestCommand(logger, testType, tests,
 			serials, metadata, board, args, model, servo, lsnexus)...)
 	}
-	cmd = exec.Command(getTradefedBinary(), baseArgs...)
+	cmd = exec.CommandContext(ctx, getTradefedBinary(), baseArgs...)
 
 	logger.Println("Running TF: ", cmd.String())
 

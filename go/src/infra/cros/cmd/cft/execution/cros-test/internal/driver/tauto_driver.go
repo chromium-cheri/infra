@@ -79,7 +79,7 @@ func (td *TautoDriver) RunTests(ctx context.Context, resultsDir string, req *api
 	}
 
 	// Run RTD.
-	cmd := exec.Command("/usr/bin/test_that", genTautoArgList(args)...)
+	cmd := exec.CommandContext(ctx, "/usr/bin/test_that", genTautoArgList(args)...)
 
 	td.logger.Println("Running Autotest: ", cmd.String())
 
