@@ -45,7 +45,11 @@ const (
 
 // GetHostIP returns the IP address that is accessible from outside the host
 func GetHostIP() (string, error) {
+<<<<<<< HEAD
 	cmd := exec.CommandContext(context.Background(), "hostname", "-I")
+=======
+	cmd := exec.Command("hostname", "-I") //nolint:noctx
+>>>>>>> ebc1900b53 (Add link to aluminium project in Testhaus for AL runs)
 	stdout, stderr, err := RunCommand(context.Background(), cmd, "hostname", nil, true)
 	if err != nil {
 		return "", errors.Annotate(err, "%s: %s", "unable to find localhost IP: ", stderr).Err()

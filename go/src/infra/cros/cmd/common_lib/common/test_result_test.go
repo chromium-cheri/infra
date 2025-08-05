@@ -54,7 +54,7 @@ func TestGetTesthausURL(t *testing.T) {
 		for _, tc := range tests {
 
 			t.Run(fmt.Sprintf("When the invocation is: %q and gcsURL is: %q should get Testhaus URL postfix: %q", tc.invocationName, tc.gcsURL, tc.wantTesthausPostfix), func(t *ftt.Test) {
-				wantTesthausURL := fmt.Sprintf("%s%s", TesthausURLPrefix, tc.wantTesthausPostfix)
+				wantTesthausURL := fmt.Sprintf("%s%s", TesthausChromeOSURLPrefix, tc.wantTesthausPostfix)
 				gotTesthausURL := GetTesthausURL(tc.invocationName, tc.gcsURL)
 				assert.Loosely(t, gotTesthausURL, should.Equal(wantTesthausURL))
 			})
