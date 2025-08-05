@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086a4c41_e8857270",
+        "filename": "go/src/infra/formatme.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-05T23:44:11Z",
+      "side": 1,
+      "message": "Why do you need a bash script to run golangci-lint?  Can we put the lint check in presubmit? @ddoman@chromium.org WDYT?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "2445b51a3628d2c513322b6ef03e0ae4654257d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
