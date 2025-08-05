@@ -34,17 +34,26 @@ import (
 // Recovery subcommand: Recovering the devices.
 var CustomProvision = &subcommands.Command{
 	UsageLine: "provision DUT1 DUT2 DUT3 ...",
-	ShortDesc: "Quick provision ChromeOS device(s).",
-	LongDesc:  "Quick provision ChromeOS device(s). Tool allows provide custom values for provisioning.",
+	ShortDesc: "Provision device(s).",
+	LongDesc: `Provision device(s).
+	This tool allows provide custom OS versions for a provisioning action.
+
+	ChromeOS: os or os-path
+		e.g.: provision -os eve-release/R86-13380.0.0 dut1
+		e.g.: provision -os-path gs://chromeos-image-archive/eve-release/R86-13380.0.0 dut1
+	AndroiOS: os and os-path
+		e.g.: provision -os 13334867 -os-path android-build/build_explorer/artifacts_list/13334867/brya-trunk_staging-userdebug/brya-ota-13334867.zip dut1
+	`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &customProvisionRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
-		c.Flags.StringVar(&c.osName, "os", "", "ChromeOS version name like eve-release/R86-13380.0.0")
-		c.Flags.StringVar(&c.osPath, "os-path", "", "GS path to where the payloads are located. Example: gs://chromeos-image-archive/eve-release/R86-13380.0.0")
+		c.Flags.StringVar(&c.osName, "os", "", "Value from the osVerion field of the stable version. See example in description.")
+		c.Flags.StringVar(&c.osPath, "os-path", "", "Value from the osImagePath field of the stable version. See example in description.")
 		c.Flags.StringVar(&c.adminSession, "admin-session", "", "Admin session used to group created tasks. By default generated.")
-		c.Flags.BoolVar(&c.noReboot, "no-reboot", false, "prevent reboot during the provision.")
+		c.Flags.BoolVar(&c.noReboot, "no-reboot", false, "Prevent reboot during the provision.")
 		c.Flags.BoolVar(&c.latest, "latest", false, "Use latest version of CIPD when scheduling. By default no.")
+		c.Flags.BoolVar(&c.isAndroid, "android", false, "Target is Anroid device. By default no which mean is chromeOS.")
 		return c
 	},
 }
@@ -59,6 +68,7 @@ type customProvisionRun struct {
 	adminSession string
 	noReboot     bool
 	latest       bool
+	isAndroid    bool
 }
 
 func (c *customProvisionRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -162,16 +172,29 @@ func (c *customProvisionRun) innerRun(a subcommands.Application, args []string, 
 }
 
 func (c *customProvisionRun) createPlan() []byte {
-	provisionArgs := []string{}
-	if c.osPath != "" {
-		provisionArgs = append(provisionArgs, fmt.Sprintf("os_image_path:%s", c.osPath))
-	} else if c.osName != "" {
-		provisionArgs = append(provisionArgs, fmt.Sprintf("os_name:%s", c.osName))
+	var provisionArgs []string
+	var cfg *config.Configuration
+	if c.isAndroid {
+		if c.osPath != "" && c.osName != "" {
+			provisionArgs = append(provisionArgs,
+				fmt.Sprintf("os_image_path:%s", c.osPath),
+				fmt.Sprintf("os_verion:%s", c.osName))
+		}
+		cfg = config.AndroidOSProvisionConfig(provisionArgs)
+	} else {
+		if c.osPath != "" {
+			provisionArgs = append(provisionArgs, fmt.Sprintf("os_image_path:%s", c.osPath))
+		} else if c.osName != "" {
+			provisionArgs = append(provisionArgs, fmt.Sprintf("os_name:%s", c.osName))
+		}
+		if c.noReboot {
+			provisionArgs = append(provisionArgs, "no_reboot")
+		}
+		cfg = config.ClassicProvisionConfig(provisionArgs)
 	}
-	if c.noReboot {
-		provisionArgs = append(provisionArgs, "no_reboot")
+	if cfg == nil {
+		log.Fatalf("Failed to receive configuration!")
 	}
-	cfg := config.ClassicProvisionConfig(provisionArgs)
 	b, err := json.Marshal(cfg)
 	if err != nil {
 		log.Fatalf("Failed to create JSON config: %v", err)
