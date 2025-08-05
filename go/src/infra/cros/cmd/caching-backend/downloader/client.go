@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -148,22 +149,69 @@ func (c *androidObject) Attrs(ctx context.Context) (*storage.ObjectAttrs, error)
 	// The response is json encoded metadata, and we need to parse them and
 	// convert to the target type.
 	data := struct {
-		Name        string `json:"name"`
-		Size        int64  `json:"size,string"`
-		ContentType string `json:"contentType"`
+		Metadata struct {
+			Name        string `json:"name"`
+			Size        int64  `json:"size,string"`
+			ContentType string `json:"contentType"`
+			MD5         string `json:"md5"`
+			CRC32C      uint32 `json:"crc32c"`
+		} `json:"buildArtifactMetadata"`
 	}{}
 	if err := json.Unmarshal(content, &data); err != nil {
 		return nil, fmt.Errorf("attrs: json %q: %w", content, err)
 	}
-	return &storage.ObjectAttrs{Name: data.Name, Size: data.Size, ContentType: data.ContentType}, nil
+	md5Bytes, err := hex.DecodeString(data.Metadata.MD5)
+	if err != nil {
+		return nil, fmt.Errorf("attrs: failed to decode md5 hex string %q: %w", data.Metadata.MD5, err)
+	}
+	return &storage.ObjectAttrs{
+		Name:        data.Metadata.Name,
+		Size:        data.Metadata.Size,
+		ContentType: data.Metadata.ContentType,
+		MD5:         md5Bytes,
+		CRC32C:      data.Metadata.CRC32C,
+	}, nil
 }
 
 func (c *androidObject) NewReader(ctx context.Context) (io.ReadCloser, error) {
+	// Downloading a build artifact using the v4 API is a 2-step process:
+	// 1. Call BuildArtifactService.GetDownloadUrl method to get a signed URL.
+	// 2. Download the build artifact to the desired location using the signed
+	//    URL with an HTTP client.
+	// First, get the signed URL.
 	resp, err := c.client.request(ctx, c.rawContentPath())
 	if err != nil {
-		return nil, fmt.Errorf("new android reader: %w", err)
+		return nil, fmt.Errorf("new android reader (getting signed url): %w", err)
 	}
-	return resp.Body, nil
+	content, err := io.ReadAll(resp.Body)
+	if err != nil {
+		_ = resp.Body.Close()
+		return nil, fmt.Errorf("new android reader (reading signed url response): %w", err)
+	}
+	_ = resp.Body.Close()
+
+	data := struct {
+		SignedURL string `json:"signedUrl"`
+	}{}
+	if err := json.Unmarshal(content, &data); err != nil {
+		return nil, fmt.Errorf("new android reader (parsing signed url json %q): %w", content, err)
+	}
+
+	if data.SignedURL == "" {
+		return nil, fmt.Errorf("new android reader: signedUrl is empty in response")
+	}
+
+	// The download URL is a simple https GET, so we don't need to use the
+	// authed client.
+	downloadResp, err := http.Get(data.SignedURL)
+	if err != nil {
+		return nil, fmt.Errorf("new android reader (downloading from signed url): %w", err)
+	}
+	if downloadResp.StatusCode != http.StatusOK {
+		_ = downloadResp.Body.Close()
+		return nil, fmt.Errorf("new android reader (downloading from signed url): unexpected status %s", downloadResp.Status)
+	}
+	return downloadResp.Body, nil
 }
 
 func (c *androidObject) NewRangeReader(context.Context, int64, int64) (io.ReadCloser, error) {
@@ -171,14 +219,13 @@ func (c *androidObject) NewRangeReader(context.Context, int64, int64) (io.ReadCl
 }
 
 func (c *androidObject) metadataPath() string {
-	// Android build API server returns the file metadata in json format when
-	// 'alt=media'.
-	return c.escapeArtifactPath() + "?alt=json"
+	// See: https://developers.google.com/internal/android-build-infra/docs/reference/rest/v4/builds.attempts.artifacts/get
+	return c.escapeArtifactPath()
 }
 
 func (c *androidObject) rawContentPath() string {
-	// Android build API server returns the whole file content when 'alt=media'.
-	return c.escapeArtifactPath() + "?alt=media"
+	// See: https://developers.google.com/internal/android-build-infra/docs/reference/rest/v4/builds.attempts.artifacts/getUrl
+	return c.escapeArtifactPath() + "/url?redirect=true"
 }
 
 // escapeArtifactPath escapes the "/" in the artifact name.
