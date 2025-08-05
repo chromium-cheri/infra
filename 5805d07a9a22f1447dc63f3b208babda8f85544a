@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d122c918_b24f304c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-05T01:29:21Z",
+      "side": 1,
+      "message": "Do we need to introduce a Reclient support from now? As Siso/Reclient is discouraged, I would prefer not providing supports anymore. Please let me know if there is an important use case.",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "5805d07a9a22f1447dc63f3b208babda8f85544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
