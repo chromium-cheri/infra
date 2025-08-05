@@ -22,6 +22,30 @@
       },
       "revId": "5805d07a9a22f1447dc63f3b208babda8f85544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f77dc6_2f14fd83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-05T01:30:36Z",
+      "side": 1,
+      "message": "Android platform build may want to use siso+reclient for initial steps.",
+      "parentUuid": "d122c918_b24f304c",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "5805d07a9a22f1447dc63f3b208babda8f85544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
