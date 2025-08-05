@@ -14,6 +14,7 @@ import (
 	"go.chromium.org/infra/libs/skylab/buildbucket"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	luciauth "go.chromium.org/luci/auth"
 )
 
 // Client holds the necessary clients and configuration for scheduling autorepair tasks.
@@ -25,6 +26,7 @@ type Client struct {
 	InventoryServiceAddress string                  // Network address of the inventory service. i.e. UFS
 	InventoryNamespace      string                  // Namespace to use for inventory operations
 	Version                 buildbucket.CIPDVersion // CIPD version to use for the task
+	AuthOptions             *luciauth.Options       // Auth options to use for the task
 }
 
 // internal, generic params for admin tasks.
