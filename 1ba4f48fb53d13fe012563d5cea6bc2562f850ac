@@ -16,6 +16,29 @@
       "message": "Main Changes:\ngo/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/main.go - Stub variable for future suiteVariantCategory input.\ngo/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go - Add functionality for filtering models AND to extract schedulingUnits from InternalTestPlan\n\nSecondary Changes:\nDataset Uprevs from ./pre_commit: everything else",
       "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6605801_3fd1a93b",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-05T15:50:30Z",
+      "side": 1,
+      "message": "nit. This is all pretty complex logic and deeply nested. Some comments should be added to make it more clear what\u0027s going on. Currently it\u0027s pretty tough to review.",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 2
+      },
+      "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
