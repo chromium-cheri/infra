@@ -328,3 +328,65 @@ func ClassicProvisionConfig(provisionArgs []string) *Configuration {
 		},
 	}
 }
+
+// AndroidOSProvisionConfig provision target device(DUT) to a target version of Android OS.
+func AndroidOSProvisionConfig(provisionArgs []string) *Configuration {
+	provisionAction := &Action{
+		Docs: []string{
+			"This action installs the test image on DUT utilizing ",
+			"the features of servo. DUT will be booted in recovery ",
+			"mode. In some cases RO FW is not allowed to boot in ",
+			"recovery mode with active PD, so we will change it to ",
+			"sink-mode if required.",
+		},
+		ExecName: "cros_provision_actions_from_recovery_mode",
+		ExecExtraArgs: []string{
+			// "os_verion:",     <-- need to come from provisionArgs
+			// "os_image_path:", <-- need to come from provisionArgs
+			"run_android_install:true",
+			"run_cros_install:false",
+			"reset_tpm:true",
+			"boot_timeout:150",
+			"boot_interval:10",
+			"boot_retry:1",
+			"install_timeout:1200",
+			"ignore_reboot_failure:true",
+			"after_reboot_check:true",
+			// Increase from 150 to 240 see b/389769971#comment3
+			"after_reboot_timeout:240",
+			"after_reboot_allow_use_servo_reset:true",
+		},
+		ExecTimeout: &durationpb.Duration{Seconds: 10000},
+		RunControl:  RunControl_ALWAYS_RUN,
+	}
+	if len(provisionArgs) > 0 {
+		provisionAction.ExecExtraArgs = append(provisionAction.ExecExtraArgs, provisionArgs...)
+	}
+	actions := crosRepairActions()
+	// Add default actions for Android provisioning.
+	actions["Provision AndroidOS from USB-key"] = provisionAction
+	return &Configuration{
+		PlanNames: []string{
+			PlanServo,
+			PlanCrOS,
+		},
+		Plans: map[string]*Plan{
+			PlanServo: servoRepairPlan(),
+			PlanCrOS: {
+				CriticalActions: []string{
+					"Mark as Android based",
+					"Android is accessible",
+					"Detect CacheService address",
+					"Call servod to download provision image to USB-key",
+					"Provision AndroidOS from USB-key",
+					// Re-ping and reconnect as the device may have gone to sleep.
+					"Wait to be pingable (long boot)",
+					"ADB reconnect",
+					"ADB set Android as always awake",
+					"Remove REIMAGE_BY_USBKEY repair-request",
+				},
+				Actions: actions,
+			},
+		},
+	}
+}
