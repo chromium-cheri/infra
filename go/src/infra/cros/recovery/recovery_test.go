@@ -933,6 +933,18 @@ var customConfigurationTestCases = []struct {
 			return config.ProvisionBtpeerConfig("test_url")
 		},
 	},
+	{
+		"ChromeOS custom provision",
+		func() *config.Configuration {
+			return config.ClassicProvisionConfig([]string{"test_url"})
+		},
+	},
+	{
+		"AndroidOS custom provision",
+		func() *config.Configuration {
+			return config.AndroidOSProvisionConfig([]string{"test_url"})
+		},
+	},
 }
 
 // TestOtherConfigurations tests other known configurations used anywhere.
