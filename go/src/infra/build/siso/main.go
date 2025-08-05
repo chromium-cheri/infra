@@ -6,6 +6,7 @@
 package main
 
 import (
+	"context"
 	"flag"
 	"fmt"
 	"net/http"
@@ -18,15 +19,13 @@ import (
 	"syscall"
 
 	log "github.com/golang/glog"
-	"github.com/maruel/subcommands"
+	"github.com/google/subcommands"
 
 	"go.chromium.org/infra/build/siso/auth/cred"
 	"go.chromium.org/infra/build/siso/hashfs/osfs"
 	"go.chromium.org/infra/build/siso/subcmd/auth"
 	"go.chromium.org/infra/build/siso/subcmd/fetch"
 	"go.chromium.org/infra/build/siso/subcmd/fscmd"
-	"go.chromium.org/infra/build/siso/subcmd/help"
-	"go.chromium.org/infra/build/siso/subcmd/isolate"
 	"go.chromium.org/infra/build/siso/subcmd/metricscmd"
 	"go.chromium.org/infra/build/siso/subcmd/ninja"
 	"go.chromium.org/infra/build/siso/subcmd/ninjafrontend"
@@ -51,54 +50,6 @@ var (
 
 const versionID = "v1.3.12"
 const versionStr = "siso " + versionID
-
-func getApplication(authOpts cred.Options) subcommands.Application {
-	return &subcommands.DefaultApplication{
-		Name:  "siso",
-		Title: "Ninja-compatible build system optimized for remote execution",
-		Commands: []*subcommands.Command{
-			help.Cmd(),
-			ninja.Cmd(authOpts, versionID),
-			ninjafrontend.Cmd(),
-			query.Cmd(),
-			fscmd.Cmd(authOpts),
-			isolate.Cmd(authOpts),
-			osfs.HelperCmd(),
-			recall.Cmd(authOpts),
-			report.Cmd(),
-			fetch.Cmd(authOpts),
-			metricscmd.Cmd(),
-			ps.Cmd(),
-			scandeps.Cmd(),
-			auth.CheckCmd(authOpts),
-			auth.LoginCmd(authOpts),
-			auth.LogoutCmd(authOpts),
-			webui.Cmd(versionID),
-
-			version.Cmd(versionStr),
-		},
-		EnvVars: map[string]subcommands.EnvVarDefinition{
-			"SISO_PROJECT": {
-				ShortDesc: "cloud project ID",
-			},
-			"SISO_REAPI_INSTANCE": {
-				Advanced:  true,
-				ShortDesc: "RE API instance name",
-				Default:   "default_instance",
-			},
-			"SISO_REAPI_ADDRESS": {
-				Advanced:  true,
-				ShortDesc: "RE API address",
-				Default:   "remotebuildexecution.googleapis.com:443",
-			},
-			"SISO_CREDENTIAL_HELPER": {
-				Advanced:  true,
-				ShortDesc: "credential helper",
-				Default:   "",
-			},
-		},
-	}
-}
 
 func main() {
 	// Wraps sisoMain() because os.Exit() doesn't wait defers.
@@ -136,6 +87,7 @@ Use "siso help -advanced" to display all commands.
 	flag.BoolVar(&printVersion, "version", false, "print version")
 	flag.Parse()
 
+	ctx := context.Background()
 	// Flush the log on exit to not lose any messages.
 	defer log.Flush()
 
@@ -149,14 +101,9 @@ Use "siso help -advanced" to display all commands.
 		}
 	}()
 
-	authOpts := cred.AuthOpts(credHelper)
 	if printVersion {
-		a := getApplication(authOpts)
-		c := version.Cmd(versionStr)
-		r := c.CommandRun()
-		return r.Run(a, nil, nil)
+		return int(version.Cmd(versionStr).Execute(ctx, flag.CommandLine))
 	}
-
 	if blockprofRate > 0 {
 		runtime.SetBlockProfileRate(blockprofRate)
 	}
@@ -231,5 +178,28 @@ Use "siso help -advanced" to display all commands.
 	ui.Init()
 	defer ui.Restore()
 
-	return subcommands.Run(getApplication(authOpts), nil)
+	authOpts := cred.AuthOpts(credHelper)
+	subcommands.Register(ninja.Cmd(authOpts, versionID), "")
+
+	subcommands.Register(recall.Cmd(authOpts), "reapi")
+	subcommands.Register(fetch.Cmd(authOpts), "reapi")
+
+	subcommands.Register(fscmd.Cmd(authOpts), "investigation")
+	subcommands.Register(metricscmd.Cmd(), "investigation")
+	subcommands.Register(ps.Cmd(), "investigation")
+	subcommands.Register(query.Cmd(), "investigation")
+	subcommands.Register(report.Cmd(), "investigation")
+	subcommands.Register(version.Cmd(versionStr), "investigation")
+	subcommands.Register(webui.Cmd(versionID), "investigation")
+
+	subcommands.Register(auth.CheckCmd(authOpts), "auth")
+	subcommands.Register(auth.LoginCmd(authOpts), "auth")
+	subcommands.Register(auth.LogoutCmd(authOpts), "auth")
+
+	subcommands.Register(ninjafrontend.Cmd(), "debugging")
+	subcommands.Register(scandeps.Cmd(), "debugging")
+
+	subcommands.Register(osfs.HelperCmd(), "helper")
+
+	return int(subcommands.Execute(ctx))
 }
