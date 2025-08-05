@@ -160,7 +160,8 @@ def RunFrontendTests(api, cwd, app_name, module_name=None):
       api.step(('%s test' % app_name),
                api.resultdb.wrap(['npm', 'run', 'test'],
                                  module_name=module_name,
-                                 module_scheme='jest'))
+                                 module_scheme='jest',
+                                 include=True))
     else:
       api.step(('%s test' % app_name), ['npm', 'run', 'test'])
 

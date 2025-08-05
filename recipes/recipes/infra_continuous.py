@@ -264,7 +264,9 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
             ],
                               module_name='infra/%s > //go:go_tests' %
                               (project_name),
-                              module_scheme='go'))
+                              module_scheme='go',
+                              base_variant={'platform': api.platform.name},
+                              include=True))
 
     fails = []
 

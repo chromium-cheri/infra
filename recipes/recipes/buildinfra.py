@@ -103,6 +103,8 @@ def RunSteps(api):
                   ],
                   module_name='build > //%s:go_tests' % dirname,
                   module_scheme='go',
+                  base_variant={'platform': api.platform.name},
+                  include=True,
               ))
         else:
           api.step.empty('skipping as no packages found on this platform')
@@ -151,7 +153,8 @@ def GenTests(api):
                                         }""")),
       api.post_process(StepCommandContains, 'go module foo.go test', [
           'rdb', 'stream', '-module-name', 'build > //foo:go_tests',
-          '-module-scheme', 'go', '--',
+          '-module-scheme', 'go', '-var', 'platform:linux', '-new', '-realm',
+          'infra:try', '-include', '--',
           '[START_DIR]/cipd_tool/infra/tools/result_adapter/'
           '6754af9632a2745e85c293e5aac0863370d9bd3330b9938c00cadfd215227d77/'
           'result_adapter', 'go', '--', 'go', 'test', '-shuffle=on',
@@ -177,7 +180,8 @@ def GenTests(api):
                                         }""")),
       api.post_process(StepCommandContains, 'go module bar.go test', [
           'rdb', 'stream', '-module-name', 'build > //bar:go_tests',
-          '-module-scheme', 'go', '--',
+          '-module-scheme', 'go', '-var', 'platform:linux', '-new', '-realm',
+          'infra:try', '-include', '--',
           '[START_DIR]/cipd_tool/infra/tools/result_adapter/'
           '6754af9632a2745e85c293e5aac0863370d9bd3330b9938c00cadfd215227d77/'
           'result_adapter', 'go', '--', 'go', 'test', '-shuffle=on',
