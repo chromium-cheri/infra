@@ -13,7 +13,6 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	"google.golang.org/api/iterator"
-	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -38,9 +37,9 @@ var (
 
 type assetResult struct {
 	ID                 int
-	Tag                string
+	Tag, Serial, Type  string
 	Row, Rack          string
-	Host               int
+	HostNumber         int
 	Model, Board, Zone bigquery.NullString
 }
 
@@ -55,21 +54,26 @@ func (a assetResult) toAssetProto() (*ufspb.Asset, error) {
 	if !ok {
 		merr = append(merr, errors.New(fmt.Sprintf("unknown zone %q", zoneString)))
 	}
+	typeInt, ok := ufspb.AssetType_value[strings.ToUpper(a.Type)]
+	if !ok {
+		merr = append(merr, errors.New(fmt.Sprintf("unknown asset type %q", a.Type)))
+	}
 
 	return &ufspb.Asset{
 		Name:  a.Tag,
-		Type:  ufspb.AssetType_DUT,
+		Type:  ufspb.AssetType(typeInt),
 		Model: a.Model.StringVal,
 		Info: &ufspb.AssetInfo{
-			AssetTag:    a.Tag,
-			BuildTarget: a.Board.StringVal,
-			Model:       a.Model.StringVal,
+			AssetTag:     a.Tag,
+			BuildTarget:  a.Board.StringVal,
+			Model:        a.Model.StringVal,
+			SerialNumber: a.Serial,
 		},
 		Location: &ufspb.Location{
 			Zone:     ufspb.Zone(zoneInt),
 			Row:      a.Row,
 			Rack:     a.Rack,
-			Position: strconv.Itoa(a.Host),
+			Position: strconv.Itoa(a.HostNumber),
 		},
 	}, errors.Join(merr...)
 }
@@ -175,7 +179,7 @@ func nlyteUpcertAsset(ctx context.Context, nlyteAsset *ufspb.Asset) error {
 	ufsAsset, err := controller.GetNlyteAsset(ctx, nlyteAsset.Name)
 	if err == nil {
 		logging.Debugf(ctx, "Nlyte kind asset %q found", nlyteAsset.Name)
-		if proto.Equal(ufsAsset, nlyteAsset) {
+		if isUpToDate(ufsAsset, nlyteAsset) {
 			logging.Debugf(ctx, "Nlyte kind asset %q is up to date", nlyteAsset.Name)
 		} else {
 			logging.Debugf(ctx, "Nlyte kind asset %q is out of date, updating", nlyteAsset.Name)
@@ -189,4 +193,23 @@ func nlyteUpcertAsset(ctx context.Context, nlyteAsset *ufspb.Asset) error {
 		logging.Errorf(ctx, "Unable to upscert Nlyte asset %q: %s", nlyteAsset.Name, err)
 	}
 	return err
+}
+
+func isUpToDate(a *ufspb.Asset, b *ufspb.Asset) bool {
+	// We can't just do a straight compare with proto.Equals as UFS will change fields like
+	// last update time as part of normal operations.
+	isUpToDate := true
+
+	isUpToDate = isUpToDate && (a.Name == b.Name)
+	isUpToDate = isUpToDate && (a.GetInfo().GetAssetTag() == b.GetInfo().GetAssetTag())
+	isUpToDate = isUpToDate && (a.GetInfo().GetSerialNumber() == b.GetInfo().GetSerialNumber())
+	isUpToDate = isUpToDate && (a.Type == b.Type)
+	isUpToDate = isUpToDate && (a.Model == b.Model)
+	isUpToDate = isUpToDate && (a.GetInfo().GetBuildTarget() == b.GetInfo().GetBuildTarget())
+	isUpToDate = isUpToDate && (a.GetLocation().GetZone() == b.GetLocation().GetZone())
+	isUpToDate = isUpToDate && (a.GetLocation().GetRow() == b.GetLocation().GetRow())
+	isUpToDate = isUpToDate && (a.GetLocation().GetRack() == b.GetLocation().GetRack())
+	isUpToDate = isUpToDate && (a.GetLocation().GetPosition() == b.GetLocation().GetPosition())
+
+	return isUpToDate
 }
