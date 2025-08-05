@@ -738,7 +738,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		if c.strictRemote {
 			return stats, flagError{err: errors.New("no reapi specified, but remote is requested as --strict_remote")}
 		}
-		if c.remoteJobs > 0 {
+		if c.remoteJobs > 0 && c.reproxyAddr == "" {
 			return stats, flagError{err: fmt.Errorf("no reapi specified, but remote is requested as --remote_jobs=%d", c.remoteJobs)}
 		}
 	}
