@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f887adce_84542a91",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-08-06T05:58:37Z",
+      "side": 1,
+      "message": "Alright, as long as no one misses that line and has wrong assumptions! LGTM.",
+      "parentUuid": "54c91a88_5e9125d1",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 20
+      },
+      "revId": "8771ea1e60481c94b0798c49e5be63b4f6259feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a06ed218_bc61f27f",
