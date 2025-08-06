@@ -854,7 +854,7 @@ func containerExecCmd(ctx context.Context, dockerClient docker.Client, dockerCon
 		return res.Stdout, res.Stderr,
 			fmt.Errorf("command %s failed with exit code: %d, stderr: %s", args[0], res.ExitCode, res.Stderr)
 	}
-	return res.Stdout, res.Stderr, nil
+	return strings.TrimSpace(res.Stdout), strings.TrimSpace(res.Stderr), nil
 }
 
 func servodStatus(ctx context.Context, dockerClient docker.Client, dockerContainerName string,
