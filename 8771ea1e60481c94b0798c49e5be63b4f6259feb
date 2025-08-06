@@ -93,6 +93,52 @@
       },
       "revId": "8771ea1e60481c94b0798c49e5be63b4f6259feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74dc4576_92389267",
+        "filename": "go/src/infra/build/siso/hashfs/state.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-08-06T05:48:51Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of mutating start value, do you think it would make to make a specialized variable for this operation specifically?",
+      "range": {
+        "startLine": 583,
+        "startChar": 2,
+        "endLine": 583,
+        "endChar": 20
+      },
+      "revId": "8771ea1e60481c94b0798c49e5be63b4f6259feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06ed218_bc61f27f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_local_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-08-06T05:48:51Z",
+      "side": 1,
+      "message": "Normally I would expect these to be different tests, is this normal for this package?",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 168,
+        "endChar": 2
+      },
+      "revId": "8771ea1e60481c94b0798c49e5be63b4f6259feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
