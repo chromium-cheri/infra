@@ -87,6 +87,47 @@
       },
       "revId": "e009c3bbe82b50e198be715f2363fb69f89f4988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bcd03c5_0d0ab805",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-08-06T21:12:51Z",
+      "side": 1,
+      "message": "Yes, That is what that function does (with some jitter added). Check another comment below",
+      "parentUuid": "68ffafeb_ccd4360a",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "e009c3bbe82b50e198be715f2363fb69f89f4988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ed37f50_b00cdfae",
+        "filename": "go/src/infra/unifiedfleet/internal/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2025-08-06T21:12:51Z",
+      "side": 1,
+      "message": "See this function.",
+      "revId": "e009c3bbe82b50e198be715f2363fb69f89f4988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
