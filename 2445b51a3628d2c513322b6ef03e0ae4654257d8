@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb2eeec0_89a3550b",
+        "filename": "go/src/infra/formatme.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-08-06T20:44:02Z",
+      "side": 1,
+      "message": "IIUC of the current implementation, it assumes that this script is located in the top-level folder in the checkout, which shouldn\u0027t be necessary. The benefit of it is to allow execution of the script out of the repo checkouts, but I think it can possibly cause unnecessary confusion. Let\u0027s say that you have multiple checkouts on your workstation.\n- ${HOME}/luci/infra_for_buildbucket\n- ${HOME}/luci/infra_for_swarming\n\nI believe that users of this script would always `cd` to the specific checkout and then run the script other than `cd` to somewhere out of the checkouts and then run the script from outside.\n\nIf the intent of this block is to `cd` to the top-level folder of infra repo, I think it should just run `git rev-parse --show-toplevel` and then `pushd $top_level`. Then, this script can be placed anywhere in the repo, like `infra/go/src/scripts/`.\n\nIf `git rev-parse --show-toplevel` fails, then it should just print the error\n: `failed to find the top-level folder. Are you in a checkout?`",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 66
+      },
+      "revId": "2445b51a3628d2c513322b6ef03e0ae4654257d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "086a4c41_e8857270",
         "filename": "go/src/infra/formatme.sh",
         "patchSetId": 2
@@ -31,6 +54,30 @@
       "writtenOn": "2025-08-05T23:44:11Z",
       "side": 1,
       "message": "Why do you need a bash script to run golangci-lint?  Can we put the lint check in presubmit? @ddoman@chromium.org WDYT?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "2445b51a3628d2c513322b6ef03e0ae4654257d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc50cfb_a640933e",
+        "filename": "go/src/infra/formatme.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-08-06T20:44:02Z",
+      "side": 1,
+      "message": "golanci-lint can be used not only as a linter but also as a formatter, and I believe that the intent here is to use it as a formatter.\n\nIn Chromium, we don\u0027t auto-apply format changes in PRESUBMIT checkouts. PRESUBMIT checks are expected to make no changes to the commit but generate errors and warnings for findings.\n\nIf you\u0027d like to run this format command in a presubmit check, then it should also run `git commit ...` and then rerun all the presubmit checks in case the format changes break some tests (although it really shouldn\u0027t)",
+      "parentUuid": "086a4c41_e8857270",
       "range": {
         "startLine": 20,
         "startChar": 0,
