@@ -16,6 +16,24 @@
       "message": "hmm, it would take some time after build?",
       "revId": "eb220452ccb0d576c8c4712f2675a85c89d77eba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28056ab8_5db415b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-06T04:57:24Z",
+      "side": 1,
+      "message": "record them as missing_digests.\n\nPTAL",
+      "parentUuid": "127d0db7_4e79a2fd",
+      "revId": "eb220452ccb0d576c8c4712f2675a85c89d77eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
