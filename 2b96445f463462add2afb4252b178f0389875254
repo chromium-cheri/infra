@@ -62,6 +62,24 @@
       "message": "Just realised this will probably break `buildinfra-try` without a corresponding update to go.mod - prepare a separate CL?",
       "revId": "2b96445f463462add2afb4252b178f0389875254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10542940_867738a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-06T04:47:39Z",
+      "side": 1,
+      "message": "Oops, `buildinfra-continuous` not `buildinfra-try`",
+      "parentUuid": "315a8e58_c8eb0218",
+      "revId": "2b96445f463462add2afb4252b178f0389875254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
