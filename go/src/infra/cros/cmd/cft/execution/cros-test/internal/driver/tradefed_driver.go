@@ -123,10 +123,7 @@ func detectTestType(tests []*api.TestCaseMetadata) string {
 	return "cts"
 }
 
-func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestCaseMetadata,
-	serials []string, resultsPath string, metadata *api.ExecutionMetadata, board string, args map[string][]string,
-	model string, servo *labapi.Servo, lsnexus *labapi.IpEndpoint) error {
-
+func prepareAdbAndWakeLock(logger *log.Logger, serials []string) error {
 	for _, s := range serials {
 		// TODO(b/393175524): Switch back to SetupAdb() after we understand the
 		// regression or if this doesn't help.
@@ -147,36 +144,51 @@ func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestC
 
 		_, _ = adb.AdbShellCmd([]string{"cat", "/sys/power/wake_lock"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
 	}
+	return nil
+}
+func teardownAdbAndWakeLock(exit chan struct{}, logger *log.Logger, serials []string) error {
+	exit <- struct{}{}
+	for _, s := range serials {
+
+		// Force the disablement of the test_harness setting to resolve bootloops.
+		_, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s), "root"}, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
+
+		if err != nil {
+			logger.Println("Failed to establish ADB root post test")
+		}
+		err = adb.RetrySetupAdb(logger, s, 15*time.Second)
+		if err != nil {
+			logger.Println("Failed to recoonec to ADB post test")
+		}
+
+		_, _ = adb.AdbShellCmd([]string{"setprop", "persist.sys.test_harness", "0"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
+
+		_, _ = adb.AdbShellCmd([]string{"echo", "demo", ">", "/sys/power/wake_unlock"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
+
+		if err := adb.TeardownAdb(logger, s); err != nil {
+			logger.Printf("Failed to tear down adb connection to %s: %s", s, err)
+		}
+	}
+	return nil
+}
+
+func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestCaseMetadata,
+	serials []string, resultsPath string, metadata *api.ExecutionMetadata, args map[string][]string, dut *labapi.Dut, lsnexus *labapi.IpEndpoint) error {
+
+	if err := prepareAdbAndWakeLock(logger, serials); err != nil {
+		return err
+	}
 
 	exit := make(chan struct{})
 	defer func() {
-		exit <- struct{}{}
-		for _, s := range serials {
-
-			// Force the disablement of the test_harness setting to resolve bootloops.
-			_, err := adb.AdbCmd([]string{"-s", adb.FmtAddr(s), "root"}, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
-
-			if err != nil {
-				logger.Println("Failed to establish ADB root post test")
-			}
-			err = adb.RetrySetupAdb(logger, s, 15*time.Second)
-			if err != nil {
-				logger.Println("Failed to recoonec to ADB post test")
-			}
-
-			_, _ = adb.AdbShellCmd([]string{"setprop", "persist.sys.test_harness", "0"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
-
-			_, _ = adb.AdbShellCmd([]string{"echo", "demo", ">", "/sys/power/wake_unlock"}, s, logger, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
-
-			if err := adb.TeardownAdb(logger, s); err != nil {
-				logger.Printf("Failed to tear down adb connection to %s: %s", s, err)
-			}
-		}
+		teardownAdbAndWakeLock(exit, logger, serials)
 	}()
 
 	prepareEnvironment(ctx, logger)
 
-	var cmd *exec.Cmd
+	board := dut.GetChromeos().GetDutModel().GetBuildTarget()
+	model := dut.GetChromeos().GetDutModel().GetModelName()
+	servo := dut.GetChromeos().GetServo()
 
 	// Using Google TradeFed console for CTS and DTS tests.
 	baseArgs := []string{"run", "commandAndExit"}
@@ -190,7 +202,7 @@ func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestC
 		baseArgs = append(baseArgs, BuildXtsTestCommand(logger, testType, tests,
 			serials, metadata, board, args, model, servo, lsnexus)...)
 	}
-	cmd = exec.CommandContext(ctx, getTradefedBinary(), baseArgs...)
+	cmd := exec.CommandContext(ctx, getTradefedBinary(), baseArgs...)
 
 	logger.Println("Running TF: ", cmd.String())
 
@@ -221,13 +233,8 @@ func (td *TradefedDriver) RunTests(ctx context.Context, resultsDir string, req *
 
 	primaryDut := req.GetPrimary().GetDut()
 	lsnexus := req.GetPrimary().GetLsnexusServer()
-	chromeOS := primaryDut.GetChromeos()
 	args := generateTestArguments(nil, primaryDut, suites)
-	err = runTradefedTest(ctx, td.logger, tests, serials, resultsDir, executionMD,
-		chromeOS.GetDutModel().GetBuildTarget(),
-		args,
-		chromeOS.GetDutModel().GetModelName(),
-		chromeOS.GetServo(), lsnexus)
+	err = runTradefedTest(ctx, td.logger, tests, serials, resultsDir, executionMD, args, primaryDut, lsnexus)
 
 	var results *api.CrosTestResponse
 	var artifacts []string
