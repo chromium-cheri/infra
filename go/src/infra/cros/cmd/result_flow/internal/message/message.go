@@ -80,7 +80,7 @@ func (m *messageClient) PullMessages(c context.Context) ([]*pubsubpb.ReceivedMes
 	}
 	res, err := m.client.Pull(c, &req)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to pull messages").Err()
+		return nil, errors.Fmt("failed to pull messages: %w", err)
 	}
 	return res.ReceivedMessages, nil
 }

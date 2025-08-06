@@ -29,11 +29,11 @@ var (
 func AssertContentsEqual(pathA, pathB string) error {
 	ai, err := os.Stat(pathA)
 	if err != nil {
-		return errors.Annotate(err, "failed to stat %s", pathA).Err()
+		return errors.Fmt("failed to stat %s: %w", pathA, err)
 	}
 	bi, err := os.Stat(pathB)
 	if err != nil {
-		return errors.Annotate(err, "failed to stat %s", pathB).Err()
+		return errors.Fmt("failed to stat %s: %w", pathB, err)
 	}
 	// diff -rq works for dirs and files, but only if both operands are the same.
 	if ai.IsDir() && !bi.IsDir() {
@@ -59,7 +59,7 @@ func AssertContentsEqual(pathA, pathB string) error {
 func AssertGitBranches(gitRepo string, branches []string) error {
 	actual, err := git.MatchBranchNameWithNamespace(gitRepo, regexp.MustCompile(".*"), regexp.MustCompile("refs/heads/"))
 	if err != nil {
-		return errors.Annotate(err, "error getting branches").Err()
+		return errors.Fmt("error getting branches: %w", err)
 	}
 	if !util.UnorderedContains(actual, branches) {
 		return fmt.Errorf("project branch mismatch. expected: %v got %v", branches, actual)
@@ -71,7 +71,7 @@ func AssertGitBranches(gitRepo string, branches []string) error {
 func AssertGitBranchesExact(gitRepo string, branches []string) error {
 	actual, err := git.MatchBranchNameWithNamespace(gitRepo, regexp.MustCompile(".*"), regexp.MustCompile("refs/heads/"))
 	if err != nil {
-		return errors.Annotate(err, "error getting branches").Err()
+		return errors.Fmt("error getting branches: %w", err)
 	}
 	// Remove duplicates from branches. This is OK because branch names are unique identifiers
 	// and so having a branch name twice in branches doesn't mean anything special.

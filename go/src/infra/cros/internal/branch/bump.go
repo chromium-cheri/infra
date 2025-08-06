@@ -35,22 +35,22 @@ func (c *Client) bumpVersionIfNeeded(
 	versionProjectCheckout, err := c.GetProjectCheckout(VersionFileProjectPath, opts)
 	defer os.RemoveAll(versionProjectCheckout)
 	if err != nil {
-		return errors.Annotate(err, "bumpVersion: local checkout of version project failed").Err()
+		return errors.Fmt("bumpVersion: local checkout of version project failed: %w", err)
 	}
 
 	version, err := mv.GetVersionInfoFromRepo(versionProjectCheckout)
 	if err != nil {
-		return errors.Annotate(err, "failed to read version file").Err()
+		return errors.Fmt("failed to read version file: %w", err)
 	}
 
 	if sourceVersion != nil {
 		bumpFrom, err := sourceVersion.GetComponent(component)
 		if err != nil {
-			return errors.Annotate(err, "failed to get %v for source version", component).Err()
+			return errors.Fmt("failed to get %v for source version: %w", component, err)
 		}
 		toBump, err := version.GetComponent(component)
 		if err != nil {
-			return errors.Annotate(err, "failed to get %v for dest version", component).Err()
+			return errors.Fmt("failed to get %v for dest version: %w", component, err)
 		}
 		if toBump >= bumpFrom+1 {
 			c.LogOut("branch %s has %v >= %d + 1, no need to bump",
@@ -67,7 +67,7 @@ func (c *Client) bumpVersionIfNeeded(
 	}
 
 	if err := version.UpdateVersionFile(); err != nil {
-		return errors.Annotate(err, "failed to update version file").Err()
+		return errors.Fmt("failed to update version file: %w", err)
 	}
 
 	_, err = git.CommitAll(versionProjectCheckout, commitMsg)
@@ -78,7 +78,7 @@ func (c *Client) bumpVersionIfNeeded(
 	}
 	for _, err := range errs {
 		if err != nil {
-			return errors.Annotate(err, "failed to push version changes to remote").Err()
+			return errors.Fmt("failed to push version changes to remote: %w", err)
 		}
 	}
 	return nil

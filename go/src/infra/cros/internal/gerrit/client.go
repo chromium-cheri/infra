@@ -179,7 +179,7 @@ func (c *ProdClient) DownloadFileFromGitiles(ctx context.Context, host, project,
 		}
 		contents, err := gc.DownloadFile(innerCtx, req)
 		if err != nil {
-			return errors.Annotate(err, "obtain gitiles download").Err()
+			return errors.Fmt("obtain gitiles download: %w", err)
 		}
 		ch <- contents.Contents
 		return nil
@@ -223,7 +223,7 @@ func obtainGitilesBytes(ctx context.Context, gc gitilespb.GitilesClient, project
 		}
 		a, err := gc.Archive(innerCtx, req)
 		if err != nil {
-			return errors.Annotate(err, "obtain gitiles archive").Err()
+			return errors.Fmt("obtain gitiles archive: %w", err)
 		}
 		ch <- a
 		return nil
@@ -261,7 +261,7 @@ func extractGitilesArchive(ctx context.Context, data []byte, paths []string) (*m
 		abuf := bytes.NewBuffer(data)
 		gr, err := gzip.NewReader(abuf)
 		if err != nil {
-			return nil, errors.Annotate(err, "extract gitiles archive").Err()
+			return nil, errors.Fmt("extract gitiles archive: %w", err)
 		}
 		defer gr.Close()
 
@@ -274,7 +274,7 @@ func extractGitilesArchive(ctx context.Context, data []byte, paths []string) (*m
 				// Scanned all files.
 				eof = true
 			case err != nil:
-				return nil, errors.Annotate(err, "extract gitiles archive").Err()
+				return nil, errors.Fmt("extract gitiles archive: %w", err)
 			default:
 				// good case.
 			}
@@ -302,7 +302,7 @@ func extractGitilesArchive(ctx context.Context, data []byte, paths []string) (*m
 			logging.Debugf(ctx, "Inventory data file %s size %d", h.Name, h.Size)
 			data := make([]byte, h.Size)
 			if _, err := io.ReadFull(tr, data); err != nil {
-				return nil, errors.Annotate(err, "extract gitiles archive").Err()
+				return nil, errors.Fmt("extract gitiles archive: %w", err)
 			}
 			res[requestedFile] = string(data)
 			foundPaths[requestedFile] = true

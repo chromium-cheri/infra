@@ -50,7 +50,7 @@ func (c *Client) gitRevision(m *ManifestRepo, project repo.Project) (string, err
 	// Doesn't need to be in an actual git repo.
 	output, err := git.RunGit("", []string{"ls-remote", remoteURL, project.Revision})
 	if err != nil {
-		return "", errors.Annotate(err, "failed to read remote branches for %s", remoteURL).Err()
+		return "", errors.Fmt("failed to read remote branches for %s: %w", remoteURL, err)
 	}
 	if strings.TrimSpace(output.Stdout) == "" {
 		return "", fmt.Errorf("no Ref for %s in project %s", project.Revision, project.Path)
@@ -119,13 +119,13 @@ func findProjectTag(project *repo.Project, rawManifest string) string {
 func (c *Client) repairManifest(m *ManifestRepo, path string, branchesByPath map[string]string) ([]byte, error) {
 	manifestData, err := loadManifestFromFileRaw(path)
 	if err != nil {
-		return nil, errors.Annotate(err, "error loading manifest").Err()
+		return nil, errors.Fmt("error loading manifest: %w", err)
 	}
 
 	manifest := repo.Manifest{}
 	err = xml.Unmarshal(manifestData, &manifest)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to unmarshal manifest").Err()
+		return nil, errors.Fmt("failed to unmarshal manifest: %w", err)
 	}
 	manifest.ResolveImplicitLinks()
 
@@ -173,7 +173,7 @@ func (c *Client) repairManifest(m *ManifestRepo, path string, branchesByPath map
 		case repo.Pinned:
 			revision, err := c.gitRevision(m, *workingProject)
 			if err != nil {
-				return nil, errors.Annotate(err, "error repairing manifest").Err()
+				return nil, errors.Fmt("error repairing manifest: %w", err)
 			}
 			project.Revision = revision
 		case repo.Drop:
@@ -231,16 +231,16 @@ func (c *Client) RepairManifestsOnDisk(m *ManifestRepo, branchesByPath map[strin
 	manifestPaths, err := m.listManifests([]string{defaultManifest, officialManifest})
 
 	if err != nil {
-		return errors.Annotate(err, "failed to listManifests").Err()
+		return errors.Fmt("failed to listManifests: %w", err)
 	}
 	for _, manifestPath := range manifestPaths {
 		manifest, err := c.repairManifest(m, manifestPath, branchesByPath)
 		if err != nil {
-			return errors.Annotate(err, "failed to repair manifest %s", manifestPath).Err()
+			return errors.Fmt("failed to repair manifest %s: %w", manifestPath, err)
 		}
 		err = os.WriteFile(manifestPath, manifest, 0644)
 		if err != nil {
-			return errors.Annotate(err, "failed to write repaired manifest to %s", manifestPath).Err()
+			return errors.Fmt("failed to write repaired manifest to %s: %w", manifestPath, err)
 		}
 	}
 	return nil

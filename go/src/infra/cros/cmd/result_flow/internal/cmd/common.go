@@ -51,13 +51,13 @@ func runWithDeadline(ctx context.Context, f func(chan state)) (result_flow.State
 func readJSONPb(inFile string, payload proto.Message) error {
 	r, err := os.Open(inFile)
 	if err != nil {
-		return errors.Annotate(err, "read JSON pb").Err()
+		return errors.Fmt("read JSON pb: %w", err)
 	}
 	defer r.Close()
 
 	unmarshaler := jsonpb.Unmarshaler{AllowUnknownFields: true}
 	if err := unmarshaler.Unmarshal(r, payload); err != nil {
-		return errors.Annotate(err, "read JSON pb").Err()
+		return errors.Fmt("read JSON pb: %w", err)
 	}
 	return nil
 }
@@ -67,18 +67,18 @@ func writeJSONPb(outFile string, payload proto.Message) error {
 	dir := filepath.Dir(outFile)
 	// Create the directory if it doesn't exist.
 	if err := os.MkdirAll(dir, 0777); err != nil {
-		return errors.Annotate(err, "write JSON pb").Err()
+		return errors.Fmt("write JSON pb: %w", err)
 	}
 
 	w, err := os.Create(outFile)
 	if err != nil {
-		return errors.Annotate(err, "write JSON pb").Err()
+		return errors.Fmt("write JSON pb: %w", err)
 	}
 	defer w.Close()
 
 	marshaler := jsonpb.Marshaler{}
 	if err := marshaler.Marshal(w, payload); err != nil {
-		return errors.Annotate(err, "write JSON pb").Err()
+		return errors.Fmt("write JSON pb: %w", err)
 	}
 	return nil
 }

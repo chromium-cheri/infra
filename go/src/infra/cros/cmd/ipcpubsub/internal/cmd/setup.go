@@ -34,10 +34,10 @@ var CmdSetup = &subcommands.Command{
 
 func (c *setupRun) validateArgs(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	if c.topic == "" {
-		return errors.Reason("topic name is required").Err()
+		return errors.New("topic name is required")
 	}
 	if c.name == "" {
-		return errors.Reason("subscription name is required").Err()
+		return errors.New("subscription name is required")
 	}
 	return nil
 }

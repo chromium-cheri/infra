@@ -102,11 +102,11 @@ func (r *ramBufferedBQInserter) Insert(ctx context.Context, rows ...bigquery.Val
 	for _, row := range rows {
 		rowMap, insertID, err := row.Save()
 		if err != nil {
-			return errors.Annotate(err, "failed to get row map from %s", row).Err()
+			return errors.Fmt("failed to get row map from %s: %w", row, err)
 		}
 		rowJSON, err := valuesToJSON(rowMap)
 		if err != nil {
-			return errors.Annotate(err, "failed to JSON-serialize BQ row %s", row).Err()
+			return errors.Fmt("failed to JSON-serialize BQ row %s: %w", row, err)
 		}
 		select {
 		case <-ctx.Done():
@@ -148,7 +148,7 @@ func (r *ramBufferedBQInserter) send(ctx context.Context, batch *buffer.Batch[an
 		if isTransientError(err) {
 			err = transient.Tag.Apply(err)
 		}
-		return errors.Annotate(err, "sending to BigQuery").Err()
+		return errors.Fmt("sending to BigQuery: %w", err)
 	}
 
 	if len(resp.InsertErrors) > 0 {
@@ -184,7 +184,7 @@ func valuesToJSON(in map[string]bigquery.Value) (map[string]bqapi.JsonValue, err
 	for k, v := range in {
 		blob, err := json.Marshal(v)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to JSON-serialize key %q", k).Err()
+			return nil, errors.Fmt("failed to JSON-serialize key %q: %w", k, err)
 		}
 		out[k] = json.RawMessage(blob)
 	}

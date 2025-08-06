@@ -129,7 +129,7 @@ func (v *validator) validatePathRegexps(ctx context.Context, dir, repoRoot strin
 	for _, pattern := range append(plan.PathRegexps, plan.PathRegexpExcludes...) {
 		re, err := regexp.Compile(pattern)
 		if err != nil {
-			return errors.Annotate(err, "failed to compile path regexp %q", pattern).Err()
+			return errors.Fmt("failed to compile path regexp %q: %w", pattern, err)
 		}
 
 		if dir != "." && !strings.HasPrefix(pattern, dir) {

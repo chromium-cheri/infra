@@ -90,12 +90,12 @@ func ParseCLURL(rawurl string) (*ChangeRevKey, error) {
 
 	changeNum, err := strconv.ParseInt(pathMatches[1], 10, 64)
 	if err != nil {
-		return nil, errors.Annotate(err, "could not parse change num from URL: %s", rawurl).Err()
+		return nil, errors.Fmt("could not parse change num from URL: %s: %w", rawurl, err)
 	}
 
 	patchset, err := strconv.ParseInt(pathMatches[2], 10, 32)
 	if err != nil {
-		return nil, errors.Annotate(err, "could not parse patchset from URL: %s", rawurl).Err()
+		return nil, errors.Fmt("could not parse patchset from URL: %s: %w", rawurl, err)
 	}
 
 	key := &ChangeRevKey{

@@ -59,7 +59,7 @@ func LoadCTPBuildBucketResp(ctx context.Context, b *bbpb.Build, bb *result_flow.
 	if rValue, ok := op["request"]; ok {
 		request, err := structPBToCTPRequest(rValue)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to extract CTP request").Err()
+			return nil, errors.Fmt("failed to extract CTP request: %w", err)
 		}
 		c.reqs = map[string]*test_platform.Request{
 			"default": request,
@@ -67,7 +67,7 @@ func LoadCTPBuildBucketResp(ctx context.Context, b *bbpb.Build, bb *result_flow.
 	}
 	if raw, ok := op["requests"]; ok {
 		if c.reqs, err = structPBToCTPRequests(raw); err != nil {
-			return nil, errors.Annotate(err, "failed to extract CTP requests").Err()
+			return nil, errors.Fmt("failed to extract CTP requests: %w", err)
 		}
 	}
 	v, ok := getOutputPropertiesValue(b, "compressed_responses")
@@ -164,7 +164,7 @@ func extractCTPBuildResponses(rs *structpb.Value) (map[string]*steps.ExecuteResp
 	if b64 := rs.GetStringValue(); b64 != "" {
 		pb, err := unmarshalCompressedString(b64, &steps.ExecuteResponses{})
 		if err != nil {
-			return nil, errors.Annotate(err, "extract CTP Responses").Err()
+			return nil, errors.Fmt("extract CTP Responses: %w", err)
 		}
 		responses, ok := pb.(*steps.ExecuteResponses)
 		if !ok {
@@ -179,7 +179,7 @@ func structPBToCTPRequests(from *structpb.Value) (map[string]*test_platform.Requ
 	requests := make(map[string]*test_platform.Request)
 	m, err := structPBStructToMap(from)
 	if err != nil {
-		return nil, errors.Annotate(err, "struct PB to CTP requests").Err()
+		return nil, errors.Fmt("struct PB to CTP requests: %w", err)
 	}
 	for k, v := range m {
 		if requests[k], err = structPBToCTPRequest(v); err != nil {
@@ -192,7 +192,7 @@ func structPBToCTPRequests(from *structpb.Value) (map[string]*test_platform.Requ
 func structPBToCTPRequest(from *structpb.Value) (*test_platform.Request, error) {
 	pb, err := unmarshalStructPB(from, &test_platform.Request{})
 	if err != nil {
-		return nil, errors.Annotate(err, "struct PB to CTP request").Err()
+		return nil, errors.Fmt("struct PB to CTP request: %w", err)
 	}
 	request, ok := pb.(*test_platform.Request)
 	if !ok {

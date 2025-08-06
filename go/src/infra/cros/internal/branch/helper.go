@@ -178,7 +178,7 @@ func BranchExists(branchPattern *regexp.Regexp, buildNumber string, branchType s
 func (c *Client) branchExistsExplicit(project repo.Project, br string) (bool, error) {
 	remoteURL, err := c.ProjectFetchURL(project.Path)
 	if err != nil {
-		return false, errors.Annotate(err, "failed to get remote project url").Err()
+		return false, errors.Fmt("failed to get remote project url: %w", err)
 	}
 
 	ch := make(chan bool, 1)
@@ -197,7 +197,7 @@ func (c *Client) branchExistsExplicit(project repo.Project, br string) (bool, er
 		return nil
 	})
 	if err != nil {
-		return false, errors.Annotate(err, "failed to list remote branches for %s", remoteURL).Err()
+		return false, errors.Fmt("failed to list remote branches for %s: %w", remoteURL, err)
 	}
 
 	return <-ch, nil
@@ -263,7 +263,7 @@ func (c *Client) GerritProjectBranches(pbs []ProjectBranch) ([]GerritProjectBran
 		}
 		remoteURL, err := url.Parse(remote.Fetch)
 		if err != nil {
-			return result, errors.Annotate(err, "failed to parse fetch location for remote %s", remote.Name).Err()
+			return result, errors.Fmt("failed to parse fetch location for remote %s: %w", remote.Name, err)
 		}
 		remoteStr := remoteURL.String()
 		remoteStr = strings.ReplaceAll(remoteStr,
@@ -340,7 +340,7 @@ func (c *Client) RepairManifestRepositories(branches []ProjectBranch, dryRun, fo
 		defer os.RemoveAll(manifestCheckout)
 
 		if err != nil {
-			return errors.Annotate(err, "failed to checkout project %s", manifestProject.Path).Err()
+			return errors.Fmt("failed to checkout project %s: %w", manifestProject.Path, err)
 		}
 
 		manifestRepo := &ManifestRepo{
@@ -348,14 +348,14 @@ func (c *Client) RepairManifestRepositories(branches []ProjectBranch, dryRun, fo
 			Project:         *manifestProject,
 		}
 		if err := c.RepairManifestsOnDisk(manifestRepo, getBranchesByPath(branches)); err != nil {
-			return errors.Annotate(err, "failed to repair manifest project %s", projectPath).Err()
+			return errors.Fmt("failed to repair manifest project %s: %w", projectPath, err)
 		}
 
 		// b/179312445: Format manifest files
 		if _, err := os.Stat("./format.py"); err == nil {
 			files, err := filepath.Glob("*.xml")
 			if err != nil {
-				return errors.Annotate(err, "failed to glob *.xml files").Err()
+				return errors.Fmt("failed to glob *.xml files: %w", err)
 			}
 			ctx := context.Background()
 			cmd := append([]string{"-i"}, files...)
@@ -376,7 +376,7 @@ func (c *Client) RepairManifestRepositories(branches []ProjectBranch, dryRun, fo
 
 		projectURL, err := c.ProjectFetchURL(projectPath)
 		if err != nil {
-			return errors.Annotate(err, "failed to get project url").Err()
+			return errors.Fmt("failed to get project url: %w", err)
 		}
 
 		forcePushJustification := "push-justification=b/329668450"
@@ -391,7 +391,7 @@ func (c *Client) RepairManifestRepositories(branches []ProjectBranch, dryRun, fo
 			manifestCheckout, projectURL, "HEAD", remoteRef, dryRun, force, forcePushJustification,
 		)
 		if err := git.PushRef(manifestCheckout, "HEAD", remoteRef, git.DryRunIf(dryRun), git.ForceIf(force), git.PushOption(forcePushJustification)); err != nil {
-			return errors.Annotate(err, "could not push branch: %s/%s", remoteRef.Remote, remoteRef.Ref).Err()
+			return errors.Fmt("could not push branch: %s/%s: %w", remoteRef.Remote, remoteRef.Ref, err)
 		}
 	}
 	return nil
@@ -410,8 +410,9 @@ func (c *Client) createRemoteBranchesWorker(
 		projectCheckout, err := c.GetProjectCheckout(projectBranch.Project.Path, opts)
 		defer os.RemoveAll(projectCheckout)
 		if err != nil {
-			errs <- errors.Annotate(err, "could not checkout %s:%s",
-				projectBranch.Project.Path, projectBranch.BranchName).Err()
+			errs <- errors.Fmt("could not checkout %s:%s: %w",
+				projectBranch.Project.Path, projectBranch.BranchName, err)
+
 			wg.Done()
 			continue
 		}
@@ -439,7 +440,7 @@ func (c *Client) createRemoteBranchesWorker(
 			return git.RunGitIgnoreOutput(projectCheckout, cmd)
 		})
 		if err != nil {
-			errs <- errors.Annotate(err, "could not push branches to remote").Err()
+			errs <- errors.Fmt("could not push branches to remote: %w", err)
 			wg.Done()
 			continue
 		}
@@ -565,13 +566,13 @@ func (c *Client) CheckIfAlreadyBranched(vinfo mv.VersionInfo, manifestInternal r
 	// Fetch remoteURL
 	remoteURL, err := c.ProjectFetchURL(manifestInternal.Path)
 	if err != nil {
-		err = errors.Annotate(err, "failed to get remote project url").Err()
+		err = errors.Fmt("failed to get remote project url: %w", err)
 	}
 
 	// If we give a full URL, don't need to run the command in a git repo.
 	remoteBranches, err := git.RemoteBranches("", remoteURL)
 	if err != nil {
-		err = errors.Annotate(err, "failed to list remote branches for %s", remoteURL).Err()
+		err = errors.Fmt("failed to list remote branches for %s: %w", remoteURL, err)
 	}
 	branchForVersionExists, err := BranchExists(pattern, majorMinor, branchType, remoteBranches)
 	if err != nil {
@@ -603,7 +604,7 @@ func (c *Client) CheckIfAlreadyBranched(vinfo mv.VersionInfo, manifestInternal r
 		if branchType == "custom" {
 			customPattern, err := regexp.Compile(regexp.QuoteMeta(branchName))
 			if err != nil {
-				return false, errors.Annotate(err, "bad branch name %s", branchName).Err()
+				return false, errors.Fmt("bad branch name %s: %w", branchName, err)
 			}
 			branchNameExists, err = BranchExists(customPattern, "", branchType, remoteBranches)
 			if err != nil {

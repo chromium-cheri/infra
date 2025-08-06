@@ -98,7 +98,7 @@ func (g *ProdAPIClient) DownloadFileFromGitiles(project, branch, path string) (s
 		if resp.StatusCode == 404 {
 			return "", shared.ErrObjectNotExist
 		}
-		return "", errors.Annotate(err, "download").Err()
+		return "", errors.Fmt("download: %w", err)
 	}
 	return data, nil
 }
@@ -127,7 +127,7 @@ func (c *ProdAPIClient) Projects() ([]string, error) {
 		Prefix: "",
 	})
 	if err != nil {
-		return nil, errors.Annotate(err, "list projects").Err()
+		return nil, errors.Fmt("list projects: %w", err)
 	}
 	projectNames := make([]string, 0, len(*pinfo))
 	for name := range *pinfo {

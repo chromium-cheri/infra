@@ -121,7 +121,7 @@ func Update(ctx context.Context, c UFSClient, host string, state State) error {
 		Name: util.AddPrefix(util.MachineLSECollection, host),
 	})
 	if err != nil {
-		return errors.Annotate(err, "Failed to get DUT/Labstation for %s", host).Err()
+		return errors.Fmt("Failed to get DUT/Labstation for %s: %w", host, err)
 	}
 
 	log.Printf("dutstate: Try to update DUT/Labstation state %s: %q (%q)", host, state, ufsState)
@@ -133,7 +133,7 @@ func Update(ctx context.Context, c UFSClient, host string, state State) error {
 		},
 	})
 	if err != nil {
-		return errors.Annotate(err, "set state %q for %q in UFS", state, host).Err()
+		return errors.Fmt("set state %q for %q in UFS: %w", state, host, err)
 	}
 	return nil
 }
