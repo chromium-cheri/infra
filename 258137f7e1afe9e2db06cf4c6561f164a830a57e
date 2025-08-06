@@ -146,6 +146,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "960ad866_3ba68f58",
+        "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/cross_over_init_state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1552838
+      },
+      "writtenOn": "2025-08-06T19:33:20Z",
+      "side": 1,
+      "message": "@juahurta@google.com I think you might be thinking of the execution metadata for Test Execution, which is a k:v pair list. Provision\u0027s metadata field is just an `Any` field for various flavors of provisioning.\n\nTo place it within cros-provision\u0027s metadata object, which is used for both chromeos and AL, see [here](http://cs/h/chrome-internal/chromeos/superproject/+/main:src/config/proto/chromiumos/test/api/cros_provision_metadata.proto)\n\nThe parent request is found [here](http://cs/h/chrome-internal/chromeos/superproject/+/main:src/config/proto/chromiumos/test/api/provision.proto) but I\u0027d still suggest working in the metadata object above.\n\nSo I agree with Jae that this will require proto changes, specifically to the `CrOSProvisionMetadata` proto.",
+      "parentUuid": "dfb9b8ce_88972fd1",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "258137f7e1afe9e2db06cf4c6561f164a830a57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6bff15c_b43b15a2",
         "filename": "go/src/infra/cros/cmd/provision/common-utils/cross-over/fastboot_flash_state.go",
         "patchSetId": 4
