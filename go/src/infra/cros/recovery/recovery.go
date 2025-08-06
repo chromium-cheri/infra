@@ -260,6 +260,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 			return config.CrosVerifyConfig(), nil
 		case tlw.DUTSetupType_CROS_ANDROID, tlw.DUTSetupType_CLANK_ONLY:
 			return config.MHVerifyConfig(), nil
+		case tlw.DUTSetupType_ANDROID:
+			return config.ALVerifyConfig(), nil
 		}
 	case buildbucket.Recovery:
 		switch ds {
