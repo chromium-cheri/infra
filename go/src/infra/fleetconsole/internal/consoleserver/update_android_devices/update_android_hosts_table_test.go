@@ -27,7 +27,6 @@ func TestUpdateAndroidHostsTable(t *testing.T) {
 		assert.NoErr(t, err)
 		defer db.Close()
 
-		mock.ExpectBegin()
 		mock.ExpectExec(regexp.QuoteMeta(`
 			INSERT INTO android_hosts
 				(hostname, host_group, state)
@@ -38,7 +37,6 @@ func TestUpdateAndroidHostsTable(t *testing.T) {
 				state=EXCLUDED.state
 		`)).WithArgs("host1", "group1", "state1").WillReturnResult(sqlmock.NewResult(1, 1))
 
-		tx, err := db.BeginTx(ctx, nil)
 		assert.NoErr(t, err)
 
 		mockHost := &host{
@@ -46,7 +44,7 @@ func TestUpdateAndroidHostsTable(t *testing.T) {
 			host_group: "group1",
 			state:      "state1",
 		}
-		err = updateAndroidHostsTable(ctx, tx, mockHost)
+		err = updateAndroidHostsTable(ctx, db, mockHost)
 		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()
