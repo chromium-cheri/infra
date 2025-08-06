@@ -23,6 +23,7 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api/bols"
 
+	lib_bols "go.chromium.org/infra/cros/lib/bols"
 	"go.chromium.org/infra/cros/lib/bols/util"
 	"go.chromium.org/infra/cros/lib/bols/xmlrpc"
 	"go.chromium.org/infra/cros/recovery/docker"
@@ -430,11 +431,11 @@ func (s *service) DMesg(req *bols.DMesgRequest, stream bols.BolsService_DMesgSer
 }
 
 func (s *service) WriteFileByBlock(bols.BolsService_WriteFileByBlockServer) error {
-	return status.Error(codes.Unimplemented, "method WriteFileByBlock not implemented")
+	return status.Errorf(codes.Unimplemented, "method WriteFileByBlock not implemented")
 }
 
 func (s *service) ReadFileByBlock(*bols.ReadFileByBlockRequest, bols.BolsService_ReadFileByBlockServer) error {
-	return status.Error(codes.Unimplemented, "method ReadFileByBlock not implemented")
+	return status.Errorf(codes.Unimplemented, "method ReadFileByBlock not implemented")
 }
 
 func (s *service) RunMount(ctx context.Context, req *bols.RunMountRequest) (*bols.RunMountResponse, error) {
@@ -694,27 +695,20 @@ func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopolo
 	if servoSerial == "" {
 		return nil, errors.New("get servo topology: servo serial cannot be empty")
 	}
-	allDevicePathSlice, err := s.allSerialFilePaths(ctx, containerName, servoSerial)
-	if err != nil {
-		return nil, fmt.Errorf("get servo topology: %w", err)
-	}
-	var root *bols.ServoTopologyItem
-	var children []*bols.ServoTopologyItem
-	for _, device := range allDevicePathSlice {
-		s.logger.Println("GetServoTopology this device ", device)
-		item := s.readDeviceInfo(ctx, containerName, filepath.Dir(device))
-		if item.GetSerial() == servoSerial {
-			root = item
-		} else {
-			children = append(children, item)
-		}
-	}
-	s.logger.Println("Served GetServoTopology Request Successfully")
 
-	return &bols.GetServoTopologyResponse{
-		Root:     root,
-		Children: children,
-	}, nil
+	executor, err := NewDockerCommandExecutor(containerName)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("failed to create docker executor: %w", err)
+	}
+	reader := lib_bols.NewServoTopologyReader(executor)
+
+	topology, err := reader.GetServoTopology(ctx, servoSerial)
+	if err != nil {
+		return nil, s.logAndReturnErrorf("failed to get servo topology: %w", err)
+	}
+
+	s.logger.Println("Served GetServoTopology Request Successfully")
+	return topology, nil
 }
 
 // UpdateServoFirmware update the firmware of a servo device.
@@ -871,19 +865,19 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 }
 
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDolosVersion not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
 }
 
 func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateDolosVersion not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateDolosVersion not implemented")
 }
 
 func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDolosStatus not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDolosStatus not implemented")
 }
 
 func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindDolosUART not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
 }
 
 // Helper functions.
