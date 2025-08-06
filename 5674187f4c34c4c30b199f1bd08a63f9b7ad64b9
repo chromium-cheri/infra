@@ -81,6 +81,30 @@
       },
       "revId": "5674187f4c34c4c30b199f1bd08a63f9b7ad64b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c75f7db_f49c9a3d",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-06T07:09:11Z",
+      "side": 1,
+      "message": "Clarify that in docs.",
+      "parentUuid": "0b57ea1c_adae7856",
+      "range": {
+        "startLine": 70,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 67
+      },
+      "revId": "5674187f4c34c4c30b199f1bd08a63f9b7ad64b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
