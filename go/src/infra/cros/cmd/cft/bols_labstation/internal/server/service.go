@@ -573,7 +573,6 @@ func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopolo
 		return nil, s.logAndReturnErr(
 			fmt.Errorf("failed to list of devices: %w", err))
 	}
-	s.logger.Println("GetServoTopology all device paths ", allDevicePathSlice)
 	var root *bols.ServoTopologyItem
 	var children []*bols.ServoTopologyItem
 	for _, device := range allDevicePathSlice {
@@ -586,7 +585,6 @@ func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopolo
 		}
 	}
 	s.logger.Println("Served GetServoTopology Request Successfully")
-	s.logger.Println("GetServoTopology root=", root, " children=", children)
 
 	return &bols.GetServoTopologyResponse{
 		Root:     root,
