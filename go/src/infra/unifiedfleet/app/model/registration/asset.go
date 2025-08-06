@@ -77,16 +77,16 @@ func newAssetRealmEntity(ctx context.Context, pm proto.Message) (ufsds.RealmEnti
 func newAssetEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	a, ok := pm.(*ufspb.Asset)
 	if !ok {
-		return nil, errors.Reason("Invalid asset (proto message is probably not asset or nil)").Err()
+		return nil, errors.New("Invalid asset (proto message is probably not asset or nil)")
 	}
 	if a.GetName() == "" {
-		return nil, errors.Reason("Empty Asset ID").Err()
+		return nil, errors.New("Empty Asset ID")
 	}
 	// Assign realm to the proto. This will allow us to use BQ data with realms
 	a.Realm = util.ToUFSRealm(a.GetLocation().GetZone().String())
 	asset, err := proto.Marshal(a)
 	if err != nil {
-		return nil, errors.Annotate(err, "Failed to marshal asset %s", a).Err()
+		return nil, errors.Fmt("Failed to marshal asset %s: %w", a, err)
 	}
 	return &AssetEntity{
 		Name:        a.GetName(),
@@ -173,7 +173,7 @@ func DeleteAsset(ctx context.Context, id string) error {
 // CreateAsset creates an asset record in the datastore using the given asset proto.
 func CreateAsset(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, error) {
 	if asset == nil || asset.Name == "" || asset.Type == ufspb.AssetType_UNDEFINED || asset.Location == nil {
-		return nil, errors.Reason("Invalid Asset [Asset is empty or one or more required fields are missing]").Err()
+		return nil, errors.New("Invalid Asset [Asset is empty or one or more required fields are missing]")
 	}
 	asset.UpdateTime = timestamppb.Now()
 	pm, err := ufsds.Put(ctx, asset, newAssetEntity, false)
@@ -241,7 +241,7 @@ func ListAssets(ctx context.Context, pageSize int32, pageToken string, filterMap
 func ListAssetsACL(ctx context.Context, pageSize int32, pageToken string, filterMap map[string][]any, keysOnly bool) (res []*ufspb.Asset, nextPageToken string, err error) {
 	err = validateListAssetFilters(filterMap)
 	if err != nil {
-		return nil, "", errors.Annotate(err, "ListAssetsACL --- cannot validate query").Err()
+		return nil, "", errors.Fmt("ListAssetsACL --- cannot validate query: %w", err)
 	}
 	userRealms, err := auth.QueryRealms(ctx, util.RegistrationsList, "", nil)
 	if err != nil {
@@ -381,7 +381,7 @@ func validateListAssetFilters(filterMap map[string][]any) error {
 		case "tags":
 			continue
 		default:
-			return errors.Reason("Cannot filter on %s", field).Err()
+			return errors.Fmt("Cannot filter on %s", field)
 		}
 	}
 	return nil

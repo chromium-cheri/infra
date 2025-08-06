@@ -73,18 +73,18 @@ func (e *IPEntity) Validate() error {
 func newIPEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.IP)
 	if p.GetId() == "" {
-		return nil, errors.Reason("Empty hostname in IP").Err()
+		return nil, errors.New("Empty hostname in IP")
 	}
 	if p.GetVlan() == "" {
-		return nil, errors.Reason("Empty vlan in IP").Err()
+		return nil, errors.New("Empty vlan in IP")
 	}
 	hasIpv6 := (len(p.GetIpv6()) != 0)
 	if !hasIpv6 {
 		if p.GetIpv4() == 0 {
-			return nil, errors.Reason("Empty ipv4 and no ipv6 in IP").Err()
+			return nil, errors.New("Empty ipv4 and no ipv6 in IP")
 		}
 		if p.GetIpv4Str() == "" {
-			return nil, errors.Reason("Empty ipv4 str and no ipv6 in IP").Err()
+			return nil, errors.New("Empty ipv4 str and no ipv6 in IP")
 		}
 	}
 	return &IPEntity{
@@ -101,7 +101,7 @@ func newIPEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, erro
 func newDeleteIPEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.IP)
 	if p.GetId() == "" {
-		return nil, errors.Reason("Empty IP id").Err()
+		return nil, errors.New("Empty IP id")
 	}
 	return &IPEntity{
 		ID:       p.GetId(),

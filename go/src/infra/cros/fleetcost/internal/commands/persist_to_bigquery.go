@@ -56,14 +56,14 @@ func (c *persistToBigqueryCommand) Run(a subcommands.Application, args []string,
 func (c *persistToBigqueryCommand) innerRun(ctx context.Context, a subcommands.Application) error {
 	host, err := c.commonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "persist to bigquery").Err()
+		return errors.Fmt("persist to bigquery: %w", err)
 	}
 	var httpClient *http.Client
 	if !c.commonFlags.HTTP() {
 		var err error
 		httpClient, err = getSecureClient(ctx, host, c.authFlags)
 		if err != nil {
-			return errors.Annotate(err, "persist to bigquery").Err()
+			return errors.Fmt("persist to bigquery: %w", err)
 		}
 	}
 	prpcClient := &prpc.Client{
@@ -85,7 +85,7 @@ func (c *persistToBigqueryCommand) innerRun(ctx context.Context, a subcommands.A
 	}
 	resp, err := fleetCostClient.PersistToBigquery(ctx, request)
 	if err != nil {
-		return errors.Annotate(err, "persist to bigquery").Err()
+		return errors.Fmt("persist to bigquery: %w", err)
 	}
 	_, err = showProto(a.GetOut(), resp)
 	return errors.WrapIf(err, "persist to bigquery")

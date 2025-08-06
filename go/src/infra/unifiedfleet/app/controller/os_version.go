@@ -20,7 +20,7 @@ func ListOSes(ctx context.Context, pageSize int32, pageToken string, filter stri
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, configuration.GetOSVersionIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing os versions").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing os versions: %w", err)
 		}
 	}
 	return configuration.ListOSes(ctx, pageSize, pageToken, filterMap, keysOnly)

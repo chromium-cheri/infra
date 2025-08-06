@@ -52,30 +52,30 @@ func (c *pingDeviceManagerCommand) Run(a subcommands.Application, args []string,
 func (c *pingDeviceManagerCommand) innerRun(ctx context.Context, a subcommands.Application, args []string, env subcommands.Env) error {
 	host, err := c.CommonFlags.Host()
 	if err != nil {
-		return errors.Annotate(err, "ping").Err()
+		return errors.Fmt("ping: %w", err)
 	}
 	switch c.mode {
 	case "default":
 		client, err := consoleClient(ctx, host, c.AuthFlags, c.CommonFlags.HTTP(), 30*time.Second)
 		if err != nil {
-			return errors.Annotate(err, "ping (default)").Err()
+			return errors.Fmt("ping (default): %w", err)
 		}
 		resp, err := client.PingDeviceManager(ctx, &fleetconsolerpc.PingDeviceManagerRequest{})
 		if err != nil {
-			return errors.Annotate(err, "ping (default)").Err()
+			return errors.Fmt("ping (default): %w", err)
 		}
 		showProto(a.GetOut(), resp)
 		return nil
 	case "direct":
 		client, err := dmClient(ctx, devicemanagerclient.DMProdURL, c.AuthFlags)
 		if err != nil {
-			return errors.Annotate(err, "ping (direct)").Err()
+			return errors.Fmt("ping (direct): %w", err)
 		}
 		resp, err := client.ListDevices(ctx, &api.ListDevicesRequest{
 			PageSize: 3,
 		})
 		if err != nil {
-			return errors.Annotate(err, "ping (direct)").Err()
+			return errors.Fmt("ping (direct): %w", err)
 		}
 		showProto(a.GetOut(), resp)
 		return nil

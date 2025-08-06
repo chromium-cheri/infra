@@ -56,7 +56,7 @@ func (c *getDeviceCommand) innerRun(ctx context.Context, a subcommands.Applicati
 	case "direct":
 		client, err := dmClient(ctx, devicemanagerclient.DMProdURL, c.AuthFlags)
 		if err != nil {
-			return errors.Annotate(err, "ping (direct)").Err()
+			return errors.Fmt("ping (direct): %w", err)
 		}
 
 		resp, err := client.GetDevice(ctx, &api.GetDeviceRequest{

@@ -27,7 +27,7 @@ var _ bigquery.ValueSaver = &ResultSaver{}
 // Save produces a bigquery record that can be saved.
 func (resultSaver *ResultSaver) Save() (row map[string]bigquery.Value, insertID string, err error) {
 	if resultSaver.CostResult.GetName() == "" {
-		return nil, "", errors.Reason("ResultSaver: name cannot be empty").Err()
+		return nil, "", errors.New("ResultSaver: name cannot be empty")
 	}
 
 	row = make(map[string]bigquery.Value)

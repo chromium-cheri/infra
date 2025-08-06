@@ -35,11 +35,11 @@ func CreateDeviceLabels(ctx context.Context, deviceLabels *ufspb.DeviceLabels, r
 		hc := getDeviceLabelsHistoryClient(deviceLabels)
 
 		if err := validateCreateDeviceLabels(ctx, deviceLabels, realm); err != nil {
-			return errors.Annotate(err, "Validation error - Failed to create Device Labels").Err()
+			return errors.Fmt("Validation error - Failed to create Device Labels: %w", err)
 		}
 
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "Failed to create device labels %q", deviceLabels.GetName()).Err()
+			return errors.Fmt("Failed to create device labels %q: %w", deviceLabels.GetName(), err)
 		}
 
 		hc.LogDeviceLabelsChanges(nil, deviceLabels)
@@ -60,16 +60,16 @@ func UpdateDeviceLabels(ctx context.Context, deviceLabels *ufspb.DeviceLabels, m
 		// Get old/existing device labels
 		oldDeviceLabels, err := inventory.GetDeviceLabels(ctx, deviceLabels.GetName())
 		if err != nil {
-			return errors.Annotate(err, "Failed to get existing device labels by %s", deviceLabels.GetName()).Err()
+			return errors.Fmt("Failed to get existing device labels by %s: %w", deviceLabels.GetName(), err)
 		}
 
 		// Validate input
 		if err := validateUpdateDeviceLabels(ctx, oldDeviceLabels, deviceLabels, mask); err != nil {
-			return errors.Annotate(err, "UpdateDeviceLabels - validation failed").Err()
+			return errors.Fmt("UpdateDeviceLabels - validation failed: %w", err)
 		}
 
 		if _, err := inventory.BatchUpdateDeviceLabels(ctx, []*ufspb.DeviceLabels{deviceLabels}); err != nil {
-			return errors.Annotate(err, "Failed to update device label %q", deviceLabels.GetName()).Err()
+			return errors.Fmt("Failed to update device label %q: %w", deviceLabels.GetName(), err)
 		}
 		hc.LogDeviceLabelsChanges(oldDeviceLabels, deviceLabels)
 		return hc.SaveChangeEvents(ctx)
@@ -98,7 +98,7 @@ func DeleteDeviceLabels(ctx context.Context, id string) error {
 		}
 
 		if err := inventory.DeleteDeviceLabels(ctx, id); err != nil {
-			return errors.Annotate(err, "Failed to delete device labels %s", id).Err()
+			return errors.Fmt("Failed to delete device labels %s: %w", id, err)
 		}
 
 		hc.LogDeviceLabelsChanges(deviceLabels, nil)
@@ -119,7 +119,7 @@ func ListDeviceLabels(ctx context.Context, pageSize int32, pageToken, filter str
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, inventory.GetDeviceLabelsIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing device labels").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing device labels: %w", err)
 		}
 	}
 	filterMap = resetResourceTypeFilter(filterMap, inventory.GetDeviceLabelsIndexedFieldName)
@@ -248,13 +248,13 @@ func GetMachineLSELabels(ctx context.Context, lse *ufspb.MachineLSE) (*ufspb.Dev
 	} else if lse.GetChromeosMachineLse() != nil {
 		device, err := getChromeOSDeviceDataWithLSEOrMachine(ctx, &ufspb.ChromeOSDeviceData{LabConfig: lse})
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to get chromeos device data").Err()
+			return nil, errors.Fmt("failed to get chromeos device data: %w", err)
 		}
 		return getChromeOSDeviceLabels(ctx, device), nil
 	} else if lse.GetAttachedDeviceLse() != nil {
 		device, err := GetAttachedDeviceData(ctx, lse)
 		if err != nil {
-			return nil, errors.Annotate(err, "failed to get attached device data").Err()
+			return nil, errors.Fmt("failed to get attached device data: %w", err)
 		}
 		return getAttachedDeviceLabels(ctx, device), nil
 	}
@@ -270,7 +270,7 @@ func getChromeOSDeviceLabelsWithExistingData(ctx context.Context, updateData *uf
 
 	deviceData, err := getChromeOSDeviceDataWithLSEOrMachine(ctx, updateData)
 	if err != nil {
-		return nil, errors.Annotate(err, "failed to get chromeos device data").Err()
+		return nil, errors.Fmt("failed to get chromeos device data: %w", err)
 	}
 	return getChromeOSDeviceLabels(ctx, deviceData), nil
 }
@@ -344,13 +344,13 @@ func getSchedulingUnitSwarmingDimensions(ctx context.Context, su *ufspb.Scheduli
 		if lse.GetChromeosMachineLse() != nil {
 			device, err := getChromeOSDeviceDataWithLSEOrMachine(ctx, &ufspb.ChromeOSDeviceData{LabConfig: lse, DutState: dutState})
 			if err != nil {
-				return nil, errors.Annotate(err, "getSchedulingUnitSwarmingDimensions: failed to get chromeos device data").Err()
+				return nil, errors.Fmt("getSchedulingUnitSwarmingDimensions: failed to get chromeos device data: %w", err)
 			}
 			botDimensions = *getChromeOSBotSwarmingDimensions(ctx, device)
 		} else if lse.GetAttachedDeviceLse() != nil {
 			device, err := GetAttachedDeviceData(ctx, lse)
 			if err != nil {
-				return nil, errors.Annotate(err, "getSchedulingUnitSwarmingDimensions: failed to get attached device data").Err()
+				return nil, errors.Fmt("getSchedulingUnitSwarmingDimensions: failed to get attached device data: %w", err)
 			}
 			botDimensions = *getAttachedDeviceSwarmingDimensions(ctx, device)
 		} else {

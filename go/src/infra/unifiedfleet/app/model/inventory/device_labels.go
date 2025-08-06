@@ -51,11 +51,11 @@ func (e *DeviceLabelsEntity) Validate() error {
 func newDeviceLabelsEntity(ctx context.Context, pm proto.Message) (ufsds.FleetEntity, error) {
 	p := pm.(*ufspb.DeviceLabels)
 	if p.GetName() == "" {
-		return nil, errors.Reason("Empty DeviceLabels ID").Err()
+		return nil, errors.New("Empty DeviceLabels ID")
 	}
 	labels, err := proto.Marshal(p)
 	if err != nil {
-		return nil, errors.Annotate(err, "fail to marshal DeviceLabels %s", p).Err()
+		return nil, errors.Fmt("fail to marshal DeviceLabels %s: %w", p, err)
 	}
 
 	return &DeviceLabelsEntity{

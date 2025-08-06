@@ -50,7 +50,7 @@ func CreateSwitch(ctx context.Context, s *ufspb.Switch) (*ufspb.Switch, error) {
 		// run within a transaction to make it atomic. Datastore doesnt allow
 		// nested transactions.
 		if _, err = registration.BatchUpdateSwitches(ctx, []*ufspb.Switch{s}); err != nil {
-			return errors.Annotate(err, "Unable to create switch %s", s.Name).Err()
+			return errors.Fmt("Unable to create switch %s: %w", s.Name, err)
 		}
 		hc.LogSwitchChanges(nil, s)
 
@@ -77,12 +77,12 @@ func UpdateSwitch(ctx context.Context, s *ufspb.Switch, mask *field_mask.FieldMa
 		// Get old/existing switch
 		oldS, err := registration.GetSwitch(ctx, s.GetName())
 		if err != nil {
-			return errors.Annotate(err, "UpdateSwitch - get switch %s failed", s.GetName()).Err()
+			return errors.Fmt("UpdateSwitch - get switch %s failed: %w", s.GetName(), err)
 		}
 
 		// Validate the input
 		if err := validateUpdateSwitch(ctx, oldS, s, mask); err != nil {
-			return errors.Annotate(err, "UpdateSwitch - validation failed").Err()
+			return errors.Fmt("UpdateSwitch - validation failed: %w", err)
 		}
 
 		// Copy for logging
@@ -94,7 +94,7 @@ func UpdateSwitch(ctx context.Context, s *ufspb.Switch, mask *field_mask.FieldMa
 		if mask != nil && len(mask.Paths) > 0 {
 			s, err = processSwitchUpdateMask(ctx, oldS, s, mask)
 			if err != nil {
-				return errors.Annotate(err, "processing update mask failed").Err()
+				return errors.Fmt("processing update mask failed: %w", err)
 			}
 		} else {
 			// This is for complete object input
@@ -106,7 +106,7 @@ func UpdateSwitch(ctx context.Context, s *ufspb.Switch, mask *field_mask.FieldMa
 				// Get rack to associate the switch
 				rack, err := GetRack(ctx, s.GetRack())
 				if err != nil {
-					return errors.Annotate(err, "UpdateSwitch - get rack %s failed", s.GetRack()).Err()
+					return errors.Fmt("UpdateSwitch - get rack %s failed: %w", s.GetRack(), err)
 				}
 
 				// check permission for the new rack realm
@@ -120,21 +120,21 @@ func UpdateSwitch(ctx context.Context, s *ufspb.Switch, mask *field_mask.FieldMa
 
 		// Update state
 		if err := hc.stUdt.updateStateHelper(ctx, s.GetResourceState()); err != nil {
-			return errors.Annotate(err, "Fail to update state to switch %s", s.GetName()).Err()
+			return errors.Fmt("Fail to update state to switch %s: %w", s.GetName(), err)
 		}
 
 		// Update switch entry
 		// we use this func as it is a non-atomic operation and can be used to
 		// run within a transaction. Datastore doesnt allow nested transactions.
 		if _, err := registration.BatchUpdateSwitches(ctx, []*ufspb.Switch{s}); err != nil {
-			return errors.Annotate(err, "UpdateSwitch - unable to batch update switch %s", s.Name).Err()
+			return errors.Fmt("UpdateSwitch - unable to batch update switch %s: %w", s.Name, err)
 		}
 		hc.LogSwitchChanges(oldSwitchCopy, s)
 		return hc.SaveChangeEvents(ctx)
 	}
 
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "UpdateSwitch - failed to update switch %s in datastore", s.Name).Err()
+		return nil, errors.Fmt("UpdateSwitch - failed to update switch %s in datastore: %w", s.Name, err)
 	}
 	return s, nil
 }
@@ -151,7 +151,7 @@ func processSwitchUpdateMask(ctx context.Context, oldSwitch *ufspb.Switch, s *uf
 				// Get rack to associate the switch
 				rack, err := GetRack(ctx, s.GetRack())
 				if err != nil {
-					return oldSwitch, errors.Annotate(err, "UpdateSwitch - get rack %s failed", s.GetRack()).Err()
+					return oldSwitch, errors.Fmt("UpdateSwitch - get rack %s failed: %w", s.GetRack(), err)
 				}
 				// check permission for the new rack realm
 				if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsUpdate, rack.GetRealm()); err != nil {
@@ -192,7 +192,7 @@ func ListSwitches(ctx context.Context, pageSize int32, pageToken, filter string,
 	if filter != "" {
 		filterMap, err = getFilterMap(filter, registration.GetSwitchIndexedFieldName)
 		if err != nil {
-			return nil, "", errors.Annotate(err, "Failed to read filter for listing switches").Err()
+			return nil, "", errors.Fmt("Failed to read filter for listing switches: %w", err)
 		}
 	}
 	filterMap = resetStateFilter(filterMap, registration.GetSwitchIndexedFieldName)
@@ -217,17 +217,17 @@ func deleteSwitchHelper(ctx context.Context, id string, inTransaction bool) erro
 
 		s, err := registration.GetSwitch(ctx, id)
 		if err != nil {
-			return errors.Annotate(err, "Unable to get switch").Err()
+			return errors.Fmt("Unable to get switch: %w", err)
 		}
 
 		// Validate input
 		if err := validateDeleteSwitch(ctx, s); err != nil {
-			return errors.Annotate(err, "validation failed - Unable to delete switch %s", id).Err()
+			return errors.Fmt("validation failed - Unable to delete switch %s: %w", id, err)
 		}
 
 		// Delete the switch
 		if err := registration.DeleteSwitch(ctx, id); err != nil {
-			return errors.Annotate(err, "delete failed - Unable to delete switch %s", id).Err()
+			return errors.Fmt("delete failed - Unable to delete switch %s: %w", id, err)
 		}
 
 		// Update state
@@ -268,12 +268,12 @@ func RenameSwitch(ctx context.Context, oldSwitchName, newSwitchName string) (*uf
 		// Get the old Switch
 		s, err = registration.GetSwitch(ctx, oldSwitchName)
 		if err != nil {
-			return errors.Annotate(err, "Unable to get switch %s", oldSwitchName).Err()
+			return errors.Fmt("Unable to get switch %s: %w", oldSwitchName, err)
 		}
 
 		// Validate the input
 		if err := validateRenameSwitch(ctx, s, newSwitchName); err != nil {
-			return errors.Annotate(err, "validation failed").Err()
+			return errors.Fmt("validation failed: %w", err)
 		}
 
 		// Copy for logging
@@ -286,20 +286,20 @@ func RenameSwitch(ctx context.Context, oldSwitchName, newSwitchName string) (*uf
 
 		// Delete the old switch
 		if err := registration.DeleteSwitch(ctx, oldSwitchName); err != nil {
-			return errors.Annotate(err, "unable to delete switch %s", oldSwitchName).Err()
+			return errors.Fmt("unable to delete switch %s: %w", oldSwitchName, err)
 		}
 
 		// Create a new switch
 		s.Name = newSwitchName
 		if _, err = registration.BatchUpdateSwitches(ctx, []*ufspb.Switch{s}); err != nil {
-			return errors.Annotate(err, "unable to batch update switch %s", s.Name).Err()
+			return errors.Fmt("unable to batch update switch %s: %w", s.Name, err)
 		}
 
 		hc.LogSwitchChanges(oldSwitchCopy, s)
 		return hc.SaveChangeEvents(ctx)
 	}
 	if err := datastore.RunInTransaction(ctx, f, nil); err != nil {
-		return nil, errors.Annotate(err, "failed to rename switch: %s", oldSwitchName).Err()
+		return nil, errors.Fmt("failed to rename switch: %s: %w", oldSwitchName, err)
 	}
 	return s, nil
 }
@@ -324,17 +324,17 @@ func validateRenameSwitch(ctx context.Context, oldSwitch *ufspb.Switch, newSwitc
 func renameSwitchHelper(ctx context.Context, oldSwitchName, newSwitchName string, hc *HistoryClient) error {
 	// Update MachineLSE with new switch name
 	if err := updateIndexInMachineLSE(ctx, "switch", oldSwitchName, newSwitchName, hc); err != nil {
-		return errors.Annotate(err, "failed to update indexing for hosts").Err()
+		return errors.Fmt("failed to update indexing for hosts: %w", err)
 	}
 
 	// Update Nic with new switch name
 	if err := updateIndexInNic(ctx, "switch", oldSwitchName, newSwitchName, hc); err != nil {
-		return errors.Annotate(err, "failed to update indexing for hosts").Err()
+		return errors.Fmt("failed to update indexing for hosts: %w", err)
 	}
 
 	// Update Drac with new switch name
 	if err := updateIndexInDrac(ctx, "switch", oldSwitchName, newSwitchName, hc); err != nil {
-		return errors.Annotate(err, "failed to update indexing for dracs").Err()
+		return errors.Fmt("failed to update indexing for dracs: %w", err)
 	}
 	return nil
 }
@@ -346,7 +346,7 @@ func renameSwitchHelper(ctx context.Context, oldSwitchName, newSwitchName string
 func validateDeleteSwitch(ctx context.Context, s *ufspb.Switch) error {
 	rack, err := registration.GetRack(ctx, s.GetRack())
 	if err != nil {
-		return errors.Annotate(err, "unable to get rack %s", s.GetRack()).Err()
+		return errors.Fmt("unable to get rack %s: %w", s.GetRack(), err)
 	}
 	// Check permission
 	if err := ufsUtil.CheckPermission(ctx, ufsUtil.RegistrationsDelete, rack.GetRealm()); err != nil {
@@ -480,7 +480,7 @@ func updateIndexInSwitch(ctx context.Context, indexName, oldValue, newValue stri
 	case "rack":
 		newEntities, err = registration.QuerySwitchByPropertyName(ctx, "rack", oldValue, false)
 		if err != nil {
-			return errors.Annotate(err, "failed to query switches in rack %s", newValue).Err()
+			return errors.Fmt("failed to query switches in rack %s: %w", newValue, err)
 		}
 		for _, n := range newEntities {
 			oldCopy := proto.Clone(n).(*ufspb.Switch)
@@ -489,7 +489,7 @@ func updateIndexInSwitch(ctx context.Context, indexName, oldValue, newValue stri
 		}
 	}
 	if _, err := registration.BatchUpdateSwitches(ctx, newEntities); err != nil {
-		return errors.Annotate(err, "failed to batch update switches").Err()
+		return errors.Fmt("failed to batch update switches: %w", err)
 	}
 	return nil
 }

@@ -56,7 +56,7 @@ func ServerMain(srv *server.Server) error {
 	ufsHostname := getUFSName(srv.Options.CloudProject)
 	t, err := auth.GetRPCTransport(srv.Context, auth.AsSelf, auth.WithScopes(auth.CloudOAuthScopes...))
 	if err != nil {
-		return errors.Annotate(err, "setting up UFS client").Err()
+		return errors.Fmt("setting up UFS client: %w", err)
 	}
 	httpClient := &http.Client{
 		Transport: t,
@@ -75,7 +75,7 @@ func ServerMain(srv *server.Server) error {
 		option.WithHTTPClient(httpClient),
 	)
 	if err != nil {
-		return errors.Annotate(err, "setting up bigquery client").Err()
+		return errors.Fmt("setting up bigquery client: %w", err)
 	}
 	costserver.SetBQClient(fleetCostFrontend, bqwrapper.NewCloudBQ(bqClient))
 	costserver.InstallServices(fleetCostFrontend, srv)
