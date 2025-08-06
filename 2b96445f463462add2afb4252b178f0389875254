@@ -98,6 +98,29 @@
       "parentUuid": "10542940_867738a8",
       "revId": "2b96445f463462add2afb4252b178f0389875254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb8b2e1_ee63a979",
+        "filename": "go/src/infra/build/siso/subcmd/query/query.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-06T05:06:33Z",
+      "side": 1,
+      "message": "This does not preserve the `query [-C \u003cdir\u003e] ...` example?\n\nDoes this also need to be restored in other commands that were migrated in this CL?\n\ne.g. before\n\n```\ntool to access ninja build graph\n\nUsage:  siso query [command] [arguments]\n\nCommands:\n...\n```\n\nAfter\n\n```\nUsage: query ninja build graph.\n\nSubcommands:\n...\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "2b96445f463462add2afb4252b178f0389875254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
