@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ab668d_fd51359c",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-06T22:14:37Z",
+      "side": 1,
+      "message": "Nit: Consider moving the validation to a separate function.",
+      "range": {
+        "startLine": 686,
+        "startChar": 1,
+        "endLine": 696,
+        "endChar": 2
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6230283_bfbcc067",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/servo_topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-06T22:14:37Z",
+      "side": 1,
+      "message": "Consider using logger functions like Infof instead of Println for the ability to filter logs by severity here and throughout the file.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0699466e_33654e65",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/servo_topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-06T22:14:37Z",
+      "side": 1,
+      "message": "Nit: Maybe use the constant \"serialNumberFileName\"?",
+      "range": {
+        "startLine": 92,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30696ff_d8268117",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/servo_topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-06T22:14:37Z",
+      "side": 1,
+      "message": "For this function and the others in the file to follow docstring style consistency please start with the function name like \"findServoHub finds the...\"",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
