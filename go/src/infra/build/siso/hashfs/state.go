@@ -542,7 +542,7 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 	}
 	hfs.setStateCh = make(chan error, 1)
 	// missing outputs just makes dirty, but no need to set it in hfs.missingOutputs b/374179435
-	clean := nnew.Load() == 0 && nnotexist.Load() == 0 && nfail.Load() == 0 && ninvalidate.Load() == 0 && len(state.MissingOutputs) == 0
+	clean := nnew.Load() == 0 && nnotexist.Load() == 0 && nfail.Load() == 0 && ninvalidate.Load() == 0 && len(state.MissingOutputs) == 0 && len(state.MissingDigests) == 0
 	hfs.clean.Store(clean)
 	// store in background.
 	go func() {
@@ -581,6 +581,9 @@ func (hfs *HashFS) SetState(ctx context.Context, state *pb.State) error {
 		hfs.loaded.Store(true)
 		clog.Infof(ctx, "set state done: clean:%t loaded:true: %s", hfs.clean.Load(), time.Since(start))
 		hfs.setStateCh <- nil
+		for _, fname := range state.MissingDigests {
+			hfs.Stat(ctx, "", fname) // access and trigger lazy digest calculation.
+		}
 	}()
 	clog.Infof(ctx, "load state done: eq:%d new:%d not-exist:%d fail:%d invalidate:%d: tainted:%d missingOutputs:%d %s", neq.Load(), nnew.Load(), nnotexist.Load(), nfail.Load(), ninvalidate.Load(), len(hfs.taintedFiles), len(state.MissingOutputs), time.Since(start))
 	return nil
@@ -820,18 +823,21 @@ func (hfs *HashFS) State(ctx context.Context) *pb.State {
 				}
 				continue
 			}
-			if len(e.cmdhash) > 0 {
-				// need to record the entry for incremental build
-				if e.directory == nil && e.target == "" && e.d.IsZero() {
-					// digest is not calculated yet?
-					if e.src == nil {
-						clog.Warningf(ctx, "wrong entry for %s?", name)
-					} else {
-						err := e.compute(ctx, name)
-						if err != nil {
-							clog.Warningf(ctx, "failed to calculate digest for %s: %v", name, err)
-						}
+			// need to record the entry for incremental build
+			if e.directory == nil && e.target == "" && e.d.IsZero() {
+				// digest is not calculated yet?
+				if e.src == nil {
+					clog.Warningf(ctx, "wrong entry for %s?", name)
+					state.MissingDigests = append(state.MissingDigests, name)
+				} else if len(e.cmdhash) > 0 {
+					clog.Warningf(ctx, "need to calculate digest for %s: cmdhash=%v", name, e.cmdhash)
+					err := e.compute(ctx, name)
+					if err != nil {
+						clog.Warningf(ctx, "failed to calculate digest for %s: %v", name, err)
 					}
+				} else {
+					clog.Warningf(ctx, "digest is unknown %s", name)
+					state.MissingDigests = append(state.MissingDigests, name)
 				}
 			}
 			if !e.d.IsZero() || e.target != "" {
