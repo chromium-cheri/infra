@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1cafb8_deff356e",
+        "filename": "go/src/infra/build/gong/gn/flags.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-06T07:42:58Z",
+      "side": 1,
+      "message": "Yes for compat with GN. Added comment",
+      "parentUuid": "a6300d54_bbb48bd4",
+      "revId": "7e86d8c9a179777cca78ff12ae7a252220d492d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8b1d04c_5ddfdb08",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-06T07:36:46Z",
       "side": 1,
       "message": "func (*Command)\n?\n\nprefer to make the methods for a type either all pointer methods or all value methods.\ngo/go-style/decisions#receiver-type",
+      "revId": "7e86d8c9a179777cca78ff12ae7a252220d492d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6caca416_00482dca",
+        "filename": "go/src/infra/build/gong/subcmd/clean/clean.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-06T07:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8b1d04c_5ddfdb08",
       "revId": "7e86d8c9a179777cca78ff12ae7a252220d492d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
