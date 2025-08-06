@@ -7,8 +7,12 @@ package admintask
 
 import (
 	"context"
+	"fmt"
 
+	luciauth "go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/infra/libs/fleet/device"
 	"go.chromium.org/infra/libs/skylab/buildbucket"
@@ -40,6 +44,27 @@ func (c *Client) ScheduleRepairTask(
 		return nil, errors.Annotate(err, "failed to get device info").Err()
 	}
 
+	tags := make([]string, len(t.ExtraTags))
+	copy(tags, t.ExtraTags)
+
+	var userEmail string
+	if user := auth.CurrentUser(ctx); user != nil && user.Email != "" {
+		userEmail = user.Email
+	} else if c.AuthOptions != nil {
+		// fall back to authenticator if user is not authenticated via luci-auth
+		// not sure if SilentLogin is the best option here, but it should work for most cases
+		authenticator := luciauth.NewAuthenticator(ctx, luciauth.SilentLogin, *c.AuthOptions)
+		email, err := authenticator.GetEmail()
+		if err != nil {
+			logging.Warningf(ctx, "failed to get user email for client tag: %s", err)
+		} else {
+			userEmail = email
+		}
+	}
+
+	if userEmail != "" {
+		tags = append(tags, fmt.Sprintf("client_user:%s", userEmail))
+	}
 	url, _, err := buildbucket.CreateTask(
 		ctx,
 		c.BBClient,
@@ -56,7 +81,7 @@ func (c *Client) ScheduleRepairTask(
 			InventoryService:   c.InventoryServiceAddress,
 			InventoryNamespace: c.InventoryNamespace,
 			UpdateInventory:    t.UpdateInventory,
-			ExtraTags:          t.ExtraTags,
+			ExtraTags:          tags,
 		},
 		ClientTag,
 	)
