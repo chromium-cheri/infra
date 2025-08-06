@@ -820,17 +820,16 @@ func (hfs *HashFS) State(ctx context.Context) *pb.State {
 				}
 				continue
 			}
-			if len(e.cmdhash) > 0 {
-				// need to record the entry for incremental build
-				if e.directory == nil && e.target == "" && e.d.IsZero() {
-					// digest is not calculated yet?
-					if e.src == nil {
-						clog.Warningf(ctx, "wrong entry for %s?", name)
-					} else {
-						err := e.compute(ctx, name)
-						if err != nil {
-							clog.Warningf(ctx, "failed to calculate digest for %s: %v", name, err)
-						}
+			// need to record the entry for incremental build
+			if e.directory == nil && e.target == "" && e.d.IsZero() {
+				// digest is not calculated yet?
+				if e.src == nil {
+					clog.Warningf(ctx, "wrong entry for %s?", name)
+				} else {
+					clog.Warningf(ctx, "need to calculate digest for %s: cmdhash=%v", name, e.cmdhash)
+					err := e.compute(ctx, name)
+					if err != nil {
+						clog.Warningf(ctx, "failed to calculate digest for %s: %v", name, err)
 					}
 				}
 			}
