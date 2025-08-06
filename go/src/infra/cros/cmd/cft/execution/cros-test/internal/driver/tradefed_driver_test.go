@@ -5,13 +5,13 @@
 package driver
 
 import (
-	"fmt"
 	"io"
 	"log"
 	"os"
 	"path/filepath"
-	"reflect"
 	"testing"
+
+	"github.com/google/go-cmp/cmp"
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
@@ -38,7 +38,7 @@ func createMetadataMessage(name string, tag string) *api.TestCaseMetadata {
 }
 
 func createTestCaseWithTags(tagValues []string) *api.TestCase {
-	tags := []*api.TestCase_Tag{}
+	var tags []*api.TestCase_Tag
 	for _, t := range tagValues {
 		tags = append(tags, &api.TestCase_Tag{Value: t})
 	}
@@ -402,66 +402,65 @@ func TestFormatTestName(t *testing.T) {
 
 func TestExtractBuildInfoFromTest(t *testing.T) {
 	t.Parallel()
+	testCases := []struct {
+		name            string
+		board           string
+		tags            []string
+		expectedBranch  string
+		expectedTarget  string
+		expectedBuildID string
+	}{
+		{
+			name:            "Empty metadata",
+			board:           "",
+			tags:            []string{},
+			expectedBranch:  "",
+			expectedTarget:  "",
+			expectedBuildID: "",
+		},
+		{
+			name:            "1.0 metadata with x86 board",
+			board:           "brya",
+			tags:            []string{"branch:git_main", "target:target_x86_1", "build_id:12345"},
+			expectedBranch:  "git_main",
+			expectedTarget:  "target_x86_1",
+			expectedBuildID: "12345",
+		},
+		{
+			name:            "1.0 metadata with arm board",
+			board:           "corsola",
+			tags:            []string{"branch:git_main", "target:target_arm_1", "build_id:12345"},
+			expectedBranch:  "git_main",
+			expectedTarget:  "target_arm_1",
+			expectedBuildID: "12345",
+		},
+		{
+			name:  "1.5 metadata with x86 board",
+			board: "brya",
+			tags: []string{
+				"branch:git_main",
+				"target_build=target:target_x86_1,build_id:12345,abi:x86_64",
+				"target_build=target:target_arm_1,build_id:54321,abi:arm8_64",
+			},
+			expectedBranch:  "git_main",
+			expectedTarget:  "target_x86_1",
+			expectedBuildID: "12345",
+		},
+		{
+			name:  "1.5 metadata with arm board",
+			board: "corsola",
+			tags: []string{
+				"branch:git_main",
+				"target_build=target:target_x86_1,build_id:12345,abi:x86_64",
+				"target_build=target:target_arm_1,build_id:54321,abi:arm8_64",
+			},
+			expectedBranch:  "git_main",
+			expectedTarget:  "target_arm_1",
+			expectedBuildID: "54321",
+		},
+	}
 
 	ftt.Run("Test extractBuildInfoFromTest", t, func(t *ftt.Test) {
-		testCases := []struct {
-			name            string
-			board           string
-			tags            []string
-			expectedBranch  string
-			expectedTarget  string
-			expectedBuildID string
-		}{
-			{
-				name:            "Empty metadata",
-				board:           "",
-				tags:            []string{},
-				expectedBranch:  "",
-				expectedTarget:  "",
-				expectedBuildID: "",
-			},
-			{
-				name:            "1.0 metadata with x86 board",
-				board:           "brya",
-				tags:            []string{"branch:git_main", "target:target_x86_1", "build_id:12345"},
-				expectedBranch:  "git_main",
-				expectedTarget:  "target_x86_1",
-				expectedBuildID: "12345",
-			},
-			{
-				name:            "1.0 metadata with arm board",
-				board:           "corsola",
-				tags:            []string{"branch:git_main", "target:target_arm_1", "build_id:12345"},
-				expectedBranch:  "git_main",
-				expectedTarget:  "target_arm_1",
-				expectedBuildID: "12345",
-			},
-			{
-				name:  "1.5 metadata with x86 board",
-				board: "brya",
-				tags: []string{
-					"branch:git_main",
-					"target_build=target:target_x86_1,build_id:12345,abi:x86_64",
-					"target_build=target:target_arm_1,build_id:54321,abi:arm8_64",
-				},
-				expectedBranch:  "git_main",
-				expectedTarget:  "target_x86_1",
-				expectedBuildID: "12345",
-			},
-			{
-				name:  "1.5 metadata with arm board",
-				board: "corsola",
-				tags: []string{
-					"branch:git_main",
-					"target_build=target:target_x86_1,build_id:12345,abi:x86_64",
-					"target_build=target:target_arm_1,build_id:54321,abi:arm8_64",
-				},
-				expectedBranch:  "git_main",
-				expectedTarget:  "target_arm_1",
-				expectedBuildID: "54321",
-			},
-		}
-
 		for _, tc := range testCases {
 			ftt.Run(tc.name, t.T, func(t *ftt.Test) {
 				testCase := createTestCaseWithTags(tc.tags)
@@ -474,63 +473,150 @@ func TestExtractBuildInfoFromTest(t *testing.T) {
 	})
 }
 
-func TestAppendInvocationDataArgs(t *testing.T) {
+func TestGenerateTestArguments(t *testing.T) {
+	t.Parallel()
 	tests := []struct {
 		name         string
 		dut          *labapi.Dut
-		suites       []*api.TestSuite    // Use our mock type for the suites
-		initialArgs  map[string][]string // Arguments map before function call
-		expectedArgs map[string][]string // Expected arguments map after function call
+		suites       []*api.TestSuite
+		initialArgs  map[string][]string
+		expectedArgs map[string][]string
 	}{
 		{
-			name:         "Nil Request - Should do nothing",
+			name:         "Nil dut, suites, and initial args",
+			dut:          nil,
+			suites:       nil,
+			initialArgs:  nil,
 			expectedArgs: map[string][]string{},
 		},
 		{
-			name:         "Empty Request (No DUT, No Test Suites) - Should add nothing",
-			suites:       []*api.TestSuite{},
+			name:         "Empty dut and suites",
 			dut:          &labapi.Dut{},
+			suites:       []*api.TestSuite{},
+			initialArgs:  nil,
 			expectedArgs: map[string][]string{},
 		},
 		{
-			name:   "Request with Partial DUT Info (Board and Model) - Should add board and model",
-			suites: []*api.TestSuite{},
-			dut: &labapi.Dut{
-				DutType: &labapi.Dut_Chromeos{
-					Chromeos: &labapi.Dut_ChromeOS{
-						Name: "host1",
-						DutModel: &labapi.DutModel{
-							BuildTarget: "board-a",
-							ModelName:   "model-a",
-						},
-					},
-				},
+			name: "Suite with nil metadata",
+			suites: []*api.TestSuite{
+				{ExecutionMetadata: nil},
 			},
-			expectedArgs: map[string][]string{commonlib.InvocationDataFlag: {"board=board-a", "model=model-a"}},
+			expectedArgs: map[string][]string{},
 		},
 		{
-			name:   "Request with Full DUT Info - Should add board, model, and SKU",
-			suites: []*api.TestSuite{},
-			dut: &labapi.Dut{
-				DutType: &labapi.Dut_Chromeos{
-					Chromeos: &labapi.Dut_ChromeOS{
-						Name: "host1",
-						DutModel: &labapi.DutModel{
-							BuildTarget: "board-b",
-							ModelName:   "model-y",
+			name: "Suite with no args",
+			suites: []*api.TestSuite{
+				{ExecutionMetadata: &api.ExecutionMetadata{Args: []*api.Arg{}}},
+			},
+			expectedArgs: map[string][]string{},
+		},
+		{
+			name: "Suite with single arg",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
 						},
-						Sku: "sku-456",
 					},
 				},
 			},
-			// Order matters for reflect.DeepEqual, ensure it matches the append order in func
+			expectedArgs: map[string][]string{"flag1": {"value1"}},
+		},
+		{
+			name: "Suite with multiple args",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{"flag1": {"value1"}, "flag2": {"value2"}},
+		},
+		{
+			name: "Suite with arg with multiple values",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+							{Flag: "flag1", Value: "value2"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{"flag1": {"value1", "value2"}},
+		},
+		{
+			name: "Suite with invalid args",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: ""},
+							{Flag: "", Value: "value2"},
+							{Flag: "flag3", Value: "value3"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{},
+			expectedArgs: map[string][]string{"flag3": {"value3"}},
+		},
+		{
+			name: "Multiple suites, only first is used",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag1", Value: "value1"},
+						},
+					},
+				},
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			expectedArgs: map[string][]string{"flag1": {"value1"}},
+		},
+		{
+			name: "Non-empty initial args",
+			suites: []*api.TestSuite{
+				{
+					ExecutionMetadata: &api.ExecutionMetadata{
+						Args: []*api.Arg{
+							{Flag: "flag2", Value: "value2"},
+						},
+					},
+				},
+			},
+			initialArgs:  map[string][]string{"flag1": {"value1"}},
+			expectedArgs: map[string][]string{"flag1": {"value1"}, "flag2": {"value2"}},
+		},
+		{
+			name: "Only DUT info",
+			dut: &labapi.Dut{
+				DutType: &labapi.Dut_Chromeos{
+					Chromeos: &labapi.Dut_ChromeOS{
+						DutModel: &labapi.DutModel{BuildTarget: "board", ModelName: "model"},
+						Sku:      "sku",
+					},
+				},
+			},
 			expectedArgs: map[string][]string{
-				commonlib.InvocationDataFlag: {"board=board-b", "model=model-y", "sku=sku-456"},
+				commonlib.InvocationDataFlag: {"board=board", "model=model", "sku=sku"},
 			},
 		},
 		{
-			name: "Request with Account ID (with value) - Should add account ID",
-			dut:  &labapi.Dut{},
+			name: "Request with Account ID (with value)",
 			suites: []*api.TestSuite{{
 				ExecutionMetadata: &api.ExecutionMetadata{
 					Args: []*api.Arg{
@@ -539,14 +625,13 @@ func TestAppendInvocationDataArgs(t *testing.T) {
 				},
 			},
 			},
-			initialArgs: map[string][]string{},
 			expectedArgs: map[string][]string{
+				propAccountID:                {"11"},
 				commonlib.InvocationDataFlag: {"account_id=11"},
 			},
 		},
 		{
-			name: "Request with Account ID (with some string valye) - Should add default account ID, 1",
-			dut:  &labapi.Dut{},
+			name: "Request with Account ID (with some string value)",
 			suites: []*api.TestSuite{{
 				ExecutionMetadata: &api.ExecutionMetadata{
 					Args: []*api.Arg{
@@ -554,49 +639,42 @@ func TestAppendInvocationDataArgs(t *testing.T) {
 					},
 				},
 			}},
-			initialArgs: map[string][]string{},
 			expectedArgs: map[string][]string{
+				propAccountID:                {"${account-id}"},
 				commonlib.InvocationDataFlag: {"account_id=1"},
 			},
 		},
 		{
-			name: "Request with Full DUT Info and Account ID - Should add all relevant info",
+			name: "Request with Full DUT Info and Account ID",
 			dut: &labapi.Dut{
 				DutType: &labapi.Dut_Chromeos{
 					Chromeos: &labapi.Dut_ChromeOS{
-						Name: "host1",
-						DutModel: &labapi.DutModel{
-							BuildTarget: "board-x",
-							ModelName:   "model-y",
-						},
-						Sku: "sku-z",
+						DutModel: &labapi.DutModel{BuildTarget: "board-x", ModelName: "model-y"},
+						Sku:      "sku-z",
 					},
 				},
 			},
-			suites: []*api.TestSuite{
-				{
-					ExecutionMetadata: &api.ExecutionMetadata{
-						Args: []*api.Arg{
-							{Flag: propAccountID, Value: "2"},
-						},
-					}},
+			suites: []*api.TestSuite{{
+				ExecutionMetadata: &api.ExecutionMetadata{
+					Args: []*api.Arg{
+						{Flag: "some-flag", Value: "3"},
+						{Flag: propAccountID, Value: "2"},
+					},
+				}},
 			},
-			initialArgs: map[string][]string{},
 			expectedArgs: map[string][]string{
-				commonlib.InvocationDataFlag: {"board=board-x", "model=model-y", "sku=sku-z", "account_id=2"},
+				"some-flag":                  {"3"},
+				propAccountID:                {"2"},
+				commonlib.InvocationDataFlag: {"account_id=2", "board=board-x", "model=model-y", "sku=sku-z"},
 			},
 		},
 		{
-			name: "Initial args map is not empty - Should append to existing map",
+			name: "Initial args map is not empty",
 			dut: &labapi.Dut{
 				DutType: &labapi.Dut_Chromeos{
 					Chromeos: &labapi.Dut_ChromeOS{
-						Name: "host1",
-						DutModel: &labapi.DutModel{
-							BuildTarget: "board-x",
-							ModelName:   "model-y",
-						},
-						Sku: "sku-z",
+						DutModel: &labapi.DutModel{BuildTarget: "board-x", ModelName: "model-y"},
+						Sku:      "sku-z",
 					},
 				},
 			},
@@ -612,21 +690,9 @@ func TestAppendInvocationDataArgs(t *testing.T) {
 			},
 			expectedArgs: map[string][]string{
 				"existing-flag":              {"val1", "val2"},
-				commonlib.InvocationDataFlag: {"board=board-x", "model=model-y", "sku=sku-z", "account_id=2"},
+				propAccountID:                {"2"},
+				commonlib.InvocationDataFlag: {"account_id=2", "board=board-x", "model=model-y", "sku=sku-z"},
 			},
-		},
-		{
-			name: "No Account ID in Test Suites - Should not add account ID",
-			dut:  nil,
-			suites: []*api.TestSuite{
-				{
-					ExecutionMetadata: &api.ExecutionMetadata{
-						Args: []*api.Arg{{Flag: "someflag", Value: "somevalue"}},
-					},
-				},
-			},
-			initialArgs:  map[string][]string{},
-			expectedArgs: map[string][]string{},
 		},
 	}
 
@@ -634,14 +700,14 @@ func TestAppendInvocationDataArgs(t *testing.T) {
 		t.Run(tt.name, func(t *testing.T) {
 			args := make(map[string][]string)
 			for k, v := range tt.initialArgs {
-				args[k] = append([]string(nil), v...)
+				if v != nil {
+					args[k] = append([]string(nil), v...)
+				}
 			}
-			fmt.Printf("ARGS .......%v", tt.suites)
-			// Call the function under test
-			appendInvocationDataArgs(args, tt.dut, tt.suites)
+			resultArgs := generateTestArguments(args, tt.dut, tt.suites)
 
-			if !reflect.DeepEqual(args, tt.expectedArgs) {
-				t.Errorf("appendInvocationDataArgs() for test '%s'\nGOT:  %v\nWANT: %v", tt.name, args, tt.expectedArgs)
+			if diff := cmp.Diff(tt.expectedArgs, resultArgs); diff != "" {
+				t.Errorf("generateTestArguments() mismatch (-want +got):\n%s", diff)
 			}
 		})
 	}
