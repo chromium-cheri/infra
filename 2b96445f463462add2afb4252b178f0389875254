@@ -193,6 +193,29 @@
       },
       "revId": "2b96445f463462add2afb4252b178f0389875254",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5342f0_d2a8ea5b",
+        "filename": "go/src/infra/build/siso/subcmd/query/query.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2025-08-06T05:22:48Z",
+      "side": 1,
+      "message": "Ah, `help` is missing?\n\nBefore\n\n```\n❯ siso query help\ntool to access ninja build graph\n\nUsage:  siso query [command] [arguments]\n\nCommands:\n  commands     list all commands required to rebuild given targets\n  deps         show dependencies stored in the deps log\n  ideanalysis  query ninja build graph ofor Cider-G\n  inputs       list all inputs required to rebuild given targets\n  rule         query build step rule\n  targets      list targets by their rule or depth in the DAG\n  help         prints help about a command\n\nUse \"siso query help [command]\" for more information about a command.\nUse \"siso query help -advanced\" to display all commands.\n\n❯ siso query help deps\n\nshow dependencies stored in the deps log or depfile\n\n $ siso query deps -C \u003cdir\u003e [\u003ctargets\u003e]\n\nprint dependencies for targets stored in the deps log.\n\n...\n```\n\nAfter\n\n```\n❯ siso query help     \nUsage: query \u003cflags\u003e \u003csubcommand\u003e \u003csubcommand args\u003e\n\nSubcommands:\n        commands         list all commands required to rebuild given targets\n        deps             show dependencies stored in the deps log\n        inputs           list all inputs required to rebuild given targets\n        rule             query build step rule\n        targets          list targets by their rule or depth in the DAG\n\nSubcommands for advanced:\n        digraph          show digraph\n        ideanalysis      query ninja build graph ofor Cider-G\n\nexit status 2\n\n❯ siso query help deps\n\nUsage: query \u003cflags\u003e \u003csubcommand\u003e \u003csubcommand args\u003e\n\nSubcommands:\n        commands         list all commands required to rebuild given targets\n        deps             show dependencies stored in the deps log\n        inputs           list all inputs required to rebuild given targets\n        rule             query build step rule\n        targets          list targets by their rule or depth in the DAG\n\nSubcommands for advanced:\n        digraph          show digraph\n        ideanalysis      query ninja build graph ofor Cider-G\n\nexit status 2\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "2b96445f463462add2afb4252b178f0389875254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
