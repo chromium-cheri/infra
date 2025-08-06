@@ -160,7 +160,21 @@ func (o Option) IsValid() bool {
 
 // NeedCred returns whether credential is needed or not.
 func (o Option) NeedCred() bool {
-	if o.Address == "" {
+	if (o.Address == "") || !isGoogleRBE(o.Address) {
+		// This function is used to decide whether to load credentials on
+		// startup. This always loads credentials for `https://*.googleapis.com/`.
+		//
+		// If an alternative RE backend is used, the credential helper will most
+		// likely not know about credentials for `googleapis.com` and fail with
+		// an error.
+		//
+		// Since individual gRPC calls against the RE backend will also get
+		// credentials, it's fine to return false here and rely on lazy fetching
+		// of credentials.
+		//
+		// Note that, when using RE, `siso` calls `GetCapabilites()` very early
+		// in the build (i.e., before attempting to execute any actions), so
+		// authentication issues would show up at this point.
 		return false
 	}
 	if !o.IsValid() {
