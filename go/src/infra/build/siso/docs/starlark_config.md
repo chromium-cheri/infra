@@ -66,7 +66,9 @@ def init(ctx):
     "config",
     step_config = json.encode(step_config),
     filegroups = {
-       "base:all_headers": {
+       # "base:headers" is set in input_deps by using glob.
+       # and it is used as precomputed tree for include dir "base".
+       "base:headers": {
           "type": "glob",
           "includes": ["*.h"],
        },
@@ -113,6 +115,9 @@ to register handlers and step configs.
 `init` should return a module.
 
    * `filegroups` dict
+     * `filegroups` is used to create `input_deps` at initialization phase
+       by using glob. It is recorded in `.siso_filegroups` and reuse
+       without running glob if build graph and config is not changed.
      * key: filegroup label (i.e. dir:name).
      * value: dict of a filegroup generator
        * "type" specifies filegroup generator type.
