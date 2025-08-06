@@ -104,7 +104,12 @@ func nlyteUpcertTestRackSetup(ctx context.Context, t *testing.T) {
 
 func nlyteUpcertTestAssetSetup(ctx context.Context, t *testing.T) *ufspb.Asset {
 	t.Helper()
-	existingUFSNlyteAsset := &ufspb.Asset{Name: "test-update-ufs-nlyte-asset", Type: ufspb.AssetType_DUT, Location: &ufspb.Location{Zone: ufspb.Zone_ZONE_SFO36_OS, Rack: "10-01"}}
+	existingUFSNlyteAsset := &ufspb.Asset{
+		Name:     "test-update-ufs-nlyte-asset",
+		Type:     ufspb.AssetType_DUT,
+		Location: &ufspb.Location{Zone: ufspb.Zone_ZONE_SFO36_OS, Rack: "10-01"},
+		Info:     &ufspb.AssetInfo{},
+	}
 	if _, err := controller.NlyteAssetRegistration(ctx, existingUFSNlyteAsset); err != nil {
 		t.Fatalf("Unable to create test existing UFS asset: %s", err)
 	}

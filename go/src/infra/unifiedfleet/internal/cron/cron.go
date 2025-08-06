@@ -29,12 +29,14 @@ const (
 	DAILY           // Run the task every day. At minInterval(<24 Hours) after 00:00
 	WEEKDAYS        // Run the task every weekday. At minInterval(<24 Hours) after 00:00
 	WEEKEND         // Run the task everyweekend. At minInterval(<48Hours) after 00:00
+	DAILY_AT		// Run the task every day at a specified time.
 )
 
 // CronTab describes the job to be run by cron
 type CronTab struct {
 	Name     string                          // Name of the job
 	Time     time.Duration                   // Min inteval between triggers
+	TimeAt   time.Time						 // What time to run the job at for DAILY_AT
 	TrigType DurationType                    // Refer to the const above for available options
 	Job      func(ctx context.Context) error // Target routine to trigger
 	preempt  chan int                        // Int channel to preempt timer and trigger the job
@@ -191,6 +193,10 @@ func Run(ctx context.Context, cronTab *CronTab) {
 			case WEEKEND:
 				trigTime = estimateTriggerTime(ctx, start, cronTab.Time, 24*time.Hour)
 				trigTime = skipDays(trigTime, true)
+
+			case DAILY_AT:
+				triggerHour, triggerMinute, triggerSecond := cronTab.TimeAt.Clock()
+				trigTime = time.Date(start.Year(), start.Month(), start.Day(), triggerHour, triggerMinute, triggerSecond, 0, location)
 
 			default:
 				// Don't start the cron if the tab is bad

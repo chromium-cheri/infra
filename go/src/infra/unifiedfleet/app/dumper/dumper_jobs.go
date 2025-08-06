@@ -223,7 +223,8 @@ var Jobs = []*cron.CronTab{
 		// Sync Nlyte device information
 		Name:     "ufs.nlyte_devices.sync",
 		Time:     1 * time.Hour,
-		TrigType: cron.EVERY,
+		TimeAt:   time.Date(0, 0, 0, 3, 0, 0, 0, time.Now().Location()), // 3AM locally. Date component is ignored.
+		TrigType: cron.DAILY_AT,
 		Job:      fetchNlyteBigQueryData,
 	},
 	{
