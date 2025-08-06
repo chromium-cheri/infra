@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13680ec0_aa621298",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/e2e_local_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-08-06T05:53:21Z",
+      "side": 1,
+      "message": "Huge nit but I personally think that not (true and true and true) will make your intention more explicit. For instance, if !(status.Done \u003d\u003d status.Total \u0026\u0026 status.Local \u003d\u003d 2 \u0026\u0026 status.Total \u003d\u003d 3). Feel free to disregard however.",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 69
+      },
+      "revId": "321573c900b495770d30db67b1dd7ea3399965dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
