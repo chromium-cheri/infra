@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9120f226_609dc19a",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-06T18:09:51Z",
+      "side": 1,
+      "message": "Please add a doc string and a TODO to indicate that this is a placeholder config to establish the AL Labqual workflow.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "9635e6ac188ab8dc2c9daa594d6efc3f884cd3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1876997_323f3367",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-06T18:09:51Z",
+      "side": 1,
+      "message": "Does this mean that we expect this plan to not fail? If that is the case it makes sense to allow it to fail when we are in prototype mode so that we don\u0027t accidentally log and failure metrics for this.",
+      "range": {
+        "startLine": 13,
+        "startChar": 46,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "9635e6ac188ab8dc2c9daa594d6efc3f884cd3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
