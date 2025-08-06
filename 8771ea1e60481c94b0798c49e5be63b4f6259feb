@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4d0c65_9075c856",
+        "filename": "go/src/infra/build/siso/hashfs/digester.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-08-06T05:44:55Z",
+      "side": 1,
+      "message": "I think having \u0026\u0026 will save us an indentation and will be more readable.",
+      "range": {
+        "startLine": 152,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 2
+      },
+      "revId": "8771ea1e60481c94b0798c49e5be63b4f6259feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bee0bbf_9ab29290",
+        "filename": "go/src/infra/build/siso/hashfs/proto/state.pb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1552902
+      },
+      "writtenOn": "2025-08-06T05:44:55Z",
+      "side": 1,
+      "message": "That\u0027s quite a version leap, is this expected?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 26
+      },
+      "revId": "8771ea1e60481c94b0798c49e5be63b4f6259feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
