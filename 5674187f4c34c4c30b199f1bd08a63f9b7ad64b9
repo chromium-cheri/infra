@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c644b55d_c921b9e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-06T07:07:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c01e74a8_06b8d0d5",
+      "revId": "5674187f4c34c4c30b199f1bd08a63f9b7ad64b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08df190b_073b78b8",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-08-06T07:06:09Z",
       "side": 1,
       "message": "How does siso detect \"base\" is included or not?",
+      "range": {
+        "startLine": 70,
+        "startChar": 48,
+        "endLine": 70,
+        "endChar": 67
+      },
+      "revId": "5674187f4c34c4c30b199f1bd08a63f9b7ad64b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b57ea1c_adae7856",
+        "filename": "go/src/infra/build/siso/docs/starlark_config.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-06T07:07:32Z",
+      "side": 1,
+      "message": "command line flag. e.g. `-I../../base` when dir is `out/Default`",
+      "parentUuid": "08df190b_073b78b8",
       "range": {
         "startLine": 70,
         "startChar": 48,
