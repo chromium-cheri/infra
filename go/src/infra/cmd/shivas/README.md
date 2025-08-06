@@ -15,7 +15,7 @@ document.*
 Shivas is a command line tool that is used to communicate with UFS. In addition
 shivas also supports communicating with various other services including
 inventory V2, and swarming. The tool is
-[released](https://g3doc.corp.google.com/company/teams/chrome/ops/fleet/software/unified-fleet-system/tooling/shivas-installation.md?cl=head#installation)
+[released](http://g3doc/company/teams/chrome/ops/fleet/fleet-infra-sw/projects/inventory/unified-fleet-system/tooling/shivas-installation#installation)
 on `cipd` and therefore requires `depot_tools` to be installed. Anyone can
 compile the tool and run it, however the services that tool connects to will
 require user authorization.
