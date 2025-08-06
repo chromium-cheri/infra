@@ -63,6 +63,30 @@
       },
       "revId": "e009c3bbe82b50e198be715f2363fb69f89f4988",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b944ed8_4a0fa250",
+        "filename": "go/src/infra/unifiedfleet/app/dumper/dumper_jobs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1510383
+      },
+      "writtenOn": "2025-08-06T21:07:33Z",
+      "side": 1,
+      "message": "That would be every 3 hours with cron.EVERY, and we don\u0027t know that dumper starts at midnight; it could be restarted at any time with a deployment, no?",
+      "parentUuid": "12af6313_5d4acf26",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 21
+      },
+      "revId": "e009c3bbe82b50e198be715f2363fb69f89f4988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
