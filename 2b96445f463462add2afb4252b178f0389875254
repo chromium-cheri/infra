@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41474b54_498cc232",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-06T05:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c752dfa6_64df5cbc",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 2
+      },
+      "revId": "2b96445f463462add2afb4252b178f0389875254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cbb58f8_9e7e5436",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-06T03:29:00Z",
       "side": 1,
       "message": "Nit: Should this be a different bug?\n\n(I assume ideally the entire `build` repo needs this migration? I\u0027ll prepare the CL for gong/kzipinfo)",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "2b96445f463462add2afb4252b178f0389875254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf15fb9_fb8286ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-06T05:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbb58f8_9e7e5436",
       "range": {
         "startLine": 17,
         "startChar": 5,
