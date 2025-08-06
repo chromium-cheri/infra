@@ -21,18 +21,16 @@ import (
 // The returned order clause is safe against SQL injection; only
 // strings appearing from Table appear in the output.
 func (q *QueryBuilder) WithOrderByClause(order, uniqueFieldForDeterminism string) (*QueryBuilder, error) {
+	if uniqueFieldForDeterminism != "" && !strings.Contains(order, strings.Split(uniqueFieldForDeterminism, " ")[0]) {
+		if order != "" {
+			order += ", "
+		}
+		order += uniqueFieldForDeterminism
+	}
+
 	orderby, err := aip132.ParseOrderBy(order)
 	if err != nil {
 		return q, err
-	}
-
-	if uniqueFieldForDeterminism != "" {
-		if !fieldExistsInOrdering(orderby, uniqueFieldForDeterminism) {
-			orderby = append(orderby, aip132.OrderBy{
-				FieldPath:  aip132.NewFieldPath(strings.Split(uniqueFieldForDeterminism, ".")...),
-				Descending: false,
-			})
-		}
 	}
 
 	if len(orderby) == 0 {
@@ -94,16 +92,4 @@ func (q *QueryBuilder) WithCustomOrderByClause(orderBy string) *QueryBuilder {
 
 	q.orderByClause = "ORDER BY " + orderBy
 	return q
-}
-
-// fieldExistsInOrdering checks whether ordering
-// fields include the specified one as well.
-func fieldExistsInOrdering(orderby []aip132.OrderBy, field string) bool {
-	for _, o := range orderby {
-		if o.FieldPath.String() == field {
-			return true
-		}
-	}
-
-	return false
 }
