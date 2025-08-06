@@ -222,8 +222,8 @@ var Jobs = []*cron.CronTab{
 	{
 		// Sync Nlyte device information
 		Name:     "ufs.nlyte_devices.sync",
-		Time:     1 * time.Hour,
-		TrigType: cron.EVERY,
+		Time:     3 * time.Hour,
+		TrigType: cron.DAILY,
 		Job:      fetchNlyteBigQueryData,
 	},
 	{
