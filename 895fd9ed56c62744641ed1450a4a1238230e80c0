@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deda842d_7cf206ff",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "nit:\n```\nif err :\u003d json.Unmarshal([]byte(resp), \u0026jsonResp); err !\u003d nil {\n    return nil, fmt.Errorf(\"failed to unmarshal builds response: %w\", err)\n}\n```",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48885b2d_becde757",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/branches_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "nit: could we wrap the error? \nSame in many other places, I\u0027m good if you prefer not\n```\n\tif err !\u003d nil {\n\t\treturn nil, fmt.Errorf(\"error forming URL: %w\", err)\n\t}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f769e2bd_fc9e8ad3",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/branches_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "nit: if error warped then we can centralized logging for the entire operation with better context.\n```\n\tbranches, err :\u003d listBranches(ctx, httpClient, req)\n\tif err !\u003d nil {\t\n\t\tlog.Errorf(ctx, \"Failed to list branches for board %q: %v\", req.Board, err)\n\t\treturn nil, err\n\t}\n\treturn branches, nil\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 42
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f45eb5eb_d6e4f530",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/target_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "if err !\u003d nil {\n\t\treturn nil, fmt.Errorf(\"failed to form target API URL: %w\", err)\n\t}",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7bd13f_d736903b",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "nit:\n```\n\tif err !\u003d nil {\n\t\treturn nil, fmt.Errorf(\"failed to open zip archive from response for %q: %w\", requestURL, err)\n\t}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791c1df2_27c91342",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "nit:\n```\nif err !\u003d nil {\n\t\t\t\treturn nil, fmt.Errorf(\"failed to open entry %q in zip archive: %w\", filename, err)\n\t\t\t}\n```",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3028a310_169eee07",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1518777
+      },
+      "writtenOn": "2025-08-06T22:07:25Z",
+      "side": 1,
+      "message": "nit:\n```\nif err !\u003d nil {\n\t\t\t\treturn nil, fmt.Errorf(\"failed to read content of %q in zip archive: %w\", filename, err)\n\t\t\t}\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 4
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
