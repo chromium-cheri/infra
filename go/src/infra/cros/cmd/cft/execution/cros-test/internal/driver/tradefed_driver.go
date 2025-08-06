@@ -186,21 +186,17 @@ func runTradefedTest(ctx context.Context, logger *log.Logger, tests []*api.TestC
 
 	prepareEnvironment(ctx, logger)
 
-	board := dut.GetChromeos().GetDutModel().GetBuildTarget()
-	model := dut.GetChromeos().GetDutModel().GetModelName()
-	servo := dut.GetChromeos().GetServo()
-
 	// Using Google TradeFed console for CTS and DTS tests.
 	baseArgs := []string{"run", "commandAndExit"}
 	if isNonXtsTest(testType) {
 		baseArgs = append(baseArgs, BuildNonXtsTestCommand(logger, testType, tests,
-			serials, metadata, board, args, model, servo, lsnexus)...)
+			serials, metadata, args, dut, lsnexus)...)
 	} else if testType == "custom" {
 		baseArgs = append(baseArgs, BuildCustomTestCommand(logger, testType, tests,
-			serials, metadata, board, args, model, servo, lsnexus)...)
+			serials, metadata, args, dut, lsnexus)...)
 	} else {
 		baseArgs = append(baseArgs, BuildXtsTestCommand(logger, testType, tests,
-			serials, metadata, board, args, model, servo, lsnexus)...)
+			serials, metadata, args, dut, lsnexus)...)
 	}
 	cmd := exec.CommandContext(ctx, getTradefedBinary(), baseArgs...)
 
