@@ -22,7 +22,10 @@ import (
 	"go.chromium.org/infra/cros/internal/env"
 )
 
-const GCSImageStorageServer = "DRONE_AGENT_GCS_IMAGE_STORAGE_SERVER"
+const (
+	GCSImageStorageServer = "DRONE_AGENT_GCS_IMAGE_STORAGE_SERVER"
+	TempCredDirectory     = "/tmp/service_accounts"
+)
 
 type crosTestProcessor struct {
 	cmdExecutor       cmdExecutor
@@ -80,7 +83,7 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 		volumes = append(volumes, cloudbotsOptions.Volume...)
 	}
 	if _, err := os.Stat(HostServiceAcctCredsDir); err == nil {
-		volumes = append(volumes, fmt.Sprintf("%s:%s", HostServiceAcctCredsDir, HostServiceAcctCredsDir))
+		volumes = append(volumes, fmt.Sprintf("%s:%s", HostServiceAcctCredsDir, TempCredDirectory))
 	}
 	// Required for Satlab's Docker TLS daemon. See b/197875817
 	if path := os.Getenv("DOCKER_CERT_PATH"); path != "" {
@@ -119,8 +122,12 @@ func (p *crosTestProcessor) Process(request *api.StartTemplatedContainerRequest)
 	// when docker mount /tmp/test. However, the user that is running cros-test is
 	// chromeos-test inside docker. Hence, the user chromeos-test does not have write
 	// permission in /tmp/test. Therefore, we need to change the owner of the directory.
-	cmd := fmt.Sprintf("sudo --non-interactive chown -R chromeos-test:chromeos-test %s && "+
-		"sudo --non-interactive chown -R chromeos-test:chromeos-test /creds && cros-test server -port %s", "/tmp/test", port)
+	cmd := fmt.Sprintf(
+		"sudo --non-interactive chown -R chromeos-test:chromeos-test /tmp/test && "+
+			fmt.Sprintf("sudo --non-interactive mkdir -p %s && ", HostServiceAcctCredsDir)+
+			fmt.Sprintf("sudo --non-interactive cp -R %s/. %s && ", TempCredDirectory, HostServiceAcctCredsDir)+
+			fmt.Sprintf("sudo --non-interactive chown -R chromeos-test:chromeos-test %s && ", HostServiceAcctCredsDir)+
+			"cros-test server -port %s", port)
 	startCommand := []string{"bash", "-c", cmd}
 	if botProvider := common.GetBotProvider(); botProvider == common.BotProviderPVS {
 		if localDockerGID, err := user.LookupGroup("docker"); err == nil {
