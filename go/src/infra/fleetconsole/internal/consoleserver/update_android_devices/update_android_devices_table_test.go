@@ -26,7 +26,6 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 		db, mock, err := sqlmock.New()
 		assert.NoErr(t, err)
 
-		mock.ExpectBegin()
 		mock.ExpectExec(regexp.QuoteMeta(`
 			INSERT INTO android_devices
 				(id, lab_name, host_group, run_target, state, hostname)
@@ -39,8 +38,6 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 				hostname=EXCLUDED.hostname
 			`)).WithArgs("device1", "lab1", "hostgroup1", "runtarget1", "state1", "hostname1").WillReturnResult(sqlmock.NewResult(0, 1))
 
-		tx, err := db.BeginTx(ctx, nil)
-		assert.NoErr(t, err)
 		mockDevices := []device{
 			{
 				id:        "device1",
@@ -51,7 +48,7 @@ func TestUpdateAndroidDevicesTable(t *testing.T) {
 				hostname:  "hostname1",
 			},
 		}
-		err = updateAndroidDevicesTable(ctx, tx, mockDevices)
+		err = updateAndroidDevicesTable(ctx, db, mockDevices)
 		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()

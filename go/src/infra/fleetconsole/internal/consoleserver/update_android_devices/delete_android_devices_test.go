@@ -22,24 +22,16 @@ func TestDeleteAndroidDevicesOfHostNotInList(t *testing.T) {
 		db, mock, err := sqlmock.New()
 		assert.NoErr(t, err)
 
-		mock.ExpectBegin()
 		mock.ExpectExec(regexp.QuoteMeta("DELETE FROM android_devices WHERE hostname = $1 AND id NOT IN ($2, $3)")).WithArgs(
 			"host1", "device1", "device2",
 		).WillReturnResult(sqlmock.NewResult(0, 1))
-		mock.ExpectCommit()
-
-		tx, err := db.BeginTx(ctx, nil)
-		assert.NoErr(t, err)
 
 		devices := []device{
 			{id: "device1"},
 			{id: "device2"},
 		}
 
-		err = deleteAndroidDevicesOfHostNotInList(ctx, tx, "host1", devices)
-		assert.NoErr(t, err)
-
-		err = tx.Commit()
+		err = deleteAndroidDevicesOfHostNotInList(ctx, db, "host1", devices)
 		assert.NoErr(t, err)
 
 		err = mock.ExpectationsWereMet()
