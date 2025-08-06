@@ -225,8 +225,12 @@ const (
 	Zone_ZONE_FL1           Zone = 105
 	Zone_ZONE_FL2           Zone = 106
 	Zone_ZONE_SFP_87        Zone = 107 // "sfp_87" // Zone for SfP assets for partner // Testhaus ID:87;
-	Zone_ZONE_SFP_91        Zone = 108 // "sfp_91" // Zone for SfP assets for partner // Testhaus ID:91;
-	Zone_ZONE_SFP_93        Zone = 109 // "sfp_93" // Zone for SfP assets for partner // Testhaus ID:93;
+	// ZONE_SFP_88 - intentionally skipped
+	// ZONE_SFP_89 - intentionally skipped
+	// ZONE_SFP_90 - intentionally skipped
+	Zone_ZONE_SFP_91 Zone = 108 // "sfp_91" // Zone for SfP assets for partner // Testhaus ID:91;
+	// ZONE_SFP_92 - intentionally skipped
+	Zone_ZONE_SFP_93 Zone = 109 // "sfp_93" // Zone for SfP assets for partner // Testhaus ID:93;
 )
 
 // Enum value maps for Zone.
