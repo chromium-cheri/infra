@@ -3304,18 +3304,16 @@ func crosRepairActions() map[string]*Action {
 				"Servo USB-Key needs to be reflashed",
 				"Download stable version OS image to servo usbkey if necessary (allow fail)",
 				"Direct USB-drive to DUT",
-				"Power-off the DUT using AMT",
+				"Power-cycle the DUT using AMT",
 				"Sleep 10 seconds",
-				"Power-on the DUT using AMT",
 				"Wait to be accessible",
 				"Print active devices",
 				"Is Flex booted from USB-drive",
 				"Run chromeos-install for Flex",
 				"Sleep 10 seconds",
-				"Power-off the DUT using AMT",
-				"Sleep 10 seconds",
 				"Direct USB-drive to servo host",
-				"Power-on the DUT using AMT",
+				"Power-cycle the DUT using AMT",
+				"Sleep 10 seconds",
 				"Wait to be accessible",
 				"Remove REIMAGE_BY_USBKEY repair-request",
 			},
@@ -5337,9 +5335,9 @@ func crosRepairActions() map[string]*Action {
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			RunControl:    RunControl_ALWAYS_RUN,
 		},
-		"Power-off the DUT using AMT": {
+		"Power-cycle the DUT using AMT": {
 			Docs: []string{
-				"Ensure the DUT is powered-off using Intel AMT.",
+				"Power-cycle the DUT using Intel AMT.",
 			},
 			Conditions: []string{
 				"Device has Intel AMT",
@@ -5347,22 +5345,7 @@ func crosRepairActions() map[string]*Action {
 			},
 			ExecName: "cros_flex_set_amt_power_state",
 			ExecExtraArgs: []string{
-				"state:off",
-			},
-			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
-			RunControl:    RunControl_ALWAYS_RUN,
-		},
-		"Power-on the DUT using AMT": {
-			Docs: []string{
-				"Ensure the DUT is powered-on using Intel AMT.",
-			},
-			Conditions: []string{
-				"Device has Intel AMT",
-				"Intel AMT is available",
-			},
-			ExecName: "cros_flex_set_amt_power_state",
-			ExecExtraArgs: []string{
-				"state:on",
+				"state:restart",
 			},
 			MetricsConfig: &MetricsConfig{UploadPolicy: MetricsConfig_SKIP_ALL},
 			RunControl:    RunControl_ALWAYS_RUN,
