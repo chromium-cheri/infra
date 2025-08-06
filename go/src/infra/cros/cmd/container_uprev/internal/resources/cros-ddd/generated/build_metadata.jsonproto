@@ -1403,10 +1403,10 @@
       },
       "package_summary": {
         "chipset": {
-          "overlay": null
+          "overlay": "mt8189"
         },
         "kernel": {
-          "version": "6.12"
+          "version": "6.6"
         }
       }
     },
@@ -2171,7 +2171,7 @@
           "overlay": "whl"
         },
         "kernel": {
-          "version": "4.19"
+          "version": "5.10"
         }
       }
     },
@@ -2186,7 +2186,7 @@
           "overlay": "whl"
         },
         "kernel": {
-          "version": "4.19"
+          "version": "6.6"
         }
       }
     },
