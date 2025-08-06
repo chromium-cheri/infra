@@ -11,7 +11,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-func updateAndroidHostsTable(ctx context.Context, tx *sql.Tx, host *host) error {
+func updateAndroidHostsTable(ctx context.Context, db *sql.DB, host *host) error {
 	query := `
 		INSERT INTO android_hosts
 			(hostname, host_group, state)
@@ -21,7 +21,7 @@ func updateAndroidHostsTable(ctx context.Context, tx *sql.Tx, host *host) error 
 			host_group=EXCLUDED.host_group,
 			state=EXCLUDED.state
 		`
-	_, err := tx.ExecContext(
+	_, err := db.ExecContext(
 		ctx,
 		query,
 		host.hostname, host.host_group, host.state,
