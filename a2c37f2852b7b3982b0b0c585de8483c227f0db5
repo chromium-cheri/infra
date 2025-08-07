@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe45c63_0c7dd2a9",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-07T18:24:14Z",
+      "side": 1,
+      "message": "Acknowledged. Using validateGetServoTopologyRequest function in https://chromium-review.googlesource.com/c/infra/infra/+/6821388",
+      "parentUuid": "94ab668d_fd51359c",
+      "range": {
+        "startLine": 686,
+        "startChar": 1,
+        "endLine": 696,
+        "endChar": 2
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6230283_bfbcc067",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-06T22:14:37Z",
       "side": 1,
       "message": "Consider using logger functions like Infof instead of Println for the ability to filter logs by severity here and throughout the file.",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 62
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6f8dec_8cccea87",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/servo_topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-07T18:24:14Z",
+      "side": 1,
+      "message": "Acknowledged.  I don\u0027t see the Infof, Warnf options in the existing logger which is the golang log.logger. Maybe we can swap it to https://pkg.go.dev/go.chromium.org/luci/common/logging/gologger in a separate CL",
+      "parentUuid": "b6230283_bfbcc067",
       "range": {
         "startLine": 82,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b5ce35_47bac2fe",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/servo_topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-07T18:24:14Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "0699466e_33654e65",
+      "range": {
+        "startLine": 92,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b30696ff_d8268117",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-08-06T22:14:37Z",
       "side": 1,
       "message": "For this function and the others in the file to follow docstring style consistency please start with the function name like \"findServoHub finds the...\"",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 27
+      },
+      "revId": "a2c37f2852b7b3982b0b0c585de8483c227f0db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9328e0_b28aadc0",
+        "filename": "go/src/infra/cros/cmd/cft/bols_satlab/internal/server/servo_topology.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-07T18:24:14Z",
+      "side": 1,
+      "message": "Acknowledged. All the inconsistent method comments is being addressed in the follow-up refactor CL https://chromium-review.googlesource.com/c/infra/infra/+/6821388",
+      "parentUuid": "b30696ff_d8268117",
       "range": {
         "startLine": 100,
         "startChar": 3,
