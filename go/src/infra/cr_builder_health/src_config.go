@@ -145,8 +145,8 @@ func compareThresholdsHelper(row *Row, problemSpec *ProblemSpec, metric *Metric,
 	if metric.HealthScore == UNSET_SCORE {
 		metric.HealthScore = HEALTHY_SCORE
 	}
-	metric.Threshold = threshold
-	if metric.Value > threshold {
+	if metric.Value > threshold && metric.Threshold < threshold {
+		metric.Threshold = threshold
 		metric.HealthScore = problemSpec.Score
 	}
 }
@@ -154,6 +154,6 @@ func compareThresholdsHelper(row *Row, problemSpec *ProblemSpec, metric *Metric,
 // Used for problem precedence
 func sortProblemSpecs(problemSpecs []ProblemSpec) {
 	sort.Slice(problemSpecs, func(i, j int) bool {
-		return problemSpecs[i].Score > problemSpecs[j].Score
+		return problemSpecs[i].Score < problemSpecs[j].Score
 	})
 }

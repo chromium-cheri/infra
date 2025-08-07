@@ -411,6 +411,27 @@ func TestCalculateIndicators(t *testing.T) {
 		assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
 	},
 	)
+
+	// ftt.Run("UNHEALTHY -> Correct score_description", t, func(t *ftt.Test) {
+	// 	ctx := context.Background()
+	// 	rowsWithHealthScores := []Row{{
+	// 		Project:     "Project",
+	// 		Bucket:      "Bucket",
+	// 		Builder:     "Builder",
+	// 		HealthScore: UNHEALTHY_SCORE,
+	// 		Date: civil.Date{
+	// 			Year:  2024,
+	// 			Month: time.January,
+	// 			Day:   5,
+	// 		},
+	// 	}}
+
+	// 	rowsWithIndicators, err := calculateIndicators(ctx, &input, rowsWithHealthScores, srcConfig)
+	// 	assert.NoErr(t, err)
+	// 	assert.Loosely(t, len(rowsWithIndicators), should.Equal(1))
+	// 	assert.Loosely(t, rowsWithIndicators[0].HealthScore, should.Equal(UNHEALTHY_SCORE))
+	// },
+	// )
 }
 
 func TestGenerate(t *testing.T) {

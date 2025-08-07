@@ -421,9 +421,9 @@ func scoreExplanation(row Row, srcConfigs map[string]SrcConfig) string {
 					if problemSpec.Score == row.HealthScore {
 						explanation := ""
 						for _, metric := range row.Metrics {
-							if metric.HealthScore != 0 {
+							if metric.HealthScore != UNSET_SCORE && metric.HealthScore != HEALTHY_SCORE {
 								if explanation != "" {
-									explanation += "#013;"
+									explanation += ";"
 								}
 								explanation += fmt.Sprintf("%s of %.2f exceeded the threshold of %.2f for %d days", metric.Type, metric.Value, metric.Threshold, problemSpec.PeriodDays)
 							}

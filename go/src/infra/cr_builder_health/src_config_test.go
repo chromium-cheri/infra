@@ -36,6 +36,7 @@ func TestSrcConfig(t *testing.T) {
 				PeriodDays: 1,
 				Score:      LOW_VALUE_SCORE,
 				Thresholds: Thresholds{
+					PendingTime:   PercentileThresholds{P50Mins: 199, P95Mins: 200},
 					FailRate:      AverageThresholds{Average: 0.99},
 					InfraFailRate: AverageThresholds{Average: 0.99},
 				},
@@ -282,6 +283,43 @@ func TestSrcConfig(t *testing.T) {
 		assert.Loosely(t, explanation, should.ContainSubstring("infra_fail_rate"))
 		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
 	})
+	ftt.Run("Correct explanation + metric health scores", t, func(t *ftt.Test) {
+		ctx := context.Background()
+		rows := []Row{{
+			Project: "project",
+			Bucket:  "bucket",
+			Builder: "builder",
+			Metrics: []*Metric{
+				{Type: "fail_rate", Value: 0.11},
+				{Type: "infra_fail_rate", Value: 1},
+				{Type: "pending_mins_p50", Value: 200},
+				{Type: "pending_mins_p95", Value: 300},
+				{Type: "build_mins_p50", Value: 61},
+				{Type: "build_mins_p95", Value: 121},
+			},
+		}}
+		savedThresholds := testSrcConfig
+		outputRows, err := calculateIntermediateHealthScores(ctx, rows, testSrcConfig)
+		assert.NoErr(t, err)
+		assert.Loosely(t, len(outputRows), should.Equal(1))
+		metricToScore := make(map[string]int)
+		for _, metric := range outputRows[0].Metrics {
+			metricToScore[metric.Type] = metric.HealthScore
+		}
+		assert.Loosely(t, metricToScore["fail_rate"], should.Equal(HEALTHY_SCORE))
+		assert.Loosely(t, metricToScore["infra_fail_rate"], should.Equal(LOW_VALUE_SCORE))
+		assert.Loosely(t, metricToScore["pending_mins_p50"], should.Equal(LOW_VALUE_SCORE))
+		assert.Loosely(t, metricToScore["pending_mins_p95"], should.Equal(LOW_VALUE_SCORE))
+		assert.Loosely(t, metricToScore["build_mins_p50"], should.Equal(UNHEALTHY_SCORE))
+		assert.Loosely(t, metricToScore["build_mins_p95"], should.Equal(UNHEALTHY_SCORE))
+
+		assert.Loosely(t, outputRows[0].HealthScore, should.Equal(LOW_VALUE_SCORE))
+		explanation := scoreExplanation(outputRows[0], savedThresholds)
+
+		assert.Loosely(t, savedThresholds, should.Match(testSrcConfig))
+
+		assert.Loosely(t, explanation, should.Equal("infra_fail_rate of 1.00 exceeded the threshold of 0.99 for 1 days;pending_mins_p50 of 200.00 exceeded the threshold of 199.00 for 1 days;pending_mins_p95 of 300.00 exceeded the threshold of 200.00 for 1 days;build_mins_p50 of 61.00 exceeded the threshold of 60.00 for 1 days;build_mins_p95 of 121.00 exceeded the threshold of 120.00 for 1 days"))
+	})
 	ftt.Run("Default thresholds with custom thresholds error", t, func(t *ftt.Test) {
 		ctx := context.Background()
 		rows := []Row{{
@@ -507,7 +545,7 @@ func TestSrcConfig(t *testing.T) {
 			},
 		}
 		sortProblemSpecs(ps)
-		assert.Loosely(t, ps[0].Score, should.Equal(UNHEALTHY_SCORE))
+		assert.Loosely(t, ps[0].Score, should.Equal(1))
 	})
 	ftt.Run("Compare Thresholds Helper", t, func(t *ftt.Test) {
 		ctx := context.Background()
