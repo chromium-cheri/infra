@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2df6a48_dae64e9b",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-07T21:15:05Z",
+      "side": 1,
+      "message": "This should just be removed since it\u0027s not actually getting used. This seems like it\u0027s for flexibility reasons but since this only has one usage right now we should keep it clean and upgrade it later if this feature is needed.",
+      "range": {
+        "startLine": 284,
+        "startChar": 27,
+        "endLine": 284,
+        "endChar": 31
+      },
+      "revId": "b207b15f16cc61404602197c2b0f7b69589c2cc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
