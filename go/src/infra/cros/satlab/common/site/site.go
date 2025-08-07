@@ -531,3 +531,5 @@ func GetCTPSwarmingPool() string {
 func GetCPConAccountID() string {
 	return os.Getenv(CPConAccountIDEnv)
 }
+
+const DefaultTargetType = "trunk_staging-userdebug"
