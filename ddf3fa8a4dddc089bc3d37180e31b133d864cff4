@@ -16,6 +16,24 @@
       "message": "For the 50 autorepair job limit, the fleet console allows showing up to 100 devices at once and selecting them - what\u0027s our plan for reconciling a request on the frontend for autorepair on 100 devices with the 50 autorepair limit?",
       "revId": "ddf3fa8a4dddc089bc3d37180e31b133d864cff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "714be255_46c6750e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2025-08-07T00:42:05Z",
+      "side": 1,
+      "message": "I think the number here is arbitrary and we can pick 100 or 200 or whatever.\n\nI requested this limit earlier today because we\u0027re generating goroutines in a loop and it\u0027s nice to have a limit on how many goroutines a single request can spawn to avoid resource leaks.",
+      "parentUuid": "99dc0d58_43ecc949",
+      "revId": "ddf3fa8a4dddc089bc3d37180e31b133d864cff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
