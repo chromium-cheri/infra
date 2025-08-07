@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "917103cd_28371cd6",
+        "filename": "go/src/infra/build/siso/reapi/exec.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-07T10:18:40Z",
+      "side": 1,
+      "message": "Only setting it when !\u003d 0 will safe a few bytes on the wire from skipping the header for `ExecutionPolicy`. So either way is fine.\n\nAdded `c.opt.ExecutionPriority !\u003d 0` since it\u0027s easy to do.",
+      "parentUuid": "8a6fc960_1fe59280",
+      "revId": "bf48f0fc9c42b4e7d56278909dc953ac24199f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "761f926a_30977cea",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-08-07T02:16:01Z",
       "side": 1,
       "message": "nit: This flag is not necessary for cas. So should be added when `o.Prefix \u003d\u003d \"reapi\"`.",
+      "revId": "bf48f0fc9c42b4e7d56278909dc953ac24199f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfb8003_f61c27d2",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-07T10:18:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure. I checked all `RegisterFlags()` and none of them currently add flags conditionally. Are we sure that\u0027s something we want to introduce here?",
+      "parentUuid": "761f926a_30977cea",
       "revId": "bf48f0fc9c42b4e7d56278909dc953ac24199f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
