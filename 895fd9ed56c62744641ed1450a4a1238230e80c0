@@ -261,6 +261,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7183c401_7cde36d2",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/target_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529142
+      },
+      "writtenOn": "2025-08-07T20:11:13Z",
+      "side": 1,
+      "message": "I\u0027ll get that in for now, Will let Boris revisit in follow-up as needed.",
+      "parentUuid": "522a5786_23f710dd",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7bd13f_d736903b",
