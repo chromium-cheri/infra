@@ -14,10 +14,12 @@ import (
 	"google.golang.org/genproto/protobuf/field_mask"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	"go.chromium.org/infra/unifiedfleet/app/config"
@@ -39,7 +41,20 @@ func AssetRegistration(ctx context.Context, asset *ufspb.Asset) (*ufspb.Asset, e
 				return err
 			}
 		}
-		_, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		a, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		if err != nil {
+			return err
+		}
+		err = tq.AddTask(ctx, &tq.Task{
+			Title: fmt.Sprintf("Create %s:%d", a[0].GetName(), a[0].GetUpdateTime().GetSeconds()),
+			Payload: &ufspb.EntityUpdate{
+				EntityType: util.AssetCollection,
+				EntityId:   a[0].GetName(),
+				Realm:      a[0].GetRealm(),
+				UpdateTime: a[0].GetUpdateTime(),
+				Deleted:    false,
+			},
+		})
 		if err != nil {
 			return err
 		}
@@ -102,6 +117,20 @@ func UpdateAsset(ctx context.Context, asset *ufspb.Asset, mask *field_mask.Field
 			}
 		}
 		a, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{updatableAsset})
+		if err != nil {
+			return err
+		}
+
+		err = tq.AddTask(ctx, &tq.Task{
+			Title: fmt.Sprintf("Update %s:%d", a[0].GetName(), a[0].GetUpdateTime().GetSeconds()),
+			Payload: &ufspb.EntityUpdate{
+				EntityType: util.AssetCollection,
+				EntityId:   a[0].GetName(),
+				Realm:      a[0].GetRealm(),
+				UpdateTime: a[0].GetUpdateTime(),
+				Deleted:    false,
+			},
+		})
 		if err != nil {
 			return err
 		}
@@ -207,6 +236,20 @@ func DeleteAsset(ctx context.Context, name string) error {
 		if err != nil {
 			return errors.Fmt("DeleteAsset - failed to delete %s: %w", name, err)
 		}
+		updateTime := timestamppb.Now()
+		err = tq.AddTask(ctx, &tq.Task{
+			Title: fmt.Sprintf("Delete %s:%d", asset.GetName(), updateTime.GetSeconds()),
+			Payload: &ufspb.EntityUpdate{
+				EntityType: util.AssetCollection,
+				EntityId:   asset.GetName(),
+				Realm:      asset.GetRealm(),
+				UpdateTime: updateTime,
+				Deleted:    true,
+			},
+		})
+		if err != nil {
+			return errors.Fmt("DeleteAsset - unable to query asset pubsub msg")
+		}
 		hc.LogAssetChanges(asset, nil)
 		err = hc.SaveChangeEvents(ctx)
 		if err != nil {
@@ -234,13 +277,41 @@ func RenameAsset(ctx context.Context, oldName, newName string) (res *ufspb.Asset
 		if err := registration.DeleteAsset(ctx, oldName); err != nil {
 			return errors.Fmt("RenameAsset - unable to delete asset %s: %w", oldName, err)
 		}
+		deleteTime := timestamppb.Now()
+		err = tq.AddTask(ctx, &tq.Task{
+			Title: fmt.Sprintf("Rename Delete %s:%d", oldName, deleteTime.GetSeconds()),
+			Payload: &ufspb.EntityUpdate{
+				EntityType: util.AssetCollection,
+				EntityId:   oldAsset.GetName(),
+				Realm:      oldAsset.GetRealm(),
+				UpdateTime: deleteTime,
+				Deleted:    false,
+			},
+		})
+		if err != nil {
+			return err
+		}
 		// Rename the asset to the new name given.
 		asset.Name = newName
 		if info := asset.GetInfo(); info != nil {
 			asset.Info.AssetTag = newName
 		}
 		// Write the renamed asset to DB.
-		if _, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset}); err != nil {
+		a, err := registration.BatchUpdateAssets(ctx, []*ufspb.Asset{asset})
+		if err != nil {
+			return err
+		}
+		err = tq.AddTask(ctx, &tq.Task{
+			Title: fmt.Sprintf("Rename Create %s:%d", a[0].GetName(), a[0].GetUpdateTime().GetSeconds()),
+			Payload: &ufspb.EntityUpdate{
+				EntityType: util.AssetCollection,
+				EntityId:   a[0].GetName(),
+				Realm:      a[0].GetRealm(),
+				UpdateTime: a[0].GetUpdateTime(),
+				Deleted:    false,
+			},
+		})
+		if err != nil {
 			return err
 		}
 		// Rename the machine if it's a DUT or a Labstation.
@@ -313,6 +384,7 @@ func updateMachineHelper(ctx context.Context, asset *ufspb.Asset) error {
 	if err := updateMachineFromAsset(ctx, machine, asset, hc); err != nil {
 		return err
 	}
+	// TODO(echoyang): Publish pub/sub msg with machine update
 	if _, err := registration.BatchUpdateMachines(ctx, []*ufspb.Machine{machine}); err != nil {
 		return errors.Fmt("unable to create machine: %w", err)
 	}
