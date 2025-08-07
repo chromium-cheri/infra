@@ -7,7 +7,6 @@ package runner
 
 import (
 	"context"
-	"fmt"
 	"log"
 )
 
@@ -22,14 +21,16 @@ type RunCommand struct {
 	LSNexuses  []string
 	Modes      []string
 	Labservice string
+	LogDir     string
 }
 
 // NewRunCommand creates a new RunCommand instance.
-func NewRunCommand(units []string, lsnexuses []string, modes []string, labservice string) *RunCommand {
+func NewRunCommand(units []string, lsnexuses []string, modes []string, labservice, logDir string) *RunCommand {
 	r := &RunCommand{
 		Units:      units,
 		Modes:      modes,
 		Labservice: labservice,
+		LogDir:     logDir,
 	}
 	if len(lsnexuses) > 0 {
 		r.LSNexuses = lsnexuses
@@ -47,20 +48,5 @@ func (r *RunCommand) Run(ctx context.Context) error {
 	log.Printf("Modes: %v\n", r.Modes)
 	log.Printf("Labservice: %s\n", r.Labservice)
 	log.Println("Data conversion completed.")
-	return nil
-}
-
-// HelpCommand struct for help command
-type HelpCommand struct{}
-
-// NewHelpCommand creates a new HelpCommand instance.
-func NewHelpCommand() *HelpCommand {
-	return &HelpCommand{}
-}
-
-// Run executes the help command.
-func (h *HelpCommand) Run(ctx context.Context) error {
-	log.Println("Printing help message...")
-	fmt.Println("dt-converter tool\nSupported commands:\n  help: Prints this help message.\n  run: Executes the data conversion with specified parameters.")
 	return nil
 }

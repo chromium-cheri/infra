@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"strings"
 
+	"go.chromium.org/infra/cros/cmd/cft/dt-converter/internal/helper"
 	"go.chromium.org/infra/cros/cmd/cft/dt-converter/internal/runner"
 )
 
@@ -50,6 +51,7 @@ func ParseArgs(args []string) (runner.Runner, error) {
 	runCmd.Var(&modes, "mode", "List of conversion modes")
 
 	labserviceFlag := runCmd.String("labservice", "", "Labservice address")
+	logDir := runCmd.String("logs", "logs", "Path to log directory.")
 
 	// Parse command-line arguments
 	if len(args) < 2 {
@@ -58,7 +60,7 @@ func ParseArgs(args []string) (runner.Runner, error) {
 
 	switch args[1] {
 	case "help":
-		return runner.NewHelpCommand(), nil
+		return helper.New(), nil
 	case "run":
 		err := runCmd.Parse(args[2:])
 		if err != nil {
@@ -77,7 +79,7 @@ func ParseArgs(args []string) (runner.Runner, error) {
 		}
 
 		// Create and return the converter runner
-		return runner.NewRunCommand(units, lsnexuses, modes, *labserviceFlag), nil
+		return runner.NewRunCommand(units, lsnexuses, modes, *labserviceFlag, *logDir), nil
 	default:
 		return nil, errors.New(helpDescription)
 	}

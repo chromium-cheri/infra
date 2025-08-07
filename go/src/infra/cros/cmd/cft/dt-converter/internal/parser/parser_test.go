@@ -9,6 +9,7 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 
+	"go.chromium.org/infra/cros/cmd/cft/dt-converter/internal/helper"
 	"go.chromium.org/infra/cros/cmd/cft/dt-converter/internal/runner"
 )
 
@@ -27,17 +28,31 @@ func TestParseArgs(t *testing.T) {
 			name:       "help command",
 			args:       []string{"dt-converter", "help"},
 			wantErr:    false,
-			wantRunner: &runner.HelpCommand{},
+			wantRunner: &helper.HelpCommand{},
 		},
 		{
 			name:    "run command with valid args",
 			args:    []string{"dt-converter", "run", "-unit", "unit1", "-lsnexus", "nexus1", "-mode", "tf", "-labservice", "testlab:123"},
 			wantErr: false,
+			wantRunner: &runner.RunCommand{
+				Units:      []string{"unit1"},
+				LSNexuses:  []string{"nexus1"},
+				Modes:      []string{"tf"},
+				Labservice: "testlab:123",
+				LogDir:     "logs",
+			},
 		},
 		{
 			name:    "run command with multiple units and lsnexuses",
 			args:    []string{"dt-converter", "run", "-unit", "unit1", "-unit", "unit2", "-lsnexus", "nexus1", "-lsnexus", "nexus2", "-mode", "tf", "-mode", "mh", "-labservice", "testlab:123"},
 			wantErr: false,
+			wantRunner: &runner.RunCommand{
+				Units:      []string{"unit1", "unit2"},
+				LSNexuses:  []string{"nexus1", "nexus2"},
+				Modes:      []string{"tf", "mh"},
+				Labservice: "testlab:123",
+				LogDir:     "logs",
+			},
 		},
 		{
 			name:    "run command with missing unit",
@@ -58,16 +73,45 @@ func TestParseArgs(t *testing.T) {
 			name:    "run command with only unit and mode",
 			args:    []string{"dt-converter", "run", "-unit", "unit1", "-mode", "tf", "-labservice", "testlab:123"},
 			wantErr: false,
+			wantRunner: &runner.RunCommand{
+				Units:      []string{"unit1"},
+				Modes:      []string{"tf"},
+				Labservice: "testlab:123",
+				LogDir:     "logs",
+			},
 		},
 		{
 			name:    "run command with only unit and mode and multiple modes",
 			args:    []string{"dt-converter", "run", "-unit", "unit1", "-mode", "tf", "-mode", "mh", "-labservice", "testlab:123"},
 			wantErr: false,
+			wantRunner: &runner.RunCommand{
+				Units:      []string{"unit1"},
+				Modes:      []string{"tf", "mh"},
+				Labservice: "testlab:123",
+				LogDir:     "logs",
+			},
 		},
 		{
 			name:    "run command with unit and mode and no lsnexus",
 			args:    []string{"dt-converter", "run", "-unit", "unit1", "-mode", "tf", "-labservice", "testlab:123"},
 			wantErr: false,
+			wantRunner: &runner.RunCommand{
+				Units:      []string{"unit1"},
+				Modes:      []string{"tf"},
+				Labservice: "testlab:123",
+				LogDir:     "logs",
+			},
+		},
+		{
+			name:    "run command with custom logs",
+			args:    []string{"dt-converter", "run", "-unit", "unit1", "-mode", "tf", "-labservice", "testlab:123", "-logs", "my-logs"},
+			wantErr: false,
+			wantRunner: &runner.RunCommand{
+				Units:      []string{"unit1"},
+				Modes:      []string{"tf"},
+				Labservice: "testlab:123",
+				LogDir:     "my-logs",
+			},
 		},
 		{
 			name:    "run command with invalid labservice",
@@ -84,8 +128,8 @@ func TestParseArgs(t *testing.T) {
 			}
 
 			if tc.wantRunner != nil {
-				if !cmp.Equal(r, tc.wantRunner, cmp.AllowUnexported(runner.RunCommand{})) {
-					t.Errorf("ParseArgs() = %v, want %v", r, tc.wantRunner)
+				if diff := cmp.Diff(r, tc.wantRunner, cmp.AllowUnexported(runner.RunCommand{})); diff != "" {
+					t.Errorf("ParseArgs() %q: diff %v", tc.name, diff)
 				}
 			}
 		})

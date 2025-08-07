@@ -8,6 +8,9 @@ import (
 	"context"
 )
 
+//
+// mockgen -source=internal/interfaces/interfaces.go -destination internal/mocks/interfaces.go -package mocks
+
 // Runner interface for different commands.
 type Runner interface {
 	Run(context.Context) error

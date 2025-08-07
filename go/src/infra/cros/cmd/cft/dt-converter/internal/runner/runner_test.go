@@ -20,6 +20,7 @@ func TestNewRunCommand(t *testing.T) {
 		lsnexuses  []string
 		modes      []string
 		labservice string
+		logDir     string
 		want       *RunCommand
 	}
 
@@ -30,11 +31,13 @@ func TestNewRunCommand(t *testing.T) {
 			lsnexuses:  []string{"lsnexus1", "lsnexus2"},
 			modes:      []string{"tf", "mh"},
 			labservice: "testlab",
+			logDir:     "logs",
 			want: &RunCommand{
 				Units:      []string{"unit1", "unit2"},
 				LSNexuses:  []string{"lsnexus1", "lsnexus2"},
 				Modes:      []string{"tf", "mh"},
 				Labservice: "testlab",
+				LogDir:     "logs",
 			},
 		},
 		{
@@ -42,19 +45,21 @@ func TestNewRunCommand(t *testing.T) {
 			units:      []string{"unit1", "unit2"},
 			modes:      []string{"tf", "mh"},
 			labservice: "testlab",
+			logDir:     "my-logs",
 			want: &RunCommand{
 				Units:      []string{"unit1", "unit2"},
 				Modes:      []string{"tf", "mh"},
 				Labservice: "testlab",
+				LogDir:     "my-logs",
 			},
 		},
 	}
 
 	for _, tc := range testCases {
 		t.Run(tc.name, func(t *testing.T) {
-			r := NewRunCommand(tc.units, tc.lsnexuses, tc.modes, tc.labservice)
-			if !cmp.Equal(r, tc.want) {
-				t.Errorf("NewRunCommand() = %v, want %v", r, tc.want)
+			r := NewRunCommand(tc.units, tc.lsnexuses, tc.modes, tc.labservice, tc.logDir)
+			if diff := cmp.Diff(r, tc.want, cmp.AllowUnexported(RunCommand{})); diff != "" {
+				t.Errorf("NewRunCommand() %q: diff %v", tc.name, diff)
 			}
 		})
 	}
@@ -100,23 +105,4 @@ func TestRunCommand_Run(t *testing.T) {
 		})
 	}
 
-}
-
-func TestNewHelpCommand(t *testing.T) {
-	t.Parallel()
-
-	r := NewHelpCommand()
-	if r == nil {
-		t.Errorf("NewHelpCommand() = nil, want non-nil")
-	}
-}
-
-func TestHelpCommand_Run(t *testing.T) {
-	t.Parallel()
-
-	r := NewHelpCommand()
-	err := r.Run(context.Background())
-	if err != nil {
-		t.Errorf("Run() error = %v, want nil", err)
-	}
 }
