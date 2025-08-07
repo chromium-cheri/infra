@@ -14,8 +14,9 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
-	"go.chromium.org/infra/cros/lib/duttopology/duts"
 	"go.chromium.org/tast/core/framework/protocol"
+
+	"go.chromium.org/infra/cros/lib/duttopology/duts"
 )
 
 // DutInfo stores information of a ChromeOS DUT.
