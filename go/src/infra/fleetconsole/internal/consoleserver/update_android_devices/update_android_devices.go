@@ -16,7 +16,7 @@ import (
 	omnilab_pubsub "go.chromium.org/infra/fleetconsole/omnilab/omnilab-pubsub"
 )
 
-func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_pubsub.MonitoredRecord) (err error) {
+func UpdateAndroidDevices(ctx context.Context, db *sql.DB, labResource *omnilab_pubsub.MonitoredRecord) (err error) {
 	if labResource.HostEntry == nil || labResource.HostEntry.Identifier == nil {
 		return errors.New("invalid lab resource: host or identifier is nil")
 	}
@@ -26,17 +26,17 @@ func UpdateAndroidDevices(ctx context.Context, tx *sql.Tx, labResource *omnilab_
 		return errors.Fmt("Invalid host, labResource: %v", labResource)
 	}
 
-	err = updateAndroidDevicesTable(ctx, tx, devices)
+	err = updateAndroidDevicesTable(ctx, db, devices)
 	if err != nil {
 		return err
 	}
 
-	err = deleteAndroidDevicesOfHostNotInList(ctx, tx, host.hostname, devices)
+	err = deleteAndroidDevicesOfHostNotInList(ctx, db, host.hostname, devices)
 	if err != nil {
 		return err
 	}
 
-	err = updateAndroidHostsTable(ctx, tx, host)
+	err = updateAndroidHostsTable(ctx, db, host)
 	if err != nil {
 		return err
 	}

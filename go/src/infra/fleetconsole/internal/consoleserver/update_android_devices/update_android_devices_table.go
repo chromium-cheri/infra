@@ -16,7 +16,7 @@ import (
 
 const FIELDS_PER_DEVICE = 6
 
-func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device) error {
+func updateAndroidDevicesTable(ctx context.Context, db *sql.DB, devices []device) error {
 	if len(devices) == 0 {
 		return nil
 	}
@@ -45,7 +45,7 @@ func updateAndroidDevicesTable(ctx context.Context, tx *sql.Tx, devices []device
 		values[i*FIELDS_PER_DEVICE+5] = device.hostname
 	}
 
-	_, err := tx.ExecContext(
+	_, err := db.ExecContext(
 		ctx,
 		query,
 		values...,
