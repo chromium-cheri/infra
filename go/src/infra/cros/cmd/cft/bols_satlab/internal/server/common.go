@@ -13,6 +13,7 @@ import (
 	"net"
 	"os"
 	"path/filepath"
+	"sync"
 
 	"google.golang.org/grpc"
 
@@ -36,14 +37,17 @@ type service struct {
 	port    int
 
 	// Initialized later.
-	logger *log.Logger
+	logger    *log.Logger
+	executors map[string]bols.CommandExecutor
+	mu        sync.Mutex
 }
 
 // New creates new server to perform.
 func New(ctx context.Context, logPath string, port int) (Server, error) {
 	a := &service{
-		logPath: logPath,
-		port:    port,
+		logPath:   logPath,
+		port:      port,
+		executors: make(map[string]bols.CommandExecutor),
 	}
 
 	return a, nil
