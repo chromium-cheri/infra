@@ -25,8 +25,9 @@ import (
 
 // Map of human-readable states to AMT power states.
 var powerStateMap = map[string]int{
-	"on":  2,
-	"off": 8,
+	"on":      2,
+	"restart": 5, // Power Cycle (Off - Soft)
+	"off":     8, // Off - Soft
 }
 
 // TODO(josephsussman): Check the namespace URI.

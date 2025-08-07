@@ -1330,12 +1330,12 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Power-off the DUT using AMT (ALWAYS_RUN)
+                        - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
-                            - state:off
+                            - state:restart
                           docs:
-                            - Ensure the DUT is powered-off using Intel AMT.
+                            - Power-cycle the DUT using Intel AMT.
                           conditions:
                             - name: Device has Intel AMT
                               exec_name: sample_pass
@@ -1392,72 +1392,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
-                        - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
+                        - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
                           exec_name: sample_sleep
                           exec_args:
-                            - sleep:10
-                        - name: Power-on the DUT using AMT (ALWAYS_RUN)
-                          exec_name: cros_flex_set_amt_power_state
-                          exec_args:
-                            - state:on
-                          docs:
-                            - Ensure the DUT is powered-on using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
-                            - name: Intel AMT is available (ALWAYS_RUN) (time:'1m31s')
-                              exec_name: cros_flex_amt_available
-                              docs:
-                                - Ping the AMT interface until it responds to pings.
-                              dependencies:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
+                            - sleep:30
                         - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_access
                           docs:
@@ -1508,72 +1446,6 @@ plans:
                           exec_name: sample_sleep
                           exec_args:
                             - sleep:10
-                        - name: Power-off the DUT using AMT (ALWAYS_RUN)
-                          exec_name: cros_flex_set_amt_power_state
-                          exec_args:
-                            - state:off
-                          docs:
-                            - Ensure the DUT is powered-off using Intel AMT.
-                          conditions:
-                            - name: Device has Intel AMT
-                              exec_name: sample_pass
-                              docs:
-                                - DUT is a Flex device with the AMT manager peripheral.
-                              dependencies:
-                                - name: Is Flex device (RUN_ONCE)
-                                  exec_name: dut_check_board
-                                  exec_args:
-                                    - string_values:aurora,reven
-                                    - invert_result:false
-                                  docs:
-                                    - Check that DUT is a Flex board
-                                - name: Are AMT details known (ALWAYS_RUN)
-                                  exec_name: cros_flex_amt_known
-                                  docs:
-                                    - Check if the DUT has the AMT manager peripheral.
-                                    - Does not verify the health of AMT itself.
-                                  conditions:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
-                            - name: Intel AMT is available (ALWAYS_RUN) (time:'1m31s')
-                              exec_name: cros_flex_amt_available
-                              docs:
-                                - Ping the AMT interface until it responds to pings.
-                              dependencies:
-                                - name: Device has Intel AMT
-                                  exec_name: sample_pass
-                                  docs:
-                                    - DUT is a Flex device with the AMT manager peripheral.
-                                  dependencies:
-                                    - name: Is Flex device (RUN_ONCE)
-                                      exec_name: dut_check_board
-                                      exec_args:
-                                        - string_values:aurora,reven
-                                        - invert_result:false
-                                      docs:
-                                        - Check that DUT is a Flex board
-                                    - name: Are AMT details known (ALWAYS_RUN)
-                                      exec_name: cros_flex_amt_known
-                                      docs:
-                                        - Check if the DUT has the AMT manager peripheral.
-                                        - Does not verify the health of AMT itself.
-                                      conditions:
-                                        - name: Is Flex device (RUN_ONCE)
-                                          exec_name: dut_check_board
-                                          exec_args:
-                                            - string_values:aurora,reven
-                                            - invert_result:false
-                                          docs:
-                                            - Check that DUT is a Flex board
-                        - name: Sleep 10 seconds (Allow to fail) (ALWAYS_RUN) (time:'11s')
-                          exec_name: sample_sleep
-                          exec_args:
-                            - sleep:10
                         - name: Direct USB-drive to servo host (ALWAYS_RUN) (time:'20s')
                           exec_name: servo_set
                           exec_args:
@@ -1596,12 +1468,12 @@ plans:
                                   dependencies:
                                     - name: Setup has servo info (RUN_ONCE)
                                       exec_name: dut_servo_host_present
-                        - name: Power-on the DUT using AMT (ALWAYS_RUN)
+                        - name: Power-cycle the DUT using AMT (ALWAYS_RUN)
                           exec_name: cros_flex_set_amt_power_state
                           exec_args:
-                            - state:on
+                            - state:restart
                           docs:
-                            - Ensure the DUT is powered-on using Intel AMT.
+                            - Power-cycle the DUT using Intel AMT.
                           conditions:
                             - name: Device has Intel AMT
                               exec_name: sample_pass
@@ -1658,6 +1530,10 @@ plans:
                                             - invert_result:false
                                           docs:
                                             - Check that DUT is a Flex board
+                        - name: Sleep 30 seconds (Allow to fail) (ALWAYS_RUN) (time:'31s')
+                          exec_name: sample_sleep
+                          exec_args:
+                            - sleep:30
                         - name: Wait to be accessible (ALWAYS_RUN) (time:'2m30s')
                           exec_name: cros_access
                           docs:
