@@ -1206,6 +1206,11 @@ func (s *SatlabRpcServiceServer) AddDuts(ctx context.Context, in *pb.AddDutsRequ
 	var pass = make([]*pb.AddDutsResponse_PassedData, 0, len(in.GetDuts()))
 
 	for _, d := range in.GetDuts() {
+		isAndroid := false
+		if d.Os == "android_desktop" {
+			isAndroid = true
+		}
+
 		// The buffer we want to get the command output
 		// we use this buffer to parse the deploy URL.
 		var buf bytes.Buffer
@@ -1218,6 +1223,7 @@ func (s *SatlabRpcServiceServer) AddDuts(ctx context.Context, in *pb.AddDutsRequ
 			Asset:       uuid.NewString(),
 			DeployTags:  []string{"satlab:true"},
 			ServoSerial: d.GetServoSerial(),
+			IsDesktop:   isAndroid,
 		}).TriggerRun(ctx, s.commandExecutor, &buf)
 		if err != nil {
 			fail = append(fail, &pb.AddDutsResponse_FailedData{
