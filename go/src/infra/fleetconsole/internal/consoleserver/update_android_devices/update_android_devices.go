@@ -72,9 +72,13 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 	}
 
 	hostState := "" //TODO (pietroscutta): parse the state into an enum
+	labName := ""
 	for _, res := range labResource.HostEntry.Attribute {
 		if res.Name == "status" {
 			hostState = res.Value // TODO: double check if this is right
+		}
+		if res.Name == "lab_location" {
+			hostState = res.Value
 		}
 	}
 
@@ -106,7 +110,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 
 			devices[id] = device{
 				id:        id,
-				labName:   labResource.HostEntry.Identifier["lab_name"],
+				labName:   labName,
 				hostGroup: host_group,
 				runTarget: runTarget,
 				state:     state,
