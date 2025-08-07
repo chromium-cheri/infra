@@ -12,8 +12,10 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/grpc/metadata"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 
+	"go.chromium.org/infra/cros/dutstate"
 	"go.chromium.org/infra/fleetconsole/api/fleetconsolerpc"
 	"go.chromium.org/infra/fleetconsole/bbclient"
 	"go.chromium.org/infra/libs/fleet/admintask"
@@ -31,12 +33,17 @@ const (
 	builderBucket         = "labpack_runner"
 	builderName           = "repair" // TODO: b/432058230 This will be overridden to "verify" if onlyVerify is true (not supported yet)
 	fleetConsoleClientTag = "client:fleet-console"
+	maxAutorepairTasks    = 50
 )
 
 func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, req *fleetconsolerpc.ScheduleAutorepairRequest) (_ *fleetconsolerpc.ScheduleAutorepairResponse, err error) {
 	defer func() { err = grpcutil.GRPCifyAndLogErr(ctx, err) }()
 	if len(req.UnitNames) == 0 {
 		return nil, fmt.Errorf("at least one unit name is required")
+	}
+
+	if len(req.UnitNames) > maxAutorepairTasks {
+		return nil, fmt.Errorf("cannot schedule more than %d autorepair jobs at once", maxAutorepairTasks)
 	}
 
 	ufsClient, err := frontend.ufsClient(ctx, frontend.IsProdEnvironment())
@@ -92,42 +99,37 @@ func (frontend *FleetConsoleFrontend) ScheduleAutorepair(ctx context.Context, re
 
 			md := metadata.Pairs(ufsutil.Namespace, frontend.inventoryNamespace)
 			callCtx := metadata.NewOutgoingContext(ctx, md)
+
+			var schedukeErr error
 			pools, err := device.GetPools(callCtx, ufsClient, unitName)
 			if err != nil {
-				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-					UnitName: unitName,
-					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-						ErrorMessage: fmt.Sprintf("failed to get pools for device %s: %v", unitName, err),
-					},
+				schedukeErr = fmt.Errorf("failed to get pools for device %s: %w", unitName, err)
+			} else if len(pools) == 0 {
+				schedukeErr = fmt.Errorf("no pools found for device %s", unitName)
+			} else {
+				pool := pools[0]
+				schedukeAPI, err := schedulers.NewSchedukeClientAsCredentialsForwarder(callCtx, pool)
+				if err != nil {
+					schedukeErr = fmt.Errorf("failed to create Scheduke client for device %s: %w", unitName, err)
+				} else {
+					localAdminClient.SchedukeClient = schedukeAPI
 				}
-				results[i] = scheduleResult
-				return
-			}
-			if len(pools) == 0 {
-				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-					UnitName: unitName,
-					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-						ErrorMessage: fmt.Sprintf("no pools found for device %s", unitName),
-					},
-				}
-				results[i] = scheduleResult
-				return
 			}
 
-			pool := pools[0]
-			schedukeAPI, err := schedulers.NewSchedukeClientAsCredentialsForwarder(callCtx, pool)
-			if err != nil {
-				scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
-					UnitName: unitName,
-					Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
-						ErrorMessage: fmt.Sprintf("failed to create Scheduke client for device %s: %v", unitName, err),
-					},
+			if schedukeErr != nil {
+				dutStateInfo := dutstate.Read(callCtx, ufsClient, unitName)
+				if dutStateInfo.State == dutstate.Unknown || dutStateInfo.State == dutstate.Ready {
+					scheduleResult := &fleetconsolerpc.ScheduleAutorepairResult{
+						UnitName: unitName,
+						Result: &fleetconsolerpc.ScheduleAutorepairResult_ErrorMessage{
+							ErrorMessage: schedukeErr.Error(),
+						},
+					}
+					results[i] = scheduleResult
+					return
 				}
-				results[i] = scheduleResult
-				return
+				logging.Warningf(callCtx, "%s, but proceeding as device is in state %s", schedukeErr.Error(), dutStateInfo.State)
 			}
-
-			localAdminClient.SchedukeClient = schedukeAPI
 
 			repairTaskRequest := &admintask.RepairTaskRequest{
 				Task:       task,
