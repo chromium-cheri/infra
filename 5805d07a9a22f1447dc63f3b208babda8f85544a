@@ -46,6 +46,47 @@
       },
       "revId": "5805d07a9a22f1447dc63f3b208babda8f85544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de97168_6dabd9ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-07T02:48:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a6f77dc6_2f14fd83",
+      "range": {
+        "startLine": 7,
+        "startChar": 26,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "5805d07a9a22f1447dc63f3b208babda8f85544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07461fb_82a92251",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-07T02:48:57Z",
+      "side": 1,
+      "message": "Please add a bug for Android build support.",
+      "revId": "5805d07a9a22f1447dc63f3b208babda8f85544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
