@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "7d79a2150e5603f7be6ad39dcc90d5702d4f43c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16dd00b5_f94ee022",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2025-08-07T11:54:37Z",
+      "side": 1,
+      "message": "It would be helpful to add a comment explaining the priority direction, i.e., whether a higher value corresponds to a higher or lower priority.",
+      "range": {
+        "startLine": 107,
+        "startChar": 65,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "7d79a2150e5603f7be6ad39dcc90d5702d4f43c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
