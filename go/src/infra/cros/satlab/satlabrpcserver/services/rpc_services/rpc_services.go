@@ -567,6 +567,11 @@ func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRe
 		return nil, err
 	}
 
+	targetType := in.TargetType
+	if in.AndroidDesktop && targetType == "" {
+		targetType = site.DefaultTargetType
+	}
+
 	r := &run.Run{
 		Suite:            in.GetSuite(),
 		Model:            in.GetModel(),
@@ -585,7 +590,10 @@ func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRe
 		TestNameIncludes: in.GetTestNameIncludes(),
 		TestNameExcludes: in.GetTestNameExcludes(),
 		Desktop:          in.AndroidDesktop,
+		TargetType:       targetType,
+		MaxInShard:       in.MaxShard,
 	}
+	logging.Infof(ctx, "run suite: %v", r)
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {
 		logging.Errorf(ctx, "gRPC Service error: run_suite: %w", err)
@@ -1271,6 +1279,11 @@ func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTest
 		return nil, err
 	}
 
+	targetType := in.TargetType
+	if in.AndroidDesktop && targetType == "" {
+		targetType = site.DefaultTargetType
+	}
+
 	r := &run.Run{
 		Board:         in.GetBoard(),
 		Model:         in.GetModel(),
@@ -1284,6 +1297,9 @@ func (s *SatlabRpcServiceServer) RunTestPlan(ctx context.Context, in *pb.RunTest
 		CFT:           in.GetCft(),
 		TRV2:          in.GetTrv2(),
 		UploadToCpcon: in.GetUploadToCpcon(),
+		Desktop:       in.AndroidDesktop,
+		TargetType:    targetType,
+		MaxInShard:    in.MaxShard,
 	}
 
 	buildLink, err := r.TriggerRun(ctx)
