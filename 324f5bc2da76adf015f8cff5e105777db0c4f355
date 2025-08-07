@@ -57,6 +57,30 @@
       },
       "revId": "324f5bc2da76adf015f8cff5e105777db0c4f355",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393d4df3_67da17ad",
+        "filename": "go/src/infra/cros/lib/duttopology/duts/dut_info.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-07T20:16:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8893b6f_7214c146",
+      "range": {
+        "startLine": 29,
+        "startChar": 36,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "324f5bc2da76adf015f8cff5e105777db0c4f355",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
