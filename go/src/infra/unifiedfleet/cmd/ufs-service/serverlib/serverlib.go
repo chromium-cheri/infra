@@ -23,6 +23,8 @@ import (
 	"go.chromium.org/luci/server/gaeemulation"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/router"
+	"go.chromium.org/luci/server/tq"
+	_ "go.chromium.org/luci/server/tq/txn/datastore"
 
 	version_compare "go.chromium.org/infra/libs/version"
 	"go.chromium.org/infra/unifiedfleet/app/acl"
@@ -41,6 +43,7 @@ const rejectCallforNamespace = false
 func Modules() []module.Module {
 	return []module.Module{
 		gaeemulation.NewModuleFromFlags(),
+		tq.NewModuleFromFlags(),
 	}
 }
 
