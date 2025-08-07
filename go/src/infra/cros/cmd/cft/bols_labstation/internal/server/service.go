@@ -338,7 +338,7 @@ func (s *service) WriteFileByBlock(stream bols.BolsService_WriteFileByBlockServe
 // call to "dd".
 func (s *service) ReadFileByBlock(*bols.ReadFileByBlockRequest, bols.BolsService_ReadFileByBlockServer) error {
 	// TODO: check if we really need this function.
-	return status.Error(codes.Unimplemented, "method ReadFileByBlock not implemented")
+	return status.Errorf(codes.Unimplemented, "method ReadFileByBlock not implemented")
 }
 
 // RunMount runs the "mount" command on the labstation.
@@ -567,30 +567,13 @@ func (s *service) EchoServod(ctx context.Context, req *bols.EchoServodRequest) (
 
 // GetServoTopology gets the servo topology.
 func (s *service) GetServoTopology(ctx context.Context, req *bols.GetServoTopologyRequest) (*bols.GetServoTopologyResponse, error) {
-	servoSerial := req.GetStationId().GetServoSerial()
-	s.logger.Println("Receive GetServoTopology Request for ", servoSerial)
-	allDevicePathSlice, err := s.allSerialFilePaths(ctx, servoSerial)
+	s.logger.Println("Receive GetServoTopology Request for ", req.GetStationId().GetServoSerial())
+	topology, err := s.bolsExecutor.GetServoTopology(ctx, req.GetStationId().GetServoSerial())
 	if err != nil {
-		return nil, s.logAndReturnErr(
-			fmt.Errorf("failed to list of devices: %w", err))
-	}
-	var root *bols.ServoTopologyItem
-	var children []*bols.ServoTopologyItem
-	for _, device := range allDevicePathSlice {
-		s.logger.Println("GetServoTopology this device ", device)
-		item := s.readDeviceInfo(ctx, filepath.Dir(device))
-		if item.GetSerial() == servoSerial {
-			root = item
-		} else {
-			children = append(children, item)
-		}
+		return nil, s.logAndReturnErr(fmt.Errorf("failed to get servo topology: %w", err))
 	}
 	s.logger.Println("Served GetServoTopology Request Successfully")
-
-	return &bols.GetServoTopologyResponse{
-		Root:     root,
-		Children: children,
-	}, nil
+	return topology, nil
 }
 
 // UpdateServoFirmware update the firmware of a servo device.
@@ -741,26 +724,26 @@ func (s *service) RunFlashEC(ctx context.Context, req *bols.RunFlashECRequest) (
 
 // GetDolosVersion returns the current dolos version.
 func (s *service) GetDolosVersion(context.Context, *bols.GetDolosVersionRequest) (*bols.GetDolosVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDolosVersion not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDolosVersion not implemented")
 }
 
 // UpdateDolosVersion will update the Dolos version if version does
 // not match expected one.
 func (s *service) UpdateDolosVersion(context.Context, *bols.UpdateDolosVersionRequest) (*bols.UpdateDolosVersionResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method UpdateDolosVersion not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method UpdateDolosVersion not implemented")
 }
 
 // GetDolosStatus read the status of the Dolos.
 func (s *service) GetDolosStatus(context.Context, *bols.GetDolosStatusRequest) (*bols.GetDolosStatusResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetDolosStatus not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method GetDolosStatus not implemented")
 }
 
 // FindDolosUART finds the UART of the Dolos.
 func (s *service) FindDolosUART(context.Context, *bols.FindDolosUARTRequest) (*bols.FindDolosUARTResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method FindDolosUART not implemented")
+	return nil, status.Errorf(codes.Unimplemented, "method FindDolosUART not implemented")
 }
 
-// logAndReturnErr logs the error and returns it.
+// FindDolosUART finds the UART of the Dolos.
 func (s *service) logAndReturnErr(err error) error {
 	if s.logger == nil {
 		return err
