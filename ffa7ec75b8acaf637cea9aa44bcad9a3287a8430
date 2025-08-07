@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c82cedb_e83ce488",
+        "filename": "go/src/infra/unifiedfleet/internal/cron/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-07T17:55:43Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"inteval\" is a possible misspelling of \"interval\".\n\nTo bypass Spellchecker, add ...\n\n\"inteval\" is a possible misspelling of \"interval\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 37,
+        "startChar": 54,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "ffa7ec75b8acaf637cea9aa44bcad9a3287a8430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f73227e5_a76e177f",
