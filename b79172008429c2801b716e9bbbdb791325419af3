@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028f46cf_d2bb0b0e",
+        "filename": "go/src/infra/cros/satlab/common/services/build_service/build_service_impl.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1541512
+      },
+      "writtenOn": "2025-08-07T05:57:26Z",
+      "side": 1,
+      "message": "Is it required to check?",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 2
+      },
+      "revId": "b79172008429c2801b716e9bbbdb791325419af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
