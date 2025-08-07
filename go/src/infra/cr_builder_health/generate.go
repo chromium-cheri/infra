@@ -236,7 +236,6 @@ func calculateIntermediateHealthScores(buildCtx context.Context, rows []Row, src
 				continue
 			}
 
-			sortProblemSpecs(builderSpec.ProblemSpecs) // to give lower scores precedence
 			for _, problemSpec := range builderSpec.ProblemSpecs {
 				if problemSpec.Thresholds.Default == "_default" {
 					// default set, check if any other thresholds erroneously specified
@@ -421,9 +420,9 @@ func scoreExplanation(row Row, srcConfigs map[string]SrcConfig) string {
 					if problemSpec.Score == row.HealthScore {
 						explanation := ""
 						for _, metric := range row.Metrics {
-							if metric.HealthScore != 0 {
+							if metric.HealthScore != UNSET_SCORE && metric.HealthScore != HEALTHY_SCORE {
 								if explanation != "" {
-									explanation += "#013;"
+									explanation += ";"
 								}
 								explanation += fmt.Sprintf("%s of %.2f exceeded the threshold of %.2f for %d days", metric.Type, metric.Value, metric.Threshold, problemSpec.PeriodDays)
 							}
