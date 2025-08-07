@@ -178,6 +178,9 @@ func runGoTests(ctx context.Context, spec *buildSpec, shard testShard, ports []*
 	jsonDumpFile := filepath.Join(spec.workdir, "dist.testjson")
 	testCmd := spec.wrapTestCmd(ctx, spec.distTestCmd(ctx, gorootSrc, "", tests), jsonDumpFile)
 	if err := cmdStepRun(ctx, "go tool dist test -json", testCmd, false, jsonDumpFile); err != nil {
+		if _, dumpError := os.Stat(jsonDumpFile); errors.Is(dumpError, fs.ErrNotExist) {
+			err = infraWrap(err) // Failure is deemed to be an infrastructure failure.
+		}
 		return attachTestsFailed(err)
 	}
 	return nil
@@ -450,6 +453,9 @@ Testing any Go packages inside such modules is not supported.`, m.Path, m.RepoRe
 		jsonDumpFile := filepath.Join(spec.workdir, "go.testjson")
 		testCmd := spec.wrapTestCmd(ctx, spec.goCmd(ctx, m.RootDir, spec.goTestArgs("./...")...), jsonDumpFile)
 		if err := cmdStepRun(ctx, fmt.Sprintf("test %s module", m.Path), testCmd, false, jsonDumpFile); err != nil {
+			if _, dumpError := os.Stat(jsonDumpFile); errors.Is(dumpError, fs.ErrNotExist) {
+				err = infraWrap(err) // Failure is deemed to be an infrastructure failure.
+			}
 			testErrors = append(testErrors, err)
 		}
 	}
