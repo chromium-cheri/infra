@@ -15,6 +15,8 @@ import (
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
 	"go.chromium.org/tast/core/framework/protocol"
+
+	"go.chromium.org/infra/cros/lib/duttopology/duts"
 )
 
 // DutInfo stores information of a ChromeOS DUT.
@@ -540,43 +542,7 @@ func Devices(req *api.CrosTestRequest) []*labapi.Dut {
 
 // DerviceSerials extracts serial information of all devices from a requests test.
 func DerviceSerials(req *api.CrosTestRequest) ([]string, error) {
-	var serials []string
-	primary := req.GetPrimary()
-	serial, err := deviceSerial(primary.GetDut())
-	if err != nil {
-		return nil, fmt.Errorf("failed to get serial information from primary dut: %w", err)
-	}
-	if serial != "" {
-		serials = append(serials, serial)
-	}
-	for _, c := range req.GetCompanions() {
-		serial, err := dutIP(c.GetDut())
-		if err != nil {
-			return nil, fmt.Errorf("failed to get serial information from companion dut: %w", err)
-		}
-		if serial != "" {
-			serials = append(serials, serial)
-		}
-	}
-	return serials, nil
-}
-
-// deviceSerial extract the serial informaiton of a dut.
-func deviceSerial(dut *labapi.Dut) (string, error) {
-	if dut.GetDevboard() != nil {
-		// Ignore DUT address if the devboard server is set.
-		return "", nil
-	}
-	if dut.GetAndroid() != nil {
-		return dut.GetAndroid().GetSerialNumber(), nil
-	}
-	crosSSH := dut.GetChromeos().GetSsh()
-	if crosSSH == nil {
-		return "", fmt.Errorf("DUT does not have end point information: %v", dut)
-	}
-	// TODO: need to figure out to handle none non-default port.
-	// Currently, we assume chromeos device serial is always <ip>:5555.
-	return fmt.Sprintf("%s:5555", crosSSH.Address), nil
+	return duts.ExtractSerials(Devices(req))
 }
 
 // Returns a list of all lsnexus endpoints in a request, both companion and primary.
