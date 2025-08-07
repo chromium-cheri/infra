@@ -12,6 +12,8 @@ import (
 
 	"go.chromium.org/chromiumos/config/go/test/api"
 	labapi "go.chromium.org/chromiumos/config/go/test/lab/api"
+
+	"go.chromium.org/infra/cros/lib/duttopology"
 )
 
 const (
@@ -39,24 +41,21 @@ func BuildCustomTestCommand(logger *log.Logger, testType string, tests []*api.Te
 		}
 	}
 
-	// Add devices
-	for _, s := range serials {
-		cmd = append(cmd, "-s", s)
+	// This logic is shared with ATE.
+	// Please add logic to NewTradefedConfig if it is critical as the logic is shared with ATE.
+	var lsnexuses []*labapi.IpEndpoint
+	if servo != nil && servo.GetState() != labapi.PeripheralState_BROKEN {
+		lsnexuses = append(lsnexuses, lsnexus)
 	}
+	tf := duttopology.NewTradefedConfig(serials, lsnexuses)
+	cmd = append(cmd, tf.CMDParams...)
 
+	// Servo is provided temporarily as testing is planned to be moved to LsNexus.
 	if servo != nil && servo.ServodAddress != nil && servo.ServodAddress.Address != "" && servo.ServodAddress.Port != 0 {
 		cmd = append(cmd,
 			"--invocation-data", fmt.Sprintf("servo.host=%s", servo.ServodAddress.Address),
 			"--invocation-data", fmt.Sprintf("servo.port=%d", servo.ServodAddress.Port),
 		)
 	}
-
-	if lsnexus != nil && servo != nil && servo.GetState() != labapi.PeripheralState_BROKEN {
-		cmd = append(cmd,
-			"--invocation-data", fmt.Sprintf("lsnexus_primary.host=%s", lsnexus.GetAddress()),
-			"--invocation-data", fmt.Sprintf("lsnexus_primary.port=%d", lsnexus.GetPort()),
-		)
-	}
-
 	return cmd
 }
