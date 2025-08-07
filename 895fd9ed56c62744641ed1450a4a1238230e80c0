@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1b6457b_f9f2518b",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T00:39:47Z",
+      "side": 1,
+      "message": "Thank you, I will make the change.",
+      "parentUuid": "deda842d_7cf206ff",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48885b2d_becde757",
         "filename": "go/src/infra/cros/satlab/common/services/android_services/branches_service.go",
         "patchSetId": 12
@@ -143,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b04000b1_7819bb45",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/target_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T00:39:47Z",
+      "side": 1,
+      "message": "The `formTargetAPIURL` won\u0027t return an error here because it just use `fmt.Sprintf` to replace the `branch` parameter. I think here we don\u0027t need to add this code.",
+      "parentUuid": "f45eb5eb_d6e4f530",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb7bd13f_d736903b",
         "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
         "patchSetId": 12
@@ -154,6 +202,30 @@
       "writtenOn": "2025-08-06T22:07:25Z",
       "side": 1,
       "message": "nit:\n```\n\tif err !\u003d nil {\n\t\treturn nil, fmt.Errorf(\"failed to open zip archive from response for %q: %w\", requestURL, err)\n\t}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4aaae67_65bf9b82",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T00:39:47Z",
+      "side": 1,
+      "message": "Thank you, I will make the change.",
+      "parentUuid": "fb7bd13f_d736903b",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -189,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b25ed00_719759f0",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T00:39:47Z",
+      "side": 1,
+      "message": "Thank you, I will make the change.",
+      "parentUuid": "791c1df2_27c91342",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3028a310_169eee07",
         "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
         "patchSetId": 12
@@ -200,6 +296,30 @@
       "writtenOn": "2025-08-06T22:07:25Z",
       "side": 1,
       "message": "nit:\n```\nif err !\u003d nil {\n\t\t\t\treturn nil, fmt.Errorf(\"failed to read content of %q in zip archive: %w\", filename, err)\n\t\t\t}\n```",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 4
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a65453e_2c208f11",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T00:39:47Z",
+      "side": 1,
+      "message": "Thank you, I will make the change.",
+      "parentUuid": "3028a310_169eee07",
       "range": {
         "startLine": 63,
         "startChar": 3,
