@@ -9,6 +9,7 @@ import (
 	"database/sql"
 	"fmt"
 	"slices"
+	"strings"
 	"time"
 
 	"go.chromium.org/luci/common/logging"
@@ -76,7 +77,9 @@ func GetLabels(ctx context.Context, dbConn *sql.DB, realms []string) (map[string
 		}
 
 		// Ordering to have deterministic results
-		slices.Sort(out)
+		slices.SortFunc(out, func(a, b string) int {
+			return strings.Compare(strings.ToLower(a), strings.ToLower(b))
+		})
 		return &fleetconsolerpc.LabelValues{Values: out}
 	}), nil
 }
@@ -141,7 +144,9 @@ func GetBaseDimensions(ctx context.Context, dbConn *sql.DB, realms []string) (ma
 		out = append(out, in.Values...)
 
 		// Ordering to have deterministic results
-		slices.Sort(out)
+		slices.SortFunc(out, func(a, b string) int {
+			return strings.Compare(strings.ToLower(a), strings.ToLower(b))
+		})
 		return &fleetconsolerpc.LabelValues{Values: out}
 	}), nil
 }
