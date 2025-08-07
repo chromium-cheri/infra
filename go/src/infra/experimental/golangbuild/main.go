@@ -137,6 +137,8 @@
 //     precomputed weights to achieve a better balance of work across shards.
 //   - luci.best_effort_platform: set by LUCI on less-supported platforms.
 //     Affects which tools are downloaded from CIPD.
+//   - luci.buildbucket.canary_software: set by LUCI for select builds that run on
+//     a canary version of LUCI and pick canary versions of LUCI tool dependencies.
 //
 // ## Set up gomote environment locally
 //
@@ -280,7 +282,7 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	}
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, st.Build().GetInfra(), inputs, experiments)
 	if err != nil {
 		return nil, err
 	}
