@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "760872b8_0a1638e7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-07T02:34:59Z",
+      "side": 1,
+      "message": "should we pass reapi addr to auth.New and use PerRPCCredentails (if set) instead of tokenSource ?",
+      "revId": "f7f599522a53c305bb278dd7f277fcd9ffe3b87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3404146b_bddb00d3",
