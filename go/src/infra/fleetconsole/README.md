@@ -2,8 +2,8 @@
 
 Googlers, for broad docs on the Fleet Console, see: go/fleet-console
 
-This directory hosts the code for the backend of the Fleet Console UI, a
-unified UI for managing machines in the fleet.
+This directory hosts the code for the backend of the Fleet Console UI, a unified
+UI for managing machines in the fleet.
 
 ## How to run locally
 
@@ -31,31 +31,32 @@ make run-local-db
 
 ### Without Docker (macOS with Homebrew)
 
-If you are unable to use Docker, you can set up a local PostgreSQL database using Homebrew.
+If you are unable to use Docker, you can set up a local PostgreSQL database
+using Homebrew.
 
-1. **Install PostgreSQL:**
+1.  **Install PostgreSQL:**
 
     ```sh
     brew install postgresql
     ```
 
-2. **Start the PostgreSQL service:**
+2.  **Start the PostgreSQL service:**
 
     ```sh
     brew services start postgresql
     ```
 
-3. **Set the password for the default `postgres` user:**
-    The application expects the password to be `password`.
+3.  **Set the password for the default `postgres` user:** The application
+    expects the password to be `password`.
 
     ```sh
     psql -d postgres -c "ALTER USER postgres WITH PASSWORD 'password';"
     ```
 
-4. **Run database migrations:**
-    Follow the instructions in the [Run migrations](#migrations-local) section.
+4.  **Run database migrations:** Follow the instructions in the
+    [Run migrations](#migrations-local) section.
 
-5. **Run the web server:**
+5.  **Run the web server:**
 
     ```sh
     make build
@@ -64,7 +65,8 @@ If you are unable to use Docker, you can set up a local PostgreSQL database usin
 
 ### Hot reloading
 
-To run the server in development mode with hot-reloading, first install the necessary tools:
+To run the server in development mode with hot-reloading, first install the
+necessary tools:
 
 ```sh
 make tools
@@ -76,7 +78,8 @@ Then, run the server with:
 make dev-local-db
 ```
 
-This will automatically rebuild and restart the server when you make changes to the code.
+This will automatically rebuild and restart the server when you make changes to
+the code.
 
 ### Connecting to the dev db
 
@@ -105,8 +108,10 @@ EOF
 
 ### Run the web client
 
-* See: [Milo UI docs on running / building code](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/local_development_workflows.md)
-* Client code dir: <https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/>
+*   See:
+    [Milo UI docs on running / building code](https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/docs/guides/local_development_workflows.md)
+*   Client code dir:
+    <https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/go.chromium.org/luci/milo/ui/src/fleet/>
 
 ## How to manually test
 
@@ -154,7 +159,8 @@ Run go test ./...
 
 Run `make debug-server` to build an executable with dlv debug options
 
-After, start an instance of server. eg local sqldb connection pointing to ufs dev:
+After, start an instance of server. eg local sqldb connection pointing to ufs
+dev:
 
 ```
 dlv exec ./fleetconsoleserver -- \
@@ -163,22 +169,24 @@ dlv exec ./fleetconsoleserver -- \
 -ufs-addr ufs.api.cr.dev:443
 ```
 
-Then add any necessary break points with `b file:line` or `b file.function`. Start the server with `c`
+Then add any necessary break points with `b file:line` or `b file.function`.
+Start the server with `c`
 
-In a separate session, run your console server command.
-Go back to server instance and debug. Here are a few useful debugging commands in dlv:
-- `c`: continue until the next breakpoint
-- `n`: go to the next line
-- `step`: step into a function
-- `locals`: list all the local variables and their values
-- `args`: list all args and their values
-- `p [variable]`: list the value of variable
+In a separate session, run your console server command. Go back to server
+instance and debug. Here are a few useful debugging commands in dlv: - `c`:
+continue until the next breakpoint - `n`: go to the next line - `step`: step
+into a function - `locals`: list all the local variables and their values -
+`args`: list all args and their values - `p [variable]`: list the value of
+variable
 
-`dlv` is a forward debugger, meaning you can't step back in time once you execute a line. However, you could install necessary extensions to add revert step or step back in time.
+`dlv` is a forward debugger, meaning you can't step back in time once you
+execute a line. However, you could install necessary extensions to add revert
+step or step back in time.
 
 ## Run migrations
 
-In order to run migrations you need python installed. You can either do that using your OS package manager or using the version distributed in depot_tools:
+In order to run migrations you need python installed. You can either do that
+using your OS package manager or using the version distributed in depot_tools:
 
 ```sh
 alias python=/your/infra/directory/depot_tools/vpython3
@@ -216,7 +224,8 @@ Run migrations specifying `env=dev`
 alembic -x env=dev upgrade head
 ```
 
-If you get an error make sure you are logged in gcloud cli for your application-default
+If you get an error make sure you are logged in gcloud cli for your
+application-default
 
 ```sh
 gcloud auth application-default login
@@ -236,7 +245,8 @@ Run migrations specifying `env=prod`
 alembic -x env=prod upgrade head
 ```
 
-If you get an error make sure you are logged in gcloud cli for your application-default
+If you get an error make sure you are logged in gcloud cli for your
+application-default
 
 ```sh
 gcloud auth application-default login
@@ -244,7 +254,8 @@ gcloud auth application-default login
 
 ## How to deploy
 
-Deployment configs are hosted in the [infradata repo](https://chrome-internal.googlesource.com/infradata/cloud-run/+/refs/heads/main/projects/fleet-console/)
+Deployment configs are hosted in the
+[infradata repo](https://chrome-internal.googlesource.com/infradata/cloud-run/+/refs/heads/main/projects/fleet-console/)
 
 ### Terraform
 
@@ -267,16 +278,16 @@ terraform apply
 
 ### Backend
 
+#### Push to dev
+
 When a new cl is submitted it's automatically uploaded to dev.
 
-To push to prod
+#### Push to prod
 
-```sh
-cd /your/infra/directory/data/cloud-run
-./scripts/promote.py --canary --stable --commit fleet-console
+To push dev to prod, use
+[Fleet Console backend promoter](https://luci-scheduler.appspot.com/jobs/infra-internal/fleet-console-backend-promoter).
 
-git cl upload
-```
+#### Environment changes
 
 If you need to make change to the deployment environment
 
@@ -310,12 +321,16 @@ From here you can simply make the required edits and submit a new cl
 
 ### Dev
 
-* Dev instance URL: <https://fleet-console-dev-1037063051440.us-central1.run.app>
+*   Dev instance URL:
+    <https://fleet-console-dev-1037063051440.us-central1.run.app>
 
-[fleet-console-dev](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-dev/metrics?inv=1&invt=Abh2rA&project=fleet-console-dev) is deployed automatically after CLs land.
+[fleet-console-dev](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-dev/metrics?inv=1&invt=Abh2rA&project=fleet-console-dev)
+is deployed automatically after CLs land.
 
 ### Prod
 
-* Prod instance URL: <https://fleet-console-prod-1012156191214.us-central1.run.app>
+*   Prod instance URL:
+    <https://fleet-console-prod-1012156191214.us-central1.run.app>
 
-[fleet-console-prod](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-prod/metrics?inv=1&invt=Abh2rA&project=fleet-console-prod) must have deployment triggered using a CL.
+[fleet-console-prod](https://pantheon.corp.google.com/run/detail/us-central1/fleet-console-prod/metrics?inv=1&invt=Abh2rA&project=fleet-console-prod)
+must have deployment triggered using a CL.
