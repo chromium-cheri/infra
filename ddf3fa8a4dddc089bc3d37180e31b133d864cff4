@@ -34,6 +34,24 @@
       "parentUuid": "99dc0d58_43ecc949",
       "revId": "ddf3fa8a4dddc089bc3d37180e31b133d864cff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906427c7_d64994d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-07T18:31:50Z",
+      "side": 1,
+      "message": "I changed it to 100 to be consistent with the frontend UI!",
+      "parentUuid": "714be255_46c6750e",
+      "revId": "ddf3fa8a4dddc089bc3d37180e31b133d864cff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
