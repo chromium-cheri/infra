@@ -127,9 +127,9 @@ func (c *run) run(ctx context.Context) error {
 	var credential cred.Cred
 	var err error
 	if !c.reopt.IsValid() {
-		return errors.New("project ID is not specified")
+		return errors.New("reapi option is invalid")
 	}
-	credential, err = cred.New(ctx, c.authOpts)
+	credential, err = cred.New(ctx, c.reopt.ServiceURI(), c.authOpts)
 	if err != nil {
 		return err
 	}

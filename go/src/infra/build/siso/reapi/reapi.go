@@ -175,6 +175,25 @@ func (o Option) NeedCred() bool {
 	return true
 }
 
+// ServiceURI returns service uri (capabilities) for PerRPCCredentials
+// to check auth in cred.New
+func (o Option) ServiceURI() string {
+	uri := o.Address
+	if uri == "" {
+		return ""
+	}
+	if !strings.HasPrefix(uri, "http") {
+		method := "http"
+		if strings.HasSuffix(uri, ":443") {
+			method = "https"
+			uri = strings.TrimSuffix(uri, ":443")
+		}
+		uri = fmt.Sprintf("%s://%s", method, uri)
+	}
+	uri += "/build.bazel.remote.execution.v2.Capabilities"
+	return uri
+}
+
 type grpcClientConn interface {
 	grpc.ClientConnInterface
 	io.Closer

@@ -127,11 +127,11 @@ func (c *run) run(ctx context.Context) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer signals.HandleInterrupt(ctx, cancel)()
 
-	projectID := c.reopt.UpdateProjectID(c.projectID)
+	c.reopt.UpdateProjectID(c.projectID)
 	var credential cred.Cred
 	var err error
-	if projectID != "" {
-		credential, err = cred.New(ctx, c.authOpts)
+	if c.reopt.IsValid() {
+		credential, err = cred.New(ctx, c.reopt.ServiceURI(), c.authOpts)
 		if err != nil {
 			return err
 		}
