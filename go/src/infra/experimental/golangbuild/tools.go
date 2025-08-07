@@ -25,20 +25,22 @@ import (
 // running on. Namely:
 // - For non-Windows, a C/C++ toolchain
 const cipdBuildDeps = `
+@Subdir bin
+infra/tools/result_adapter/${platform} latest
+
 @Subdir
 infra/3pp/tools/git/${platform} version:2@2.39.2.chromium.11
+
 @Subdir cc/${os=windows}
 golang/third_party/llvm-mingw-msvcrt/${platform} latest
 `
 
 // CIPD tool dependencies only. Used for coordinator builds.
-const cipdToolDeps = `
-@Subdir bin
-infra/tools/bb/${platform} latest
-infra/tools/rdb/${platform} latest
-infra/tools/luci/cas/${platform} latest
-infra/tools/result_adapter/${platform} latest
-`
+//
+// Note: This list is short because most of the CIPD tool dependencies
+// are provided to us by the parent process placing pinned versions in
+// PATH.
+const cipdToolDeps = ""
 
 // CIPD dependency for Xcode.
 const cipdXcodeDep = `
@@ -46,6 +48,7 @@ const cipdXcodeDep = `
 infra/tools/mac_toolchain/${platform} latest
 `
 
+// installTools installs tools.
 func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
 	step, ctx := build.StartStep(ctx, "install tools")
 	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
