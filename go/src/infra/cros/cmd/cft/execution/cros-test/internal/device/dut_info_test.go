@@ -498,10 +498,28 @@ func TestDeviceSerials(t *testing.T) {
 					},
 				},
 			},
+			{
+				Dut: &labapi.Dut{
+					Id: &labapi.Dut_Id{Value: "DevBoard1"},
+					DutType: &labapi.Dut_Devboard_{
+						Devboard: &labapi.Dut_Devboard{},
+					},
+				},
+			},
+			{
+				Dut: &labapi.Dut{
+					Id: &labapi.Dut_Id{Value: "Dut2"},
+					DutType: &labapi.Dut_Chromeos{
+						Chromeos: &labapi.Dut_ChromeOS{
+							Ssh: &labapi.IpEndpoint{Address: "host2", Port: 22},
+						},
+					},
+				},
+			},
 		},
 	}
 
-	wanted := []string{"host1:5555", "ABC123"}
+	wanted := []string{"host1:5555", "ABC123", "host2:5555"}
 	got, err := DerviceSerials(req)
 	if err != nil {
 		t.Error("failed to call DerviceSerials mismatch", err)
