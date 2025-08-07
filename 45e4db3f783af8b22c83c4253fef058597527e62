@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6976f2_a4cf4296",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-07T22:42:44Z",
+      "side": 1,
+      "message": "Nit: Include servoSerial in the error message for better debugging here and in other relevant error messages.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "45e4db3f783af8b22c83c4253fef058597527e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a160537_1df73a9a",
+        "filename": "go/src/infra/cros/lib/bols/bols_executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1526722
+      },
+      "writtenOn": "2025-08-07T22:42:44Z",
+      "side": 1,
+      "message": "Its better to check the length of servoHubParts before accessing it.",
+      "range": {
+        "startLine": 148,
+        "startChar": 1,
+        "endLine": 148,
+        "endChar": 61
+      },
+      "revId": "45e4db3f783af8b22c83c4253fef058597527e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
