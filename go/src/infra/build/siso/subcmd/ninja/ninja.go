@@ -564,7 +564,7 @@ func (c *ninjaCmdRun) run(ctx context.Context) (stats build.Stats, err error) {
 		// TODO: can be async until cred is needed?
 		spin := ui.Default.NewSpinner()
 		spin.Start("init credentials by %q", c.authOpts.Type)
-		credential, err = cred.New(ctx, c.authOpts)
+		credential, err = cred.New(ctx, c.reopt.ServiceURI(), c.authOpts)
 		if err != nil {
 			spin.Stop(errors.New(""))
 			return stats, err

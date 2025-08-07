@@ -48,7 +48,7 @@ func (r *authCheckRun) Run(a subcommands.Application, args []string, env subcomm
 		fmt.Fprintf(a.GetErr(), "%s: position arguments not expected\n", a.GetName())
 		return 1
 	}
-	credential, err := cred.New(ctx, r.authOpts)
+	credential, err := cred.New(ctx, r.reopt.ServiceURI(), r.authOpts)
 	if err != nil {
 		fmt.Printf("auth error: %v\n", err)
 		return 1
