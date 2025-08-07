@@ -85,6 +85,30 @@
       },
       "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffa37e5c_a992a06c",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-07T17:28:55Z",
+      "side": 1,
+      "message": "How do we differentiate between the setup for Labqual and the one above that runs MHVerifConfig()?",
+      "parentUuid": "b5c5fc11_ffca420a",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 31
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
