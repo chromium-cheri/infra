@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cad5377_bb72ab90",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-07T05:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a274e4b_f78f4bbc",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 23
+      },
+      "revId": "bbe874ec09796d9610efc27166c7e5242c2ef4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac78e87_0c0924ad",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-08-07T05:13:46Z",
       "side": 1,
       "message": "Better to include this in retruend error?",
+      "range": {
+        "startLine": 733,
+        "startChar": 4,
+        "endLine": 733,
+        "endChar": 7
+      },
+      "revId": "bbe874ec09796d9610efc27166c7e5242c2ef4f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e7f896_bb834b1f",
+        "filename": "go/src/infra/build/siso/subcmd/ninja/ninja.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 733,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-07T05:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac78e87_0c0924ad",
       "range": {
         "startLine": 733,
         "startChar": 4,
