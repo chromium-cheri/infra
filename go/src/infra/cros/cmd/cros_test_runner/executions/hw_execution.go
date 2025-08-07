@@ -242,7 +242,7 @@ func executeHwTests(
 	hwTestConfig := configs.NewTrv2ExecutionConfig(configs.HwTestExecutionConfigType, cmdCfg, sk, req.GetStepsConfig())
 	err = hwTestConfig.GenerateConfig(ctx)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during generating hw test configs: ").Err()
+		return sk.SkylabResult, errors.Fmt("error during generating hw test configs: : %w", err)
 	}
 
 	// Execute config
@@ -250,7 +250,7 @@ func executeHwTests(
 	// For demonstration/logging purposes.
 	sk.Injectables.LogStorageToBuild(ctx, buildState)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during executing hw test configs: ").Err()
+		return sk.SkylabResult, errors.Fmt("error during executing hw test configs: : %w", err)
 	}
 	return sk.SkylabResult, nil
 }
@@ -448,7 +448,7 @@ func executeHwTestsV2(
 	if err != nil {
 		return sk.SkylabResult, &common.TestRunnerError{
 			Type: skylab_test_runner.TestRunnerErrorType_TEST_HARNESS,
-			Err:  errors.Annotate(err, "error during generating hw test configs").Err(),
+			Err:  errors.Fmt("error during generating hw test configs: %w", err),
 		}
 	}
 
@@ -458,7 +458,7 @@ func executeHwTestsV2(
 	// Storage to the top level of the buildState.
 	sk.Injectables.LogStorageToBuild(ctx, buildState)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during executing hw test configs: ").Err()
+		return sk.SkylabResult, errors.Fmt("error during executing hw test configs: : %w", err)
 	}
 	return sk.SkylabResult, nil
 }
@@ -555,7 +555,7 @@ func getParentBBID(b *buildbucketpb.Build) (int64, error) {
 		}
 		parentBBID, err := strconv.ParseInt(t.GetValue(), 10, 64)
 		if err != nil {
-			return 0, errors.Annotate(err, "converting parent_buildbucket_id %s to int64", t.GetValue()).Err()
+			return 0, errors.Fmt("converting parent_buildbucket_id %s to int64: %w", t.GetValue(), err)
 		}
 		return parentBBID, nil
 	}
