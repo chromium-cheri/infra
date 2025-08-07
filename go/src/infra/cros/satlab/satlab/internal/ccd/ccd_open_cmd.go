@@ -34,6 +34,7 @@ var CCDOpenCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.UsbDevice, "usb-device", "", "Cr50/Ti50 serial console USB device")
 		c.Flags.BoolVar(&c.UseRmaAuth, "rma-auth", false, "Use rma_auth to open CCD")
 		c.Flags.BoolVar(&c.ResetFactory, "reset-factory", false, "Reset CCD to factory settings")
+		c.Flags.BoolVar(&c.WPDisable, "wp-disable", true, "Disable hardware write protection")
 		return c
 	},
 }
