@@ -39,6 +39,30 @@
       },
       "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b04077_db0a7294",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-08-07T18:01:15Z",
+      "side": 1,
+      "message": "+1 Been overdue for some refactoring for cleanup and readability. I went ahead and refactored this method to make it a little cleaner and also added some comments. Let me know if this helps",
+      "parentUuid": "c6605801_3fd1a93b",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 2
+      },
+      "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
