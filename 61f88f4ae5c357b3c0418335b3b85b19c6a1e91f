@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad37ad2b_769786f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2025-08-07T20:05:37Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org suggested a more straightforward way to do this that I overlooked for some reason, namely that those versions are already placed in PATH by the time golangbuild is invoked:\n\nhttps://logs.chromium.org/logs/golang/buildbucket/cr-buildbucket/8707172680842732865/+/u/step/13/log/1#L73_38\n\nSo we just need to not fetch/override these tool versions, and we\u0027d get the buildbucket-controlled ones.\n\nWill send a (much smaller) CL for that and close this.",
+      "range": {
+        "startLine": 14,
+        "startChar": 34,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "61f88f4ae5c357b3c0418335b3b85b19c6a1e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
