@@ -60,12 +60,14 @@ func cmdStepRun(ctx context.Context, stepName string, cmd *exec.Cmd, infra bool,
 		name := filepath.Base(filename)
 		f, err := os.Open(filename)
 		if err != nil {
+			infra = true
 			log := step.Log("file: " + name + " (error)")
 			_, _ = io.WriteString(log, err.Error())
 			continue
 		}
 		log := step.Log("file: " + name)
 		if _, err := io.Copy(log, f); err != nil {
+			infra = true
 			log := step.Log("file: " + name + " (error)")
 			_, _ = io.WriteString(log, err.Error())
 		}
