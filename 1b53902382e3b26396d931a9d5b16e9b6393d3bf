@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf873c6_41d13d6d",
+        "filename": "go/src/infra/build/siso/auth/cred/cred.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-07T05:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4673913b_82a75347",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "1b53902382e3b26396d931a9d5b16e9b6393d3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d25e3b_4c02aec6",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b740612_7b46453e",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-07T05:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d25e3b_4c02aec6",
+      "range": {
+        "startLine": 193,
+        "startChar": 10,
+        "endLine": 193,
+        "endChar": 54
+      },
+      "revId": "1b53902382e3b26396d931a9d5b16e9b6393d3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7349893_f596e31c",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-08-07T04:48:47Z",
       "side": 1,
       "message": "Is it better to get how this is not valid from the error message?",
+      "range": {
+        "startLine": 129,
+        "startChar": 13,
+        "endLine": 129,
+        "endChar": 20
+      },
+      "revId": "1b53902382e3b26396d931a9d5b16e9b6393d3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e89c092_f0662226",
+        "filename": "go/src/infra/build/siso/subcmd/fetch/fetch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-07T05:01:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7349893_f596e31c",
       "range": {
         "startLine": 129,
         "startChar": 13,
