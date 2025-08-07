@@ -32,6 +32,7 @@ type CCDOpenRun struct {
 	UsbDevice    string
 	UseRmaAuth   bool
 	ResetFactory bool
+	WPDisable    bool
 
 	containerName   string
 	dockerPath      string
@@ -294,6 +295,51 @@ func (c *CCDOpenRun) getSerialDevice(
 	}
 }
 
+func (c *CCDOpenRun) isHardwareWriteProtectionDisabled() (bool, error) {
+	if err := c.goexpectSession.Send("wp\n"); err != nil {
+		return false, errors.Annotate(err, "send wp command").Err()
+	}
+	output, _, err := c.goexpectSession.Expect(reCcd, timeout)
+	if err != nil {
+		return false, errors.Annotate(err, "expect output from wp command").Err()
+	}
+	if strings.Contains(output, "Flash WP: forced disabled") {
+		fmt.Fprintln(c.writer, "Hardware write protection: disabled")
+		return true, nil
+	}
+	if strings.Contains(output, "Flash WP: forced enabled") {
+		fmt.Fprintln(c.writer, "Hardware write protection: enabled")
+		return false, nil
+	}
+	fmt.Fprintln(c.writer, "Hardware write protection: unknown state")
+	return false, nil
+}
+
+func (c *CCDOpenRun) disableHardwareWriteProtection() error {
+	HardwareWriteProtectionDisabled, err := c.isHardwareWriteProtectionDisabled()
+	if err != nil {
+		return errors.Annotate(err, "check hardware write protection status").Err()
+	}
+	if HardwareWriteProtectionDisabled {
+		return nil
+	}
+	fmt.Fprintln(c.writer, "Disabling hardware write protection...")
+	if err := c.goexpectSession.Send("wp disable\n"); err != nil {
+		return errors.Annotate(err, "send wp disable command").Err()
+	}
+	if _, _, err := c.goexpectSession.Expect(reCcd, timeout); err != nil {
+		return errors.Annotate(err, "expect ccd console prompt after executing wp disable command").Err()
+	}
+	HardwareWriteProtectionDisabled, err = c.isHardwareWriteProtectionDisabled()
+	if err != nil {
+		return errors.Annotate(err, "check hardware write protection status").Err()
+	}
+	if HardwareWriteProtectionDisabled {
+		return nil
+	}
+	return errors.New("Disabling hardware write protection failed.")
+}
+
 func (c *CCDOpenRun) getRDDKeepAlive() (bool, error) {
 	if err := c.goexpectSession.Send("rddkeepalive\n"); err != nil {
 		return false, errors.Annotate(err, "send rddkeepalive command").Err()
@@ -414,6 +460,11 @@ func (c *CCDOpenRun) prepareCCD(
 		}
 		// Wait for the command execution
 		time.Sleep(time.Second)
+	}
+	if c.WPDisable {
+		if err := c.disableHardwareWriteProtection(); err != nil {
+			return errors.Annotate(err, "disable hardware write protection").Err()
+		}
 	}
 	return nil
 }
