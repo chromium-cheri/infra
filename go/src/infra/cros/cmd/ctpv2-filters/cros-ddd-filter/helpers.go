@@ -46,6 +46,14 @@ type requestTestCaseVariants struct {
 	optOutStr string
 }
 
+// schedulingUnitVariant identifies a unique board, imageVariant, and model combination
+// for a schedulingUnit of an InternalTestPlan
+type schedulingUnitVariant struct {
+	board        string
+	imageVariant string
+	model        string
+}
+
 // computeVariants process the CliArgs in order to feed them to the TTCP solver.
 // testCases is the list of test case to compute variants for.
 // pool is the name of the swarming pool to which all the device that will be considered
@@ -161,52 +169,97 @@ func getAllHwidEntries() []string {
 
 }
 
-func isPossible(in *ctpApi.InternalTestplan, board string, variant string, cache map[string]bool, oldProto bool) (bool, map[string]bool) {
-	cacheShorthand := board
-	if variant != "" {
-		cacheShorthand = fmt.Sprintf("%s-%s", board, variant)
+// // isPossible determines if board-imageVariant:model combination exists in an
+// // InternalTestPlan schedulingUnit information.
+// func isPossible(
+// 	in *ctpApi.InternalTestplan,
+// 	board string,
+// 	model string,
+// 	imageVariant string,
+// 	cache map[string]bool,
+// ) (bool, map[string]bool) {
+
+// 	// Build the cache key in the format of 'board-imageVariant:model' from the input
+// 	// parameters
+// 	cacheShorthand := board
+// 	if imageVariant != "" {
+// 		cacheShorthand = fmt.Sprintf("%s-%s", cacheShorthand, imageVariant)
+// 	}
+// 	cacheShorthand = fmt.Sprintf("%s:%s", cacheShorthand, model)
+
+// 	// Check the key against the input boolean cache and
+// 	// return the value if it exists
+// 	if exists, val := cache[cacheShorthand]; exists {
+// 		return val, cache
+// 	} else {
+// 		cache[cacheShorthand] = false
+// 	}
+
+// 	// If the boolean cache key does not exist, check the input InternalTestplan
+// 	// for the
+// 	for _, HwRequirement := range getSchedulingUnitInfo(in) {
+// 		hwDef := HwRequirement.GetPrimaryTarget().GetSwarmingDef()
+// 		inBoard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
+// 		inModel := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetModelName()
+// 		inImageVariant := hwDef.GetVariant()
+// 		if board == inBoard && imageVariant == inImageVariant {
+// 			// In model is non-empty or matches, include as true in the cache
+// 			if inModel == "" || inModel == model {
+// 				cache[cacheShorthand] = true
+// 				break
+// 			}
+// 		}
+// 	}
+// 	return cache[cacheShorthand], cache
+// }
+
+// targetVariantExists checks if a targetVarient exists in a map of known schedulingUnitVariants
+func targetVariantExists(targetVariant schedulingUnitVariant, schedulingUnitVariants map[schedulingUnitVariant]bool) bool {
+	if _, exists := schedulingUnitVariants[targetVariant]; exists {
+		return true
 	}
-	found, value := cache[cacheShorthand]
-	if found {
-		return value, cache
+	// If the model combination does not exist, also check if a variant exists without
+	// the model. This would mean that ALL models within a board/imageVariant are a possible
+	// targetVariant.
+	targetVariant.model = ""
+	if _, exists := schedulingUnitVariants[targetVariant]; exists {
+		return true
+	}
+	return false
+}
+
+// getSchedulingUnitVariants provides a boolean map of scheduling variants that exist
+// in the InternalTestplan
+func getSchedulingUnitVariants(in *ctpApi.InternalTestplan) map[schedulingUnitVariant]bool {
+	schedulingUnitVariants := make(map[schedulingUnitVariant]bool)
+
+	for _, HwRequirement := range getSchedulingUnits(in) {
+		hwDef := HwRequirement.GetPrimaryTarget().GetSwarmingDef()
+		inBoard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
+		inModel := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetModelName()
+		inImageVariant := hwDef.GetVariant()
+		suVariant := schedulingUnitVariant{board: inBoard, model: inModel, imageVariant: inImageVariant}
+		schedulingUnitVariants[suVariant] = true
+	}
+	return schedulingUnitVariants
+}
+
+// getSchedulingUnitInfo parses the SchedulingUnits of an InternalTestPlan
+func getSchedulingUnits(in *ctpApi.InternalTestplan) []*ctpApi.SchedulingUnit {
+	// Initialize the schedulingUnits with top level values available in the InternalTestPlan.
+	// Default to an empty slice if values do not exist.
+	schedulingUnits := in.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()
+	if schedulingUnits == nil {
+		schedulingUnits = []*ctpApi.SchedulingUnit{}
 	}
 
-	if oldProto {
-
-		infos := in.GetSuiteInfo().GetSuiteMetadata().GetTargetRequirements()
-		for _, HwRequirement := range infos {
-			hwDefs := HwRequirement.GetHwRequirements().GetHwDefinition()
-			if len(hwDefs) == 0 {
-				continue
-			}
-			hwDef := hwDefs[0]
-			inboard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
-			invar := hwDef.GetVariant()
-			if board == inboard {
-				if variant == invar {
-					cache[cacheShorthand] = true
-					return true, cache
-				}
-			}
-		}
-	} else {
-		infos := in.GetSuiteInfo().GetSuiteMetadata().GetSchedulingUnits()
-		for _, HwRequirement := range infos {
-			hwDef := HwRequirement.GetPrimaryTarget().GetSwarmingDef()
-
-			inboard := hwDef.GetDutInfo().GetChromeos().GetDutModel().GetBuildTarget()
-			invar := hwDef.GetVariant()
-			if board == inboard {
-				if variant == invar {
-					cache[cacheShorthand] = true
-					return true, cache
-				}
-			}
-		}
+	// Flatten the available schedulingUnits that exist in the InternalTestPlan
+	// SchedulingUnitOptions.
+	schedulingUnitOptions := in.SuiteInfo.GetSuiteMetadata().GetSchedulingUnitOptions()
+	for _, schedulingUnitOption := range schedulingUnitOptions {
+		schedulingUnits = append(schedulingUnits, schedulingUnitOption.GetSchedulingUnits()...)
 	}
-
-	cache[cacheShorthand] = false
-	return false, cache
+	return schedulingUnits
 }
 
 // getClassAndCatDatasetFiles returns a list of filenames from the specified root and filtered by file extensions
