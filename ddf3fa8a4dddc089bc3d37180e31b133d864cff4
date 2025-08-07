@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99dc0d58_43ecc949",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2025-08-07T00:38:52Z",
+      "side": 1,
+      "message": "For the 50 autorepair job limit, the fleet console allows showing up to 100 devices at once and selecting them - what\u0027s our plan for reconciling a request on the frontend for autorepair on 100 devices with the 50 autorepair limit?",
+      "revId": "ddf3fa8a4dddc089bc3d37180e31b133d864cff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
