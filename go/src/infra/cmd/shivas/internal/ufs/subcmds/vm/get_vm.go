@@ -48,6 +48,7 @@ Gets the vm and prints the output in the specified format.`,
 		c.Flags.Var(flag.StringSlice(&c.zones), "zone", "Name(s) of a zone to filter by. Can be specified multiple times."+cmdhelp.ZoneFilterHelpText)
 		c.Flags.Var(flag.StringSlice(&c.vlans), "vlan", "Name(s) of a vlan to filter by. Can be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.hosts), "host", "Name(s) of a host to filter by. Can be specified multiple times.")
+		c.Flags.Var(flag.StringSlice(&c.racks), "rack", "Name(s) of a racks to filter by. Can be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.oses), "os", "Name(s) of an os to filter by. Can be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Name(s) of a tag to filter by. Can be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.states), "state", "Name(s) of a state to filter by. Can be specified multiple times."+cmdhelp.StateFilterHelpText)
@@ -73,6 +74,7 @@ type getVM struct {
 	tags     []string
 	states   []string
 	cpuCores []string
+	racks    []string
 	memory   []string
 	storage  []string
 
@@ -107,6 +109,19 @@ func (c *getVM) innerRun(a subcommands.Application, args []string, env subcomman
 		Host:    e.UnifiedFleetService,
 		Options: site.DefaultPRPCOptions(c.envFlags),
 	})
+
+	if len(c.racks) > 0 {
+		hostsByRack, err := fetchHostIDsByRacks(ctx, ic, c.racks)
+		if err != nil {
+			return err
+		} else if len(hostsByRack) == 0 {
+			// Fake a host to break the queries.
+			c.hosts = []string{"not-eixting-hosts"}
+		} else {
+			c.hosts = hostsByRack
+		}
+	}
+
 	emit := !utils.NoEmitMode(c.outputFlags.NoEmit())
 	full := utils.FullMode(c.outputFlags.Full())
 	if !c.outputFlags.JSON() {
@@ -129,6 +144,28 @@ func (c *getVM) innerRun(a subcommands.Application, args []string, env subcomman
 	}
 	return utils.PrintEntities(ctx, ic, res, utils.PrintVMsJSON, c.printVMFull, c.printVMNormal,
 		c.outputFlags.JSON(), emit, full, c.outputFlags.Tsv(), c.keysOnly)
+}
+
+func fetchHostIDsByRacks(ctx context.Context, ic ufsAPI.FleetClient, racks []string) ([]string, error) {
+	filters := make([]string, 0)
+	filters = utils.JoinFilters(filters, utils.PrefixFilters(ufsUtil.RackFilterName, racks)...)
+	var hostIDs []string
+	for _, filter := range filters {
+		req := &ufsAPI.ListMachineLSEsRequest{
+			PageSize: 1000,
+			KeysOnly: true,
+			Filter:   filter,
+		}
+		res, err := ic.ListMachineLSEs(ctx, req)
+		if err != nil {
+			return nil, err
+		}
+		for _, host := range res.GetMachineLSEs() {
+			name := ufsUtil.RemovePrefix(host.Name)
+			hostIDs = append(hostIDs, name)
+		}
+	}
+	return hostIDs, nil
 }
 
 func (c *getVM) formatFilters() (filters []string, err error) {
