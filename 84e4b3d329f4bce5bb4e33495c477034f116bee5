@@ -16,6 +16,29 @@
       "message": "abergman@google.com",
       "revId": "84e4b3d329f4bce5bb4e33495c477034f116bee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b4be09a_70e562ff",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-07T21:15:18Z",
+      "side": 1,
+      "message": "The error return value is always nil and never captured. This will throw linter warnings so it should just be removed from the function signature.",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 172,
+        "endChar": 11
+      },
+      "revId": "84e4b3d329f4bce5bb4e33495c477034f116bee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
