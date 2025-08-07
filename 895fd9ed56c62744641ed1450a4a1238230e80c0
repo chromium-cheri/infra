@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc184d61_2e7e4b71",
+        "filename": "go/src/infra/cros/cmd/common_lib/android_api/android_builds.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T07:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b6457b_f9f2518b",
+      "range": {
+        "startLine": 241,
+        "startChar": 1,
+        "endLine": 243,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48885b2d_becde757",
@@ -236,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dddc164_3adc27b0",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T07:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4aaae67_65bf9b82",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 2
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "791c1df2_27c91342",
@@ -283,6 +331,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "194f5943_7e84d096",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T07:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b25ed00_719759f0",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 4
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3028a310_169eee07",
@@ -320,6 +392,30 @@
       "side": 1,
       "message": "Thank you, I will make the change.",
       "parentUuid": "3028a310_169eee07",
+      "range": {
+        "startLine": 63,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 4
+      },
+      "revId": "895fd9ed56c62744641ed1450a4a1238230e80c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3a16ba_ef269fcc",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/tests_service.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1545929
+      },
+      "writtenOn": "2025-08-07T07:35:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a65453e_2c208f11",
       "range": {
         "startLine": 63,
         "startChar": 3,
