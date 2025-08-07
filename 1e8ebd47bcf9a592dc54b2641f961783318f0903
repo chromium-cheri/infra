@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dd68c33_884c5328",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-07T00:46:34Z",
+      "side": 1,
+      "message": "The term \"verify\" is broadly used in auto-repair context already, so I\u0027d recommend rename it to something more precise, e.g. `LabqualConfig` or `AndroidLabqualConfig`",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50f52f7_2399eacd",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-07T00:46:34Z",
+      "side": 1,
+      "message": "Since this is for labqual, we don\u0027t want to allow fail after recover, meaning if servo plan failed we stop the workflow and report the failure.",
+      "range": {
+        "startLine": 17,
+        "startChar": 46,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "261a6dc2_b717c128",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-07T00:46:34Z",
+      "side": 1,
+      "message": "I think you\u0027ll need `PlanClosing` here to do some [cleanup](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_cros.go#265), given we used servo here.",
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c5fc11_ffca420a",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-07T00:46:34Z",
+      "side": 1,
+      "message": "I think we need `DUTSetupType_CROS_ANDROID` here given `DUTSetupType_ANDROID` is meant to be used for Android phones.",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 31
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
