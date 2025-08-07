@@ -14128,6 +14128,7 @@ plans:
             - name: Is in stable version required pools (RUN_ONCE)
               exec_name: dut_is_in_pool
               exec_args:
+                - SkiaInternal
                 - chrome
                 - chrome.tests
                 - chrome.tests.gpu

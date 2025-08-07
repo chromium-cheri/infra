@@ -384,6 +384,7 @@ func androidActions(actions map[string]*Action) {
 			},
 			ExecName: "dut_is_in_pool",
 			ExecExtraArgs: []string{
+				"SkiaInternal",
 				"chrome",
 				"chrome.tests",
 				"chrome.tests.gpu",
