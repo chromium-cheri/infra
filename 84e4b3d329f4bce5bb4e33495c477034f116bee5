@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "623f1c35_c7c97d5a",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_cmd_builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-07T21:15:31Z",
+      "side": 0,
+      "message": "Since this is basically just a style change we should leave the files split as they were. The smaller file size keeps things looking cleaner and generally in our TSE codebase we bias towards that model.",
+      "revId": "84e4b3d329f4bce5bb4e33495c477034f116bee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf78d691_6de65d88",
+        "filename": "go/src/infra/cros/cmd/cft/execution/cros-test/internal/driver/tradefed_driver.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-07T21:15:31Z",
+      "side": 0,
+      "message": "Why remove this and then duplicate the extraction in the below command builders? This should just stay as is then the adjust the function signatures to take only what is needed.",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 38
+      },
+      "revId": "84e4b3d329f4bce5bb4e33495c477034f116bee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
