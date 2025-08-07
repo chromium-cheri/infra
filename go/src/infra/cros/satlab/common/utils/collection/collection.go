@@ -58,3 +58,21 @@ func Contains[T comparable](slice []T, elem T) bool {
 
 	return false
 }
+
+// Intersection returns a slice containing elements present in both input slices a and b, preserving their order from b.
+func Intersection[T comparable](a, b []T) []T {
+	set := make(map[T]bool)
+
+	for _, item := range a {
+		set[item] = true
+	}
+
+	var res []T
+	for _, item := range b {
+		if set[item] {
+			res = append(res, item)
+		}
+	}
+
+	return res
+}

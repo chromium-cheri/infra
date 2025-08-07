@@ -560,7 +560,7 @@ func parseDims(data []*pb.Dim) map[string]string {
 	return dims
 }
 
-// Run suite triggers the test suite on the satlab. Right now, this is implemented using CTPBuildRequest
+// RunSuite triggers the test suite on the satlab. Right now, this is implemented using CTPBuildRequest
 func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRequest) (*pb.RunSuiteResponse, error) {
 	logging.Infof(ctx, "gRPC Service triggered: run_suite")
 
@@ -585,6 +585,7 @@ func (s *SatlabRpcServiceServer) RunSuite(ctx context.Context, in *pb.RunSuiteRe
 		TagExcludes:      in.GetTagExcludes(),
 		TestNameIncludes: in.GetTestNameIncludes(),
 		TestNameExcludes: in.GetTestNameExcludes(),
+		Desktop:          in.AndroidDesktop,
 	}
 	buildLink, err := r.TriggerRun(ctx)
 	if err != nil {
