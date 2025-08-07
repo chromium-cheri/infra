@@ -109,11 +109,11 @@ func (c *flushRun) run(ctx context.Context) error {
 		fnames = strings.Split(string(fileList), "\n")
 	}
 
-	projectID := c.reopt.UpdateProjectID(c.projectID)
-	if projectID == "" {
-		return errors.New("project ID is not specified")
+	c.reopt.UpdateProjectID(c.projectID)
+	if !c.reopt.IsValid() {
+		return errors.New("reapi option is invalid")
 	}
-	credential, err := cred.New(ctx, c.authOpts)
+	credential, err := cred.New(ctx, c.reopt.ServiceURI(), c.authOpts)
 	if err != nil {
 		return err
 	}
