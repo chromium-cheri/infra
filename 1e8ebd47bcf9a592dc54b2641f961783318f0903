@@ -109,6 +109,30 @@
       },
       "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03f1ffa9_aa322ab7",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-07T17:44:53Z",
+      "side": 1,
+      "message": "Oh, good point, I wasn\u0027t realize it\u0027s under `buildbucket.Verify` task type, I think it would be good to create a standalone task name, `buildbucket.Labqual` for this.",
+      "parentUuid": "ffa37e5c_a992a06c",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 31
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
