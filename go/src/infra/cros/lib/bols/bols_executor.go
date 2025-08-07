@@ -213,3 +213,100 @@ func convertVidPidToServoType(vidPid string) (string, error) {
 	}
 	return deviceType, nil
 }
+
+// UpdateServoFirmware updates the firmware of a servo device.
+func (r *BolsExecutor) UpdateServoFirmware(ctx context.Context, req *bols.UpdateServoFirmwareRequest) error {
+	r.logger.Println(ctx, "Receive UpdateServoFirmware Request")
+
+	// 1. Get parameters from request.
+	forceUpdate := req.GetForce()
+	servoTargetTypes := make(map[string]struct{})
+	for _, t := range req.GetTargets() {
+		servoTargetTypes[t.GetServoType()] = struct{}{}
+	}
+	if len(servoTargetTypes) != 0 {
+		r.logger.Println(ctx, "Servo update servo firmware: Only updating servo types: %q's firmware", servoTargetTypes)
+	}
+
+	// 2. Get devices to update.
+	topoRes, err := r.GetServoTopology(ctx, req.GetStationId().GetServoSerial())
+	if err != nil {
+		return errors.Annotate(err, "update servo firmware: failed to get servo topology").Err()
+	}
+
+	var devicesToUpdate []*bols.ServoTopologyItem
+	if root := topoRes.GetRoot(); root != nil && root.GetType() != "" {
+		devicesToUpdate = append(devicesToUpdate, root)
+	}
+	devicesToUpdate = append(devicesToUpdate, topoRes.GetChildren()...)
+
+	if len(servoTargetTypes) > 0 {
+		var filteredDevices []*bols.ServoTopologyItem
+		for _, d := range devicesToUpdate {
+			if _, ok := servoTargetTypes[d.GetType()]; ok {
+				filteredDevices = append(filteredDevices, d)
+			}
+		}
+		devicesToUpdate = filteredDevices
+	}
+
+	if len(devicesToUpdate) == 0 {
+		return errors.New("servo update servo firmware: the number of servo devices to update fw is 0")
+	}
+
+	// 3. Update devices.
+	var failedDevices []*bols.ServoTopologyItem
+	var failedMessages []string
+	for _, device := range devicesToUpdate {
+		r.logger.Println(ctx, "Updating device: %s", device.GetType())
+		err := r.updateDevice(ctx, device, forceUpdate)
+		if err != nil {
+			r.logger.Println(ctx, "Failed to update device %s: %v", device.GetType(), err)
+			failedDevices = append(failedDevices, device)
+			failedMessages = append(failedMessages, err.Error())
+		}
+	}
+
+	// 4. Return response.
+	if len(failedDevices) > 0 {
+		var failedDeviceTypes []string
+		for _, d := range failedDevices {
+			failedDeviceTypes = append(failedDeviceTypes, d.GetType())
+		}
+		return errors.Reason("servo update servo firmware: failed to update devices: %s with errors: %s", strings.Join(failedDeviceTypes, ", "), strings.Join(failedMessages, ", ")).Err()
+	}
+
+	r.logger.Println(ctx, "Served UpdateServoFirmware Request Successfully")
+	return nil
+}
+
+// updateDevice runs the firmware update for a single servo device.
+func (r *BolsExecutor) updateDevice(ctx context.Context, device *bols.ServoTopologyItem, forceUpdate bool) error {
+	err := r.runUpdater(ctx, device, forceUpdate)
+	if err == nil {
+		r.logger.Println(ctx, "Successfully updated device %s", device.GetType())
+		return nil
+	}
+	r.logger.Println(ctx, "Attempt to update device %s failed: %v", device.GetType(), err)
+	return err
+}
+
+// runUpdater executes the servo_updater command.
+func (r *BolsExecutor) runUpdater(ctx context.Context, device *bols.ServoTopologyItem, force bool) error {
+	args := []string{
+		"-b", device.GetType(),
+		"-s", device.GetSerial(),
+		"--reboot",
+	}
+	if force {
+		args = append(args, "--force")
+	}
+	r.logger.Println(ctx, "Executing: servo_updater %s", strings.Join(args, " "))
+	// Using a 5 minute timeout for the updater, as seen in the satlab implementation.
+	out, err := r.Executor.RunCommand(ctx, 5*time.Minute, "servo_updater", args...)
+	if err != nil {
+		return errors.Annotate(err, "servo_updater failed with output %q", string(out)).Err()
+	}
+	r.logger.Println(ctx, "servo_updater output: %s", string(out))
+	return nil
+}
