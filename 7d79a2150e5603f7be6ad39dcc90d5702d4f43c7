@@ -39,6 +39,30 @@
       },
       "revId": "7d79a2150e5603f7be6ad39dcc90d5702d4f43c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34cfd025_8c1995bf",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-07T12:21:32Z",
+      "side": 1,
+      "message": "That\u0027s up to the server according to the spec. We (EngFlow) use higher values as higher priority, but other backends differ.\n\nI\u0027ll add something that the semantics and supported values are up to the RE backend here.",
+      "parentUuid": "16dd00b5_f94ee022",
+      "range": {
+        "startLine": 107,
+        "startChar": 65,
+        "endLine": 107,
+        "endChar": 73
+      },
+      "revId": "7d79a2150e5603f7be6ad39dcc90d5702d4f43c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
