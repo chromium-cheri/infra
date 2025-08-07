@@ -9,7 +9,7 @@ module go.chromium.org/infra
 // entry in the DEPS file.
 go 1.24.0
 
-toolchain go1.24.5
+toolchain go1.24.6
 
 require (
 	cloud.google.com/go v0.121.0
