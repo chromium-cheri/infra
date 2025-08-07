@@ -8,7 +8,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"sort"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/api/gitiles"
@@ -145,15 +144,8 @@ func compareThresholdsHelper(row *Row, problemSpec *ProblemSpec, metric *Metric,
 	if metric.HealthScore == UNSET_SCORE {
 		metric.HealthScore = HEALTHY_SCORE
 	}
-	metric.Threshold = threshold
-	if metric.Value > threshold {
+	if metric.Value > threshold && metric.Threshold < threshold {
+		metric.Threshold = threshold
 		metric.HealthScore = problemSpec.Score
 	}
-}
-
-// Used for problem precedence
-func sortProblemSpecs(problemSpecs []ProblemSpec) {
-	sort.Slice(problemSpecs, func(i, j int) bool {
-		return problemSpecs[i].Score > problemSpecs[j].Score
-	})
 }
