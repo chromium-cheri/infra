@@ -354,6 +354,19 @@ func buildTestSuite(v1 *test_platform.Request) *testapi.TestSuite {
 		testSuite.Name = testplan.GetSuite()[0].GetName()
 	}
 
+	if testplan.TestArgs != nil {
+		args := []*testapi.Arg{}
+		for _, testArgs := range testplan.GetTestArgs().GetArgs() {
+			args = append(args, &testapi.Arg{
+				Flag:  testArgs.GetFlag(),
+				Value: testArgs.GetValue(),
+			})
+		}
+		testSuite.ExecutionMetadata = &testapi.ExecutionMetadata{
+			Args: args,
+		}
+	}
+
 	if len(testplan.Test) > 0 {
 		testCaseIds := []*testapi.TestCase_Id{}
 		for _, test := range testplan.Test {
