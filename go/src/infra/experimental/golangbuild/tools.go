@@ -13,6 +13,7 @@ import (
 	"runtime"
 	"strings"
 
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe/build"
 
@@ -46,9 +47,27 @@ const cipdXcodeDep = `
 infra/tools/mac_toolchain/${platform} latest
 `
 
-func installTools(ctx context.Context, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
+// installTools installs tools. infra is nil if it's not available.
+func installTools(ctx context.Context, infra *bbpb.BuildInfra, inputs *golangbuildpb.Inputs, experiments map[string]struct{}) (toolsRoot string, err error) {
 	step, ctx := build.StartStep(ctx, "install tools")
 	defer endInfraStep(step, &err) // Any failure in this function is an infrastructure failure.
+
+	// If there are pinned CIPD tool dependencies available in the infrastructure input,
+	// prefer those versions over 'latest' unless the canary_software experiment is set.
+	cipdToolDeps := cipdToolDeps
+	if _, canary := experiments["luci.buildbucket.canary_software"]; infra != nil && !canary {
+		for _, spec := range infra.GetBuildbucket().GetAgent().GetInput().GetData()["cipd_bin_packages"].GetCipd().GetSpecs() {
+			switch spec.GetPackage() {
+			case "infra/tools/bb/${platform}",
+				"infra/tools/rdb/${platform}",
+				"infra/tools/luci/cas/${platform}",
+				"infra/tools/result_adapter/${platform}":
+				cipdToolDeps = strings.Replace(cipdToolDeps,
+					"\n"+spec.GetPackage()+" latest\n",
+					"\n"+spec.GetPackage()+" "+spec.GetVersion()+"\n", 1)
+			}
+		}
+	}
 
 	// Construct the CIPD ensure file.
 	var cipdDeps string

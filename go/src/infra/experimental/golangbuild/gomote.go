@@ -54,7 +54,7 @@ func gomoteSetup(ctx context.Context, builderName string, args []string) error {
 	log.Printf("installing tools...")
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, nil, inputs, experiments)
 	if err != nil {
 		return infraErrorf("installing tools: %w", err)
 	}
@@ -158,7 +158,7 @@ func gomoteRepro(ctx context.Context, buildID string, args []string) error {
 	log.Printf("installing tools...")
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, nil, inputs, experiments)
 	if err != nil {
 		return infraErrorf("installing tools: %w", err)
 	}

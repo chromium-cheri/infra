@@ -280,7 +280,7 @@ func run(ctx context.Context, args []string, st *build.State, inputs *golangbuil
 	}
 
 	// Install some tools we'll need, including a bootstrap toolchain.
-	toolsRoot, err := installTools(ctx, inputs, experiments)
+	toolsRoot, err := installTools(ctx, st.Build().GetInfra(), inputs, experiments)
 	if err != nil {
 		return nil, err
 	}
