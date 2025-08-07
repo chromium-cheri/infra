@@ -64,8 +64,8 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 	if err != nil {
 		return nil, false, err
 	}
-
 	rows, err := db.QueryContext(ctx, query.Statement, query.Parameters...)
+
 	if err != nil {
 		return nil, false, errors.Fmt("failed to execute query: %w", err)
 	}
@@ -98,6 +98,11 @@ func queryDbListRepairMetrics(ctx context.Context, db *sql.DB, filters string, o
 }
 
 func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSize int) (*queryutils.Query, error) {
+	if filters != "" {
+		filters += " AND "
+	}
+	filters += "host_group != \"\" AND run_target != \"\""
+
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).WithSelectAllClause().WithWhereClause(filters, nil)
 	if err != nil {
 		return nil, utils.InvalidFilterError(err)
@@ -107,7 +112,7 @@ func buildQueryListRepairMetrics(filters string, orderby string, offset, pageSiz
 		qBuilder = qBuilder.WithOffsetPagination(offset, pageSize)
 	}
 
-	qBuilder, err = qBuilder.WithOrderByClause(orderby, "minimum_repairs")
+	qBuilder, err = qBuilder.WithOrderByClause(orderby, "minimum_repairs desc")
 	if err != nil {
 		return nil, utils.InvalidOrderByError(err)
 	}
