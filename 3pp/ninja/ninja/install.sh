@@ -28,7 +28,7 @@ if [[ $_3PP_TOOL_PLATFORM != $_3PP_PLATFORM ]]; then
   # Can't run tests when cross-compiling.
 else
   if [[ $_3PP_PLATFORM == windows* ]]; then
-    CAINFO="-DCMAKE_TLS_CAINFO=$(cygpath "${ca_bundle}\\raw_source_0.pem")"
+    CAINFO="-DCMAKE_TLS_CAINFO=$(cygpath "${ca_bundle}\\cacert.pem")"
   fi
 
   CFLAGS="${CFLAGS}" LDFLAGS="${LDFLAGS}" cmake -Bbuild-cmake \
