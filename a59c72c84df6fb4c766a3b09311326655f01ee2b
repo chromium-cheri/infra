@@ -33,6 +33,24 @@
       "message": "`../meson.build:932:10: ERROR: Dependency lookup for glib-2.0 with method \u0027pkgconfig\u0027 failed: Invalid version, need \u0027glib-2.0\u0027 [\u0027\u003e\u003d2.66.0\u0027] found \u00272.56.1\u0027.`\n\nhttps://launchpad.net/ubuntu/bionic/+source/glib2.0\nhttps://launchpad.net/ubuntu/focal/+source/glib2.0\n\nthis is not possible even with 20.04",
       "revId": "a59c72c84df6fb4c766a3b09311326655f01ee2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dad40b8e_01075ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2025-08-08T05:27:26Z",
+      "side": 1,
+      "message": "I wonder why this jammy bot has such an old glib version ?",
+      "parentUuid": "c7dbd80f_8b9ab069",
+      "revId": "a59c72c84df6fb4c766a3b09311326655f01ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
