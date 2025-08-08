@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d2f474_e4d9c38e",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2025-08-08T21:09:12Z",
+      "side": 1,
+      "message": "Presumably this was put in there to insert a new line somewhere. Where was this being shown? Probably in the PLX dashboard?\n\nSeems like it should be replaced with maybe `\\n`. `#013;` was probably meant to be some kind of escape character for newline.",
+      "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4377859e_c8a4200a",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1419102
+      },
+      "writtenOn": "2025-08-08T21:09:12Z",
+      "side": 1,
+      "message": "What was wrong with the previous logic? Seems like we should set the metric.Threshold to whatever the threshold should be. Why change this to be conditional?\n\nThe point here is that we should always record the threshold that we used to calculate whether the metric was healthy or not. The version in the source only has the current threshold value, but the database has all of the historical values.",
+      "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
