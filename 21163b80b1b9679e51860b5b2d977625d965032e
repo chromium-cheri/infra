@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e10de4a3_47fdbd4d",
+        "filename": "go/src/infra/cros/cmd/cft/dt-converter/internal/helper/helper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1527672
+      },
+      "writtenOn": "2025-08-08T00:31:22Z",
+      "side": 1,
+      "message": "Will there be more to the helper package? or Does it just print out help message? It seems too much to have a helper package to just print help message.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "21163b80b1b9679e51860b5b2d977625d965032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
