@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7599080c_525ff17a",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-08T15:57:28Z",
+      "side": 1,
+      "message": "I believe `ELSE NULL` can be skipped here.",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb25454e_5c50ccd3",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-08T15:57:28Z",
+      "side": 1,
+      "message": "Same here about the `ELSE NULL`.",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "474a82d0_937ba733",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
         "patchSetId": 3
