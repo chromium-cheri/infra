@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de577d29_aa5fb50f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-08T16:05:32Z",
+      "side": 1,
+      "message": "i think we do not need any global changes as everything we have to print is located in a single place. i provided details in b/433395012#comment9",
+      "revId": "ab1d67ff1f3d9fcc7bcd4521ee5acad1e7cc2074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
