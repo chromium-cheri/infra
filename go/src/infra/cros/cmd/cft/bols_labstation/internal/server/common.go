@@ -36,14 +36,17 @@ type service struct {
 	port    int
 
 	// Initialized later.
-	logger *log.Logger
+	logger       *log.Logger
+	executor     bols.CommandExecutor
+	bolsExecutor *bols.BolsExecutor
 }
 
 // New creates new server to perform.
 func New(ctx context.Context, logPath string, port int) (Server, error) {
 	a := &service{
-		logPath: logPath,
-		port:    port,
+		logPath:  logPath,
+		port:     port,
+		executor: NewLocalCommandExecutor(),
 	}
 
 	return a, nil
@@ -62,6 +65,7 @@ func (s *service) Run(ctx context.Context) error {
 	}()
 	logger := newLogger(logFile)
 	s.logger = logger
+	s.bolsExecutor = bols.NewBolsExecutor(s.executor, s.logger)
 	logger.Println("Starting bols version ", version.Version)
 	logger.Println("Starting bols on port ", s.port)
 	l, err := net.Listen("tcp", fmt.Sprintf(":%d", s.port))
