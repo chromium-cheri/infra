@@ -146,11 +146,12 @@ func getBrowserBotInfo(ctx context.Context, client ufsAPI.FleetClient, id string
 		}
 		return nil, err
 	}
-	var state, zone, maintenanceConfig string
+	var ufsState, dutState, zone, maintenanceConfig string
 	var usi ufsStateInfo
 	if data := resp.GetBrowserDeviceData(); data.GetHost() != nil {
 		host := data.GetHost()
-		state = dutstate.ConvertFromUFSState(host.GetResourceState()).String()
+		ufsState = ufsUtil.RemoveStatePrefix(host.GetResourceState().String())
+		dutState = dutstate.ConvertFromUFSState(host.GetResourceState()).String()
 		zone = host.GetZone()
 		maintenanceConfig = host.GetMaintenanceConfigName()
 
@@ -161,13 +162,14 @@ func getBrowserBotInfo(ctx context.Context, client ufsAPI.FleetClient, id string
 		}
 	} else {
 		vm := data.GetVm()
-		state = dutstate.ConvertFromUFSState(vm.GetResourceState()).String()
+		ufsState = ufsUtil.RemoveStatePrefix(vm.GetResourceState().String())
+		dutState = dutstate.ConvertFromUFSState(vm.GetResourceState()).String()
 		zone = vm.GetZone()
 	}
 	dims := map[string][]string{
-		"ufs_state": {state},
+		"ufs_state": {ufsState},
 		// Duplicate state to dut_state to reuse analytics logic built for ChromeOS lab
-		"dut_state": {state},
+		"dut_state": {dutState},
 		"ufs_zone":  {zone},
 	}
 	if maintenanceConfig != "" {
