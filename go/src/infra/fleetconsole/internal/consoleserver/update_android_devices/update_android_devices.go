@@ -67,7 +67,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			host_group = attr.Value
 		}
 	}
-	if hostname == "" {
+	if hostname == "" || host_group == "" {
 		return nil, nil
 	}
 
@@ -99,7 +99,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 
 		}
 
-		if id := d.Identifier["device_id"]; id != "" {
+		if id := d.Identifier["device_id"]; id != "" && runTarget != "" {
 			if _, exists := devices[id]; exists {
 				logging.Warningf(ctx, "Duplicate device ID found: %s", id)
 			}
