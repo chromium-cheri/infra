@@ -63,6 +63,30 @@
       },
       "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9814a6_2adc2dcc",
+        "filename": "go/src/infra/cros/cmd/ctpv2-filters/cros-ddd-filter/helpers.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1456797
+      },
+      "writtenOn": "2025-08-08T16:29:55Z",
+      "side": 1,
+      "message": "This helps a ton thank you for this!",
+      "parentUuid": "f4b04077_db0a7294",
+      "range": {
+        "startLine": 172,
+        "startChar": 1,
+        "endLine": 193,
+        "endChar": 2
+      },
+      "revId": "1ba4f48fb53d13fe012563d5cea6bc2562f850ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
