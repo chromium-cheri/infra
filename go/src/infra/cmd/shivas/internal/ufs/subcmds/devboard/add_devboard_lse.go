@@ -26,6 +26,7 @@ import (
 	chromeosLab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // Regexp to enforce the input format
@@ -212,7 +213,7 @@ func (c *addDevboard) initializeLSEAndAsset() (*devboardDeployUFSParams, error) 
 	var pools, machines []string
 	var servoPort int32
 	var servoSetup chromeosLab.ServoSetupType
-	resourceState := ufsUtil.ToUFSState(c.state)
+	resourceState := ufsstate.ToUFSState(c.state)
 	{
 		// comm and line parameters
 		name = c.name

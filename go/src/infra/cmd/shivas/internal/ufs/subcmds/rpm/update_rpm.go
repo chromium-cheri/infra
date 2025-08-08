@@ -22,6 +22,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateRPMCmd Update rpm by given name.
@@ -162,7 +163,7 @@ func (c *updateRPM) innerRun(a subcommands.Application, args []string, env subco
 func (c *updateRPM) parseArgs(rpm *ufspb.RPM) {
 	rpm.Name = c.rpmName
 	rpm.Rack = c.rackName
-	rpm.ResourceState = ufsUtil.ToUFSState(c.state)
+	rpm.ResourceState = ufsstate.ToUFSState(c.state)
 	if c.macAddress == utils.ClearFieldValue {
 		rpm.MacAddress = ""
 	} else {
@@ -218,7 +219,7 @@ func (c *updateRPM) validateArgs() error {
 			c.state == "" && c.capacity == 0 && c.description == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 	}

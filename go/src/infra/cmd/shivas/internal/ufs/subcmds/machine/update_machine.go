@@ -22,6 +22,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateMachineCmd update Machine by given name.
@@ -213,7 +214,7 @@ func (c *updateMachine) parseArgs(machine *ufspb.Machine) {
 	} else {
 		machine.AssetTag = c.assetTag
 	}
-	machine.ResourceState = ufsUtil.ToUFSState(c.state)
+	machine.ResourceState = ufsstate.ToUFSState(c.state)
 	if c.model != "" || c.cpuType != "" || c.driveModel != "" || c.memory != "" || c.storage != "" {
 		machine.Device = &ufspb.Machine_ServerMachine{
 			ServerMachine: &ufspb.ServerMachine{},
@@ -349,7 +350,7 @@ func (c *updateMachine) validateArgs() error {
 		if c.zoneName != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zoneName)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid zone name, please check help info for '-zone'.", c.zoneName)
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 		if _, err := utils.ConvertToBytes(c.memory); err != nil && c.memory != utils.ClearFieldValue {

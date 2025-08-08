@@ -34,6 +34,7 @@ import (
 	chromeosLab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // ATE-HOSTS DEFAULT HIVE
@@ -731,7 +732,7 @@ func (c *addDUT) initializeLSEAndAsset(recMap map[string]string) (*dutDeployUFSP
 	lse.Description = c.description
 	lse.DeploymentTicket = c.deploymentTicket
 	lse.Tags = c.tags
-	lse.ResourceState = ufsUtil.ToUFSState(c.state)
+	lse.ResourceState = ufsstate.ToUFSState(c.state)
 	lse.LogicalZone = ufsUtil.ToLogicalZone(c.logicalZone)
 
 	licenses := make([]*chromeosLab.License, 0, len(c.licenseTypes))

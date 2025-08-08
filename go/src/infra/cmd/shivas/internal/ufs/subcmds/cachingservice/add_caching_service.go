@@ -23,6 +23,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // defaultCachingServicePort is the default port for the CachingService.
@@ -151,7 +152,7 @@ func (c *addCachingService) parseArgs(cs *ufspb.CachingService) {
 	cs.Zones, _ = parseZones(c.zones)
 	cs.PrimaryNode = c.primary
 	cs.SecondaryNode = c.secondary
-	cs.State = ufsUtil.ToUFSState(c.state)
+	cs.State = ufsstate.ToUFSState(c.state)
 	cs.Description = c.description
 }
 
@@ -201,7 +202,7 @@ func (c *addCachingService) validateArgs() error {
 		if !ufsAPI.HostnameRegex.MatchString(c.secondary) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-secondary' must be a hostname or ipv4 address.")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state name, please check help info for '-state'.", c.state)
 		}
 	}
@@ -258,10 +259,10 @@ func (c *addCachingService) parseMCSV() ([]*ufspb.CachingService, error) {
 				}
 				cs.SecondaryNode = value
 			case "state":
-				if !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(value)) {
+				if !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(value)) {
 					return nil, fmt.Errorf("Error in line %d.\n%s is not a valid state name. %s", i, value, cmdhelp.StateFilterHelpText)
 				}
-				cs.State = ufsUtil.ToUFSState(value)
+				cs.State = ufsstate.ToUFSState(value)
 			case "desc":
 				cs.Description = value
 			default:

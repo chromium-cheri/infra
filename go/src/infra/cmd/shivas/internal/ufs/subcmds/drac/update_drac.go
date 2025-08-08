@@ -23,6 +23,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateDracCmd Update drac by given name.
@@ -176,7 +177,7 @@ func (c *updateDrac) innerRun(a subcommands.Application, args []string, env subc
 func (c *updateDrac) parseArgs(drac *ufspb.Drac) {
 	drac.Name = c.dracName
 	drac.DisplayName = c.displayName
-	drac.ResourceState = ufsUtil.ToUFSState(c.state)
+	drac.ResourceState = ufsstate.ToUFSState(c.state)
 	if c.macAddress == utils.ClearFieldValue {
 		drac.MacAddress = ""
 	} else {
@@ -249,7 +250,7 @@ func (c *updateDrac) validateArgs() error {
 			c.password == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 	}

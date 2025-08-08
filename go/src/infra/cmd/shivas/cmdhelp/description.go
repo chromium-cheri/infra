@@ -12,6 +12,7 @@ import (
 	chromeosLab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsDumper "go.chromium.org/infra/unifiedfleet/app/dumper"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	ufsState "go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 var (
@@ -1109,7 +1110,7 @@ Prints all the hosts in JSON format
 shivas list host -n 50
 Prints 50 hosts in JSON format
 
-Valid states[" + strings.Join(ufsUtil.ValidStateStr(), ", ") + "]"
+Valid states[" + strings.Join(ufsState.ValidStateStr(), ", ") + "]"
 `
 
 	// AddMachineLSEPrototypeLongDesc long description for AddMachineLSEPrototypeCmd
@@ -1607,7 +1608,7 @@ https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/uni
 	LogicalZoneHelpText string = fmt.Sprintf("\nValid logical zone filters [%s]", strings.Join(ufsUtil.ValidLogicalZoneStr(), ", "))
 
 	// StateFilterHelpText help text for state filters for list command
-	StateFilterHelpText string = fmt.Sprintf("Valid state filters: [%s]\n", strings.Join(ufsUtil.ValidStateStr(), ", "))
+	StateFilterHelpText string = fmt.Sprintf("Valid state filters: [%s]\n", strings.Join(ufsState.ValidStateStr(), ", "))
 
 	// DeploymentEnvFilterHelpText help text for deployment env filters for list command
 	DeploymentEnvFilterHelpText string = fmt.Sprintf("\nValid deployment env filters: [%s]\n", strings.Join(ufsUtil.ValidDeploymentEnvStr(), ", "))
@@ -1625,7 +1626,7 @@ Operation will be faster as only name/id will be retrieved from the service.`
 	ShowIPsText string = `list all occupied/reserved IPs when querying a single Vlan`
 
 	// StateHelp help text for filter '-state'
-	StateHelp string = "the state to assign this entity to. Valid state strings: [" + strings.Join(ufsUtil.ValidStateStr(), ", ") + "]"
+	StateHelp string = "the state to assign this entity to. Valid state strings: [" + strings.Join(ufsState.ValidStateStr(), ", ") + "]"
 
 	//ClearFieldHelpText help text to clear field using field mask in update cmds
 	ClearFieldHelpText string = "To clear this field and set it to empty, assign '" + utils.ClearFieldValue + "'"

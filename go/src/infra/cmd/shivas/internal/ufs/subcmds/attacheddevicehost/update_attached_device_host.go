@@ -24,6 +24,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateAttachedDeviceHostCmd updates the attached device host for a given name.
@@ -209,7 +210,7 @@ func (c *updateAttachedDeviceHost) parseArgs(lse *ufspb.MachineLSE) {
 		lse.Schedulable = c.schedulable
 	}
 
-	lse.ResourceState = ufsUtil.ToUFSState(c.state)
+	lse.ResourceState = ufsstate.ToUFSState(c.state)
 
 	if c.assocHostname == utils.ClearFieldValue {
 		lse.GetAttachedDeviceLse().AssociatedHostname = ""
@@ -294,7 +295,7 @@ func (c *updateAttachedDeviceHost) validateArgs() error {
 		if c.machineName == utils.ClearFieldValue {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-machine' can only be used to replace a machine, not remove.")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 		if c.osVersion == "" && c.assocHostname == "" && c.assocHostPort == "" &&

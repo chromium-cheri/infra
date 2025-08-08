@@ -20,6 +20,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateCachingServiceCmd Update CachingService by given name.
@@ -163,7 +164,7 @@ func (c *updateCachingService) parseArgs(cs *ufspb.CachingService) {
 	} else {
 		cs.SecondaryNode = c.secondary
 	}
-	cs.State = ufsUtil.ToUFSState(c.state)
+	cs.State = ufsstate.ToUFSState(c.state)
 	if c.description == utils.ClearFieldValue {
 		cs.Description = ""
 	} else {
@@ -222,7 +223,7 @@ func (c *updateCachingService) validateArgs() error {
 				return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s, please check help info for '-zones'.", err)
 			}
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 	}

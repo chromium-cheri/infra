@@ -23,6 +23,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateHostCmd update a host on a machine.
@@ -224,7 +225,7 @@ func (c *updateHost) parseArgs(oldLse, lse *ufspb.MachineLSE) {
 	lse.Name = c.hostName
 	lse.Hostname = c.hostName
 	lse.MachineLsePrototype = c.prototype
-	lse.ResourceState = ufsUtil.ToUFSState(c.state)
+	lse.ResourceState = ufsstate.ToUFSState(c.state)
 	lse.Machines = []string{c.machineName}
 	if ufsUtil.ContainsAnyStrings(c.tags, utils.ClearFieldValue) {
 		lse.Tags = nil
@@ -383,7 +384,7 @@ func (c *updateHost) validateArgs() error {
 			c.biosVersion == "" && c.kernelVersion == "" && c.usbHub == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 		if c.usbHub != "" && !ufsUtil.IsUsbHub(c.usbHub) {

@@ -21,6 +21,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateAttachedDeviceMachineCmd updates the attached device machine for a given name.
@@ -214,7 +215,7 @@ func (c *updateAttachedDeviceMachine) parseArgs(machine *ufspb.Machine) {
 	} else {
 		machine.SerialNumber = c.serialNumber
 	}
-	machine.ResourceState = ufsUtil.ToUFSState(c.state)
+	machine.ResourceState = ufsstate.ToUFSState(c.state)
 	machine.Realm = ufsUtil.ToUFSRealm(machine.GetLocation().GetZone().String())
 
 	// Attached Device Machine specific masks
@@ -382,7 +383,7 @@ func (c *updateAttachedDeviceMachine) validateArgs() error {
 		if c.zoneName != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zoneName)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid zone name, please check help info for '-zone'.", c.zoneName)
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 	}

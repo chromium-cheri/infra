@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/infra/cmdsupport/cmdlib"
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // GetStatesCmd get/list states offered by UFS.
@@ -94,7 +95,7 @@ func getEmitStates(keysOnly bool) []*state {
 			}
 			if !keysOnly {
 				s.EnumName = stateValue
-				s.Description = ufsUtil.GetStateDescription(stateValue)
+				s.Description = ufsstate.GetStateDescription(stateValue)
 			}
 			states = append(states, s)
 		}
@@ -111,7 +112,7 @@ func getNoEmitStates(keysOnly bool) []*noEmitState {
 			}
 			if !keysOnly {
 				s.EnumName = stateValue
-				s.Description = ufsUtil.GetStateDescription(stateValue)
+				s.Description = ufsstate.GetStateDescription(stateValue)
 			}
 			states = append(states, s)
 		}

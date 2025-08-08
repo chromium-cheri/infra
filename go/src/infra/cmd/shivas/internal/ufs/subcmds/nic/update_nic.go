@@ -22,6 +22,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateNicCmd Update nic by given name.
@@ -148,7 +149,7 @@ func (c *updateNic) parseArgs(nic *ufspb.Nic) {
 	} else {
 		nic.MacAddress = c.macAddress
 	}
-	nic.ResourceState = ufsUtil.ToUFSState(c.state)
+	nic.ResourceState = ufsstate.ToUFSState(c.state)
 	nic.SwitchInterface = &ufspb.SwitchInterface{}
 	nic.Machine = c.machineName
 	if c.switchName == utils.ClearFieldValue {
@@ -202,7 +203,7 @@ func (c *updateNic) validateArgs() error {
 		if c.machineName == "" && c.switchName == "" && c.switchPort == "" && c.macAddress == "" && len(c.tags) == 0 && c.state == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 	}

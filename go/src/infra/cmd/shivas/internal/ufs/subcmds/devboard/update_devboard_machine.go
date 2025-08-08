@@ -21,6 +21,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateDevboardMachineCmd updates the devboard machine for a given name.
@@ -145,7 +146,7 @@ func (c *updateDevboardMachine) parseArgs(machine *ufspb.Machine) {
 	} else {
 		machine.Tags = c.tags
 	}
-	machine.ResourceState = ufsUtil.ToUFSState(c.state)
+	machine.ResourceState = ufsstate.ToUFSState(c.state)
 
 	t, err := c.boardType()
 	if err != nil {
@@ -197,7 +198,7 @@ func (c *updateDevboardMachine) validateArgs() error {
 	if c.zone != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zone)) {
 		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%q is not a valid zone name, please check help info for '-zone'.", c.zone)
 	}
-	if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+	if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%q is not a valid state, please check help info for '-state'.", c.state)
 	}
 	if _, err := c.boardType(); err != nil {

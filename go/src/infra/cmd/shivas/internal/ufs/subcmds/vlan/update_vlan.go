@@ -21,6 +21,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateVlanCmd update Vlan by given name.
@@ -127,7 +128,7 @@ func (c *updateVlan) innerRun(a subcommands.Application, args []string, env subc
 
 func (c *updateVlan) parseArgs(vlan *ufspb.Vlan) {
 	vlan.Name = c.name
-	vlan.ResourceState = ufsUtil.ToUFSState(c.state)
+	vlan.ResourceState = ufsstate.ToUFSState(c.state)
 	if c.description == utils.ClearFieldValue {
 		vlan.Description = ""
 	} else {
@@ -172,7 +173,7 @@ func (c *updateVlan) validateArgs() error {
 	if c.state == "" && c.description == "" && c.reservedIPs == "" && c.zones == "" && c.freeEndIP == "" && c.freeStartIP == "" && len(c.tags) == 0 {
 		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\nNothing to update. Please provide any field to update")
 	}
-	if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+	if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 		return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 	}
 	if c.zones != "" && c.zones != utils.ClearFieldValue {

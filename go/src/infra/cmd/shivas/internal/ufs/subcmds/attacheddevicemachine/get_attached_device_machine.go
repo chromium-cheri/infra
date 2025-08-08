@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/infra/cmdsupport/cmdlib"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	ufsState "go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // GetAttachedDeviceMachineCmd gets the attached device machine for a given name.
@@ -190,7 +191,7 @@ func listAttachedDeviceMachines(ctx context.Context, ic ufsAPI.FleetClient, page
 
 func (c *getAttachedDeviceMachine) validateArgs() error {
 	for _, s := range c.states {
-		if !ufsUtil.IsUFSState(s) {
+		if !ufsState.IsUFSState(s) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", s)
 		}
 	}

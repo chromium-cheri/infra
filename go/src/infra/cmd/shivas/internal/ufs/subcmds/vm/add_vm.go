@@ -23,6 +23,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // AddVMCmd add a vm on a host.
@@ -170,7 +171,7 @@ func (c *addVM) parseArgs(vm *ufspb.VM) {
 	}
 	vm.Tags = c.tags
 	vm.DeploymentTicket = c.deploymentTicket
-	vm.ResourceState = ufsUtil.ToUFSState(c.state)
+	vm.ResourceState = ufsstate.ToUFSState(c.state)
 	vm.CpuCores = int32(c.cpuCores)
 	vm.Memory, _ = utils.ConvertToBytes(c.memory)
 	vm.Storage, _ = utils.ConvertToBytes(c.storage)
@@ -235,7 +236,7 @@ func (c *addVM) validateArgs() error {
 		if c.vmName == "" {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n'-name' is required, no mode ('-f') is specified.")
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 		if _, err := utils.ConvertToBytes(c.memory); err != nil {

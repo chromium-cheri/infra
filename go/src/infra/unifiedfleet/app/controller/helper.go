@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/infra/unifiedfleet/app/model/inventory"
 	"go.chromium.org/infra/unifiedfleet/app/model/registration"
 	"go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // Generalized error messages for resources in the system
@@ -610,7 +611,7 @@ func resetStateFilter(filterMap map[string][]any, getIndexedFieldName getFieldFu
 	return resetFilter(
 		filterMap,
 		getIndexedFieldName,
-		func(v string) string { return util.ToUFSState(v).String() },
+		func(v string) string { return ufsstate.ToUFSState(v).String() },
 		util.StateFilterName)
 }
 

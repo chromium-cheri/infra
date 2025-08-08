@@ -22,6 +22,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // AddNicCmd add Nic in the lab.
@@ -134,7 +135,7 @@ func (c *addNic) parseArgs(nic *ufspb.Nic) {
 	nic.Name = c.nicName
 	nic.Machine = c.machineName
 	nic.MacAddress = c.macAddress
-	nic.ResourceState = ufsUtil.ToUFSState(c.state)
+	nic.ResourceState = ufsstate.ToUFSState(c.state)
 	nic.SwitchInterface = &ufspb.SwitchInterface{
 		Switch:   c.switchName,
 		PortName: c.switchPort,

@@ -27,6 +27,7 @@ import (
 	chromeoslab "go.chromium.org/infra/unifiedfleet/api/v1/models/chromeos/lab"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 const (
@@ -532,7 +533,7 @@ func switchOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetCapacityPort()),
 		ufsUtil.RemoveZonePrefix(m.GetZone()),
 		m.GetRack(),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		ts,
 	}
 }
@@ -579,7 +580,7 @@ func kvmFullOutputStrs(kvm *ufspb.KVM, dhcp *ufspb.DHCPConfig) []string {
 		fmt.Sprintf("%d", kvm.GetCapacityPort()),
 		dhcp.GetIp(),
 		dhcp.GetVlan(),
-		ufsUtil.RemoveStatePrefix(kvm.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(kvm.GetResourceState().String()),
 		ufsUtil.RemoveZonePrefix(kvm.GetZone()),
 		kvm.GetRack(),
 		ts,
@@ -623,7 +624,7 @@ func kvmOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetCapacityPort()),
 		ufsUtil.RemoveZonePrefix(m.GetZone()),
 		m.GetRack(),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		ts,
 	}
 }
@@ -682,7 +683,7 @@ func rpmOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetCapacityPort()),
 		ufsUtil.RemoveZonePrefix(m.GetZone()),
 		m.GetRack(),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		ts,
 	}
 }
@@ -958,7 +959,7 @@ func machineOutputStrs(pm proto.Message) []string {
 			m.GetChromeBrowserMachine().GetChromePlatform(),
 			m.GetChromeBrowserMachine().GetDeploymentTicket(),
 			m.GetChromeBrowserMachine().GetDescription(),
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 			m.GetRealm(),
 			ts,
 		}
@@ -973,7 +974,7 @@ func machineOutputStrs(pm proto.Message) []string {
 			m.GetAttachedDevice().GetModel(),
 			m.GetAttachedDevice().GetBuildTarget(),
 			m.GetAttachedDevice().GetPhase(),
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 			m.GetRealm(),
 			ts,
 		}
@@ -985,7 +986,7 @@ func machineOutputStrs(pm proto.Message) []string {
 			m.GetServerMachine().GetModel(),
 			m.GetServerMachine().GetCpuType(),
 			m.GetServerMachine().GetDriveModel(),
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 			m.GetRealm(),
 			ts,
 		}
@@ -997,7 +998,7 @@ func machineOutputStrs(pm proto.Message) []string {
 			ufsUtil.RemoveZonePrefix(m.GetLocation().GetZone().String()),
 			m.GetLocation().GetRack(),
 			boardType,
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 			m.GetRealm(),
 			ts,
 		}
@@ -1014,7 +1015,7 @@ func machineOutputStrs(pm proto.Message) []string {
 		m.GetChromeosMachine().GetSku(),
 		m.GetChromeosMachine().GetPhase(),
 		m.GetChromeosMachine().GetBuildTarget(),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		m.GetRealm(),
 		ts,
 	}
@@ -1337,7 +1338,7 @@ func vlanOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetCapacityIp()),
 		dhcpRange,
 		m.GetDescription(),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		strSlicesToStr(zonesToStrSlice(m.GetZones())),
 		strSlicesToStr(m.GetReservedIps()),
 		ts,
@@ -1515,7 +1516,7 @@ func PrintDutsFull(duts []*ufspb.MachineLSE, machineMap map[string]*ufspb.Machin
 		fmt.Fprintf(tw, "ReferenceDesign:\t%s\n", m.GetChromeosMachine().GetReferenceBoard())
 		fmt.Fprintf(tw, "Variant:\t%s\n", m.GetChromeosMachine().GetSku())
 		fmt.Fprintf(tw, "HWID:\t%s\n", m.GetChromeosMachine().GetHwid())
-		fmt.Fprintf(tw, "State:\t%s\n", ufsUtil.RemoveStatePrefix(m.GetResourceState().String()))
+		fmt.Fprintf(tw, "State:\t%s\n", ufsstate.RemoveStatePrefix(m.GetResourceState().String()))
 		fmt.Fprintf(tw, "Last Updated: \t%s\n", ts)
 
 		servo := dut.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo()
@@ -1650,7 +1651,7 @@ func machineLSEFullOutputStrs(lse *ufspb.MachineLSE, dhcp *ufspb.DHCPConfig) []s
 		dhcp.GetIp(),
 		dhcp.GetVlan(),
 		dhcp.GetMacAddress(),
-		ufsUtil.RemoveStatePrefix(lse.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(lse.GetResourceState().String()),
 		fmt.Sprintf("%d", lse.GetChromeBrowserMachineLse().GetVmCapacity()),
 		lse.GetDescription(),
 		ts,
@@ -1712,7 +1713,7 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 			m.GetNic(),
 			m.GetVlan(),
 			m.GetIp(),
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 			fmt.Sprintf("%d", m.GetChromeBrowserMachineLse().GetVmCapacity()),
 			m.GetDeploymentTicket(),
 			m.GetDescription(),
@@ -1731,7 +1732,7 @@ func machineLSEOutputStrs(pm proto.Message) []string {
 			m.GetNic(),
 			m.GetVlan(),
 			m.GetIp(),
-			ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+			ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 			m.GetDeploymentTicket(),
 			m.GetDescription(),
 			ts,
@@ -1784,7 +1785,7 @@ func attachedDeviceLSEOutputStrs(pm proto.Message) []string {
 		ufsUtil.RemoveZonePrefix(m.GetZone()),
 		m.GetRack(),
 		machine,
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		fmt.Sprintf("%v", m.GetSchedulable()),
 		m.GetAttachedDeviceLse().GetAssociatedHostname(),
 		m.GetAttachedDeviceLse().GetAssociatedHostPort(),
@@ -1835,7 +1836,7 @@ func vmOutputStrs(pm proto.Message, byteFormat string) []string {
 		m.GetMachineLseId(),
 		m.GetVlan(),
 		m.GetIp(),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		m.GetDeploymentTicket(),
 		m.GetDescription(),
 		ts,
@@ -1898,7 +1899,7 @@ func rackOutputStrs(pm proto.Message) []string {
 		fmt.Sprintf("%d", m.GetBbnum()),
 		ufsUtil.RemoveZonePrefix(m.GetLocation().GetZone().String()),
 		fmt.Sprintf("%d", m.GetCapacityRu()),
-		ufsUtil.RemoveStatePrefix(m.GetResourceState().String()),
+		ufsstate.RemoveStatePrefix(m.GetResourceState().String()),
 		m.GetRealm(),
 		ts,
 	}
@@ -1960,7 +1961,7 @@ func cachingServiceOutputStrs(pm proto.Message) []string {
 		strSlicesToStr(m.GetServingSubnets()),
 		m.GetPrimaryNode(),
 		m.GetSecondaryNode(),
-		ufsUtil.RemoveStatePrefix(m.GetState().String()),
+		ufsstate.RemoveStatePrefix(m.GetState().String()),
 		m.GetDescription(),
 		ts,
 	}

@@ -21,6 +21,7 @@ import (
 	ufspb "go.chromium.org/infra/unifiedfleet/api/v1/models"
 	ufsAPI "go.chromium.org/infra/unifiedfleet/api/v1/rpc"
 	ufsUtil "go.chromium.org/infra/unifiedfleet/app/util"
+	"go.chromium.org/infra/unifiedfleet/app/util/ufsstate"
 )
 
 // UpdateRackCmd update Rack by given name.
@@ -131,7 +132,7 @@ func (c *updateRack) innerRun(a subcommands.Application, args []string, env subc
 
 func (c *updateRack) parseArgs(rack *ufspb.Rack) {
 	rack.Name = c.rackName
-	rack.ResourceState = ufsUtil.ToUFSState(c.state)
+	rack.ResourceState = ufsstate.ToUFSState(c.state)
 	rack.Location = &ufspb.Location{}
 	if c.zoneName == utils.ClearFieldValue {
 		rack.GetLocation().Zone = ufsUtil.ToUFSZone("")
@@ -186,7 +187,7 @@ func (c *updateRack) validateArgs() error {
 		if c.zoneName != "" && !ufsUtil.IsUFSZone(ufsUtil.RemoveZonePrefix(c.zoneName)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid zone name, please check help info for '-zone'.", c.zoneName)
 		}
-		if c.state != "" && !ufsUtil.IsUFSState(ufsUtil.RemoveStatePrefix(c.state)) {
+		if c.state != "" && !ufsstate.IsUFSState(ufsstate.RemoveStatePrefix(c.state)) {
 			return cmdlib.NewQuietUsageError(c.Flags, "Wrong usage!!\n%s is not a valid state, please check help info for '-state'.", c.state)
 		}
 	}
