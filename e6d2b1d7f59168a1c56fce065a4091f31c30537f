@@ -106,6 +106,24 @@
       "parentUuid": "24aecb5c_f4fb7552",
       "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf56b00_18c0af38",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3855163
+      },
+      "writtenOn": "2025-08-08T10:11:26Z",
+      "side": 1,
+      "message": "Yes, sure. Can we create a ticker for it so we don\u0027t forget about it?",
+      "parentUuid": "6d0c2b84_bec7d1c8",
+      "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
