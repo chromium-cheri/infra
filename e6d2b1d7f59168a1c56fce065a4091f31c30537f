@@ -88,6 +88,24 @@
       "parentUuid": "7e054fe6_8b0addaa",
       "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0c2b84_bec7d1c8",
+        "filename": "go/src/infra/fleetconsole/internal/database/queryutils/orderby_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-08T08:02:12Z",
+      "side": 1,
+      "message": "I\u0027ve looked more into the generated columns solution and I think that it would work but I don\u0027t love the idea of splitting the application logic into the sql table definition. Also the override is only specific to this query so if in the future a new table where to be added it wouldn\u0027t be applied to it.\n\nMore over I am really focussed on trying to launch this as soon as possible so would you be ok LGTMming the current solution and take on a bit of tech debt?",
+      "parentUuid": "24aecb5c_f4fb7552",
+      "revId": "e6d2b1d7f59168a1c56fce065a4091f31c30537f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
