@@ -112,7 +112,7 @@ func (ex *CrosPublishExecutor) gcsPublishStartCommandExecution(
 	)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "gcs-publish log")
 	if err != nil {
-		return errors.Annotate(err, "Start gcs-publish cmd err: ").Err()
+		return errors.Fmt("Start gcs-publish cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing gcs-publish log contents: %s", err)
@@ -154,7 +154,7 @@ func (ex *CrosPublishExecutor) gcsPublishUploadCommandExecution(
 		EnableXtsArchiver: cmd.EnableXTSArchiver,
 	})
 	if err != nil {
-		return errors.Annotate(err, "Creating publish gcs metadata err: ").Err()
+		return errors.Fmt("Creating publish gcs metadata err: : %w", err)
 	}
 
 	gcsPublishReq := &testapi.PublishRequest{
@@ -195,7 +195,7 @@ func (ex *CrosPublishExecutor) rdbPublishStartCommandExecution(
 	)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "rdb-publish log")
 	if err != nil {
-		return errors.Annotate(err, "Start rdb-publish cmd err: ").Err()
+		return errors.Fmt("Start rdb-publish cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing rdb-publish log contents: %s", err)
@@ -227,7 +227,7 @@ func (ex *CrosPublishExecutor) rdbPublishUploadCommandExecution(
 		PostProcessResponses: cmd.PostProcessResponses,
 	})
 	if err != nil {
-		return errors.Annotate(err, "Creating publish rdb metadata err: ").Err()
+		return errors.Fmt("Creating publish rdb metadata err: : %w", err)
 	}
 
 	// TODO (azrhaman): remove artifactDirPath after unnecessary rdb validation is removed.
@@ -274,7 +274,7 @@ func (ex *CrosPublishExecutor) tkoPublishStartCommandExecution(
 	)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "tko-publish log")
 	if err != nil {
-		return errors.Annotate(err, "Start tko-publish cmd err: ").Err()
+		return errors.Fmt("Start tko-publish cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing tko-publish log contents: %s", err)
@@ -304,7 +304,7 @@ func (ex *CrosPublishExecutor) tkoPublishUploadCommandExecution(
 	},
 	)
 	if err != nil {
-		return errors.Annotate(err, "Creating publish tko metadata err: ").Err()
+		return errors.Fmt("Creating publish tko metadata err: : %w", err)
 	}
 
 	tkoPublishReq := &testapi.PublishRequest{
@@ -351,7 +351,7 @@ func (ex *CrosPublishExecutor) cpconPublishStartCommandExecution(
 	)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "cpcon-publish log")
 	if err != nil {
-		return errors.Annotate(err, "Start cpcon-publish cmd err: ").Err()
+		return errors.Fmt("Start cpcon-publish cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing cpcon-publish log contents: %s", err)
@@ -391,7 +391,7 @@ func (ex *CrosPublishExecutor) cpconPublishUploadCommandExecution(
 	},
 	)
 	if err != nil {
-		return errors.Annotate(err, "Creating publish cpcon metadata err: ").Err()
+		return errors.Fmt("Creating publish cpcon metadata err: : %w", err)
 	}
 
 	cpconPublishReq := &testapi.PublishRequest{
@@ -420,7 +420,7 @@ func (ex *CrosPublishExecutor) Start(
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return nil, errors.Annotate(err, "error processing container: ").Err()
+		return nil, errors.Fmt("error processing container: : %w", err)
 	}
 
 	ex.ServerAddress = serverAddress
@@ -460,19 +460,19 @@ func (ex *CrosPublishExecutor) Publish(
 
 	publishOp, err := publishClient.Publish(ctx, publishReq, grpc.MaxCallRecvMsgSize(common.MaxPublishMsgSize), grpc.MaxCallSendMsgSize(common.MaxPublishMsgSize))
 	if err != nil {
-		return nil, errors.Annotate(err, "publish failure: ").Err()
+		return nil, errors.Fmt("publish failure: : %w", err)
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, publishOp)
 	if err != nil {
-		return nil, errors.Annotate(err, "publish lro failure: ").Err()
+		return nil, errors.Fmt("publish lro failure: : %w", err)
 	}
 
 	publishResp := &testapi.PublishResponse{}
 	if err := opResp.UnmarshalTo(publishResp); err != nil {
 		logging.Infof(ctx, "publish lro response unmarshalling failed: %s", err.Error())
-		return nil, errors.Annotate(err, "publish lro response unmarshalling failed: ").Err()
+		return nil, errors.Fmt("publish lro response unmarshalling failed: : %w", err)
 	}
 
 	return publishResp, nil

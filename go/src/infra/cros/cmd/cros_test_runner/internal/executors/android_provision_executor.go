@@ -65,7 +65,7 @@ func (ex *AndroidProvisionExecutor) androidProvisionStartCommandExecution(
 	err = ex.Start(ctx)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "android-provision log")
 	if err != nil {
-		return errors.Annotate(err, "Start android provision service cmd err: ").Err()
+		return errors.Fmt("Start android provision service cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing android-provision log contents: %s", err)
@@ -116,7 +116,7 @@ func (ex *AndroidProvisionExecutor) androidProvisionInstallCommandExecution(
 	cmd.AndroidProvisionResponse = resp
 	wg.Wait() // Wait for the logging to complete
 	if err != nil {
-		err = errors.Annotate(err, "Android provision install cmd err: ").Err()
+		err = errors.Fmt("Android provision install cmd err: : %w", err)
 	}
 
 	step.SetSummaryMarkdown(fmt.Sprintf("android provision status: %s", resp.GetStatus().String()))
@@ -149,7 +149,7 @@ func (ex *AndroidProvisionExecutor) Start(ctx context.Context) error {
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 
 	ex.ServerAddress = serverAddress
@@ -191,19 +191,19 @@ func (ex *AndroidProvisionExecutor) Install(
 
 	provisionOp, err := ex.AndroidProvisionServiceClient.Install(ctx, installReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "android provision install failure: ").Err()
+		return nil, errors.Fmt("android provision install failure: : %w", err)
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, provisionOp)
 	if err != nil {
-		return nil, errors.Annotate(err, "android provision lro failure: ").Err()
+		return nil, errors.Fmt("android provision lro failure: : %w", err)
 	}
 
 	provisionResp := &testapi.InstallResponse{}
 	if err := opResp.UnmarshalTo(provisionResp); err != nil {
 		logging.Infof(ctx, "android provision lro response unmarshalling failed: %s", err.Error())
-		return nil, errors.Annotate(err, "android provision lro response unmarshalling failed: ").Err()
+		return nil, errors.Fmt("android provision lro response unmarshalling failed: : %w", err)
 	}
 
 	return provisionResp, nil

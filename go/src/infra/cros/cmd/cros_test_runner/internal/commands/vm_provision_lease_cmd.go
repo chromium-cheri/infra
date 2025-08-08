@@ -70,7 +70,7 @@ func (cmd *VMProvisionLeaseCmd) UpdateStateKeeper(
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during updating for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during updating for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil

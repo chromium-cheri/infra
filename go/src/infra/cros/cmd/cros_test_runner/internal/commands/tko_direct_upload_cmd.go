@@ -49,7 +49,7 @@ func (cmd *TkoDirectUploadCmd) ExtractDependencies(ctx context.Context, ski inte
 	}
 
 	if err != nil {
-		return errors.Annotate(err, "error during extracting dependencies for command %s: ", cmd.GetCommandType()).Err()
+		return errors.Fmt("error during extracting dependencies for command %s: : %w", cmd.GetCommandType(), err)
 	}
 
 	return nil
@@ -108,7 +108,7 @@ func (cmd *TkoDirectUploadCmd) uploadTestResultToTKO(ctx context.Context, testRe
 	kvLog1 := step.Log("Keyval file contents before writing")
 	kvFileContentsMap, err := common.GetFileContentsInMap(ctx, keyvalFilePath, "=", kvLog1)
 	if err != nil {
-		return errors.Annotate(err, "error while getting keyval file contents: ").Err()
+		return errors.Fmt("error while getting keyval file contents: : %w", err)
 	}
 
 	kvList := []string{}
@@ -137,7 +137,7 @@ func (cmd *TkoDirectUploadCmd) uploadTestResultToTKO(ctx context.Context, testRe
 	finalKvContents := strings.Join(kvList, "\n")
 	err = common.WriteToExistingFile(ctx, keyvalFilePath, finalKvContents)
 	if err != nil {
-		return errors.Annotate(err, "error while writing keyval file contents: ").Err()
+		return errors.Fmt("error while writing keyval file contents: : %w", err)
 	}
 
 	kvLog2 := step.Log("Keyval file contents after writing")
@@ -156,13 +156,13 @@ func (cmd *TkoDirectUploadCmd) uploadTestResultToTKO(ctx context.Context, testRe
 
 	parseCmd, err := tkoParseCmd(ctx, resultsDirPath, cmd.TkoJobName)
 	if err != nil {
-		return errors.Annotate(err, "error while getting tko-parse cmd: ").Err()
+		return errors.Fmt("error while getting tko-parse cmd: : %w", err)
 	}
 
 	tkoParseLog := step.Log("Tko-Parse log")
 	err = common.RunCommandWithCustomWriter(ctx, parseCmd, "tko-parse", tkoParseLog)
 	if err != nil {
-		return errors.Annotate(err, "error while executing tko-parse cmd: ").Err()
+		return errors.Fmt("error while executing tko-parse cmd: : %w", err)
 	}
 
 	return nil

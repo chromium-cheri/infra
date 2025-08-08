@@ -70,7 +70,7 @@ func (ex *CrosProvisionExecutor) provisionStartCommandExecution(
 	err = ex.Start(ctx, provReq)
 	logErr := common.WriteContainerLogToStepLog(ctx, ex.Container, step, "cros-provision log")
 	if err != nil {
-		return errors.Annotate(err, "Start provision cmd err: ").Err()
+		return errors.Fmt("Start provision cmd err: : %w", err)
 	}
 	if logErr != nil {
 		logging.Infof(ctx, "error during writing cros-provision log contents: %s", err)
@@ -132,7 +132,7 @@ func (ex *CrosProvisionExecutor) provisionInstallCommandExecution(
 	}
 	wg.Wait() // Wait for the logging to complete
 	if err != nil {
-		err = errors.Annotate(err, "Provision install cmd err: ").Err()
+		err = errors.Fmt("Provision install cmd err: : %w", err)
 		return err
 	}
 
@@ -164,7 +164,7 @@ func (ex *CrosProvisionExecutor) Start(
 	// Process container.
 	serverAddress, err := ex.Container.ProcessContainer(ctx, template)
 	if err != nil {
-		return errors.Annotate(err, "error processing container: ").Err()
+		return errors.Fmt("error processing container: : %w", err)
 	}
 	ex.ServerAddress = serverAddress
 
@@ -204,7 +204,7 @@ func (ex *CrosProvisionExecutor) StartUp(
 
 	startupResp, err := ex.CrosProvisionServiceClient.StartUp(ctx, startupReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "provision startup failure: ").Err()
+		return nil, errors.Fmt("provision startup failure: : %w", err)
 	}
 
 	return startupResp, nil
@@ -224,19 +224,19 @@ func (ex *CrosProvisionExecutor) Install(
 
 	provisionOp, err := ex.CrosProvisionServiceClient.Install(ctx, installReq, grpc.EmptyCallOption{})
 	if err != nil {
-		return nil, errors.Annotate(err, "provision install failure: ").Err()
+		return nil, errors.Fmt("provision install failure: : %w", err)
 	}
 
 	// TODO: Fix this to use common.WaitLro
 	opResp, err := common.ProcessDoneLro(ctx, provisionOp)
 	if err != nil {
-		return nil, errors.Annotate(err, "provision lro failure: ").Err()
+		return nil, errors.Fmt("provision lro failure: : %w", err)
 	}
 
 	provisionResp := &testapi.InstallResponse{}
 	if err := opResp.UnmarshalTo(provisionResp); err != nil {
 		logging.Infof(ctx, "provision lro response unmarshalling failed: %s", err.Error())
-		return nil, errors.Annotate(err, "provision lro response unmarshalling failed: ").Err()
+		return nil, errors.Fmt("provision lro response unmarshalling failed: : %w", err)
 	}
 
 	return provisionResp, nil

@@ -119,13 +119,13 @@ func executeLocalTests(
 	localTestConfig := configs.NewTrv2ExecutionConfig(configs.LocalTestExecutionConfigType, cmdCfg, sk, nil)
 	err = localTestConfig.GenerateConfig(ctx)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during generating local test configs: ").Err()
+		return sk.SkylabResult, errors.Fmt("error during generating local test configs: : %w", err)
 	}
 
 	// Execute config
 	err = localTestConfig.Execute(ctx)
 	if err != nil {
-		return sk.SkylabResult, errors.Annotate(err, "error during executing local test configs: ").Err()
+		return sk.SkylabResult, errors.Fmt("error during executing local test configs: : %w", err)
 	}
 	return sk.SkylabResult, nil
 }

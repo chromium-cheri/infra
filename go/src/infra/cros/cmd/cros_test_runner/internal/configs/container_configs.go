@@ -59,26 +59,26 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 	case containers.CrosDutTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewCrosDutTemplatedContainer(containerImage, cfg.Ctr)
 
 	case containers.CrosProvisionTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewCrosProvisionTemplatedContainer(containerImage, cfg.Ctr)
 	case containers.AndroidDutTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewAndroidDutTemplatedContainer(containerImage, cfg.Ctr)
 	case containers.AndroidProvisionTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewGenericProvisionTemplatedContainer(key, containerImage, cfg.Ctr)
 
@@ -89,28 +89,28 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 		}
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewCrosTestTemplatedContainer(containerImage, cfg.Ctr)
 
 	case containers.CrosTestFinderTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewCrosTestFinderTemplatedContainer(containerImage, cfg.Ctr)
 
 	case containers.CrosGcsPublishTemplatedContainerType, containers.CrosTkoPublishTemplatedContainerType, containers.CrosRdbPublishTemplatedContainerType, containers.CrosPublishTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewCrosPublishTemplatedContainer(contType, containerImage, cfg.Ctr)
 
 	case containers.PostProcessTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewPostProcessTemplatedContainer(contType, containerImage, cfg.Ctr)
 
@@ -121,7 +121,7 @@ func (cfg *CftContainerConfig) GetContainer(contType interfaces.ContainerType) (
 	case containers.CrosVMProvisionTemplatedContainerType:
 		containerImage, err := common.GetContainerImageFromMap(key, cfg.ContainerImagesMap)
 		if err != nil {
-			return nil, errors.Annotate(err, "error during getting container image from map for %s container type", contType).Err()
+			return nil, errors.Fmt("error during getting container image from map for %s container type: %w", contType, err)
 		}
 		cont = containers.NewCrosVMProvisionTemplatedContainer(containerImage, cfg.Ctr)
 
