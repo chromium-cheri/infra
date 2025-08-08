@@ -131,14 +131,30 @@ func (lc *LayeredCache) HasContent(ctx context.Context, d digest.Digest) bool {
 }
 
 // Source returns digest source for the name identified by the digest.
-func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, f string) digest.Source {
+func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, fname string) digest.Source {
 	if len(lc.caches) == 0 {
 		return nil
 	}
-	for _, cache := range lc.caches[:len(lc.caches)-1] {
-		if cache.HasContent(ctx, d) {
-			return cache.Source(ctx, d, f)
-		}
+	return layeredSource{lc: lc, d: d, fname: fname}
+}
+
+type layeredSource struct {
+	lc    *LayeredCache
+	d     digest.Digest
+	fname string
+}
+
+func (s layeredSource) Open(ctx context.Context) (io.ReadCloser, error) {
+	if s.lc == nil {
+		return nil, errors.New("cache is not configured")
 	}
-	return lc.caches[len(lc.caches)-1].Source(ctx, d, f)
+	buf, err := s.lc.GetContent(ctx, s.d, s.fname);
+	if err != nil {
+		return nil, err
+	}
+	return io.NopCloser(bytes.NewReader(buf)), nil
+}
+
+func (s layeredSource) String() string {
+	return fmt.Sprintf("cache %s for %s", s.d, s.fname)
 }
