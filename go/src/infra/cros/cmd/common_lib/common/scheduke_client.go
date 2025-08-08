@@ -169,9 +169,10 @@ func NewSchedukeClientForGCPAsCredentialsForwarder(ctx context.Context, pool str
 	}
 
 	// Set up Scheduke client.
-	sc, err := GCPHTTPClientAsCredentialsForwarder(ctx)
+	schedukeRPCOpts := luciauth.WithIDTokenAudience(baseURL)
+	sc, err := GCPHTTPClient(ctx, schedukeRPCOpts)
 	if err != nil {
-		return nil, errors.Annotate(err, "NewSchedukeClientForGCP: setting up Scheduke HTTP client").Err()
+		return nil, errors.Annotate(err, "NewSchedukeClientForGCPAsCredentialsForwarder: setting up Scheduke HTTP client").Err()
 	}
 
 	return &SchedukeClient{
