@@ -49,6 +49,8 @@ class CIPDSpec(object):
 
   @property
   def tag(self):
+    if ':' in self._symver:
+      return self._symver
     return 'version:'+self._symver
 
   @property

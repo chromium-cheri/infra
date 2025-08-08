@@ -1294,12 +1294,13 @@ def GenTests(api):
                      "read 'dir_build_tools/external_tool/3pp.pb'"),
              api.file.read_text(spec)))
 
-  spec = '''
-  create {
-    source { script { name: "fetch.py" } }
-    build { external_dep: "infra/libs/external/${platform}@2@1.4.1" }
-  }
-  upload { pkg_prefix: "tools" }
+  version = '2@1.4.1'
+  spec = f'''
+  create {{
+    source {{ script {{ name: "fetch.py" }} }}
+    build {{ external_dep: "infra/libs/external/${{platform}}@{version}" }}
+  }}
+  upload {{ pkg_prefix: "tools" }}
   '''
   yield (api.test('external-dep') + api.platform('linux', 64) +
          api.properties(GOOS='linux', GOARCH='arm64') +
@@ -1309,7 +1310,37 @@ def GenTests(api):
          api.step_data(
              mk_name("load package specs",
                      "read 'dir_build_tools/external_dep/3pp.pb'"),
-             api.file.read_text(spec)))
+             api.file.read_text(spec)) +
+         api.post_process(
+             post_process.StepCommandContains,
+             "building tools/external_dep.fetch sources.installing deps."
+             "cipd pkg-fetch infra/libs/external/linux-amd64",
+             f'version:{version}'))
+
+  git_revision_tag = 'git_revision:0123456789012345678901234567890123456789'
+  spec = f'''
+  create {{
+    source {{ script {{ name: "fetch.py" }} }}
+    build {{
+      external_dep: "infra/libs/external/${{platform}}@{git_revision_tag}"
+    }}
+  }}
+  upload {{ pkg_prefix: "tools" }}
+  '''
+  yield (api.test('external-dep-with-tag-name') + api.platform('linux', 64) +
+         api.properties(GOOS='linux', GOARCH='arm64') +
+         api.properties(key_path=KEY_PATH) + api.step_data(
+             'find package specs',
+             api.file.glob_paths(['dir_build_tools/external_dep/3pp.pb'])) +
+         api.step_data(
+             mk_name("load package specs",
+                     "read 'dir_build_tools/external_dep/3pp.pb'"),
+             api.file.read_text(spec)) +
+         api.post_process(
+             post_process.StepCommandContains,
+             "building tools/external_dep.fetch sources.installing deps."
+             "cipd pkg-fetch infra/libs/external/linux-amd64",
+             git_revision_tag))
 
   spec = '''
   create {
