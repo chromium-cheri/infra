@@ -140,5 +140,6 @@ func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, f string) d
 			return cache.Source(ctx, d, f)
 		}
 	}
+	lc.GetContent(ctx, d, f) // Eagerly fetch with write-through
 	return lc.caches[len(lc.caches)-1].Source(ctx, d, f)
 }
