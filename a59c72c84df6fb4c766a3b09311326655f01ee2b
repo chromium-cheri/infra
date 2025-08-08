@@ -16,6 +16,23 @@
       "message": "urgh `Dependency lookup for glib-2.0 with method \u0027pkgconfig\u0027 failed: Invalid version, need \u0027glib-2.0\u0027 [\u0027\u003e\u003d2.66.0\u0027] found \u00272.56.1\u0027.`",
       "revId": "a59c72c84df6fb4c766a3b09311326655f01ee2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59c88519_e25cdf33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-08T05:22:35Z",
+      "side": 1,
+      "message": "`../meson.build:932:10: ERROR: Dependency lookup for glib-2.0 with method \u0027pkgconfig\u0027 failed: Invalid version, need \u0027glib-2.0\u0027 [\u0027\u003e\u003d2.66.0\u0027] found \u00272.56.1\u0027.`\n\nhttps://launchpad.net/ubuntu/bionic/+source/glib2.0\nhttps://launchpad.net/ubuntu/focal/+source/glib2.0\n\nthis is not possible even with 20.04",
+      "revId": "a59c72c84df6fb4c766a3b09311326655f01ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
