@@ -22,6 +22,30 @@
       },
       "revId": "fc59ec446e66265f5d37bbcd0c661c12ca4d1ce9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "422e47c3_196f4c0a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-08T04:44:22Z",
+      "side": 1,
+      "message": "we don\u0027t pass digest.Digest (or size information) to WriteDigestData...\n\nno other operations in osfs does retry.",
+      "parentUuid": "92e45744_cece0e1a",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "fc59ec446e66265f5d37bbcd0c661c12ca4d1ce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
