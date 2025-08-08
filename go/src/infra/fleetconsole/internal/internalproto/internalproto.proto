@@ -13,3 +13,41 @@ message PaginationToken {
   int32 offset = 1;
   string params_hash = 2;
 }
+
+enum AndroidLabStatus {
+  LAB_STATUS_UNSPECIFIED = 0;
+  LAB_RUNNING = 1;
+  LAB_MISSING = 2;
+}
+
+enum AndroidDeviceStatus {
+  // The device isn't ready to run tests since it's still initializing because
+  // it is just rebooted or reconnected.
+  INIT = 0;
+  // The device is ready to run tests it supports.
+  IDLE = 1;
+  // The device is running one test currently.
+  BUSY = 2;
+  // The device is tearing down because it is disconnected or it is going to
+  // reboot, in this status means the device isn't alive.
+  DYING = 3;
+  // The device has been initialized and is idle now, but not ready to run tests
+  // due to some reasons, such as battery low(needs to recharge its battery
+  // otherwise the new tests may turn off the device and requires manual
+  // recovery for it).
+  PREPPING = 4;
+  // Used in Master only: just finished a test and is not ready for a new one.
+  DIRTY = 5;
+  // When all devices are in LAMEDUCK status, lab server is ready to shutdown.
+  LAMEDUCK = 6;
+  // Used in Master only:
+  // If the Lab Server doesn't send any heartbeat of a device to the Master for
+  // >= 2 minutes, the Master will mark the device as MISSING.
+  // If no heartbeat for >= 4 weeks, the device will be actually removed from
+  // the Master DB.
+  MISSING = 7;
+  // The device is failed to prepare. This indicates that there may be an issue
+  // with the device that was not able to be recovered automatically.
+  // NOTE: Used in Fusion only.
+  FAILED = 8;
+}
