@@ -5,9 +5,11 @@
 package build
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 
 	rpb "github.com/bazelbuild/remote-apis/build/bazel/remote/execution/v2"
@@ -140,5 +142,38 @@ func (lc *LayeredCache) Source(ctx context.Context, d digest.Digest, f string) d
 			return cache.Source(ctx, d, f)
 		}
 	}
+	if len(lc.caches) > 1 {
+		return layeredSource{lc: lc, d: d, f: f}
+	}
 	return lc.caches[len(lc.caches)-1].Source(ctx, d, f)
 }
+
+
+type layeredSource struct {
+	lc *LayeredCache
+	d  digest.Digest
+	f  string
+}
+
+func (s layeredSource) Open(ctx context.Context) (io.ReadCloser, error) {
+	if s.lc == nil {
+		return nil, errors.New("cache is not configured")
+	}
+	i := len(s.lc.caches)-1
+	cache := s.lc.caches[i]
+	content, err := cache.GetContent(ctx, s.d, s.f)
+	if err != nil {
+		return nil, err
+	}
+	for j := range i {
+		if err := s.lc.caches[j].SetContent(ctx, s.d, s.f, content); err != nil {
+			clog.Warningf(ctx, "failed to write digest %s to cache: %v", s.d.String(), err)
+		}
+	}
+	return io.NopCloser(bytes.NewReader(content)), nil
+}
+
+func (s layeredSource) String() string {
+	return fmt.Sprintf("cache %s for %s", s.d, s.f)
+}
+
