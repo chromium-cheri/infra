@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967eed49_79408ee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-08-08T08:32:07Z",
+      "side": 1,
+      "message": "This is more of an RFC for now. It would be convenient to have behind an option.\nThis facilitates pre-warming local caches in network-constrained environments.",
+      "revId": "b72b3215d4fea63f0377cec41bac1495cdc7c628",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
