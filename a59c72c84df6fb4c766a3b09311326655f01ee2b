@@ -68,6 +68,24 @@
       "message": "The fix is also included in 9.0.4 https://github.com/qemu/qemu/commit/6ef295cb1c67575a4ae291a5c756b82db0cf5bbe",
       "revId": "a59c72c84df6fb4c766a3b09311326655f01ee2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80910bf3_d0289ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2025-08-08T05:37:59Z",
+      "side": 1,
+      "message": "we are building in docker container to align with the platform Chrome supports because test fleets are still running 18.04.\n\nbtw I checked commit history the fix is also included in 9.0.4 https://github.com/qemu/qemu/commit/6ef295cb1c67575a4ae291a5c756b82db0cf5bbe",
+      "parentUuid": "dad40b8e_01075ac8",
+      "revId": "a59c72c84df6fb4c766a3b09311326655f01ee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
