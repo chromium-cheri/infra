@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "501097e7_3f35d9c7",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-08T15:54:00Z",
+      "side": 1,
+      "message": "I am a bit skeptical about the `ARRAY_AGG` and `unnest` construct. I am more in favor of the traditional approach, e.g. `lab_names AS (SELECT DISTINCT lab_name FROM \u003ctable\u003e WHERE ...)`, and later `lab_name IN (SELECT lab_name FROM lab_names)`.\nFrom my perspective, this is more readable, and database often optimizes subqueries well.\nHowever, I don\u0027t know much about the `ARRAY_AGG` and `unnest`, so fill free to disregard this comment.",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474a82d0_937ba733",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-08T15:54:00Z",
+      "side": 1,
+      "message": "You can use `CROSS JOIN` here and get rid of the artificial `id` column.",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
