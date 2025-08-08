@@ -74,7 +74,7 @@ func (s ValidateState) Execute(ctx context.Context, log *log.Logger) (*anypb.Any
 		}
 		collectUARTLogs(ctx, log, s.params)
 		// As soon as we get the ADB connection, immediately set the keep awake settings.
-		c1, err := adb.AdbShellCmd([]string{"svc", "power", "stayon", "true"}, dutAddress, log, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)
+		c1, err := adb.AdbShellCmd([]string{"svc", "power", "stayon", "true"}, dutAddress, log, powerStayOnAttempts, adb.DefaultCommandSeconds)
 		if err != nil {
 			log.Println("Unable to set stay awake:", c1)
 			return commonutils.WrapStringInAny("PLATFORM: setting stay awake failed"), api.InstallResponse_STATUS_POST_PROVISION_SETUP_FAILED, err
