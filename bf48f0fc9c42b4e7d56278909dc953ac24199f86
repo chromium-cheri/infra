@@ -86,6 +86,24 @@
       "parentUuid": "761f926a_30977cea",
       "revId": "bf48f0fc9c42b4e7d56278909dc953ac24199f86",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5370f835_dfca79c2",
+        "filename": "go/src/infra/build/siso/reapi/reapi.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-08T02:25:25Z",
+      "side": 1,
+      "message": "That\u0027s probably because other flags are valid for both reapi(\u003dexec) and cas. But the ExecutionPolicy is only applicable for execution.",
+      "parentUuid": "cbfb8003_f61c27d2",
+      "revId": "bf48f0fc9c42b4e7d56278909dc953ac24199f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
