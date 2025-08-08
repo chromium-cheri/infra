@@ -110,6 +110,30 @@
       },
       "revId": "2445b51a3628d2c513322b6ef03e0ae4654257d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6940bf1a_9e977bc5",
+        "filename": "go/src/infra/formatme.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2025-08-08T21:55:07Z",
+      "side": 1,
+      "message": "yeah, that\u0027s a usual way and what chromium/src and infra do for other languages, except that they emit errors instead of warnings.\n- py, rust, c/c++, swift, lucicfg, XML, etc\n\n\u003e Can the lint be added as warning in presubmit?\n\nProblems for warnings are\n- They are not blocking the submission. i.e. CQ runs will succeed.\n- They are not really visible to reviewers effectively. (who would look at the logs of successful presubmit tryjob bots and precisely read the logs to find warnings?)\n- CL authors often just ignore warnings.\n\nTo do it, you need to create a custom presubmit check that runs golanglintacl, and then emits warning or error depending on the exit code.\ne.g.,\n- https://source.chromium.org/chromium/chromium/src/+/main:PRESUBMIT.py;l\u003d2604-2608",
+      "parentUuid": "0b673c47_afd031b4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 59
+      },
+      "revId": "2445b51a3628d2c513322b6ef03e0ae4654257d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
