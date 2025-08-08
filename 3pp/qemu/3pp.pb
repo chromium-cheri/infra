@@ -2,8 +2,8 @@ create {
   platform_re: "linux-amd64"
   source {
     url {
-      download_url: "https://download.qemu.org/qemu-9.0.0.tar.xz"
-      version: "9.0.0"
+      download_url: "https://download.qemu.org/qemu-9.1.3.tar.xz"
+      version: "9.1.3"
     }
     unpack_archive: true
     cpe_base_address: "cpe:/a:qemu:qemu"
