@@ -61,18 +61,7 @@ func flexAMTKnownExec(ctx context.Context, info *execs.ExecInfo) error {
 	return nil
 }
 
-// flexAMTRespondsToPing pings the AMT interface until is responds.
-func flexAMTRespondsToPingExec(ctx context.Context, info *execs.ExecInfo) error {
-	client, err := getFlexAMTClient(ctx, info)
-	if err != nil {
-		return errors.Reason("flex AMT responds to ping: failed to create client").Err()
-	}
-	// Make up to 90 one-second pings.
-	return errors.WrapIf(client.Ping(90), "flex AMT responds to ping")
-}
-
 func init() {
 	execs.Register("cros_flex_amt_known", flexAMTKnownExec)
 	execs.Register("cros_flex_set_amt_power_state", flexSetAMTPowerStateExec)
-	execs.Register("cros_flex_amt_available", flexAMTRespondsToPingExec)
 }

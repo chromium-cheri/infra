@@ -2551,14 +2551,6 @@ plans:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                      dependencies:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -2585,14 +2577,6 @@ plans:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                      dependencies:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -3370,14 +3354,6 @@ plans:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                      dependencies:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -3404,14 +3380,6 @@ plans:
                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                           conditions:
                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                      dependencies:
-                        - name: Device has Intel AMT ('sample_pass')
-                          dependencies:
-                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                              conditions:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -3885,14 +3853,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -3919,14 +3879,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -4357,14 +4309,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -4391,14 +4335,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -4829,14 +4765,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -4863,14 +4791,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -5301,14 +5221,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -5335,14 +5247,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -5791,14 +5695,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -5825,14 +5721,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -6276,14 +6164,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -6310,14 +6190,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -6947,14 +6819,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -6981,14 +6845,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -8194,14 +8050,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -8228,14 +8076,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -8862,14 +8702,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -8896,14 +8728,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -9687,14 +9511,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -9721,14 +9537,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10173,14 +9981,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -10207,14 +10007,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -10751,14 +10543,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -10785,14 +10569,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -11448,14 +11224,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -11482,14 +11250,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -12255,14 +12015,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -12289,14 +12041,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -13567,14 +13311,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -13601,14 +13337,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -14425,14 +14153,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -14459,14 +14179,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -15457,14 +15169,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -15491,14 +15195,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -15948,14 +15644,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -15982,14 +15670,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16439,14 +16119,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -16473,14 +16145,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -16940,14 +16604,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -16974,14 +16630,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17441,14 +17089,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -17475,14 +17115,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -17945,14 +17577,6 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                          dependencies:
-                                            - name: Device has Intel AMT ('sample_pass')
-                                              dependencies:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                                  conditions:
-                                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -17979,14 +17603,6 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                          dependencies:
-                                            - name: Device has Intel AMT ('sample_pass')
-                                              dependencies:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                                  conditions:
-                                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18447,14 +18063,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -18481,14 +18089,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -18947,14 +18547,6 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                          dependencies:
-                                            - name: Device has Intel AMT ('sample_pass')
-                                              dependencies:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                                  conditions:
-                                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -18981,14 +18573,6 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                          dependencies:
-                                            - name: Device has Intel AMT ('sample_pass')
-                                              dependencies:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                                  conditions:
-                                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19446,14 +19030,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -19480,14 +19056,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -19922,14 +19490,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -19956,14 +19516,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -20416,14 +19968,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -20450,14 +19994,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -20892,14 +20428,6 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                          dependencies:
-                                            - name: Device has Intel AMT ('sample_pass')
-                                              dependencies:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                                  conditions:
-                                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -20926,14 +20454,6 @@ plans:
                                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                               conditions:
                                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                          dependencies:
-                                            - name: Device has Intel AMT ('sample_pass')
-                                              dependencies:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                                  conditions:
-                                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -21389,14 +20909,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -21423,14 +20935,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -21869,14 +21373,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -21903,14 +21399,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -22341,14 +21829,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -22375,14 +21855,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -22817,14 +22289,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -22851,14 +22315,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -23310,14 +22766,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -23344,14 +22792,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -24080,14 +23520,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -24114,14 +23546,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -24913,14 +24337,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -24947,14 +24363,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -25418,14 +24826,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -25452,14 +24852,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -26444,14 +25836,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -26478,14 +25862,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -26926,14 +26302,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -26960,14 +26328,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -27872,14 +27232,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -27906,14 +27258,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28400,14 +27744,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -28434,14 +27770,6 @@ plans:
                                 - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                   conditions:
                                     - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                            - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                              dependencies:
-                                - name: Device has Intel AMT ('sample_pass')
-                                  dependencies:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                      conditions:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                         - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                         - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                         - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -28974,14 +28302,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -29008,14 +28328,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29454,14 +28766,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -29488,14 +28792,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -29926,14 +29222,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -29960,14 +29248,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -30398,14 +29678,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -30432,14 +29704,6 @@ plans:
                                     - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                       conditions:
                                         - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                  dependencies:
-                                    - name: Device has Intel AMT ('sample_pass')
-                                      dependencies:
-                                        - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                        - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                          conditions:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                             - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                             - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                             - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -30870,14 +30134,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -30904,14 +30160,6 @@ plans:
                                         - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                                           conditions:
                                             - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                    - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                                      dependencies:
-                                        - name: Device has Intel AMT ('sample_pass')
-                                          dependencies:
-                                            - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                            - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                              conditions:
-                                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                                 - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                                 - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                                 - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
@@ -32241,14 +31489,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Print active devices (Allow to fail) ('cros_run_command') (ALWAYS_RUN)
@@ -32275,14 +31515,6 @@ plans:
                             - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
                               conditions:
                                 - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                        - name: Intel AMT is available ('cros_flex_amt_available') (ALWAYS_RUN) (time:'1m31s')
-                          dependencies:
-                            - name: Device has Intel AMT ('sample_pass')
-                              dependencies:
-                                - name: Is Flex device ('dut_check_board') (RUN_ONCE)
-                                - name: Are AMT details known ('cros_flex_amt_known') (ALWAYS_RUN)
-                                  conditions:
-                                    - name: Is Flex device ('dut_check_board') (RUN_ONCE)
                     - name: Sleep 30 seconds (Allow to fail) ('sample_sleep') (ALWAYS_RUN) (time:'31s')
                     - name: Wait to be accessible ('cros_access') (ALWAYS_RUN) (time:'2m30s')
                     - name: Remove REIMAGE_BY_USBKEY repair-request ('dut_remove_repair_requests') (ALWAYS_RUN)
