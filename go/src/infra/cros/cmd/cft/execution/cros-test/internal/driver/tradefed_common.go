@@ -68,7 +68,14 @@ func generateDriverArgsCmds(metadata *api.ExecutionMetadata) []string {
 			if strings.Contains(arg.Flag, "driverArg:") && !slices.Contains(csuiteReservedArguments, arg.Flag) {
 				parts := strings.SplitN(arg.Flag, "driverArg:", 2)
 				if len(parts) > 1 {
-					cmd = append(cmd, "--"+strings.TrimSpace(parts[1]), strings.TrimSpace(arg.Value))
+					argKey := strings.TrimSpace(parts[1])
+					argValue := strings.TrimSpace(arg.Value)
+					if argValue != "" {
+						cmd = append(cmd, "--"+argKey, argValue)
+					} else {
+						// A key-only argument.
+						cmd = append(cmd, "--"+argKey)
+					}
 				}
 			}
 		}

@@ -33,7 +33,7 @@ func TestExtractRetryConfig(t *testing.T) {
 	}
 }
 
-func TestGenerateDriverArgsCmds(t *testing.T) {
+func TestGenerateDriverArgsCmdsForRetry(t *testing.T) {
 	metadata := &api.ExecutionMetadata{
 		Args: []*api.Arg{
 			{
@@ -53,5 +53,20 @@ func TestGenerateDriverArgsCmds(t *testing.T) {
 	cmd := generateDriverArgsCmds(metadata)
 	if len(cmd) != 6 {
 		t.Errorf("Retry config count incorrect: got %d, want 6", len(cmd))
+	}
+}
+
+func TestGenerateDriverArgsCmdsForKeyOnlyArgument(t *testing.T) {
+	metadata := &api.ExecutionMetadata{
+		Args: []*api.Arg{
+			{
+				Flag:  "driverArg:disable-wifi",
+				Value: "",
+			},
+		},
+	}
+	cmd := generateDriverArgsCmds(metadata)
+	if len(cmd) != 1 {
+		t.Errorf("Argument acount incorrect: got %d, want 1", len(cmd))
 	}
 }
