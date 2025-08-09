@@ -46,6 +46,7 @@ const (
 	servoTypePath            = "dut.servo.type"
 	servoTopologyPath        = "dut.servo.topology"
 	servoDockerContainerPath = "dut.servo.dockerContainer"
+	servoConnectedPortPath   = "dut.servo.connectedPort"
 
 	// LSE related UpdateMask paths.
 	machinesPath    = "machines"
@@ -128,6 +129,7 @@ var UpdateDUTCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.servoSetupType, "servo-setup", "", "servo setup type. Allowed values are "+cmdhelp.ServoSetupTypeAllowedValuesString()+".")
 		c.Flags.StringVar(&c.servoFwChannel, "servo-fw-channel", "", "servo firmware channel. Allowed values are "+cmdhelp.ServoFwChannelAllowedValuesString()+".")
 		c.Flags.StringVar(&c.servoDockerContainerName, "servod-docker", "", "servo docker container name. Required if servod is running in docker.")
+		c.Flags.Var(utils.CSVString(&c.servoConnectedPort), "servo-connected-port", "the connected-port value for servo. Can specify multiple comma separated values. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.StringVar(&c.subrailConfig, "subrail-config", "", "power subrail config file")
 		c.Flags.Var(utils.CSVString(&c.pools), "pools", "comma seperated pools. These will be appended to existing pools. "+cmdhelp.ClearFieldHelpText)
 		c.Flags.Var(utils.CSVString(&c.licenseTypes), "licensetype", cmdhelp.LicenseTypeHelpText)
@@ -195,6 +197,7 @@ type updateDUT struct {
 	servoSerial              string
 	servoSetupType           string
 	servoFwChannel           string
+	servoConnectedPort       []string
 	servoDockerContainerName string
 	subrailConfig            string
 	pools                    []string
@@ -795,7 +798,7 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 	}
 
 	// Create and assign servo and corresponding masks.
-	newServo, paths, err := generateServoWithMask(servo, servoSetup, servoSerial, c.servoFwChannel, c.servoDockerContainerName)
+	newServo, paths, err := generateServoWithMask(servo, servoSetup, servoSerial, c.servoFwChannel, c.servoDockerContainerName, c.servoConnectedPort)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -1071,8 +1074,8 @@ func (c *updateDUT) initializeLSEAndMask(recMap map[string]string) (*ufspb.Machi
 }
 
 // generateServoWithMask generates a servo object from the given inputs and corresponding mask.
-func generateServoWithMask(servo, servoSetup, servoSerial, servoFwChannel, servoDocker string) (*chromeosLab.Servo, []string, error) {
-	if servo == "" && servoSetup == "" && servoSerial == "" && servoFwChannel == "" && servoDocker == "" {
+func generateServoWithMask(servo, servoSetup, servoSerial, servoFwChannel, servoDocker string, servoConnectedPort []string) (*chromeosLab.Servo, []string, error) {
+	if servo == "" && servoSetup == "" && servoSerial == "" && servoFwChannel == "" && servoDocker == "" && len(servoConnectedPort) == 0 {
 		return nil, nil, nil
 	}
 	// Attempt to parse servo hostname and port.
@@ -1117,6 +1120,17 @@ func generateServoWithMask(servo, servoSetup, servoSerial, servoFwChannel, servo
 	if servoDocker != "" {
 		paths = append(paths, servoDockerContainerPath)
 		newServo.DockerContainerName = servoDocker
+	}
+
+	// Check and update servoConnectedPort if required.
+	if len(servoConnectedPort) > 0 && servoConnectedPort[0] != "" {
+		paths = append(paths, servoConnectedPortPath)
+		// Check if user is clearing the servoConnectedPort
+		if ufsUtil.ContainsAnyStrings(servoConnectedPort, utils.ClearFieldValue) {
+			newServo.ConnectedPort = nil
+		} else {
+			newServo.ConnectedPort = servoConnectedPort
+		}
 	}
 	if servoHost != "" || servoSerial != "" || servoSetup != "" || servoPort != int32(0) || servoDocker != "" {
 		// Clear servo_type and servo_topology before deploying. Specifying path only assigns default empty values.
