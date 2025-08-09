@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd4fcc44_24528e34",
+        "filename": "go/src/infra/cr_builder_health/generate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-08-09T02:50:25Z",
+      "side": 1,
+      "message": "I don\u0027t really see it being used anywhere besides this CL\u0027s commit message referencing it as being used in the indicator\u0027s title attribute - https://chromium-review.googlesource.com/c/infra/infra/+/5120380\n\nNot really sure what that\u0027s for but if I find out the use I\u0027ll add back the \\n or do something about it for our email.",
+      "parentUuid": "a1d2f474_e4d9c38e",
+      "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4377859e_c8a4200a",
         "filename": "go/src/infra/cr_builder_health/src_config.go",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-08T21:09:12Z",
       "side": 1,
       "message": "What was wrong with the previous logic? Seems like we should set the metric.Threshold to whatever the threshold should be. Why change this to be conditional?\n\nThe point here is that we should always record the threshold that we used to calculate whether the metric was healthy or not. The version in the source only has the current threshold value, but the database has all of the historical values.",
+      "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26286fd_5a0e4565",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-08-09T02:50:25Z",
+      "side": 1,
+      "message": "From my understanding, we use the metric.Threshold value in the explanation so it should be the threshold that it violates which also should align with the problemSpec.Score (LOW_VALUE, UNHEALTHY, etc whatever people want to add here)\n\nI made it so that the metric.Threshold will only update if the metric.Value violates a worse threshold which should come from a worse problemSepc.Score. \n\nThe previous logic used sortProblemSpecs but I don\u0027t think we need that we can just compare the thresholds directly.",
+      "parentUuid": "4377859e_c8a4200a",
       "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
