@@ -247,6 +247,7 @@ func UpdateDUT(ctx context.Context, machinelse *ufspb.MachineLSE, mask *field_ma
 				"dut.servo.topology",
 				"dut.servo.fwchannel",
 				"dut.servo.dockerContainer",
+				"dut.servo.connectedPort",
 			)
 		} else {
 			// Update servo on full update
@@ -609,6 +610,7 @@ func validateUpdateMachineLSEDUTMask(ctx context.Context, mask *field_mask.Field
 		case "dut.servo.type":
 		case "dut.servo.topology":
 		case "dut.servo.dockerContainer":
+		case "dut.servo.connectedPort":
 		case "dut.chameleon.type":
 		case "dut.chameleon.audioboard":
 		case "dut.camera.type":
@@ -964,6 +966,14 @@ func processUpdateMachineLSEServoMask(oldServo, newServo *chromeosLab.Servo, pat
 		oldServo.ServoFwChannel = newServo.GetServoFwChannel()
 	case "dut.servo.dockerContainer":
 		oldServo.DockerContainerName = newServo.GetDockerContainerName()
+	case "dut.servo.connectedPort":
+		if connectedPorts := newServo.GetConnectedPort(); len(connectedPorts) > 0 {
+			// Regular connected port updates append to the existing connected ports.
+			oldServo.ConnectedPort = mergeTags(oldServo.GetConnectedPort(), newServo.GetConnectedPort())
+		} else {
+			// Updating connected ports without any input clears the connected ports.
+			oldServo.ConnectedPort = nil
+		}
 	}
 }
 
