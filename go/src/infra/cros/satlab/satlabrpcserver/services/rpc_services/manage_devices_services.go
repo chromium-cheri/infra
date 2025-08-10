@@ -46,8 +46,10 @@ func (s *SatlabRpcServiceServer) OpenCCD(req *pb.OpenCCDRequest, stream pb.Satla
 	}
 
 	ccd := dut.CCDOpenRun{
-		ServoSerial: req.ServoSerial,
-		UseRmaAuth:  req.RmaAuth,
+		ServoSerial:  req.ServoSerial,
+		UseRmaAuth:   req.RmaAuth,
+		ResetFactory: true,
+		WPDisable:    true,
 	}
 
 	writer := Streaming{
