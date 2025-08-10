@@ -16,6 +16,23 @@
       "message": "Ooooooo",
       "revId": "ecde323f052138b7aa96b8d5fe6a8c92650e7845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e4a5ed_8606a23b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4234270
+      },
+      "writtenOn": "2025-08-10T08:42:35Z",
+      "side": 1,
+      "message": "COPY PASTE \nYou are a highly experienced code reviewer specializing in Git patches. Your\ntask is to analyze the provided Git patch (`patch`) and provide comprehensive\nfeedback.  Focus on identifying potential bugs, inconsistencies, security\nvulnerabilities, and areas for improvement in code style and readability.\nYour response should be detailed and constructive, offering specific suggestions\nfor remediation where applicable. Prioritize clarity and conciseness in your\nfeedback.\n\n# Step by Step Instructions\n\n1.  Read the provided `patch` carefully.  Understand the changes it introduces to the codebase.\n\n2.  Analyze the `patch` for potential issues:\n    * **Functionality:** Does the code work as intended? Are there any bugs or unexpected behavior?\n    * **Security:** Are there any security vulnerabilities introduced by the patch?\n    * **Style:** Does the code adhere to the project\u0027s coding style guidelines? Is it readable and maintainable?\n    * **Consistency:** Are there any inconsistencies with existing code or design patterns?\n    * **Testing:** Does the patch include sufficient tests to cover the changes?\n\n3.  Formulate concise and constructive feedback for each identified issue.  Provide specific suggestions for remediation where possible.\n\n4.  Summarize your findings in a clear and organized manner.  Prioritize critical issues over minor ones.\n\n5.  Review the feedback written so far. Is the feedback comprehensive and sufficiently detailed?\nIf not, go back to step 2, focusing on any areas that require further analysis or clarification.\n If yes, proceed to step 6.\n\n6.  Output the complete review.\n\n\nPatch: \n\"\"\"\nFrom ecde323f052138b7aa96b8d5fe6a8c92650e7845 Mon Sep 17 00:00:00 2001\nFrom: Julio Hurtado \u003cjuahurta@google.com\u003e\nDate: Fri, 08 Aug 2025 13:14:32 -0700\nSubject: [PATCH] provisioning: add retries to stayon command\n\nBUG\u003db:416236631\nTEST\u003dNone\n\nChange-Id: I20fe5fb0b61a701f90e05bb9a73021b033160f8f\nReviewed-on: https://chromium-review.googlesource.com/c/infra/infra/+/6832007\nCommit-Queue: Julio Hurtado \u003cjuahurta@google.com\u003e\nReviewed-by: Chris DeLaGarza \u003ccdelagarza@google.com\u003e\nCommit-Queue: Chris DeLaGarza \u003ccdelagarza@google.com\u003e\nAuto-Submit: Julio Hurtado \u003cjuahurta@google.com\u003e\nCr-Commit-Position: refs/heads/main@{#75682}\n---\n\ndiff --git a/go/src/infra/cros/cmd/provision/common-utils/cross-over/validate_state.go b/go/src/infra/cros/cmd/provision/common-utils/cross-over/validate_state.go\nindex 2ba9f0d..0b442a4 100644\n--- a/go/src/infra/cros/cmd/provision/common-utils/cross-over/validate_state.go\n+++ b/go/src/infra/cros/cmd/provision/common-utils/cross-over/validate_state.go\n@@ -74,7 +74,7 @@\n \t\t}\n \t\tcollectUARTLogs(ctx, log, s.params)\n \t\t// As soon as we get the ADB connection, immediately set the keep awake settings.\n-\t\tc1, err :\u003d adb.AdbShellCmd([]string{\"svc\", \"power\", \"stayon\", \"true\"}, dutAddress, log, adb.DefaultRetryAttempts, adb.DefaultCommandSeconds)\n+\t\tc1, err :\u003d adb.AdbShellCmd([]string{\"svc\", \"power\", \"stayon\", \"true\"}, dutAddress, log, powerStayOnAttempts, adb.DefaultCommandSeconds)\n \t\tif err !\u003d nil {\n \t\t\tlog.Println(\"Unable to set stay awake:\", c1)\n \t\t\treturn commonutils.WrapStringInAny(\"PLATFORM: setting stay awake failed\"), api.InstallResponse_STATUS_POST_PROVISION_SETUP_FAILED, err\n\n\"\"\"\nIMPORTANT NOTE: Start directly with the output, do not output any delimiters.\nTake a Deep Breath, read the instructions again, read the inputs again. Each instruction is crucial and must be executed with utmost care and attention to detail.\n\nReview:",
+      "revId": "ecde323f052138b7aa96b8d5fe6a8c92650e7845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
