@@ -182,10 +182,11 @@ func (q *QueryBuilder) handleJSONBFieldRestriction(restriction *aip160.Restricti
 }
 
 func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, comparableOverride *ComparableOverride) (string, error) {
-	columnName, err := q.resolveQueryColumnName(restriction, comparableOverride)
+	column, err := q.getColumnFromRestriction(restriction.Comparable.Member.Value)
 	if err != nil {
 		return "", err
 	}
+	columnName := column.name
 
 	var argSQL string
 	switch restriction.Comparator {
@@ -202,14 +203,26 @@ func (q *QueryBuilder) handleSimpleComparison(restriction *aip160.Restriction, c
 		}
 		return fmt.Sprintf("(%s <> %s)", columnName, argSQL), nil
 	case ":":
-		if q.sqlLangType != BigQueryLangType {
-			return "", fmt.Errorf("has operator ':' is currently only supported for BigQuery queries")
+		if q.sqlLangType == PostgresLangType {
+			if column.Type != ColumnTypeArray {
+				return "", fmt.Errorf("has operator ':' is currently not supported for column %s of type %s", columnName, column.Type)
+			}
+
+			argSQL, err = q.argValue(columnName, restriction.Arg)
+			if err != nil {
+				return "", errors.Fmt("argument for field %s: %w", columnName, err)
+			}
+			return fmt.Sprintf("(%s @> ARRAY[%s])", columnName, argSQL), nil
+
 		}
-		argSQL, err = q.argValue(columnName, restriction.Arg)
-		if err != nil {
-			return "", errors.Fmt("argument for field %s: %w", columnName, err)
+		if q.sqlLangType == BigQueryLangType {
+			argSQL, err = q.argValue(columnName, restriction.Arg)
+			if err != nil {
+				return "", errors.Fmt("argument for field %s: %w", columnName, err)
+			}
+			return fmt.Sprintf("(%s IN UNNEST(%s))", argSQL, columnName), nil //UNNEST is a BigQuery specific function
 		}
-		return fmt.Sprintf("(%s IN UNNEST(%s))", argSQL, columnName), nil //UNNEST is a BigQuery specific function
+		return "", fmt.Errorf("has operator ':' is currently not supported for %s", q.sqlLangType)
 	default:
 		return "", fmt.Errorf("comparator operator '%s' not implemented yet for simple comparison", restriction.Comparator)
 	}
