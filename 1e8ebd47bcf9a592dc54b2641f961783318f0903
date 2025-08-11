@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f815f57_289c071f",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-11T21:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dd68c33_884c5328",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a50f52f7_2399eacd",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726b4f1c_e05ebfd9",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-11T21:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50f52f7_2399eacd",
+      "range": {
+        "startLine": 17,
+        "startChar": 46,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "261a6dc2_b717c128",
@@ -60,6 +108,24 @@
       "writtenOn": "2025-08-07T00:46:34Z",
       "side": 1,
       "message": "I think you\u0027ll need `PlanClosing` here to do some [cleanup](https://chromium.googlesource.com/infra/infra/+/main/go/src/infra/cros/recovery/config/config_cros.go#265), given we used servo here.",
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b34038_c99cc66a",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-11T21:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "261a6dc2_b717c128",
       "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -125,6 +191,30 @@
       "side": 1,
       "message": "Oh, good point, I wasn\u0027t realize it\u0027s under `buildbucket.Verify` task type, I think it would be good to create a standalone task name, `buildbucket.Labqual` for this.",
       "parentUuid": "ffa37e5c_a992a06c",
+      "range": {
+        "startLine": 263,
+        "startChar": 11,
+        "endLine": 263,
+        "endChar": 31
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6142d14_4741c62e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-11T21:41:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f1ffa9_aa322ab7",
       "range": {
         "startLine": 263,
         "startChar": 11,
