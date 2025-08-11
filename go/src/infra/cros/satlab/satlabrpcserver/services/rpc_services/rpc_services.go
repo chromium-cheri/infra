@@ -968,10 +968,22 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 		if botList != nil && botList.Items != nil {
 			botInfo, err := getBotStatusInfo(ctx, botList.Items, dut.Hostname)
 			if err == nil && botInfo != nil {
+				// We can use the swarming dimensions
+				// to determine the os.
+				// If the DUT is not pingable, it is more accuracy.
+				for _, v := range botInfo.Dimensions {
+					if v.Key == site.VersionInfoOSType && collection.Contains(v.Values, "ANDROID") {
+						e.HasAndroidDesktopImage = true
+					}
+				}
 				e.BotInfo = botInfo
 			} else {
 				logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting", dut.Hostname, err)
+				// If we can't get the bot info, we check the OS
+				// by using command.
 			}
+		} else {
+			e.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, e.Address)
 		}
 
 		res = append(res, e)
@@ -1044,7 +1056,6 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 			if dut.Address == device.IP {
 				dut.IsPingable = device.IsPingable
 				dut.HasTestImage = device.HasTestImage
-				dut.HasAndroidDesktopImage = device.HasADImage
 				dut.MacAddress = device.MACAddress
 				enrolledIPs = append(enrolledIPs, dut.Address)
 				dut.CcdStatus = device.CCDStatus
