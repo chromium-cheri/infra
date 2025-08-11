@@ -53,6 +53,11 @@ func findPowerState(response string) (int, error) {
 	return findIntInResponse(response, "PowerState")
 }
 
+func findBIOSVersion(response string) (string, error) {
+	return response, nil
+	//return findStringInResponse(response, "BIOSVersion")
+}
+
 // AMTClient holds WS-Management connection data.
 type AMTClient struct {
 	hostname, username, password string
@@ -177,6 +182,20 @@ func (c AMTClient) GetPowerState(ctx context.Context) (int, error) {
 	}
 	log.Debugf(ctx, "Got power state: %d", state)
 	return state, nil
+}
+
+// GetBIOSVersion returns the BIOS version as an string.
+func (c AMTClient) GetBIOSVersion(ctx context.Context) (string, error) {
+	resp, err := c.post(ctx, createReadBIOSVersionRequest(c.uri()))
+	if err != nil {
+		return "", err
+	}
+	version, err := findBIOSVersion(resp)
+	if err != nil {
+		return "", err
+	}
+	log.Debugf(ctx, "Got BIOS version: %d", version)
+	return version, nil
 }
 
 // SetPowerState attempts to set the specified power state: possible values are "on" or "off".
