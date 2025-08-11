@@ -6,6 +6,8 @@ create {
       extension: ".pem"
     }
   }
+
+  build {}
 }
 
 upload {
