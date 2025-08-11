@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931eca60_627e667a",
+        "filename": "go/src/infra/cros/satlab/common/services/android_services/core.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1567877
+      },
+      "writtenOn": "2025-08-11T03:42:22Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 84,
+        "startChar": 35,
+        "endLine": 84,
+        "endChar": 41
+      },
+      "revId": "0a6932af2d3eb01d6b0f3845e76fdf5b864ee420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
