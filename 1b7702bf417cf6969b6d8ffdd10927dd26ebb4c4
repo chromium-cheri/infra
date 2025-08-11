@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2969abe0_998e085e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-08-11T05:20:10Z",
+      "side": 1,
+      "message": "Review welcome, this now presents a restricted condition for deviating from existing behavior. Write-through is deferred to Open() which avoids unnecessary fetches.",
+      "revId": "1b7702bf417cf6969b6d8ffdd10927dd26ebb4c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
