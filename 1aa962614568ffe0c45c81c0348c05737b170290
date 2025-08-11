@@ -22,6 +22,30 @@
       },
       "revId": "1aa962614568ffe0c45c81c0348c05737b170290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e17973ef_679b20ae",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-11T09:54:55Z",
+      "side": 1,
+      "message": "Done.\n\nFor my education, where can I see the results from spellchecker? I couldn\u0027t find it in the CL",
+      "parentUuid": "216c25ea_058dabc5",
+      "range": {
+        "startLine": 196,
+        "startChar": 53,
+        "endLine": 196,
+        "endChar": 60
+      },
+      "revId": "1aa962614568ffe0c45c81c0348c05737b170290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
