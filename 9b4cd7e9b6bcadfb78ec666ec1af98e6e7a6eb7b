@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22f317db_f2581191",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2025-08-11T22:45:48Z",
+      "side": 1,
+      "message": "This CL seems causing https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/infra-continuous-win11-64/17001/overview \nand https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/infra-continuous-win10-64, https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci/infra-continuous-jammy-64 to fail due to\n\ncreator does not have permission to create invocations in realm \"infra:ci\"",
+      "revId": "9b4cd7e9b6bcadfb78ec666ec1af98e6e7a6eb7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
