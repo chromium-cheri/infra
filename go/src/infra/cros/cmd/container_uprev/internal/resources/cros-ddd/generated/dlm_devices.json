@@ -1921,16 +1921,6 @@
       "model": "teltic"
     },
     {
-      "device_id": 838,
-      "soc": "N50",
-      "form_factor": "CONVERTIBLE",
-      "soc_vendor": "Intel",
-      "architecture": "X86",
-      "device_type": "DEVICE",
-      "build_targets": "nirva",
-      "model": "craaskyu2"
-    },
-    {
       "device_id": 832,
       "soc": "N50",
       "form_factor": "CLAMSHELL",
@@ -2049,6 +2039,16 @@
       "device_type": "DEVICE",
       "build_targets": "nissa",
       "model": "craaskvin"
+    },
+    {
+      "device_id": 838,
+      "soc": "Alderlake-N",
+      "form_factor": "CONVERTIBLE",
+      "soc_vendor": "Intel",
+      "architecture": "X86_64",
+      "device_type": "DEVICE",
+      "build_targets": "nirva",
+      "model": "craaskyu2"
     },
     {
       "device_id": 656,
@@ -2647,7 +2647,7 @@
       "soc_vendor": "Mediatek",
       "architecture": "ARM_64",
       "device_type": "DEVICE",
-      "build_targets": "NONE",
+      "build_targets": "skywalker",
       "model": "baze"
     },
     {
@@ -2657,7 +2657,7 @@
       "soc_vendor": "Mediatek",
       "architecture": "ARM_64",
       "device_type": "DEVICE",
-      "build_targets": "NONE",
+      "build_targets": "skywalker",
       "model": "jye"
     },
     {
@@ -2697,7 +2697,7 @@
       "soc_vendor": "Mediatek",
       "architecture": "ARM_64",
       "device_type": "DEVICE",
-      "build_targets": "NONE",
+      "build_targets": "skywalker",
       "model": "shaak"
     },
     {
