@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f650927_05868905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-11T21:57:02Z",
+      "side": 1,
+      "message": "please split config change and exec removing to min changes per cl.",
+      "revId": "030b242fc58f35d8c06e85f670bb750296fd1f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f57ee06_785cd37a",
+        "filename": "go/src/infra/cros/recovery/config/config_amt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2025-08-11T21:57:02Z",
+      "side": 1,
+      "message": "qq can i ask to remove this plan from android and browser configurations. if not then i will try to do by myself.",
+      "revId": "030b242fc58f35d8c06e85f670bb750296fd1f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
