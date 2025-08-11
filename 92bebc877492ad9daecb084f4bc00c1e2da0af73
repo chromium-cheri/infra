@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5c77d1_ab949335",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3685970
+      },
+      "writtenOn": "2025-08-11T08:05:20Z",
+      "side": 1,
+      "message": "SGTM. Thanks for the information.",
+      "parentUuid": "40f3e3ec_2d39457e",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7599080c_525ff17a",
