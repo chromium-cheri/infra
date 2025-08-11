@@ -6,10 +6,12 @@ package android_services
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
+	"strings"
 
 	"golang.org/x/oauth2/google"
 
@@ -36,6 +38,15 @@ func (run *PartnerType) FetchCredentials() (*google.Credentials, error) {
 		return nil, err
 	}
 	return creds, nil
+}
+
+type HttpResponse struct {
+	Err ErrorResponse `json:"error"`
+}
+
+type ErrorResponse struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
 }
 
 // String returns a string representation of the PartnerType, specifically "partner".
@@ -69,6 +80,24 @@ func makeRequest(ctx context.Context, client *http.Client, url string) ([]byte, 
 		e := fmt.Errorf("error reading response body: %w", err)
 		log.Errorf(ctx, "%s", e.Error())
 		return nil, e
+	}
+
+	contentType := resp.Header.Get("Content-Type")
+	log.Infof(ctx, "response content type: %s", contentType)
+
+	if strings.HasPrefix(contentType, "application/json") {
+		// Decode the json when content type is json.
+		log.Infof(ctx, "make android http request response: %s", body)
+		var httpResp HttpResponse
+
+		if err := json.Unmarshal(body, &httpResp); err != nil {
+			return nil, fmt.Errorf("decoding json failed: %w", err)
+		}
+
+		if httpResp.Err.Code != 0 {
+			return nil, fmt.Errorf("got an error: %s", httpResp.Err.Message)
+		}
+
 	}
 
 	return body, nil
