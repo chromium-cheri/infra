@@ -64,6 +64,7 @@ func getApplication() *cli.Application {
 			subcmds.CCDCmd,
 			subcmds.SupportCmd,
 			subcmds.SettingsCmd,
+			subcmds.TestplanCmd,
 		},
 	}
 }
