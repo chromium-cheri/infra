@@ -8,7 +8,6 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"slices"
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
@@ -37,138 +36,65 @@ func (frontend *FleetConsoleFrontend) CountRepairMetrics(ctx context.Context, re
 	return result, nil
 }
 
-type filterBy = struct {
-	uniqueLabNames   []string
-	uniqueHostGroups []string
-	uniqueRunTargets []string
-}
-
-func figureOutFilters(ctx context.Context, db *sql.DB, filters string) (*filterBy, error) {
+func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) (*fleetconsolerpc.CountRepairMetricsResponse, error) {
 	qBuilder, err := queryutils.NewQueryBuilder(androidrepairmetricsdb.AndroidRepairMetricsTable).
 		WithRawSelectClause(`
 			SELECT
-				ARRAY_AGG(DISTINCT lab_name ORDER BY lab_name),
-				ARRAY_AGG(DISTINCT host_group ORDER BY host_group),
-				ARRAY_AGG(DISTINCT run_target ORDER BY run_target)
+				ARRAY_AGG(DISTINCT lab_name ORDER BY lab_name) as lab_names,
+				ARRAY_AGG(DISTINCT host_group ORDER BY host_group) as host_groups,
+				ARRAY_AGG(DISTINCT run_target ORDER BY run_target) as run_targets
 		`).WithWhereClause(filters, nil)
 	if err != nil {
 		return nil, err
 	}
 
-	q, err := qBuilder.Build(nil)
+	aggTableQuery, err := qBuilder.Build(nil)
 	if err != nil {
 		return nil, err
 	}
 
-	var uniqueLabNames,
-		uniqueHostGroups,
-		uniqueRunTargets sql.NullString
-	err = db.QueryRowContext(ctx, q.Statement, q.Parameters...).Scan(
-		&uniqueLabNames,
-		&uniqueHostGroups,
-		&uniqueRunTargets,
+	actualQuery := fmt.Sprintf(`
+		with agg_table as (
+			%s
+		),
+		devices_count as (
+			SELECT
+				COUNT(*) as total_devices,
+				COUNT(CASE WHEN state = 'MISSING' THEN 1 END) AS offline_devices
+			FROM android_devices WHERE
+				lab_name in (SELECT unnest(lab_names) FROM agg_table)
+				AND host_group in (SELECT unnest(host_groups) FROM agg_table)
+				AND run_target in (SELECT unnest(run_targets) FROM agg_table)
+		),
+		host_count as (
+			SELECT
+				COUNT(*) as total_hosts,
+				COUNT(CASE WHEN state = 'LAB_MISSING' THEN 1 END) AS offline_hosts
+			FROM android_hosts WHERE
+				host_group in (SELECT unnest(host_groups) FROM agg_table)
+		)
+
+		SELECT
+			d.total_devices,
+			d.offline_devices,
+			h.total_hosts,
+			h.offline_hosts
+		FROM devices_count AS d
+		CROSS JOIN host_count AS h
+		`,
+		strings.TrimSuffix(aggTableQuery.Statement, ";"),
+	)
+
+	var res fleetconsolerpc.CountRepairMetricsResponse
+	err = db.QueryRowContext(ctx, actualQuery, aggTableQuery.Parameters...).Scan(
+		&res.TotalDevices,
+		&res.OfflineDevices,
+		&res.TotalHosts,
+		&res.OfflineHosts,
 	)
 	if err != nil {
 		return nil, err
 	}
 
-	parseArray := func(ns sql.NullString) []string {
-		if !ns.Valid || ns.String == "" {
-			return []string{}
-		}
-
-		// The strings are the in the form {value1,value2,...}
-		return strings.Split(ns.String[1:len(ns.String)-1], ",")
-	}
-
-	return &filterBy{
-		uniqueLabNames:   parseArray(uniqueLabNames),
-		uniqueHostGroups: parseArray(uniqueHostGroups),
-		uniqueRunTargets: parseArray(uniqueRunTargets),
-	}, nil
-}
-
-func queryDbCountRepairMetrics(ctx context.Context, db *sql.DB, filters string) (*fleetconsolerpc.CountRepairMetricsResponse, error) {
-	filterBy, err := figureOutFilters(ctx, db, filters)
-	if err != nil {
-		return nil, errors.Fmt("figureOutFilters: %w", err)
-	}
-
-	totalHosts, offlineHosts, err := queryHostsCount(ctx, db, filterBy)
-	if err != nil {
-		return nil, errors.Fmt("queryHostsCount: %w", err)
-	}
-
-	totalDevices, offlineDevices, err := queryDevicesCount(ctx, db, filterBy)
-	if err != nil {
-		return nil, errors.Fmt("queryDevicesCount: %w", err)
-	}
-
-	return &fleetconsolerpc.CountRepairMetricsResponse{
-		TotalHosts:     totalHosts,
-		OfflineHosts:   offlineHosts,
-		TotalDevices:   totalDevices,
-		OfflineDevices: offlineDevices,
-	}, nil
-}
-
-func queryHostsCount(ctx context.Context, db *sql.DB, filterBy *filterBy) (int32, int32, error) {
-	if len(filterBy.uniqueHostGroups) == 0 {
-		return 0, 0, nil
-	}
-
-	q := fmt.Sprintf(`
-		SELECT
-			COUNT(*) as total_hosts,
-			COUNT(CASE WHEN state = 'OFFLINE' THEN 1 ELSE NULL END) AS offline_hosts
-		FROM android_hosts
-		WHERE host_group IN %s
-	`, queryutils.ValuesString(len(filterBy.uniqueHostGroups), len(filterBy.uniqueHostGroups)))
-
-	var totalHosts, offlineHosts int32
-	err := db.QueryRowContext(ctx, q, queryutils.ToAnySlice(filterBy.uniqueHostGroups)...).Scan(&totalHosts, &offlineHosts)
-	if err != nil {
-		return 0, 0, errors.Fmt("failed to run query: %w", err)
-	}
-
-	return totalHosts, offlineHosts, nil
-}
-
-func queryDevicesCount(ctx context.Context, db *sql.DB, filterBy *filterBy) (int32, int32, error) {
-	if len(filterBy.uniqueHostGroups) == 0 || len(filterBy.uniqueRunTargets) == 0 || len(filterBy.uniqueLabNames) == 0 {
-		return 0, 0, nil
-	}
-
-	q := fmt.Sprintf(`
-		SELECT
-			COUNT(*) as total_devices,
-			COUNT(CASE WHEN state = 'OFFLINE' THEN 1 ELSE NULL END) AS offline_devices
-		FROM android_devices
-		WHERE
-		host_group IN %s AND
-		run_target IN %s AND
-		lab_name IN %s
-	`,
-		// We need the offset because otherwise we reuse the same parameters
-		// ($1, $2, etc.) for different IN clauses. This would lead to
-		// incorrect filtering as the parameters would be bound to the
-		// values from the first IN clause.
-		queryutils.ValuesString(len(filterBy.uniqueHostGroups), 0), // This has no offset because its the first
-		queryutils.ValuesStringWithOffset(len(filterBy.uniqueRunTargets), 0, len(filterBy.uniqueHostGroups)),
-		queryutils.ValuesStringWithOffset(len(filterBy.uniqueLabNames), 0, len(filterBy.uniqueHostGroups)+len(filterBy.uniqueRunTargets)),
-	)
-
-	var totalDevices, offlineDevices int32
-	err := db.QueryRowContext(ctx, q,
-		queryutils.ToAnySlice(slices.Concat(
-			filterBy.uniqueHostGroups,
-			filterBy.uniqueRunTargets,
-			filterBy.uniqueLabNames,
-		))...,
-	).Scan(&totalDevices, &offlineDevices)
-	if err != nil {
-		return 0, 0, errors.Fmt("failed to run query: %w", err)
-	}
-
-	return totalDevices, offlineDevices, nil
+	return &res, nil
 }
