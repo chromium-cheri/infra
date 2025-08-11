@@ -956,6 +956,7 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 
 		address := HostMap[dut.Hostname]
 		e.Address = address
+		e.HasAndroidDesktopImage = s.dutService.CheckAndroidDesktop(ctx, e.Address)
 		for _, asset := range assets {
 			if len(dut.Machines) > 0 {
 				if asset.Name == dut.Machines[0] {
@@ -971,6 +972,8 @@ func (s *SatlabRpcServiceServer) GetConnectedDuts(ctx context.Context, executor 
 				e.BotInfo = botInfo
 			} else {
 				logging.Errorf(ctx, "couldn't determine bot status for %s, ignores BotInfo setting", dut.Hostname, err)
+				// If we can't get the bot info, we check the OS
+				// by using command.
 			}
 		}
 
@@ -1044,7 +1047,6 @@ func (s *SatlabRpcServiceServer) ListDuts(ctx context.Context, in *pb.ListDutsRe
 			if dut.Address == device.IP {
 				dut.IsPingable = device.IsPingable
 				dut.HasTestImage = device.HasTestImage
-				dut.HasAndroidDesktopImage = device.HasADImage
 				dut.MacAddress = device.MACAddress
 				enrolledIPs = append(enrolledIPs, dut.Address)
 				dut.CcdStatus = device.CCDStatus
