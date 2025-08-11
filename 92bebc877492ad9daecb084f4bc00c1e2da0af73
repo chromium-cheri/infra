@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "40f3e3ec_2d39457e",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-11T07:00:29Z",
+      "side": 1,
+      "message": "I have run both query with EXPLAIN ANALYZE and performance wise they look pretty much the same. I think my implementation is a bit easier since otherwise I would need 3 different query builders. If this seem fine to you I think I prefer the current one. LMK",
+      "parentUuid": "501097e7_3f35d9c7",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7599080c_525ff17a",
         "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2025-08-08T15:57:28Z",
       "side": 1,
       "message": "I believe `ELSE NULL` can be skipped here.",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c10dee4_26c6a6f8",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-11T07:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7599080c_525ff17a",
       "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3030a437_18f40bb7",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-11T07:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb25454e_5c50ccd3",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "474a82d0_937ba733",
@@ -65,6 +119,24 @@
       "writtenOn": "2025-08-08T15:54:00Z",
       "side": 1,
       "message": "You can use `CROSS JOIN` here and get rid of the artificial `id` column.",
+      "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fde697_ef32e3bd",
+        "filename": "go/src/infra/fleetconsole/internal/consoleserver/count_repair_metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3661359
+      },
+      "writtenOn": "2025-08-11T07:00:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "474a82d0_937ba733",
       "revId": "92bebc877492ad9daecb084f4bc00c1e2da0af73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
