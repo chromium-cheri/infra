@@ -254,6 +254,8 @@ func defaultConfiguration(tn buildbucket.TaskName, ds tlw.DUTSetupType) (*config
 		return nil, errors.Reason("setup type: %q is not supported for task: %q!", ds, tn).Err()
 	}
 	switch tn {
+	case buildbucket.Labqual:
+		return config.ALVerifyConfig(), nil
 	case buildbucket.Verify:
 		switch ds {
 		case tlw.DUTSetupType_CROS, tlw.DUTSetupType_CROS_BROWSER:
