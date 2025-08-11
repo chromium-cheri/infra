@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a2633be_f1e128e9",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1307525
+      },
+      "writtenOn": "2025-08-11T21:48:45Z",
+      "side": 1,
+      "message": "I think we still want to check the device type and error out when it\u0027s unexpected device type. The compatible device type now are `tlw.DUTSetupType_CROS_ANDROID` and `tlw.DUTSetupType_CLANK_ONLY`\n\nAlso please add unit tests in `recovery_test.go`",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 37
+      },
+      "revId": "ecf550dc5ec8e3432b7bf18d7a54eb2183062864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
