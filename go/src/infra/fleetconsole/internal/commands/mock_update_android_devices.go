@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/infra/fleetconsole/internal/site"
 )
 
-// MockUpdateAndroidDevicesCommand mocks update android devices.
+// MockUpdateAndroidDevicesCommand mocks an update android devices.
 var MockUpdateAndroidDevicesCommand *subcommands.Command = &subcommands.Command{
 	UsageLine: "mock-update-android-devices [options...]",
 	ShortDesc: "Mock update android devices.",
