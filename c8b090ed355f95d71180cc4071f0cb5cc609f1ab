@@ -16,6 +16,24 @@
       "message": "Can this CL be abandoned now? I think we ended up landing this revert in https://crrev.com/c/6832251",
       "revId": "c8b090ed355f95d71180cc4071f0cb5cc609f1ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee2ad0f_fb90f533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4119537
+      },
+      "writtenOn": "2025-08-11T16:10:08Z",
+      "side": 1,
+      "message": "Yeah I think so - I uploaded a new patch to resolve the merge conflicts but it\u0027s no longer needed!",
+      "parentUuid": "9241494c_41a23def",
+      "revId": "c8b090ed355f95d71180cc4071f0cb5cc609f1ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
