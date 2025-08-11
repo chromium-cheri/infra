@@ -55,7 +55,7 @@ var RepairDutsCmd = &subcommands.Command{
 		c.Flags.StringVar(&c.bbBucket, "bucket", "labpack_runner", "Buildbucket bucket to use.")
 		c.Flags.StringVar(&c.bbBuilder, "builder", "repair", "Buildbucket builder to use.")
 		//TODO: b/394429368 - remove this flag once the new admin task library is stable
-		c.Flags.BoolVar(&c.useAdminLib, "admin-lib", false, "Use the new admin task library implementation (beta).")
+		c.Flags.BoolVar(&c.useAdminLib, "admin-lib", true, "Use the admin task library implementation. Default is true - toggle to false to use the legacy implementation.")
 		return c
 	},
 }
