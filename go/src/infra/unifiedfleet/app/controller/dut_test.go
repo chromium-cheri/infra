@@ -3211,6 +3211,89 @@ func TestUpdateDUT(t *testing.T) {
 			assert.NoErr(t, err)
 			assert.Loosely(t, s.GetState(), should.Equal(ufspb.State_STATE_REGISTERED))
 		})
+
+		t.Run("UpdateDUT - Add connectedPort to DUT", func(t *ftt.Test) {
+			// Create a DUT with labstation.
+			err := createValidDUTWithLabstation(ctx, t, "dut-370", "machine-272", "labstation-174", "machine-237")
+			assert.NoErr(t, err)
+			dut2, err := GetMachineLSE(ctx, "dut-370")
+			assert.NoErr(t, err)
+			// Add carrier to the DUT.
+			dut2.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ConnectedPort = []string{"C0"}
+			dut2.UpdateTime = nil
+			// Update DUT with proper paths.
+			resp, err := UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.connectedPort"))
+			assert.NoErr(t, err)
+			resp.UpdateTime = nil
+			// Verify that the returned proto is updated.
+			assert.Loosely(t, dut2, should.Match(resp))
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-370")
+			assert.NoErr(t, err)
+			assert.Loosely(t, changes, should.HaveLength(2))
+			// Verify all changes recorded by the history.
+			assert.Loosely(t, changes[1].OldValue, should.Equal("[]"))
+			assert.Loosely(t, changes[1].NewValue, should.Equal("[C0]"))
+			// assert.Loosely(t, changes[1].NewValue, should.Contain("C0"))
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-370")
+			assert.NoErr(t, err)
+			assert.Loosely(t, msgs, should.HaveLength(2))
+			s, err := state.GetStateRecord(ctx, "hosts/dut-370")
+			assert.NoErr(t, err)
+			// State should be unchanged.
+			assert.Loosely(t, s.GetState(), should.Equal(dut2.GetResourceState()))
+		})
+
+		t.Run("UpdateDUT - Remove connectedPort from DUT", func(t *ftt.Test) {
+			// Create a DUT with labstation.
+			err := createValidDUTWithLabstation(ctx, t, "dut-380", "machine-248", "labstation-158", "machine-258")
+			assert.NoErr(t, err)
+			dut2, err := GetMachineLSE(ctx, "dut-380")
+			assert.NoErr(t, err)
+			// Add connectedPort to the DUT.
+			dut2.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ConnectedPort = []string{"C0"}
+			dut2.UpdateTime = nil
+			// Update DUT with proper paths.
+			resp, err := UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.connectedPort"))
+			assert.NoErr(t, err)
+			resp.UpdateTime = nil
+			// Verify that the returned proto is updated.
+			assert.Loosely(t, dut2, should.Match(resp))
+			changes, err := history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-380")
+			assert.NoErr(t, err)
+			assert.Loosely(t, changes, should.HaveLength(2))
+			// Verify all changes recorded by the history.
+			assert.Loosely(t, changes[1].OldValue, should.Equal("[]"))
+			assert.Loosely(t, changes[1].NewValue, should.Equal("[C0]"))
+			// assert.Loosely(t, changes[1].NewValue, should.Contain("C0"))
+			msgs, err := history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-380")
+			assert.NoErr(t, err)
+			assert.Loosely(t, msgs, should.HaveLength(2))
+			s, err := state.GetStateRecord(ctx, "hosts/dut-380")
+			assert.NoErr(t, err)
+			// State should be unchanged.
+			assert.Loosely(t, s.GetState(), should.Equal(dut2.GetResourceState()))
+			// Delete/reset connectedPort in DUT
+			dut2.GetChromeosMachineLse().GetDeviceLse().GetDut().GetPeripherals().GetServo().ConnectedPort = []string{}
+			// Update DUT with connectedport mask.
+			resp, err = UpdateDUT(ctx, dut2, mockFieldMask("dut.servo.connectedPort"))
+			assert.NoErr(t, err)
+			resp.UpdateTime = nil
+			assert.Loosely(t, resp, should.Match(dut2))
+			changes, err = history.QueryChangesByPropertyName(ctx, "name", "hosts/dut-380")
+			assert.NoErr(t, err)
+			assert.Loosely(t, changes, should.HaveLength(3))
+			// Verify that the changes were recorded by the history.
+			assert.Loosely(t, changes[2].NewValue, should.Equal("[]"))
+			assert.Loosely(t, changes[2].OldValue, should.Equal("[C0]"))
+			msgs, err = history.QuerySnapshotMsgByPropertyName(ctx, "resource_name", "hosts/dut-380")
+			assert.NoErr(t, err)
+			assert.Loosely(t, msgs, should.HaveLength(3))
+			s, err = state.GetStateRecord(ctx, "hosts/dut-380")
+			assert.NoErr(t, err)
+			// State should be unchanged.
+			assert.Loosely(t, s.GetState(), should.Equal(dut2.GetResourceState()))
+		})
+
 	})
 }
 
