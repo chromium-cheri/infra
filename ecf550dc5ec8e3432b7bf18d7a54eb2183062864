@@ -22,6 +22,30 @@
       },
       "revId": "ecf550dc5ec8e3432b7bf18d7a54eb2183062864",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c998045_0917b80e",
+        "filename": "go/src/infra/cros/recovery/recovery.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-11T22:46:15Z",
+      "side": 1,
+      "message": "I separated the 2 devices types and added tests. currently no clank labqual so I just returned nil and an error",
+      "parentUuid": "4a2633be_f1e128e9",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 37
+      },
+      "revId": "ecf550dc5ec8e3432b7bf18d7a54eb2183062864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

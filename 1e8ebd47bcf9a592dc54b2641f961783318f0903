@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3070797_4fe0dec8",
+        "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3622866
+      },
+      "writtenOn": "2025-08-11T22:46:15Z",
+      "side": 1,
+      "message": "changed this to false for servo only. Should I do so for closing too?",
+      "parentUuid": "929fc7a5_fc8e2a00",
+      "range": {
+        "startLine": 17,
+        "startChar": 46,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "1e8ebd47bcf9a592dc54b2641f961783318f0903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "261a6dc2_b717c128",
         "filename": "go/src/infra/cros/recovery/config/config_labqual.go",
         "patchSetId": 2
