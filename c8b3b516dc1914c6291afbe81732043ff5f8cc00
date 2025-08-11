@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53e6084d_731c4aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559782
+      },
+      "writtenOn": "2025-08-11T14:58:49Z",
+      "side": 1,
+      "message": "Primary change: Adding new proto field to get the suite level variant category\n\nSecondary: Uprev everything",
+      "revId": "c8b3b516dc1914c6291afbe81732043ff5f8cc00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
