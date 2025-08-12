@@ -1380,8 +1380,8 @@
             "reportCategory": "wifiBtChipset:hwid"
         },
         "WiFi_Mediatek_Chipset": {
-            "name": "Wireless:Vendor:Intel",
-            "description": "Category for all unique HWID with Intel chipset and connectivity overlays",
+            "name": "Wireless:Vendor:Mediatek",
+            "description": "Category for all unique HWID with Mediatek chipset and connectivity overlays",
             "combinatorial": {
                 "subcategories": [
                     {
@@ -1394,7 +1394,8 @@
                         "name": "swarming:hwid"
                     }
                 ]
-            }
+            },
+            "reportCategory": "wifiBtChipset:soc:kernelVersion"
         },
         "Wireless:Device:IntelJfP2": {
             "name": "Wireless:Device:IntelJfP2",
