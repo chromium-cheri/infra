@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13780308_3c289b33",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-12T06:22:23Z",
+      "side": 1,
+      "message": "Please correct me if I\u0027m wrong. But, I thought the server should return the full size of uncompressed blob. Where is the spec documented?\n\nIn the case of \"already uploaded by another client\", it\u0027s documented here, though.\nhttps://github.com/bazelbuild/remote-apis/blob/e94a7ece2a1e8da1dcf278a0baf2edfe7baafb94/build/bazel/remote/execution/v2/remote_execution.proto#L277-L284\n\u003e the request will terminate immediately without error, and with a response whose `committed_size` is the value `-1` if this is a compressed upload,...\n\nLooking at Reclient implementation, it doesn\u0027t seem handling `CommittedSize \u003d\u003d -1` nor `CommittedSize \u003d\u003d offset`.\nhttps://github.com/bazelbuild/remote-apis-sdks/blob/85b23cd1265652078d50e950b95b3d65251bc469/go/pkg/cas/upload.go#L1136\n\nSo, I wonder how EngFlow works with Reclient currently.",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc6506e5_cbf75f87",
         "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
         "patchSetId": 6
