@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b82451_ebb36f68",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-12T03:58:59Z",
+      "side": 1,
+      "message": "comment why is it needed?",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "125b08d4_efc79eef",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-12T03:58:59Z",
+      "side": 1,
+      "message": "better not use GetContent (esp for large content?)",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
