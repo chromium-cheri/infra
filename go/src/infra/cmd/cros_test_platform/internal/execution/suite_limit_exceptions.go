@@ -165,4 +165,14 @@ var exceptions = []suiteFilter{
 		suiteName:  "cq-medium",
 		expiration: permanentExemption,
 	},
+	// Browser infra scheduled tast tests (go/tfc-chrome, go/tfc-chrome-g3doc)
+	// Used for Chrome Waterfall(postsubmit), LKGM CQ, and optional manually added verifier for Browser CLs.
+	{
+		suiteName:  "chrome_all_tast_tests RELEASE_LKGM",
+		expiration: permanentExemption,
+	},
+	{
+		suiteName:  "chrome_all_tast_tests PUBLIC_LKGM",
+		expiration: permanentExemption,
+	},
 }
