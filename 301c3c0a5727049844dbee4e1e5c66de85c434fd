@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58b8fb19_738d2075",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-12T07:00:53Z",
+      "side": 1,
+      "message": "Is there any good use case for N\u003e2 in siso?",
+      "parentUuid": "31ce394b_51234d5c",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24b82451_ebb36f68",
         "filename": "go/src/infra/build/siso/build/layered_cache.go",
         "patchSetId": 6
@@ -278,6 +296,24 @@
       "side": 1,
       "message": "I don\u0027t want to skip write-through for large content - that\u0027s what would benefit the most from a write-through cache.\n\nIMO, it\u0027s fine to use `SetContent` on large files, since the worst case scenario is we see warnings and can fix it later. I\u0027m happy if we buffer the reads and then do a single large write, but I may be missing some context that @ukai@google.com has.",
       "parentUuid": "3502eec7_b5215465",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67221c95_ed57d9e8",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-12T07:00:53Z",
+      "side": 1,
+      "message": "*LocalCache should have a new method Sink or Dest which supports Create for WriteCloser. So layeredSource returns ReadCloser that reads from cache that has content and write chunk data to temp file in *LocalCache. Close finalizes it\n?",
+      "parentUuid": "345d07f0_4ac21f4a",
       "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
