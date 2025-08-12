@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b177baad_131a381a",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-12T05:38:17Z",
+      "side": 1,
+      "message": "This seems like it would bypass your implementation of layeredSource. I think we should be deleting this for loop and leave it to your layeredSource always.",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24b82451_ebb36f68",
         "filename": "go/src/infra/build/siso/build/layered_cache.go",
         "patchSetId": 6
@@ -37,6 +54,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "091440b7_7dbfba17",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-12T05:38:17Z",
+      "side": 1,
+      "message": "Nit: `lc.caches[0]`",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b879adf_c18ea135",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-12T05:38:17Z",
+      "side": 1,
+      "message": "Can we replace this with something like:\n\n1) iterate forward until we find HasContent\n2) read the content\n3) Iterate backwards setting the content",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "125b08d4_efc79eef",
         "filename": "go/src/infra/build/siso/build/layered_cache.go",
         "patchSetId": 6
@@ -48,6 +99,24 @@
       "writtenOn": "2025-08-12T03:58:59Z",
       "side": 1,
       "message": "better not use GetContent (esp for large content?)",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d880f2ad_6a85f549",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-12T05:38:17Z",
+      "side": 1,
+      "message": "What would you propose instead? How would you call SetContent without GetContent? Are you proposing something along the lines of `io.readall(Cache.source.open())` to perform buffered reads instead?",
+      "parentUuid": "125b08d4_efc79eef",
       "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
