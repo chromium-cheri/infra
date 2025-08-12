@@ -24,6 +24,8 @@ import (
 	"github.com/maruel/subcommands"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
+
+	"go.chromium.org/infra/cros/satlab/common/site"
 )
 
 const (
@@ -83,7 +85,7 @@ func (s *stringSlice) Set(value string) error {
 }
 
 func getAuthorizedHTTP(timeout time.Duration) (*http.Client, error) {
-	serviceAccountJSONPath := os.Getenv("SERVICE_ACCOUNT_KEY_PATH")
+	serviceAccountJSONPath := site.GetServiceAccountPath()
 	jsonData, err := os.ReadFile(serviceAccountJSONPath)
 	check(err)
 	creds, err := google.CredentialsFromJSON(context.Background(), jsonData, AndroidBuildInternalScope)
@@ -99,7 +101,7 @@ func getAuthorizedHTTP(timeout time.Duration) (*http.Client, error) {
 }
 
 func (c *getTestplan) downloadArtifact(dest *os.File) {
-	client, err := getAuthorizedHTTP(100 * time.Second)
+	client, err := getAuthorizedHTTP(1000 * time.Second)
 	check(err)
 
 	url := fmt.Sprintf("/builds/%d/%s/attempts/latest/artifacts/%s/url", c.Build, c.Target, AndroidDtsZip)
