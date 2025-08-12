@@ -78,7 +78,7 @@ func parseHostAndDevice(ctx context.Context, labResource *omnilab_pubsub.Monitor
 			hostState = res.Value // TODO: double check if this is right
 		}
 		if res.Name == "lab_location" {
-			hostState = res.Value
+			labName = res.Value
 		}
 	}
 
