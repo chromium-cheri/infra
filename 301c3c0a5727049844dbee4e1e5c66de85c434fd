@@ -244,6 +244,24 @@
       "parentUuid": "d880f2ad_6a85f549",
       "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3502eec7_b5215465",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1130011
+      },
+      "writtenOn": "2025-08-12T06:25:06Z",
+      "side": 1,
+      "message": "The `CacheStore` interface only has `SetContent(..., []byte)` available for writing content. The best we can do at present is to skip write-through for large content.",
+      "parentUuid": "79777579_5aaf092c",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
