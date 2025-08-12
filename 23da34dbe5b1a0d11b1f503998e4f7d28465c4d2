@@ -52,6 +52,24 @@
       "parentUuid": "28311464_be27b921",
       "revId": "23da34dbe5b1a0d11b1f503998e4f7d28465c4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608224c2_4d75f2d6",
+        "filename": "go/src/infra/build/siso/scandeps/scandeps.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2025-08-12T07:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed03444e_19570f29",
+      "revId": "23da34dbe5b1a0d11b1f503998e4f7d28465c4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
