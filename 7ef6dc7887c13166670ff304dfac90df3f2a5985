@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c747d2_097a041f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-12T09:38:16Z",
+      "side": 1,
+      "message": "Added to the description as this should fix that issue. Thanks!",
+      "parentUuid": "aa05b7de_f7545308",
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13780308_3c289b33",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdc9f57_63d07739",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-12T09:38:16Z",
+      "side": 1,
+      "message": "Checking our code more closely, we do seem to respond with either `digest.Size()` or `-1` for all writes, so we can skip this case.\n\n\u003e So, I wonder how EngFlow works with Reclient currently.\n\nThat\u0027s definitely interesting. I wonder whether we rely on a retry here where `QueryWriteStatus()` after a failed write returns `offset \u003d\u003d digest.Size()` and `complete \u003d\u003d true`. Filing a bug internally for further investigation",
+      "parentUuid": "13780308_3c289b33",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 0
+      },
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc6506e5_cbf75f87",
@@ -54,6 +96,30 @@
       "writtenOn": "2025-08-12T05:15:31Z",
       "side": 1,
       "message": "redundant typo?",
+      "range": {
+        "startLine": 195,
+        "startChar": 8,
+        "endLine": 195,
+        "endChar": 15
+      },
+      "revId": "7ef6dc7887c13166670ff304dfac90df3f2a5985",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf8e847_1579a524",
+        "filename": "go/src/infra/build/siso/reapi/bytestreamio/bytestreamio.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1234245
+      },
+      "writtenOn": "2025-08-12T09:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc6506e5_cbf75f87",
       "range": {
         "startLine": 195,
         "startChar": 8,
