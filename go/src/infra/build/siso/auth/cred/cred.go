@@ -104,7 +104,7 @@ func New(ctx context.Context, uri string, opts Options) (Cred, error) {
 			}
 			ts = nil
 		} else {
-			return Cred{}, fmt.Errorf("need to run `siso login`: %w", err)
+			return Cred{}, fmt.Errorf("need to run `siso login`: %w\nIf you got `This app is blocked` in luci-auth login flow, export environment variable SISO_CREDENTIAL_HELPER=gcloud, and try again.", err)
 		}
 	} else {
 		t, _ = tok.Extra("x-token-source").(string)

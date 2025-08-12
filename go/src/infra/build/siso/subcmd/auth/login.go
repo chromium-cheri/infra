@@ -51,7 +51,10 @@ func (c *LoginCommand) Execute(ctx context.Context, flagSet *flag.FlagSet, _ ...
 		cmd.Stderr = os.Stderr
 		err := cmd.Run()
 		if err != nil {
-			fmt.Printf("Error: %v\n", err)
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+			fmt.Fprintf(os.Stderr, `If you got "This app is blocked",
+export environment variable SISO_CREDENTIAL_HELPER=gcloud and try again.
+`)
 			return subcommands.ExitFailure
 		}
 		return subcommands.ExitSuccess
@@ -63,13 +66,13 @@ func (c *LoginCommand) Execute(ctx context.Context, flagSet *flag.FlagSet, _ ...
 		cmd.Stderr = os.Stderr
 		err := cmd.Run()
 		if err != nil {
-			fmt.Printf("Error: %v\n", err)
+			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
 			return subcommands.ExitFailure
 		}
 		return subcommands.ExitSuccess
 
 	default:
-		fmt.Printf("unsupported auth type for login: %s\n", c.authOpts.Type)
+		fmt.Fprintf(os.Stderr, "unsupported auth type for login: %s\n", c.authOpts.Type)
 		return subcommands.ExitUsageError
 	}
 }
