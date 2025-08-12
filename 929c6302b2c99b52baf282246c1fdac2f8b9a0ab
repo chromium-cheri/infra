@@ -69,6 +69,24 @@
       "parentUuid": "4377859e_c8a4200a",
       "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc673e44_22f92116",
+        "filename": "go/src/infra/cr_builder_health/src_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2025-08-12T00:59:23Z",
+      "side": 1,
+      "message": "Found a small bug on this where if there\u0027s no violation of the initial threshold, then we don\u0027t set the metric.threshold https://screenshot.googleplex.com/ALLCACDEgLziSTm",
+      "parentUuid": "b26286fd_5a0e4565",
+      "revId": "929c6302b2c99b52baf282246c1fdac2f8b9a0ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
