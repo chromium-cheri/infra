@@ -46,10 +46,8 @@ func (ddd *Filter3D) Executor(req *ctpApi.InternalTestplan, log *log.Logger, com
 	// Convert InternalTestplan to a list of requestTestCaseVariants
 	requests := []*requestTestCaseVariants{}
 	tcSkippedDeps := map[string][]string{}
-	pool := req.SuiteInfo.SuiteMetadata.GetPool()
-
-	// TODO: b:436321532 Leaving as a default empty string until proto is updated with variant category
-	suiteVariantCategory := ""
+	pool := req.GetSuiteInfo().GetSuiteMetadata().GetPool()
+	suiteVariantCategory := req.GetSuiteInfo().GetSuiteMetadata().GetDddInfo().GetVariantCategory()
 
 	for _, testCase := range req.TestCases {
 		testCaseName := testCase.GetName()
