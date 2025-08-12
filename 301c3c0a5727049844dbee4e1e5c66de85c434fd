@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2a4f7c0_a2fff424",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-12T05:40:05Z",
+      "side": 1,
+      "message": "(to clarify, the problem is that this works for a two-layer cache, but not for an n-layer cache, which layeredcache should theoretically support)",
+      "parentUuid": "b177baad_131a381a",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24b82451_ebb36f68",
         "filename": "go/src/infra/build/siso/build/layered_cache.go",
         "patchSetId": 6
