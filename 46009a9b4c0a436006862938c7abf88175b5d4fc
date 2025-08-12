@@ -46,6 +46,30 @@
       },
       "revId": "46009a9b4c0a436006862938c7abf88175b5d4fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042be8b5_b8c2d53a",
+        "filename": "go/src/infra/build/siso/subcmd/auth/login.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1366072
+      },
+      "writtenOn": "2025-08-12T05:23:58Z",
+      "side": 1,
+      "message": "I\u0027m fine with the friendly error. But \"See ${document_url} for more detail\" could also be an option.",
+      "parentUuid": "75f3e58b_193d5463",
+      "range": {
+        "startLine": 55,
+        "startChar": 39,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "46009a9b4c0a436006862938c7abf88175b5d4fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
