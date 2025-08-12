@@ -262,6 +262,24 @@
       "parentUuid": "79777579_5aaf092c",
       "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345d07f0_4ac21f4a",
+        "filename": "go/src/infra/build/siso/build/layered_cache.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1450817
+      },
+      "writtenOn": "2025-08-12T06:37:59Z",
+      "side": 1,
+      "message": "I don\u0027t want to skip write-through for large content - that\u0027s what would benefit the most from a write-through cache.\n\nIMO, it\u0027s fine to use `SetContent` on large files, since the worst case scenario is we see warnings and can fix it later. I\u0027m happy if we buffer the reads and then do a single large write, but I may be missing some context that @ukai@google.com has.",
+      "parentUuid": "3502eec7_b5215465",
+      "revId": "301c3c0a5727049844dbee4e1e5c66de85c434fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
